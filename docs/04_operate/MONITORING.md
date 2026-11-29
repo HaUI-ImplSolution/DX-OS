@@ -220,10 +220,10 @@ Stack mặc định không chạy nó và lõi không đổi.
 - Một Prometheus, không chạy nhiều bản sao; số đo chỉ có từ lúc bật overlay.
 - Không kèm dashboard; muốn dashboard riêng thì nối công cụ của bạn vào Prometheus hoặc đọc thẳng endpoint.
 - Không có Alertmanager; các quy tắc cảnh báo gợi ý ở trên cần người vận hành tự đưa vào Prometheus của mình.
-- Giấy phép của image và các thành phần đi kèm ở ghi chú về Prometheus của [`DEPENDENCIES.txt`](../DEPENDENCIES.txt).
+- Giấy phép của image và các thành phần đi kèm ở ghi chú về Prometheus của [`DEPENDENCIES.txt`](../../DEPENDENCIES.txt).
 
 ## Màn hình giám sát
 
 Dịch vụ `monitor` gom log gateway, `audit_log`, sự kiện đăng nhập của Keycloak và trạng thái dịch vụ vào một màn hình `/monitor/` cho ADMIN, kèm cảnh báo qua webhook khi có cấu hình.
-Cách đọc, truy vết một sự cố, dữ liệu, cảnh báo và cấu hình ở [`backend/dx-monitor/README.md`](../backend/dx-monitor/README.md).
+Cách đọc, truy vết một sự cố, dữ liệu, cảnh báo và cấu hình ở [`backend/dx-monitor/README.md`](../../backend/dx-monitor/README.md).
 Request từ 10 giây trở lên được ghi là `SLOW`, trừ đường dẫn nằm trong `monitor.gateway.slow-exempt-paths`; mặc định danh sách có `/inbox/stream`, kênh Hộp việc được giữ mở theo thiết kế, và người triển khai thêm kênh dài khác vào đó.

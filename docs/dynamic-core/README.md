@@ -1,8 +1,8 @@
 # Lõi dynamic của DX-OS
 
 Định hướng và phạm vi của lõi dynamic.
-Việc chưa làm, chưa kiểm và giới hạn đã biết nằm ở [`BACKLOG.md`](./BACKLOG.md); cách kiểm ở [`docs/TESTING.md`](../TESTING.md).
-Đối chiếu thuật ngữ, kiến trúc H-P-D-I và DX-Ticket của giáo trình nằm ở [`DX_OS_TEXTBOOK.md`](../DX_OS_TEXTBOOK.md).
+Việc chưa làm, chưa kiểm và giới hạn đã biết nằm ở [`BACKLOG.md`](./BACKLOG.md); cách kiểm ở [`docs/06_contest/TESTING.md`](../06_contest/TESTING.md).
+Đối chiếu thuật ngữ, kiến trúc H-P-D-I và DX-Ticket của giáo trình nằm ở [`DX_OS_TEXTBOOK.md`](../06_contest/DX_OS_TEXTBOOK.md).
 
 ## Tóm tắt
 
@@ -218,7 +218,7 @@ Khi áp dụng mô hình, hệ thống còn kiểm tra không có trạng thái 
 
 Hạn không bắt buộc: mô hình có khai báo hạn thì quá hạn được ghi lại và nhắc, và các mức `escalate` báo tiếp cho vai khác khi quá hạn lâu.
 Leo thang chỉ thông báo, không đổi trạng thái hay người giữ hồ sơ.
-Tham số của từng họ mẫu và cách tự khai báo quy trình ở [`docs/MODEL.md`](../MODEL.md#tự-khai-báo-hoặc-mở-rộng-quy-trình).
+Tham số của từng họ mẫu và cách tự khai báo quy trình ở [`docs/02_build/MODEL.md`](../02_build/MODEL.md#tự-khai-báo-hoặc-mở-rộng-quy-trình).
 
 **Quy trình nằm trong kế hoạch áp dụng:**
 
@@ -254,9 +254,9 @@ dxos plan model.yaml   # xem trước sau khi sửa model.yaml
 dxos apply model.yaml  # áp dụng
 ```
 
-Bộ cài và các lệnh `dxos` ở [`docs/OPERATIONS.md`](../OPERATIONS.md#cài-đặt-và-lệnh-dxos); `dxos plan` và `dxos apply` đưa tệp mô hình vào hệ thống đang chạy với cùng kế hoạch và mức xác nhận như bảng điều khiển.
-`dxos start --core` chỉ chạy Tầng 1 làm nền tảng API, xem [chế độ chỉ lõi](../OPERATIONS.md#chế-độ-chỉ-lõi).
-`dxos demo` tạo bốn tài khoản thử và khoảng 40 hồ sơ mẫu của mô hình Một cửa sinh viên; kịch bản trình diễn 15 phút ở [`docs/DEMO.md`](../DEMO.md).
+Bộ cài và các lệnh `dxos` ở [`docs/04_operate/OPERATIONS.md`](../04_operate/OPERATIONS.md#cài-đặt-và-lệnh-dxos); `dxos plan` và `dxos apply` đưa tệp mô hình vào hệ thống đang chạy với cùng kế hoạch và mức xác nhận như bảng điều khiển.
+`dxos start --core` chỉ chạy Tầng 1 làm nền tảng API, xem [chế độ chỉ lõi](../04_operate/OPERATIONS.md#chế-độ-chỉ-lõi).
+`dxos demo` tạo bốn tài khoản thử và khoảng 40 hồ sơ mẫu của mô hình Một cửa sinh viên; kịch bản trình diễn 15 phút ở [`docs/06_contest/DEMO.md`](../06_contest/DEMO.md).
 
 
 | Trường hợp                                          | Hành vi                                                   |
@@ -328,7 +328,7 @@ Thêm năng lực mới nghĩa là thêm provider, không phải sửa lõi.
 | Vòng đời mô hình             | Git, phần điều khiển                  | **Phần tự viết chính**                                      |
 | Trục sự kiện                   | Bảng outbox trong PostgreSQL             | Webhook theo mô hình, API kéo sự kiện theo `eventId`, thông điệp của việc áp dụng mô hình và của tài khoản (chỉ qua webhook); kênh sự kiện `GET /api/v1/inbox/stream` báo cho giao diện khi hồ sơ đổi |
 | Thông báo                       | Mattermost hoặc Slack do người triển khai cấp | Đích webhook dạng `chat`: việc mới, sắp đến hạn, quá hạn, leo thang |
-| Báo cáo | Công cụ báo cáo do người triển khai cấp | Vai `report_ro` chỉ đọc các bảng nghiệp vụ, cách kết nối ở [`docs/REPORTING.md`](../REPORTING.md) |
+| Báo cáo | Công cụ báo cáo do người triển khai cấp | Vai `report_ro` chỉ đọc các bảng nghiệp vụ, cách kết nối ở [`docs/03_integrate/REPORTING.md`](../03_integrate/REPORTING.md) |
 | AI | Bộ phân loại hồi quy logistic đội tự huấn luyện, chạy trên CPU | Dữ liệu, huấn luyện và suy luận (`tools/classifier/`, `assistant/`); nhiệm vụ trợ lý khai trong mô hình (`ai.tasks`) |
 | Vận hành                        | `dx-monitor`, `deploy/backup.sh`          | Giữ nguyên                                                    |
 
@@ -367,7 +367,7 @@ Một năng lực mới chỉ được thêm khi cần ở ít nhất 3 lĩnh v�
 Không đạt thì đi qua điểm mở rộng.
 Các kiểu `boolean` và `date`, `multiple`, `min`, `max`, `pattern`, `required_when` và khối `ui:` là ngoại lệ có chủ đích: mỗi thứ cần ở nhiều lĩnh vực và là khóa tùy chọn nên mô hình cũ giữ nguyên.
 
-Ví dụ đầy đủ ở [`onestop.yaml`](../../backend/dx-engine/src/main/resources/templates/onestop.yaml) và ví dụ rút gọn ở [`docs/MODEL.md`](../MODEL.md#ví-dụ).
+Ví dụ đầy đủ ở [`onestop.yaml`](../../backend/dx-engine/src/main/resources/templates/onestop.yaml) và ví dụ rút gọn ở [`docs/02_build/MODEL.md`](../02_build/MODEL.md#ví-dụ).
 
 ## Ba tính năng đào sâu
 
@@ -445,7 +445,7 @@ Trạng thái hồ sơ không thể bị đi vòng:
 
 - Flowable là nơi duy nhất được đổi trạng thái hồ sơ.
 - API chung từ chối mọi yêu cầu ghi cột trạng thái.
-- Dịch vụ lõi là kết nối ghi duy nhất vào dữ liệu nghiệp vụ; công cụ báo cáo dùng vai `report_ro` chỉ có quyền đọc, cách kết nối ở [`docs/REPORTING.md`](../REPORTING.md).
+- Dịch vụ lõi là kết nối ghi duy nhất vào dữ liệu nghiệp vụ; công cụ báo cáo dùng vai `report_ro` chỉ có quyền đọc, cách kết nối ở [`docs/03_integrate/REPORTING.md`](../03_integrate/REPORTING.md).
 - Flowable chạy nhúng trong dịch vụ lõi dùng chung cơ sở dữ liệu, để đổi trạng thái và ghi hồ sơ nằm trong một giao dịch.
 
 Quy tắc khai báo được API chung kiểm để báo lỗi rõ và biên dịch thành ràng buộc trong cơ sở dữ liệu.
@@ -454,7 +454,7 @@ Tệp mô hình chọn đích webhook bằng `webhook: <tên đích>`; địa ch
 Các dòng của một hồ sơ tới đích theo đúng thứ tự, và bên nhận lỡ tin kéo lại theo `eventId`.
 
 Lõi có ba họ mẫu là chuỗi duyệt, công việc cần xử lý và chiếm dụng tài nguyên theo thời gian, cùng bộ quy tắc bất biến; có hộp việc, giao việc và quy tắc chặn; trục sự kiện có webhook theo mô hình, thông báo chat, nhắc hạn và leo thang khi quá hạn.
-Tham số của từng họ mẫu ở [`docs/MODEL.md`](../MODEL.md#tự-khai-báo-hoặc-mở-rộng-quy-trình).
+Tham số của từng họ mẫu ở [`docs/02_build/MODEL.md`](../02_build/MODEL.md#tự-khai-báo-hoặc-mở-rộng-quy-trình).
 
 ### 3. Trợ lý AI có người xác nhận
 
@@ -476,13 +476,13 @@ Dịch vụ AI này là tùy chọn, do người triển khai chọn và không 
 
 ## Điểm mở rộng
 
-Hướng dẫn từ đăng ký quyền, chạy local, kiểm thử, đóng gói đến nâng cấp nằm ở [`docs/EXTENSIONS.md`](../EXTENSIONS.md).
+Hướng dẫn từ đăng ký quyền, chạy local, kiểm thử, đóng gói đến nâng cấp nằm ở [`docs/03_integrate/EXTENSIONS.md`](../03_integrate/EXTENSIONS.md).
 Mã dịch vụ và bên nhận webhook nằm ngoài lõi; trang hay thành phần form riêng hiện vẫn phải sửa source frontend và dựng lại image.
 
 
 Có sáu đường mở rộng, đều nằm ngoài lõi hoặc trong tệp mô hình:
 dịch vụ riêng gọi API bằng client đúng một vai, webhook và khóa `check` của hành động, giao diện riêng đăng nhập bằng OIDC với PKCE, quy trình tự khai báo, route riêng trong APISIX, và trang riêng trong ứng dụng Tầng 2 (phải sửa và dựng lại frontend).
-Mức hỗ trợ và ranh giới nâng cấp của từng đường ở bảng đầu [`docs/EXTENSIONS.md`](../EXTENSIONS.md#mức-hỗ-trợ-hiện-tại).
+Mức hỗ trợ và ranh giới nâng cấp của từng đường ở bảng đầu [`docs/03_integrate/EXTENSIONS.md`](../03_integrate/EXTENSIONS.md#mức-hỗ-trợ-hiện-tại).
 
 Đổi tên trường có thể làm hỏng mã mở rộng đang dùng trường đó, nên kế hoạch nêu rõ các tên bị đổi.
 
@@ -539,8 +539,8 @@ Phần này là giả thuyết về khách hàng.
 - **Chưa phục vụ:** tổ chức không có ai vận hành máy chủ, lập trình viên muốn toàn quyền kiểm soát mã, doanh nghiệp cần ERP đầy đủ.
 - **Đối thủ thật:** bảng tính và thuê làm riêng; với người muốn trọn gói tự cài thì là Frappe.
 - **Lý do chọn:** thay đổi an toàn trên toàn hệ thống, dữ liệu ở máy chủ của mình, không tính phí theo đầu người.
-- **Pháp lý:** [Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15](https://congbao.chinhphu.vn/van-ban/luat-so-91-2025-qh15-45578.htm) và [Nghị định 356/2025/NĐ-CP](https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-356-2025-nd-cp-468371.htm) có hiệu lực từ 2026-01-01; chuyển dữ liệu ra nước ngoài phải lập hồ sơ đánh giá tác động và gửi cơ quan chuyên trách trong 60 ngày (Điều 20 luật), chi tiết ở [`docs/OPERATIONS.md`](../OPERATIONS.md#dữ-liệu-cá-nhân-ra-nước-ngoài).
-- **Đo công sức:** mười hệ thống mẫu cần 285 dòng khai báo và không dòng mã nào, hệ thống đề nghị mua sắm ba vai cần 23 dòng, còn phần Lab viết tay gồm 5.792 dòng Java, 4.524 dòng giao diện và 8 migration; số đo và cách đo ở [`docs/TARGETS.md`](../TARGETS.md).
+- **Pháp lý:** [Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15](https://congbao.chinhphu.vn/van-ban/luat-so-91-2025-qh15-45578.htm) và [Nghị định 356/2025/NĐ-CP](https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-356-2025-nd-cp-468371.htm) có hiệu lực từ 2026-01-01; chuyển dữ liệu ra nước ngoài phải lập hồ sơ đánh giá tác động và gửi cơ quan chuyên trách trong 60 ngày (Điều 20 luật), chi tiết ở [`docs/04_operate/OPERATIONS.md`](../04_operate/OPERATIONS.md#dữ-liệu-cá-nhân-ra-nước-ngoài).
+- **Đo công sức:** mười hệ thống mẫu cần 285 dòng khai báo và không dòng mã nào, hệ thống đề nghị mua sắm ba vai cần 23 dòng, còn phần Lab viết tay gồm 5.792 dòng Java, 4.524 dòng giao diện và 8 migration; số đo và cách đo ở [`docs/06_contest/TARGETS.md`](../06_contest/TARGETS.md).
 
 Mục tiêu:
 
@@ -552,7 +552,7 @@ Mục tiêu:
 | Đổi một trường và áp dụng | Vài phút, không mất dữ liệu | 0,7 giây, dữ liệu còn nguyên |
 | Mã tự viết cho một hệ thống thường gặp | Bằng 0 ở mức 1 và 2 | 0 dòng trên mười mẫu |
 
-Đo ngày 2026-11-12; cách đo, bài thử cho người thật và chi phí tự cài ở [`docs/TARGETS.md`](../TARGETS.md).
+Đo ngày 2026-11-12; cách đo, bài thử cho người thật và chi phí tự cài ở [`docs/06_contest/TARGETS.md`](../06_contest/TARGETS.md).
 
 Giá tham khảo cho 100 người dùng trong một năm, từ các trang tổng hợp giá nên cần đối chiếu với nhà cung cấp:
 
@@ -604,6 +604,6 @@ Caddy (Apache-2.0) chỉ chạy ở máy chủ công khai của đội để l�
 
 Các điểm thiết kế chi tiết đã chốt và nằm ở tài liệu riêng:
 
-- Định dạng tệp mô hình, họ mẫu và tham số: [`docs/MODEL.md`](../MODEL.md).
-- Đường dẫn, bộ lọc, phân trang, metadata và định dạng lỗi: [`docs/API.md`](../API.md).
+- Định dạng tệp mô hình, họ mẫu và tham số: [`docs/02_build/MODEL.md`](../02_build/MODEL.md).
+- Đường dẫn, bộ lọc, phân trang, metadata và định dạng lỗi: [`docs/03_integrate/API.md`](../03_integrate/API.md).
 - Kiến trúc và luồng áp dụng mô hình: [`ARCHITECTURE.md`](../../ARCHITECTURE.md).

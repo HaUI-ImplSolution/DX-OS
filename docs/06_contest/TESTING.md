@@ -2,8 +2,8 @@
 
 Tài liệu này nói cách kiểm lõi, từng loại kiểm chạy ở đâu và những gì còn phải kiểm tay.
 Kết quả của từng lần chạy nằm ở tab Actions của repository, tài liệu này không chép lại.
-Mọi lệnh chạy từ gốc repo, trừ khi ghi khác; lệnh dựng stack ở [`README.md`](../README.md).
-Mức hoàn thiện của từng tính năng và bài kiểm của nó ở [`website/docs/evidence-matrix.md`](../website/docs/evidence-matrix.md).
+Mọi lệnh chạy từ gốc repo, trừ khi ghi khác; lệnh dựng stack ở [`README.md`](../../README.md).
+Mức hoàn thiện của từng tính năng và bài kiểm của nó ở [`website/docs/evidence-matrix.md`](../../website/docs/evidence-matrix.md).
 
 ## 1. Chuẩn bị
 
@@ -39,10 +39,10 @@ Mức hoàn thiện của từng tính năng và bài kiểm của nó ở [`web
 | API trên stack thật | Các script `e2e/api/check_*.py`, mục 4 | `Test the API` của `Platform`, ba nhóm, một nhóm chạy ở chế độ lõi và giữ quét mã độc |
 | Bộ đề mẫu của hội thoại soạn mô hình | `python3 e2e/api/eval_authoring.py` trên stack đã cấu hình dịch vụ AI | Không chạy ở CI |
 | Bề mặt của gateway | `python3 e2e/api/check_surface.py` | `Test gateway surface` của `Platform`, hai chế độ |
-| Trình duyệt | Xem [`e2e/README.md`](../e2e/README.md) | `Test in a browser` của `Platform` |
+| Trình duyệt | Xem [`e2e/README.md`](../../e2e/README.md) | `Test in a browser` của `Platform` |
 | Trích dẫn giữa các tài liệu | `python3 .github/scripts/check_doc_refs.py` | `Build the docs site` của `Docs` |
 | Trang tài liệu | `cd website && npm ci && npm run build` | `Build the docs site` của `Docs` |
-| Tải đồng thời và cấu hình nhỏ nhất | `python3 e2e/api/load_test.py` trên stack tạm; các bước và kết quả ở [`SIZING.md`](SIZING.md) | Không |
+| Tải đồng thời và cấu hình nhỏ nhất | `python3 e2e/api/load_test.py` trên stack tạm; các bước và kết quả ở [`SIZING.md`](../04_operate/SIZING.md) | Không |
 | Kiểm tay | Mục 6 | Không |
 
 Sau khi đổi tài nguyên nên chạy `./mvnw clean verify`: tài nguyên cũ còn trong `target/` làm Flyway thấy hai migration cùng phiên bản.
@@ -181,7 +181,7 @@ Mỗi kiểm in một dòng `PASS` hoặc `FAIL` kèm nhãn, cuối script in `N
 
 ## 5. Trình duyệt
 
-Bài Playwright của bảng điều khiển nằm ở `e2e/web/`; cách chạy, biến cấu hình và nơi có ảnh chụp ở [`e2e/README.md`](../e2e/README.md).
+Bài Playwright của bảng điều khiển nằm ở `e2e/web/`; cách chạy, biến cấu hình và nơi có ảnh chụp ở [`e2e/README.md`](../../e2e/README.md).
 Bài `phone.spec.ts` chạy ở cỡ điện thoại 390 px và kiểm bảng điều khiển cùng hộp việc không rộng hơn màn hình.
 Bài `console-draft.spec.ts` kiểm bảng điều khiển hỏi trước khi bản đang soạn có thay đổi chưa áp dụng bị thay bằng một mẫu: Hủy giữ bản nháp, Thay thế mở mẫu.
 CI chạy bài này ở job `Test in a browser` của workflow `Platform`.
@@ -237,7 +237,7 @@ Mỗi mục nêu điều phải thấy; lệnh và biến cấu hình chi tiết
     Thời gian trung bình ở từng trạng thái: hồ sơ trả lại rồi nộp lại tính mỗi lượt riêng, trạng thái cuối không có dòng, dòng đầu là trạng thái có trung bình lớn nhất và mang nhãn "Chờ lâu nhất"; vai `unit` chỉ thấy số trên hồ sơ của đơn vị mình.
     Vai `own` chỉ nhận số của hồ sơ mình; `report?groupBy=<trường số>` hoặc `metrics=sum(<trường chữ>)` trả 400, vai không có quyền đọc trả 403.
     Hồ sơ đóng sau hạn có dòng `overdue` trước dòng quyết định và tính là muộn (kể cả khi được trả lại rồi duyệt), hồ sơ rút lại sau hạn thì không; `closedOnTime` cộng `closedLate` bằng số hồ sơ đã quyết định và `GET /api/v1/history/verify` báo chuỗi nguyên vẹn.
-    Tên hành động dành riêng (như `overdue`, `created`, `escalated`, xem [`MODEL.md`](MODEL.md)) bị từ chối ở bước kiểm kèm dòng và cột.
+    Tên hành động dành riêng (như `overdue`, `created`, `escalated`, xem [`MODEL.md`](../02_build/MODEL.md)) bị từ chối ở bước kiểm kèm dòng và cột.
 20. **Mẫu in** (`onestop`, Kết quả xử lý hồ sơ chỉ cho hồ sơ Đã duyệt): hồ sơ Chờ xử lý không có nút In; sau khi `OFFICER` duyệt, nút "In: Kết quả xử lý hồ sơ" hiện và trình duyệt lưu `ket-qua-xu-ly-ho-so-<mã>.pdf` có tiêu đề, các trường đã khai báo và chỗ ký.
     Người nộp thấy nút; người không đọc được hồ sơ thì không in được; ở điện thoại nút hiện dạng biểu tượng.
 
@@ -298,7 +298,7 @@ Mỗi mục nêu điều phải thấy; lệnh và biến cấu hình chi tiết
     Tạo một hồ sơ: kênh nhận lần lượt "Việc mới", "Sắp đến hạn xử lý", "Quá hạn xử lý" với đúng mã hồ sơ, mỗi loại một lần, outbox ghi đã giao.
     Tạm dừng Mattermost hơn 5 giây rồi tạo hồ sơ: API vẫn thành công, outbox ghi lỗi, tiếp tục thì outbox tự gửi lại (có thể trùng một tin).
     Địa chỉ hook sai (404) thì outbox ghi lỗi mà hồ sơ vẫn lưu; trả địa chỉ đúng thì thông báo tự được giao.
-32. **Số đo Prometheus** (stack có `onestop` và hồ sơ của `dxos demo`): `/actuator/prometheus` trong container `backend` theo [`docs/MONITORING.md`](MONITORING.md): không mật khẩu hoặc sai thì 401, đúng `METRICS_PASSWORD` thì 200 có dòng `dxos_*`; qua cổng `9080` không trả số đo; `METRICS_PASSWORD` trống thì mọi lần đọc trả 401.
+32. **Số đo Prometheus** (stack có `onestop` và hồ sơ của `dxos demo`): `/actuator/prometheus` trong container `backend` theo [`docs/04_operate/MONITORING.md`](../04_operate/MONITORING.md): không mật khẩu hoặc sai thì 401, đúng `METRICS_PASSWORD` thì 200 có dòng `dxos_*`; qua cổng `9080` không trả số đo; `METRICS_PASSWORD` trống thì mọi lần đọc trả 401.
     `dxos_records{status=...}` cộng lại bằng số hồ sơ ở danh sách, `dxos_records_overdue` bằng số quá hạn ở Thống kê, nộp thêm một hồ sơ thì tăng một sau tối đa `METRICS_REFRESH_MS`.
     Đích webhook sai làm `dxos_outbox_pending` và `dxos_outbox_oldest_age_seconds` tăng, sửa thì về 0; áp dụng tệp mô hình sai làm `dxos_model_applies_total{result="failed"}` tăng một; không có nhãn nào ngoài `model`, `entity`, `status`, `result`.
 33. **Thống kê theo vai:** với vai `unit` và `own`, có và không có bộ lọc, `total` và tổng `byStatus` bằng số dòng của danh sách cùng bộ lọc.
@@ -309,8 +309,8 @@ Mỗi mục nêu điều phải thấy; lệnh và biến cấu hình chi tiết
 
 Kiểm bằng đúng các lệnh và thao tác trong tài liệu.
 
-36. **[`docs/REPORTING.md`](REPORTING.md)** (stack có `onestop` và `equipment`): kết nối bằng `report_ro` thì thấy bảng của `m_onestop` và `m_equipment`; truy vấn nối hai mô hình trả một dòng mỗi người; `UPDATE` bị từ chối với `permission denied for table request` và đọc `engine.outbox` bị từ chối; `ALTER ROLE` đổi mật khẩu thì mật khẩu cũ bị từ chối và áp dụng lại mô hình không đặt lại mật khẩu.
-37. **[`docs/EXTENSIONS.md`](EXTENSIONS.md):**
+36. **[`docs/03_integrate/REPORTING.md`](../03_integrate/REPORTING.md)** (stack có `onestop` và `equipment`): kết nối bằng `report_ro` thì thấy bảng của `m_onestop` và `m_equipment`; truy vấn nối hai mô hình trả một dòng mỗi người; `UPDATE` bị từ chối với `permission denied for table request` và đọc `engine.outbox` bị từ chối; `ALTER ROLE` đổi mật khẩu thì mật khẩu cũ bị từ chối và áp dụng lại mô hình không đặt lại mật khẩu.
+37. **[`docs/03_integrate/EXTENSIONS.md`](../03_integrate/EXTENSIONS.md):**
     - `dxos client add`, lấy token từ tệp secret, tải OpenAPI đúng như lệnh trong tài liệu; mô hình khác và API quản trị trả 403; hai lần tạo cùng `Idempotency-Key` và nội dung trả cùng `id`, khác nội dung trả 409.
     - `deploy/apisix/local.yaml` với upstream và route mẫu: `docker compose run --rm --no-deps apisix-config --check` đạt với mẫu, và từ chối route thiếu token check, trùng id hoặc đường dẫn lõi, plugin hay schema sai, tham chiếu thiếu.
     - Nạp bằng cùng lệnh bỏ `--check`: gateway nhận cấu hình mới khi sửa hoặc bỏ local, cấu hình lỗi giữ nguyên tệp đầu ra; sau khi nạp, không token hoặc token sai trả 401 và token đúng tới được dịch vụ với nguyên đường dẫn.
@@ -387,7 +387,7 @@ Kiểm bằng đúng các lệnh và thao tác trong tài liệu.
 
 ### Trợ lý
 
-54. Theo [`assistant/README.md`](../assistant/README.md), chạy stack ở chế độ full, áp dụng một mẫu có nhiệm vụ phân loại, rồi liên kết tài khoản cán bộ.
+54. Theo [`assistant/README.md`](../../assistant/README.md), chạy stack ở chế độ full, áp dụng một mẫu có nhiệm vụ phân loại, rồi liên kết tài khoản cán bộ.
     Bấm "Rà loại hồ sơ" ở Hộp việc (nút chỉ có khi có hồ sơ đang chờ) và kiểm hồ sơ cần rà lên đầu, có màu nổi bật.
     Kiểm mỗi hồ sơ cần rà có độ tự tin theo phần trăm, và tài khoản chưa liên kết bấm rà thì được nhắc liên kết.
     Bấm "Cần rà" để mở hồ sơ, xem "Căn cứ trong hồ sơ" và xác nhận lưu đề xuất.
@@ -421,6 +421,6 @@ grep -rIlw -i -E 'farm|lab|farmer|DXOS_APP|dx-host|app-farm|app-lab|dx-core-api'
 | Keycloak không có vai `keycloak_app` | Thư mục dữ liệu Postgres đã có từ trước; dựng lại bằng `./reset.sh` để `deploy/postgres/init` chạy |
 | `check_api.py` lỗi ở bước đầu | Cơ sở dữ liệu đã có mô hình; dựng lại stack rỗng |
 | Gateway trả 429 giữa chừng khi chạy nhiều script | Giới hạn tốc độ của gateway; chờ một phút hoặc chạy cách nhau |
-| Áp dụng mô hình trả 502 `ERR_ACCOUNT_SERVICE_DENIED` | Tài khoản dịch vụ `dxos-backend-admin` thiếu quyền hoặc scope `kc-admin-api`; xem [`sso/README.md`](../sso/README.md) |
+| Áp dụng mô hình trả 502 `ERR_ACCOUNT_SERVICE_DENIED` | Tài khoản dịch vụ `dxos-backend-admin` thiếu quyền hoặc scope `kc-admin-api`; xem [`sso/README.md`](../../sso/README.md) |
 | Kết quả không khớp mã vừa sửa | Image `dxos-backend:local` cũ hơn mã; chạy `docker compose build` rồi tạo lại service |
 | Cổng 9080 hoặc 5432 bị chương trình ngoài stack chiếm (`dxos doctor` báo `FAIL`) | Đổi `APISIX_HOST_PORT`, `POSTGRES_HOST_PORT` trong `deploy/.env` hoặc dừng chương trình đó; cổng do container của stack giữ thì không phải lỗi |

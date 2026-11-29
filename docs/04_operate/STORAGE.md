@@ -1,7 +1,7 @@
 # Lưu tệp (SeaweedFS)
 
 Kho object tương thích S3 giữ tệp đính kèm của hồ sơ; phía Backend là `core.storage` (`StorageService`).
-Service `seaweedfs` khai báo trong [`deploy/docker-compose.yml`](../deploy/docker-compose.yml), dùng image `chrislusf/seaweedfs` ghim theo tag và digest.
+Service `seaweedfs` khai báo trong [`deploy/docker-compose.yml`](../../deploy/docker-compose.yml), dùng image `chrislusf/seaweedfs` ghim theo tag và digest.
 
 ## Cách hoạt động
 
@@ -10,7 +10,7 @@ Service `seaweedfs` khai báo trong [`deploy/docker-compose.yml`](../deploy/dock
 - Log của `seaweedfs` chỉ gồm cảnh báo và lỗi (`-v=-1` trong compose); đổi thành `-v=0` để xem log thông tin.
 - Bucket `S3_BUCKET` (mặc định `dxos-uploads`) riêng tư, Backend tự tạo lúc khởi động.
 - Khóa object là `<uuid>.<đuôi tệp>`, metadata `uploaded-by` (`sub` của người tải lên) và `source`.
-- Backend quét mã độc tệp bằng ClamAV (`STORAGE_SCAN_HOST`, xem [`docs/OPERATIONS.md`](OPERATIONS.md)) trước khi xử lý; tệp nhiễm bị từ chối và không chạm kho.
+- Backend quét mã độc tệp bằng ClamAV (`STORAGE_SCAN_HOST`, xem [`docs/04_operate/OPERATIONS.md`](OPERATIONS.md)) trước khi xử lý; tệp nhiễm bị từ chối và không chạm kho.
 - Backend kiểm tên và loại tệp (`engine.files.allowed-extensions`) rồi mới lưu, và từ chối tệp có chữ ký RAR vì ClamAV của dự án không mở được RAR; client không ghi thẳng vào kho.
 - Tệp lớn hơn `spring.servlet.multipart.max-file-size` (mặc định 10 MB) bị từ chối với `413` và `ERR_PAYLOAD_TOO_LARGE`; ứng dụng web kiểm dung lượng trước khi gửi.
 - Client nhận link tải có hạn (mặc định 15 phút, `storage.presign-ttl`), ký theo địa chỉ client dùng gọi API nên tải được qua mọi địa chỉ của gateway.
@@ -27,7 +27,7 @@ Service `seaweedfs` khai báo trong [`deploy/docker-compose.yml`](../deploy/dock
 | `GATEWAY_PUBLIC_URL` | Địa chỉ gateway mà trình duyệt truy cập, dùng ký link khi không có request |
 
 Dữ liệu ở `deploy/data/seaweedfs` (bind mount), mất khi chạy `deploy/reset.sh`.
-`deploy/backup.sh` sao lưu thư mục này cùng cơ sở dữ liệu, xem [`docs/OPERATIONS.md`](OPERATIONS.md).
+`deploy/backup.sh` sao lưu thư mục này cùng cơ sở dữ liệu, xem [`docs/04_operate/OPERATIONS.md`](OPERATIONS.md).
 
 ## Giới hạn
 

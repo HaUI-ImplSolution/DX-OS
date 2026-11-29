@@ -5,7 +5,7 @@ Ví dụ, khi nội dung nói «xin xem lại bài thi môn CSDL», trợ lý c�
 Cán bộ xem đề xuất rồi quyết định xác nhận hoặc tiếp tục xử lý thủ công.
 
 AI cũng giúp quản trị viên soạn tệp mô hình, qua ô hội thoại của bảng điều khiển với dịch vụ AI do người triển khai cấu hình, hoặc qua Agent của quản trị viên.
-Phần này là tùy chọn, AI chỉ lưu bản nháp và người xem lại rồi tự áp dụng; xem [Dịch vụ soạn mô hình](../authoring/README.md).
+Phần này là tùy chọn, AI chỉ lưu bản nháp và người xem lại rồi tự áp dụng; xem [Dịch vụ soạn mô hình](../../authoring/README.md).
 Các mục dưới đây nói về trợ lý trên hồ sơ.
 
 ## Vì sao dùng bộ phân loại
@@ -14,24 +14,24 @@ Bài toán có tập nhãn hữu hạn do tệp mô hình nghiệp vụ khai bá
 DX-OS dùng hồi quy logistic đa lớp trên cụm ký tự và từ để chọn một nhãn hoặc từ chối, chạy trực tiếp trên CPU trong dịch vụ trợ lý.
 Ba tệp trọng số đi kèm image cộng lại khoảng 865 kB, chạy với Node.js và không cần API đám mây, GPU hay máy chủ mô hình riêng.
 Cùng một cơ chế dùng cho nhiều nghiệp vụ qua `ai.tasks`; mỗi nghiệp vụ mới cần tập nhãn, dữ liệu và trọng số phù hợp.
-[Xem quyết định kiến trúc QĐ-9](../ARCHITECTURE.md) · [Thêm bộ phân loại cho nghiệp vụ mới](../tools/classifier/README.md#thêm-bộ-phân-loại-cho-nghiệp-vụ-mới).
+[Xem quyết định kiến trúc QĐ-9](../../ARCHITECTURE.md) · [Thêm bộ phân loại cho nghiệp vụ mới](../../tools/classifier/README.md#thêm-bộ-phân-loại-cho-nghiệp-vụ-mới).
 
 ## Luồng xử lý và an toàn
 
 1. **Khai báo.** Tệp mô hình chọn trường văn bản làm đầu vào và một trường lựa chọn đơn trị làm đầu ra.
    Bộ kiểm khai báo chặn trường đầu ra dùng để cấp nhóm quyền.
-   [Đặc tả mô hình](./MODEL.md#nhiệm-vụ-trợ-lý-nghiệp-vụ) · [Bộ kiểm khai báo](../backend/dx-model/src/main/java/HaUI/ImplSolution/dxos/model/ModelParser.java)
+   [Đặc tả mô hình](./MODEL.md#nhiệm-vụ-trợ-lý-nghiệp-vụ) · [Bộ kiểm khai báo](../../backend/dx-model/src/main/java/HaUI/ImplSolution/dxos/model/ModelParser.java)
 2. **Rà soát.** Trợ lý đọc hồ sơ bằng phiên Core của người dùng và bỏ các đoạn khớp bộ lọc câu lệnh.
    Đề xuất chỉ xuất hiện khi nhãn đạt ngưỡng và có cụm từ làm căn cứ.
-   [Mã bộ lọc](../assistant/src/classifier/features.ts) · [Mã bộ phân loại](../assistant/src/classifier/index.ts)
+   [Mã bộ lọc](../../assistant/src/classifier/features.ts) · [Mã bộ phân loại](../../assistant/src/classifier/index.ts)
 3. **Xác nhận.** Người dùng duyệt giá trị đề xuất.
    Trợ lý kiểm lại quyền, trạng thái và phiên bản hồ sơ trước khi ghi qua API Core.
-   [Mã kiểm và ghi đề xuất](../assistant/src/tools/fields.ts) · [Luồng rà](../assistant/README.md#rà-loại-hồ-sơ-ở-hộp-việc) · [API trợ lý](./API.md)
+   [Mã kiểm và ghi đề xuất](../../assistant/src/tools/fields.ts) · [Luồng rà](../../assistant/README.md#rà-loại-hồ-sơ-ở-hộp-việc) · [API trợ lý](../03_integrate/API.md)
 
 Trợ lý chạy trong mạng nội bộ, không có đường ra Internet.
 Trong bản cài full, có thể dừng `assistant-control` và tiếp tục nhập, sửa và xử lý hồ sơ trên giao diện chuẩn.
 Để chỉ chạy Tầng 1, dùng `dxos start --core`; chế độ này phục vụ API lõi.
-[Cấu hình trợ lý](../assistant/README.md#chạy-cấu-hình-và-tắt) · [Chế độ chỉ lõi](./OPERATIONS.md#chế-độ-chỉ-lõi).
+[Cấu hình trợ lý](../../assistant/README.md#chạy-cấu-hình-và-tắt) · [Chế độ chỉ lõi](../04_operate/OPERATIONS.md#chế-độ-chỉ-lõi).
 
 ## Dữ liệu và giấy phép
 
@@ -43,7 +43,7 @@ Trong bản cài full, có thể dừng `assistant-control` và tiếp tục nh�
   MASSIVE vi-VN 1.0 theo CC BY 4.0 và có ghi công nguồn.
   Điều khoản Anthropic cấm dùng phần do Claude soạn để huấn luyện chatbot đa dụng hoặc mô hình sinh văn bản, nên bên thứ ba tải bộ dữ liệu công khai về dùng như vậy là rủi ro đội không kiểm soát được; xem thẻ dữ liệu.
 
-[Thẻ dữ liệu](../tools/classifier/data/DATA_CARD.md) · [Bộ dữ liệu trên Kaggle](https://www.kaggle.com/datasets/hittungtran/dx-os-vietnamese-record-classification-data) · [Danh mục giấy phép và SHA-256 của trọng số](../DEPENDENCIES.txt) · [Vấn đề đang theo dõi](./dynamic-core/BACKLOG.md#3-việc-cần-xử-lý).
+[Thẻ dữ liệu](../../tools/classifier/data/DATA_CARD.md) · [Bộ dữ liệu trên Kaggle](https://www.kaggle.com/datasets/hittungtran/dx-os-vietnamese-record-classification-data) · [Danh mục giấy phép và SHA-256 của trọng số](../../DEPENDENCIES.txt) · [Vấn đề đang theo dõi](../dynamic-core/BACKLOG.md#3-việc-cần-xử-lý).
 
 ## Kết quả nghiệm thu
 
@@ -65,7 +65,7 @@ Các phép đo dùng ca viết cho dự án; hiệu quả trên hồ sơ thực 
 
 Trên ba bộ đi kèm, độ trễ p95 của một câu là 0,866–1,276 ms, của lô 25 câu là 16,137–66,056 ms và RAM đỉnh của tiến trình đo là 22,4–22,5 MiB.
 Phép đo chạy ngoại tuyến, chỉ đo bộ phân loại Python; độ trễ API và tài nguyên toàn dịch vụ cần đo trên hệ thống triển khai.
-[Thẻ mô hình và bảng đo đầy đủ](../tools/classifier/MODEL_CARD.md).
+[Thẻ mô hình và bảng đo đầy đủ](../../tools/classifier/MODEL_CARD.md).
 
 ## Đo lại
 
@@ -80,4 +80,4 @@ done
 
 Báo cáo in độ đúng, độ phủ, số từ chối, ma trận nhầm lẫn, số đo theo kiểu câu, so sánh ở cùng độ phủ và độ trễ.
 Thêm `--check` vào lệnh để thoát với mã 1 khi nhiệm vụ chưa đạt điều kiện phát hành ở mục trên; workflow `Assistant` chạy lệnh này cho `onestop`, `itaccess`, `support` và `clinic`, không gồm `retail` vì chưa đạt.
-[Xem cách huấn luyện, đo tập dev và đo dữ liệu tự chuẩn bị](../tools/classifier/README.md).
+[Xem cách huấn luyện, đo tập dev và đo dữ liệu tự chuẩn bị](../../tools/classifier/README.md).

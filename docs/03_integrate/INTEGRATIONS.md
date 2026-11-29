@@ -1,7 +1,7 @@
-# Tích hợp với hệ thống ngoài
+# DX-OS báo ra hệ thống ngoài
 
 Tài liệu cho người nối hệ thống ngoài với DX-OS: webhook sự kiện, API kéo sự kiện, lịch sử chống sửa và hồ dữ liệu.
-Cài đặt và các lệnh `dxos` ở [`OPERATIONS.md`](./OPERATIONS.md); log và audit ở [`MONITORING.md`](./MONITORING.md).
+Cài đặt và các lệnh `dxos` ở [`OPERATIONS.md`](../04_operate/OPERATIONS.md); log và audit ở [`MONITORING.md`](../04_operate/MONITORING.md).
 Kết nối công cụ báo cáo trực tiếp tới dữ liệu nghiệp vụ bằng vai chỉ đọc ở [`REPORTING.md`](./REPORTING.md).
 
 ## Webhook sự kiện
@@ -139,7 +139,7 @@ Chuỗi phát hiện việc sửa phần bất biến, xóa hay chèn một dòn
 Tên người thực hiện và nội dung tự do của sự kiện phiên bản 2 nằm ngoài cam kết toàn vẹn: `dxos history verify` không phát hiện việc sửa chúng.
 Mã người thực hiện vẫn nằm trong hash.
 Người sửa lại cả chuỗi và cả đối tượng điểm neo trên máy chủ thì không phát hiện được, trừ khi so với hash mà bên nhận webhook đã giữ.
-[`examples/history-witness/witness.py`](../examples/history-witness/witness.py) làm việc so đó: `save` ghi cặp `eventId` và `hash` vào một tệp ở nơi người sửa máy chủ không với tới, `compare` báo dòng nào đã đổi hash hoặc không còn.
+[`examples/history-witness/witness.py`](../../examples/history-witness/witness.py) làm việc so đó: `save` ghi cặp `eventId` và `hash` vào một tệp ở nơi người sửa máy chủ không với tới, `compare` báo dòng nào đã đổi hash hoặc không còn.
 
 ## Hồ dữ liệu
 
@@ -168,7 +168,7 @@ Không đọc được kho (khóa sai, SeaweedFS không chạy) thì lệnh báo
 Lệnh kiểm số dòng và SHA-256 của tệp với manifest trước khi chạy câu SQL; không có `--file`, có ký tự đại diện hoặc tệp không có trong manifest thì lệnh thoát với mã 1.
 Lệnh hỗ trợ tham số ràng buộc bằng `--param`, tắt truy cập đường dẫn ngoài trước khi chạy câu SQL và không cần cấp quyền cơ sở dữ liệu cho công cụ báo cáo.
 Lệnh chạy trên máy cài đặt bằng khóa kho đối tượng trong `.env`, nên chỉ người có quyền vận hành thư mục triển khai mới dùng được.
-Ví dụ và cú pháp tham số nằm trong [`OPERATIONS.md`](./OPERATIONS.md#lưu-trữ-hồ-sơ-đã-đóng).
+Ví dụ và cú pháp tham số nằm trong [`OPERATIONS.md`](../04_operate/OPERATIONS.md#lưu-trữ-hồ-sơ-đã-đóng).
 
 ### Theo lịch
 
@@ -235,7 +235,7 @@ Ví dụ, bản tin `{"metric": "Nhiệt độ (°C)", "reading": 91.5, "observa
 
 ### Thử
 
-`python3 examples/itot-simulator/simulator.py run --transport mqtt` publish số đo của thiết bị giả lập; cách chạy cả đường đi ở [`examples/itot-simulator/README.md`](../examples/itot-simulator/README.md).
+`python3 examples/itot-simulator/simulator.py run --transport mqtt` publish số đo của thiết bị giả lập; cách chạy cả đường đi ở [`examples/itot-simulator/README.md`](../../examples/itot-simulator/README.md).
 Gửi tay một bản tin:
 
 ```
@@ -248,4 +248,4 @@ docker compose exec mosquitto sh -c 'mosquitto_pub -h 127.0.0.1 -u "$MQTT_USER" 
 - Cầu nối chỉ tạo hồ sơ; việc xác nhận hay mở lại một sự cố là việc của người xử lý hoặc của hệ thống giám sát qua API.
 - Điều kiện `when` so một trường của payload với một giá trị; công thức phức tạp hơn nằm ở thiết bị hoặc ở hệ thống giám sát.
 - Lõi không giữ trạng thái thời gian thực của thiết bị, nên cầu nối không tạo bản sao số.
-- Giấy phép các thành phần của hai image (Mosquitto, Python) và thành phần đi kèm ở ghi chú về cầu nối MQTT của [`DEPENDENCIES.txt`](../DEPENDENCIES.txt).
+- Giấy phép các thành phần của hai image (Mosquitto, Python) và thành phần đi kèm ở ghi chú về cầu nối MQTT của [`DEPENDENCIES.txt`](../../DEPENDENCIES.txt).

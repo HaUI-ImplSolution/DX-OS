@@ -1,4 +1,4 @@
-# Phát triển tại các điểm mở rộng
+# Viết phần mở rộng: ứng dụng của bạn nối vào DX-OS
 
 DX-OS giữ nghiệp vụ phổ biến trong tệp mô hình và để logic đặc thù ở ngoài lõi.
 Tài liệu này hướng dẫn nối dịch vụ, bên nhận sự kiện và giao diện riêng vào hệ thống đang chạy mà không đưa tên loại hồ sơ, vai hay luồng của một lĩnh vực vào mã lõi.
@@ -16,7 +16,7 @@ Nó không có nghĩa một mô hình có thể đổi trường mà mã tích h
 | Giao diện ngoài chạy ở origin riêng | Ổn định | Đăng ký public client bằng `dxos client browser add`; redirect và CORS dùng danh sách chính xác, không nhận wildcard |
 | Trang hoặc thành phần form trong web Tầng 2 | Tùy biến source | Phải sửa và dựng lại image frontend; chưa có registry plugin hay kiểm tra tương thích |
 | Route riêng dưới gateway DX-OS | Ổn định | `deploy/apisix/local.yaml` của bản cài được kiểm và ghép với cấu hình lõi; giữ nguyên khi nâng cấp |
-| Quy trình riêng | Ổn định bằng khai báo | Khai báo `states` và `actions` trong tệp mô hình, không viết plugin; xem [`MODEL.md`](./MODEL.md#tự-khai-báo-hoặc-mở-rộng-quy-trình) |
+| Quy trình riêng | Ổn định bằng khai báo | Khai báo `states` và `actions` trong tệp mô hình, không viết plugin; xem [`MODEL.md`](../02_build/MODEL.md#tự-khai-báo-hoặc-mở-rộng-quy-trình) |
 
 Ưu tiên tệp mô hình và API chung trước khi viết mã.
 Một dịch vụ chỉ gọi API DX-OS không cần thêm route vào APISIX của DX-OS.
@@ -51,7 +51,7 @@ Mỗi client giữ đúng một vai của một mô hình.
 API của mô hình khác, API quản trị và API người dùng trả `403`.
 Đổi sang vai khác của cùng mô hình bằng `dxos client role <tên> --role <vai>` hoặc nút **Đổi vai** ở trang **Ứng dụng ngoài**; client id và secret giữ nguyên, còn token đã cấp giữ vai cũ đến khi hết hạn.
 Đổi sang mô hình khác thì xóa client rồi đăng ký lại; hồ sơ client đã tạo vẫn còn.
-Một bản cài dùng chung cho nhiều hệ thống tích hợp thì gom client và mô hình của từng hệ thống thành một dự án, bằng `--project` khi đăng ký hoặc ở trang **Dự án**; xem [phần Dự án của `OPERATIONS.md`](OPERATIONS.md#dự-án).
+Một bản cài dùng chung cho nhiều hệ thống tích hợp thì gom client và mô hình của từng hệ thống thành một dự án, bằng `--project` khi đăng ký hoặc ở trang **Dự án**; xem [phần Dự án của `OPERATIONS.md`](../04_operate/OPERATIONS.md#dự-án).
 
 ### 2. Lấy token và OpenAPI của mô hình
 
@@ -133,7 +133,7 @@ Invoke-RestMethod -Headers @{ Authorization = "Bearer $token" } `
 Khi tạo hồ sơ hoặc gọi hành động, sinh một khóa ổn định cho chính yêu cầu nghiệp vụ và gửi ở header `Idempotency-Key`.
 Gửi lại cùng khóa và cùng nội dung nhận lại kết quả đầu; dùng cùng khóa cho nội dung khác trả `409`.
 Khi sửa hồ sơ, gửi `version` đã đọc và xử lý `ERR_CONCURRENT_MODIFICATION` thay vì ghi đè.
-Có sẵn một tệp CSV cần nạp thì dùng `dxos import` ([`OPERATIONS.md`](./OPERATIONS.md#nhập-hồ-sơ-từ-tệp-csv)) thay vì tự viết script.
+Có sẵn một tệp CSV cần nạp thì dùng `dxos import` ([`OPERATIONS.md`](../04_operate/OPERATIONS.md#nhập-hồ-sơ-từ-tệp-csv)) thay vì tự viết script.
 
 Không ghi trực tiếp PostgreSQL và không đổi cột `status` qua API dữ liệu.
 Mọi chuyển trạng thái đi qua `/actions/{action}` để các quy tắc, Flowable, lịch sử và sự kiện cùng được áp dụng.
@@ -160,7 +160,7 @@ Kiểm ít nhất các tình huống sau:
 - Mô phỏng token hết hạn, `429`, timeout và `409` mà không retry vô hạn.
 - Đổi tên hoặc bỏ trường trong bản mô hình thử và để kiểm thử hợp đồng chỉ ra chỗ tích hợp phải đổi.
 
-[`examples/itot-simulator`](../examples/itot-simulator/README.md) minh họa dịch vụ ngoài lấy token máy, tạo hồ sơ, thực hiện hành động và chống gửi trùng; nó chỉ cần Python 3.9 trở lên nên chạy được cả trên Windows.
+[`examples/itot-simulator`](../../examples/itot-simulator/README.md) minh họa dịch vụ ngoài lấy token máy, tạo hồ sơ, thực hiện hành động và chống gửi trùng; nó chỉ cần Python 3.9 trở lên nên chạy được cả trên Windows.
 Với `--transport mqtt` nó publish số đo lên broker của [cầu nối MQTT](./INTEGRATIONS.md#cầu-nối-mqtt-tùy-chọn), như một thiết bị thật.
 Lệnh `setup` của ví dụ tự gọi Keycloak để ví dụ chạy độc lập; bản triển khai thật dùng `dxos client add` để client xuất hiện trong quản trị và danh mục dữ liệu.
 
@@ -200,7 +200,7 @@ Tệp mô hình chọn đích bằng khóa ở đầu tệp:
 webhook: extension_worker
 ```
 
-Chi tiết nạp lại cấu hình, retry, thứ tự và payload nằm ở [`docs/INTEGRATIONS.md`](INTEGRATIONS.md#webhook-sự-kiện).
+Chi tiết nạp lại cấu hình, retry, thứ tự và payload nằm ở [`docs/03_integrate/INTEGRATIONS.md`](INTEGRATIONS.md#webhook-sự-kiện).
 
 ### 2. Xử lý an toàn
 
@@ -232,7 +232,7 @@ Feed này yêu cầu `ADMIN`; client tạo bằng `dxos client add` không đư�
 Thay đổi của quản trị đọc bù bằng `GET /api/v1/events/admin` với cùng quy ước `after`, `size`, `next` và `more`.
 Giữ cursor chỉ sau khi toàn bộ trang đã được lưu thành công.
 
-[`examples/history-witness`](../examples/history-witness/README.md) minh họa đọc hết các trang, giữ `eventId` cùng `hash` ở ngoài máy chủ và so lại về sau.
+[`examples/history-witness`](../../examples/history-witness/README.md) minh họa đọc hết các trang, giữ `eventId` cùng `hash` ở ngoài máy chủ và so lại về sau.
 
 ### 4. Đóng gói và nâng cấp
 
@@ -317,7 +317,7 @@ Không tải JavaScript tùy ý từ mô hình hoặc từ một URL do người
 Dịch vụ chỉ gọi DX-OS không cần route này.
 Chỉ thêm route khi người dùng hoặc hệ thống khác phải gọi dịch vụ mở rộng qua cùng cổng vào.
 
-Tạo `deploy/apisix/local.yaml` trong bản cài từ [`local.example.yaml`](../deploy/apisix/local.example.yaml); file này chỉ chứa phần bổ sung, còn `common.yaml` do lõi quản lý.
+Tạo `deploy/apisix/local.yaml` trong bản cài từ [`local.example.yaml`](../../deploy/apisix/local.example.yaml); file này chỉ chứa phần bổ sung, còn `common.yaml` do lõi quản lý.
 Ví dụ sau giả định container `extension-worker` cùng mạng Docker với APISIX:
 
 ```yaml

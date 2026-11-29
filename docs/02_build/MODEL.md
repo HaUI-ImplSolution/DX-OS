@@ -3,12 +3,12 @@
 Một tệp YAML khai báo loại hồ sơ, trường, vai, quyền và quy trình của một nghiệp vụ.
 Mỗi loại hồ sơ, còn gọi là thực thể, nằm dưới khóa `entities`.
 Lõi dựng bảng dữ liệu, vai Keycloak, API và giao diện từ tệp này, nên đổi nghiệp vụ là đổi tệp, không đổi mã.
-Quản trị viên cũng có thể để AI soạn tệp thành bản nháp rồi xem lại và áp dụng, xem [`authoring/README.md`](../authoring/README.md) và mục "Kết nối Agent soạn mô hình" của [`OPERATIONS.md`](./OPERATIONS.md#kết-nối-agent-soạn-mô-hình).
-Đặc tả hiện hành cho trình soạn thảo ở [`model-v1.schema.json`](../backend/dx-model/src/main/resources/schema/model-v1.schema.json), và tệp sai mẫu dùng cho kiểm tự động ở [`e2e/fixtures/invalid-models/`](../e2e/fixtures/invalid-models).
+Quản trị viên cũng có thể để AI soạn tệp thành bản nháp rồi xem lại và áp dụng, xem [`authoring/README.md`](../../authoring/README.md) và mục "Kết nối Agent soạn mô hình" của [`OPERATIONS.md`](../04_operate/OPERATIONS.md#kết-nối-agent-soạn-mô-hình).
+Đặc tả hiện hành cho trình soạn thảo ở [`model-v1.schema.json`](../../backend/dx-model/src/main/resources/schema/model-v1.schema.json), và tệp sai mẫu dùng cho kiểm tự động ở [`e2e/fixtures/invalid-models/`](../../e2e/fixtures/invalid-models).
 
 ## Ví dụ
 
-Rút gọn từ [`equipment.yaml`](../backend/dx-engine/src/main/resources/templates/equipment.yaml):
+Rút gọn từ [`equipment.yaml`](../../backend/dx-engine/src/main/resources/templates/equipment.yaml):
 
 ```yaml
 format: 1
@@ -31,7 +31,7 @@ entities:
     process: {family: approval, handler: KEEPER}
 ```
 
-Các mẫu dùng được nằm ở [`templates/`](../backend/dx-engine/src/main/resources/templates) và hiện ở trang Mẫu có sẵn của bảng điều khiển.
+Các mẫu dùng được nằm ở [`templates/`](../../backend/dx-engine/src/main/resources/templates) và hiện ở trang Mẫu có sẵn của bảng điều khiển.
 
 ## Nâng định dạng
 
@@ -84,7 +84,7 @@ Mỗi lỗi in một dòng `tệp:dòng:cột: nội dung`, hoặc `tệp: nội
 Mã thoát là 0 khi mọi tệp hợp lệ, 1 khi có lỗi và 2 khi không đọc được tệp.
 Trên bản cài, lệnh chạy trong image backend đã cài, không mở mạng và không đổi tệp nào.
 Trên máy không có DX-OS, tải `dxos-lint.jar` ở trang Release và chạy `java -jar dxos-lint.jar <tệp>...` với Java 21; đặt `DXOS_LINT_JAR` thì `dxos lint` dùng tệp này thay cho image.
-Ví dụ workflow CI cho kho mô hình ở [`examples/model-repo`](../examples/model-repo).
+Ví dụ workflow CI cho kho mô hình ở [`examples/model-repo`](../../examples/model-repo).
 
 Một khóa viết hai lần trong cùng một khối bị từ chối, kèm dòng và cột của lần viết thứ hai (`key BORROWER is written twice`), để một dòng quyền hay một trường không biến mất lặng lẽ.
 Mô hình đã lưu từ trước có khóa trùng vẫn chạy, khóa sau được dùng, và hiện cảnh báo trên trang Mô hình; sửa tệp rồi áp dụng lại để hết cảnh báo.
@@ -92,7 +92,7 @@ Mô hình đã lưu từ trước có khóa trùng vẫn chạy, khóa sau đư�
 Lint chỉ kiểm tệp, nên `dxos plan` còn so tệp với mô hình đang chạy, đích webhook và dữ liệu hiện có.
 Kết quả lint hợp lệ không có nghĩa là `apply` thành công; kết quả lint có lỗi thì `plan` cũng từ chối đúng những lỗi đó.
 
-`dxos conformance <mô hình>` chạy trên hệ thống đang chạy và kiểm các rào chắn của lõi cho mô hình đã áp dụng; cách chạy và điều kiện ở [`docs/OPERATIONS.md`](OPERATIONS.md#kiểm-tệp-mô-hình-và-rào-chắn-của-lõi).
+`dxos conformance <mô hình>` chạy trên hệ thống đang chạy và kiểm các rào chắn của lõi cho mô hình đã áp dụng; cách chạy và điều kiện ở [`docs/04_operate/OPERATIONS.md`](../04_operate/OPERATIONS.md#kiểm-tệp-mô-hình-và-rào-chắn-của-lõi).
 
 ## Trường và đơn vị
 
@@ -110,7 +110,7 @@ Kết quả lint hợp lệ không có nghĩa là `apply` thành công; kết qu
 - Đơn vị khai báo ở `units`, mỗi đơn vị là một nhóm Keycloak; trường kiểu `unit` cho biết hồ sơ thuộc đơn vị nào.
   Đơn vị dùng chung cho cả hệ thống: hai mô hình khai cùng tên đơn vị thì dùng chung một nhóm và giữ nhãn của mô hình khai trước; kế hoạch ghi "Dùng chung đơn vị" và "Giữ nhãn đơn vị đã có" thay cho "Thêm đơn vị".
   Đơn vị chỉ giới hạn dòng mà một vai thấy, không cấp quyền vào mô hình: người dùng vẫn cần vai của chính mô hình đó.
-  Ví dụ đầy đủ ở [`onestop.yaml`](../backend/dx-engine/src/main/resources/templates/onestop.yaml).
+  Ví dụ đầy đủ ở [`onestop.yaml`](../../backend/dx-engine/src/main/resources/templates/onestop.yaml).
 
 ## Mã hồ sơ đọc được
 
@@ -186,7 +186,7 @@ ui:
 - Cột mà người dùng chọn bằng nút Cột được giữ trong trình duyệt và đè lên cột mặc định của `ui`.
 - Đổi `ui` là thay đổi `SAFE`, không đụng dữ liệu, và áp dụng được cả khi loại hồ sơ còn hồ sơ đang xử lý.
 
-Ví dụ đầy đủ ở [`asset_register.yaml`](../backend/dx-engine/src/main/resources/templates/asset_register.yaml).
+Ví dụ đầy đủ ở [`asset_register.yaml`](../../backend/dx-engine/src/main/resources/templates/asset_register.yaml).
 
 ## Quyền theo vai
 
@@ -251,7 +251,7 @@ Một lần đổi vừa tăng vừa giảm, như `own` sang `read`, hoặc khô
   Tên đích khai trong `deploy/webhooks/targets.yml` như đích của `webhook`; tên chưa có trong tệp thì mô hình bị từ chối.
   Dịch vụ được hỏi sau khi mọi quy tắc của quy trình đã đạt và trước khi trạng thái đổi.
   Hành động bị từ chối trả 403 `ERR_ACTION_NOT_ALLOWED` với `data.reason` là `CHECK_DENIED` và `data.code` là mã dịch vụ trả về.
-  Dịch vụ không trả lời hoặc trả lời sai thì cách xử lý do `on_error` của đích quyết định, cách khai và giao thức ở [`docs/INTEGRATIONS.md`](INTEGRATIONS.md#kiểm-tra-trước-khi-chuyển-trạng-thái).
+  Dịch vụ không trả lời hoặc trả lời sai thì cách xử lý do `on_error` của đích quyết định, cách khai và giao thức ở [`docs/03_integrate/INTEGRATIONS.md`](../03_integrate/INTEGRATIONS.md#kiểm-tra-trước-khi-chuyển-trạng-thái).
   Hành động tự đóng của `auto_close` không hỏi dịch vụ.
 - Khi có `family`, mục khai báo ghi đè từng khóa của mẫu quy trình; viết `null` để bỏ một trạng thái hoặc hành động của mẫu.
 - `withdraw` và trạng thái `withdrawn` là tên dành riêng: khai `withdraw: {from: [...]}` thì nền tảng tự thêm trạng thái `withdrawn`, và hành động này luôn do người nộp thực hiện.
@@ -259,7 +259,7 @@ Một lần đổi vừa tăng vừa giảm, như `own` sang `read`, hoặc khô
 - Mỗi trạng thái không phải cuối phải có hành động đi ra, và ít nhất một hành động đi ra không có `when`, để hồ sơ luôn có lối đi; mọi trạng thái phải tới được từ `initial`, trạng thái cuối không có hành động đi ra, và phải có ít nhất một trạng thái cuối.
 - `auto_close` là thời gian chờ người nộp trước khi hệ thống thay họ làm một hành động.
   Họ `work_item` nhận dạng ngắn `auto_close: 7d` (hành động `confirm`); các trường hợp khác viết `auto_close: {after: 7d, action: <hành động của người nộp>}`.
-  Hành động của `auto_close` không được đặt `needs_note: true`, vì hệ thống không viết ghi chú; tệp vi phạm bị từ chối khi kiểm, còn phiên bản đã lưu vi phạm chạy với `auto_close` bị bỏ và có cảnh báo (xem [`OPERATIONS.md`](OPERATIONS.md#mô-hình-đã-lưu-không-còn-qua-bộ-kiểm)).
+  Hành động của `auto_close` không được đặt `needs_note: true`, vì hệ thống không viết ghi chú; tệp vi phạm bị từ chối khi kiểm, còn phiên bản đã lưu vi phạm chạy với `auto_close` bị bỏ và có cảnh báo (xem [`OPERATIONS.md`](../04_operate/OPERATIONS.md#mô-hình-đã-lưu-không-còn-qua-bộ-kiểm)).
 - Quy trình khác mẫu gốc chạy trên BPMN riêng, sinh từ các trạng thái và hành động khai báo khi áp dụng mô hình.
 - Đổi trạng thái đầu, thêm hoặc bỏ trạng thái, hay đổi `from`, `to`, `by`, `when` của một hành động khi còn hồ sơ chưa ở trạng thái cuối thì kế hoạch bị từ chối.
 - Đổi nhãn, `role`, `require`, các trạng thái của `withdraw` hay danh sách `handler` thì an toàn và có hiệu lực ngay, kể cả với hồ sơ đang mở.
@@ -323,7 +323,7 @@ entities:
 `family: reservation` (có thể mở rộng như trên) kèm `booking: {resource, starts, ends, capacity}`.
 Lượt đặt làm số lượt chạy cùng lúc vượt sức chứa thì bị từ chối, và ứng dụng có chế độ xem lịch.
 Lịch tải mọi lượt người xem được trong khoảng đang xem, từng trang 200 lượt và tối đa 5000 lượt; khoảng nhiều hơn thì lịch báo số lượt đang hiện trên tổng số và dặn chuyển sang khoảng ngắn hơn.
-Ví dụ ở [`room_booking.yaml`](../backend/dx-engine/src/main/resources/templates/room_booking.yaml).
+Ví dụ ở [`room_booking.yaml`](../../backend/dx-engine/src/main/resources/templates/room_booking.yaml).
 
 ### Hành động hoàn tất
 
@@ -332,7 +332,7 @@ Thao tác chạy sau khi giao dịch xong và được thử lại nếu lỗi.
 Thao tác có sẵn là `add_to_group` và `remove_from_group`.
 Nhóm Keycloak phải có sẵn; thiếu thì thông điệp xem được ở trang Hàng đợi sự kiện.
 Trường người dùng hoặc nhóm để trống thì thao tác bị bỏ qua và hồ sơ có thêm dòng lịch sử `completion_skipped` kèm lý do.
-Ví dụ ở [`itaccess.yaml`](../backend/dx-engine/src/main/resources/templates/itaccess.yaml).
+Ví dụ ở [`itaccess.yaml`](../../backend/dx-engine/src/main/resources/templates/itaccess.yaml).
 
 ## Tài liệu in
 
@@ -400,7 +400,7 @@ Tin của dòng `escalated` có thêm `level` (mức, từ 1) và `round` (lần
 - `default` điền giá trị cho trường bắt buộc mới trên bảng đã có dòng; trường nhiều lựa chọn nhận một danh sách.
 - Đổi kiểu của một trường đang có (kể cả từ một lựa chọn sang nhiều lựa chọn) bị từ chối; thêm một trường mới thay vì đổi kiểu.
 - Đổi tên một trường có `min`, `max` hay `pattern` giữ nguyên dữ liệu và đổi tên cả các ràng buộc của nó.
-- Xem trước, áp dụng, quay về và các lệnh liên quan ở [`docs/OPERATIONS.md`](OPERATIONS.md#cài-đặt-và-lệnh-dxos) và [`API.md`](./API.md).
+- Xem trước, áp dụng, quay về và các lệnh liên quan ở [`docs/04_operate/OPERATIONS.md`](../04_operate/OPERATIONS.md#cài-đặt-và-lệnh-dxos) và [`API.md`](../03_integrate/API.md).
 
 ## Nhiệm vụ trợ lý nghiệp vụ
 
@@ -409,7 +409,7 @@ Mỗi nhiệm vụ cần `classifier`, `input_fields` và `output_field`.
 `label` mặc định là tên nhiệm vụ.
 Khóa `classifier` là bắt buộc, khớp `^[a-z][a-z0-9_]{0,39}$` và là tên tệp trọng số mà trợ lý đã nạp.
 Trợ lý có sẵn `onestop`, `support` và `clinic`.
-Nghiệp vụ khác làm theo [hướng dẫn thêm bộ phân loại](../tools/classifier/README.md#thêm-bộ-phân-loại-cho-nghiệp-vụ-mới).
+Nghiệp vụ khác làm theo [hướng dẫn thêm bộ phân loại](../../tools/classifier/README.md#thêm-bộ-phân-loại-cho-nghiệp-vụ-mới).
 `input_fields` chỉ gồm các trường `text`, theo thứ tự dùng khi huấn luyện.
 `output_field` là một trường `choice` đơn trị có tập lựa chọn trùng với tập nhãn nghiệp vụ của bộ phân loại.
 
@@ -429,4 +429,4 @@ Thêm, sửa hoặc bỏ nhiệm vụ hiện trong kế hoạch với loại `CH
 Khi trợ lý đã nạp trọng số cho nhiệm vụ, nút **Rà loại hồ sơ** ở Hộp việc rà tối đa 25 hồ sơ đủ điều kiện trên trang mỗi lượt qua `POST /assistant-api/v1/me/reviews`.
 Hồ sơ có giá trị khác gợi ý được đánh dấu **Cần rà**, kèm giá trị đề xuất và cụm chữ căn cứ.
 Bấm dấu **Cần rà** mở khối trợ lý trên trang chi tiết và tạo đề xuất cho nhiệm vụ tương ứng để người dùng kiểm tra và xác nhận.
-Dịch vụ trợ lý chạy ở chế độ full, xem [`assistant/README.md`](../assistant/README.md).
+Dịch vụ trợ lý chạy ở chế độ full, xem [`assistant/README.md`](../../assistant/README.md).

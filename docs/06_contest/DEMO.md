@@ -2,11 +2,11 @@
 
 Kịch bản trình diễn chung kết của bản `2.2.1`: chuẩn bị máy, các bước làm ở mỗi phần demo, kết quả mong đợi và cách xử lý sự cố.
 Slide nằm ở [`TRINH_BAY.md`](./TRINH_BAY.md); mỗi phần dưới đây ứng với một slide.
-Khung kiểm gốc là tám mục "Thế nào là đạt" ở [`docs/dynamic-core/README.md`](./dynamic-core/README.md#thế-nào-là-đạt), chạy tự động bằng `python3 e2e/api/check_demo.py`.
+Khung kiểm gốc là tám mục "Thế nào là đạt" ở [`docs/dynamic-core/README.md`](../dynamic-core/README.md#thế-nào-là-đạt), chạy tự động bằng `python3 e2e/api/check_demo.py`.
 
 ## Máy trình diễn
 
-Demo chính chạy trên máy trình diễn, không phải bản công khai: ứng dụng bán hàng [`examples/appliance-store`](../examples/appliance-store/README.md) cạnh một bản DX-OS tự cài.
+Demo chính chạy trên máy trình diễn, không phải bản công khai: ứng dụng bán hàng [`examples/appliance-store`](../../examples/appliance-store/README.md) cạnh một bản DX-OS tự cài.
 Bản công khai <https://khuongdev.io.vn/> với mô hình Một cửa sinh viên là phương án dự phòng.
 
 ### Chuẩn bị trước ngày trình diễn
@@ -108,7 +108,7 @@ Cho thấy: ứng dụng bán hàng có sẵn nhận quy trình đổi trả b�
    ```
 5. `docker compose up -d`, tải lại ứng dụng: biểu mẫu Đổi trả xuất hiện.
 
-Số liệu: mã gắn vào ứng dụng ở [`examples/appliance-store`](../examples/appliance-store/README.md); luồng ticket đếm theo số dòng ở [`examples/effort-benchmark`](../examples/effort-benchmark/README.md).
+Số liệu: mã gắn vào ứng dụng ở [`examples/appliance-store`](../../examples/appliance-store/README.md); luồng ticket đếm theo số dòng ở [`examples/effort-benchmark`](../../examples/effort-benchmark/README.md).
 Sự cố: nếu biểu mẫu không xuất hiện, kiểm `.env` có đủ năm biến và thụt lề của hai dòng Compose.
 
 ## Slide 6. Demo: soạn mô hình bằng một câu, rồi nối Agent và ép áp dụng thẳng
@@ -144,13 +144,13 @@ Chưa có: bản đồ tri thức, việc chọn đúng kho, đưa tài liệu v
 ## Slide 9. Nguồn mở và cộng đồng
 
 Keycloak, APISIX, PostgreSQL cùng SeaweedFS, Flowable, dùng nguyên bản không sửa mã thượng nguồn.
-Lý do chọn ở [trang thành phần](https://haui-implsolution.github.io/DX-OS/docs/dependencies); kiến trúc đầy đủ ở [`ARCHITECTURE.md`](../ARCHITECTURE.md).
-Luật Bảo vệ dữ liệu cá nhân: nội dung và nghĩa vụ xem [Vận hành](./OPERATIONS.md#dữ-liệu-cá-nhân-ra-nước-ngoài); nghĩa vụ cụ thể của từng đơn vị cần người am hiểu pháp lý xác nhận.
+Lý do chọn ở [trang thành phần](https://haui-implsolution.github.io/DX-OS/docs/dependencies); kiến trúc đầy đủ ở [`ARCHITECTURE.md`](../../ARCHITECTURE.md).
+Luật Bảo vệ dữ liệu cá nhân: nội dung và nghĩa vụ xem [Vận hành](../04_operate/OPERATIONS.md#dữ-liệu-cá-nhân-ra-nước-ngoài); nghĩa vụ cụ thể của từng đơn vị cần người am hiểu pháp lý xác nhận.
 
 ## Slide 10. Lời kêu gọi
 
 Chưa có người dùng thật; bước tiếp theo là một sandbox nhỏ để thử tính khả thi và nhu cầu với một đơn vị.
-Việc chưa làm ở [Việc tồn đọng](./dynamic-core/BACKLOG.md).
+Việc chưa làm ở [Việc tồn đọng](../dynamic-core/BACKLOG.md).
 
 ## Slide 11. Dự phòng: bốn nguyên lý của đề, phép thử lan can
 
@@ -160,7 +160,7 @@ Bảng dưới đây chứng minh từng nguyên lý bằng vài lệnh trên b�
 | Nguyên lý | Làm gì | Kết quả mong đợi | Nói thẳng |
 |---|---|---|---|
 | (i) Tách theo vòng đời dữ liệu | `dxos archive onestop --store`, rồi `dxos archive list` và `dxos archive check --store onestop/<lần chạy>`; đọc một tệp bằng `dxos archive query onestop/<lần chạy> --file <tệp> "SELECT ... FROM archive"` | Hồ sơ đã đóng và lịch sử nằm ở kho đối tượng dạng Parquet kèm manifest có hash; kiểm lại báo khớp; truy vấn chỉ đọc, không cần quyền cơ sở dữ liệu | Phạm vi là kho hồ sơ, tệp Parquet không kèm lớp bảng |
-| (ii) Hội tụ dữ liệu hành chính và vận hành | Áp dụng mẫu "Sự cố thiết bị" ở `/console`, rồi `python3 examples/itot-simulator/simulator.py setup` và `run --devices 3 --interval 5`; `replay` gửi lại lần đo cuối; qua MQTT thì bật `docker-compose.mqtt.yml` ([`INTEGRATIONS.md`](./INTEGRATIONS.md#cầu-nối-mqtt-tùy-chọn)) rồi `run --transport mqtt` | Chỉ số vượt ngưỡng tạo hồ sơ sự cố ở hộp việc của vai kỹ thuật viên, đi cùng quy trình và quyền như hồ sơ hành chính; gửi lại cùng lần đo in `duplicate`, hoặc không tạo hồ sơ mới khi đi qua MQTT | Cầu nối MQTT là tùy chọn, mặc định bộ mô phỏng gọi HTTP; lõi không giữ trạng thái thiết bị |
+| (ii) Hội tụ dữ liệu hành chính và vận hành | Áp dụng mẫu "Sự cố thiết bị" ở `/console`, rồi `python3 examples/itot-simulator/simulator.py setup` và `run --devices 3 --interval 5`; `replay` gửi lại lần đo cuối; qua MQTT thì bật `docker-compose.mqtt.yml` ([`INTEGRATIONS.md`](../03_integrate/INTEGRATIONS.md#cầu-nối-mqtt-tùy-chọn)) rồi `run --transport mqtt` | Chỉ số vượt ngưỡng tạo hồ sơ sự cố ở hộp việc của vai kỹ thuật viên, đi cùng quy trình và quyền như hồ sơ hành chính; gửi lại cùng lần đo in `duplicate`, hoặc không tạo hồ sơ mới khi đi qua MQTT | Cầu nối MQTT là tùy chọn, mặc định bộ mô phỏng gọi HTTP; lõi không giữ trạng thái thiết bị |
 | (iii) Quản trị dữ liệu, phả hệ, chất lượng | `/console`, trang Danh mục dữ liệu; mục Chất lượng dữ liệu; `dxos history verify` | Mỗi mô hình có nơi lưu, người được xem, quan hệ giữa các loại hồ sơ, đường đi của từng trường, độ đầy đủ và độ mới; lịch sử hồ sơ báo nguyên vẹn | Không |
 | (iv) Zero-Trust, GitOps, kiểm dịch mã độc, tự phục hồi | Đính tệp EICAR đổi tên `.pdf` vào một hồ sơ; `dxos doctor`; `dxos gitops status models`; xóa một container bằng `docker rm -f <tên>` (tên ở `dxos status`) rồi `dxos reconcile` và `dxos status` | Tệp EICAR bị từ chối khi quét đang bật; `doctor` có dòng quét mã độc; `gitops` báo mô hình đang khớp kho git; container bị xóa được dựng lại theo khai báo | Một máy chạy Compose; tự phục hồi chạy trên Compose |
 
@@ -196,7 +196,7 @@ Nếu được hỏi về việc gọi thẳng API: máy chủ cũng từ chối
 
 **Phép thử sửa:** sửa một dòng lịch sử trong cơ sở dữ liệu rồi chạy `dxos history verify` (trong `~/.dxos/deploy`).
 Kết quả: lần đầu `"intact": true`; sau khi sửa `"intact": false`, `firstBreak` nêu dòng và "its content was changed"; sau khi trả giá trị gốc thì `true`.
-Giới hạn: người sửa được cả cơ sở dữ liệu lẫn kho tệp vẫn có thể tính lại cả chuỗi; cách chặn bằng bên nhận giữ hash nằm ở [`examples/history-witness`](../examples/history-witness/README.md).
+Giới hạn: người sửa được cả cơ sở dữ liệu lẫn kho tệp vẫn có thể tính lại cả chuỗi; cách chặn bằng bên nhận giữ hash nằm ở [`examples/history-witness`](../../examples/history-witness/README.md).
 
 **Phép thử đổi:** ở Console, trang soạn "Soạn và áp dụng" (hoặc `dxos plan`, `dxos apply`) với mô hình `warranty`:
 - Thêm một trường (ví dụ `branch: {type: text, label: Chi nhánh}`): kế hoạch báo `SAFE`, áp dụng, không build lại.

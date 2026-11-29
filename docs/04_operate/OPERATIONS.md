@@ -14,8 +14,8 @@ Tài liệu cho người cài, triển khai và chạy DX-OS hằng ngày.
 | Ước lượng máy chủ | [Tài nguyên và thời gian](#tài-nguyên-và-thời-gian) |
 
 Log, giới hạn tốc độ, sự kiện đăng nhập, audit, số đo cho Prometheus và màn hình giám sát ở [`MONITORING.md`](./MONITORING.md).
-Webhook sự kiện, API kéo sự kiện, lịch sử chống sửa và hồ dữ liệu ở [`INTEGRATIONS.md`](./INTEGRATIONS.md).
-Kết nối công cụ báo cáo bằng vai PostgreSQL chỉ đọc ở [`REPORTING.md`](./REPORTING.md).
+Webhook sự kiện, API kéo sự kiện, lịch sử chống sửa và hồ dữ liệu ở [`INTEGRATIONS.md`](../03_integrate/INTEGRATIONS.md).
+Kết nối công cụ báo cáo bằng vai PostgreSQL chỉ đọc ở [`REPORTING.md`](../03_integrate/REPORTING.md).
 
 ## Cài đặt và lệnh `dxos`
 
@@ -26,9 +26,9 @@ curl -fsSL https://github.com/HaUI-ImplSolution/DX-OS/releases/latest/download/d
 dxos start
 ```
 
-Bộ cài ([`get.sh`](../deploy/get.sh), phát hành kèm mỗi bản với tên `dxos-install.sh`) tải gói của bản phát hành, so với SHA-256 trong `dx-os-X.Y.Z.sha256`, rồi chạy [`install.sh`](../deploy/install.sh) của gói đó.
+Bộ cài ([`get.sh`](../../deploy/get.sh), phát hành kèm mỗi bản với tên `dxos-install.sh`) tải gói của bản phát hành, so với SHA-256 trong `dx-os-X.Y.Z.sha256`, rồi chạy [`install.sh`](../../deploy/install.sh) của gói đó.
 Gói sai SHA-256 thì không cài gì.
-`install.sh` chép `deploy/`, `sso/realm-dxos.json` và ba script `e2e/api/` mà `dxos conformance` chạy vào `~/.dxos` (đổi bằng `--prefix` hoặc biến `DXOS_HOME`), sinh `deploy/.env` bằng [`make_env.sh`](../deploy/make_env.sh), đặt `COMPOSE_PROJECT_NAME=dxos` cùng image GHCR của bản đó, và tạo liên kết `~/.local/bin/dxos`.
+`install.sh` chép `deploy/`, `sso/realm-dxos.json` và ba script `e2e/api/` mà `dxos conformance` chạy vào `~/.dxos` (đổi bằng `--prefix` hoặc biến `DXOS_HOME`), sinh `deploy/.env` bằng [`make_env.sh`](../../deploy/make_env.sh), đặt `COMPOSE_PROJECT_NAME=dxos` cùng image GHCR của bản đó, và tạo liên kết `~/.local/bin/dxos`.
 Chọn bản bằng `--version vX.Y.Z`; cài từ gói có sẵn trên máy bằng `--file dx-os-X.Y.Z.tar.gz`.
 
 ### Windows (WSL2)
@@ -68,7 +68,7 @@ Gateway ở cổng `APISIX_HOST_PORT` (mặc định 9080); từ trình duyệt 
 | `dxos conformance <mô hình> [--allow-test-users]` | Kiểm các rào chắn của lõi cho một mô hình đã áp dụng ([Kiểm tệp mô hình](#kiểm-tệp-mô-hình-và-rào-chắn-của-lõi)) |
 | `dxos model upgrade [--write] <tệp>` | Xem diff nâng tuần tự tệp lên format hiện hành; `--write` thay tệp nguyên tử sau khi in diff ([Nâng format](#nâng-format-tệp-mô-hình)) |
 | `dxos model draft list`, `show <số>`, `apply <số> --revision N [--accept MỨC]` | Liệt kê, đọc kèm kế hoạch và áp dụng bản nháp mô hình ([Bản nháp mô hình](#bản-nháp-mô-hình)) |
-| `dxos model merge <tệp>` | In tệp mô hình đầy đủ của một tệp có `extends` (xem [`MODEL.md`](./MODEL.md#mở-rộng-từ-mẫu)) |
+| `dxos model merge <tệp>` | In tệp mô hình đầy đủ của một tệp có `extends` (xem [`MODEL.md`](../02_build/MODEL.md#mở-rộng-từ-mẫu)) |
 | `dxos gitops sync [models\|infra]`, `status [models\|infra]`, `approve [infra] <commit> [--accept MỨC]`, `install`, `uninstall` | Kéo hạ tầng và tệp mô hình từ git, so với bản cài và mô hình đang chạy; `install` chạy mỗi 5 phút bằng systemd user timer ([Kéo từ git](#kéo-từ-git-gitops)) |
 
 #### Ứng dụng ngoài và dự án
@@ -85,18 +85,18 @@ Gateway ở cổng `APISIX_HOST_PORT` (mặc định 9080); từ trình duyệt 
 | Lệnh | Việc |
 |---|---|
 | `dxos import <mô hình> <loại hồ sơ> <tệp.csv> --client TÊN [--dry-run] [--secret-file TỆP] [--offset +HH:MM]` | Tạo mỗi dòng của tệp CSV thành một hồ sơ qua API dữ liệu, bằng ứng dụng ngoài đã đăng ký ([Nhập hồ sơ từ tệp CSV](#nhập-hồ-sơ-từ-tệp-csv)) |
-| `dxos archive <mô hình> [--before YYYY-MM-DD] [--out THƯ_MỤC \| --store]`, `dxos archive query <mô hình>/<lần chạy> ...`, `dxos archive check <thư mục> \| --store <mô hình>/<lần chạy>`, `dxos archive list` | Xuất hồ sơ đã xong ra Parquet, truy vấn chỉ đọc một lần chạy bằng DuckDB, kiểm một bản xuất, liệt kê các lần chạy trong kho (xem [`INTEGRATIONS.md`](./INTEGRATIONS.md#hồ-dữ-liệu)) |
+| `dxos archive <mô hình> [--before YYYY-MM-DD] [--out THƯ_MỤC \| --store]`, `dxos archive query <mô hình>/<lần chạy> ...`, `dxos archive check <thư mục> \| --store <mô hình>/<lần chạy>`, `dxos archive list` | Xuất hồ sơ đã xong ra Parquet, truy vấn chỉ đọc một lần chạy bằng DuckDB, kiểm một bản xuất, liệt kê các lần chạy trong kho (xem [`INTEGRATIONS.md`](../03_integrate/INTEGRATIONS.md#hồ-dữ-liệu)) |
 | `dxos archive auto`, `dxos archive schedule [install\|uninstall]` | Ghi vào kho hồ sơ đã đóng quá `ARCHIVE_AFTER_DAYS` ngày; `schedule install` chạy mỗi ngày bằng systemd user timer ([Lưu trữ hồ sơ đã đóng](#lưu-trữ-hồ-sơ-đã-đóng)) |
-| `dxos history verify`, `dxos history anchor` | Kiểm lịch sử hồ sơ chưa bị sửa, hoặc ghi điểm neo ngay (xem [`INTEGRATIONS.md`](./INTEGRATIONS.md#lịch-sử-chống-sửa)) |
+| `dxos history verify`, `dxos history anchor` | Kiểm lịch sử hồ sơ chưa bị sửa, hoặc ghi điểm neo ngay (xem [`INTEGRATIONS.md`](../03_integrate/INTEGRATIONS.md#lịch-sử-chống-sửa)) |
 
 ### Thành phần tùy chọn và route riêng
 
 Prometheus là thành phần tùy chọn nằm ngoài stack mặc định; cách bật ở [`MONITORING.md`](./MONITORING.md#prometheus-kèm-theo-tùy-chọn).
-Cầu nối MQTT là thành phần tùy chọn nằm ngoài stack mặc định; cách bật, cấu hình tuyến và giới hạn ở [`INTEGRATIONS.md`](./INTEGRATIONS.md#cầu-nối-mqtt-tùy-chọn).
-Trợ lý nghiệp vụ chạy cùng stack ở chế độ full; cấu hình, thay khóa và gỡ ở [`assistant/README.md`](../assistant/README.md).
-Dịch vụ soạn mô hình (`authoring`) chạy cùng stack ở cả hai chế độ, không tới được cơ sở dữ liệu và kho tệp; xem [`authoring/README.md`](../authoring/README.md).
+Cầu nối MQTT là thành phần tùy chọn nằm ngoài stack mặc định; cách bật, cấu hình tuyến và giới hạn ở [`INTEGRATIONS.md`](../03_integrate/INTEGRATIONS.md#cầu-nối-mqtt-tùy-chọn).
+Trợ lý nghiệp vụ chạy cùng stack ở chế độ full; cấu hình, thay khóa và gỡ ở [`assistant/README.md`](../../assistant/README.md).
+Dịch vụ soạn mô hình (`authoring`) chạy cùng stack ở cả hai chế độ, không tới được cơ sở dữ liệu và kho tệp; xem [`authoring/README.md`](../../authoring/README.md).
 File route riêng `deploy/apisix/local.yaml` được giữ khi cập nhật và ghép với cấu hình lõi mới sau khi kiểm; cấu hình xung đột làm cập nhật dừng trước khi thay container.
-Cách khai báo và nạp lại ở [Route riêng trong APISIX](EXTENSIONS.md#route-riêng-trong-apisix).
+Cách khai báo và nạp lại ở [Route riêng trong APISIX](../03_integrate/EXTENSIONS.md#route-riêng-trong-apisix).
 
 ### Kiểm tra trước khi chạy
 
@@ -156,7 +156,7 @@ Các bước đưa DX-OS lên máy chủ có tên miền và HTTPS, đổi cấu
 Cấu hình của DX-OS nằm ở `.env` trong thư mục `deploy`: `~/.dxos/deploy/.env` với bản cài bằng `dxos`, `deploy/.env` khi chạy từ mã nguồn.
 Bản cài tạo sẵn tệp này, điền ngẫu nhiên mọi mật khẩu và khóa, nên hệ thống chạy được mà không cần sửa gì.
 Sửa xong thì chạy `dxos start` để các dịch vụ nhận giá trị mới; `dxos doctor` kiểm lại tệp.
-Danh sách đầy đủ kèm chú thích từng dòng ở [`deploy/.env.example`](../deploy/.env.example).
+Danh sách đầy đủ kèm chú thích từng dòng ở [`deploy/.env.example`](../../deploy/.env.example).
 
 #### Biến bạn có thể phải đổi
 
@@ -168,6 +168,7 @@ Danh sách đầy đủ kèm chú thích từng dòng ở [`deploy/.env.example`
 | `STAFF_OTP_FLOW` | `DISABLED` | Máy chủ thật: đặt `CONDITIONAL` để vai `ADMIN` phải nhập mã một lần; phải đặt trước lần `dxos start` đầu tiên |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Giao diện trình duyệt ở tên miền khác gọi API; `dxos client browser add` tự thêm origin |
 | `DXOS_MODE` | `full` | `core` để chỉ chạy lõi, không có giao diện web; đổi bằng `dxos start --core` hoặc `--full`, không sửa tay |
+| `DOCS_URL` | `https://haui-implsolution.github.io/DX-OS/` | Địa chỉ trang tài liệu mà dấu "?" ở thanh trên của web mở tới; đổi khi bạn tự đăng tải bản tài liệu của mình |
 | `KEYCLOAK_ADMIN_CONSOLE` | `false` | `true` để mở trang quản trị Keycloak tại `/admin` |
 | `METRICS_PASSWORD` | ngẫu nhiên | Để trống thì endpoint số đo cho Prometheus đóng; xem [`MONITORING.md`](./MONITORING.md) |
 
@@ -191,7 +192,7 @@ Trong `.env` các biến này nằm dưới dạng dòng chú thích (`# TÊN=gi
 
 | Chức năng | Biến (mặc định) | Việc |
 |---|---|---|
-| Webhook | `DXOS_WEBHOOK_URL` (trống), `DXOS_WEBHOOK_SECRET` (trống), `DXOS_WEBHOOK_FORMAT` (`json`) | Đích mặc định nhận mọi thay đổi của hồ sơ; chi tiết ở [`INTEGRATIONS.md`](./INTEGRATIONS.md#webhook-sự-kiện) |
+| Webhook | `DXOS_WEBHOOK_URL` (trống), `DXOS_WEBHOOK_SECRET` (trống), `DXOS_WEBHOOK_FORMAT` (`json`) | Đích mặc định nhận mọi thay đổi của hồ sơ; chi tiết ở [`INTEGRATIONS.md`](../03_integrate/INTEGRATIONS.md#webhook-sự-kiện) |
 | Hàng đợi và hạn xử lý | `DXOS_OUTBOX_MAX_ATTEMPTS` (`20`), `DXOS_OUTBOX_POLL_MS` (`2000`), `DXOS_OVERDUE_SWEEP_MS` (`60000`), `DXOS_DUE_SOON_BEFORE` (`24h`) | Số lần gửi thử, nhịp quét hàng đợi và hồ sơ quá hạn, báo sắp đến hạn |
 | Mô hình lúc khởi động | `DXOS_MODEL_FILE` (trống) | Do `dxos start <tệp>` đặt; xem [Tệp mô hình lúc khởi động](#tệp-mô-hình-lúc-khởi-động) |
 | Giới hạn gọi API | `RATE_LIMIT_ENABLED` (`true`) | `false` khi thử tải |
@@ -229,7 +230,7 @@ Mở Admin Console khi cần vận hành:
 3. Mở `<địa chỉ>/admin/` và đăng nhập bằng `KEYCLOAK_ADMIN_USERNAME` và `KEYCLOAK_ADMIN_PASSWORD`; `dxos status` in địa chỉ này khi cờ đang bật.
 
 Đặt lại `false` rồi làm lại bước 2 để đóng.
-Các script kiểm ở `e2e/api` gọi Keycloak Admin API qua gateway nên cần cờ này bật (xem [`docs/TESTING.md`](TESTING.md)).
+Các script kiểm ở `e2e/api` gọi Keycloak Admin API qua gateway nên cần cờ này bật (xem [`docs/06_contest/TESTING.md`](../06_contest/TESTING.md)).
 
 ### Quét mã độc tệp tải lên
 
@@ -273,7 +274,7 @@ Realm đã import từ trước chưa có client này: thêm client `dxos-cli` �
 
 ### Bản nháp mô hình
 
-Bản nháp là tệp mô hình đã lưu trên hệ thống để một quản trị viên xem rồi mới áp dụng ([`API.md`](./API.md)).
+Bản nháp là tệp mô hình đã lưu trên hệ thống để một quản trị viên xem rồi mới áp dụng ([`API.md`](../03_integrate/API.md)).
 `dxos model draft list` liệt kê các nháp đang mở, `--all` thêm nháp đã áp dụng và đã bỏ.
 `dxos model draft show <số>` in nguồn, người lưu, lời yêu cầu, nội dung và kế hoạch của nháp so với mô hình đang chạy, kèm lệnh áp dụng.
 `dxos model draft apply <số> --revision N [--accept MỨC]` áp dụng đúng lần sửa `N` đã đọc; nháp đã sửa sau đó thì bị từ chối và cần đọc lại.
@@ -351,7 +352,7 @@ Cùng trang đó liệt kê phiên Agent để quản trị viên cắt, của m
 - Agent bị cắt bị từ chối ngay ở yêu cầu kế tiếp và phải đăng nhập lại.
 - Đăng xuất bảng điều khiển không cắt Agent.
 
-Ở chế độ lõi, xem và thu hồi bằng `/api/v1/agent-sessions` ([`docs/API.md`](./API.md)).
+Ở chế độ lõi, xem và thu hồi bằng `/api/v1/agent-sessions` ([`docs/03_integrate/API.md`](../03_integrate/API.md)).
 
 | Biến trong `deploy/.env` | Ý nghĩa |
 |---|---|
@@ -414,7 +415,7 @@ python3 e2e/api/eval_authoring.py
 
 ### Kiểm tệp mô hình và rào chắn của lõi
 
-`dxos lint <tệp>...` chạy được khi chưa có `deploy/.env`; hợp đồng đầu vào, đầu ra và mã thoát ở [`docs/MODEL.md`](MODEL.md#kiểm-tệp-trước-khi-áp-dụng).
+`dxos lint <tệp>...` chạy được khi chưa có `deploy/.env`; hợp đồng đầu vào, đầu ra và mã thoát ở [`docs/02_build/MODEL.md`](../02_build/MODEL.md#kiểm-tệp-trước-khi-áp-dụng).
 Nó chạy `dxos-lint.jar` trong image backend, hoặc trên Java 21 của máy khi đặt `DXOS_LINT_JAR`.
 
 `dxos conformance <mô hình>` chạy `e2e/api/check_conformance.py` trên stack này, cho một mô hình đã áp dụng:
@@ -516,7 +517,7 @@ Muốn quay lại thì `git revert` ở kho rồi để lượt sau kéo về; k
 
 `dxos gitops status [models|infra]` in lượt gần nhất và thoát với mã 0 khi mọi mục khớp, 2 khi còn mục lệch hoặc chờ duyệt, 1 khi lượt gần nhất lỗi.
 `deploy/gitops/<models|infra>/history.log` ghi một dòng mỗi khi commit hoặc kết quả của một mục đổi; lỗi của lần áp dụng gần nhất nằm ở `last-apply-error.log` cùng thư mục.
-Ví dụ kho mô hình kèm workflow dán kế hoạch vào pull request ở [`examples/model-repo`](../examples/model-repo/README.md).
+Ví dụ kho mô hình kèm workflow dán kế hoạch vào pull request ở [`examples/model-repo`](../../examples/model-repo/README.md).
 
 ### Lần áp dụng dừng giữa chừng
 
@@ -544,7 +545,7 @@ Tên đăng nhập, email, họ tên hoặc mật khẩu tạm sai khuôn bị t
 Vai chỉ thấy hồ sơ của đơn vị mình (quyền `unit`) có ghi chú ở hộp thoại người dùng, và hộp thoại nhắc khi người đó chưa thuộc đơn vị nào mà mô hình khai, vì danh sách hồ sơ của họ sẽ rỗng.
 Vai `ADMIN` của nền tảng không cấp được ở trang này; cấp ở Keycloak Admin Console (Users, Role mapping), mở theo [Keycloak Admin Console](#keycloak-admin-console).
 Người dùng đăng nhập bằng nhà cung cấp ngoài, chính sách mật khẩu và MFA do Keycloak quản lý.
-Backend cần tài khoản dịch vụ `dxos-backend-admin` có quyền client và scope `kc-admin-api`; `update.sh` gán scope này cho Keycloak dựng từ trước (xem [`sso/README.md`](../sso/README.md)).
+Backend cần tài khoản dịch vụ `dxos-backend-admin` có quyền client và scope `kc-admin-api`; `update.sh` gán scope này cho Keycloak dựng từ trước (xem [`sso/README.md`](../../sso/README.md)).
 
 ### Ứng dụng ngoài
 
@@ -584,7 +585,7 @@ Không nhận wildcard, user info, fragment, host hoặc cổng sai; `CORS_ALLOW
 
 `dxos client browser list` liệt kê client trình duyệt.
 `dxos client browser remove partner-ui` xóa client nhưng giữ origin trong allowlist vì giao diện khác có thể dùng chung; xóa origin không còn dùng khỏi `CORS_ALLOWED_ORIGINS` rồi tạo lại backend.
-Hướng dẫn cấu hình ứng dụng từ đầu đến cuối ở [`docs/EXTENSIONS.md`](EXTENSIONS.md#giao-diện-ngoài).
+Hướng dẫn cấu hình ứng dụng từ đầu đến cuối ở [`docs/03_integrate/EXTENSIONS.md`](../03_integrate/EXTENSIONS.md#giao-diện-ngoài).
 
 ### Dự án
 
@@ -855,7 +856,7 @@ Số đo trên máy 12 CPU, 31 GB RAM, với stack tám service (không bật `c
 | `frontend`, `portal` | 11 mỗi service |
 
 Cả stack dùng khoảng 1,8 GiB RAM, CPU gần 0 lúc rảnh; số này chưa gồm `clamav` (khoảng 1 GB RAM, bật sẵn, `dxos av off` để bỏ) `assistant-control` và `authoring` (mỗi dịch vụ giới hạn 256 MB RAM và 0,5 CPU trong `docker-compose.yml`).
-Số nhân và RAM cần cho một số người dùng đồng thời nhất định, và cách đo lại trên máy của bạn, ở [`docs/SIZING.md`](SIZING.md).
+Số nhân và RAM cần cho một số người dùng đồng thời nhất định, và cách đo lại trên máy của bạn, ở [`docs/04_operate/SIZING.md`](SIZING.md).
 Image chiếm khoảng 3,5 GiB đĩa (kích thước `docker images` của tám service); cơ sở dữ liệu 12 MB.
 
 Dựng stack rỗng khi image đã có trên máy, với một tệp mô hình: stack lên và mô hình áp dụng xong sau khoảng 1 phút, và tài khoản ADMIN đầu tiên (`dxos admin`) thêm vài giây.

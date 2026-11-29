@@ -1,6 +1,6 @@
 # Kiểm chứng các chỉ số mục tiêu
 
-Tài liệu này ghi cách đo và kết quả của bốn chỉ số mục tiêu trong [`docs/dynamic-core/README.md`](./dynamic-core/README.md), cùng chi phí hạ tầng của lõi tự cài.
+Tài liệu này ghi cách đo và kết quả của bốn chỉ số mục tiêu trong [`docs/dynamic-core/README.md`](../dynamic-core/README.md), cùng chi phí hạ tầng của lõi tự cài.
 Số đo ngày 2026-11-12 trên một máy Linux 12 nhân, 30 GB RAM, đã có sẵn các image.
 Chưa có người thật nào thử; phần người mới là một bản mô phỏng và được ghi rõ như vậy.
 
@@ -12,7 +12,7 @@ Mức nói một hệ thống xây trên DX-OS cần viết gì ngoài tệp mô
 |---|---|---|
 | 1 | Thực thể, trường, vai, quyền và một họ quy trình có sẵn, chỉ đặt tham số như hạn, vai xử lý, giao diện | Không |
 | 2 | Như mức 1, cộng quy trình tự khai báo hoặc mở rộng: trạng thái, hành động, điều kiện `when`, leo thang, tự đóng, hành động hoàn tất | Không |
-| 3 | Có logic ngoài lõi: dịch vụ gọi API, bên nhận webhook tự viết, hành động có `check`, giao diện hoặc trang riêng ([`EXTENSIONS.md`](./EXTENSIONS.md)) | Có |
+| 3 | Có logic ngoài lõi: dịch vụ gọi API, bên nhận webhook tự viết, hành động có `check`, giao diện hoặc trang riêng ([`EXTENSIONS.md`](../03_integrate/EXTENSIONS.md)) | Có |
 
 ## Quy tắc đếm mã tự viết
 
@@ -26,7 +26,7 @@ Cách chạy: `python3 tools/count_own_code.py <thư mục>` (thêm `--json` đ�
 
 ## Mã tự viết
 
-Mười mẫu mô hình đi kèm ([`templates/`](../backend/dx-engine/src/main/resources/templates)) có 285 dòng khai báo và 0 dòng mã tự viết.
+Mười mẫu mô hình đi kèm ([`templates/`](../../backend/dx-engine/src/main/resources/templates)) có 285 dòng khai báo và 0 dòng mã tự viết.
 Bảy mẫu ở mức 1 và ba mẫu ở mức 2.
 
 | Mẫu | Mức | Dòng khai báo |
@@ -68,13 +68,13 @@ Mục tiêu "dưới 10 phút" đạt khi máy đã có image; lần đầu còn
 Dành cho một người chưa biết hệ thống, có máy Linux cài Docker; người quan sát không giúp trừ khi bị hỏi và ghi mọi lần giúp.
 
 - **Việc giao:** dựng hệ thống "Đề nghị mua sắm": nhân viên nộp đề nghị có tiêu đề và số tiền; trưởng nhóm duyệt đề nghị đến 5 triệu đồng, đề nghị lớn hơn phải chuyển lên giám đốc duyệt.
-- **Tài liệu cho phép:** `README.md`, `docs/MODEL.md`, `docs/OPERATIONS.md`, và các trang trong bảng điều khiển.
+- **Tài liệu cho phép:** `README.md`, `docs/02_build/MODEL.md`, `docs/04_operate/OPERATIONS.md`, và các trang trong bảng điều khiển.
 - **Hoàn thành khi:** hệ thống chạy; có ba tài khoản thuộc ba vai; một đề nghị 3 triệu được trưởng nhóm duyệt; một đề nghị 20 triệu bị trưởng nhóm từ chối duyệt thẳng, chuyển lên rồi được giám đốc duyệt.
 - **Ghi lại:** thời điểm bắt đầu và xong, từng lỗi gặp (thông báo, cách vượt), từng lần cần hỗ trợ, thời gian đọc tài liệu, và người thử có cho rằng mình tự làm được không.
 
 ### Bản mô phỏng ngày 2026-11-12
 
-Một phiên Claude đóng vai người mới, chỉ dùng `README.md` và `docs/MODEL.md`, làm đúng việc giao ở trên trên một stack riêng.
+Một phiên Claude đóng vai người mới, chỉ dùng `README.md` và `docs/02_build/MODEL.md`, làm đúng việc giao ở trên trên một stack riêng.
 Phiên này đã biết hệ thống, nên thời gian đọc và viết không đại diện cho người thật và không được tính; chỉ thời gian chạy lệnh và các điểm vướng là số thật.
 
 Tệp mô hình cuối cùng:
@@ -121,7 +121,7 @@ Mô phỏng này không chứng minh được "trong một buổi" cho người 
 ## Chi phí hạ tầng của lõi tự cài
 
 Cấu hình tham chiếu gồm một máy ảo chạy toàn bộ stack bằng Docker Compose.
-Các phép đo tải trên 2, 4, 8 và 12 nhân ([`SIZING.md`](./SIZING.md)) cho thấy 4 nhân phục vụ được 100 người dùng đồng thời với p95 dưới 500 ms, và 2 nhân phục vụ được 75; RAM thật dùng của các dịch vụ chính đỉnh khoảng 2 GB.
+Các phép đo tải trên 2, 4, 8 và 12 nhân ([`SIZING.md`](../04_operate/SIZING.md)) cho thấy 4 nhân phục vụ được 100 người dùng đồng thời với p95 dưới 500 ms, và 2 nhân phục vụ được 75; RAM thật dùng của các dịch vụ chính đỉnh khoảng 2 GB.
 Phép đo ghim các nhân riêng cho stack, còn vCPU dùng chung của nhà cung cấp có thể cho hiệu năng thấp hơn, nên cấu hình tham chiếu chỉ là ước lượng chưa kiểm trên máy ảo thật.
 Cấu hình tham chiếu là 4 vCPU, 8 GB RAM, ổ SSD 80 GB trở lên; 2 vCPU và 4 GB cho một nhóm nhỏ.
 
@@ -133,7 +133,7 @@ Giá thuê tháng tra ngày 2026-11-12 từ các trang tổng hợp giá, chưa 
 | DigitalOcean Basic, 4 vCPU dùng chung, 8 GB | khoảng 48 USD ([getdeploying](https://getdeploying.com/digitalocean)) | khoảng 576 USD |
 
 - Chưa tính: sao lưu ngoài máy, tên miền, thuế, và công người vận hành.
-- Công người vận hành chưa đo; các việc định kỳ nằm ở [`docs/OPERATIONS.md`](OPERATIONS.md) (cập nhật bản phát hành, sao lưu, kiểm tra lịch sử).
+- Công người vận hành chưa đo; các việc định kỳ nằm ở [`docs/04_operate/OPERATIONS.md`](../04_operate/OPERATIONS.md) (cập nhật bản phát hành, sao lưu, kiểm tra lịch sử).
 - Với 100 người dùng một năm, các giải pháp thuê bao theo đầu người ở `docs/dynamic-core/README.md` từ 12.000 đến 26.400 USD; lõi tự cài chỉ cộng tiền máy chủ ở bảng trên và công vận hành.
 
 ## Chưa làm

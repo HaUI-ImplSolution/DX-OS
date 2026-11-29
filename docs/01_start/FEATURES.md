@@ -1,7 +1,7 @@
 # Tính năng
 
 Danh sách đầy đủ những gì DX-OS làm được, viết bằng lời thường.
-Mỗi tính năng đối chiếu với bài kiểm của nó ở [ma trận bằng chứng](https://haui-implsolution.github.io/DX-OS/docs/evidence-matrix); giới hạn đã biết ở [`BACKLOG.md`](./dynamic-core/BACKLOG.md).
+Mỗi tính năng đối chiếu với bài kiểm của nó ở [ma trận bằng chứng](https://haui-implsolution.github.io/DX-OS/docs/evidence-matrix); giới hạn đã biết ở [`BACKLOG.md`](../dynamic-core/BACKLOG.md).
 
 ## Khai báo mô hình
 
@@ -103,7 +103,7 @@ Mỗi tính năng đối chiếu với bài kiểm của nó ở [ma trận bằ
   Có sao lưu kiểm được, tự khởi động lại dịch vụ, quét mã độc cho tệp đính kèm và số đo vận hành đọc được bằng công cụ giám sát có sẵn của bạn.
 - **Đăng nhập một lần.**
   Qua Keycloak, có thể bắt quản trị viên nhập thêm mã một lần.
-- **[Trợ lý nghiệp vụ](../assistant/README.md).**
+- **[Trợ lý nghiệp vụ](../../assistant/README.md).**
   Mô hình AI do đội tự huấn luyện, chạy cùng bản cài trên máy chủ của bạn.
   Nó đọc nội dung hồ sơ để gợi ý cách điền kèm câu chữ làm căn cứ và chỉ ra hồ sơ nên xem lại.
   Người dùng xác nhận trước khi lưu.

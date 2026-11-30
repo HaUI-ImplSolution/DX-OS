@@ -9,6 +9,7 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ### Thêm
 
+- Bước `The core code names no business domain` của job `Check required files` (`python3 .github/scripts/check_core_vocabulary.py`) báo lỗi khi mã của lõi (mô-đun backend, ứng dụng web, cổng và `sso`) có từ của một lĩnh vực như "sinh viên" hay `onestop`; thư mục mẫu mô hình và bản dịch tên mẫu được phép. Ví dụ điều kiện ở trình soạn trường đổi thành `loai == Khẩn`.
 - `docs/DEPLOY.md` hướng dẫn đưa DX-OS lên máy chủ có tên miền và HTTPS: biến cần đổi, lệnh cần chạy, kiểm tra, cập nhật và lỗi thường gặp; `docs/OPERATIONS.md` gom nội dung theo chủ đề.
 
 ### Sửa

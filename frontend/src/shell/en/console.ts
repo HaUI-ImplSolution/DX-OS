@@ -94,7 +94,7 @@ export const console: Record<string, string> = {
   "Mẫu chuỗi (pattern)": "Text pattern",
   "Cả chuỗi phải khớp, ví dụ [A-Z]{3}-[0-9]{4}": "The whole text must match, for example [A-Z]{3}-[0-9]{4}",
   "Bắt buộc khi": "Required when",
-  "Một phép so sánh hoặc nhiều phép nối bằng and, or, not; ví dụ loai == Hoãn thi": "One comparison or several joined by and, or, not; for example kind == Hoãn thi",
+  "Một phép so sánh hoặc nhiều phép nối bằng and, or, not; ví dụ loai == Khẩn": "One comparison or several joined by and, or, not; for example kind == Khẩn",
   "Tiêu đề": "Title",
   "Tệp mới": "New file",
   "Không đọc được dữ liệu của bảng điều khiển": "Could not load the control panel",

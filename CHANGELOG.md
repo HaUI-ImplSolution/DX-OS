@@ -9,6 +9,7 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ### Thêm
 
+- Bước `The core code names no business domain` của job `Check required files` (`python3 .github/scripts/check_core_vocabulary.py`) báo lỗi khi mã của lõi (mô-đun backend, ứng dụng web, cổng và `sso`) có từ của một lĩnh vực như "sinh viên" hay `onestop`; thư mục mẫu mô hình và bản dịch tên mẫu được phép. Ví dụ điều kiện ở trình soạn trường đổi thành `loai == Khẩn`.
 - `python3 tools/classifier/evaluate.py --task <task> --input <bộ nghiệm thu> --check` thoát với mã 1 khi đúng trên câu có đề xuất dưới 95%, độ phủ dưới 50% hoặc còn câu cần từ chối chưa được từ chối; workflow `Assistant` chạy lệnh cho `onestop`, `itaccess`, `support` và `clinic`, cùng bài kiểm thử ở `tools/classifier/tests`.
 - `docs/DEPLOY.md` hướng dẫn đưa DX-OS lên máy chủ có tên miền và HTTPS: biến cần đổi, lệnh cần chạy, kiểm tra, cập nhật và lỗi thường gặp; `docs/OPERATIONS.md` gom nội dung theo chủ đề.
 

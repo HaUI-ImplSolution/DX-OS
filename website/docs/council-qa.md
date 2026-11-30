@@ -29,6 +29,8 @@ Mức hoàn thiện của từng tính năng ở [Ma trận bằng chứng](./ev
 | 18 | Giấy phép tuân thủ thế nào? |
 | 19 | Mã có phần do công cụ AI viết, đội kiểm soát thế nào? |
 | 20 | Sao không kèm Grafana cho số đo của lõi? |
+| 21 | Mất mạng thì hệ thống có chạy được không? |
+| 22 | Nhiều đội cũng khai báo nghiệp vụ bằng manifest hoặc gói, DX-OS khác ở đâu? |
 
 ## 1. Open-Core nằm ở đâu, thành phần nào chạy headless?
 
@@ -54,7 +56,7 @@ Mức hoàn thiện của từng tính năng ở [Ma trận bằng chứng](./ev
 ## 3. Đổi ứng dụng nghiệp vụ thì lõi có phải đổi không?
 
 - Không: nghiệp vụ nằm hoàn toàn trong tệp mô hình.
-  Thư viện mẫu có bảy mô hình, từ mượn thiết bị, cấp quyền IT, đặt phòng đến bàn một cửa của sinh viên, phủ cả ba họ quy trình và cùng chạy trên một lõi.
+  Thư viện mẫu có mười mô hình, từ mượn thiết bị, cấp quyền IT, đặt phòng đến bàn một cửa của sinh viên, phủ cả ba họ quy trình và cùng chạy trên một lõi.
 - Đưa một mô hình thuộc họ khác vào thì chạy được mà không sửa mã lõi, không build lại giao diện.
 - Hai mô hình dùng cùng tên vai vẫn không vào được dữ liệu của nhau, vì mỗi mô hình có Keycloak client riêng cho vai của nó.
 - **Bằng chứng:** `backend/dx-engine/src/main/resources/templates/`; `python3 e2e/api/check_demo.py` (tiêu chí 6); `python3 e2e/api/check_conformance.py` (cách ly giữa mô hình).
@@ -135,7 +137,6 @@ Mức hoàn thiện của từng tính năng ở [Ma trận bằng chứng](./ev
 - Đích webhook dạng `chat` đã thử với Mattermost thật (ngày 13/11/2026, thông báo, tiếng Việt, gửi lại khi lỗi), chưa thử với Slack thật.
 - Đổi vai hoặc đơn vị của người đang đăng nhập có hiệu lực sau tối đa khoảng 5 phút; không có quyền theo từng trường.
 - Dữ liệu trong các kiểm là dữ liệu do script tạo trên stack rỗng; chưa có tổ chức nào dùng thật.
-- Bản triển khai công khai vẫn là `v1.1.1`; lõi mới phải dựng lại vì không có đường nâng cấp dữ liệu.
 - **Bằng chứng:** [Việc tồn đọng](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md); [Ma trận bằng chứng](./evidence-matrix.md) mục 4.
 
 ## 12. Đội tự viết gì, khi đã dùng nhiều phần mềm nguồn mở?
@@ -220,3 +221,21 @@ Mức hoàn thiện của từng tính năng ở [Ma trận bằng chứng](./ev
 - Mã của Grafana vẫn khai AGPL-3.0; phần không đạt là hai gói đi kèm, nên đội không đưa image này vào dự án.
 - Lõi phát số đo theo định dạng Prometheus: dự án kèm Prometheus (Apache-2.0) tùy chọn, và người triển khai nối công cụ giám sát của mình vào.
 - **Bằng chứng:** `npm pack @locker/near-membrane-shared@0.14.0` rồi mở `package/LICENSE.txt`; source map `public/build/*.js.map` trong image Grafana nêu hai gói; `deploy/docker-compose.prometheus.yml`.
+
+## 21. Mất mạng thì hệ thống có chạy được không?
+
+- Được, sau khi đã cài: mọi dịch vụ chạy trong Docker Compose trên một máy, đăng nhập, dữ liệu, quy trình, tệp và quét mã độc không gọi ra Internet; bộ phân loại hồ sơ của trợ lý AI chạy trên CPU của máy, không cần mô hình ngoài.
+- Cần mạng ở hai lúc: lần cài đầu để kéo image từ GHCR, và lần chạy `dxos archive` đầu để DuckDB tải extension (các lần sau không cần).
+- Đích webhook ở ngoài máy (ví dụ chat) không tới được khi mất mạng; thông điệp nằm ở hàng đợi và được thử lại, bên nhận kéo lại theo `eventId`.
+- Phương án tại chỗ cho buổi trình diễn: cài sẵn một bản trên máy trình diễn, chạy `dxos demo` và `dxos archive` một lần khi còn mạng, rồi mọi bước chạy ở `http://localhost:9080`.
+- Chưa có kiểm tự động với mạng bị cắt; điều trên dựa vào cách các dịch vụ được cấu hình và vào kiểm tay.
+- **Bằng chứng:** `docs/DEMO.md` mục "Nếu mạng ở buổi thi có sự cố"; `docs/INTEGRATIONS.md` (extension DuckDB); `docs/AI.md`.
+
+## 22. Nhiều đội cũng khai báo nghiệp vụ bằng manifest hoặc gói, DX-OS khác ở đâu?
+
+- Một tệp mô hình khai báo cả dữ liệu (thực thể, trường, ràng buộc), quyền (vai, phạm vi dòng) và quy trình (trạng thái, hành động, điều kiện, hạn, leo thang); lõi dựng bảng, tài khoản và vai, API, quy trình BPMN và giao diện từ tệp đó.
+- Hệ thống mức 1 và 2 không có dòng mã nào: mười mẫu đi kèm có 285 dòng khai báo và 0 dòng mã (đo bằng `tools/count_own_code.py`); mức 3 là phần logic ngoài lõi (dịch vụ gọi API, bên nhận webhook, hành động `check`).
+- Đổi nghiệp vụ khi đang chạy đi qua kế hoạch có mức rủi ro (`SAFE`, `MIGRATION`, `LOSS`): đổi tên trường bằng `renamed_from` giữ nguyên số dòng, còn thay đổi làm hồ sơ cũ vi phạm bị từ chối kèm số dòng và vài mã hồ sơ.
+- Một số thay đổi (hạn xử lý, trạng thái, hành động) chỉ áp dụng được khi thực thể không còn hồ sơ đang xử lý; kế hoạch báo trước điều đó.
+- Không so sánh với đội khác: đội chưa chạy repo của họ, chỉ đọc tài liệu.
+- **Bằng chứng:** `docs/MODEL.md`; `docs/TARGETS.md` (mã tự viết, thời gian đổi mô hình); `e2e/api/check_change.py`; `python3 tools/count_own_code.py backend/dx-engine/src/main/resources/templates`.

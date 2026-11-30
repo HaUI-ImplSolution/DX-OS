@@ -26,21 +26,21 @@ To run it: `python3 tools/count_own_code.py <folder>` (add `--json` for the mach
 
 ## Own code
 
-The ten bundled model templates ([`templates/`](https://github.com/HaUI-ImplSolution/DX-OS/tree/main/backend/dx-engine/src/main/resources/templates)) hold 252 lines of declaration and 0 lines of own code.
-Eight templates are at level 1 and two at level 2.
+The ten bundled model templates ([`templates/`](https://github.com/HaUI-ImplSolution/DX-OS/tree/main/backend/dx-engine/src/main/resources/templates)) hold 285 lines of declaration and 0 lines of own code.
+Seven templates are at level 1 and three at level 2.
 
 | Template | Level | Declaration lines |
 |---|---|---|
 | `notes` | 1 | 12 |
-| `support_desk` | 1 | 18 |
 | `plant_incident` | 1 | 20 |
+| `itaccess` | 2 | 23 |
+| `support_desk` | 1 | 25 |
 | `asset_register` | 1 | 26 |
 | `retail_return` | 1 | 26 |
 | `room_booking` | 1 | 28 |
 | `equipment` | 1 | 33 |
-| `onestop` | 1 | 34 |
-| `itaccess` | 2 | 23 |
-| `clinic_appointment` | 2 | 32 |
+| `clinic_appointment` | 2 | 39 |
+| `onestop` | 2 | 53 |
 
 The system built in the simulated trial below is at level 2, 23 lines of declaration and 0 lines of code.
 The count does not give 0 for everything: `examples/history-witness` (111 lines of Python) and `examples/itot-simulator` (205 lines of Python) are own code, both at level 3.

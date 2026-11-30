@@ -14,7 +14,7 @@ OLP Phần mềm nguồn mở 2026, khối thi DX-OS.
 Đội HaUI-ImplSolution, Trường Công nghệ Thông tin và Truyền thông, Đại học Công nghiệp Hà Nội.
 
 <!--
-Bài 15 phút ngày 10/12, bốn phần: giải pháp và công nghệ (slide 2 đến 5), tính năng và bài toán minh họa (6 đến 8), kết quả và demo (9 đến 13), định hướng (14 đến 15).
+Bài 15 phút ngày 10/12, bốn phần: giải pháp và công nghệ (slide 2 đến 6), tính năng và bài toán minh họa (7 đến 9), kết quả và demo (10 đến 14), định hướng (15 đến 16).
 Kịch bản demo từng bước ở docs/DEMO.md; slide này chỉ là phần nói.
 -->
 
@@ -79,7 +79,20 @@ Mã của đội theo Apache-2.0, `reuse lint` kiểm ở mỗi pull request.
 
 ---
 
-## 6. Tính năng nền tảng
+## 6. Điểm khác biệt: một tệp, đổi được khi đang chạy
+
+- **Một tệp khai báo cả dữ liệu, quyền và quy trình;** lõi dựng bảng, tài khoản, API, quy trình và giao diện từ tệp đó.
+- **Đổi nghiệp vụ có kế hoạch:** mức `SAFE`, `MIGRATION` hoặc `LOSS` được báo trước; đổi tên trường giữ nguyên dòng; thay đổi làm hồ sơ cũ vi phạm bị từ chối kèm số dòng.
+- **Rào chắn Poka-yoke ở máy chủ:** trạng thái chỉ đổi qua quy trình, gọi thẳng API để lách bị chặn; từ chối bắt buộc có lý do; người tạo không tự duyệt.
+- **Con người nằm trong vòng quyết định:** AI chỉ đề xuất, người xác nhận trước khi ghi.
+- **Một nguồn sự thật, không ốc đảo dữ liệu:** một PostgreSQL, lịch sử nối chuỗi hash, một lệnh kiểm.
+- **GitOps trọn vòng:** `dxos lint` và `dxos plan` trong pull request, `dxos gitops` đưa mô hình từ git vào hệ thống.
+
+<!-- Nói bằng việc làm được: mở `/console`, xem kế hoạch của một thay đổi (demo 2). Không nêu tên đội khác. -->
+
+---
+
+## 7. Tính năng nền tảng
 
 - **Khai báo:** trường, ràng buộc, vai, quyền, quy trình và mẫu in giấy tờ trong một tệp.
 - **Quyền đến từng dòng:** mỗi vai chỉ thấy và sửa phần của mình, của đơn vị mình hoặc được giao.
@@ -90,7 +103,7 @@ Mã của đội theo Apache-2.0, `reuse lint` kiểm ở mỗi pull request.
 
 ---
 
-## 7. Mười mẫu có sẵn, ba họ quy trình
+## 8. Mười mẫu có sẵn, ba họ quy trình
 
 Một cửa sinh viên, hỗ trợ kỹ thuật, sự cố thiết bị, đặt phòng, cấp quyền dịch vụ CNTT, mượn thiết bị, ghi chú, sổ tài sản, đặt lịch khám, đổi trả hàng.
 
@@ -101,7 +114,7 @@ Bài toán minh họa: **một cửa sinh viên** của trường, có bốn tà
 
 ---
 
-## 8. Ứng dụng của người ngoài
+## 9. Ứng dụng của người ngoài
 
 Cửa hàng điện máy không liên quan đến dự án thêm hai quy trình (đổi trả, bảo hành) bằng hai tệp mô hình.
 
@@ -113,7 +126,7 @@ Cửa hàng điện máy không liên quan đến dự án thêm hai quy trình 
 
 ---
 
-## 9. Kết quả: đo được
+## 10. Kết quả: đo được
 
 | Chỉ số | Kết quả |
 |---|---|
@@ -124,7 +137,7 @@ Cửa hàng điện máy không liên quan đến dự án thêm hai quy trình 
 
 ---
 
-## 10. Demo 1: quy trình không lách được
+## 11. Demo 1: quy trình không lách được
 
 1. `judge_student` tạo hồ sơ, đính kèm PDF; tệp `.html` bị từ chối.
 2. `judge_officer` thấy việc mới trong hộp việc không cần tải lại trang.
@@ -136,7 +149,7 @@ Cửa hàng điện máy không liên quan đến dự án thêm hai quy trình 
 
 ---
 
-## 11. Demo 2: đổi nghiệp vụ khi hệ thống đang chạy
+## 12. Demo 2: đổi nghiệp vụ khi hệ thống đang chạy
 
 1. `/console`, mở mô hình `onestop` đang có dữ liệu.
 2. Thêm một trường, xem kế hoạch: mức An toàn, áp dụng, không build lại.
@@ -148,7 +161,7 @@ Cửa hàng điện máy không liên quan đến dự án thêm hai quy trình 
 
 ---
 
-## 12. Demo 3: vận hành và dữ liệu
+## 13. Demo 3: vận hành và dữ liệu
 
 - **Thống kê:** theo trạng thái, đơn vị, thời gian xử lý, tỷ lệ đúng hạn.
 - **Lịch sử chống sửa:** `dxos history verify` báo chuỗi nguyên vẹn.
@@ -158,7 +171,7 @@ Cửa hàng điện máy không liên quan đến dự án thêm hai quy trình 
 
 ---
 
-## 13. Bốn nguyên lý của đề, mỗi nguyên lý một lệnh
+## 14. Bốn nguyên lý của đề, mỗi nguyên lý một lệnh
 
 | Nguyên lý | Bằng chứng |
 |---|---|
@@ -173,7 +186,7 @@ Từng bước ở mục 8 của `docs/DEMO.md`.
 
 ---
 
-## 14. Chưa có, và nói thẳng
+## 15. Chưa có, và nói thẳng
 
 - AI là trợ lý, dùng bộ phân loại hồ sơ đội tự huấn luyện để đề xuất giá trị một trường; người dùng xác nhận trước khi lưu; không có hỏi đáp trên tri thức nội bộ.
 - Một bản cài là Compose một máy; chưa chạy nhiều bản sao của lõi.
@@ -184,7 +197,7 @@ Danh sách đầy đủ ở `docs/dynamic-core/BACKLOG.md`.
 
 ---
 
-## 15. Định hướng
+## 16. Định hướng
 
 - Thêm họ quy trình và lĩnh vực chạy bằng tham số, giữ lõi không biết lĩnh vực nào.
 - Bật bộ phân loại tự huấn luyện cho thêm nghiệp vụ khi đạt điều kiện nghiệm thu.

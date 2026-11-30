@@ -122,13 +122,17 @@ Sự cố: nếu hộp việc không tự cập nhật, tải lại trang rồi 
 6. Đặt `required: true` cho trường `needed_at`, mà các hồ sơ mẫu để trống: kế hoạch bị từ chối và nêu số dòng vi phạm kèm vài mã hồ sơ, hệ thống vẫn chạy phiên bản đang chạy.
 7. Nghiệp vụ thứ hai trên cùng lõi: Một cửa sinh viên là họ duyệt hồ sơ, Đặt phòng là họ đặt chỗ theo khung giờ, và cả hai chạy cạnh nhau trong một lần cài.
    - Ở terminal chạy `dxos plan` với tệp [`room_booking.yaml`](../backend/dx-engine/src/main/resources/templates/room_booking.yaml): mô hình `rooms` là mô hình mới, mức **An toàn**, bốn thay đổi (hai vai, hai loại bản ghi), và không có dòng nào nhắc tới `onestop`.
-   - Ở tab "Soạn và áp dụng" chọn mẫu "Đặt phòng" trong thư viện mẫu rồi áp dụng.
-     Chạy `dxos status`: các container và image giữ nguyên, lõi không build lại.
-   - Ở tab Người dùng gán `judge_student` vai `GUEST` và `judge_officer` vai `MANAGER` của `rooms`.
-   - Cửa sổ `judge_officer`: tạo hai phòng, ví dụ `P101` và `P102`.
-   - Cửa sổ `judge_student`: cùng một lần đăng nhập, vừa còn danh sách hồ sơ của Một cửa sinh viên, vừa có "Lượt đặt phòng"; đặt `P101` một khung giờ.
-   - Cũng ở cửa sổ `judge_student`: đặt `P101` trùm lên khung giờ đó bị từ chối, đặt `P102` cùng khung giờ thì được.
-   - Cửa sổ `judge_officer`: xác nhận lượt đặt ở hộp việc; lượt đặt hiện trên lịch.
+   - Ở tab "Thư viện mẫu" bấm "Dùng mẫu này" ở thẻ "Đặt phòng"; ở tab "Soạn và áp dụng" bấm "Xem kế hoạch" (mô hình `rooms` từ phiên bản 0 lên 1, mức **An toàn**, bốn thay đổi) rồi "Áp dụng".
+     Tab "Mô hình đang chạy" khi đó có hai thẻ, `onestop` và `rooms`; chạy `dxos status`: các container và image giữ nguyên, lõi không build lại.
+   - Ở tab Người dùng bấm `judge_student` và gán vai `GUEST` của Rooms, bấm `judge_officer` và gán vai `MANAGER` của Rooms.
+     Vai mới chỉ có hiệu lực khi phiên của người đó làm mới, tối đa khoảng 5 phút, hoặc khi đăng nhập lại; nên gán vai trước khi mở cửa sổ của hai tài khoản, hoặc đăng nhập lại ở hai cửa sổ.
+   - Cửa sổ `judge_officer`: thanh bên có hai nhóm Onestop và Rooms; ở "Phòng" bấm Create để tạo hai phòng, ví dụ mã `P101` tên "Phòng họp 101" và mã `P102` tên "Phòng họp 102".
+   - Cửa sổ `judge_student`: cùng một lần đăng nhập, thanh bên vừa có danh sách hồ sơ của Một cửa sinh viên, vừa có "Lượt đặt phòng".
+     Ở "Lượt đặt phòng" bấm Create: ô "Phòng" tìm theo tên phòng, nên gõ `101` rồi chọn "Phòng họp 101"; nhập mục đích, và thời gian dạng `15/12/2026 09:00` đến `15/12/2026 11:00`.
+     Lượt đặt có trạng thái "Awaiting confirmation" và lịch sử ghi người tạo.
+   - Cũng ở cửa sổ `judge_student`: đặt "Phòng họp 101" từ `10:00` đến `12:00` cùng ngày bị từ chối với thông báo "The resource is already booked for this time"; đặt "Phòng họp 102" cùng khung giờ thì được.
+   - Cửa sổ `judge_officer`: cả hai lượt đặt có trong hộp việc; mở một lượt và bấm "Confirm", trạng thái thành "Confirmed" và lịch sử ghi người xác nhận.
+     Ở "Lượt đặt phòng" bấm "Calendar", chuyển tới tuần của ngày đặt: các lượt đặt hiện trên lịch, hai phòng cùng khung giờ nằm chồng lên nhau vì lịch gộp mọi phòng, nên đặt mục đích có tên phòng để dễ phân biệt.
    - Điều cần nói: quy trình duyệt của một cửa và quy tắc không đặt trùng của đặt phòng khác họ nhau, nhưng đăng nhập, phân quyền, lịch sử và hộp việc là cùng một lõi; thêm nghiệp vụ là thêm một tệp.
 
 Mô hình `rooms` ở lại sau lần tập, và lần sau `dxos plan` báo không có thay đổi; muốn thấy kế hoạch "mô hình mới" ở buổi thi thì tập bước này trên một bản cài khác.

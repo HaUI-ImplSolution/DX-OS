@@ -31,6 +31,7 @@ Mức hoàn thiện của từng tính năng ở [Ma trận bằng chứng](./ev
 | 20 | Sao không kèm Grafana cho số đo của lõi? |
 | 21 | Mất mạng thì hệ thống có chạy được không? |
 | 22 | Nhiều đội cũng khai báo nghiệp vụ bằng manifest hoặc gói, DX-OS khác ở đâu? |
+| 23 | Đề nêu bảy cụm dịch vụ Tầng 1, DX-OS còn thiếu cụm nào và vì sao? |
 
 ## 1. Open-Core nằm ở đâu, thành phần nào chạy headless?
 
@@ -76,9 +77,9 @@ Mức hoàn thiện của từng tính năng ở [Ma trận bằng chứng](./ev
 ## 5. Điểm nào thể hiện H-P-D-I thay vì một dashboard CRUD?
 
 - **H, môi trường số chung:** một lần đăng nhập, vai và đơn vị khai trong mô hình; sinh viên chỉ thấy hồ sơ của mình, cán bộ chỉ thấy hồ sơ của đơn vị mình hoặc được giao, và xử lý từ hộp việc.
-- **P, rào chắn và luồng tự động:** trạng thái chỉ đổi qua quy trình (gọi thẳng API để đổi bị chặn); từ chối và trả lại bắt buộc có lý do; người tạo không tự quyết hồ sơ của mình; hạn xử lý, quá hạn lên đầu hộp việc; việc sau khi duyệt chạy qua hàng đợi và được thử lại.
-- **D, một nguồn sự thật:** dữ liệu nghiệp vụ, lịch sử và hàng đợi cùng nằm ở PostgreSQL; lịch sử hồ sơ nối thành chuỗi hash; mọi thay đổi báo ra ngoài bằng webhook có chữ ký.
-- **I, trí tuệ:** một thành phần, trợ lý đề xuất giá trị một trường bằng bộ phân loại tự huấn luyện, người xác nhận trước khi ghi (xem câu 6 và 11).
+- **P, rào chắn (Poka-yoke) và luồng tự động:** các rào chắn nằm ở máy chủ, không ở giao diện; trạng thái chỉ đổi qua quy trình (gọi thẳng API để đổi bị chặn); từ chối và trả lại bắt buộc có lý do; người tạo không tự quyết hồ sơ của mình; hạn xử lý, quá hạn lên đầu hộp việc; việc sau khi duyệt chạy qua hàng đợi và được thử lại.
+- **D, một nguồn sự thật, không ốc đảo dữ liệu:** dữ liệu nghiệp vụ, lịch sử và hàng đợi cùng nằm ở PostgreSQL; lịch sử hồ sơ nối thành chuỗi hash; mọi thay đổi báo ra ngoài bằng webhook có chữ ký.
+- **I, trí tuệ:** một thành phần, trợ lý đề xuất giá trị một trường bằng bộ phân loại tự huấn luyện, người xác nhận trước khi ghi nên con người vẫn nằm trong vòng quyết định (xem câu 6 và 11).
 - **Bằng chứng:** `python3 e2e/api/check_demo.py` (tám tiêu chí của kịch bản trình diễn); `check_case.py`, `check_process.py`, `check_events.py`.
 
 ## 6. AI nằm ở đâu, dữ liệu và giới hạn là gì?
@@ -237,5 +238,14 @@ Mức hoàn thiện của từng tính năng ở [Ma trận bằng chứng](./ev
 - Hệ thống mức 1 và 2 không có dòng mã nào: mười mẫu đi kèm có 285 dòng khai báo và 0 dòng mã (đo bằng `tools/count_own_code.py`); mức 3 là phần logic ngoài lõi (dịch vụ gọi API, bên nhận webhook, hành động `check`).
 - Đổi nghiệp vụ khi đang chạy đi qua kế hoạch có mức rủi ro (`SAFE`, `MIGRATION`, `LOSS`): đổi tên trường bằng `renamed_from` giữ nguyên số dòng, còn thay đổi làm hồ sơ cũ vi phạm bị từ chối kèm số dòng và vài mã hồ sơ.
 - Một số thay đổi (hạn xử lý, trạng thái, hành động) chỉ áp dụng được khi thực thể không còn hồ sơ đang xử lý; kế hoạch báo trước điều đó.
-- Không so sánh với đội khác: đội chưa chạy repo của họ, chỉ đọc tài liệu.
+- Không so sánh với đội khác: một số đội cũng khai báo dữ liệu, quyền và quy trình trong một tệp, và đội chưa chạy repo của họ, chỉ đọc tài liệu và mẫu.
 - **Bằng chứng:** `docs/MODEL.md`; `docs/TARGETS.md` (mã tự viết, thời gian đổi mô hình); `e2e/api/check_change.py`; `python3 tools/count_own_code.py backend/dx-engine/src/main/resources/templates`.
+
+## 23. Đề nêu bảy cụm dịch vụ Tầng 1, DX-OS còn thiếu cụm nào và vì sao?
+
+- Phần mục đích yêu cầu của đề nêu bốn dịch vụ bắt buộc: định danh và đăng nhập một lần, cổng API, dữ liệu cấu trúc và phi cấu trúc, luồng công việc; cả bốn có và chạy headless.
+- Phần giới thiệu Tầng 1 nêu bảy cụm. Đội đọc bốn dịch vụ trên là điều kiện bắt buộc, phần còn lại là tầm nhìn; đây là cách đọc của đội, chưa có xác nhận của Ban tổ chức.
+- Đã có một phần: cổng API kèm giới hạn tốc độ, cách ly theo đơn vị và theo mô hình, hàng đợi gửi đi và webhook ký, lịch sử nối chuỗi hash, sao lưu và khôi phục, GitOps cho hạ tầng và nghiệp vụ.
+- Chưa có: két bí mật, chữ ký số và PKI, đa thuê giữa các tổ chức, che dữ liệu cá nhân, tìm toàn văn, số liệu đóng băng theo kỳ, lớp ngữ nghĩa dựng sẵn cho báo cáo, kịch bản serverless và trục streaming riêng.
+- Lý do: lõi tự cài trên một máy, nên các cụm này là thành phần người triển khai gắn ở biên của lõi; đội chọn làm sâu việc khai báo mô hình và đổi mô hình an toàn thay vì mở rộng bề ngang. Mở lại nếu Ban tổ chức xác nhận cả bảy cụm là bắt buộc.
+- **Bằng chứng:** [`DANH_GIA.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/DANH_GIA.md) mục 3; [Việc tồn đọng](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md), dòng "Cụm Tầng 1 ngoài bốn dịch vụ bắt buộc".

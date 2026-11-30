@@ -391,7 +391,7 @@ function FieldDetail({
                 fullWidth
                 label={t("Bắt buộc khi")}
                 value={text(field.required_when)}
-                helperText={t("Một phép so sánh hoặc nhiều phép nối bằng and, or, not; ví dụ loai == Hoãn thi")}
+                helperText={t("Một phép so sánh hoặc nhiều phép nối bằng and, or, not; ví dụ loai == Khẩn")}
                 sx={DENSE}
                 onChange={(event) => onChange({ required_when: event.target.value === "" ? undefined : event.target.value })}
               />

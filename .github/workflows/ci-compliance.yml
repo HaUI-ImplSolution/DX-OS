@@ -110,6 +110,10 @@ jobs:
           done
           grep -q '^## \[Unreleased\]' CHANGELOG.md || { echo "::error::CHANGELOG.md has no [Unreleased] section"; exit 1; }
 
+      # The sample models hold the words of a domain; the code of the core never does.
+      - name: The core code names no business domain
+        run: python3 .github/scripts/check_core_vocabulary.py
+
       - name: Shell scripts parse and are executable
         run: |
           git ls-files '*.sh' | while read -r script; do

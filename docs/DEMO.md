@@ -120,8 +120,18 @@ Sự cố: nếu hộp việc không tự cập nhật, tải lại trang rồi 
 4. Quay lại cửa sổ `judge_student`, tải lại: form tạo hồ sơ có trường mới, hồ sơ cũ còn nguyên.
 5. Đổi tên một trường bằng `renamed_from: <tên cũ>`: kế hoạch hiện mức cần chuyển dữ liệu và nói rõ giữ nguyên số dòng.
 6. Đặt `required: true` cho trường `needed_at`, mà các hồ sơ mẫu để trống: kế hoạch bị từ chối và nêu số dòng vi phạm kèm vài mã hồ sơ, hệ thống vẫn chạy phiên bản đang chạy.
-7. Thư viện mẫu: nạp một mô hình khác họ quy trình (hỗ trợ kỹ thuật hoặc đặt phòng), chạy được ngay mà không sửa mã lõi.
-   Mô hình đặt phòng có chế độ lịch.
+7. Nghiệp vụ thứ hai trên cùng lõi: Một cửa sinh viên là họ duyệt hồ sơ, Đặt phòng là họ đặt chỗ theo khung giờ, và cả hai chạy cạnh nhau trong một lần cài.
+   - Ở terminal chạy `dxos plan` với tệp [`room_booking.yaml`](../backend/dx-engine/src/main/resources/templates/room_booking.yaml): mô hình `rooms` là mô hình mới, mức **An toàn**, bốn thay đổi (hai vai, hai loại bản ghi), và không có dòng nào nhắc tới `onestop`.
+   - Ở tab "Soạn và áp dụng" chọn mẫu "Đặt phòng" trong thư viện mẫu rồi áp dụng.
+     Chạy `dxos status`: các container và image giữ nguyên, lõi không build lại.
+   - Ở tab Người dùng gán `judge_student` vai `GUEST` và `judge_officer` vai `MANAGER` của `rooms`.
+   - Cửa sổ `judge_officer`: tạo hai phòng, ví dụ `P101` và `P102`.
+   - Cửa sổ `judge_student`: cùng một lần đăng nhập, vừa còn danh sách hồ sơ của Một cửa sinh viên, vừa có "Lượt đặt phòng"; đặt `P101` một khung giờ.
+   - Cũng ở cửa sổ `judge_student`: đặt `P101` trùm lên khung giờ đó bị từ chối, đặt `P102` cùng khung giờ thì được.
+   - Cửa sổ `judge_officer`: xác nhận lượt đặt ở hộp việc; lượt đặt hiện trên lịch.
+   - Điều cần nói: quy trình duyệt của một cửa và quy tắc không đặt trùng của đặt phòng khác họ nhau, nhưng đăng nhập, phân quyền, lịch sử và hộp việc là cùng một lõi; thêm nghiệp vụ là thêm một tệp.
+
+Mô hình `rooms` ở lại sau lần tập, và lần sau `dxos plan` báo không có thay đổi; muốn thấy kế hoạch "mô hình mới" ở buổi thi thì tập bước này trên một bản cài khác.
 
 Sự cố: nếu kế hoạch báo lỗi ở một dòng, đọc lỗi cho hội đồng (lỗi chỉ đúng dòng và cột là một phần của điểm nhấn), sửa rồi bấm lại; không áp dụng khi chưa rõ kế hoạch.
 

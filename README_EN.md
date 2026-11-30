@@ -147,12 +147,23 @@ The four technical principles of the brief (separating data by life cycle, conve
 
 ## Known limits
 
+**Product**
+
 - The AI part is one assistant that suggests a value for one field, and the user confirms before saving; it works for a few of the shipped templates, and a new business needs its own data and training; there is no question answering over internal knowledge.
+- The assistant's accuracy was measured on sentences the team wrote, not on real cases; it can reject a valid sentence or suggest a wrong value for a phrasing it has not seen.
 - An install runs on one machine with Docker Compose; the core does not run as several replicas.
 - Device readings enter the core through the common API; the core keeps no device state.
-- There is no digital signature, secret vault, multi-tenancy across organizations or full-text search.
+- Some model changes, such as deadlines, states and actions, can be applied only when the entity has no case in progress; the plan says so beforehand and refuses the change otherwise.
+- The tamper-evident history detects edits and does not prevent them; someone who can edit both the database and the file store is exposed only by comparing with the hash a webhook receiver has kept.
+- Search covers the text fields of a case only, not the content of attached files.
+- A change to the role of a signed-in user takes effect after about 5 minutes at most.
 - Windows users run the Linux version in WSL2 with Docker Desktop; there is no version that runs directly on Windows.
 - Some documents, such as the operations and testing guides, are in Vietnamese only.
+
+**Left out on purpose**
+
+- Digital signatures, a secret vault, masking of single fields and multi-tenancy across organizations: they lie outside the four services the brief requires, and the deployer attaches them at the edge of the core; isolation today is per model.
+- A digital twin of devices: a reading becomes an incident case with the same process and permissions as any other case, and the core keeps no real-time state.
 
 The full list and the reasons are in [`BACKLOG.md`](./docs/dynamic-core/BACKLOG.md) (Vietnamese); where the project goes next is in [`ROADMAP.md`](./ROADMAP.md) (Vietnamese).
 

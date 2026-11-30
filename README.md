@@ -147,12 +147,23 @@ Bốn nguyên lý kỹ thuật của đề (tách theo vòng đời dữ liệu,
 
 ## Giới hạn đã biết
 
+**Sản phẩm**
+
 - Phần AI là một trợ lý đề xuất giá trị một trường, người dùng xác nhận trước khi lưu; trợ lý mới dùng được cho vài mẫu có sẵn, nghiệp vụ mới cần dữ liệu và huấn luyện riêng; chưa có hỏi đáp trên tri thức nội bộ.
+- Độ chính xác của trợ lý được đo trên câu do đội viết, chưa đo trên hồ sơ thật; trợ lý có thể từ chối câu hợp lệ hoặc gợi ý sai với cách nói chưa gặp.
 - Một bản cài chạy trên một máy bằng Docker Compose; chưa chạy nhiều bản sao của lõi.
 - Số đo của thiết bị vào lõi qua API chung; lõi không giữ trạng thái thiết bị.
-- Chưa có chữ ký số, két bí mật, đa thuê giữa các tổ chức và tìm kiếm toàn văn.
+- Một số thay đổi mô hình, như hạn xử lý, trạng thái và hành động, chỉ làm được khi thực thể không còn hồ sơ đang xử lý; kế hoạch báo trước và từ chối nếu chưa đủ điều kiện.
+- Lịch sử chống sửa là cơ chế phát hiện, không ngăn việc sửa; người sửa được cả cơ sở dữ liệu lẫn kho tệp chỉ bị lộ khi đối chiếu với giá trị mà bên nhận webhook đã giữ.
+- Tìm kiếm chỉ trong các trường chữ của hồ sơ, không tìm trong nội dung tệp đính kèm.
+- Đổi vai của người đang đăng nhập có hiệu lực sau tối đa khoảng 5 phút.
 - Người dùng Windows chạy bản Linux trong WSL2 với Docker Desktop; không có bản chạy thẳng trên Windows.
 - Một số tài liệu, như hướng dẫn vận hành và kiểm thử, chỉ có tiếng Việt.
+
+**Chủ động không làm**
+
+- Chữ ký số, két bí mật, che dữ liệu theo trường và đa thuê giữa các tổ chức: nằm ngoài bốn dịch vụ bắt buộc của đề, và người triển khai gắn chúng ở biên của lõi; cách ly hiện theo từng mô hình.
+- Bản sao số của thiết bị: số đo thành hồ sơ sự cố có quy trình và quyền như hồ sơ khác, lõi không giữ trạng thái thời gian thực.
 
 Danh sách đầy đủ và lý do ở [`BACKLOG.md`](./docs/dynamic-core/BACKLOG.md); hướng đi tiếp ở [`ROADMAP.md`](./ROADMAP.md).
 

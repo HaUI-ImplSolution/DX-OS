@@ -142,7 +142,7 @@ Cửa hàng điện máy không liên quan đến dự án thêm hai quy trình 
 2. Thêm một trường, xem kế hoạch: mức An toàn, áp dụng, không build lại.
 3. Đổi tên trường bằng `renamed_from`: số dòng giữ nguyên.
 4. Đặt `required: true` cho trường mà hồ sơ cũ để trống: kế hoạch bị từ chối, nêu số dòng vi phạm, hệ thống vẫn chạy bản cũ.
-5. Nạp mẫu đặt phòng: chạy được ngay, có chế độ lịch.
+5. Nạp mẫu đặt phòng, khác họ quy trình với một cửa: chạy cạnh `onestop` ngay, không build lại; cùng một đăng nhập thấy cả hai nghiệp vụ, đặt trùng giờ bị từ chối.
 
 <!-- Lỗi chỉ đúng dòng và cột là điểm nhấn; đọc cho hội đồng rồi sửa. -->
 

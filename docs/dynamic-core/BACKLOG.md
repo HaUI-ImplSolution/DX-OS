@@ -23,7 +23,6 @@ Việc còn lại trước hạn nằm ở mục 2.
 | Việc | Ghi chú |
 |---|---|
 | Nâng thành phần lên dòng mới | APISIX 3.11 và Spring Boot 4.1 đang ở dòng cũ; Dependabot chỉ mở bản vá của hai thành phần này, nên nâng làm tay: đọc ghi chú phát hành rồi chạy các kiểm của `docs/TESTING.md` (kiểm cổng và e2e) |
-| Tài liệu tiếng Anh | Một số tài liệu, như Vận hành và Kiểm thử, chưa có bản tiếng Anh |
 | Cảnh báo Scorecard và huy hiệu | Tab Security có 6 cảnh báo của Scorecard chưa duyệt (Maintained, CodeReview, Vulnerabilities, CITests, TokenPermissions hai cảnh báo); huy hiệu OpenSSF Best Practices mức passing còn ba tiêu chí khuyến nghị chưa đạt (`test_most`, `warnings_strict`, `dynamic_analysis`) |
 
 ## 4. Giới hạn chấp nhận
@@ -32,6 +31,7 @@ Việc còn lại trước hạn nằm ở mục 2.
 
 | Việc | Ghi chú |
 |---|---|
+| Tài liệu chỉ có tiếng Việt | `OPERATIONS.md`, `TESTING.md`, `DEPLOY.md`, `DEMO.md` và `AI.md` dài và dùng nội bộ nên không dịch; bản tiếng Anh các tài liệu còn lại nằm ở `docs/en/` |
 | Đóng góp tập trung | Một thành viên giữ khoảng hai phần ba commit; lịch sử commit không sửa được, và `CODEOWNERS` đã nêu ba thành viên cho mọi đường dẫn |
 | Phỏng vấn khách hàng | Không làm; mục Khách hàng và giá trị của `docs/dynamic-core/README.md` là giả thuyết, chưa kiểm chứng với khách hàng thật |
 | Bên thứ ba dùng dữ liệu Claude soạn | Phần do Claude soạn công bố công khai theo CC-BY-4.0, giấy phép này không cho đội cấm bên thứ ba huấn luyện chatbot hoặc mô hình sinh văn bản, điều mà điều khoản của Anthropic cấm; thẻ dữ liệu nêu rõ rủi ro, và mô hình của đội là bộ phân loại nên không vi phạm; chỉ hết khi thay phần do Claude soạn bằng câu đội viết |

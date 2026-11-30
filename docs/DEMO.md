@@ -32,6 +32,18 @@ Bảng điều khiển `/console` và màn hình giám sát chỉ dành cho qu�
 
 Bảng tài khoản ở mục [Tài khoản thử](#tài-khoản-thử).
 
+## Nếu mạng ở buổi thi có sự cố
+
+Bản công khai chạy trên máy chủ qua Internet, nên chuẩn bị thêm một bản tự cài ngay trên máy trình diễn.
+Làm trước ngày thi, khi còn mạng:
+
+1. Cài bản `2.1.0` bằng `dxos-install.sh`, rồi `dxos start onestop.yaml`; lần đầu lệnh tải xong mọi image về máy.
+2. `dxos demo` để có bốn tài khoản thử và hồ sơ mẫu, ghi lại mật khẩu in ra.
+3. Chạy `dxos archive` một lần để extension DuckDB được tải về.
+4. `dxos stop` rồi ngắt mạng và `dxos start` lại: mọi bước của kịch bản chạy ở `http://localhost:9080`.
+
+Mạng sự cố giữa buổi thi thì mở bản này thay cho bản công khai; các bước, tài khoản và kết quả mong đợi giữ nguyên, chỉ đổi địa chỉ.
+
 ## Tiến trình
 
 | Phút | Phần | Nội dung |

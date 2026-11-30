@@ -364,7 +364,7 @@ SHIPPED_BASES = {
     "frontend": "nginx:1.30-alpine-slim",
     "portal": "nginx:1.30-alpine-slim",
     "sso": "eclipse-temurin:21-jre-jammy",
-    "assistant": "node:24.16.0-alpine",
+    "assistant": "node:24.22.3-alpine",
     "clamav": "clamav/clamav:1.5.4",
 }
 COPIED_SCRIPTS = [("frontend/scripts/third-party-licenses.mjs", "assistant/scripts/third-party-licenses.mjs")]

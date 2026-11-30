@@ -2782,7 +2782,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `gitleaks/gitleaks` | v8.30.1 | MIT | image |  |
 | `nginx` | 1.30-alpine-slim | BSD-2-Clause | image |  |
 | `node` | 22-alpine | MIT | image |  |
-| `node` | 24.16.0-alpine | MIT | image |  |
+| `node` | 24.22.3-alpine | MIT | image |  |
 | `pgplex/pgschema` | 1.13.4 | Apache-2.0 | image |  |
 | `postgres` | 16-bookworm | PostgreSQL | image |  |
 | `prom/prometheus` | v3.13.5 | Apache-2.0 | image |  |

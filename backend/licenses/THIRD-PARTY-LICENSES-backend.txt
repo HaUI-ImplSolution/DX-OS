@@ -6,8 +6,8 @@ given once with the libraries that share it. The license of DX-OS itself is in t
 ================================================================================
 LICENSE text of 18 packages:
   com.fasterxml.jackson.core:jackson-annotations 2.21
-  com.fasterxml.jackson.core:jackson-core 2.21.7
-  com.fasterxml.jackson.core:jackson-databind 2.21.7
+  com.fasterxml.jackson.core:jackson-core 2.21.8
+  com.fasterxml.jackson.core:jackson-databind 2.21.8
   jakarta.inject:jakarta.inject-api 2.0.1
   joda-time:joda-time 2.14.0
   org.apache.logging.log4j:log4j-api 2.25.5
@@ -16,13 +16,13 @@ LICENSE text of 18 packages:
   org.apache.tomcat.embed:tomcat-embed-el 11.0.27
   org.apache.tomcat.embed:tomcat-embed-websocket 11.0.27
   org.hibernate.models:hibernate-models 1.1.2
-  org.hibernate.orm:hibernate-core 7.4.13.Final
-  org.hibernate.validator:hibernate-validator 9.1.5.Final
+  org.hibernate.orm:hibernate-core 7.4.15.Final
+  org.hibernate.validator:hibernate-validator 9.1.6.Final
   org.springdoc:springdoc-openapi-starter-common 3.2.0
   org.springdoc:springdoc-openapi-starter-webmvc-api 3.2.0
   software.amazon.awssdk:third-party-jackson-core 2.57.10
-  tools.jackson.core:jackson-core 3.1.7
-  tools.jackson.core:jackson-databind 3.1.7
+  tools.jackson.core:jackson-core 3.1.8
+  tools.jackson.core:jackson-databind 3.1.8
 
 Apache License
                            Version 2.0, January 2004
@@ -228,7 +228,7 @@ Apache License
 
 ================================================================================
 LICENSE text of 1 packages:
-  com.fasterxml.jackson.dataformat:jackson-dataformat-yaml 2.21.7
+  com.fasterxml.jackson.dataformat:jackson-dataformat-yaml 2.21.8
 
 This copy of Jackson JSON processor YAML module is licensed under the
 Apache (Software) License, version 2.0 ("the License").
@@ -241,7 +241,7 @@ http://www.apache.org/licenses/LICENSE-2.0
 
 ================================================================================
 LICENSE text of 1 packages:
-  com.fasterxml.jackson.datatype:jackson-datatype-jsr310 2.21.7
+  com.fasterxml.jackson.datatype:jackson-datatype-jsr310 2.21.8
 
 This copy of Jackson JSON processor Java 8 Date/Time module is licensed under the
 Apache (Software) License, version 2.0 ("the License").
@@ -487,59 +487,59 @@ Apache License
 
 ================================================================================
 LICENSE text of 53 packages:
-  io.micrometer:micrometer-commons 1.17.2
-  io.micrometer:micrometer-core 1.17.2
-  io.micrometer:micrometer-jakarta9 1.17.2
-  io.micrometer:micrometer-observation 1.17.2
-  io.micrometer:micrometer-registry-prometheus 1.17.2
-  org.springframework.boot:spring-boot 4.1.2
-  org.springframework.boot:spring-boot-actuator 4.1.2
-  org.springframework.boot:spring-boot-actuator-autoconfigure 4.1.2
-  org.springframework.boot:spring-boot-autoconfigure 4.1.2
-  org.springframework.boot:spring-boot-data-commons 4.1.2
-  org.springframework.boot:spring-boot-data-jpa 4.1.2
-  org.springframework.boot:spring-boot-flyway 4.1.2
-  org.springframework.boot:spring-boot-health 4.1.2
-  org.springframework.boot:spring-boot-hibernate 4.1.2
-  org.springframework.boot:spring-boot-http-converter 4.1.2
-  org.springframework.boot:spring-boot-jackson 4.1.2
-  org.springframework.boot:spring-boot-jdbc 4.1.2
-  org.springframework.boot:spring-boot-jpa 4.1.2
-  org.springframework.boot:spring-boot-micrometer-metrics 4.1.2
-  org.springframework.boot:spring-boot-micrometer-observation 4.1.2
-  org.springframework.boot:spring-boot-persistence 4.1.2
-  org.springframework.boot:spring-boot-security 4.1.2
-  org.springframework.boot:spring-boot-security-oauth2-resource-server 4.1.2
-  org.springframework.boot:spring-boot-servlet 4.1.2
-  org.springframework.boot:spring-boot-sql 4.1.2
-  org.springframework.boot:spring-boot-starter 4.1.2
-  org.springframework.boot:spring-boot-starter-actuator 4.1.2
-  org.springframework.boot:spring-boot-starter-data-jpa 4.1.2
-  org.springframework.boot:spring-boot-starter-flyway 4.1.2
-  org.springframework.boot:spring-boot-starter-jackson 4.1.2
-  org.springframework.boot:spring-boot-starter-jdbc 4.1.2
-  org.springframework.boot:spring-boot-starter-logging 4.1.2
-  org.springframework.boot:spring-boot-starter-micrometer-metrics 4.1.2
-  org.springframework.boot:spring-boot-starter-oauth2-resource-server 4.1.2
-  org.springframework.boot:spring-boot-starter-security 4.1.2
-  org.springframework.boot:spring-boot-starter-tomcat 4.1.2
-  org.springframework.boot:spring-boot-starter-tomcat-runtime 4.1.2
-  org.springframework.boot:spring-boot-starter-validation 4.1.2
-  org.springframework.boot:spring-boot-starter-web 4.1.2
-  org.springframework.boot:spring-boot-tomcat 4.1.2
-  org.springframework.boot:spring-boot-transaction 4.1.2
-  org.springframework.boot:spring-boot-validation 4.1.2
-  org.springframework.boot:spring-boot-web-server 4.1.2
-  org.springframework.boot:spring-boot-webmvc 4.1.2
-  org.springframework.data:spring-data-commons 4.1.2
-  org.springframework.data:spring-data-jpa 4.1.2
-  org.springframework.security:spring-security-config 7.1.2
-  org.springframework.security:spring-security-core 7.1.2
-  org.springframework.security:spring-security-crypto 7.1.2
-  org.springframework.security:spring-security-oauth2-core 7.1.2
-  org.springframework.security:spring-security-oauth2-jose 7.1.2
-  org.springframework.security:spring-security-oauth2-resource-server 7.1.2
-  org.springframework.security:spring-security-web 7.1.2
+  io.micrometer:micrometer-commons 1.17.3
+  io.micrometer:micrometer-core 1.17.3
+  io.micrometer:micrometer-jakarta9 1.17.3
+  io.micrometer:micrometer-observation 1.17.3
+  io.micrometer:micrometer-registry-prometheus 1.17.3
+  org.springframework.boot:spring-boot 4.1.3
+  org.springframework.boot:spring-boot-actuator 4.1.3
+  org.springframework.boot:spring-boot-actuator-autoconfigure 4.1.3
+  org.springframework.boot:spring-boot-autoconfigure 4.1.3
+  org.springframework.boot:spring-boot-data-commons 4.1.3
+  org.springframework.boot:spring-boot-data-jpa 4.1.3
+  org.springframework.boot:spring-boot-flyway 4.1.3
+  org.springframework.boot:spring-boot-health 4.1.3
+  org.springframework.boot:spring-boot-hibernate 4.1.3
+  org.springframework.boot:spring-boot-http-converter 4.1.3
+  org.springframework.boot:spring-boot-jackson 4.1.3
+  org.springframework.boot:spring-boot-jdbc 4.1.3
+  org.springframework.boot:spring-boot-jpa 4.1.3
+  org.springframework.boot:spring-boot-micrometer-metrics 4.1.3
+  org.springframework.boot:spring-boot-micrometer-observation 4.1.3
+  org.springframework.boot:spring-boot-persistence 4.1.3
+  org.springframework.boot:spring-boot-security 4.1.3
+  org.springframework.boot:spring-boot-security-oauth2-resource-server 4.1.3
+  org.springframework.boot:spring-boot-servlet 4.1.3
+  org.springframework.boot:spring-boot-sql 4.1.3
+  org.springframework.boot:spring-boot-starter 4.1.3
+  org.springframework.boot:spring-boot-starter-actuator 4.1.3
+  org.springframework.boot:spring-boot-starter-data-jpa 4.1.3
+  org.springframework.boot:spring-boot-starter-flyway 4.1.3
+  org.springframework.boot:spring-boot-starter-jackson 4.1.3
+  org.springframework.boot:spring-boot-starter-jdbc 4.1.3
+  org.springframework.boot:spring-boot-starter-logging 4.1.3
+  org.springframework.boot:spring-boot-starter-micrometer-metrics 4.1.3
+  org.springframework.boot:spring-boot-starter-oauth2-resource-server 4.1.3
+  org.springframework.boot:spring-boot-starter-security 4.1.3
+  org.springframework.boot:spring-boot-starter-tomcat 4.1.3
+  org.springframework.boot:spring-boot-starter-tomcat-runtime 4.1.3
+  org.springframework.boot:spring-boot-starter-validation 4.1.3
+  org.springframework.boot:spring-boot-starter-web 4.1.3
+  org.springframework.boot:spring-boot-tomcat 4.1.3
+  org.springframework.boot:spring-boot-transaction 4.1.3
+  org.springframework.boot:spring-boot-validation 4.1.3
+  org.springframework.boot:spring-boot-web-server 4.1.3
+  org.springframework.boot:spring-boot-webmvc 4.1.3
+  org.springframework.data:spring-data-commons 4.1.3
+  org.springframework.data:spring-data-jpa 4.1.3
+  org.springframework.security:spring-security-config 7.1.3
+  org.springframework.security:spring-security-core 7.1.3
+  org.springframework.security:spring-security-crypto 7.1.3
+  org.springframework.security:spring-security-oauth2-core 7.1.3
+  org.springframework.security:spring-security-oauth2-jose 7.1.3
+  org.springframework.security:spring-security-oauth2-resource-server 7.1.3
+  org.springframework.security:spring-security-web 7.1.3
 
 Apache License
                            Version 2.0, January 2004
@@ -1985,9 +1985,9 @@ Copyright (c) 2017, 2018 Oracle and/or its affiliates. All rights reserved.
 
 ================================================================================
 LICENSE text of 1 packages:
-  net.bytebuddy:byte-buddy 1.18.15
+  net.bytebuddy:byte-buddy 1.18.17
 
-This product bundles ASM 9.11, which is available under a "3-clause BSD"
+This product bundles ASM 9.11.1, which is available under a "3-clause BSD"
 license. For details, see licenses/ASM. For more information visit https://asm.ow2.io.
 
 Apache License
@@ -2169,7 +2169,7 @@ Apache License
 
 ================================================================================
 LICENSE text of 1 packages:
-  net.bytebuddy:byte-buddy 1.18.15
+  net.bytebuddy:byte-buddy 1.18.17
 
 ASM: a very small and fast Java bytecode manipulation framework
 Copyright (c) 2000-2011 INRIA, France Telecom
@@ -4576,7 +4576,7 @@ version(s), and exceptions or additional permissions here}."
 
 ================================================================================
 LICENSE text of 1 packages:
-  org.aspectj:aspectjweaver 1.9.25.1
+  org.aspectj:aspectjweaver 1.9.27
 
 SPDX-License-Identifier: EPL-2.0 AND BSD-3-Clause AND Apache-1.1
 
@@ -6130,17 +6130,17 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
 LICENSE text of 11 packages:
-  org.springframework:spring-aop 7.0.10
-  org.springframework:spring-aspects 7.0.10
-  org.springframework:spring-beans 7.0.10
-  org.springframework:spring-context 7.0.10
-  org.springframework:spring-core 7.0.10
-  org.springframework:spring-expression 7.0.10
-  org.springframework:spring-jdbc 7.0.10
-  org.springframework:spring-orm 7.0.10
-  org.springframework:spring-tx 7.0.10
-  org.springframework:spring-web 7.0.10
-  org.springframework:spring-webmvc 7.0.10
+  org.springframework:spring-aop 7.0.11
+  org.springframework:spring-aspects 7.0.11
+  org.springframework:spring-beans 7.0.11
+  org.springframework:spring-context 7.0.11
+  org.springframework:spring-core 7.0.11
+  org.springframework:spring-expression 7.0.11
+  org.springframework:spring-jdbc 7.0.11
+  org.springframework:spring-orm 7.0.11
+  org.springframework:spring-tx 7.0.11
+  org.springframework:spring-web 7.0.11
+  org.springframework:spring-webmvc 7.0.11
 
 Apache License
                            Version 2.0, January 2004
@@ -6679,7 +6679,7 @@ Apache License
 ================================================================================
 NOTICE text of 2 packages:
   com.fasterxml.jackson.core:jackson-annotations 2.21
-  com.fasterxml.jackson.core:jackson-databind 2.21.7
+  com.fasterxml.jackson.core:jackson-databind 2.21.8
 
 # Jackson JSON processor
 
@@ -6705,7 +6705,7 @@ from the source code management (SCM) system project uses.
 
 ================================================================================
 NOTICE text of 2 packages:
-  com.fasterxml.jackson.core:jackson-core 2.21.7
+  com.fasterxml.jackson.core:jackson-core 2.21.8
   software.amazon.awssdk:third-party-jackson-core 2.57.10
 
 # Jackson JSON processor
@@ -6753,7 +6753,7 @@ See Schubfach-LICENSE.
 
 ================================================================================
 NOTICE text of 1 packages:
-  com.fasterxml.jackson.dataformat:jackson-dataformat-yaml 2.21.7
+  com.fasterxml.jackson.dataformat:jackson-dataformat-yaml 2.21.8
 
 # Jackson JSON processor
 
@@ -6779,7 +6779,7 @@ from the source code management (SCM) system project uses.
 
 ================================================================================
 NOTICE text of 1 packages:
-  com.fasterxml.jackson.datatype:jackson-datatype-jsr310 2.21.7
+  com.fasterxml.jackson.datatype:jackson-datatype-jsr310 2.21.8
 
 # Jackson JSON processor
 
@@ -6856,11 +6856,11 @@ The Apache Software Foundation (https://www.apache.org/).
 
 ================================================================================
 NOTICE text of 5 packages:
-  io.micrometer:micrometer-commons 1.17.2
-  io.micrometer:micrometer-core 1.17.2
-  io.micrometer:micrometer-jakarta9 1.17.2
-  io.micrometer:micrometer-observation 1.17.2
-  io.micrometer:micrometer-registry-prometheus 1.17.2
+  io.micrometer:micrometer-commons 1.17.3
+  io.micrometer:micrometer-core 1.17.3
+  io.micrometer:micrometer-jakarta9 1.17.3
+  io.micrometer:micrometer-observation 1.17.3
+  io.micrometer:micrometer-registry-prometheus 1.17.3
 
 Micrometer
 
@@ -7382,7 +7382,7 @@ Joda.org (https://www.joda.org/).
 
 ================================================================================
 NOTICE text of 1 packages:
-  net.bytebuddy:byte-buddy 1.18.15
+  net.bytebuddy:byte-buddy 1.18.17
 
 Copyright 2014 - Present Rafael Winterhalter
 
@@ -7914,47 +7914,47 @@ Refactored SqlBuilder class (SQL, AbstractSQL)
 
 ================================================================================
 NOTICE text of 39 packages:
-  org.springframework.boot:spring-boot 4.1.2
-  org.springframework.boot:spring-boot-actuator 4.1.2
-  org.springframework.boot:spring-boot-actuator-autoconfigure 4.1.2
-  org.springframework.boot:spring-boot-autoconfigure 4.1.2
-  org.springframework.boot:spring-boot-data-commons 4.1.2
-  org.springframework.boot:spring-boot-data-jpa 4.1.2
-  org.springframework.boot:spring-boot-flyway 4.1.2
-  org.springframework.boot:spring-boot-health 4.1.2
-  org.springframework.boot:spring-boot-hibernate 4.1.2
-  org.springframework.boot:spring-boot-http-converter 4.1.2
-  org.springframework.boot:spring-boot-jackson 4.1.2
-  org.springframework.boot:spring-boot-jdbc 4.1.2
-  org.springframework.boot:spring-boot-jpa 4.1.2
-  org.springframework.boot:spring-boot-micrometer-metrics 4.1.2
-  org.springframework.boot:spring-boot-micrometer-observation 4.1.2
-  org.springframework.boot:spring-boot-persistence 4.1.2
-  org.springframework.boot:spring-boot-security 4.1.2
-  org.springframework.boot:spring-boot-security-oauth2-resource-server 4.1.2
-  org.springframework.boot:spring-boot-servlet 4.1.2
-  org.springframework.boot:spring-boot-sql 4.1.2
-  org.springframework.boot:spring-boot-starter 4.1.2
-  org.springframework.boot:spring-boot-starter-actuator 4.1.2
-  org.springframework.boot:spring-boot-starter-data-jpa 4.1.2
-  org.springframework.boot:spring-boot-starter-flyway 4.1.2
-  org.springframework.boot:spring-boot-starter-jackson 4.1.2
-  org.springframework.boot:spring-boot-starter-jdbc 4.1.2
-  org.springframework.boot:spring-boot-starter-logging 4.1.2
-  org.springframework.boot:spring-boot-starter-micrometer-metrics 4.1.2
-  org.springframework.boot:spring-boot-starter-oauth2-resource-server 4.1.2
-  org.springframework.boot:spring-boot-starter-security 4.1.2
-  org.springframework.boot:spring-boot-starter-tomcat 4.1.2
-  org.springframework.boot:spring-boot-starter-tomcat-runtime 4.1.2
-  org.springframework.boot:spring-boot-starter-validation 4.1.2
-  org.springframework.boot:spring-boot-starter-web 4.1.2
-  org.springframework.boot:spring-boot-tomcat 4.1.2
-  org.springframework.boot:spring-boot-transaction 4.1.2
-  org.springframework.boot:spring-boot-validation 4.1.2
-  org.springframework.boot:spring-boot-web-server 4.1.2
-  org.springframework.boot:spring-boot-webmvc 4.1.2
+  org.springframework.boot:spring-boot 4.1.3
+  org.springframework.boot:spring-boot-actuator 4.1.3
+  org.springframework.boot:spring-boot-actuator-autoconfigure 4.1.3
+  org.springframework.boot:spring-boot-autoconfigure 4.1.3
+  org.springframework.boot:spring-boot-data-commons 4.1.3
+  org.springframework.boot:spring-boot-data-jpa 4.1.3
+  org.springframework.boot:spring-boot-flyway 4.1.3
+  org.springframework.boot:spring-boot-health 4.1.3
+  org.springframework.boot:spring-boot-hibernate 4.1.3
+  org.springframework.boot:spring-boot-http-converter 4.1.3
+  org.springframework.boot:spring-boot-jackson 4.1.3
+  org.springframework.boot:spring-boot-jdbc 4.1.3
+  org.springframework.boot:spring-boot-jpa 4.1.3
+  org.springframework.boot:spring-boot-micrometer-metrics 4.1.3
+  org.springframework.boot:spring-boot-micrometer-observation 4.1.3
+  org.springframework.boot:spring-boot-persistence 4.1.3
+  org.springframework.boot:spring-boot-security 4.1.3
+  org.springframework.boot:spring-boot-security-oauth2-resource-server 4.1.3
+  org.springframework.boot:spring-boot-servlet 4.1.3
+  org.springframework.boot:spring-boot-sql 4.1.3
+  org.springframework.boot:spring-boot-starter 4.1.3
+  org.springframework.boot:spring-boot-starter-actuator 4.1.3
+  org.springframework.boot:spring-boot-starter-data-jpa 4.1.3
+  org.springframework.boot:spring-boot-starter-flyway 4.1.3
+  org.springframework.boot:spring-boot-starter-jackson 4.1.3
+  org.springframework.boot:spring-boot-starter-jdbc 4.1.3
+  org.springframework.boot:spring-boot-starter-logging 4.1.3
+  org.springframework.boot:spring-boot-starter-micrometer-metrics 4.1.3
+  org.springframework.boot:spring-boot-starter-oauth2-resource-server 4.1.3
+  org.springframework.boot:spring-boot-starter-security 4.1.3
+  org.springframework.boot:spring-boot-starter-tomcat 4.1.3
+  org.springframework.boot:spring-boot-starter-tomcat-runtime 4.1.3
+  org.springframework.boot:spring-boot-starter-validation 4.1.3
+  org.springframework.boot:spring-boot-starter-web 4.1.3
+  org.springframework.boot:spring-boot-tomcat 4.1.3
+  org.springframework.boot:spring-boot-transaction 4.1.3
+  org.springframework.boot:spring-boot-validation 4.1.3
+  org.springframework.boot:spring-boot-web-server 4.1.3
+  org.springframework.boot:spring-boot-webmvc 4.1.3
 
-Spring Boot 4.1.2
+Spring Boot 4.1.3
 Copyright (c) 2012-2026 VMware, Inc.
 
 This product is licensed to you under the Apache License, Version 2.0
@@ -7963,9 +7963,9 @@ the License.
 
 ================================================================================
 NOTICE text of 1 packages:
-  org.springframework.data:spring-data-commons 4.1.2
+  org.springframework.data:spring-data-commons 4.1.3
 
-Spring Data Commons 4.1.2 (2026.0.2)
+Spring Data Commons 4.1.3 (2026.0.3)
 Copyright (c) [2010-2026] Pivotal Software, Inc.
 
 This product is licensed to you under the Apache License, Version 2.0 (the "License").
@@ -7978,9 +7978,9 @@ conditions of the subcomponent's license, as noted in the LICENSE file.
 
 ================================================================================
 NOTICE text of 1 packages:
-  org.springframework.data:spring-data-jpa 4.1.2
+  org.springframework.data:spring-data-jpa 4.1.3
 
-Spring Data JPA 4.1.2 (2026.0.2)
+Spring Data JPA 4.1.3 (2026.0.3)
 Copyright (c) 2015-2026 Pivotal Software, Inc.
 
 This product is licensed to you under the Apache License, Version 2.0
@@ -7994,19 +7994,19 @@ subcomponent's license, as noted in the license.txt file.
 
 ================================================================================
 NOTICE text of 11 packages:
-  org.springframework:spring-aop 7.0.10
-  org.springframework:spring-aspects 7.0.10
-  org.springframework:spring-beans 7.0.10
-  org.springframework:spring-context 7.0.10
-  org.springframework:spring-core 7.0.10
-  org.springframework:spring-expression 7.0.10
-  org.springframework:spring-jdbc 7.0.10
-  org.springframework:spring-orm 7.0.10
-  org.springframework:spring-tx 7.0.10
-  org.springframework:spring-web 7.0.10
-  org.springframework:spring-webmvc 7.0.10
+  org.springframework:spring-aop 7.0.11
+  org.springframework:spring-aspects 7.0.11
+  org.springframework:spring-beans 7.0.11
+  org.springframework:spring-context 7.0.11
+  org.springframework:spring-core 7.0.11
+  org.springframework:spring-expression 7.0.11
+  org.springframework:spring-jdbc 7.0.11
+  org.springframework:spring-orm 7.0.11
+  org.springframework:spring-tx 7.0.11
+  org.springframework:spring-web 7.0.11
+  org.springframework:spring-webmvc 7.0.11
 
-Spring Framework 7.0.10
+Spring Framework 7.0.11
 Copyright (c) 2002-2026 Broadcom Inc.
 
 This product is licensed to you under the Apache License, Version 2.0
@@ -8079,7 +8079,7 @@ The licenses for these third party components are included in LICENSE.txt
 
 ================================================================================
 NOTICE text of 1 packages:
-  tools.jackson.core:jackson-core 3.1.7
+  tools.jackson.core:jackson-core 3.1.8
 
 # Jackson JSON processor
 
@@ -8126,7 +8126,7 @@ See Schubfach-LICENSE.
 
 ================================================================================
 NOTICE text of 1 packages:
-  tools.jackson.core:jackson-databind 3.1.7
+  tools.jackson.core:jackson-databind 3.1.8
 
 # Jackson JSON processor
 

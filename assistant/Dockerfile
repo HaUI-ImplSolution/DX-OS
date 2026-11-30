@@ -27,7 +27,7 @@ FROM scratch
 LABEL org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.source="https://github.com/HaUI-ImplSolution/DX-OS"
 COPY --from=runtime / /
-ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin NODE_VERSION=24.16.0
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin NODE_VERSION=24.22.3
 WORKDIR /app
 USER node
 ENTRYPOINT ["node"]

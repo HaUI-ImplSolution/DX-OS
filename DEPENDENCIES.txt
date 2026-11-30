@@ -185,7 +185,7 @@ ngoại lệ, nếu có, ghi kèm lý do ở .github/licenses/dependency-excepti
 | Fastify, @fastify/swagger, jose                              | MIT          | API, OpenAPI và xác thực JWT của     |
 |                                                              |              | dịch vụ trợ lý                       |
 +--------------------------------------------------------------+--------------+--------------------------------------+
-| Node.js 24.16.0                                              | MIT          | Chạy trợ lý và SQLite tích hợp       |
+| Node.js 24.22.3                                              | MIT          | Chạy trợ lý và SQLite tích hợp       |
 +--------------------------------------------------------------+--------------+--------------------------------------+
 | @types/node                                                  | MIT          | Chỉ khi build và test trợ lý         |
 +--------------------------------------------------------------+--------------+--------------------------------------+
@@ -480,7 +480,7 @@ Lớp nền của image dự án phát hành lên GHCR được phân phối l�
   - backend, monitor: eclipse-temurin:21-jre-alpine, không sửa.
   - sso: eclipse-temurin:21-jre-jammy (Ubuntu), không sửa.
   - frontend, portal: nginx:1.30-alpine-slim, không sửa.
-  - assistant: node:24.16.0-alpine, đã xóa npm, corepack và yarn.
+  - assistant: node:24.22.3-alpine, đã xóa npm, corepack và yarn.
   - clamav: clamav/clamav:1.5.4, đã xóa libclamunrar.
 Gói ngoài OSI trong các lớp đó hiện ở cột Ngoài OSI của docs/IMAGE_PACKAGES.md; nơi lấy nguồn của gói hệ điều hành và thành phần GPL ở /licenses/SOURCES.txt của từng image.
 

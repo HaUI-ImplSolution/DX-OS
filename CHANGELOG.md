@@ -9,6 +9,7 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ### Thêm
 
+- `python3 tools/classifier/evaluate.py --task <task> --input <bộ nghiệm thu> --check` thoát với mã 1 khi đúng trên câu có đề xuất dưới 95%, độ phủ dưới 50% hoặc còn câu cần từ chối chưa được từ chối; workflow `Assistant` chạy lệnh cho `onestop`, `itaccess`, `support` và `clinic`, cùng bài kiểm thử ở `tools/classifier/tests`.
 - `docs/DEPLOY.md` hướng dẫn đưa DX-OS lên máy chủ có tên miền và HTTPS: biến cần đổi, lệnh cần chạy, kiểm tra, cập nhật và lỗi thường gặp; `docs/OPERATIONS.md` gom nội dung theo chủ đề.
 
 ### Sửa

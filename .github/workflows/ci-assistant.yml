@@ -59,6 +59,15 @@ jobs:
           npm ci --no-audit --no-fund --ignore-scripts
           npm test
 
+      # The release conditions of tools/classifier/MODEL_CARD.md; retail is left out until it reaches them.
+      - name: The classifier reaches the release conditions
+        run: |
+          python3 -m unittest discover -s tools/classifier/tests
+          for task in onestop itaccess support clinic; do
+            python3 tools/classifier/evaluate.py --task "$task" --input "tools/classifier/eval/acceptance/$task.csv" --check > /dev/null
+            echo "$task meets the release conditions"
+          done
+
       - name: The SBOM matches the lockfile and every license in it is allowed
         run: |
           (cd assistant && npx --yes @cyclonedx/cyclonedx-npm@6.0.1 --omit dev --output-format JSON --output-file "$RUNNER_TEMP/assistant.cdx.json")

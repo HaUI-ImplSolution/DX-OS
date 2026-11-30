@@ -120,6 +120,8 @@ Lệnh đo lại một nhiệm vụ từ thư mục gốc của kho mã.
   --input tools/classifier/eval/acceptance/onestop.csv
 ```
 
+Thêm `--check` để lệnh thoát với mã 1 khi nhiệm vụ chưa đạt điều kiện phát hành ở trên; CI chạy lệnh này cho bốn nhiệm vụ đạt, không gồm `retail`.
+
 ## Giấy phép
 
 Mã và trọng số theo Apache-2.0.

@@ -285,7 +285,7 @@ Lý do chọn từng công cụ ở [trang thành phần](https://haui-implsolut
 - **Bối cảnh:** hai mô hình có thể dùng cùng tên vai, còn đơn vị là cơ cấu tổ chức chung của cả hệ thống.
 - **Phương án:** vai và đơn vị cùng chung toàn hệ thống; cả hai riêng từng mô hình; vai riêng từng mô hình, đơn vị chung.
 - **Quyết định:** vai của mỗi mô hình nằm trong client `dxos-m-<mô hình>`; đơn vị là nhóm Keycloak theo tên, chỉ cho phạm vi dòng (mục 3 và 4).
-- **Hệ quả:** hai mô hình dùng cùng tên vai không va nhau; đổi vai hay đơn vị có hiệu lực sau tối đa khoảng 5 phút vì đọc từ token đã ký.
+- **Hệ quả:** hai mô hình dùng cùng tên vai không va nhau; đổi vai hay đơn vị có hiệu lực sau tối đa khoảng 5 phút vì đọc từ token đã ký; kế hoạch áp dụng ghi "Dùng chung đơn vị" khi đơn vị đã có ở mô hình khác, và Console nhắc khi người giữ vai chỉ thấy hồ sơ của đơn vị mình chưa thuộc đơn vị nào mô hình khai.
 
 ### QĐ-7: Lịch sử chống sửa bằng chuỗi hash và điểm neo ngoài cơ sở dữ liệu
 

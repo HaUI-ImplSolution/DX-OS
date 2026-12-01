@@ -106,6 +106,8 @@ A valid lint result does not mean `apply` succeeds; a lint result with errors me
   A target entity without a `text` field makes the picker search by the number `id`.
 - A `user` field holds the id of an account; the interface lets you choose by name, and the API refuses an id that does not exist.
 - Units are declared in `units`, each unit being a Keycloak group; a field of type `unit` tells which unit a record belongs to.
+  A unit is shared by the whole system: two models that declare the same unit name share one group and keep the label of the model that declared it first; the plan says "Share a unit another model already has" and "Keep the label the unit already has" instead of "Add a unit".
+  A unit only limits the rows a role sees and gives no access to a model: the user still needs a role of that model.
   A complete example is in [`onestop.yaml`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/backend/dx-engine/src/main/resources/templates/onestop.yaml).
 
 ## Readable record codes

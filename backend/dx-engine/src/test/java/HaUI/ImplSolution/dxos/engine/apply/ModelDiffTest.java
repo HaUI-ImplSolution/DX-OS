@@ -10,6 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import HaUI.ImplSolution.dxos.engine.apply.ModelDiff.Change;
 import HaUI.ImplSolution.dxos.engine.apply.ModelDiff.Level;
 import HaUI.ImplSolution.dxos.engine.apply.ModelDiff.Rule;
+import HaUI.ImplSolution.dxos.model.Model;
 import HaUI.ImplSolution.dxos.model.ModelParser;
 import java.util.List;
 import java.util.Map;
@@ -127,6 +128,39 @@ class ModelDiffTest {
 
     assertEquals(List.of("ADD_ROLE", "ADD_UNIT"), kinds(diff));
     assertEquals(Level.SAFE, diff.level());
+  }
+
+  @Test
+  void aUnitAnotherModelDeclaresIsSharedAndKeepsItsLabel() {
+    String first =
+        "format: 1\nname: s\nunits:\n  - name: LAB\n    label: Phòng thí nghiệm\nroles:\n  - name: A\n"
+            + "entities:\n  i:\n    fields:\n"
+            + FIELDS
+            + "    access: {A: all}\n";
+    Map<String, Model.Unit> shared =
+        Map.of(
+            "LAB",
+            new Model.Unit("LAB", "Phòng thí nghiệm"),
+            "LIB",
+            new Model.Unit("LIB", "Thư viện"));
+
+    ModelDiff same = ModelDiff.between(null, ModelParser.parse(first), Map.of(), shared);
+    assertEquals(List.of("ADD_ROLE", "SHARE_UNIT", "ADD_ENTITY"), kinds(same));
+
+    ModelDiff relabelled =
+        ModelDiff.between(
+            null,
+            ModelParser.parse(first.replace("Phòng thí nghiệm", "Kho khác")),
+            Map.of(),
+            shared);
+    assertEquals(
+        List.of("ADD_ROLE", "SHARE_UNIT", "UNIT_LABEL_KEPT", "ADD_ENTITY"), kinds(relabelled));
+    assertEquals("LAB: Phòng thí nghiệm", change(relabelled, "UNIT_LABEL_KEPT").detail());
+    assertEquals(Level.SAFE, relabelled.level());
+
+    assertEquals(
+        List.of("ADD_ROLE", "ADD_UNIT", "ADD_ENTITY"),
+        kinds(ModelDiff.between(null, ModelParser.parse(first), Map.of(), Map.of())));
   }
 
   @Test

@@ -48,9 +48,11 @@ public class UserAdminService {
 
   public record UserDetail(UserView user, Map<String, List<String>> roles, List<String> units) {}
 
-  public record RoleInfo(String name, String description) {}
+  // unitScoped: some entity gives this role only the rows of the units the user belongs to.
+  public record RoleInfo(String name, String description, boolean unitScoped) {}
 
-  public record ModelRoles(String model, List<RoleInfo> roles) {}
+  // units: the names of the units the model declares.
+  public record ModelRoles(String model, List<RoleInfo> roles, List<String> units) {}
 
   public record UnitInfo(String name, String label) {}
 
@@ -151,8 +153,21 @@ public class UserAdminService {
                     new ModelRoles(
                         model.name(),
                         model.roles().stream()
-                            .map(role -> new RoleInfo(role.name(), role.description()))
-                            .toList()))
+                            .map(
+                                role ->
+                                    new RoleInfo(
+                                        role.name(),
+                                        role.description(),
+                                        model.entities().values().stream()
+                                            .anyMatch(
+                                                entity ->
+                                                    entity.access().get(role.name())
+                                                        == HaUI.ImplSolution.dxos
+                                                            .model
+                                                            .Scope
+                                                            .UNIT)))
+                            .toList(),
+                        model.units().stream().map(Model.Unit::name).toList()))
             .toList();
     List<UnitInfo> units =
         current.global()

@@ -396,6 +396,7 @@ Mô hình `leftOut` chưa sửa được bằng `dxos apply`, vì kế hoạch v
 Tab Người dùng của bảng điều khiển (`/console`, ADMIN) cho tìm người dùng, xem vai theo từng ứng dụng, gán và gỡ vai và đơn vị của các mô hình đang chạy, tạo người dùng, khóa và mở, đặt lại mật khẩu.
 Mật khẩu tạm do hệ thống sinh, hiện một lần và người dùng phải đổi ở lần đăng nhập đầu.
 Tên đăng nhập, email, họ tên hoặc mật khẩu tạm sai khuôn bị từ chối với 400 nêu trường và lý do; hộp thoại Tạo người dùng kiểm tên đăng nhập và email trước khi gửi.
+Vai chỉ thấy hồ sơ của đơn vị mình (quyền `unit`) có ghi chú ở hộp thoại người dùng, và hộp thoại nhắc khi người đó chưa thuộc đơn vị nào mà mô hình khai, vì danh sách hồ sơ của họ sẽ rỗng.
 Vai `ADMIN` của nền tảng không cấp được ở tab này; cấp ở Keycloak Admin Console (Users, Role mapping), mở theo [Keycloak Admin Console](#keycloak-admin-console).
 Người dùng đăng nhập bằng nhà cung cấp ngoài, chính sách mật khẩu và MFA do Keycloak quản lý.
 Backend cần tài khoản dịch vụ `dxos-backend-admin` có quyền client và scope `kc-admin-api`; `update.sh` gán scope này cho Keycloak dựng từ trước (xem [`sso/README.md`](../sso/README.md)).

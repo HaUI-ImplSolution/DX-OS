@@ -106,6 +106,8 @@ Kết quả lint hợp lệ không có nghĩa là `apply` thành công; kết qu
   Thực thể đích không có trường `text` thì ô tìm theo số `id`.
 - Trường `user` giữ id của một tài khoản; giao diện cho chọn theo tên, và API từ chối id không có thật.
 - Đơn vị khai báo ở `units`, mỗi đơn vị là một nhóm Keycloak; trường kiểu `unit` cho biết hồ sơ thuộc đơn vị nào.
+  Đơn vị dùng chung cho cả hệ thống: hai mô hình khai cùng tên đơn vị thì dùng chung một nhóm và giữ nhãn của mô hình khai trước; kế hoạch ghi "Dùng chung đơn vị" và "Giữ nhãn đơn vị đã có" thay cho "Thêm đơn vị".
+  Đơn vị chỉ giới hạn dòng mà một vai thấy, không cấp quyền vào mô hình: người dùng vẫn cần vai của chính mô hình đó.
   Ví dụ đầy đủ ở [`onestop.yaml`](../backend/dx-engine/src/main/resources/templates/onestop.yaml).
 
 ## Mã hồ sơ đọc được

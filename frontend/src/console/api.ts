@@ -344,7 +344,8 @@ export interface UserDetail {
 }
 
 export interface UserOptions {
-  models: { model: string; roles: { name: string; description: string }[] }[];
+  // unitScoped: the role reaches only the rows of the units the person belongs to; units: the units the model declares.
+  models: { model: string; roles: { name: string; description: string; unitScoped: boolean }[]; units: string[] }[];
   units: { name: string; label: string }[];
 }
 

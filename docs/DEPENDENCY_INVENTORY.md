@@ -884,7 +884,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `cose-base` | 1.0.3 | MIT | prod |  |
 | `cose-base` | 2.2.0 | MIT | prod |  |
 | `cosmiconfig` | 8.3.6 | MIT | prod |  |
-| `cross-spawn` | 7.0.6 | MIT | prod |  |
+| `cross-spawn` | 7.1.2 | MIT | prod |  |
 | `crypto-random-string` | 4.0.0 | MIT | prod |  |
 | `css-blank-pseudo` | 7.0.1 | MIT-0 | prod |  |
 | `css-declaration-sorter` | 7.4.0 | ISC | prod |  |

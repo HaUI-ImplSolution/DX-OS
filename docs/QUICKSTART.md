@@ -65,7 +65,7 @@ Không muốn viết từ đầu thì chọn một mẫu có sẵn rồi sửa.
 
 Áp dụng mô hình:
 
-- **Console:** tab **Soạn và áp dụng**, dán nội dung tệp, bấm **Xem kế hoạch**, rồi **Áp dụng**. Tab **Thư viện mẫu** có các mẫu dựng sẵn.
+- **Console:** tab **Soạn và áp dụng**, dán nội dung tệp, bấm **Xem kế hoạch**, rồi **Áp dụng**. Tệp sai cú pháp YAML thì trình soạn nêu lỗi bằng một dòng chữ và nút **Xem kế hoạch** chưa bấm được. Tab **Thư viện mẫu** có các mẫu dựng sẵn.
 - **CLI:** chạy trong thư mục chứa `dxos.yaml` (hoặc ghi đường dẫn đầy đủ của tệp).
 
   ```bash

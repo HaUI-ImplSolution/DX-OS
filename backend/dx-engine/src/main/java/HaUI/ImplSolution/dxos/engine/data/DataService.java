@@ -74,6 +74,8 @@ public class DataService {
     }
   }
 
+  // The most characters a text field takes, so one value cannot be megabytes long.
+  private static final int MAX_TEXT_LENGTH = 10_000;
   private static final int MAX_PAGE_SIZE = 200;
   private static final int DEFAULT_PAGE_SIZE = 20;
   private static final int QUERY_TIMEOUT_MS = 10_000;
@@ -1418,6 +1420,10 @@ public class DataService {
       }
     } else if (converted instanceof String text && field.pattern() != null) {
       requireMatch(field, text);
+    } else if (converted instanceof String text
+        && field.type() == FieldType.TEXT
+        && text.length() > MAX_TEXT_LENGTH) {
+      throw new IllegalArgumentException("must be at most " + MAX_TEXT_LENGTH + " characters");
     }
     return converted;
   }

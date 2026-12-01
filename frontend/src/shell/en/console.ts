@@ -360,6 +360,7 @@ export const console: Record<string, string> = {
   "Tên đăng nhập": "Username",
   "Họ và tên": "Full name",
   "Hệ thống tạo một mật khẩu tạm và hiện một lần sau khi tạo.": "The system creates a temporary password and shows it once after creation.",
+  "Cú pháp YAML chưa đúng: {error}": "The YAML syntax is wrong: {error}",
   "Tên đăng nhập không có dấu cách": "The username has no spaces",
   "Tên đăng nhập dài từ 3 đến 255 ký tự": "The username has 3 to 255 characters",
   "Email chưa đúng khuôn, ví dụ ten@congty.vn": "The email is not in the right form, for example name@company.com",

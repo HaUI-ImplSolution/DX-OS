@@ -247,6 +247,14 @@ class DataServiceIntegrationTest {
   }
 
   @Test
+  void aTextOverTheDefaultLengthIsRefusedWithTheFieldNamed() {
+    assertEquals(
+        "must be at most 10000 characters",
+        errors(() -> create("title", "A".repeat(10_001))).get("title"));
+    assertEquals(10_000, create("title", "A".repeat(10_000)).get("title").toString().length());
+  }
+
+  @Test
   void aRecordWithoutARequiredFieldIsRefusedWithTheFieldNamed() {
     assertEquals("is required", errors(() -> create("amount", 5)).get("title"));
   }

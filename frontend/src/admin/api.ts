@@ -70,6 +70,9 @@ export const listHandlers = (model: string, entity: string, id: number | string)
 export const listFiles = (model: string, entity: string, id: number | string) =>
   request<AttachmentItem[]>(`${recordPath(model, entity, id)}/files`);
 
+// The largest file the backend takes (spring.servlet.multipart.max-file-size); a larger one is refused before it is sent.
+export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
+
 export const uploadFile = (model: string, entity: string, id: number | string, field: string, file: File) => {
   const form = new FormData();
   form.append("file", file);

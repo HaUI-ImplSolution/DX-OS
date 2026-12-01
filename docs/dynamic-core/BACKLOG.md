@@ -18,7 +18,6 @@ Việc còn lại trước hạn nằm ở mục 2.
 |---|---|---|
 | Rà soát cuối trên bản phát hành | Trước 17:00 ngày 06/12, trên commit gắn tag: clone vào máy sạch rồi `deploy/make_env.sh` và `docker compose up -d --build` thành công; CI xanh (`Platform`, `Compliance`, `Backend`, `Frontend`, `Dependencies`); trang docs mô tả đúng bản gắn tag; số issue, pull request và commit ở `website/docs/pof-audit.md` và `docs/dynamic-core/DANH_GIA.md` lấy lại theo ngày gắn tag | chưa có |
 | Gửi bài | Thư tới `olpvietnam@vaip.vn` và `thuky@vfossa.vn` trước 17:00 ngày 06/12/2026, tiêu đề `BÀI THI PMNM 2026 - [Tên Đội] - [Tên Trường]`, nội dung gồm thành viên đội, người hướng dẫn, đường dẫn kho mã nguồn và cam kết bản quyền theo mẫu trong đề; trước đó xác nhận với trường rằng đội đã có trong danh sách đăng ký gửi BTC, và ghi người hướng dẫn vào mục Nhóm phát triển của `README.md` | chưa có |
-| Ô số nhập theo kiểu Việt Nam | Ô `number` của form hồ sơ (`NumberInput` của react-admin, đổi chuỗi bằng `parseFloat`): gõ `15.000.000` thì ô hiện `15.000000` và lưu 15, gõ `1,5` thì ô hiện `15` và lưu 15, không báo lỗi; cần nhận và hiện số theo `vi-VN` hoặc chặn ký tự không hợp lệ ngay ở ô | #448 |
 
 ## 3. Việc cần xử lý
 
@@ -28,7 +27,7 @@ Việc còn lại trước hạn nằm ở mục 2.
 | Cảnh báo Scorecard và huy hiệu | Tab Security có 6 cảnh báo của Scorecard chưa duyệt (Maintained, CodeReview, Vulnerabilities, CITests, TokenPermissions hai cảnh báo); huy hiệu OpenSSF Best Practices mức passing còn ba tiêu chí khuyến nghị chưa đạt (`test_most`, `warnings_strict`, `dynamic_analysis`) | chưa có |
 | Lỗi nhập sai khi tạo người dùng | `KeycloakAdminException` nào không phải 401 hoặc 403 đều thành 502 `ERR_ACCOUNT_SERVICE_UNAVAILABLE`, nên tên đăng nhập có dấu cách hoặc quá dài, email sai khuôn hay họ tên không hợp lệ đều báo "Dịch vụ tài khoản chưa dùng được"; cần trả 400 kèm lý do và kiểm khuôn ở form | #450 |
 | Đơn vị dùng chung giữa các mô hình | `ModelDiff` chỉ so đơn vị với mô hình đang chạy cùng tên, nên mô hình mới khai đơn vị trùng tên mô hình khác vẫn hiện "Thêm đơn vị" mức An toàn dù nhãn mới bị bỏ qua và người của đơn vị đó sẽ thấy hồ sơ của mô hình mới khi được gán vai; hộp thoại gán vai cũng không nhắc vai phạm vi `unit` chỉ thấy hồ sơ của đơn vị mình | #451 |
-| Ô số và chuỗi dài ở form | `parseFloat` làm tròn số quá `Number.MAX_SAFE_INTEGER` (99999999999999999999999 thành 1e23) trong trình duyệt, còn API giữ đúng; trường `text` không giới hạn độ dài và giao diện không ngắt dòng giá trị dài, nên chuỗi liền 5.000 ký tự tràn khỏi thẻ và đè lên trường bên cạnh | #448, #452 |
+| Chuỗi dài ở form | Trường `text` không giới hạn độ dài và giao diện không ngắt dòng giá trị dài, nên chuỗi liền 5.000 ký tự tràn khỏi thẻ và đè lên trường bên cạnh | #452 |
 | Trình soạn YAML không nêu lỗi cú pháp | YAML sai cú pháp chỉ làm nút "Xem kế hoạch" mờ đi và có gạch đỏ, không có dòng chữ nêu lỗi vì `parsed.error` chỉ hiện ở chế độ biểu mẫu; lỗi nội dung thì báo đúng dòng và cột | #452 |
 
 ## 4. Giới hạn chấp nhận

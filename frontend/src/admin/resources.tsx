@@ -18,7 +18,6 @@ import {
   FunctionField,
   List,
   NumberField,
-  NumberInput,
   ReferenceField,
   ReferenceInput,
   SelectColumnsButton,
@@ -53,6 +52,7 @@ import { BulkBar } from "./BulkActions";
 import { ActionButtons, AssignPanel, FilesPanel, HistoryPanel } from "./caseParts";
 import CodeField from "./CodeField";
 import DateTimeViInput from "./DateTimeViInput";
+import NumberViInput from "./NumberViInput";
 import ExportCsvButton from "./ExportCsvButton";
 import KanbanBoard from "./KanbanBoard";
 import PrintButton from "./PrintButton";
@@ -271,7 +271,7 @@ function inputField(field: FieldMeta, catalog: Catalog, fields: FieldMeta[], hin
   const mark = (label: string) => (required && !field.required ? `${label} *` : label);
   switch (field.type) {
     case "number":
-      return <NumberInput key={field.name} source={field.name} label={mark(field.label)} validate={validate} helperText={helperText} />;
+      return <NumberViInput key={field.name} source={field.name} label={mark(field.label)} validate={validate} helperText={helperText} />;
     case "boolean":
       return <BooleanInput key={field.name} source={field.name} label={mark(field.label)} helperText={helperText} />;
     case "date":

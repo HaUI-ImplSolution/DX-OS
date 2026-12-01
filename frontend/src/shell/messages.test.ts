@@ -16,6 +16,15 @@ describe("messages of the backend", () => {
     expect(translateBackend("line 3, column 5: Something new")).toBe("dòng 3, cột 5: Something new");
   });
 
+  it("translates the reasons the account service gives for a refused input", () => {
+    expect(translateBackend("username: contains characters that are not allowed")).toBe("username: Có ký tự không được phép");
+    expect(translateBackend("email: is not a valid email address")).toBe("email: Không phải địa chỉ email hợp lệ");
+    expect(translateBackend("username: must have between 3 and 255 characters")).toBe("username: Phải có từ 3 đến 255 ký tự");
+    expect(translateBackend("temporaryPassword: does not meet the password policy: minimum length 8")).toBe(
+      "temporaryPassword: Không đạt chính sách mật khẩu: minimum length 8",
+    );
+  });
+
   it("translates lists and the fields of a form, and leaves other values", () => {
     expect(translateData(["Something new", 2])).toEqual(["Something new", 2]);
     expect(translateData({ title: "Something new", rows: 2 })).toEqual({ title: "Something new", rows: 2 });

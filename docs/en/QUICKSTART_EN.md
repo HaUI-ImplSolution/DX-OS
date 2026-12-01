@@ -84,6 +84,7 @@ If the plan reports a change of level `MIGRATION` or `LOSS`, add `--accept MIGRA
 ### Step 3. Create users and assign roles
 
 On the **Users** tab of the Console, click **Create a user** for each real person, and fill in the username and the full name.
+The username has no spaces and 3 to 255 characters, and an email, if given, must be in the right form; the dialog names the field and the reason for anything wrong.
 The system generates a temporary password and shows it only once: copy it to that person, who must change it at the first sign-in.
 Then find the person in the list, click the name and click the role to assign in the **Order approval** section: `REQUESTER` for the submitter, `APPROVER` for the approver.
 The role takes effect as soon as that person signs in again.

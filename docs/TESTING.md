@@ -50,7 +50,7 @@ Test chậm gắn `@Tag("slow")`, bỏ qua bằng `-DexcludedGroups=slow`.
 
 ### Test của backend
 
-`./mvnw verify` chạy 473 test, khoảng một đến hai phút ở máy dev.
+`./mvnw verify` chạy 474 test, khoảng một đến hai phút ở máy dev.
 Test không cần Docker:
 
 | Nhóm | Kiểm gì |

@@ -306,6 +306,7 @@ const VI: Rule[] = [
   fixed("cannot be read", "Không đọc được tệp"),
   fixed("must be failed, stopped, pending or delivered", "Phải là failed, stopped, pending hoặc delivered"),
   fixed("must not be negative", "Không được là số âm"),
+  pattern("must be at most (\\d+) characters", "Tối đa $1 ký tự"),
   pattern("is required before (.+)", "Bắt buộc nhập trước khi thực hiện $1"),
   fixed("is required", "Bắt buộc nhập"),
 

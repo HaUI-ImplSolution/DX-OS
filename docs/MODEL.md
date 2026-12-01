@@ -136,6 +136,7 @@ fields:
   Không có `^`, `$`, `\d`, `(?` hay lượng từ lười.
   Một nhóm có lượng từ bên trong không được lặp bằng `*`, `+` hay `{n,m}`, như `([a-z]+)*`, vì kiểu viết đó có thể làm phép khớp chạy rất lâu.
   Giá trị được kiểm bằng `pattern` dài tối đa 1000 ký tự, và phép khớp chỉ được đọc một số ký tự nhất định; quá số đó thì giá trị bị từ chối với `is too complex to check against the pattern`.
+- Một trường `text` nhận tối đa 10.000 ký tự, kể cả khi không có `pattern`; dài hơn thì bị từ chối với `must be at most 10000 characters`, và form nhập ngăn trước khi gửi.
 - Giá trị vi phạm bị API từ chối kèm tên trường, và bảng có ràng buộc `CHECK` nên ghi thẳng vào cơ sở dữ liệu cũng bị chặn.
 - Siết hoặc thêm ràng buộc trên bảng đã có dòng vi phạm thì kế hoạch bị từ chối và nêu số dòng vi phạm; nới hoặc bỏ ràng buộc thì kế hoạch ở mức `SAFE`.
 

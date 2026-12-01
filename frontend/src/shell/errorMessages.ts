@@ -11,6 +11,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   ERR_FORBIDDEN: t("Bạn không đủ quyền thực hiện thao tác này."),
   ERR_TOO_MANY_REQUESTS: t("Bạn thao tác quá nhanh, vui lòng thử lại sau ít phút."),
   ERR_INTERNAL: t("Hệ thống gặp lỗi, vui lòng thử lại sau."),
+  ERR_PAYLOAD_TOO_LARGE: t("Tệp vượt quá dung lượng cho phép, hãy chọn tệp nhỏ hơn."),
 };
 
 // Generic codes keep the backend detail after the Vietnamese summary.

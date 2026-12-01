@@ -35,6 +35,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.client.RestClientResponseException;
 import org.springframework.web.context.request.async.AsyncRequestNotUsableException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.support.MissingServletRequestPartException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
@@ -95,6 +96,13 @@ public class GlobalExceptionHandler {
   public ResponseEntity<ApiResponse<Void>> handleUnreadableRequest(Exception ex) {
     return ResponseEntity.status(HttpStatus.BAD_REQUEST)
         .body(ApiResponse.error("ERR_BAD_REQUEST", "Nội dung yêu cầu thiếu hoặc không hợp lệ"));
+  }
+
+  // A file past spring.servlet.multipart.max-file-size, refused before any controller runs.
+  @ExceptionHandler(MaxUploadSizeExceededException.class)
+  public ResponseEntity<ApiResponse<Void>> handleUploadTooLarge(MaxUploadSizeExceededException ex) {
+    return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE)
+        .body(ApiResponse.error("ERR_PAYLOAD_TOO_LARGE", "The file is too large"));
   }
 
   @ExceptionHandler(InvalidStateException.class)

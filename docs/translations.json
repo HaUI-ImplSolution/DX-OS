@@ -1,19 +1,23 @@
 {
   "ARCHITECTURE.md": {
-    "vi": "121d08dc0b8c61a7",
-    "en": "8319ad28e11965a2"
+    "vi": "bfc43ffadb02aac1",
+    "en": "54f24b175db7af03"
   },
   "README.md": {
-    "vi": "76f6213ec97bc026",
-    "en": "6194dd2dfd5845f1"
+    "vi": "e532ef34752fffe8",
+    "en": "dbb502b4b8463889"
   },
   "docs/API.md": {
-    "vi": "8beb8285432efc50",
-    "en": "fd4e163dc65ca00d"
+    "vi": "dcd7f11d1a742ffa",
+    "en": "97ccf2d03c3f888a"
+  },
+  "docs/COMPATIBILITY.md": {
+    "vi": "12585421d6d7b67d",
+    "en": "3c4a38485c602c5e"
   },
   "docs/EXTENSIONS.md": {
-    "vi": "f9fe780fc8c4f867",
-    "en": "f909b08998ed47e9"
+    "vi": "82b81e3b24eb7608",
+    "en": "0929bb7384d3ab77"
   },
   "docs/FEATURES.md": {
     "vi": "f4729ebdfe7edd23",
@@ -24,20 +28,20 @@
     "en": "aa69280dba137ecd"
   },
   "docs/INTEGRATIONS.md": {
-    "vi": "a51bb927f9a858cd",
-    "en": "8661d371dd004f42"
+    "vi": "74685dbe6f81db0a",
+    "en": "89da05783507162e"
   },
   "docs/MODEL.md": {
-    "vi": "5a38c06105c1df1b",
-    "en": "e91ffc6cb5e93054"
+    "vi": "8d4bcb3bcb29fc5b",
+    "en": "b6c18da9e7f9c5c6"
   },
   "docs/MONITORING.md": {
     "vi": "86e9ee88adf3872e",
     "en": "073903372c55a1aa"
   },
   "docs/QUICKSTART.md": {
-    "vi": "64d94048c9614080",
-    "en": "569115d9531d4acb"
+    "vi": "f07d7f4c5c8f84eb",
+    "en": "b08ac47a9debe94e"
   },
   "docs/REPORTING.md": {
     "vi": "eb8ce4a635b12dc4",
@@ -48,8 +52,12 @@
     "en": "3dd5a9c0125e2a04"
   },
   "docs/STORAGE.md": {
-    "vi": "162c267ace264d9d",
-    "en": "28d4bc1d7a3414a4"
+    "vi": "c8c37c9ae19a1ded",
+    "en": "a2ca82b4be0ae3c4"
+  },
+  "docs/TARGETS.md": {
+    "vi": "6cec2424a340127d",
+    "en": "d25bcd1e355076de"
   },
   "website/docs/hinh-anh.mdx": {
     "vi": "9b49dc067cd5164e",

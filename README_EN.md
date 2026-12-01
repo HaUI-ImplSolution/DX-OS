@@ -106,6 +106,7 @@ Sign in at `http://localhost:9080/console` as `admin`, change the password, pick
 - **Connect your own application:** the [quick start](./docs/en/QUICKSTART_EN.md) has two paths, without code and with code, from a clean machine to a working process.
 - **Only the API platform:** `dxos start --core`, see [Core-only mode](./docs/OPERATIONS.md#chế-độ-chỉ-lõi) (Vietnamese).
 - **Build from source:** `deploy/make_env.sh`, then `cd deploy && docker compose up -d --build`, then `./dxos admin`; JDK 21 and Node 22 are also needed to build outside Docker.
+- **Deploy to a server with a domain:** [`docs/DEPLOY.md`](./docs/DEPLOY.md) (Vietnamese).
 - **Machine requirements, the `dxos` commands, backup and troubleshooting:** [`docs/OPERATIONS.md`](./docs/OPERATIONS.md) (Vietnamese).
 
 ## Try it
@@ -142,16 +143,27 @@ DX-OS is, in Tier 1, a headless core, in Tier 2 a web interface and a control pa
 | D, one source of truth | Data, history and queue in one database; tamper-evident history; every change reported outside by a signed webhook | Yes |
 | I, artificial intelligence | A business assistant with a Vietnamese record classifier the team trained, running on CPU with no outside model; the user confirms before saving | Yes, one component |
 
-The four technical principles of the brief (separating data by life cycle, converging IT and OT, data governance, Zero-Trust) and the detailed match of every point are in [`DANH_GIA.md`](./docs/dynamic-core/DANH_GIA.md) (Vietnamese); how to run each one is in [`docs/DEMO.md`](./docs/DEMO.md#8-bốn-nguyên-lý-của-đề-tùy-chọn) (Vietnamese).
+The four technical principles of the brief (separating data by life cycle, converging IT and OT, data governance, Zero-Trust) and the detailed match of every point are in [`DANH_GIA.md`](./docs/dynamic-core/DANH_GIA.md) (Vietnamese); how to run each one is in [`docs/DEMO.md`](./docs/DEMO.md#slide-17-dự-phòng-bốn-nguyên-lý-của-đề) (Vietnamese).
 
 ## Known limits
 
+**Product**
+
 - The AI part is one assistant that suggests a value for one field, and the user confirms before saving; it works for a few of the shipped templates, and a new business needs its own data and training; there is no question answering over internal knowledge.
+- The assistant's accuracy was measured on sentences the team wrote, not on real cases; it can reject a valid sentence or suggest a wrong value for a phrasing it has not seen.
 - An install runs on one machine with Docker Compose; the core does not run as several replicas.
 - Device readings enter the core through the common API; the core keeps no device state.
-- There is no digital signature, secret vault, multi-tenancy across organizations or full-text search.
+- Some model changes, such as deadlines, states and actions, can be applied only when the entity has no case in progress; the plan says so beforehand and refuses the change otherwise.
+- The tamper-evident history detects edits and does not prevent them; someone who can edit both the database and the file store is exposed only by comparing with the hash a webhook receiver has kept.
+- Search covers the text fields of a case only, not the content of attached files.
+- A change to the role of a signed-in user takes effect after about 5 minutes at most.
 - Windows users run the Linux version in WSL2 with Docker Desktop; there is no version that runs directly on Windows.
 - Some documents, such as the operations and testing guides, are in Vietnamese only.
+
+**Left out on purpose**
+
+- Digital signatures, a secret vault, masking of single fields and multi-tenancy across organizations: they lie outside the four services the brief requires, and the deployer attaches them at the edge of the core; isolation today is per model.
+- A digital twin of devices: a reading becomes an incident case with the same process and permissions as any other case, and the core keeps no real-time state.
 
 The full list and the reasons are in [`BACKLOG.md`](./docs/dynamic-core/BACKLOG.md) (Vietnamese); where the project goes next is in [`ROADMAP.md`](./ROADMAP.md) (Vietnamese).
 
@@ -166,7 +178,7 @@ Docs site: <https://haui-implsolution.github.io/DX-OS/en/>, in English for the f
 | Screenshots and videos | [the gallery page](https://haui-implsolution.github.io/DX-OS/en/docs/hinh-anh) |
 | Writing a model file | [`docs/MODEL_EN.md`](./docs/en/MODEL_EN.md) |
 | Calling the API, building extension services and webhooks | [`docs/API_EN.md`](./docs/en/API_EN.md), [`docs/EXTENSIONS_EN.md`](./docs/en/EXTENSIONS_EN.md); and the OpenAPI specification (`/v3/api-docs`) of the running backend |
-| Install, the `dxos` commands, backup, troubleshooting, monitoring | [`docs/OPERATIONS.md`](./docs/OPERATIONS.md) (Vietnamese), [`docs/MONITORING_EN.md`](./docs/en/MONITORING_EN.md) |
+| Deploy, the `dxos` commands, backup, troubleshooting, monitoring | [`docs/DEPLOY.md`](./docs/DEPLOY.md) (Vietnamese), [`docs/OPERATIONS.md`](./docs/OPERATIONS.md) (Vietnamese), [`docs/MONITORING_EN.md`](./docs/en/MONITORING_EN.md) |
 | Architecture and the decisions made | [`docs/en/ARCHITECTURE_EN.md`](./docs/en/ARCHITECTURE_EN.md) |
 | Testing | [`docs/TESTING.md`](./docs/TESTING.md) (Vietnamese) |
 | Glossary | [`docs/GLOSSARY_EN.md`](./docs/en/GLOSSARY_EN.md) |

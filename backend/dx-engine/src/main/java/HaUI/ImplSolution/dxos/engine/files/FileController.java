@@ -40,7 +40,8 @@ public class FileController {
       description =
           "The form carries `field`, a file field of the entity, and `file`. Allowed"
               + " while the caller may change the record and it is not in a final state (403, 409)."
-              + " A file the virus scan flags is refused when the scan is on.")
+              + " A file the virus scan flags is refused when the scan is on, and one over the size"
+              + " limit is refused with 413.")
   public ApiResponse<Map<String, Object>> add(
       @PathVariable String model,
       @PathVariable String entity,

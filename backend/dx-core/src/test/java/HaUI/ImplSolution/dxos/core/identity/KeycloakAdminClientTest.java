@@ -150,6 +150,51 @@ class KeycloakAdminClientTest {
         .isInstanceOf(InvalidStateException.class);
   }
 
+  @ParameterizedTest
+  @MethodSource("refusedInputs")
+  void aRefusedInputIsTheMistakeOfTheCallerAndNotAnOutage(String body, String expected) {
+    tokenIssued();
+    keycloak.stubFor(
+        post(urlEqualTo("/admin/realms/dxos/users"))
+            .willReturn(aResponse().withStatus(400).withBody(body)));
+
+    assertThatThrownBy(() -> client().createUser("an", "An Binh", null, "pw"))
+        .isInstanceOf(IllegalArgumentException.class)
+        .hasMessage(expected);
+  }
+
+  static Stream<Arguments> refusedInputs() {
+    return Stream.of(
+        Arguments.of(
+            "{\"field\":\"username\",\"errorMessage\":\"error-username-invalid-character\"}",
+            "username: contains characters that are not allowed"),
+        Arguments.of(
+            "{\"field\":\"username\",\"errorMessage\":\"error-invalid-length\","
+                + "\"params\":[\"username\",3,255]}",
+            "username: must have between 3 and 255 characters"),
+        Arguments.of(
+            "{\"field\":\"email\",\"errorMessage\":\"error-invalid-email\"}",
+            "email: is not a valid email address"),
+        Arguments.of(
+            "{\"field\":\"firstName\",\"errorMessage\":\"error-person-name-invalid-character\"}",
+            "fullName: contains characters that are not allowed"),
+        Arguments.of(
+            "{\"error\":\"invalidPasswordMinLengthMessage\","
+                + "\"error_description\":\"Invalid password: minimum length 8.\"}",
+            "temporaryPassword: does not meet the password policy: minimum length 8"));
+  }
+
+  @Test
+  void aBadRequestThatNamesNoInputStaysAnOutage() {
+    tokenIssued();
+    keycloak.stubFor(
+        post(urlEqualTo("/admin/realms/dxos/users"))
+            .willReturn(aResponse().withStatus(400).withBody("not json")));
+
+    assertThatThrownBy(() -> client().createUser("an", "An Binh", null, "pw"))
+        .isInstanceOf(KeycloakAdminException.class);
+  }
+
   @Test
   void aRoleIsNotCreatedWhenTheLookupItselfFailed() {
     tokenIssued();

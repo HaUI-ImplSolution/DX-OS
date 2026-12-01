@@ -65,7 +65,7 @@ Không muốn viết từ đầu thì chọn một mẫu có sẵn rồi sửa.
 
 Áp dụng mô hình:
 
-- **Console:** tab **Soạn và áp dụng**, dán nội dung tệp, bấm **Xem kế hoạch**, rồi **Áp dụng**. Tab **Thư viện mẫu** có các mẫu dựng sẵn.
+- **Console:** tab **Soạn và áp dụng**, dán nội dung tệp, bấm **Xem kế hoạch**, rồi **Áp dụng**. Tệp sai cú pháp YAML thì trình soạn nêu lỗi bằng một dòng chữ và nút **Xem kế hoạch** chưa bấm được. Tab **Thư viện mẫu** có các mẫu dựng sẵn.
 - **CLI:** chạy trong thư mục chứa `dxos.yaml` (hoặc ghi đường dẫn đầy đủ của tệp).
 
   ```bash
@@ -83,6 +83,7 @@ Nếu kế hoạch báo thay đổi mức `MIGRATION` hoặc `LOSS` thì thêm `
 ### Bước 3. Tạo người dùng và gán vai
 
 Ở tab **Người dùng** của Console, bấm **Tạo người dùng** cho mỗi người thật, điền tên đăng nhập và họ tên.
+Tên đăng nhập không có dấu cách và dài từ 3 đến 255 ký tự; email, nếu điền, phải đúng khuôn; điều gì sai thì hộp thoại nói rõ trường nào và vì sao.
 Hệ thống sinh mật khẩu tạm và chỉ hiện một lần: chép gửi cho người đó, họ phải đổi mật khẩu ở lần đăng nhập đầu.
 Rồi tìm người đó trong danh sách, bấm vào tên và bấm vai cần gán ở mục **Order approval**: `REQUESTER` cho người nộp, `APPROVER` cho người duyệt.
 Vai có hiệu lực ngay khi người đó đăng nhập lại.

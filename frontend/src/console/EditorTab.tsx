@@ -239,6 +239,11 @@ export default function EditorTab({ text, source, changed, schema, onText, onApp
             ))}
           </Alert>
         )}
+        {mode === "yaml" && parsed.error && (
+          <Alert severity="error" sx={{ mb: 1.5, whiteSpace: "pre-line" }}>
+            {t("Cú pháp YAML chưa đúng: {error}", { error: parsed.error })}
+          </Alert>
+        )}
         {mode === "yaml" && <YamlEditor value={text} onChange={onText} height="min(62vh, 640px)" />}
         {mode === "form" &&
           (parsed.error ? (

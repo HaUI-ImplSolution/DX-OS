@@ -29,7 +29,7 @@ import { formatDateTime, timeAgo } from "../shell/format";
 import { StatusChip, TONES } from "./StatusChip";
 import { conditionMet, conditionText } from "./condition";
 import { useNames } from "./people";
-import { assignRecord, fileLink, listEvents, listFiles, listHandlers, removeFile, takeAction, uploadFile } from "./api";
+import { MAX_UPLOAD_BYTES, assignRecord, fileLink, listEvents, listFiles, listHandlers, removeFile, takeAction, uploadFile } from "./api";
 import type { EscalationLevel } from "../console/api";
 import type { AttachmentItem, EntityMeta, FieldMeta, Person, ProcessAction, RecordEvent } from "./types";
 import { t, ta } from "../shell/t";
@@ -472,7 +472,12 @@ export function FilesPanel({ model, entity }: Props) {
                     onChange={(event) => {
                       const chosen = event.target.files?.[0];
                       event.target.value = "";
-                      if (chosen) run(() => uploadFile(model, entity.name, id, field.name, chosen));
+                      if (!chosen) return;
+                      if (chosen.size > MAX_UPLOAD_BYTES) {
+                        notify(t("Tệp vượt quá {limit} MB, hãy chọn tệp nhỏ hơn.", { limit: MAX_UPLOAD_BYTES / (1024 * 1024) }), { type: "error" });
+                        return;
+                      }
+                      run(() => uploadFile(model, entity.name, id, field.name, chosen));
                     }}
                   />
                 </Button>

@@ -18,7 +18,6 @@ import {
   FunctionField,
   List,
   NumberField,
-  NumberInput,
   ReferenceField,
   ReferenceInput,
   SelectColumnsButton,
@@ -33,6 +32,7 @@ import {
   SelectArrayInput,
   Toolbar,
   TopToolbar,
+  maxLength,
   maxValue,
   useListContext,
   useStore,
@@ -53,10 +53,12 @@ import { BulkBar } from "./BulkActions";
 import { ActionButtons, AssignPanel, FilesPanel, HistoryPanel } from "./caseParts";
 import CodeField from "./CodeField";
 import DateTimeViInput from "./DateTimeViInput";
+import NumberViInput from "./NumberViInput";
 import ExportCsvButton from "./ExportCsvButton";
 import KanbanBoard from "./KanbanBoard";
 import PrintButton from "./PrintButton";
 import RecordAssistant from "../assistant/RecordAssistant";
+import { MAX_TEXT_LENGTH } from "./api";
 import { conditionMet, conditionText } from "./condition";
 import { PersonField, PersonInput } from "./people";
 import { StatusChip } from "./StatusChip";
@@ -233,6 +235,9 @@ function rules(field: FieldMeta, fields: FieldMeta[]) {
         : undefined,
     );
   }
+  if (field.type === "text") {
+    checks.push(maxLength(MAX_TEXT_LENGTH, t("Tối đa {max} ký tự", { max: formatNumber(MAX_TEXT_LENGTH) })));
+  }
   if (field.type === "number") {
     if (field.min != null) checks.push(minValue(Number(field.min)));
     if (field.max != null) checks.push(maxValue(Number(field.max)));
@@ -271,7 +276,7 @@ function inputField(field: FieldMeta, catalog: Catalog, fields: FieldMeta[], hin
   const mark = (label: string) => (required && !field.required ? `${label} *` : label);
   switch (field.type) {
     case "number":
-      return <NumberInput key={field.name} source={field.name} label={mark(field.label)} validate={validate} helperText={helperText} />;
+      return <NumberViInput key={field.name} source={field.name} label={mark(field.label)} validate={validate} helperText={helperText} />;
     case "boolean":
       return <BooleanInput key={field.name} source={field.name} label={mark(field.label)} helperText={helperText} />;
     case "date":
@@ -347,7 +352,7 @@ function ShowBody({ model, entity, catalog }: { model: string; entity: EntityMet
           <Typography variant="caption" color="text.secondary">
             {entity.label} · {t("Mã")} {codeOf(entity, record) ?? record.id}
           </Typography>
-          <Typography variant="h5" sx={{ my: 0.5 }}>
+          <Typography variant="h5" sx={{ my: 0.5, overflowWrap: "anywhere" }}>
             {title}
           </Typography>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
@@ -369,7 +374,7 @@ function ShowBody({ model, entity, catalog }: { model: string; entity: EntityMet
               {entity.fields
                 .filter((field) => field.type !== "file")
                 .map((field) => (
-                  <Labeled key={field.name} label={field.label}>
+                  <Labeled key={field.name} label={field.label} sx={{ minWidth: 0, overflowWrap: "anywhere" }}>
                     {field.type === "code" ? <CodeField source={field.name} /> : outputField(field, catalog)}
                   </Labeled>
                 ))}

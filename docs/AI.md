@@ -75,4 +75,5 @@ done
 ```
 
 Báo cáo in độ đúng, độ phủ, số từ chối, ma trận nhầm lẫn, số đo theo kiểu câu, so sánh ở cùng độ phủ và độ trễ.
+Thêm `--check` vào lệnh để thoát với mã 1 khi nhiệm vụ chưa đạt điều kiện phát hành ở mục trên; workflow `Assistant` chạy lệnh này cho `onestop`, `itaccess`, `support` và `clinic`, không gồm `retail` vì chưa đạt.
 [Xem cách huấn luyện, đo tập dev và đo dữ liệu tự chuẩn bị](../tools/classifier/README.md).

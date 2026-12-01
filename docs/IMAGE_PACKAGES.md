@@ -23,7 +23,7 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `eclipse-temurin:21-jre-jammy` | 143 | 68 |
 | `nginx:1.30-alpine-slim` | 21 | 2 |
 | `node:22-alpine` | 206 | 2 |
-| `node:24.16.0-alpine` | 164 | 2 |
+| `node:24.22.3-alpine` | 165 | 2 |
 | `pgplex/pgschema:1.13.4` | 32 | 1 |
 | `postgres:16-bookworm` | 148 | 93 |
 | `prom/prometheus:v3.13.5` | 237 | 1 |
@@ -1073,40 +1073,40 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `yarn` | 1.22.22 | BSD-2-Clause |  |
 | `zlib` | 1.3.2-r1 | Zlib |  |
 
-## node:24.16.0-alpine
+## node:24.22.3-alpine
 
 | Gói | Phiên bản | Giấy phép | Ngoài OSI |
 |---|---|---|---|
 | `abbrev` | 4.0.0 | ISC |  |
-| `agent` | 4.0.0 | ISC |  |
+| `agent` | 4.0.2 | ISC |  |
 | `agent-base` | 7.1.4 | MIT |  |
 | `alpine-baselayout` | 3.7.2-r1 | GPL-2.0-only |  |
 | `alpine-baselayout-data` | 3.7.2-r1 | GPL-2.0-only |  |
 | `alpine-keys` | 2.6-r0 | MIT |  |
-| `alpine-release` | 3.24.1-r0 | MIT |  |
-| `apk-tools` | 3.0.6-r0 | GPL-2.0-only |  |
+| `alpine-release` | 3.24.4-r0 | MIT |  |
+| `apk-tools` | 3.0.9-r0 | GPL-2.0-only |  |
 | `aproba` | 2.1.0 | ISC |  |
-| `arborist` | 9.4.3 | ISC |  |
+| `arborist` | 9.9.1 | ISC |  |
 | `archy` | 1.0.0 | MIT |  |
 | `balanced-match` | 4.0.4 | MIT |  |
-| `bin-links` | 6.0.0 | ISC |  |
+| `bin-links` | 6.0.2 | ISC |  |
 | `binary-extensions` | 3.1.0 | MIT |  |
-| `brace-expansion` | 5.0.5 | MIT |  |
+| `brace-expansion` | 5.0.9 | MIT |  |
 | `bundle` | 4.0.0 | Apache-2.0 |  |
 | `busybox` | 1.37.0-r31 | GPL-2.0-only |  |
 | `busybox-binsh` | 1.37.0-r31 | GPL-2.0-only |  |
-| `ca-certificates-bundle` | 20260611-r0 | MIT, MPL-2.0 |  |
+| `ca-certificates-bundle` | 20261020-r0 | MIT, MPL-2.0 |  |
 | `cacache` | 20.0.4 | ISC |  |
 | `canonical-json` | 2.0.0 | MIT |  |
 | `chalk` | 5.6.2 | MIT |  |
 | `chownr` | 3.0.0 | BlueOak-1.0.0 |  |
 | `ci-info` | 4.4.0 | MIT |  |
-| `cidr-regex` | 5.0.4 | BSD-2-Clause |  |
+| `cidr-regex` | 5.0.5 | BSD-2-Clause |  |
 | `cmd-shim` | 8.0.0 | ISC |  |
 | `common-ancestor-path` | 2.0.0 | BlueOak-1.0.0 |  |
-| `config` | 10.8.1 | ISC |  |
-| `core` | 3.2.0 | Apache-2.0 |  |
-| `corepack` | 0.35.0 | MIT |  |
+| `config` | 10.12.0 | ISC |  |
+| `core` | 3.2.1 | Apache-2.0 |  |
+| `corepack` | 0.36.0 | MIT |  |
 | `cssesc` | 3.0.0 | MIT |  |
 | `debug` | 4.4.3 | MIT |  |
 | `diff` | 8.0.4 | BSD-3-Clause |  |
@@ -1120,7 +1120,7 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `git` | 7.0.2 | ISC |  |
 | `glob` | 13.0.6 | BlueOak-1.0.0 |  |
 | `graceful-fs` | 4.2.11 | ISC |  |
-| `hosted-git-info` | 9.0.2 | ISC |  |
+| `hosted-git-info` | 9.0.3 | ISC |  |
 | `http-cache-semantics` | 4.2.0 | BSD-2-Clause |  |
 | `http-proxy-agent` | 7.0.2 | MIT |  |
 | `https-proxy-agent` | 7.0.6 | MIT |  |
@@ -1129,7 +1129,7 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `ini` | 6.0.0 | ISC |  |
 | `init-package-json` | 8.2.5 | ISC |  |
 | `installed-package-contents` | 4.0.0 | ISC |  |
-| `ip-address` | 10.1.0 | MIT |  |
+| `ip-address` | 10.5.0 | MIT |  |
 | `is-cidr` | 6.0.4 | BSD-2-Clause |  |
 | `isexe` | 4.0.0 | BlueOak-1.0.0 |  |
 | `json-parse-even-better-errors` | 5.0.0 | MIT |  |
@@ -1137,23 +1137,24 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `jsonparse` | 1.3.1 | MIT |  |
 | `just-diff` | 6.0.2 | MIT |  |
 | `just-diff-apply` | 5.5.0 | MIT |  |
-| `libapk` | 3.0.6-r0 | GPL-2.0-only |  |
-| `libcrypto3` | 3.5.7-r0 | Apache-2.0 |  |
+| `libapk` | 3.0.9-r0 | GPL-2.0-only |  |
+| `libatomic` | 15.2.0-r5 | GPL-2.0-or-later, LGPL-2.1-or-later |  |
+| `libcrypto3` | 3.5.9-r0 | Apache-2.0 |  |
 | `libgcc` | 15.2.0-r5 | GPL-2.0-or-later, LGPL-2.1-or-later |  |
 | `libnpmaccess` | 10.0.3 | ISC |  |
-| `libnpmdiff` | 8.1.6 | ISC |  |
-| `libnpmexec` | 10.2.6 | ISC |  |
-| `libnpmfund` | 7.0.20 | ISC |  |
+| `libnpmdiff` | 8.1.12 | ISC |  |
+| `libnpmexec` | 10.3.2 | ISC |  |
+| `libnpmfund` | 7.0.26 | ISC |  |
 | `libnpmorg` | 8.0.1 | ISC |  |
-| `libnpmpack` | 9.1.6 | ISC |  |
-| `libnpmpublish` | 11.1.3 | ISC |  |
+| `libnpmpack` | 9.1.13 | ISC |  |
+| `libnpmpublish` | 11.2.0 | ISC |  |
 | `libnpmsearch` | 9.0.1 | ISC |  |
 | `libnpmteam` | 8.0.2 | ISC |  |
-| `libnpmversion` | 8.0.3 | ISC |  |
-| `libssl3` | 3.5.7-r0 | Apache-2.0 |  |
+| `libnpmversion` | 8.0.4 | ISC |  |
+| `libssl3` | 3.5.9-r0 | Apache-2.0 |  |
 | `libstdc++` | 15.2.0-r5 | GPL-2.0-or-later, LGPL-2.1-or-later |  |
-| `lru-cache` | 11.3.5 | BlueOak-1.0.0 |  |
-| `make-fetch-happen` | 15.0.5 | ISC |  |
+| `lru-cache` | 11.5.1 | BlueOak-1.0.0 |  |
+| `make-fetch-happen` | 15.0.6 | ISC |  |
 | `map-workspaces` | 5.0.3 | ISC |  |
 | `metavuln-calculator` | 9.0.3 | ISC |  |
 | `minimatch` | 10.2.5 | BlueOak-1.0.0 |  |
@@ -1167,15 +1168,15 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `minizlib` | 3.1.0 | MIT |  |
 | `models` | 4.1.0 | MIT |  |
 | `ms` | 2.1.3 | MIT |  |
-| `musl` | 1.2.6-r2 | MIT |  |
-| `musl-utils` | 1.2.6-r2 | BSD-2-Clause, GPL-2.0-or-later, MIT |  |
+| `musl` | 1.2.6-r3 | MIT |  |
+| `musl-utils` | 1.2.6-r3 | BSD-2-Clause, GPL-2.0-or-later, MIT |  |
 | `mute-stream` | 3.0.0 | ISC |  |
 | `name-from-folder` | 4.0.0 | ISC |  |
 | `negotiator` | 1.0.0 | MIT |  |
-| `node-gyp` | 12.3.0 | MIT |  |
+| `node-gyp` | 12.4.0 | MIT |  |
 | `node-gyp` | 5.0.0 | ISC |  |
 | `nopt` | 9.0.0 | ISC |  |
-| `npm` | 11.13.0 | Artistic-2.0 |  |
+| `npm` | 11.19.1 | Artistic-2.0 |  |
 | `npm-audit-report` | 7.0.0 | ISC |  |
 | `npm-bundled` | 5.0.0 | ISC |  |
 | `npm-install-checks` | 8.0.0 | BSD-2-Clause |  |
@@ -1183,16 +1184,16 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `npm-package-arg` | 13.0.2 | ISC |  |
 | `npm-packlist` | 10.0.4 | ISC |  |
 | `npm-pick-manifest` | 11.0.3 | ISC |  |
-| `npm-profile` | 12.0.1 | ISC |  |
+| `npm-profile` | 12.0.2 | ISC |  |
 | `npm-registry-fetch` | 19.1.1 | ISC |  |
 | `npm-user-validate` | 4.0.0 | BSD-2-Clause |  |
 | `p-map` | 7.0.4 | MIT |  |
 | `package-json` | 7.0.5 | ISC |  |
-| `pacote` | 21.5.0 | ISC |  |
+| `pacote` | 21.5.1 | ISC |  |
 | `parse-conflict-json` | 5.0.1 | ISC |  |
 | `path-scurry` | 2.0.2 | BlueOak-1.0.0 |  |
 | `picomatch` | 4.0.4 | MIT |  |
-| `postcss-selector-parser` | 7.1.1 | MIT |  |
+| `postcss-selector-parser` | 7.1.4 | MIT |  |
 | `proc-log` | 6.1.0 | ISC |  |
 | `proggy` | 4.0.0 | ISC |  |
 | `promise-all-reject-late` | 1.0.1 | ISC |  |
@@ -1209,12 +1210,12 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `run-script` | 10.0.4 | ISC |  |
 | `safer-buffer` | 2.1.2 | MIT |  |
 | `scanelf` | 1.3.9-r1 | GPL-2.0-only |  |
-| `semver` | 7.7.4 | ISC |  |
+| `semver` | 7.8.5 | ISC |  |
 | `sign` | 4.1.1 | Apache-2.0 |  |
 | `signal-exit` | 4.1.0 | ISC |  |
-| `sigstore` | 4.1.0 | Apache-2.0 |  |
+| `sigstore` | 4.1.1 | Apache-2.0 |  |
 | `smart-buffer` | 4.2.0 | MIT |  |
-| `socks` | 2.8.7 | MIT |  |
+| `socks` | 2.8.9 | MIT |  |
 | `socks-proxy-agent` | 8.0.5 | MIT |  |
 | `spdx-exceptions` | 2.5.0 | CC-BY-3.0 | CC-BY-3.0 |
 | `spdx-expression-parse` | 4.0.0 | MIT |  |
@@ -1223,24 +1224,24 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `ssri` | 13.0.1 | ISC |  |
 | `string-locale-compare` | 1.1.0 | ISC |  |
 | `supports-color` | 10.2.2 | MIT |  |
-| `tar` | 7.5.13 | BlueOak-1.0.0 |  |
+| `tar` | 7.5.22 | BlueOak-1.0.0 |  |
 | `text-table` | 0.2.0 | MIT |  |
 | `tiny-relative-date` | 2.0.2 | MIT |  |
-| `tinyglobby` | 0.2.16 | MIT |  |
+| `tinyglobby` | 0.2.17 | MIT |  |
 | `treeverse` | 3.0.0 | ISC |  |
 | `tuf` | 4.0.2 | Apache-2.0 |  |
 | `tuf-js` | 4.1.0 | MIT |  |
-| `undici` | 6.25.0 | MIT |  |
+| `undici` | 6.28.0 | MIT |  |
 | `util-deprecate` | 1.0.2 | MIT |  |
 | `validate-npm-package-name` | 7.0.2 | ISC |  |
-| `verify` | 3.1.0 | Apache-2.0 |  |
+| `verify` | 3.1.1 | Apache-2.0 |  |
 | `walk-up-path` | 4.0.0 | ISC |  |
 | `which` | 6.0.1 | ISC |  |
 | `write-file-atomic` | 7.0.1 | ISC |  |
 | `yallist` | 4.0.0 | ISC |  |
 | `yallist` | 5.0.0 | BlueOak-1.0.0 |  |
 | `yarn` | 1.22.22 | BSD-2-Clause |  |
-| `zlib` | 1.3.2-r0 | Zlib |  |
+| `zlib` | 1.3.2-r1 | Zlib |  |
 
 ## pgplex/pgschema:1.13.4
 

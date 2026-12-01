@@ -318,7 +318,13 @@ public class ApplyService {
   // client of the model, so that role needs the same confirmation as moving data.
   private ModelDiff compare(
       Running running, Model model, Map<String, Map<String, String>> renames) {
-    ModelDiff diff = ModelDiff.between(running == null ? null : running.model(), model, renames);
+    Map<String, Model.Unit> sharedUnits = new LinkedHashMap<>();
+    registry.all().stream()
+        .filter(other -> !other.name().equals(model.name()))
+        .forEach(
+            other -> other.units().forEach(unit -> sharedUnits.putIfAbsent(unit.name(), unit)));
+    ModelDiff diff =
+        ModelDiff.between(running == null ? null : running.model(), model, renames, sharedUnits);
     String client = ModelClient.of(model.name());
     for (int i = 0; i < diff.changes.size(); i++) {
       Change change = diff.changes.get(i);

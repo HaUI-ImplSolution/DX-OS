@@ -61,6 +61,9 @@ export const app: Record<string, string> = {
   "Bạn không đủ quyền thực hiện thao tác này.": "You do not have permission to do this.",
   "Bạn thao tác quá nhanh, vui lòng thử lại sau ít phút.": "You are going too fast; try again in a few minutes.",
   "Hệ thống gặp lỗi, vui lòng thử lại sau.": "The system hit an error; try again later.",
+  "Tệp vượt quá dung lượng cho phép, hãy chọn tệp nhỏ hơn.": "The file is larger than allowed; choose a smaller one.",
+  "Tối đa {max} ký tự": "At most {max} characters",
+  "Tệp vượt quá {limit} MB, hãy chọn tệp nhỏ hơn.": "The file is larger than {limit} MB; choose a smaller one.",
   "Dữ liệu gửi lên chưa hợp lệ.": "The data sent is not valid.",
   "Không tìm thấy dữ liệu yêu cầu.": "The requested data was not found.",
   "Thao tác không phù hợp với trạng thái hiện tại của bản ghi.": "This action does not fit the current state of the record.",
@@ -93,6 +96,8 @@ export const app: Record<string, string> = {
   "Không đọc được metadata": "Could not read the metadata",
   "Đang tải...": "Loading...",
   "Nhập theo dạng 31/12/2026 14:30": "Enter it like 31/12/2026 14:30",
+  "Nhập số, ví dụ 15.000.000 hoặc 1,5": "Enter a number, such as 15,000,000 or 1.5",
+  "Số quá lớn, tối đa {max}": "The number is too large, at most {max}",
   "Quá hạn": "Overdue",
   "Gõ ít nhất 2 ký tự của tên": "Type at least 2 characters of the name",
   "Không tìm thấy ai": "No one found",
@@ -222,6 +227,7 @@ export const app: Record<string, string> = {
   // Sign-in
   "Đăng nhập thất bại": "Sign-in failed",
   "Thử lại": "Try again",
+  "Không hoàn tất được đăng nhập. Thử lại; nếu vẫn lỗi, hãy báo quản trị viên.": "Sign-in could not be completed. Try again; if it keeps failing, tell an administrator.",
   // Action result
   "{action}: xong": "{action}: done",
   // Built-in states and actions of the process families

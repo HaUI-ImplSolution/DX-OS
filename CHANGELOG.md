@@ -15,6 +15,7 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ### Sửa
 
+- Tạo người dùng với tên đăng nhập, email, họ tên hoặc mật khẩu tạm sai khuôn trả 400 nêu trường và lý do thay vì báo dịch vụ tài khoản không dùng được, và hộp thoại Tạo người dùng của Console kiểm tên đăng nhập và email trước khi gửi.
 - Ô số của form hồ sơ nhận số theo cách ngôn ngữ giao diện viết số (tiếng Việt: `15.000.000` và `1,5`), giữ nguyên chữ đang gõ, và từ chối chữ không phải số hoặc số vượt `Number.MAX_SAFE_INTEGER` bằng một thông báo thay vì làm tròn.
 - Sau proxy HTTPS (`KEYCLOAK_HOSTNAME` được đặt), Keycloak đọc các header `X-Forwarded-*`, nên mọi địa chỉ trong discovery là `https://`, đăng nhập vào được ứng dụng và sự kiện đăng nhập ghi địa chỉ client.
 - Khi đổi mã đăng nhập lấy token thất bại, ứng dụng web hiện "Đăng nhập thất bại" kèm nút Thử lại, không chuyển hướng lặp.

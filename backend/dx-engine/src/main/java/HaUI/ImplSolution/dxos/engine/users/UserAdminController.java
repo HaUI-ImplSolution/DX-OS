@@ -126,7 +126,8 @@ public class UserAdminController {
       description =
           "ADMIN only. The password is generated when none is given. It is returned once and must"
               + " be changed at the first sign-in. 400 when the username or the full name is missing,"
-              + " 409 when the username or the email is taken.")
+              + " or when the account service refuses an input (the message names the field and"
+              + " the reason), 409 when the username or the email is taken.")
   public ApiResponse<CreatedUser> create(@RequestBody NewUser request) {
     return ApiResponse.success(service.create(request));
   }

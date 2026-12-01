@@ -15,6 +15,7 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ### Sửa
 
+- Kế hoạch áp dụng ghi "Dùng chung đơn vị" và "Giữ nhãn đơn vị đã có" khi một mô hình khai đơn vị mà mô hình khác đã khai, và hộp thoại người dùng ở Console nhắc khi người giữ vai chỉ thấy hồ sơ của đơn vị mình chưa thuộc đơn vị nào mà mô hình khai.
 - Giá trị dài liền một chuỗi nằm trong thẻ của trang chi tiết thay vì tràn ra, một trường `text` nhận tối đa 10.000 ký tự (form ngăn trước khi gửi, API từ chối dài hơn), và trình soạn YAML nêu lỗi cú pháp bằng một dòng chữ.
 - Tạo người dùng với tên đăng nhập, email, họ tên hoặc mật khẩu tạm sai khuôn trả 400 nêu trường và lý do thay vì báo dịch vụ tài khoản không dùng được, và hộp thoại Tạo người dùng của Console kiểm tên đăng nhập và email trước khi gửi.
 - Ô số của form hồ sơ nhận số theo cách ngôn ngữ giao diện viết số (tiếng Việt: `15.000.000` và `1,5`), giữ nguyên chữ đang gõ, và từ chối chữ không phải số hoặc số vượt `Number.MAX_SAFE_INTEGER` bằng một thông báo thay vì làm tròn.

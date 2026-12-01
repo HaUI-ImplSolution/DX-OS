@@ -40,6 +40,7 @@ import {
 } from "./api";
 import { formatDateTime } from "../shell/format";
 import { t } from "../shell/t";
+import { unitNotice } from "./unitNotice";
 
 const SIZE = 20;
 const HISTORY_SIZE = 20;
@@ -271,7 +272,7 @@ function UserDialog({
                       <Chip
                         key={r.name}
                         label={r.name}
-                        title={r.description}
+                        title={r.unitScoped ? `${r.description} · ${t("Chỉ thấy hồ sơ của đơn vị mình")}` : r.description}
                         color={has ? "primary" : "default"}
                         variant={has ? "filled" : "outlined"}
                         disabled={busy}
@@ -280,6 +281,14 @@ function UserDialog({
                     );
                   })}
                 </Box>
+                {!limited && unitNotice(m, held[m.model] ?? [], detail.units).length > 0 && (
+                  <Alert severity="warning" sx={{ mt: 1 }}>
+                    {t("{roles} chỉ thấy hồ sơ của đơn vị mình, mà người này chưa thuộc đơn vị nào mô hình khai ({units}), nên danh sách hồ sơ sẽ rỗng. Gán đơn vị ở mục Đơn vị bên dưới.", {
+                      roles: unitNotice(m, held[m.model] ?? [], detail.units).join(", "),
+                      units: m.units.join(", ") || "—",
+                    })}
+                  </Alert>
+                )}
               </Box>
             ))}
             {leftover.length > 0 && (

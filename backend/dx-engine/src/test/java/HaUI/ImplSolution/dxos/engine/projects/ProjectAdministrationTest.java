@@ -52,6 +52,8 @@ class ProjectAdministrationTest {
           roles:
             - name: CLERK
               staff: true
+            - name: SCOUT
+              staff: true
           units:
             - name: NORTH
               label: Phòng Bắc
@@ -61,7 +63,7 @@ class ProjectAdministrationTest {
               fields:
                 title: {type: text, label: Tiêu đề}
                 department: {type: unit, label: Đơn vị}
-              access: {CLERK: all}
+              access: {CLERK: all, SCOUT: unit}
           """);
 
   @Container
@@ -280,6 +282,15 @@ class ProjectAdministrationTest {
     assertEquals(List.of("NORTH"), detail.units());
     assertEquals(3, users.list("", null, null).totalPages());
     assertEquals("NORTH", users.options().units().get(0).name());
+  }
+
+  @Test
+  void aRoleThatSeesOnlyItsUnitIsMarkedAndTheUnitsOfTheModelAreListed() {
+    UserAdminService.ModelRoles shop = users.options().models().get(0);
+
+    assertEquals(List.of("NORTH"), shop.units());
+    assertEquals(
+        List.of(false, true), shop.roles().stream().map(role -> role.unitScoped()).toList());
   }
 
   private static KeycloakAdminClient.AppClient app(String role) {

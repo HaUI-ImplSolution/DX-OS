@@ -58,7 +58,9 @@ public class UserAdminController {
       summary = "The roles and units that running models declare",
       description =
           "These are the only roles and units the other endpoints give or take. An administrator"
-              + " of a project gets the roles of the models of their projects and no units.")
+              + " of a project gets the roles of the models of their projects and no units. A role"
+              + " says whether it is unitScoped (it sees only the rows of the units of the person),"
+              + " and a model lists the units it declares.")
   public ApiResponse<Options> options() {
     return ApiResponse.success(service.options());
   }

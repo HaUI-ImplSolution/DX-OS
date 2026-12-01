@@ -26,21 +26,21 @@ Cách chạy: `python3 tools/count_own_code.py <thư mục>` (thêm `--json` đ�
 
 ## Mã tự viết
 
-Mười mẫu mô hình đi kèm ([`templates/`](../backend/dx-engine/src/main/resources/templates)) có 252 dòng khai báo và 0 dòng mã tự viết.
-Tám mẫu ở mức 1 và hai mẫu ở mức 2.
+Mười mẫu mô hình đi kèm ([`templates/`](../backend/dx-engine/src/main/resources/templates)) có 285 dòng khai báo và 0 dòng mã tự viết.
+Bảy mẫu ở mức 1 và ba mẫu ở mức 2.
 
 | Mẫu | Mức | Dòng khai báo |
 |---|---|---|
 | `notes` | 1 | 12 |
-| `support_desk` | 1 | 18 |
 | `plant_incident` | 1 | 20 |
+| `itaccess` | 2 | 23 |
+| `support_desk` | 1 | 25 |
 | `asset_register` | 1 | 26 |
 | `retail_return` | 1 | 26 |
 | `room_booking` | 1 | 28 |
 | `equipment` | 1 | 33 |
-| `onestop` | 1 | 34 |
-| `itaccess` | 2 | 23 |
-| `clinic_appointment` | 2 | 32 |
+| `clinic_appointment` | 2 | 39 |
+| `onestop` | 2 | 53 |
 
 Hệ thống tự dựng trong bài thử mô phỏng bên dưới ở mức 2, dài 23 dòng khai báo, 0 dòng mã.
 Phép đếm không cho kết quả 0 với mọi thứ: `examples/history-witness` (111 dòng Python) và `examples/itot-simulator` (205 dòng Python) là mã tự viết, cả hai ở mức 3.

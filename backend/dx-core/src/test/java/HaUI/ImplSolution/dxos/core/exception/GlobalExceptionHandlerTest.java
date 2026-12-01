@@ -22,6 +22,7 @@ import org.springframework.mock.http.MockHttpInputMessage;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.support.MissingServletRequestPartException;
 
 class GlobalExceptionHandlerTest {
@@ -79,6 +80,13 @@ class GlobalExceptionHandlerTest {
         handler.handleUnreadableRequest(
             new HttpMessageNotReadableException("bad json", new MockHttpInputMessage(new byte[0])));
     assertThat(brokenJson.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
+  }
+
+  @Test
+  void aFileOverTheUploadLimitIsRefusedAsTooLarge() {
+    var response = handler.handleUploadTooLarge(new MaxUploadSizeExceededException(-1));
+    assertThat(response.getStatusCode()).isEqualTo(HttpStatus.PAYLOAD_TOO_LARGE);
+    assertThat(response.getBody().errorCode()).isEqualTo("ERR_PAYLOAD_TOO_LARGE");
   }
 
   @Test

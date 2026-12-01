@@ -12,6 +12,7 @@ The `seaweedfs` service is declared in [`deploy/docker-compose.yml`](https://git
 - The object key is `<uuid>.<file extension>`, with the metadata `uploaded-by` (the `sub` of the uploader) and `source`.
 - The backend scans files for malware with ClamAV (`STORAGE_SCAN_HOST`, see [Install and operations](../OPERATIONS.md), Vietnamese) before handling them; an infected file is refused and never touches the store.
 - The backend checks the file name and type (`engine.files.allowed-extensions`) before saving, and refuses a file with a RAR signature because the project's ClamAV cannot open RAR; clients never write to the store directly.
+- A file larger than `spring.servlet.multipart.max-file-size` (10 MB by default) is refused with `413` and `ERR_PAYLOAD_TOO_LARGE`; the web app checks the size before sending.
 - The client receives a download link with an expiry (15 minutes by default, `storage.presign-ttl`), signed for the address the client used to call the API, so the file can be downloaded through any address of the gateway.
 - The S3 port is not published to the host: the link goes through the gateway (the route `/<bucket>/*`, `GET` and `HEAD` only, keeping the path unchanged because the signature covers the path).
 

@@ -61,6 +61,8 @@ export const app: Record<string, string> = {
   "Bạn không đủ quyền thực hiện thao tác này.": "You do not have permission to do this.",
   "Bạn thao tác quá nhanh, vui lòng thử lại sau ít phút.": "You are going too fast; try again in a few minutes.",
   "Hệ thống gặp lỗi, vui lòng thử lại sau.": "The system hit an error; try again later.",
+  "Tệp vượt quá dung lượng cho phép, hãy chọn tệp nhỏ hơn.": "The file is larger than allowed; choose a smaller one.",
+  "Tệp vượt quá {limit} MB, hãy chọn tệp nhỏ hơn.": "The file is larger than {limit} MB; choose a smaller one.",
   "Dữ liệu gửi lên chưa hợp lệ.": "The data sent is not valid.",
   "Không tìm thấy dữ liệu yêu cầu.": "The requested data was not found.",
   "Thao tác không phù hợp với trạng thái hiện tại của bản ghi.": "This action does not fit the current state of the record.",

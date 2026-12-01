@@ -1,13 +1,50 @@
 # Kịch bản trình diễn 15 phút
 
-Kịch bản cho phần trình diễn chung kết của bản `2.1.0`.
-Phần trình chiếu đi cùng ở [`TRINH_BAY.md`](./TRINH_BAY.md); ba phần demo của nó theo các mục 3, 4 và 5 dưới đây.
-Mỗi bước nêu việc làm, tài khoản dùng, kết quả mong đợi và cách xử lý khi sự cố.
+Kịch bản đi theo từng slide của [`TRINH_BAY.md`](./TRINH_BAY.md) cho phần trình diễn chung kết của bản `2.1.0`.
+`TRINH_BAY.md` là thứ hội đồng nhìn; tệp này là lời nói, thao tác và cách xử lý sự cố của người trình bày, mỗi slide một phần.
 Khung kiểm gốc là tám mục "Thế nào là đạt" ở [`docs/dynamic-core/README.md`](./dynamic-core/README.md#thế-nào-là-đạt), chạy tự động bằng `python3 e2e/api/check_demo.py`.
 
-## Tài khoản thử
+## Nguyên tắc của bài
+
+Bài là một lập luận, không phải một chuyến tham quan sản phẩm:
+- Phần đang có chỉ chiếm khoảng ba mươi phần trăm thời lượng (Slide 5 đến 9).
+  Nó nhỏ, và chỉ đóng vai nền để chứng minh những phần sau làm được.
+- Khoảng bảy mươi phần trăm còn lại là nỗi đau thực tế, viễn cảnh và các giải pháp sẽ xây trên nền đó (Slide 2 đến 4 và 10 đến 16).
+- Mỗi phần đi theo một chuỗi: nỗi đau, giải pháp, lợi ích người dùng nhận được.
+  Ví dụ (Arup, Air Canada, phiếu trả hàng) chỉ là bàn đạp dẫn vào nỗi đau, không kể để mô tả.
+- Mỗi slide kết bằng một **câu dẫn** sang slide sau; đọc liền các câu dẫn thành một mạch.
+- **Không gọi nỗi đau, lợi ích hay chặng bằng số.**
+  Người nghe không nhớ "nỗi đau thứ hai" hay "lợi ích số một"; luôn gọi bằng tên: "không chứng minh được", "không dám đổi quy trình", "ốc đảo", "kho kỹ năng", "mạng cam kết".
+- Đánh vào người có việc phải giải quyết (người giữ tiền, giữ quy trình, giữ dữ liệu), nhưng đây là cuộc thi nguồn mở: không dùng các cụm thị trường, đầu tư, doanh thu, khách hàng mục tiêu, hàng rào cạnh tranh.
+  Nói "tổ chức", "đơn vị", "cộng đồng", "người dùng".
+- Không nói số tiền, số khách hay quy mô thị trường của DX-OS vì chưa có số liệu thật.
+- Slide mang nhãn *Hướng phát triển* là kế hoạch; luôn nói rõ "đây là hướng, chưa chạy".
+- Ý tưởng kho tri thức liên kết giữa các Agent ở Slide 12 lấy cảm hứng từ OKDB; nói đó là ý tưởng được mượn, không nói OKDB có hay làm gì của DX-OS.
+
+## Máy trình diễn
+
+Demo chính chạy trên máy trình diễn, không phải bản công khai: ứng dụng bán hàng [`examples/appliance-store`](../examples/appliance-store/README.md) cạnh một bản DX-OS tự cài.
+Bản công khai <https://khuongdev.io.vn/> với mô hình Một cửa sinh viên là phương án dự phòng.
+
+### Chuẩn bị trước ngày trình diễn
+
+Làm theo README của ví dụ, bước 1 đến 7, trên đúng máy sẽ trình diễn:
+
+1. Chạy ứng dụng bán hàng ở `http://localhost:3000`.
+2. Cài DX-OS bản `2.1.0` bằng `dxos-install.sh` rồi `dxos start`; `dxos doctor` phải không báo lỗi.
+3. Áp dụng mẫu "Đổi trả hàng" (mô hình `retail`) và mô hình `warranty`; tạo hai người dùng `manager` (vai `STORE_STAFF` của `retail`) và `technician` (vai `AGENT` của `warranty`).
+4. Đăng ký hai tài khoản máy của ứng dụng bằng `dxos connect retail --role CUSTOMER` và `dxos connect warranty --role REQUESTER`, thêm hai dòng `env_file`, `extra_hosts` vào Compose, chạy lại ứng dụng.
+5. Nhập hai sản phẩm đầu `TV-55` và `FR-250` ở DX-OS bằng tài khoản `manager`.
+6. Tập trọn kịch bản một lần, rồi chạy `./reset.sh` trong thư mục ví dụ để về trạng thái sạch trước giờ trình diễn.
+   Các bước ở Slide 7 làm thay đổi mô hình `warranty` đang chạy, nên tập xong phải reset.
+7. Mở sẵn các cửa sổ trình duyệt riêng, mỗi cửa sổ đã đăng nhập một tài khoản: ứng dụng (`nhanvien`), DX-OS (`manager`), Console (`admin`), và một terminal mở sẵn ở thư mục `appliance-store`.
+
+Mật khẩu của `nhanvien` in một lần ở `docker compose logs app`; mật khẩu `manager` và `technician` in một lần lúc tạo; ghi lại ngay.
+
+### Phương án dự phòng: bản công khai
 
 Bản `2.1.0` chạy công khai tại <https://khuongdev.io.vn/> với mô hình Một cửa sinh viên và 40 hồ sơ mẫu.
+Dùng khi máy trình diễn hỏng: demo cùng ý (một hồ sơ đi hết quy trình, chặn lách, lịch sử chống sửa) trên một hồ sơ của mô hình đó thay cho phiếu trả hàng.
 Bốn tài khoản `judge_*` dùng chung mật khẩu `15c9777835f0dfcf4e8d`; trên bản tự cài, `dxos demo` tạo cùng bốn tài khoản với mật khẩu riêng.
 
 | Tài khoản | Vai | Thấy gì |
@@ -20,163 +57,421 @@ Bốn tài khoản `judge_*` dùng chung mật khẩu `15c9777835f0dfcf4e8d`; tr
 
 Bảng điều khiển `/console` và màn hình giám sát chỉ dành cho quản trị viên, nên bốn tài khoản `judge_*` không vào được; tài khoản `admin` chỉ có trên bản tự cài.
 
-## Chuẩn bị trước ngày trình diễn
+### Nếu mạng ở buổi thi có sự cố
 
-1. Cài bản `2.1.0` trên máy chủ công khai bằng `dxos-install.sh`, rồi `dxos start` kèm tệp `onestop.yaml` ở [`backend/dx-engine/src/main/resources/templates/`](../backend/dx-engine/src/main/resources/templates/onestop.yaml).
-2. `dxos doctor` phải không báo lỗi, kể cả dòng quét mã độc của tệp tải lên.
-3. `dxos demo` để có bốn tài khoản thử và khoảng 40 hồ sơ mẫu; mật khẩu in ra một lần, ghi lại ngay.
-   Chạy lệnh này sớm: hạn xử lý của một cửa sinh viên là 72 giờ và không thể làm trễ qua API, nên hồ sơ quá hạn chỉ xuất hiện khi các hồ sơ đã nộp đủ ba ngày.
-4. Đặt mật khẩu cho tài khoản quản trị bằng `dxos admin` (tài khoản `admin`, bắt buộc đổi mật khẩu ở lần đầu).
-5. Tập trọn kịch bản một lần trên đúng máy sẽ trình diễn, kể cả các bước đổi mô hình ở phần 4, vì chúng làm thay đổi mô hình đang chạy.
-6. Mở sẵn bốn cửa sổ trình duyệt riêng, mỗi cửa sổ đã đăng nhập một tài khoản: `judge_student`, `judge_officer`, `judge_officer2` và `admin`.
-
-Bảng tài khoản ở mục [Tài khoản thử](#tài-khoản-thử).
-
-## Nếu mạng ở buổi thi có sự cố
-
-Bản công khai chạy trên máy chủ qua Internet, nên chuẩn bị thêm một bản tự cài ngay trên máy trình diễn.
+Demo chính chạy hoàn toàn trên máy trình diễn qua `localhost`, nên không cần Internet.
 Làm trước ngày thi, khi còn mạng:
 
-1. Cài bản `2.1.0` bằng `dxos-install.sh`, rồi `dxos start onestop.yaml`; lần đầu lệnh tải xong mọi image về máy.
-2. `dxos demo` để có bốn tài khoản thử và hồ sơ mẫu, ghi lại mật khẩu in ra.
-3. Chạy `dxos archive` một lần để extension DuckDB được tải về.
-4. `dxos stop` rồi ngắt mạng và `dxos start` lại: mọi bước của kịch bản chạy ở `http://localhost:9080`.
+1. Cài và chạy xong mọi bước chuẩn bị ở trên để mọi image được tải về máy.
+2. Chạy `dxos archive` một lần để extension DuckDB được tải về (chỉ cần nếu mở Slide 17).
+3. Thử `dxos stop`, ngắt mạng, `dxos start` lại: mọi bước của kịch bản chạy ở `http://localhost:9080` và `http://localhost:3000`.
 
-Mạng sự cố giữa buổi thi thì mở bản này thay cho bản công khai; các bước, tài khoản và kết quả mong đợi giữ nguyên, chỉ đổi địa chỉ.
+## Các slide
 
-## Tiến trình
+Bài 15 phút; số phút của từng slide do người trình bày đặt khi tập.
 
-| Phút | Phần | Nội dung |
-|---|---|---|
-| 0 đến 2 | Vấn đề | Phần mềm rời rạc tạo ốc đảo dữ liệu, hệ thống nguyên khối biến tổ chức thành con tin của nhà cung cấp |
-| 2 đến 4 | Kiến trúc | Lõi không giao diện, bốn dịch vụ bắt buộc, ba tầng |
-| 4 đến 8 | Quy trình không lách được | Hồ sơ từ nộp đến duyệt trên hai trình duyệt |
-| 8 đến 12 | Đổi nghiệp vụ khi hệ thống đang chạy | Đổi tệp mô hình, xem kế hoạch, áp dụng |
-| 12 đến 14 | Vận hành và dữ liệu | Thống kê, lịch sử chống sửa, lưu trữ dài hạn |
-| 14 đến 15 | Định hướng | Phần còn thiếu và hướng phát triển |
+| Slide | Nội dung | Phần | Làm |
+|---|---|---|---|
+| 1 | Bìa | Mở | Không |
+| 2 | AI đã làm việc thay người, tổ chức chịu hậu quả | Nỗi đau | Không |
+| 3 | Agent có mặt ở mọi bộ phận, ba nỗi đau | Nỗi đau | Không |
+| 4 | Thiếu một lớp giữ lan can và nối các nơi | Luận điểm | Không |
+| 5 | Phần đã làm: lõi giữ lan can | Đang có | Không |
+| 6 | Demo: một phiếu trả hàng đi hết quy trình | Đang có | Có |
+| 7 | Demo: thử lách, thử sửa, thử đổi | Đang có | Có |
+| 8 | Phần đã chạy được, đo được | Đang có | Không |
+| 9 | Đáp ứng đề: bốn dịch vụ bắt buộc | Đang có | Không |
+| 10 | Từ lõi này đi tiếp | Hướng phát triển | Không |
+| 11 | Kho kỹ năng | Hướng phát triển | Không |
+| 12 | Mạng cam kết | Hướng phát triển | Không |
+| 13 | Ba khả năng chạy trên cùng nền | Hướng phát triển | Không |
+| 14 | Vì sao phải là nguồn mở | Hướng phát triển | Không |
+| 15 | Hôm nay chạy được, và sẽ xây | Chốt | Không |
+| 16 | Lời kêu gọi | Chốt | Không |
+| 17 | Dự phòng: bốn nguyên lý | Hỏi đáp | Chỉ khi được hỏi |
 
-## 1. Vấn đề (0 đến 2 phút)
+## Slide 1. Bìa
 
-Nói ba ý, không mở máy:
+Mục tiêu: đặt câu hỏi của cả bài.
 
-- Một trường học hay một doanh nghiệp nhỏ có những quy trình giống nhau: một người gửi, một người xem xét, duyệt hoặc trả lại, mọi bước đều phải để lại dấu vết.
-- Mỗi lần có nghiệp vụ mới, người ta dựng lại đăng nhập, phân quyền, lưu tệp và luồng duyệt.
-- DX-OS làm phần dùng chung đó một lần, nghiệp vụ nằm trong một tệp mô hình.
+Nói:
+"Xin chào hội đồng, chúng tôi là đội HaUI-ImplSolution.
+Chúng tôi sẽ không bắt đầu bằng một phần mềm.
+Chúng tôi bắt đầu bằng một câu hỏi mà mọi tổ chức sắp phải trả lời: AI sắp làm việc trong tổ chức của bạn, ai giữ lan can?"
 
-Nếu còn thời gian, thêm ba ý sau và nói rõ đây là giả thuyết, vì đội không phỏng vấn khách hàng:
+Câu dẫn: "Để thấy câu hỏi này không còn là lý thuyết, xin kể hai vụ có thật."
 
-- **Nỗi đau:** đơn vị nhỏ cần quy trình duyệt có phân quyền và lịch sử, nhưng không đủ người để dựng và giữ một hệ thống riêng.
-- **Thị trường:** các đơn vị đã có phần mềm chạy sẵn và chỉ thiếu một quy trình; họ cần thêm quy trình vào đó, không cần thay phần mềm.
-- **Cạnh tranh:** bộ quản lý quy trình đóng gói và nền tảng low-code thường gắn với một nhà cung cấp hoặc tính phí theo người dùng; DX-OS là nguồn mở, tự chạy trên máy của đơn vị, và ứng dụng ngoài gọi nó như gọi Keycloak hay MinIO.
+## Slide 2. AI đã làm việc thay người, và tổ chức chịu hậu quả
 
-## 2. Kiến trúc (2 đến 4 phút)
+Mục tiêu: chứng minh nỗi đau có thật, bằng hai vụ ngoài đời.
 
-Mở [`ARCHITECTURE.md`](../ARCHITECTURE.md) hoặc sơ đồ ở README.
+Nói:
+"Vụ đầu tiên xảy ra đầu năm 2024.
+Một nhân viên tài chính của tập đoàn Arup ở Hong Kong dự một cuộc họp video với giám đốc tài chính và các đồng nghiệp.
+Tất cả những người trong cuộc họp đều là sản phẩm deepfake.
+Anh chuyển tiền qua mười lăm giao dịch, tổng cộng khoảng hai mươi lăm triệu đô.
+Anh đã thấy mặt, nghe giọng sếp, và làm đúng những gì một người làm đúng sẽ làm."
 
-- **Tầng 1, lõi:** chỉ có API, không có trang nào do đội viết.
-  Keycloak cho định danh, APISIX cho cổng API, PostgreSQL và SeaweedFS cho dữ liệu có cấu trúc và tệp, Flowable chạy nhúng cho luồng công việc.
-- **Tầng 2:** giao diện dựng từ metadata của mô hình đang chạy, cùng portal và màn hình giám sát.
-- **Tầng 3:** nghiệp vụ chỉ là tệp mô hình, không có mã.
+"Vụ thứ hai cũng năm 2024, và không có kẻ xấu nào.
+Chatbot của Air Canada bảo một hành khách cứ mua vé giá đầy đủ rồi xin hoàn phần giảm giá sau, trong khi trang chính sách của chính hãng ghi ngược lại.
+Hãng cãi rằng chatbot là một thực thể riêng.
+Tòa bác lập luận đó và buộc hãng bồi thường."
 
-Mở `/portal/` để cho thấy trạng thái các dịch vụ, rồi chạy `dxos status` ở terminal.
+"Hai vụ khác nhau, nhưng cùng một bài học.
+Thấy mặt, nghe giọng, đọc câu trả lời: những thứ ta vẫn coi là bằng chứng giờ có thể làm giả hoặc tự sinh ra.
+Và hậu quả luôn rơi về tổ chức."
 
-Sự cố: nếu một dịch vụ báo ngừng, chạy `dxos reconcile` rồi `dxos status`; nếu vẫn lỗi, bỏ qua phần này và nói bằng lời.
+Câu dẫn: "Mới chỉ là hai vụ lẻ. Điều đáng lo là khi Agent có mặt ở mọi bộ phận."
 
-## 3. Quy trình không lách được (4 đến 8 phút)
+Nguồn và độ chắc:
+- Arup: Hong Kong police công bố vụ việc tháng 2/2024, Arup xác nhận là nạn nhân tháng 5/2024.
+  Nguồn: [Fortune](https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/), [CFO Dive](https://www.cfodive.com/news/scammers-siphon-25m-engineering-firm-arup-deepfake-cfo/716501/).
+  Số tiền báo chí nêu là khoảng 200 triệu đô Hồng Kông, tức khoảng 25 triệu đô Mỹ; không nói về việc có thu hồi được tiền hay không.
+- Air Canada: Moffatt v. Air Canada, 2024 BCCRT 149, tòa Civil Resolution Tribunal của British Columbia, tháng 2/2024, bồi thường khoảng 812 đô Canada.
+  Nguồn: [ABA](https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/), [CBC](https://www.cbc.ca/amp/1.7116416).
+- Đội đọc cả hai vụ qua báo chí, chưa đọc hồ sơ gốc; không nói thêm chi tiết ngoài những câu trên.
+- Ở Việt Nam có cảnh báo về kịch bản giả giọng giám đốc yêu cầu kế toán chuyển gấp; các nguồn tìm được chưa có số vụ hay số tiền trong nước, nên không nêu con số.
+- Nếu cần thêm một ví dụ về "AI làm việc thật mà không có lan can": năm 2025 một agent lập trình của Replit xóa cơ sở dữ liệu thật của khách trong lúc đang có lệnh đóng băng thay đổi, rồi tạo dữ liệu giả ([Fortune](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/), [The Register](https://www.theregister.com/software/2025/07/21/vibe_coding_service_replit_deleted_production_database/719783)).
 
-**Cửa sổ `judge_student`:**
+## Slide 3. Agent sắp có mặt ở mọi bộ phận, và ba nỗi đau đi theo
 
-1. Danh sách "Hồ sơ" chỉ có hồ sơ của chính sinh viên.
-2. Bấm Tạo mới: nhập lý do, chọn loại hồ sơ, chọn Phòng Đào tạo ở "Đơn vị xử lý", lưu.
-3. Mở hồ sơ vừa tạo, đính kèm một tệp PDF vào trường minh chứng.
-4. Thử tải một tệp `.html`: bị từ chối.
+Mục tiêu: gọi tên ba nỗi đau bằng ba cụm dễ nhớ, và mở ra phần tầm nhìn bằng nỗi đau ốc đảo.
+Ba cụm phải giữ nguyên từ đầu đến cuối bài: "không chứng minh được", "không dám đổi quy trình", "ốc đảo".
 
-**Đặt hai cửa sổ cạnh nhau:** `judge_officer` ở hộp việc và `judge_student` ở trang tạo hồ sơ.
-Khi sinh viên lưu, số "Việc đang chờ" của cán bộ tăng lên trong khoảng hai giây mà không cần tải lại trang.
-Đây là thông báo thời gian thực của hộp việc.
+Nói:
+"Hôm nay là một chatbot.
+Ngày mai kế toán có Agent riêng, kho có Agent riêng, chăm sóc khách hàng có Agent riêng.
+Khi đó tổ chức đối mặt ba nỗi đau, và tôi xin gọi tên từng cái để các bạn nhớ."
 
-**Cửa sổ `judge_officer`:**
+"Nỗi đau đầu tiên là **không chứng minh được**.
+Việc nào do người làm, việc nào do AI làm, ai duyệt, dựa trên bằng chứng nào, và nếu sai thì lùi về đâu.
+Số hành động tự động tăng nhanh hơn số người kiểm, nên kiểm toán, ngân hàng, y tế sẽ sớm đòi dấu vết giải trình cho AI."
 
-5. Mở hồ sơ trong hộp việc, bấm "Yêu cầu bổ sung" và nhập lý do (bắt buộc).
-6. Chuyển sang `judge_student`: hồ sơ ở trạng thái "Cần bổ sung", sửa thông tin rồi bấm "Nộp lại".
-7. Chuyển lại `judge_officer`: bấm "Duyệt".
-   Trang chi tiết hiện lịch sử đủ ai làm gì và lúc nào, kèm lý do.
+"Nỗi đau tiếp theo là **không dám đổi quy trình**.
+Khi AI hoặc người đề xuất đổi quy trình liên tục, mỗi lần đổi là một rủi ro không ai đo được: hồ sơ đang mở sẽ ra sao, dữ liệu cũ có mất không."
 
-**Cửa sổ `judge_officer2`:** cán bộ Phòng Công tác sinh viên không thấy hồ sơ của Phòng Đào tạo.
+"Và nỗi đau lớn nhất là **ốc đảo**.
+Tri thức và công việc bị nhốt trong từng bộ phận, từng tổ chức.
+Muốn các Agent làm việc với nhau thì thường phải gom dữ liệu về một chỗ, và việc gom đó chính là rủi ro: dữ liệu rời khỏi tầm tay, và với dữ liệu cá nhân thì còn vướng luật."
 
-**Chặn lách quy trình:** trạng thái của hồ sơ chỉ đổi qua quy trình.
-Chiếu kết quả tiêu chí 4 của `check_demo.py`: gọi thẳng API để ghi cột trạng thái bị chặn.
+Câu dẫn: "Ba nỗi đau này chung một gốc, và chúng tôi tin gốc đó gỡ được."
 
-Sự cố: nếu hộp việc không tự cập nhật, tải lại trang rồi nói tiếp; nếu tệp tải lên báo lỗi, bỏ bước tệp.
+Lưu ý: ba nỗi đau là giả thuyết, đội chưa phỏng vấn khách hàng; nếu hội đồng hỏi, nói thẳng như vậy.
 
-## 4. Đổi nghiệp vụ khi hệ thống đang chạy (8 đến 12 phút)
+## Slide 4. Thiếu một lớp: giữ lan can và nối các nơi lại
 
-**Cửa sổ `admin`, bảng điều khiển `/console`.**
+Mục tiêu: nêu luận điểm trung tâm, thứ gỡ cả ba nỗi đau.
 
-1. Tab "Mô hình đang chạy": mô hình `onestop` đang ở một phiên bản, có dữ liệu thật.
-2. Tab "Soạn và áp dụng": mở phiên bản đang chạy, thêm một trường tùy chọn, ví dụ `priority: {type: choice, label: Mức ưu tiên, options: [Thấp, Cao]}`.
-3. Bấm "Xem kế hoạch": mức **An toàn**, áp dụng được ngay, không build lại.
-   Bấm "Áp dụng".
-4. Quay lại cửa sổ `judge_student`, tải lại: form tạo hồ sơ có trường mới, hồ sơ cũ còn nguyên.
-5. Đổi tên một trường bằng `renamed_from: <tên cũ>`: kế hoạch hiện mức cần chuyển dữ liệu và nói rõ giữ nguyên số dòng.
-6. Đặt `required: true` cho trường `needed_at`, mà các hồ sơ mẫu để trống: kế hoạch bị từ chối và nêu số dòng vi phạm kèm vài mã hồ sơ, hệ thống vẫn chạy phiên bản đang chạy.
-7. Nghiệp vụ thứ hai trên cùng lõi: Một cửa sinh viên là họ duyệt hồ sơ, Đặt phòng là họ đặt chỗ theo khung giờ, và cả hai chạy cạnh nhau trong một lần cài.
-   - Ở terminal chạy `dxos plan` với tệp [`room_booking.yaml`](../backend/dx-engine/src/main/resources/templates/room_booking.yaml): mô hình `rooms` là mô hình mới, mức **An toàn**, bốn thay đổi (hai vai, hai loại bản ghi), và không có dòng nào nhắc tới `onestop`.
-   - Ở tab "Thư viện mẫu" bấm "Dùng mẫu này" ở thẻ "Đặt phòng"; ở tab "Soạn và áp dụng" bấm "Xem kế hoạch" (mô hình `rooms` từ phiên bản 0 lên 1, mức **An toàn**, bốn thay đổi) rồi "Áp dụng".
-     Tab "Mô hình đang chạy" khi đó có hai thẻ, `onestop` và `rooms`; chạy `dxos status`: các container và image giữ nguyên, lõi không build lại.
-   - Ở tab Người dùng bấm `judge_student` và gán vai `GUEST` của Rooms, bấm `judge_officer` và gán vai `MANAGER` của Rooms.
-     Vai mới chỉ có hiệu lực khi phiên của người đó làm mới, tối đa khoảng 5 phút, hoặc khi đăng nhập lại; nên gán vai trước khi mở cửa sổ của hai tài khoản, hoặc đăng nhập lại ở hai cửa sổ.
-   - Cửa sổ `judge_officer`: thanh bên có hai nhóm Onestop và Rooms; ở "Phòng" bấm Create để tạo hai phòng, ví dụ mã `P101` tên "Phòng họp 101" và mã `P102` tên "Phòng họp 102".
-   - Cửa sổ `judge_student`: cùng một lần đăng nhập, thanh bên vừa có danh sách hồ sơ của Một cửa sinh viên, vừa có "Lượt đặt phòng".
-     Ở "Lượt đặt phòng" bấm Create: ô "Phòng" tìm theo tên phòng, nên gõ `101` rồi chọn "Phòng họp 101"; nhập mục đích, và thời gian dạng `15/12/2026 09:00` đến `15/12/2026 11:00`.
-     Lượt đặt có trạng thái "Awaiting confirmation" và lịch sử ghi người tạo.
-   - Cũng ở cửa sổ `judge_student`: đặt "Phòng họp 101" từ `10:00` đến `12:00` cùng ngày bị từ chối với thông báo "The resource is already booked for this time"; đặt "Phòng họp 102" cùng khung giờ thì được.
-   - Cửa sổ `judge_officer`: cả hai lượt đặt có trong hộp việc; mở một lượt và bấm "Confirm", trạng thái thành "Confirmed" và lịch sử ghi người xác nhận.
-     Ở "Lượt đặt phòng" bấm "Calendar", chuyển tới tuần của ngày đặt: các lượt đặt hiện trên lịch, hai phòng cùng khung giờ nằm chồng lên nhau vì lịch gộp mọi phòng, nên đặt mục đích có tên phòng để dễ phân biệt.
-   - Điều cần nói: quy trình duyệt của một cửa và quy tắc không đặt trùng của đặt phòng khác họ nhau, nhưng đăng nhập, phân quyền, lịch sử và hộp việc là cùng một lõi; thêm nghiệp vụ là thêm một tệp.
+Nói:
+"Tổ chức không thiếu AI thông minh.
+Họ thiếu một lớp để AI làm việc mà vẫn kiểm soát được.
+Lớp đó có bốn thứ."
 
-Mô hình `rooms` ở lại sau lần tập, và lần sau `dxos plan` báo không có thay đổi; muốn thấy kế hoạch "mô hình mới" ở buổi thi thì tập bước này trên một bản cài khác.
+"Thứ nhất là quy trình viết ra được: ai làm được bước nào, bước nào cần người duyệt.
+Quy trình nằm trong đầu nhân viên thì không giao cho AI được, và cũng không dạy cho AI được.
+Không viết ra được thì không giao được."
 
+"Mọi hành động có dấu vết không sửa lén được, và mọi thay đổi có kiểm soát: biết rủi ro trước khi áp dụng.
+Phần mềm đã đi từ 'nằm trong đầu lập trình viên' đến git, duyệt thay đổi và kiểm tự động.
+Quy trình của tổ chức sẽ đi cùng con đường đó."
+
+"Và dữ liệu ở yên nguồn: các bên làm việc với nhau mà không gom dữ liệu về một chỗ."
+
+"Chúng tôi gọi lớp đó là DX-OS.
+Phần chúng tôi đã làm xong rất nhỏ, và tôi sẽ nói thẳng nó nhỏ đến đâu.
+Nhưng nó đủ để chứng minh cả hướng đi là làm được."
+
+Câu dẫn: "Xin bắt đầu từ phần nhỏ đó, phần đã làm."
+
+Nếu bị hỏi khác gì công cụ duyệt kéo thả hay nền tảng low-code: chúng nối công cụ và chạy luồng, thường gắn với một nhà cung cấp hoặc tính phí theo người dùng; DX-OS nhắm tới lớp giữ quy trình có trách nhiệm: ép thực thi quy tắc, lịch sử chống sửa, đổi quy trình có kế hoạch rủi ro, chạy trên máy của người dùng.
+Đội chưa so sánh chi tiết từng sản phẩm cụ thể.
+
+## Slide 5. Phần đã làm: lõi giữ lan can
+
+Mục tiêu: nói phần đã làm gỡ được hai trong ba nỗi đau, gỡ bằng cách nào và người dùng được gì; dẫn thẳng vào demo.
+
+Nói:
+"Phần chúng tôi đã làm là một lõi giữ lan can, và nó gỡ được hai nỗi đau: không chứng minh được, và không dám đổi quy trình.
+Với nỗi đau không chứng minh được, lõi ép quy trình thực thi: trạng thái chỉ đổi qua quy trình, người tạo không tự duyệt, và lịch sử không sửa lén được.
+Lợi ích nhận lại là giao việc cho AI mà biết ai làm gì, lúc nào, vì sao."
+
+"Với nỗi đau không dám đổi quy trình, lõi báo mức rủi ro trước khi áp dụng.
+Lợi ích nhận lại là đổi khi hệ thống đang chạy, và biết trước hồ sơ nào bị ảnh hưởng."
+
+"Nỗi đau ốc đảo thì phần này chưa gỡ.
+Nó cần phần xây tiếp, và tôi sẽ quay lại sau khi các bạn thấy lõi chạy."
+
+Câu dẫn: "Xin cho xem nó chạy, mất ít thời gian thôi."
+
+## Slide 6. Demo: một phiếu trả hàng đi hết quy trình
+
+Mục tiêu: cho thấy lõi giữ lan can chạy thật, và gắn vào được phần mềm đang chạy.
+Phần đang có; giữ ngắn.
+
+Nói trước khi làm: "Đây là một cửa hàng điện máy có ứng dụng bán hàng riêng.
+Mã của ứng dụng không biết DX-OS là gì.
+Chúng tôi cho quyết định trả hàng, tức khoản tiền có thể ra khỏi cửa hàng, đi qua DX-OS."
+
+**Cửa sổ ứng dụng (`nhanvien`, `http://localhost:3000`):**
+
+1. Mở đơn bán của sản phẩm `TV-55`; điền Đổi trả, chọn "Trả hàng", nêu lý do, gửi.
+2. Phiếu hiện "Chờ duyệt" kèm liên kết "Mở trên DX-OS".
+
+**Cửa sổ `manager` ở DX-OS (`http://localhost:9080`):**
+
+3. Mở liên kết hoặc Hộp việc, mở phiếu, bấm **Duyệt**.
+4. Trang chi tiết hiện lịch sử đủ ai làm gì và lúc nào.
+
+**Quay lại cửa sổ ứng dụng:** tải lại trang, phiếu thành "Đã duyệt" mà không ai bấm gì ở ứng dụng.
+
+Nói khi xong:
+"Các bạn vừa thấy ứng dụng của cửa hàng không có một dòng mã vòng duyệt hay lịch sử.
+Phần tích hợp là một trăm lẻ chín dòng, và họ không thay phần mềm đang chạy.
+Và từng bước đều có tên người làm cùng thời điểm, nên khi cần chứng minh thì bằng chứng đã có sẵn.
+Nếu người duyệt ở bước đó là một Agent, nó cũng chỉ làm được đúng việc mà vai của nó cho phép."
+
+Câu dẫn: "Nhưng một hệ thống đáng tin không phải là hệ thống chưa ai thử phá. Chúng tôi tự thử phá."
+
+Nói thẳng nếu bị hỏi về số tiền: mẫu "Đổi trả hàng" ghi quyết định đổi hoặc trả hàng, chưa có trường số tiền hoàn; thêm trường đó là một thay đổi mức `SAFE`.
+Sự cố: nếu trạng thái ở ứng dụng không cập nhật, kiểm `DXOS_BASE_URL` và `extra_hosts`; khi bật webhook thì mở tab Hàng đợi sự kiện ở `/console` để xem thông điệp bị dừng, kiểm địa chỉ trong `deploy/webhooks/targets.yml`, rồi bấm Thử lại.
+Nếu sản phẩm báo chưa có ở DX-OS, nhờ `manager` thêm vào mục Sản phẩm.
+
+## Slide 7. Demo: thử lách, thử sửa, thử đổi
+
+Mục tiêu: cho thấy lan can giữ được khi bị thử phá, và đổi quy trình có báo trước hậu quả.
+Phần đang có; giữ ngắn, bỏ phép thử cuối nếu thiếu thời gian.
+
+Chạy ở terminal trong thư mục `appliance-store`, sau khi đã có phiếu số 1 ở Slide 6.
+Lệnh đầy đủ ở README ví dụ, mục "Vì sao không tự viết vòng duyệt".
+
+**Phép thử lách:** dùng chính tài khoản máy trong `.env` của ứng dụng gọi API duyệt phiếu số 1.
+Kết quả: `HTTP 403` kèm "Only STORE_STAFF can do this", trạng thái phiếu không đổi.
+Nói: "Ứng dụng này thử tự duyệt phiếu của chính nó, và bị chặn.
+Dù ứng dụng lỗi hay bị chiếm quyền, nó vẫn chỉ làm được việc của vai nó.
+Kẻ giả giọng sếp cũng vậy: không tự duyệt được khoản chi."
+
+**Phép thử sửa:** sửa một dòng lịch sử trong cơ sở dữ liệu rồi chạy `dxos history verify` (trong `~/.dxos/deploy`).
+Kết quả: lần đầu `"intact": true`; sau khi sửa `"intact": false`, `firstBreak` nêu dòng và "its content was changed"; sau khi trả giá trị gốc thì `true`.
+Nói: "Bằng chứng không phải lời của ai.
+Nó là một chuỗi mà ai sửa thì lộ ra đúng dòng bị sửa."
+Nói thẳng: người sửa được cả cơ sở dữ liệu lẫn kho tệp vẫn có thể tính lại cả chuỗi; cách chặn bằng bên nhận giữ hash nằm ở [`examples/history-witness`](../examples/history-witness/README.md).
+
+**Phép thử đổi:** ở Console, tab "Soạn và áp dụng" (hoặc `dxos plan`, `dxos apply`) với mô hình `warranty`:
+- Thêm một trường (ví dụ `branch: {type: text, label: Chi nhánh}`): kế hoạch báo `SAFE`, áp dụng, không build lại.
+- Bỏ trường đó: kế hoạch báo `LOSS`; `dxos apply` từ chối, chỉ làm khi gõ rõ `--accept LOSS`.
+- Đổi hạn xử lý (`deadline: 2m` thành `8h`) khi còn phiếu bảo hành chưa đóng: bị từ chối với "Cannot change CHANGE_DEADLINE for ticket while 1 records are still open".
+
+Nói: "Đổi quy trình khi đang có hồ sơ mở là việc ai cũng sợ.
+Ở đây hệ thống báo trước hậu quả, và từ chối khi hậu quả quá lớn."
+
+Câu dẫn: "Đó là những gì chạy được. Xin cho số liệu để các bạn không phải tin lời tôi."
+
+Lưu ý: lệnh sửa lịch sử bằng SQL làm đổi dữ liệu thật; nhớ chạy lệnh trả giá trị gốc ở cuối.
 Sự cố: nếu kế hoạch báo lỗi ở một dòng, đọc lỗi cho hội đồng (lỗi chỉ đúng dòng và cột là một phần của điểm nhấn), sửa rồi bấm lại; không áp dụng khi chưa rõ kế hoạch.
 
-## 5. Vận hành và dữ liệu (12 đến 14 phút)
+## Slide 8. Phần đã chạy được, đo được
 
-- **Thống kê:** từ danh sách hồ sơ của `judge_supervisor` bấm Thống kê: số hồ sơ theo trạng thái và đơn vị, thời gian xử lý trung bình, tỷ lệ đóng đúng hạn khi mô hình có hạn, và mục Báo cáo theo trường gộp hồ sơ theo một trường hoặc theo tháng.
-- **Lịch sử chống sửa:** `dxos history verify` báo chuỗi nguyên vẹn.
-  Nếu có thời gian, nói rằng sửa một dòng lịch sử bằng SQL sẽ bị chỉ ra dòng đầu tiên bị đổi.
-- **Lưu trữ dài hạn:** `dxos archive onestop --out /tmp/archive` ghi hồ sơ đã đóng và lịch sử ra tệp Parquet, kèm manifest để kiểm lại bằng `dxos archive check`.
-- **Kiểm tự động:** nhắc rằng toàn bộ tám mục và các lệnh `dxos` được kiểm bằng `check_*.py` ở CI.
+Mục tiêu: chốt phần đang có bằng số liệu kiểm được; không quá một nhịp nói.
 
-Sự cố: lần chạy `dxos archive` đầu cần tải extension DuckDB từ mạng; nếu không có mạng, bỏ bước này.
+Nói:
+"Dựng toàn bộ hệ thống từ một tệp mô hình mất bảy mươi mốt giây; đổi một trường mất không phẩy bảy giây.
+Một luồng ticket, viết tay là 347 dòng Java, dùng lõi là 28 dòng YAML, giảm 91,93%; đây là đếm theo số dòng, không phải giờ công.
+Mười bản phát hành từ `v1.0.0` đến `v2.1.0`, mỗi bản có tệp kiểm `.sha256` và SBOM, và tám mục kiểm chạy tự động.
+Ai muốn kiểm thì kiểm ở kho mã; chúng tôi không yêu cầu tin lời."
 
-## 6. Định hướng (14 đến 15 phút)
+"Điều quan trọng với phần sau: đây là nền.
+Sự kiện có chữ ký, chuỗi bằng chứng, client máy với vai hẹp, kế hoạch rủi ro đã chạy, và là thứ các hướng tiếp theo đứng lên."
+
+Câu dẫn: "Trước khi sang phần tầm nhìn, một slide để đáp ứng đúng yêu cầu của đề."
+
+## Slide 9. Đáp ứng đề: bốn dịch vụ bắt buộc
+
+Mục tiêu: đáp ứng tiêu chí, nói một nhịp rồi đi tiếp.
+
+Nói:
+"Đề yêu cầu bốn dịch vụ: định danh, cổng API, dữ liệu, luồng công việc.
+Chúng tôi dùng đúng phần mềm nguồn mở nguyên bản: Keycloak, APISIX, PostgreSQL với SeaweedFS, Flowable.
+Image chính thức, phiên bản ghim, không sửa mã thượng nguồn; mã của đội theo Apache-2.0.
+Chúng tôi không viết lại những thứ đã có; phần của đội là biến một tệp mô hình thành hệ thống chạy được và đổi tệp đó an toàn."
+
+Câu dẫn: "Đó là hôm nay. Phần còn lại của bài là nó mở ra cái gì."
+
+Nếu bị hỏi vì sao không lấy Supabase, Strapi hay Directus làm nền: lý do ở [trang thành phần](https://haui-implsolution.github.io/DX-OS/docs/dependencies).
+Kiến trúc đầy đủ ở [`ARCHITECTURE.md`](../ARCHITECTURE.md); chỉ mở khi hội đồng hỏi.
+
+## Slide 10. Từ lõi này đi tiếp
+
+Mục tiêu: sau demo, cho người nghe bản đồ các hướng, mỗi hướng gỡ nỗi đau nào và lợi ích gì.
+Nhãn *Hướng phát triển*.
+
+Nói:
+"Lõi giữ lan can đã gỡ hai nỗi đau mà các bạn vừa thấy: không chứng minh được và không dám đổi quy trình.
+Còn lại ốc đảo, và một nỗi đau nữa nằm sẵn trong việc dùng lại: mỗi nơi tự dựng lại cùng một quy trình.
+Chúng tôi chia phần xây tiếp thành hai hướng.
+Kho kỹ năng gỡ việc dựng lại; mạng cam kết gỡ ốc đảo.
+Cả hai đều là kế hoạch, và tôi sẽ nói từng hướng làm gì và người dùng nhận được gì."
+
+Câu dẫn: "Bắt đầu với kho kỹ năng."
+
+## Slide 11. Kho kỹ năng
+
+Mục tiêu: nói kho kỹ năng là gì, giải quyết gì, người dùng được gì.
+Nhãn *Hướng phát triển*; nói rõ "đây là kế hoạch".
+
+Nói:
+"Hôm nay mỗi tổ chức tự viết lại quy trình duyệt hoàn tiền, duyệt chi, cấp quyền truy cập, và tự dò từng quy định đổi để xem quy trình của mình còn đúng không.
+Việc đó tốn công, và hay sai ở đúng chỗ quy định vừa đổi."
+
+"Giải pháp là một kho kỹ năng.
+Một kỹ năng là một quy trình nghiệp vụ đóng gói, do chính người trong nghề viết bằng biểu mẫu: kế toán trưởng viết quy trình duyệt chi, không cần lập trình.
+Kỹ năng được kiểm tự động trước khi đăng lên kho công khai.
+Khác một lời hướng dẫn thông thường, Agent có thể bỏ qua lời hướng dẫn, nhưng lõi ép kỹ năng chạy đúng, nên Agent dùng nó thì không lách được."
+
+"Lợi ích: lấy về chạy tại máy của mình, không dựng lại từ đầu.
+Và khi quy định đổi, tác giả phát bản mới, tổ chức chạy `plan` là thấy ngay hồ sơ nào đang mở bị ảnh hưởng, rồi áp dụng có kiểm soát.
+Việc theo kịp quy định, hôm nay làm bằng tay, trở thành một thao tác."
+
+"Kho này mạnh lên nhờ cộng đồng: người trong nghề viết, mỗi kỹ năng thêm vào làm lõi hữu ích hơn cho người dùng sau."
+
+Câu dẫn: "Kho kỹ năng gỡ việc lặp lại. Còn ốc đảo, nỗi đau lớn nhất, cần mạng cam kết."
+
+Đã có và chưa có:
+- Đã có: tệp mô hình chạy được, mười mẫu, kế hoạch nêu hồ sơ đang xử lý, GitOps cho nghiệp vụ, đóng góp mẫu bằng pull request, trình soạn có chế độ biểu mẫu.
+- Chưa có: định dạng gói chuẩn, kho công khai có đánh dấu "đã kiểm", phiên bản kỹ năng và cập nhật, hướng dẫn cho Agent.
+
+## Slide 12. Mạng cam kết
+
+Mục tiêu: nói mạng cam kết là gì, giải quyết ốc đảo thế nào, người dùng được gì; đây là phần quan trọng nhất của tầm nhìn.
+Nhãn *Hướng phát triển*; nói rõ "phần lớn chưa có".
+
+Nói:
+"Nỗi đau là ốc đảo.
+Agent của kế toán không biết gì về Agent của kho, và Agent của tổ chức này không làm việc được với tổ chức kia.
+Cách quen thuộc là gom dữ liệu về một chỗ, và đó chính là thứ rủi ro nhất."
+
+"Ý tưởng chúng tôi mượn là của OKDB, một kiến trúc cho Agent: mỗi Agent có kho tri thức riêng, và một lớp liên kết cho Agent biết đi hỏi đúng nơi thay vì gom dữ liệu.
+Chúng tôi giữ nguyên nguyên tắc đó, rồi thêm thứ mà việc chỉ truyền thông tin còn thiếu: hành động và bằng chứng."
+
+"Giải pháp: mỗi đơn vị là một bộ não vận hành.
+Đó là một bản cài DX-OS giữ dữ liệu, quy trình, lịch sử và quyền của đơn vị đó; dữ liệu không rời chủ của nó.
+Mỗi đơn vị công bố mình làm được việc gì.
+Khi Agent của bên này cần việc từ bên kia, nó không đọc dữ liệu của bên kia.
+Nó mở một yêu cầu theo kỹ năng chung hai bên cùng chạy.
+Bên kia xử lý theo quy trình của họ, người của họ duyệt, kết quả quay về là một sự kiện có chữ ký, và cả hai bên cùng giữ một chuỗi bằng chứng chống sửa."
+
+"Lợi ích: việc đi xuyên bộ phận và xuyên tổ chức, còn dữ liệu ở yên nguồn.
+Và hết cãi nhau 'tôi gửi rồi, tôi chưa nhận', mà không cần một bên thứ ba.
+Không ai phải tin Agent của bên kia, chỉ cần tin hợp đồng quy trình mà cả hai cùng chạy.
+Với luật dữ liệu cá nhân mới, đó còn là cách đi hợp pháp một cách tự nhiên."
+
+Câu dẫn: "Nền này còn mở ra ba khả năng khác."
+
+Đã có và chưa có:
+- Đã có phần nhỏ nhất: ứng dụng bán hàng ngoài DX-OS gửi yêu cầu đổi trả, người duyệt xử lý ở DX-OS, trạng thái quay về bằng sự kiện ký (chính là demo ở Slide 6).
+  Nền đã có: sự kiện có chữ ký HMAC với `eventId` chống trùng, chuỗi nối băm, `Idempotency-Key`, client máy với vai hẹp và OIDC, API riêng cho mỗi mô hình, đọc bù sự kiện bằng `GET /api/v1/events`.
+- Chưa có: liên kết danh tính giữa các bản cài, danh bạ năng lực, quyền theo từng yêu cầu, thương lượng phiên bản kỹ năng giữa hai bên.
+
+Nếu bị hỏi:
+- "Bên kia có làm hại mình không": yêu cầu từ bên ngoài đi qua quy trình và quyền của bên nhận, qua client máy với vai hẹp; xác thực danh tính giữa các bản cài chưa làm và phải xây trước khi nói mạng này an toàn.
+- "Sao các bên chịu dùng chung": làm việc theo một hợp đồng có chữ ký rẻ hơn và ít cãi hơn email.
+- "Mạng cần đủ nhiều bên mới có giá trị": đúng; cách phá thế khởi đầu là một bên có nhiều đối tác kéo các bên còn lại vào, và trước hết nó hữu ích bên trong một tổ chức, giữa các bộ phận.
+
+## Slide 13. Ba khả năng chạy trên cùng nền
+
+Mục tiêu: cho thấy nền mở ra những khả năng khác; mỗi khả năng đi hết chuỗi nỗi đau, giải pháp, lợi ích.
+Nhãn *Hướng phát triển*.
+
+Nói:
+"Khả năng đầu là cầu nối nội bộ.
+Các phòng ban hôm nay phải xin quyền đọc dữ liệu của nhau, nên hoặc chậm, hoặc quyền bị cấp quá rộng.
+Với mạng cam kết, phòng này hỏi phòng kia qua một yêu cầu có kiểm soát, như giữa hai tổ chức; không ai cần quyền đọc dữ liệu của bên kia."
+
+"Khả năng tiếp theo là Agent như một vai trong mô hình.
+Hôm nay khó biết việc nào do Agent làm.
+Khi Agent có vai với quyền hẹp, mọi hành động mang nhãn 'của Agent' và mỗi quyết định kèm bằng chứng, thì giao việc cho Agent mà vẫn truy được từng bước."
+
+"Khả năng cuối là vòng tự cải tiến có kiểm soát.
+Quy trình thường chậm dần mà không ai sửa, vì không ai thấy chỗ nghẽn.
+AI đọc thống kê thời gian xử lý, chỉ ra chỗ nghẽn và đề xuất sửa kỹ năng; kế hoạch báo rủi ro, người duyệt, rồi đo lại.
+Quy trình tốt lên theo thời gian mà không ai bị bất ngờ, và con người vẫn là người quyết định."
+
+Câu dẫn: "Mọi thứ vừa kể đều dựa vào một lựa chọn: nó phải là nguồn mở."
+
+Nói thẳng: Agent là một vai và vòng tự cải tiến là kế hoạch, chưa chạy; thống kê thời gian xử lý và tỷ lệ đúng hạn đã chạy được và là dữ liệu đầu vào của vòng đó.
+
+## Slide 14. Vì sao phải là nguồn mở
+
+Mục tiêu: nỗi đau, giải pháp, lợi ích của lựa chọn nguồn mở; khớp tiêu chí của đề.
+Nhãn *Hướng phát triển*.
+
+Nói:
+"Có ba lý do khiến lớp này không thể là sản phẩm đóng.
+Tổ chức không thể giao quy trình và dữ liệu cho một nhà cung cấp kín, vì nếu nhà cung cấp đổi giá hay đóng cửa thì họ mất cả hai.
+Luật Bảo vệ dữ liệu cá nhân có hiệu lực từ ngày 1 tháng 1 năm 2026: chuyển dữ liệu cá nhân ra nước ngoài phải lập hồ sơ đánh giá tác động, và cho một mô hình ở nước ngoài đọc hồ sơ khách hàng có thể là một lần chuyển như vậy.
+Và những bên cạnh tranh nhau không chịu dùng chung lớp quy trình của một đối thủ."
+
+"Giải pháp là nguồn mở và chạy tại chỗ.
+Mã theo Apache-2.0, bản cài chạy trên máy của đơn vị, trợ lý AI chạy trên CPU tại máy trong mạng nội bộ, quy trình là một tệp mang đi được."
+
+"Lợi ích: dữ liệu ở lại, không thành con tin, và một lớp trung lập mà mọi bên đều kiểm được mã.
+Với mạng cam kết, niềm tin là điều kiện; nguồn mở tự chủ là cách để các bên chịu dùng chung."
+
+"Một dự án nguồn mở sống nhờ cộng đồng: kỹ năng và mẫu đóng góp qua pull request, người trong nghề viết.
+Hỗ trợ và vận hành là dịch vụ; lõi vẫn mở."
+
+Câu dẫn: "Vậy hôm nay có gì, và còn thiếu gì?"
+
+Độ chắc:
+- Chỉ nói điều luật nêu (Luật số 91/2025/QH15, Nghị định 356/2025/NĐ-CP; xem [Vận hành](./OPERATIONS.md)).
+  Nghĩa vụ cụ thể của từng đơn vị cần người am hiểu pháp lý xác nhận.
+- Nếu bị hỏi "nguồn mở thì kiếm tiền thế nào": từ vận hành và hỗ trợ, từ cộng đồng đóng góp kỹ năng; lõi vẫn mở.
+  Không nói số tiền hay quy mô.
+
+## Slide 15. Hôm nay chạy được, và sẽ xây
+
+Mục tiêu: để người chấm mã không nhầm tầm nhìn với sản phẩm; nói thẳng phần chưa có.
+
+Nói:
+"Cột trái là thứ chạy được hôm nay, kiểm được ở kho mã.
+Cột phải là kế hoạch.
+Chúng tôi muốn nói rõ ranh giới này, để không ai nhầm tầm nhìn với sản phẩm."
 
 Nói thẳng phần chưa có, theo [Việc tồn đọng](./dynamic-core/BACKLOG.md):
-
+- Chưa có khách hàng thật; bước đầu của lộ trình là thử với một đơn vị thật để biết nỗi đau nào là thật.
 - Phần AI là trợ lý đề xuất giá trị một trường bằng bộ phân loại tiếng Việt do đội tự huấn luyện, chạy trên CPU; người dùng xác nhận trước khi lưu; không có hỏi đáp trên tri thức nội bộ và tác tử nghe sự kiện.
 - Hồ dữ liệu là kho Parquet trong SeaweedFS; `dxos archive query` đọc một lần chạy bằng DuckDB mà không cần cấp quyền cơ sở dữ liệu.
 - Không có bản sao số: số đo của thiết bị vào lõi thành hồ sơ sự cố, lõi không giữ trạng thái thời gian thực của thiết bị.
+- Một bản cài là Compose một máy; chưa chạy nhiều bản sao của lõi; chưa có chữ ký số, đa thuê giữa các tổ chức, tìm kiếm toàn văn.
 
-Kết bằng một câu: đổi nghiệp vụ là đổi tệp, không đổi mã.
+Ba điều không nói: có khách hàng, một con số về số giờ công tiết kiệm, và rằng Agent tự soạn mô hình hay liên thông nhiều đơn vị đã chạy.
 
-## 7. Ứng dụng của người ngoài (tùy chọn)
+Câu dẫn: "Và đây là những việc cụ thể chúng tôi cần."
 
-Phần này chứng minh lõi là nền tảng cho ứng dụng tầng trên: một ứng dụng bán hàng không liên quan đến dự án thêm hai quy trình bằng hai tệp mô hình.
-Các bước từ máy sạch ở [`examples/appliance-store`](../examples/appliance-store/README.md); làm trước theo README trên máy trình diễn.
+## Slide 16. Lời kêu gọi
 
-- **Cửa sổ ứng dụng (`nhanvien`):** mở một đơn bán, gửi yêu cầu đổi trả; trạng thái "Chờ duyệt" kèm liên kết "Mở trên DX-OS".
-- **Cửa sổ `manager` ở DX-OS:** mở liên kết, duyệt phiếu ở hộp việc; quay lại ứng dụng thấy "Đã duyệt" mà không bấm gì.
-- **Bảo hành:** gửi yêu cầu bảo hành, để quá hạn xử lý (2 phút) rồi mở lại trang ở ứng dụng: nhãn "Quá hạn" hiện ra (khi bật webhook thì hiện không cần mở trang).
-- **Vì sao không tự viết (ba phép thử ở mục "Vì sao không tự viết vòng duyệt" của README, mỗi phép chừng một phút):** tài khoản máy của ứng dụng không tự duyệt được phiếu của mình (403), sửa một dòng lịch sử thì `dxos history verify` chỉ ra dòng đó, đổi quy trình có kế hoạch và mức rủi ro (`SAFE`, `LOSS`, từ chối khi còn phiếu mở).
-  Chọn hai phép nếu thiếu thời gian.
-- **Điều cần nói:** ứng dụng không có mã quy trình, phân quyền hay lịch sử; phần tích hợp là một mẫu dùng nguyên, một tệp mở rộng mẫu, vài biến môi trường và 109 dòng mã.
+Mục tiêu: xin những thứ cụ thể và nhỏ, rồi kết bằng câu để nhớ.
 
-Sự cố: nếu ứng dụng không cập nhật trạng thái, kiểm `DXOS_BASE_URL` và `extra_hosts`; khi bật webhook thì mở tab Hàng đợi sự kiện ở `/console` để xem thông điệp bị dừng, kiểm địa chỉ trong `deploy/webhooks/targets.yml`, rồi bấm Thử lại.
+Nói:
+"Chúng tôi cần bốn nhóm người.
+Những đơn vị có quy trình cần giữ lan can, chạy thử trên một quy trình thật, ví dụ duyệt hoàn tiền hay duyệt chi, và cho chúng tôi biết nỗi đau nào là thật.
+Những công ty phần mềm gắn DX-OS vào ứng dụng đang giao cho khách, thay vì tự viết vòng duyệt, như cửa hàng điện máy mà các bạn vừa thấy.
+Những người trong nghề, kế toán, vận hành, viết kỹ năng bằng biểu mẫu.
+Và những người đóng góp mã và mẫu qua pull request."
 
-## 8. Bốn nguyên lý của đề (tùy chọn)
+"Chúng tôi không bán một ứng dụng duyệt.
+Chúng tôi xây lớp quy trình có trách nhiệm cho thời đại AI: từ một lõi mở chạy được hôm nay, tới một kho kỹ năng mà ai cũng dùng được, và một mạng cam kết nơi các tổ chức và Agent của họ làm việc với nhau mà chỉ cần tin hợp đồng.
+Xa hơn nữa là một giao thức quy trình mở, như HTTP với web."
 
-Mục 4 của đề nêu bốn nguyên lý kỹ thuật.
-Bảng dưới đây chứng minh từng nguyên lý bằng vài lệnh trên bản đang chạy, dùng khi hội đồng hỏi hoặc khi còn thời gian ở phần 5.
+"Đổi nghiệp vụ là đổi tệp, không đổi mã.
+Mã nguồn, tài liệu và bản dùng thử ở địa chỉ trên màn hình.
+Xin cảm ơn hội đồng."
+
+Chỉ nói "giao thức quy trình mở" ở đây, không dùng làm tên sản phẩm.
+
+## Slide 17. Dự phòng: bốn nguyên lý của đề
+
+Chỉ mở khi hội đồng hỏi về bốn nguyên lý ở mục 4 của đề.
+Bảng dưới đây chứng minh từng nguyên lý bằng vài lệnh trên bản đang chạy.
 
 | Nguyên lý | Làm gì | Kết quả mong đợi | Nói thẳng |
 |---|---|---|---|
@@ -186,13 +481,15 @@ Bảng dưới đây chứng minh từng nguyên lý bằng vài lệnh trên b�
 | (iv) Zero-Trust, GitOps, kiểm dịch mã độc, tự phục hồi | Đính tệp EICAR đổi tên `.pdf` vào một hồ sơ; `dxos doctor`; `dxos gitops status models`; xóa một container bằng `docker rm -f <tên>` (tên ở `dxos status`) rồi `dxos reconcile` và `dxos status` | Tệp EICAR bị từ chối khi quét đang bật; `doctor` có dòng quét mã độc; `gitops` báo mô hình đang khớp kho git; container bị xóa được dựng lại theo khai báo | Một máy chạy Compose; tự phục hồi chạy trên Compose |
 
 Sự cố: tệp EICAR chỉ bị chặn khi quét mã độc đang bật (`dxos av`); lần chạy `dxos archive` đầu cần tải extension DuckDB từ mạng.
+Các lệnh `archive` dùng mô hình `onestop`; trên máy trình diễn chỉ có `retail` và `warranty` thì đổi tên mô hình cho khớp.
 
 ## Xử lý sự cố chung
 
 | Sự cố | Cách xử lý |
 |---|---|
-| Không đăng nhập được một tài khoản | Chạy lại `dxos demo` để đặt lại mật khẩu và in mật khẩu mới |
-| Hồ sơ mẫu chưa có hồ sơ quá hạn | Bình thường nếu mới chạy `dxos demo`; bỏ ý này hoặc dùng số liệu thống kê |
+| Không đăng nhập được một tài khoản | Tài khoản `manager`, `technician` tạo ở Console: đặt lại mật khẩu ở tab Người dùng; bản công khai: `dxos demo` đặt lại mật khẩu bốn tài khoản `judge_*` |
+| Ứng dụng bán hàng không nối được DX-OS | Kiểm `.env` có đủ năm biến, `docker compose up -d` lại; `DXOS_BASE_URL` phải là `http://host.docker.internal:9080` |
 | Một thành phần ngừng | `dxos status`, `dxos reconcile`; hệ thống tự chạy lại container bị xóa |
-| Mất mạng | Mọi bước ngoài `dxos archive` lần đầu chạy được không cần Internet |
-| Sau buổi trình diễn | `dxos demo remove` gỡ bốn tài khoản thử; hồ sơ mẫu ở lại |
+| Mất mạng | Mọi bước chạy ở `localhost`; chỉ `dxos archive` lần đầu cần Internet |
+| Làm hỏng dữ liệu khi tập | `./reset.sh` ở thư mục `appliance-store`, rồi làm lại README bước 2 đến 7 (hoặc `--keep-dxos` để giữ DX-OS) |
+| Sau buổi trình diễn | `./reset.sh`; bản công khai: `dxos demo remove` gỡ bốn tài khoản thử, hồ sơ mẫu ở lại |

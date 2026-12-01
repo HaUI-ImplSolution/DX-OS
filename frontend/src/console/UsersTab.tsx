@@ -109,6 +109,19 @@ function Secret({ title, password, onClose }: { title: string; password: string;
   );
 }
 
+// The mistakes Keycloak refuses, found before the request is sent; the backend stays the judge.
+function usernameProblem(username: string): string | null {
+  const name = username.trim();
+  if (/\s/.test(name)) return t("Tên đăng nhập không có dấu cách");
+  if (name !== "" && (name.length < 3 || name.length > 255)) return t("Tên đăng nhập dài từ 3 đến 255 ký tự");
+  return null;
+}
+
+function emailProblem(email: string): string | null {
+  const address = email.trim();
+  return address !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address) ? t("Email chưa đúng khuôn, ví dụ ten@congty.vn") : null;
+}
+
 function CreateDialog({ onClose, onCreated }: { onClose: () => void; onCreated: (username: string, password: string) => void }) {
   const [username, setUsername] = useState("");
   const [fullName, setFullName] = useState("");
@@ -133,16 +146,23 @@ function CreateDialog({ onClose, onCreated }: { onClose: () => void; onCreated: 
       <DialogTitle>{t("Tạo người dùng")}</DialogTitle>
       <DialogContent sx={{ display: "grid", gap: 2, pt: "8px !important" }}>
         {error && <Alert severity="error">{error}</Alert>}
-        <TextField label={t("Tên đăng nhập")} value={username} onChange={(e) => setUsername(e.target.value)} required />
+        <TextField
+          label={t("Tên đăng nhập")}
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          error={usernameProblem(username) !== null}
+          helperText={usernameProblem(username) ?? undefined}
+          required
+        />
         <TextField label={t("Họ và tên")} value={fullName} onChange={(e) => setFullName(e.target.value)} required />
-        <TextField label="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <TextField label="Email" value={email} onChange={(e) => setEmail(e.target.value)} error={emailProblem(email) !== null} helperText={emailProblem(email) ?? undefined} />
         <Typography variant="caption" color="text.secondary">
           {t("Hệ thống tạo một mật khẩu tạm và hiện một lần sau khi tạo.")}
         </Typography>
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose}>{t("Hủy")}</Button>
-        <Button variant="contained" disabled={busy || !username.trim() || !fullName.trim()} onClick={submit}>
+        <Button variant="contained" disabled={busy || !username.trim() || !fullName.trim() || usernameProblem(username) !== null || emailProblem(email) !== null} onClick={submit}>
           {t("Tạo")}
         </Button>
       </DialogActions>

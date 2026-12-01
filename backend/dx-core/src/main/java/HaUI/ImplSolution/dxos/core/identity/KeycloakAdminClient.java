@@ -18,6 +18,8 @@ import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 // Calls the Keycloak Admin REST API with a dedicated service account (client credentials) that
 // only holds the realm-management roles needed to manage users.
@@ -999,6 +1001,12 @@ public class KeycloakAdminClient {
       if (e.getStatusCode().value() == 409) {
         throw new InvalidStateException("Username or email already exists: " + username);
       }
+      if (e.getStatusCode().value() == 400) {
+        String problem = refusedInput(e.getResponseBodyAsString());
+        if (problem != null) {
+          throw new IllegalArgumentException(problem);
+        }
+      }
       throw new KeycloakAdminException(
           "Keycloak refused to create a user: HTTP " + e.getStatusCode().value(), e);
     } catch (KeycloakAdminException e) {
@@ -1006,5 +1014,45 @@ public class KeycloakAdminClient {
     } catch (RuntimeException e) {
       throw new KeycloakAdminException("Keycloak is unreachable", e);
     }
+  }
+
+  // The "field: reason" of a 400 from Keycloak, or null when the body names no input of the form.
+  // Keycloak names a profile field with an error code and, for a password, sends the policy text.
+  static String refusedInput(String body) {
+    try {
+      JsonNode reply = new ObjectMapper().readTree(body);
+      String field = reply.path("field").asString("");
+      if (!field.isEmpty()) {
+        JsonNode params = reply.path("params");
+        String reason =
+            switch (reply.path("errorMessage").asString("")) {
+              case "error-username-invalid-character", "error-person-name-invalid-character" ->
+                  "contains characters that are not allowed";
+              case "error-invalid-email" -> "is not a valid email address";
+              case "error-invalid-length" ->
+                  "must have between "
+                      + params.path(1).asString()
+                      + " and "
+                      + params.path(2).asString()
+                      + " characters";
+              case "error-invalid-length-too-long" ->
+                  "must have at most " + params.path(2).asString() + " characters";
+              case "error-invalid-length-too-short" ->
+                  "must have at least " + params.path(1).asString() + " characters";
+              default -> "is not accepted";
+            };
+        return (field.equals("firstName") || field.equals("lastName") ? "fullName" : field)
+            + ": "
+            + reason;
+      }
+      String policy = reply.path("error_description").asString("");
+      if (policy.startsWith("Invalid password")) {
+        return "temporaryPassword: does not meet the password policy: "
+            + policy.replaceFirst("^Invalid password:? *", "").replaceFirst("\\.$", "");
+      }
+    } catch (RuntimeException e) {
+      // A body that is not JSON names no input.
+    }
+    return null;
   }
 }

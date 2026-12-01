@@ -40,7 +40,7 @@ Script `e2e/api/check_docs.py` kiểm các đường dẫn của Core trong bả
 | `GET`, `PUT`, `DELETE /api/v1/projects/{name}/members/{userId}` | Thành viên của một dự án: xem, thêm hoặc đổi cấp (thân `{"level": "MEMBER"\|"ADMIN"}`), bỏ ra. ADMIN toàn hệ thống và quản trị viên của dự án đó gọi được; quản trị viên dự án chỉ thêm và bỏ cấp `MEMBER`, còn nâng hoặc hạ quản trị viên là việc của ADMIN, trái lại 403; bỏ thành viên không gỡ vai đã gán |
 | `GET /api/v1/users`, `/users/options`, `/users/{id}` | Tìm và xem người dùng, vai theo từng mô hình và đơn vị; vai và đơn vị có thể gán (ADMIN). Quản trị viên của một dự án chỉ thấy thành viên các dự án mình, vai của mô hình trong dự án đó và không có đơn vị; 403 khi không có phạm vi nào |
 | `PUT`, `DELETE /api/v1/users/{id}/roles/{model}/{role}`, `/units/{unit}` | Gán và gỡ vai của một mô hình, và đơn vị (ADMIN). Quản trị viên của dự án gán và gỡ vai của mô hình thuộc dự án mình cho thành viên của dự án đó; đơn vị và mô hình chưa phân loại chỉ ADMIN, ngoài phạm vi trả 403 |
-| `POST /api/v1/users`, `PUT /{id}/enabled`, `POST /{id}/password` | Tạo người dùng với mật khẩu tạm, khóa và mở, đặt lại mật khẩu (chỉ ADMIN) |
+| `POST /api/v1/users`, `PUT /{id}/enabled`, `POST /{id}/password` | Tạo người dùng với mật khẩu tạm, khóa và mở, đặt lại mật khẩu (chỉ ADMIN); đầu vào sai khuôn (tên đăng nhập, email, họ tên, mật khẩu tạm) trả 400 nêu trường và lý do |
 | `GET /api/v1/audit-logs` | Nhật ký lần truy cập bị từ chối, lỗi, thay đổi về tài khoản và việc áp dụng mô hình; lọc theo `actor`, `action`, `targetType`, `targetId`, `outcome`, `from`, `to` (ADMIN) |
 | `GET /assistant-api/v1/features` | Trạng thái bật dịch vụ, không cần đăng nhập |
 | `GET /assistant-api/v1/openapi.json` | OpenAPI của trợ lý, cần đăng nhập |

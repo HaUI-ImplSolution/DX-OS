@@ -93,6 +93,8 @@ export const app: Record<string, string> = {
   "Không đọc được metadata": "Could not read the metadata",
   "Đang tải...": "Loading...",
   "Nhập theo dạng 31/12/2026 14:30": "Enter it like 31/12/2026 14:30",
+  "Nhập số, ví dụ 15.000.000 hoặc 1,5": "Enter a number, such as 15,000,000 or 1.5",
+  "Số quá lớn, tối đa {max}": "The number is too large, at most {max}",
   "Quá hạn": "Overdue",
   "Gõ ít nhất 2 ký tự của tên": "Type at least 2 characters of the name",
   "Không tìm thấy ai": "No one found",

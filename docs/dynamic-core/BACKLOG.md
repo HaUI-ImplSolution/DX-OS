@@ -17,6 +17,7 @@ Việc còn lại trước hạn nằm ở mục 2.
 |---|---|
 | Rà soát cuối trên bản phát hành | Trước 17:00 ngày 06/12, trên commit gắn tag: clone vào máy sạch rồi `deploy/make_env.sh` và `docker compose up -d --build` thành công; CI xanh (`Platform`, `Compliance`, `Backend`, `Frontend`, `Dependencies`); trang docs mô tả đúng bản gắn tag; số issue, pull request và commit ở `website/docs/pof-audit.md` và `docs/dynamic-core/DANH_GIA.md` lấy lại theo ngày gắn tag |
 | Gửi bài | Thư tới `olpvietnam@vaip.vn` và `thuky@vfossa.vn` trước 17:00 ngày 06/12/2026, tiêu đề `BÀI THI PMNM 2026 - [Tên Đội] - [Tên Trường]`, nội dung gồm thành viên đội, người hướng dẫn, đường dẫn kho mã nguồn và cam kết bản quyền theo mẫu trong đề; trước đó xác nhận với trường rằng đội đã có trong danh sách đăng ký gửi BTC, và ghi người hướng dẫn vào mục Nhóm phát triển của `README.md` |
+| Ô số nhập theo kiểu Việt Nam | Ô `number` của form hồ sơ (`NumberInput` của react-admin, đổi chuỗi bằng `parseFloat`): gõ `15.000.000` thì ô hiện `15.000000` và lưu 15, gõ `1,5` thì ô hiện `15` và lưu 15, không báo lỗi; cần nhận và hiện số theo `vi-VN` hoặc chặn ký tự không hợp lệ ngay ở ô |
 
 ## 3. Việc cần xử lý
 
@@ -24,6 +25,11 @@ Việc còn lại trước hạn nằm ở mục 2.
 |---|---|
 | Nâng thành phần lên dòng mới | APISIX 3.11 và Spring Boot 4.1 đang ở dòng cũ; Dependabot chỉ mở bản vá của hai thành phần này, nên nâng làm tay: đọc ghi chú phát hành rồi chạy các kiểm của `docs/TESTING.md` (kiểm cổng và e2e) |
 | Cảnh báo Scorecard và huy hiệu | Tab Security có 6 cảnh báo của Scorecard chưa duyệt (Maintained, CodeReview, Vulnerabilities, CITests, TokenPermissions hai cảnh báo); huy hiệu OpenSSF Best Practices mức passing còn ba tiêu chí khuyến nghị chưa đạt (`test_most`, `warnings_strict`, `dynamic_analysis`) |
+| Tệp tải lên quá 10 MB | Vượt `spring.servlet.multipart.max-file-size` thì `MaxUploadSizeExceededException` rơi vào nhánh lỗi chung của `GlobalExceptionHandler` và API trả 500 thân rỗng, giao diện không báo gì; cần trả 413 kèm thông điệp và kiểm kích thước trước khi gửi |
+| Lỗi nhập sai khi tạo người dùng | `KeycloakAdminException` nào không phải 401 hoặc 403 đều thành 502 `ERR_ACCOUNT_SERVICE_UNAVAILABLE`, nên tên đăng nhập có dấu cách hoặc quá dài, email sai khuôn hay họ tên không hợp lệ đều báo "Dịch vụ tài khoản chưa dùng được"; cần trả 400 kèm lý do và kiểm khuôn ở form |
+| Đơn vị dùng chung giữa các mô hình | `ModelDiff` chỉ so đơn vị với mô hình đang chạy cùng tên, nên mô hình mới khai đơn vị trùng tên mô hình khác vẫn hiện "Thêm đơn vị" mức An toàn dù nhãn mới bị bỏ qua và người của đơn vị đó sẽ thấy hồ sơ của mô hình mới khi được gán vai; hộp thoại gán vai cũng không nhắc vai phạm vi `unit` chỉ thấy hồ sơ của đơn vị mình |
+| Ô số và chuỗi dài ở form | `parseFloat` làm tròn số quá `Number.MAX_SAFE_INTEGER` (99999999999999999999999 thành 1e23) trong trình duyệt, còn API giữ đúng; trường `text` không giới hạn độ dài và giao diện không ngắt dòng giá trị dài, nên chuỗi liền 5.000 ký tự tràn khỏi thẻ và đè lên trường bên cạnh |
+| Trình soạn YAML không nêu lỗi cú pháp | YAML sai cú pháp chỉ làm nút "Xem kế hoạch" mờ đi và có gạch đỏ, không có dòng chữ nêu lỗi vì `parsed.error` chỉ hiện ở chế độ biểu mẫu; lỗi nội dung thì báo đúng dòng và cột |
 
 ## 4. Giới hạn chấp nhận
 
@@ -90,3 +96,5 @@ Việc còn lại trước hạn nằm ở mục 2.
 | Phục hồi PostgreSQL theo thời điểm | `deploy/backup.sh` dùng `pg_dumpall` cùng restic và giữ bản sao cơ sở dữ liệu khớp với tệp nhờ `DXOS_FILE_DELETE_DELAY`; lưu WAL (pgBackRest) phá bảo đảm đó và đổi image PostgreSQL dùng chung với Keycloak; `docs/TARGETS.md` và `docs/OPERATIONS.md` không có chỉ tiêu RPO nên chưa có lý do; mở lại khi người triển khai nêu RPO nhỏ hơn chu kỳ sao lưu |
 | Truy vết phân tán | `X-Request-Id` và số đo Prometheus đủ để tìm bước chậm của một yêu cầu; OpenTelemetry và Jaeger thêm tác nhân Java và một dịch vụ chẩn đoán; mở lại khi có ca chậm mà hai thứ trên không giải thích được |
 | Mô hình đã lưu không đọc được | Mô hình `leftOut` không sửa được bằng `dxos apply`, vì kế hoạch và lần áp dụng đọc phiên bản đã lưu trước; hiện chỉ sửa ở `engine.model_version`. Mô hình bị loại được liệt kê kèm lý do, trả 409 và đo ở `dxos_models_left_out`, nên không im lặng. Chỉ xảy ra khi một luật siết thêm mà không bỏ phần vi phạm được an toàn, và `docs/COMPATIBILITY.md` giữ tệp hợp lệ trong cùng bản chính; tự sửa qua apply cần một mô hình nền cho kế hoạch, dễ báo sai thay đổi bảng. Mỗi luật siết sau này tự chọn dung thứ hay không |
+| Loại tệp tải lên | Kiểm theo đuôi tệp và chặn riêng chữ ký RAR, không đối chiếu chữ ký đầu tệp với đuôi, nên tệp HTML đặt tên `.pdf` được nhận với `content_type` `application/pdf`; không nguy hiểm vì tệp tải về luôn là `application/octet-stream` kèm `Content-Disposition: attachment`, và quét mã độc chạy trên nội dung |
+| Gỡ một mô hình đã áp dụng | API, Console và `dxos` không có lệnh gỡ hay ngừng dùng một mô hình đã áp dụng thành công; muốn dọn sạch thì `dxos uninstall --purge` rồi cài lại, và tài liệu chưa nêu giới hạn này ở `docs/MODEL.md` |

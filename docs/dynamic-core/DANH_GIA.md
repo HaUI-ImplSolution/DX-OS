@@ -2,7 +2,7 @@
 
 Đối chiếu lõi dynamic với đề thi, thể lệ, chuẩn của một repository nguồn mở, rồi nêu các hướng mở rộng lõi.
 Việc còn thiếu và chỗ lệch hướng nằm ở [`BACKLOG.md`](./BACKLOG.md); hướng đi của lõi ở [`README.md`](./README.md).
-Số liệu kiểm ngày 18/11/2026, riêng commit, pull request, issue, CI và `reuse lint` cập nhật ngày 27/11/2026, trên nhánh `Khuong/main` và API công khai của GitHub.
+Số liệu kiểm ngày 18/11/2026, riêng commit, pull request, issue và CI cập nhật ngày 01/12/2026 và `reuse lint` ngày 27/11/2026, trên nhánh `Khuong/main` và API công khai của GitHub.
 Mỗi mục ghi một trong bốn mức: Đạt, Đạt một phần, Chưa đạt, Chưa kiểm; tài liệu này không ghi số điểm, vì việc chấm là của Ban giám khảo.
 Bản đánh giá nêu cả điểm yếu và những chỗ mình chưa kiểm được.
 
@@ -19,7 +19,7 @@ Nguồn: [đề thi](https://vfossa.vn/tin-tuc/de-thi-phan-mem-nguon-mo-olp-2026
 | Dữ liệu phi cấu trúc | SeaweedFS, tệp đính kèm theo quyền của hồ sơ, ClamAV; quét mã độc bật mặc định, tệp EICAR bị chặn trong CI | Đạt |
 | Động cơ luồng công việc | Flowable nhúng, BPMN sinh từ mô hình, ba họ mẫu | Đạt |
 | Ít nhất một ứng dụng Tầng 2 trong H-P-D-I | Ứng dụng web dựng từ metadata và bảng điều khiển, chạm H, P và D; chữ I có một thành phần là trợ lý đề xuất giá trị trường bằng bộ phân loại tiếng Việt do đội tự huấn luyện (mã, trọng số và dữ liệu mở), chạy trên CPU, kèm cụm chữ của hồ sơ làm căn cứ và rà hồ sơ ở Hộp việc, người dùng xác nhận trước khi lưu; thiếu tìm kiếm toàn văn và theo ngữ nghĩa, quản trị tác tử AI, OCR và hỏi đáp trên tri thức nội bộ (đề không nêu số thành phần phải làm); `README.md` có mục đối chiếu với đề | Đạt một phần |
-| Giấy phép OSI, mã công khai, có bản phát hành trước khi nộp | Apache-2.0; mười bản `v1.0.0` đến `v2.1.0` | Đạt |
+| Giấy phép OSI, mã công khai, có bản phát hành trước khi nộp | Apache-2.0; mười một bản `v1.0.0` đến `v2.1.1` | Đạt |
 
 Các giao diện đi kèm được tính như sau.
 Giao diện của DX-OS là giao diện web, bảng điều khiển, trang liên kết (portal) và màn hình giám sát, đều ở Tầng 2; lõi chạy riêng không kèm giao diện nào.
@@ -54,12 +54,12 @@ Cách đọc của đội là bốn dịch vụ ở mục 1 là điều kiện b
 
 | Tiêu chí | Điểm | Đã có | Mức | Còn thiếu |
 |---|---|---|---|---|
-| Quản lý mã nguồn trên Internet | 5 | GitHub công khai; 1273 commit trên `Khuong/main`; 270 pull request đã gộp; ở pull request phát hành bản `2.1.0`, 25 trong 27 kiểm tra của CI xanh và hai kiểm tra được bỏ qua theo điều kiện (kiểm gói trong image, chỉ chạy khi image đổi; đăng trang docs, chỉ chạy trên `main`) | Đạt | Không có |
+| Quản lý mã nguồn trên Internet | 5 | GitHub công khai; 1326 commit trên `Khuong/main`; 285 pull request đã gộp; ở pull request phát hành bản `2.1.0`, 25 trong 27 kiểm tra của CI xanh và hai kiểm tra được bỏ qua theo điều kiện (kiểm gói trong image, chỉ chạy khi image đổi; đăng trang docs, chỉ chạy trên `main`) | Đạt | Không có |
 | Giấy phép OSI | 10 | Apache-2.0 cho mã, tài liệu, ảnh, video và sơ đồ; OFL-1.1 cho hai tệp phông; `LICENSE` toàn văn; `NOTICE` có mục "Mục đích của giấy phép"; dòng SPDX ở tệp mã; `reuse lint` đạt ở mọi tệp (ngày 27/11/2026); CI kiểm giấy phép của mọi gói, của `REUSE.toml` và của `LICENSES/`; chỉ hai gói dữ liệu chỉ đọc lúc dựng trang docs nằm ngoài danh sách OSI, nêu tên kèm lý do ở mục 7 của `DEPENDENCIES.txt` | Đạt | Không có |
-| Bản phát hành | 5 | Mười bản theo SemVer, mỗi bản có `.tar.gz`, `.sha256` và SBOM, không có `.zip` do đội đăng | Đạt | Không có |
+| Bản phát hành | 5 | Mười một bản theo SemVer, mỗi bản có `.tar.gz`, `.sha256` và SBOM, không có `.zip` do đội đăng | Đạt | Không có |
 | Dịch từ mã nguồn | 10 | Cấu hình ở `.env` trước khi dựng, Docker, Maven wrapper và npm, cài ra ngoài thư mục mã nguồn, CI cài từ gói phát hành và chạy trình duyệt trên stack rỗng; công cụ cần có trên máy chạy đã khai giấy phép; ngày 18/11 mình clone `Khuong/main` vào thư mục trống và chạy đúng các lệnh của README (`make_env.sh`, `docker compose up -d --build`, `dxos admin`): 9 dịch vụ `healthy`, 4 địa chỉ trả 200; cùng ngày cài `v2.0.1` từ release bằng `dxos-install.sh` và làm theo `docs/QUICKSTART.md` cả hai đường (CLI và giao diện web) đều chạy đúng | Đạt | Lần chạy dùng bộ nhớ đệm image của Docker nên chưa đo trên máy hoàn toàn mới; mới chạy trên `Khuong/main`, chưa chạy trên `main` |
 | Thư viện và gói đính kèm | 10 | `DEPENDENCIES.txt` có tên, phiên bản, giấy phép, vai trò, trang chủ và nguồn, cùng `docs/DEPENDENCY_INVENTORY.md` liệt kê từng gói kể cả gói dev, test và plugin build do máy sinh và kiểm, `docs/IMAGE_PACKAGES.md` liệt kê gói bên trong các image bên thứ ba, và mỗi image phát hành kèm giấy phép ở `/licenses`; SBOM khớp tệp khóa; CI đọc văn bản giấy phép trong gói đi vào sản phẩm; image ghim digest; không chép và không vá mã của dự án khác | Đạt | Không có |
-| Tài liệu và giao tiếp | 10 | README hai thứ tiếng, CHANGELOG, mẫu issue, CONTRIBUTING, SECURITY, quy tắc ứng xử, trang docs, `ROADMAP.md`, Discussions; `git shortlog` ngày 27/11 liệt kê ba thành viên (938, 165 và 159 commit, kể cả commit gộp), cùng dependabot (9) và `Khuong-PlanB` (2), và dòng đồng tác giả trong commit ghi Claude (399 commit) và Codex hoặc OpenAI (44 commit); API `contributors` của GitHub ngày 27/11 chỉ trả `nddKhanh`, `tung51652-alt`, dependabot và `Khuong-PlanB` | Đạt một phần | Một số tài liệu chỉ có tiếng Việt |
+| Tài liệu và giao tiếp | 10 | README hai thứ tiếng, CHANGELOG, mẫu issue, CONTRIBUTING, SECURITY, quy tắc ứng xử, trang docs, `ROADMAP.md`, Discussions; `git shortlog` ngày 01/12 liệt kê ba thành viên (986, 165 và 159 commit, kể cả commit gộp), cùng dependabot (14) và `Khuong-PlanB` (2), và dòng đồng tác giả trong commit ghi Claude (399 commit) và Codex hoặc OpenAI (44 commit); API `contributors` của GitHub ngày 27/11 chỉ trả `nddKhanh`, `tung51652-alt`, dependabot và `Khuong-PlanB` | Đạt một phần | Một số tài liệu chỉ có tiếng Việt |
 
 Các việc ở cột cuối nằm ở `BACKLOG.md`, mục 2 và 3.
 Thư gửi bài (thành viên, người hướng dẫn, đường dẫn kho, cam kết bản quyền) không nằm trong bảng chấm và do đội gửi; đề không đòi báo cáo kỹ thuật, slide hay video.

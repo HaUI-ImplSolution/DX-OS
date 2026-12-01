@@ -1,6 +1,6 @@
 # Kịch bản trình diễn 15 phút
 
-Kịch bản đi theo từng slide của [`TRINH_BAY.md`](./TRINH_BAY.md) cho phần trình diễn chung kết của bản `2.1.0`.
+Kịch bản đi theo từng slide của [`TRINH_BAY.md`](./TRINH_BAY.md) cho phần trình diễn chung kết của bản `2.1.1`.
 `TRINH_BAY.md` là thứ hội đồng nhìn; tệp này là lời nói, thao tác và cách xử lý sự cố của người trình bày, mỗi slide một phần.
 Khung kiểm gốc là tám mục "Thế nào là đạt" ở [`docs/dynamic-core/README.md`](./dynamic-core/README.md#thế-nào-là-đạt), chạy tự động bằng `python3 e2e/api/check_demo.py`.
 
@@ -31,7 +31,7 @@ Bản công khai <https://khuongdev.io.vn/> với mô hình Một cửa sinh vi�
 Làm theo README của ví dụ, bước 1 đến 7, trên đúng máy sẽ trình diễn:
 
 1. Chạy ứng dụng bán hàng ở `http://localhost:3000`.
-2. Cài DX-OS bản `2.1.0` bằng `dxos-install.sh` rồi `dxos start`; `dxos doctor` phải không báo lỗi.
+2. Cài DX-OS bản `2.1.1` bằng `dxos-install.sh` rồi `dxos start`; `dxos doctor` phải không báo lỗi.
 3. Áp dụng mẫu "Đổi trả hàng" (mô hình `retail`) và mô hình `warranty`; tạo hai người dùng `manager` (vai `STORE_STAFF` của `retail`) và `technician` (vai `AGENT` của `warranty`).
 4. Đăng ký hai tài khoản máy của ứng dụng bằng `dxos connect retail --role CUSTOMER` và `dxos connect warranty --role REQUESTER`, thêm hai dòng `env_file`, `extra_hosts` vào Compose, chạy lại ứng dụng.
 5. Nhập hai sản phẩm đầu `TV-55` và `FR-250` ở DX-OS bằng tài khoản `manager`.
@@ -43,7 +43,7 @@ Mật khẩu của `nhanvien` in một lần ở `docker compose logs app`; mậ
 
 ### Phương án dự phòng: bản công khai
 
-Bản `2.1.0` chạy công khai tại <https://khuongdev.io.vn/> với mô hình Một cửa sinh viên và 40 hồ sơ mẫu.
+Bản `2.1.1` chạy công khai tại <https://khuongdev.io.vn/> với mô hình Một cửa sinh viên và 40 hồ sơ mẫu.
 Dùng khi máy trình diễn hỏng: demo cùng ý (một hồ sơ đi hết quy trình, chặn lách, lịch sử chống sửa) trên một hồ sơ của mô hình đó thay cho phiếu trả hàng.
 Bốn tài khoản `judge_*` dùng chung mật khẩu `15c9777835f0dfcf4e8d`; trên bản tự cài, `dxos demo` tạo cùng bốn tài khoản với mật khẩu riêng.
 
@@ -276,7 +276,7 @@ Mục tiêu: chốt phần đang có bằng số liệu kiểm được; không 
 Nói:
 "Dựng toàn bộ hệ thống từ một tệp mô hình mất bảy mươi mốt giây; đổi một trường mất không phẩy bảy giây.
 Một luồng ticket, viết tay là 347 dòng Java, dùng lõi là 28 dòng YAML, giảm 91,93%; đây là đếm theo số dòng, không phải giờ công.
-Mười bản phát hành từ `v1.0.0` đến `v2.1.0`, mỗi bản có tệp kiểm `.sha256` và SBOM, và tám mục kiểm chạy tự động.
+Mười một bản phát hành từ `v1.0.0` đến `v2.1.1`, mỗi bản có tệp kiểm `.sha256` và SBOM, và tám mục kiểm chạy tự động.
 Ai muốn kiểm thì kiểm ở kho mã; chúng tôi không yêu cầu tin lời."
 
 "Điều quan trọng với phần sau: đây là nền.

@@ -97,7 +97,7 @@ Nỗi đau ốc đảo cần phần xây tiếp, ở sau demo.
 | Dựng hệ thống từ một tệp mô hình | 71 giây; đổi một trường trong 0,7 giây |
 | Mã phải viết cho một luồng ticket | Lab 347 dòng Java, Core 28 dòng YAML, giảm 91,93% (đếm theo số dòng) |
 | Gắn vào ứng dụng có sẵn | 109 dòng mã, không có mã quy trình, phân quyền hay lịch sử |
-| Bản phát hành và kiểm | Mười bản `v1.0.0` đến `v2.1.0`, có `.sha256`, SBOM; tám mục kiểm tự động |
+| Bản phát hành và kiểm | Mười một bản `v1.0.0` đến `v2.1.1`, có `.sha256`, SBOM; tám mục kiểm tự động |
 
 <!-- Lời nói: docs/DEMO.md, "Slide 8". -->
 

@@ -7,23 +7,58 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ## [Unreleased]
 
-### Thêm
+## [2.1.1] - 2026-12-01
 
-- Bước `The core code names no business domain` của job `Check required files` (`python3 .github/scripts/check_core_vocabulary.py`) báo lỗi khi mã của lõi (mô-đun backend, ứng dụng web, cổng và `sso`) có từ của một lĩnh vực như "sinh viên" hay `onestop`; thư mục mẫu mô hình và bản dịch tên mẫu được phép. Ví dụ điều kiện ở trình soạn trường đổi thành `loai == Khẩn`.
-- `python3 tools/classifier/evaluate.py --task <task> --input <bộ nghiệm thu> --check` thoát với mã 1 khi đúng trên câu có đề xuất dưới 95%, độ phủ dưới 50% hoặc còn câu cần từ chối chưa được từ chối; workflow `Assistant` chạy lệnh cho `onestop`, `itaccess`, `support` và `clinic`, cùng bài kiểm thử ở `tools/classifier/tests`.
-- `docs/DEPLOY.md` hướng dẫn đưa DX-OS lên máy chủ có tên miền và HTTPS: biến cần đổi, lệnh cần chạy, kiểm tra, cập nhật và lỗi thường gặp; `docs/OPERATIONS.md` gom nội dung theo chủ đề.
+Sửa và bổ sung sau bản `2.1.0`: ô số của form nhận số kiểu Việt Nam, báo lỗi rõ khi tải tệp quá lớn hoặc nhập sai lúc tạo người dùng, kế hoạch và hộp thoại gán vai nói rõ đơn vị dùng chung, đăng nhập được khi đứng sau proxy HTTPS, kiểm tự động mã lõi không chứa từ của một lĩnh vực và bộ phân loại đạt điều kiện phát hành, cùng bản vá Spring Boot `4.1.3`.
+Nâng cấp từ `2.1.0` giữ nguyên dữ liệu và không có migration mới.
+Một trường `text` nhận tối đa 10.000 ký tự khi ghi; hồ sơ đã có giá trị dài hơn vẫn đọc được.
 
-### Sửa
+### Lõi chạy ngầm
 
-- Kế hoạch áp dụng ghi "Dùng chung đơn vị" và "Giữ nhãn đơn vị đã có" khi một mô hình khai đơn vị mà mô hình khác đã khai, và hộp thoại người dùng ở Console nhắc khi người giữ vai chỉ thấy hồ sơ của đơn vị mình chưa thuộc đơn vị nào mà mô hình khai.
-- Giá trị dài liền một chuỗi nằm trong thẻ của trang chi tiết thay vì tràn ra, một trường `text` nhận tối đa 10.000 ký tự (form ngăn trước khi gửi, API từ chối dài hơn), và trình soạn YAML nêu lỗi cú pháp bằng một dòng chữ.
-- Tạo người dùng với tên đăng nhập, email, họ tên hoặc mật khẩu tạm sai khuôn trả 400 nêu trường và lý do thay vì báo dịch vụ tài khoản không dùng được, và hộp thoại Tạo người dùng của Console kiểm tên đăng nhập và email trước khi gửi.
-- Ô số của form hồ sơ nhận số theo cách ngôn ngữ giao diện viết số (tiếng Việt: `15.000.000` và `1,5`), giữ nguyên chữ đang gõ, và từ chối chữ không phải số hoặc số vượt `Number.MAX_SAFE_INTEGER` bằng một thông báo thay vì làm tròn.
-- Tệp tải lên vượt `spring.servlet.multipart.max-file-size` (mặc định 10 MB) trả `413` với `ERR_PAYLOAD_TOO_LARGE` thay vì 500, và ứng dụng web kiểm dung lượng trước khi gửi rồi báo cho người dùng.
-- Sau proxy HTTPS (`KEYCLOAK_HOSTNAME` được đặt), Keycloak đọc các header `X-Forwarded-*`, nên mọi địa chỉ trong discovery là `https://`, đăng nhập vào được ứng dụng và sự kiện đăng nhập ghi địa chỉ client.
-- Khi đổi mã đăng nhập lấy token thất bại, ứng dụng web hiện "Đăng nhập thất bại" kèm nút Thử lại, không chuyển hướng lặp.
-- `Caddyfile` mẫu ghi `CF-Connecting-IP` bằng địa chỉ thật của client, để giới hạn tốc độ tính theo từng client.
+- Tệp tải lên vượt `spring.servlet.multipart.max-file-size` (mặc định 10 MB) nhận `413` với `ERR_PAYLOAD_TOO_LARGE`.
+- Tạo người dùng với tên đăng nhập, email, họ tên hoặc mật khẩu tạm sai khuôn nhận `400` kèm "trường: lý do", ví dụ `username: contains characters that are not allowed` hay `temporaryPassword: does not meet the password policy: minimum length 8`.
+  `firstName` và `lastName` của Keycloak gộp thành `fullName`; trùng tên đăng nhập hoặc email vẫn là `409`, và lỗi không nêu đầu vào nào vẫn là `502`.
+- Một trường `text` nhận tối đa 10.000 ký tự, kể cả khi không có `pattern`; dài hơn thì API nhận `400` với `must be at most 10000 characters`.
+- Kế hoạch áp dụng ghi `SHARE_UNIT` ("Dùng chung đơn vị đã có ở mô hình khác") khi một mô hình khai đơn vị mà mô hình khác đã khai, và `UNIT_LABEL_KEPT` khi nhãn khai khác nhãn đơn vị đang có; cả hai mức `SAFE`.
+  Đơn vị vẫn là một nhóm Keycloak dùng chung cho cả hệ thống và chỉ thu hẹp các dòng một vai thấy; quyền vào mô hình vẫn đi theo vai của chính mô hình.
+- `GET /api/v1/users/options` trả thêm `unitScoped` cho mỗi vai (vai chỉ thấy hồ sơ của đơn vị mình) và `units` cho mỗi mô hình (các đơn vị nó khai).
 - `head.at` của `GET /api/v1/history/verify` (`dxos history verify`) và `at` của điểm neo mới là thời điểm ISO 8601 theo UTC.
+
+### Giao diện
+
+- Ô số của form hồ sơ nhận số theo cách ngôn ngữ giao diện viết số (tiếng Việt: `15.000.000` và `1,5`), giữ nguyên chữ đang gõ, và từ chối chữ không phải số hoặc số vượt `Number.MAX_SAFE_INTEGER` bằng một thông báo.
+- Nút Tải lên kiểm dung lượng trước khi gửi: tệp trên 10 MB không được gửi đi và người dùng thấy "Tệp vượt quá 10 MB, hãy chọn tệp nhỏ hơn."; `413` từ backend có thông báo riêng.
+- Giá trị và tiêu đề dài liền một chuỗi nằm trong thẻ của trang chi tiết; form ngăn trường `text` quá 10.000 ký tự trước khi gửi.
+- Trình soạn YAML nêu lỗi cú pháp bằng một dòng chữ kèm dòng và cột; nút Xem kế hoạch khóa khi tệp sai cú pháp.
+- Hộp thoại Tạo người dùng kiểm tên đăng nhập (không có dấu cách, dài 3 đến 255 ký tự) và email trước khi gửi, và hiện lý do Keycloak từ chối bằng tiếng Việt.
+- Hộp thoại người dùng ghi chú vai chỉ thấy hồ sơ của đơn vị mình, và cảnh báo khi người giữ vai đó chưa thuộc đơn vị nào mà mô hình khai, vì danh sách hồ sơ của họ sẽ rỗng.
+- Khi đổi mã đăng nhập lấy token thất bại, ứng dụng web hiện "Đăng nhập thất bại" kèm nút Thử lại và không chuyển hướng lặp.
+
+### Triển khai
+
+- Đứng sau proxy HTTPS (`KEYCLOAK_HOSTNAME` được đặt), Keycloak đọc các header `X-Forwarded-*`: mọi địa chỉ trong discovery là `https://`, đăng nhập vào được ứng dụng và sự kiện đăng nhập ghi địa chỉ client.
+- `Caddyfile` mẫu ghi `CF-Connecting-IP` bằng địa chỉ thật của client, để giới hạn tốc độ tính theo từng client.
+- `deploy/.env.example` nêu rằng khi `KEYCLOAK_HOSTNAME` được đặt thì chỉ proxy được gọi tới gateway.
+
+### Tài liệu
+
+- `docs/DEPLOY.md` hướng dẫn đưa DX-OS lên máy chủ có tên miền và HTTPS: biến cần đổi, lệnh cần chạy, kiểm tra, cập nhật và lỗi thường gặp; `docs/OPERATIONS.md` gom nội dung theo chủ đề.
+- `docs/MODEL.md`, `docs/API.md`, `docs/EXTENSIONS.md`, `docs/STORAGE.md`, `docs/QUICKSTART.md`, `ARCHITECTURE.md` và bản tiếng Anh của chúng nêu giới hạn 10.000 ký tự, mã `413`, lỗi `400` theo trường, đơn vị dùng chung và cách trình soạn nêu lỗi cú pháp.
+- `docs/TRINH_BAY.md` và `docs/DEMO.md` trình bày bài chung kết theo chuỗi nỗi đau, giải pháp, lợi ích, kèm lời nói của từng slide.
+- `docs/dynamic-core/BACKLOG.md` có cột Issue, mỗi việc còn lại ghi số issue trên GitHub hoặc "chưa có".
+
+### Phát hành
+
+- Bước `The core code names no business domain` của job `Check required files` (`python3 .github/scripts/check_core_vocabulary.py`) báo lỗi khi mã của lõi (mô-đun backend, ứng dụng web, cổng và `sso`) có từ của một lĩnh vực như "sinh viên" hay `onestop`; thư mục mẫu mô hình và bản dịch tên mẫu được phép.
+  Ví dụ điều kiện ở trình soạn trường là `loai == Khẩn`.
+- `python3 tools/classifier/evaluate.py --task <task> --input <bộ nghiệm thu> --check` thoát với mã 1 khi đúng trên câu có đề xuất dưới 95%, độ phủ dưới 50% hoặc còn câu cần từ chối chưa được từ chối.
+  Workflow `Assistant` chạy lệnh cho `onestop`, `itaccess`, `support` và `clinic`, cùng bài kiểm thử ở `tools/classifier/tests`.
+
+### Phụ thuộc
+
+- Spring Boot `4.1.3` (backend); `jose` `6.2.18`, `@fastify/swagger` `9.9.5` và `@types/node` `24.19.2` (trợ lý); `@playwright/test` `1.65.1` (kiểm thử đầu-cuối); `github/codeql-action/upload-sarif` `4.39.4`.
+- Node `24.22.3` cho image `assistant`, ứng dụng ví dụ `appliance-store` và job SBOM của CI.
+- SBOM, `docs/DEPENDENCY_INVENTORY.md` và `docs/IMAGE_PACKAGES.md` cập nhật theo các phiên bản trên.
 
 ## [2.1.0] - 2026-11-27
 
@@ -581,7 +616,8 @@ Bản phát hành đầu tiên của DX-OS.
 - Backend, Keycloak và frontend không publish cổng, mọi truy cập đi qua gateway; `deploy/demo/seed_demo.py` tạo tài khoản và dữ liệu demo.
 - Tài liệu và nguồn mở: `LICENSE`, `LICENSES.md`, SBOM CycloneDX, `CONTRIBUTING.md`, mẫu issue và pull request.
 
-[Unreleased]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.1.0...main
+[Unreleased]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.1.1...main
+[2.1.1]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.0.2...v2.1.0
 [2.0.2]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.0.1...v2.0.2
 [2.0.1]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.0.0...v2.0.1

@@ -356,6 +356,7 @@ export const console: Record<string, string> = {
   "Tên đăng nhập": "Username",
   "Họ và tên": "Full name",
   "Hệ thống tạo một mật khẩu tạm và hiện một lần sau khi tạo.": "The system creates a temporary password and shows it once after creation.",
+  "Cú pháp YAML chưa đúng: {error}": "The YAML syntax is wrong: {error}",
   "Tạo": "Create",
   "Chưa có email": "No email yet",
   "Đang hoạt động": "Active",

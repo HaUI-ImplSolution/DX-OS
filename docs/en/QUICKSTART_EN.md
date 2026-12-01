@@ -66,7 +66,7 @@ If you do not want to start from nothing, pick a ready template and edit it.
 
 Apply the model:
 
-- **Console:** the **Write and apply** tab, paste the content of the file, click **Show the plan**, then **Apply**. The **Template library** tab has ready-made templates.
+- **Console:** the **Write and apply** tab, paste the content of the file, click **Show the plan**, then **Apply**. A file with a YAML syntax error gets the error in words from the editor, and **Show the plan** cannot be clicked. The **Template library** tab has ready-made templates.
 - **CLI:** run in the folder that holds `dxos.yaml` (or give the full path of the file).
 
   ```bash

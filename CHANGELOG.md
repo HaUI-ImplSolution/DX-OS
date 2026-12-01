@@ -15,6 +15,7 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ### Sửa
 
+- Giá trị dài liền một chuỗi nằm trong thẻ của trang chi tiết thay vì tràn ra, một trường `text` nhận tối đa 10.000 ký tự (form ngăn trước khi gửi, API từ chối dài hơn), và trình soạn YAML nêu lỗi cú pháp bằng một dòng chữ.
 - Ô số của form hồ sơ nhận số theo cách ngôn ngữ giao diện viết số (tiếng Việt: `15.000.000` và `1,5`), giữ nguyên chữ đang gõ, và từ chối chữ không phải số hoặc số vượt `Number.MAX_SAFE_INTEGER` bằng một thông báo thay vì làm tròn.
 - Tệp tải lên vượt `spring.servlet.multipart.max-file-size` (mặc định 10 MB) trả `413` với `ERR_PAYLOAD_TOO_LARGE` thay vì 500, và ứng dụng web kiểm dung lượng trước khi gửi rồi báo cho người dùng.
 - Sau proxy HTTPS (`KEYCLOAK_HOSTNAME` được đặt), Keycloak đọc các header `X-Forwarded-*`, nên mọi địa chỉ trong discovery là `https://`, đăng nhập vào được ứng dụng và sự kiện đăng nhập ghi địa chỉ client.

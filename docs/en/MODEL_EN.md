@@ -136,6 +136,7 @@ fields:
   There is no `^`, `$`, `\d`, `(?` or lazy quantifier.
   A group that has a quantifier inside must not be repeated with `*`, `+` or `{n,m}`, as in `([a-z]+)*`, because that way of writing can make the match run for a very long time.
   A value checked with `pattern` may be at most 1000 characters long, and the match may read only a certain number of characters; beyond that the value is refused with `is too complex to check against the pattern`.
+- A `text` field takes at most 10,000 characters, even without a `pattern`; a longer value is refused with `must be at most 10000 characters`, and the entry form stops it before sending.
 - A value that violates a constraint is refused by the API with the field name, and the table has a `CHECK` constraint, so writing straight into the database is also blocked.
 - Tightening or adding a constraint on a table that already has violating rows makes the plan refused and states the number of violating rows; loosening or removing a constraint puts the plan at level `SAFE`.
 

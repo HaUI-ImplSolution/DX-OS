@@ -42,17 +42,17 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `@babel/traverse` | 7.29.12 | MIT | prod |  |
 | `@babel/types` | 7.29.11 | MIT | prod |  |
 | `@bcoe/v8-coverage` | 1.0.2 | MIT | dev |  |
-| `@biomejs/biome` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-android-arm64` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-android-x64` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-darwin-arm64` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-darwin-x64` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-linux-arm64` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-linux-arm64-musl` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-linux-x64` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-linux-x64-musl` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-win32-arm64` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-win32-x64` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/biome` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-android-arm64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-android-x64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-darwin-arm64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-darwin-x64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-linux-arm64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-linux-arm64-musl` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-linux-x64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-linux-x64-musl` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-win32-arm64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-win32-x64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
 | `@dagrejs/dagre` | 3.1.3 | MIT | prod |  |
 | `@dagrejs/graphlib` | 4.0.6 | MIT | prod |  |
 | `@emnapi/core` | 2.0.0-beta.2 | MIT | dev |  |

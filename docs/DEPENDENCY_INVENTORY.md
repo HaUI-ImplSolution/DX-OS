@@ -15,7 +15,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | npm: website | 1332 |
 | npm: assistant | 79 |
 | npm: e2e/web | 3 |
-| Maven: backend | 510 |
+| Maven: backend | 509 |
 | GitHub Actions | 14 |
 | Go: pgschema trong image backend | 16 |
 | Keycloak trong image sso | 438 |
@@ -42,17 +42,17 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `@babel/traverse` | 7.29.12 | MIT | prod |  |
 | `@babel/types` | 7.29.11 | MIT | prod |  |
 | `@bcoe/v8-coverage` | 1.0.2 | MIT | dev |  |
-| `@biomejs/biome` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-android-arm64` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-android-x64` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-darwin-arm64` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-darwin-x64` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-linux-arm64` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-linux-arm64-musl` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-linux-x64` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-linux-x64-musl` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-win32-arm64` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-win32-x64` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/biome` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-android-arm64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-android-x64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-darwin-arm64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-darwin-x64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-linux-arm64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-linux-arm64-musl` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-linux-x64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-linux-x64-musl` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-win32-arm64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-win32-x64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
 | `@dagrejs/dagre` | 3.1.3 | MIT | prod |  |
 | `@dagrejs/graphlib` | 4.0.6 | MIT | prod |  |
 | `@emnapi/core` | 2.0.0-beta.2 | MIT | dev |  |
@@ -1833,6 +1833,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `commons-collections:commons-collections` | 3.2.2 | Apache-2.0 | plugin |  |
 | `commons-io:commons-io` | 2.11.0 | Apache-2.0 | plugin |  |
 | `commons-io:commons-io` | 2.16.1 | Apache-2.0 | plugin |  |
+| `commons-io:commons-io` | 2.19.0 | Apache-2.0 | plugin |  |
 | `commons-io:commons-io` | 2.20.0 | Apache-2.0 | test |  |
 | `commons-io:commons-io` | 2.21.0 | Apache-2.0 | compile |  |
 | `commons-io:commons-io` | 2.22.0 | Apache-2.0 | plugin |  |
@@ -1936,7 +1937,6 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `org.apache.maven.resolver:maven-resolver-transport-wagon` | 1.4.1 | Apache-2.0 | plugin |  |
 | `org.apache.maven.resolver:maven-resolver-util` | 1.4.1 | Apache-2.0 | plugin |  |
 | `org.apache.maven.resolver:maven-resolver-util` | 1.9.22 | Apache-2.0 | plugin |  |
-| `org.apache.maven.shared:file-management` | 3.1.0 | Apache-2.0 | plugin |  |
 | `org.apache.maven.shared:file-management` | 3.2.0 | Apache-2.0 | plugin |  |
 | `org.apache.maven.shared:maven-common-artifact-filters` | 3.4.0 | Apache-2.0 | plugin |  |
 | `org.apache.maven.shared:maven-filtering` | 3.5.0 | Apache-2.0 | plugin |  |
@@ -2073,10 +2073,10 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `org.hibernate.orm:hibernate-core` | 7.4.15.Final | Apache-2.0 | compile,test |  |
 | `org.hibernate.validator:hibernate-validator` | 9.1.6.Final | Apache-2.0 | compile |  |
 | `org.iq80.snappy:snappy` | 0.4 | Apache-2.0 | plugin |  |
-| `org.jacoco:jacoco-maven-plugin` | 0.8.13 | EPL-2.0 | plugin |  |
-| `org.jacoco:org.jacoco.agent` | 0.8.13 | EPL-2.0 | plugin |  |
-| `org.jacoco:org.jacoco.core` | 0.8.13 | EPL-2.0 | plugin |  |
-| `org.jacoco:org.jacoco.report` | 0.8.13 | EPL-2.0 | plugin |  |
+| `org.jacoco:jacoco-maven-plugin` | 0.8.16 | EPL-2.0 | plugin |  |
+| `org.jacoco:org.jacoco.agent` | 0.8.16 | EPL-2.0 | plugin |  |
+| `org.jacoco:org.jacoco.core` | 0.8.16 | EPL-2.0 | plugin |  |
+| `org.jacoco:org.jacoco.report` | 0.8.16 | EPL-2.0 | plugin |  |
 | `org.jboss.logging:jboss-logging` | 3.6.3.Final | Apache-2.0 | compile,test |  |
 | `org.jdom:jdom2` | 2.0.6.1 | Similar to Apache License but with the acknowledgment clause removed | plugin | JDOM licence: the Apache-1.1 text without its acknowledgment clause, a BSD-style licence the OSI does not list under this text. Used only by SpotBugs while the backend is built; it is in no image or jar of the product. |
 | `org.jetbrains.kotlin:kotlin-stdlib` | 1.8.21 | Apache-2.0 | plugin |  |
@@ -2101,18 +2101,17 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `org.objenesis:objenesis` | 3.3 | Apache-2.0 | test |  |
 | `org.opentest4j:opentest4j` | 1.3.0 | Apache-2.0 | test |  |
 | `org.ow2.asm:asm` | 9.11 | BSD-3-Clause | plugin |  |
-| `org.ow2.asm:asm` | 9.11.1 | BSD-3-Clause | compile,test |  |
+| `org.ow2.asm:asm` | 9.11.1 | BSD-3-Clause | compile,test,plugin |  |
 | `org.ow2.asm:asm` | 9.7 | BSD-3-Clause | plugin |  |
-| `org.ow2.asm:asm` | 9.8 | BSD-3-Clause | plugin |  |
 | `org.ow2.asm:asm` | 9.9.1 | BSD-3-Clause | plugin |  |
 | `org.ow2.asm:asm-analysis` | 9.11 | BSD-3-Clause | plugin |  |
 | `org.ow2.asm:asm-commons` | 9.11 | BSD-3-Clause | plugin |  |
+| `org.ow2.asm:asm-commons` | 9.11.1 | BSD-3-Clause | plugin |  |
 | `org.ow2.asm:asm-commons` | 9.7 | BSD-3-Clause | plugin |  |
-| `org.ow2.asm:asm-commons` | 9.8 | BSD-3-Clause | plugin |  |
 | `org.ow2.asm:asm-commons` | 9.9.1 | BSD-3-Clause | plugin |  |
 | `org.ow2.asm:asm-tree` | 9.11 | BSD-3-Clause | plugin |  |
+| `org.ow2.asm:asm-tree` | 9.11.1 | BSD-3-Clause | plugin |  |
 | `org.ow2.asm:asm-tree` | 9.7 | BSD-3-Clause | plugin |  |
-| `org.ow2.asm:asm-tree` | 9.8 | BSD-3-Clause | plugin |  |
 | `org.ow2.asm:asm-tree` | 9.9.1 | BSD-3-Clause | plugin |  |
 | `org.ow2.asm:asm-util` | 9.11 | BSD-3-Clause | plugin |  |
 | `org.postgresql:postgresql` | 42.7.14 | BSD-2-Clause | compile,runtime |  |
@@ -2232,36 +2231,36 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `org.xmlresolver:xmlresolver` | 5.3.3 | Apache-2.0 | plugin |  |
 | `org.xmlunit:xmlunit-core` | 2.11.0 | Apache-2.0 | test |  |
 | `org.yaml:snakeyaml` | 2.6 | Apache-2.0 | compile,test |  |
-| `software.amazon.awssdk:annotations` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:arns` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:auth` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:aws-core` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:aws-query-protocol` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:aws-xml-protocol` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:checksums` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:checksums-spi` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:crt-core` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:endpoints-spi` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:eventstream` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:http-auth` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:http-auth-aws` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:http-auth-aws-eventstream` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:http-auth-spi` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:http-client-spi` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:identity-spi` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:json-utils` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:metrics-spi` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:profiles` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:protocol-core` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:regions` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:retries` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:retries-spi` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:s3` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:sdk-core` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:third-party-jackson-core` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:url-connection-client` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:utils` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:utils-lite` | 2.57.10 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:annotations` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:arns` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:auth` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:aws-core` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:aws-query-protocol` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:aws-xml-protocol` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:checksums` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:checksums-spi` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:crt-core` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:endpoints-spi` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:eventstream` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:http-auth` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:http-auth-aws` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:http-auth-aws-eventstream` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:http-auth-spi` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:http-client-spi` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:identity-spi` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:json-utils` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:metrics-spi` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:profiles` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:protocol-core` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:regions` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:retries` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:retries-spi` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:s3` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:sdk-core` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:third-party-jackson-core` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:url-connection-client` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:utils` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:utils-lite` | 2.59.0 | Apache-2.0 | compile |  |
 | `tools.jackson.core:jackson-core` | 3.1.8 | Apache-2.0 | compile,test,plugin |  |
 | `tools.jackson.core:jackson-databind` | 3.1.8 | Apache-2.0 | compile,test,plugin |  |
 

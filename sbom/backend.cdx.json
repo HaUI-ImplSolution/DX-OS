@@ -1,7 +1,7 @@
 {
   "bomFormat" : "CycloneDX",
   "specVersion" : "1.6",
-  "serialNumber" : "urn:uuid:0503d2f8-94f6-3dbd-9523-cfe9f9b8462a",
+  "serialNumber" : "urn:uuid:8780a3ab-3c5e-3f5c-9a11-8932da2c6969",
   "version" : 1,
   "metadata" : {
     "lifecycles" : [
@@ -8211,44 +8211,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/s3@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/s3@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "s3",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The AWS Java SDK for Amazon S3 module holds the client classes that are used for communicating with Amazon Simple Storage Service",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "ac15677c674032a1af5ec567bd45acdb"
+          "content" : "6d51cddd45ba323a56068bc7924c55a8"
         },
         {
           "alg" : "SHA-1",
-          "content" : "a80e7a8d626f2f12f1e04d5897f33a9a6a9e16e5"
+          "content" : "ceaf59abc51b4e0f4b2e0b9e00350474b9130db1"
         },
         {
           "alg" : "SHA-256",
-          "content" : "6820974634d2eb28bbf58ed5f4739f4259cfef3a75e7b3f825c29262b968703b"
+          "content" : "360ce5399d97ebd1bd5ecf39f403fef90fb74a62f9e68d83f7b956a5510eb0f4"
         },
         {
           "alg" : "SHA-512",
-          "content" : "7860d1b4ac9467dab8b7e44d9d42983ef4f41b4a54f18f32336c4387200e938c3a6ca63c300b25c129c76cea2103bb8d5861947adbef19dea42cdebe77fc1c9b"
+          "content" : "fe5f1b33faa3d73be25867e8d40b287bf58383849346a2ba2b439614c2a76836dd33a41458874b9434c59aeab3bf03716cacd81ed688fb0ab1490210d757c863"
         },
         {
           "alg" : "SHA-384",
-          "content" : "60229154ec2c75573b8bf4d3c0818c150c8a8edb24a57c3e1498ddcc7638a2a0c6ec6a801c6c9d1f8eb37e4c349fcabf"
+          "content" : "9128f39b0b266f5aab33f5e473c2429310c406abb3421482131b781543ebc161efdc44f4ef700ce8f343e1e93c6ce815"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "c5cefb6e64fc44eafa3666a715d7ef00fe9ca21c4e36f204892c15399d40022a171b525a6e0c1f94a2562b95553957af"
+          "content" : "e507c173fee7756835764883b1ec47e79190db850fb126b3bdb8605bcdc1b0d766f9a080ae81e63fde2da6ffade763bb"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "a3dca373dc0aac50b13dc301acf5be362c02e98829538b81034eeda93262a117"
+          "content" : "84e24973dff8cd33b5f6256d495252e0649d56452162a3345290f2f940e7c6f7"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "a0616596a876a797705535afba07a50c2462426edddaf6ede61b02ec75c46e0fc68f98f8650990d88382377beb076483e8eaa44a5745d95e38d152d98de8b53f"
+          "content" : "bd1dc2edf5622f305518e12b2f2073929ee0fb795347778cc3e2a3966d0c4085274fb59c61b60602e31582e0f466f6bdfdc0b03f47d09e412b3a521819d81593"
         }
       ],
       "licenses" : [
@@ -8258,7 +8258,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/s3@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/s3@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -8272,44 +8272,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/aws-xml-protocol@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/aws-xml-protocol@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "aws-xml-protocol",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The AWS SDK for Java - module holds the classes for AWS Xml protocol",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "2242dcf323a88ba1629ba0b8568919ea"
+          "content" : "cf4f302f818d33f592ce2b2a1bf13a10"
         },
         {
           "alg" : "SHA-1",
-          "content" : "aaf1c0571bb6b1785e4375a64da96c09e1ce3247"
+          "content" : "33905267b91d4013be18d9ad33386bf9ac230c52"
         },
         {
           "alg" : "SHA-256",
-          "content" : "97031eb99a32da5cda2f9abcf0a8741989481b9a30a866736fbc222ec1d0dbec"
+          "content" : "698f68809d8993cf8c7e2f45df0a142dbe438272fbd4b27883331878fd727593"
         },
         {
           "alg" : "SHA-512",
-          "content" : "3f355d0b9dc574cb966853527075751d4e107f7a059359c19a3a405682b2dbe2072dd3e58867985836c5dd401c63e5ecee8e1ee16df278192a51d2993c884f10"
+          "content" : "3c9cbc279fd6d59cd9bf7bb0a2244afd5c4c71aaab104e868a94fd50deeda788ad704ce169a348b338180ba3889ee4a2d169b945adb89c2d1bb3d7dab24bccd1"
         },
         {
           "alg" : "SHA-384",
-          "content" : "30ac3560cbee75af4f00917997f2bc68d6a1b4271343effd3e45c7fd318c09521e91d5fde3da5276ca4e81794103785d"
+          "content" : "35a8763121b1471900ee1f8375c3935975afcd562eb03a17cb89eb3e0d61d3c79828eb917cf0f5dfe55dc9934e5bbe93"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "609036e093801d8e8a7e9d9493f35d6e05c2c358593f166fbec5adfd13e8e6cea3cd9e3f01388a8d3be7ea3201fc117b"
+          "content" : "da15c166ddde317e109ebeb443d86151a9395b2735af4733f6f805440822a5d2c93a8b6165a88f6487b8141033424d43"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "94dc882f37b1affac1642ae52eeff1bdce42d061f7b3f0f841c4daba1ba78a80"
+          "content" : "c6be485de5db46b89b263bf4a032b5101b98b9e577ac13cbee325f7e262e72f3"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "1664a568de3af1741c01010ddc63af4ac6e61d688f7b8f6236efa21aca1dbee854811db16a6c0f8b73d3269eac48f63d07728680fafcdbbefa2f76236aa7385f"
+          "content" : "19b6db11564aaf892b3a5889b9be92892b6a69a4c3a69f6b2f5f590b859fd21a31747713050b59fd3c4d98700c08c106569b56c080a48cf8943fed79d9a013fe"
         }
       ],
       "licenses" : [
@@ -8319,7 +8319,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/aws-xml-protocol@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/aws-xml-protocol@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -8333,44 +8333,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/aws-query-protocol@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/aws-query-protocol@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "aws-query-protocol",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The AWS SDK for Java - module holds the classes for AWS Query protocol",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "35cd0c1d5e6e9db6c326bc62269ecafb"
+          "content" : "f30017e788f54abc8a5bb0d4fcfdd4f4"
         },
         {
           "alg" : "SHA-1",
-          "content" : "155fa96cf3666cd49a9049e42c75a352bb341a81"
+          "content" : "1c07b2173095ba57ba9fd7e85c6ec7820ced8f53"
         },
         {
           "alg" : "SHA-256",
-          "content" : "ae31a9cc7f4b1cb9d2a17345b566ca0494fc4b8497a5d1810ba0fa46677a902d"
+          "content" : "5e93b7599f4b543eff3fe9ede9e2f4edea2b6c2a644c7ba4f090971de7136f83"
         },
         {
           "alg" : "SHA-512",
-          "content" : "cb21a235c4e2626ba6db19f2e61c64bcea72cdac30a60ddba20e9ee7cebb51aef53dcc7684e9377b22f8b01e880670472b94042189b727ddfe86ccb75b7382cf"
+          "content" : "bdde3387a2317c2748d8c4de091068366f4d4b10af007d28bd3708965e4032efa3e04cefd5d7a221d7ca6cb0f7b711c9bfdfa01b00e4607e1fb329a6a4bfd3bb"
         },
         {
           "alg" : "SHA-384",
-          "content" : "a46e4f0df74ef18f8fadc4447e1a395a923e96c41d05f1e3d6072fb5168a896de2056b6be86ae3343d0a13ee846a25cd"
+          "content" : "425f5cd65cba70230268e34c66a1c5493f8b499f818907bd8d674afd471b7066c2f9126f59c402200a5ad38c85a5ccc7"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "4a4f008e8cc81c1bf1261380e2fbc3137a83556a76f5504cad1c4c4e4b3952c88bb0f4d0d55cb1aa1c9e128e5f3558df"
+          "content" : "434e54d455704b0cd11afb007d4cd4f8119b922ede33d6ac309c4e097ecf7d06e3a0d7132eb6a59088859d0718f7df86"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "315e4a6752f12ecc487f1f3502190ded2a12488d8a561e16fe4c3ef47a93a8a3"
+          "content" : "8c2d8fb9253ca2fcb4d095f71d4ac9981063df757ddd1a54e66e7552ada53e39"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "bcb40662519215aab30f5e8f4074ce7d75cc29c0c661b2a0c51222f50366fb6bf87a174f29bcd89db9a2bf0b6a9bade9bff2f6e25b72a0b21e133c835f6e6beb"
+          "content" : "e593604f20f17907868ad9365aec397308731b2cc61156c2ba3fadc7608f09831ed0539ef955c795a51455e11576fdb210ab759fe3e0813068d685caa15af56a"
         }
       ],
       "licenses" : [
@@ -8380,7 +8380,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/aws-query-protocol@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/aws-query-protocol@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -8394,44 +8394,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/protocol-core@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/protocol-core@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "protocol-core",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The AWS SDK for Java - module holds the core protocol classes",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "6d25363297acf973a53da59faaf8ba16"
+          "content" : "8268ead47d558f21136f710c484eefdd"
         },
         {
           "alg" : "SHA-1",
-          "content" : "e6782480d7ec5122c45fba46301eb2e19f248dae"
+          "content" : "3a7fe33a21214065fd0731a935c039f6f1ad5505"
         },
         {
           "alg" : "SHA-256",
-          "content" : "26f3bdac4a19c76fc93e663b6f4c692fe257909d5eb44391d7bce85a095146f3"
+          "content" : "31e23eb34f47ca6804efc7f9ffe79372dc18a01c59a5ed6fb7171ce0deceb5ea"
         },
         {
           "alg" : "SHA-512",
-          "content" : "9f684b2b7e37acb87612537868ff16821a8f48269fc60b1ea0185e8440fa208bbb7c0299693eadd74a675c822fb54858342ab151a07f758fd664ea5197819701"
+          "content" : "47938338a17e7dec0637ac3eccc6ed8fb179b35ec31e4f7e9d9a2a0af179b6368a87ce79a67450efd7f2d09241cfbcfa284c06e5c3396d280aebba6ebe072bc6"
         },
         {
           "alg" : "SHA-384",
-          "content" : "ffb7843c8fe6c252f3b4234cf7c9c77ffb516bdb03a450a612c1c492dad71441dda26224a7eb6848ae23803036ba7f39"
+          "content" : "1c8176149f843c9e1eba716ce6bc83176a0f8202333c1eab1be8360069d6f61c2f309ae37ac7723d8f43c50d2a819f2e"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "ee1ae90ac478ad92423e2c04cdda25b4d6c921f3924282c24efe2048bff7ca6b0f954c5d360380b8a1b40f7f3755d87d"
+          "content" : "47e40ef202aa1cec0d97d3882ceedbba73585314821e32f837dae927aed3a9872cc152d498bfec11d6729452a02015a3"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "b9980d5ac87ea14e091f09e119cd04ccd992ab88b76b443658af8aad6a3dd51b"
+          "content" : "53ae54f4a7ad1913a008a1387cfa5f0ae03e049f34c243ac44d80a698478b5f4"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "bb67a739c9d705f1584d61b811786b9a08a0c6dc3ac70eb0fd94197d68ffb77029960acae275585b2a2fdefbcab564d56dd843e53c824b6171abb43bf28bc7a5"
+          "content" : "5dc7906014071dbbe27c8413d4acefc688b69c00168fab5a0a5cc81a6dd3af1045810e8250a831006c2e114d934b57d60d23b378aa9ca81eb073157809412428"
         }
       ],
       "licenses" : [
@@ -8441,7 +8441,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/protocol-core@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/protocol-core@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -8455,44 +8455,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/arns@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/arns@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "arns",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The AWS SDK for Java - Arns module holds the classes that are related to AWS ARN",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "dd78dac1379158f4f2f45289e0f8ced9"
+          "content" : "1962abf0073a441385dc1cef1274088d"
         },
         {
           "alg" : "SHA-1",
-          "content" : "4721d9941df6ffcfc67591f64f65b589819a91d5"
+          "content" : "a29aef08426a7df67abc421937cd59e69109d117"
         },
         {
           "alg" : "SHA-256",
-          "content" : "8a4fca63fe8d4e4cc695e912f20b87d965ca4d624d07fca25fb48e89356a275e"
+          "content" : "60071f978568f4ad04ab58af43c28a6e44da3322308d98b9289b26d653a83be9"
         },
         {
           "alg" : "SHA-512",
-          "content" : "82ea3dc874d1c0401df40e45ac6cfee66f9735ea607dbd4d1ecf34b7b5378a3166505949a291b60a54108de36cc9252dd6f8e21b6e912e77c236663849c876d2"
+          "content" : "689cb335fee3fd36e11762643ddeafaf3de0664eabb2bafc663c5a5fcc026bfa286df436f9aa66e031c5d662a39a48f4c13d77342c786b391032ad2ce445c723"
         },
         {
           "alg" : "SHA-384",
-          "content" : "21bede46e69a5fe5f002d120ebc3c9e6771400ba1ced81517f4b79fd4ffc439f3b72be239ef847957605a99a10b5eaf8"
+          "content" : "602e7da7cdac653f95f6121b988f352d8371c16c4320425dbd133c369c85ee1e894bfe57e794046d5134ef5ceb5c05a3"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "7d0195c2c647591b83faef5f9adfa0b3bb8ced561ee0fac0386f41102201c3945f4cb744bae140c630166ca561cb3f49"
+          "content" : "605b9c9deb9d35b8049e526451630e9ea603e62ed3e449924e51efe177732546447212b28616c763f6b40e9661a720ac"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "6b4296412720bc1561b0a40cb2840cdcff979653be8a953b9e5724964de2cec3"
+          "content" : "a81fca81f050ca8c17b42af89fea94b8bf6ba7df3875fd3b337e3c40093507bd"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "163f2ea7a0f0d30d92f48fa3de9a5aa335944a358471a7731026e8fbe12411347d63db884ee5fd8f92af945f54fbe7d2efb6bedebe63f5337664b92b43c265f9"
+          "content" : "e206aace7e9a3342cdb5433dab8c0094bfd3b2567780b223cf19c665fc4bce6e41d122e5d3ee3b057bfbd261ac0e0abb621198cd7dc87b09f1be00333c833d1b"
         }
       ],
       "licenses" : [
@@ -8502,7 +8502,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/arns@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/arns@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -8516,44 +8516,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/profiles@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/profiles@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "profiles",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "Profile module allows loading information from AWS configuration and credentials files.",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "b41f866f426f76a01cb4709a609368a9"
+          "content" : "32a382e49747ba003cfb19b9ae73e118"
         },
         {
           "alg" : "SHA-1",
-          "content" : "d6b062c36cb43566c3a72132130950a4b6af8de4"
+          "content" : "87960265be7e791ea5227ef32aabe7525e8e93d2"
         },
         {
           "alg" : "SHA-256",
-          "content" : "d83216ef2757652ccaa3aad2e5c063acd3a26dbd08ace1c1a21b40367b03077c"
+          "content" : "3f384fad7211c7745bf34e28a105178dfe1e02be603c6d640fe13b613184cd5a"
         },
         {
           "alg" : "SHA-512",
-          "content" : "84ba1ab52ce3299f2a565764d3804dfe5b9fd451b64c5fd8040468825ee2ca48732916f19686bd7b9da926ef17dc38dfe05d03c49f990626ff31eec04f7e102f"
+          "content" : "14fa53787d5b62ffb08e73f696aadd3c8cbdf565dd47603d0b32b2bc7e0709fe1feee0c7495669092c3a077aa8ea1665c0171353b14585f2ac2c5b28d1c35bcd"
         },
         {
           "alg" : "SHA-384",
-          "content" : "393c8b7f210ccb084c4d643c0fbc36d94df055ea801fd927e158d99452ac32e4db5cab5851caffc17f12364b27e91fc0"
+          "content" : "c3d63fa6bedc2ba05cff8b7540a066484887cad33fc894f4e5b8238a9e3724d2a815b32f98508cc74e52f3e587169b02"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "e823722afa07da41d566e9d37db669fbedc1dd45220b640396553f72b6903ef97074f8ee1c2e47348f6af1898d21465c"
+          "content" : "862b624a01897beeb6a5777d4e82b6a5b14b021abaadb52bdf03f9b65f6b75327e2c4484809b103a64099251f8fe3398"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "25cd51d406ba4aefb7114c33ae423f0eef6eb88fea3420ae6a3bf5858e1f198d"
+          "content" : "441f015c157c114848e9e77858b92dce6a810a311dda32a30fc231efd32a0a08"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "d12c31acba795db01e72bbae60a977a4eeff67f70fbe07ee9802c900dde4bfb4db157da37c897d983522b9ae1f080b3000e992951afe3748f0981b2bd62cb775"
+          "content" : "d0cf7929bd6b9f78c4412c495bd6567ffe8d295e50c7e3899ea221ad0b98c2bd6beb0400499d5e2b89f8e9b9222d682f4465fd3de77e287766af14d6587fb62f"
         }
       ],
       "licenses" : [
@@ -8563,7 +8563,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/profiles@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/profiles@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -8577,44 +8577,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/crt-core@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/crt-core@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "crt-core",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The AWS SDK for Java - AWS CRT Core holds common types that are built on the AWS Common Runtime",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "f4bf48eb3c9498841c4fc05f53e8c7e2"
+          "content" : "cd91926e5255178366894bba964569e7"
         },
         {
           "alg" : "SHA-1",
-          "content" : "faefbc4c94b8c936de505c3056da68cd0d608fbf"
+          "content" : "c4dbbed353c6c4f5611e3bd2347d445d0b7133ed"
         },
         {
           "alg" : "SHA-256",
-          "content" : "9e763c8ca1899469f7198d04e10f817447ca2ad16c678e223761b759adc38916"
+          "content" : "4766ab149b1c2e162d7c184d5a5d4becd87c93011cb97c86682e4e6885b26943"
         },
         {
           "alg" : "SHA-512",
-          "content" : "495085f6423b4c43aeefbaf78f1f0f090257b5fa328a086fcf089de8ba1e663bb86f82bae3ae8c45d24d75c1fbb97f170d0921db1d56cf4407ea8b4e94f94d93"
+          "content" : "b00afeb6dcb76ae6298d28556f111833a3b8f8adde2f9a1e30c20474f2d7e78e43d763fb9a9c5dc668f0e2e5e6b7d0c92df460a1f413dcf2f22bfde79eaa8077"
         },
         {
           "alg" : "SHA-384",
-          "content" : "c7eec970fe6ff033bfb54b07f4931c0c72e6083d0542282302cffacd97b4fa48a96622890c87d5a9fa37918b64f002f8"
+          "content" : "645c2ddf81fc47f1c332cfc94cb7d55e6ba98982588488b5c3b48cf28e82124b0534eabae9870594c2720514b1a82bfa"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "71843630c22a4ba3ddb22004df264c198fc968e272d951fbe03e358300eea6d908640d9c648630dc1a6be2aeda0a10b9"
+          "content" : "0ab649691049b0ee053555c5181213ebef6a3b8ff6409810e26c08393ee760eb4f2d58a8cbf72237d6f63620d2aed443"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "65e7ced204cc2926cda79040bb4d561e4d8b4fd64ce00941489ce8aa0ecc0b0d"
+          "content" : "54a5174316ec59dc2017b3b0a652e46b54ef8c03bc8da97af4a3ab87463e797f"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "5fea4d610d1cafa0033d92d99a8e963f39198d2757ba9ce4aafa8e38cf0be3d9a98f084c491afa0073167312decbfc825abda7d1730c8b8d3433e8fa9deee695"
+          "content" : "e635cdb63b6fc6a3e852311a1b4c78f1345cc91113234df583dba1f8d42a238cce259d85c5e387e5117a996fdb0155350fb9296f0222b74b87d60cca4b325048"
         }
       ],
       "licenses" : [
@@ -8624,7 +8624,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/crt-core@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/crt-core@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -8638,44 +8638,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/http-auth@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/http-auth@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "http-auth",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The AWS SDK for Java - HTTP Auth module contains interfaces and implementations for generic HTTP authentication",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "cc3774ffe589ae2f60d3316c18423b3f"
+          "content" : "afca14c87944c625f502cf0129b59a87"
         },
         {
           "alg" : "SHA-1",
-          "content" : "b255329b91a50774a3c733628e2450f64ee906b7"
+          "content" : "c32eb4143c941a106a800bc22b5455e4a41301b3"
         },
         {
           "alg" : "SHA-256",
-          "content" : "aa3243de68e1f719543921e5b9d912ef2b493d05d3361cef7467c47844c0b07f"
+          "content" : "c40d0a7bd588f7d3628751f382863e54c757e4a2ee0d6efa7a023fd9c24f0c91"
         },
         {
           "alg" : "SHA-512",
-          "content" : "d86e25e742e20ce09697f3de017a9a5dac151c8a521ea21cff52fe8324906cc5f431ffd9f2d4536a838a641eab22f1d3c8ce16e7a27d4a5eaef5e4ce19f21db2"
+          "content" : "cbeead3a2fb0fec7103103bcd91750f7469ec80d20039eff3f0fed4948715db36770b9f7517a25f0b454384e0f7ae65ec2106b1d4ca5cf29e9caae6b3ee00528"
         },
         {
           "alg" : "SHA-384",
-          "content" : "602a8ce55fcf1478297a83c9339700f9f2b6b45c5ce39bb98f09d584e5cd0fc579f11e7023833d6886691bfd49e9c43d"
+          "content" : "71ae3bf41873d73197813376341c893ea33e810c26a8e9b864c5f3d8259a4984f178888228900b2520676d08dcd4dd22"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "fad2a59702a0e4bbcb1f011fac165e816a9a4516757793bb361c5630a50e89b0d62e7b3fc8e198b053962183bd7e296e"
+          "content" : "9413edefeee6d487b621a7a818679aaac9fc49acfa48b33205bdc29143ffbbe8b6cfb3a8ee79866b24cedc483e708a57"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "e42c535324c28495e7ba620b1a09afc87b15650f2c25003eb2fef792af4d035a"
+          "content" : "87915b50b3afd1f1b1e015cf6780c3e5f59795ec9e1ba38f37698da6dcd664fe"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "3d2b8ac4fd80405882cfbb0b5b3f5fb0a199764a8c8d4f7982f190145f9a3d2fbd7aa70d2af0b3edab0aa040645b308405a148dade51f1dc7e6842c50dbcf45a"
+          "content" : "f379b3df6ddbfdce6c34b39b0f8c4949a3c4e5d5c42c9e13ce27aced9c08e3859074c2481694d83ced35a5042a998d8bf12bc0425b86c139b3cba32aa6b0a409"
         }
       ],
       "licenses" : [
@@ -8685,7 +8685,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/http-auth@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/http-auth@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -8699,44 +8699,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/identity-spi@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/identity-spi@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "identity-spi",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The AWS SDK for Java - Identity SPI module contains the Identity interfaces that are used by other modules in the library.",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "69f751f89599e52db6f85e51063486ad"
+          "content" : "df83255fc54147e31953870873c94618"
         },
         {
           "alg" : "SHA-1",
-          "content" : "779234d4d64847c583256452d3d461e9fd10e510"
+          "content" : "41e70cd59cbbb4b164bb7f385eca1b2c14a6f5e5"
         },
         {
           "alg" : "SHA-256",
-          "content" : "d3c7991b31c6a93f56d4cfe8e2443bca26a815ea3eb07235546374d77d238ed4"
+          "content" : "45116b993b6059db58d2aac77a95e3ceece9095e817026ed6115dabe06255c06"
         },
         {
           "alg" : "SHA-512",
-          "content" : "d9cac70bf79de0f71bc5f5caad757d5bcdae9b4edd29ba46c0a6dfcb09459051f6c4a4dda754d7b36b3c60cfc81bed36392a763bd7feb041b0f37492a03267c5"
+          "content" : "3780d8764969dd79014153429c550008140e3214d430818a27935b2550d3eba4e1555053850ea4d6d94242fdc02280008ad6848570d2442293f230d5ff3bee7f"
         },
         {
           "alg" : "SHA-384",
-          "content" : "7b3faf3f3369279f19ed165ba64c7868d9291c1117e8ac9d474a620351a65f29fa9385e015eaf360166437149d982d26"
+          "content" : "582eae90620218183c73294ff6309e0099b7666569eb309740666247b2f4500a49c127ae6d55895d993469166e7be64c"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "b2ea4ebd24b2f7de50fc6a477a2eb12e86d7e00e26bc43b9ee9d45c7bfbe9e9dab2644b0b1acb25ded3d9d1ec7ba3029"
+          "content" : "605960060500e3e081c0a0628e78b5819033c4a8941636f1492457da036cacea06385a04c72572ccad488a79cda0dde8"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "60bad7480dee6649c1e0d77a38850c496cf02e136c1d287867dc53cac8b1dd79"
+          "content" : "bcb7c632cb03337d3cb1c000e8717d7a8c19af55bd2c9f521e5d70a664f93114"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "ab35507c2e9615d44427c4de8e0cc574ca74137eb6315a39229be6e813013127bd3c5ee13f1d1eac2d65244c5a655589477fb872d79c4996c82dde85f2650242"
+          "content" : "8c3dfe25f529f7f13d1ce9c15977319ecd3171772f5b633349256d24e1a1af66b9f6cf66df8de95b70e450f9c877041214735c987c242026a355ab0db77796e0"
         }
       ],
       "licenses" : [
@@ -8746,7 +8746,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/identity-spi@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/identity-spi@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -8760,44 +8760,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/http-auth-spi@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/http-auth-spi@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "http-auth-spi",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The AWS SDK for Java - HTTP Auth SPI module contains the interfaces for authentication that are used by other modules in the library.",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "3e4f8097d8a6deae0fd59f8cf6837737"
+          "content" : "81075325ee6e1b2fd36ef037b48aa3be"
         },
         {
           "alg" : "SHA-1",
-          "content" : "0319516ff7d4b6aaf234fcf8c7291c9a8a9e110c"
+          "content" : "95528bf8f862a0452cb01041ffbd5eab8ca827a6"
         },
         {
           "alg" : "SHA-256",
-          "content" : "aa9eaf665f4c323ff37acf4f9db638d1b19da508859550c2d5c320b03ab54cbf"
+          "content" : "dd199ccc6df66d01fa0e9eff8b3bd9c1d7891c8530af3d0fc99ef475b359da00"
         },
         {
           "alg" : "SHA-512",
-          "content" : "ce8bfd6157bd3803d66e8c397bbff84cbd8a94b0eadea2f3d62201e81bb8f12be97ed0efc1236f6949fc0ffbe0b6b036cde033a27239eb00081e2580861a885a"
+          "content" : "ac9462ec9340a091c4c1151aa5b6396716f4bb480b95146653db74a3a6f9135ccd3099c166f69c3308d4cb65afe83b6ab6662b887b84b447cb8c1aafa47ef952"
         },
         {
           "alg" : "SHA-384",
-          "content" : "0b219a28523f494c95a53a71f96d2f6c9eb977e56cac8979ed45addfa26374f3906fffc18e166b661c24f43c498a30a1"
+          "content" : "138513e51b70ea08b9435cbf29939639c4d1faa4bd26547ff0015f8d87a143618611306f7a814790977ab01048d770d0"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "f522e71a529c9e7d47ea822e6ab8cf23243a32b4aaccf05855b8f96c778b3d62237e2ec90e992e464129075812a3232e"
+          "content" : "c387309e1539b28884bff662b3840e691c6829a06631c6cd467d51735d926660c815360e844a3ba9ed5b43a2ca4aa17f"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "db4b1a0edd84d2741435fb5c59dd7628f94bc3f230e3c953db7cb4293fe9d224"
+          "content" : "cc2bb39ce5646a847c8a5ebb67936397f70b13afecd3441c48d00c6ae5d69cb2"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "9aa53a871a5432af708c59fe0f725420d17fc2755d1f3ad9a3e34d43ab893c46dff8f186e10e6b91c80095811767a8e4a9ad55b6200ebe2b77e740d2bbe31187"
+          "content" : "ff5cd14128f71ad4e03211926326e9ce321a1e6b04607cd177270894f2e6933a1c317dda986ee3daf55766a47c785aefb1de458e047280048dd96681a2ef3bcd"
         }
       ],
       "licenses" : [
@@ -8807,7 +8807,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/http-auth-spi@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/http-auth-spi@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -8879,44 +8879,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/http-auth-aws@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/http-auth-aws@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "http-auth-aws",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The AWS SDK for Java - HTTP Auth AWS module contains interfaces and implementations for HTTP authentication specific to AWS.",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "12bfb613d7b7aae4ed73fb10e6710e8f"
+          "content" : "a59d6dd8fed4597387583ea2ff447b2b"
         },
         {
           "alg" : "SHA-1",
-          "content" : "89c6a54da0df31acf306285f6127285dfedafc27"
+          "content" : "3c4afda8fa2e0e25f1d2ed977ab15b2fa9c094fa"
         },
         {
           "alg" : "SHA-256",
-          "content" : "da9d2079a7e9b6d29066c3562a123982ad4a78a8a2750604e5b79fe326d54a8c"
+          "content" : "905b447f0ad80c1c1ce2ee218bc1a76203b7f9cd1d488be7fb7cf3ff32656193"
         },
         {
           "alg" : "SHA-512",
-          "content" : "4485d7d0294a4e327d1dc580bff092511e830a431e6894fd2ee27e64576ba4e1f0088f0603387ae1f2cb7e5d589fd7aace186cde37c08e396fb938b744460aa8"
+          "content" : "32a788bef8c21a1dc8f99e3704ed52259f67202409ccf3202079816aff4323053ebe29e73f797e8b406bea27f20be515538b582c24f859c82c1ec6a67e457ebe"
         },
         {
           "alg" : "SHA-384",
-          "content" : "dd73aa3060257aea1bf7159ab4b75d408333b06dfae8c29c316035f806a32f1a025ad56f70f452de5d5f4871c802b85e"
+          "content" : "7f75a0f63454dd6a7ed48020cc0bfa02e7da3b8619187257f870fbac834e42307d4676d9c5b8b2ed42a92dcde42736db"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "a5739ec177e554fbd4c8fc298e7e93c7d3362c4e76c0d4b885a4bf561948f3f3f40fc5bde1fb481910f3986e9b0e6b7a"
+          "content" : "ea9d11f31a331c85af3bddf0c95aca32ab3677b216ec722b9246e742597a1fe9afbad98c9563da68ccdc19713ce64e20"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "25d563b82dfb540ed2a5ed5c5240e7845d721051567818cd6b557aedca03abd1"
+          "content" : "a5a5e3860846ad326c7b7ad4c3ff9f1ddd0b021c9933ad7f0a9b9f21342f557b"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "81683f80b839ddd5ac8c7edb20b460a76dee412f25dd87198e9a7ae0587effbc909db97730bb2f70a94892f5be7ec260b844e0131d0e63c5cb533b22d4e18534"
+          "content" : "f225f3fe51d8040860c472bb7ba5a7006fc829f800df6ea2ea2d29a8ecccd2fb07d05b40ca92dd66e24d7a1e87bec6c839c923500830f4e94643032f6afb65db"
         }
       ],
       "licenses" : [
@@ -8926,7 +8926,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/http-auth-aws@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/http-auth-aws@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -8940,44 +8940,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/checksums@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/checksums@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "checksums",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The AWS SDK for Java - Checksums module contains checksums and related items that are used by other modules in the library.",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "97dc3579598b97bf7ce654e397d9468b"
+          "content" : "33ca95444d47f6ca6bc57eb48081beda"
         },
         {
           "alg" : "SHA-1",
-          "content" : "ae5230eac78dcf240843d3cf84033f38062626d6"
+          "content" : "c4e1c67904cffe4ee11c548bf920c55ce01e7872"
         },
         {
           "alg" : "SHA-256",
-          "content" : "8322bc694a72da4192413ca600edcd4d75fc777cedd33cd0e6f00fdd37127f77"
+          "content" : "9c7d517f12e241e6870c17dad7845c5575a067730c88134ad96dfa3d72e6caf6"
         },
         {
           "alg" : "SHA-512",
-          "content" : "dc7eafeba21d3049b1ef72e3b98c0515f827fa0709079765151f0e0a491b5829c0cb44962d165ca354a3256ea8d4ae6f89ac914b843b47069e947bdeeedc899c"
+          "content" : "ee9f80994df09c98e736796d9fa930665cedfafb63d67b40b37a7dc42d6b3d58cf81709be7f4042716963ad950421547e27adeab6e1bd956a13ff6f9878f0e52"
         },
         {
           "alg" : "SHA-384",
-          "content" : "f2f89b8e5cefe64ffb8f64b1652859f651be32d4f778b48418cc76a13453f565265ca9c8146486deb878f971a5471ac5"
+          "content" : "2a256fcf441611bda18a7d8492d480147a240eb1535cc8a05aa2103baa40b27c9f39a81a3643b2b6b3666cf8368efdbd"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "b6b0ce0bc9e22e2264b014f7c121585a37b4cb5e891d3b5c99073e917a28508ccb80e68961fde457df9b1a48daabf790"
+          "content" : "497bf12c38a1daa4dff239a5392f9880635cd3d94bbd87f5bdf5137fe50fd78842f211a558a71a7e9c6dd112cd6f877a"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "77eb1d39bdd0bb868bf4ab6c6ea0238177a9e33107705731232350635787d14b"
+          "content" : "5fa858405c94d501d083ee21e258ee6533139e1cd2d2d0133016dd9dc49a051d"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "adaa4b17993ba6dad69838f57dfebdf6de6b60e6df3a614cce2253d36e3093ed3a961d2e26538e1d566a487163b39cedb9b38418aed255b3c08c9c634bae6fa9"
+          "content" : "d7166263bdf9cec90422cbd26ad48cbf9c3cef6de2d65cab0cd261ebd9998c0d79f4551bc3285d224ee37cd02291fe124e42aa42c7b59cfe03e8e1271ed77e0b"
         }
       ],
       "licenses" : [
@@ -8987,7 +8987,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/checksums@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/checksums@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -9001,44 +9001,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/checksums-spi@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/checksums-spi@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "checksums-spi",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The AWS SDK for Java - Checksums SPI module contains checksum interfaces that are used by other modules in the library.",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "af77ef4559f4f9b5856a3c2c8dc87631"
+          "content" : "57afb4a3408956023dcd3677eda1c7a0"
         },
         {
           "alg" : "SHA-1",
-          "content" : "006e2cbffe578aaf7fb8c4f7e190d537b5fc4885"
+          "content" : "120e14721e298a585e8afc4f242353ddf9716436"
         },
         {
           "alg" : "SHA-256",
-          "content" : "2d0afc39be6729890dcde13cb02c3176e45d887f566429b8688442a940a88029"
+          "content" : "6a03ded313d55b12e8bfc348319b6356eef059c92093aab336588a81baa4b3e9"
         },
         {
           "alg" : "SHA-512",
-          "content" : "b102c841c7ab1ad04ceb927efdfb901548d64e6197657cd3254e40b8b6e356db77cdf9b20207b00d22f98666e975b995c8fc85598ffd60f01539a3e8bd4eb771"
+          "content" : "9280c36cb90fb0e67c6d490a5aa108ee834bc7ebd2afb0cf98874b08d79b32fb60baef1ab81bab67b4177df167bbf76bc1b653c8d6a5c69b1f78ac68cfd9a6b3"
         },
         {
           "alg" : "SHA-384",
-          "content" : "baeedbc50fffc6858f6458e178a5af8ee4dc89f03ac862b8a0d9af6b69b4d9216d2a2a2f4ad6fb7b130f1578769eb1d7"
+          "content" : "ba82222e9deb0448c44b8e7f465fd71e855f279ce3bb5cc63528b8e2e625220c78794a809890e0f044ad4fedc2313adf"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "04180babc99915735fa368641b494a52771c2569d372f5a297ba62b7188bb42a898930579982f65c5b1bcab4fc89adc5"
+          "content" : "9663f81efa3618da6ce6a5ddab330b9205b80f9f01610bd22a95d8a3afa5afa6fe537fce04ae6d0cc16c4894b14531d1"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "308a0384064144dc48c07ac4ee683f9f9817d9615be4dd3b53737b488bfda4df"
+          "content" : "25780c8418a62ce8ecd1bab6bd53be71e4594bd00415028af3758ee1b8ef7ab8"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "8c64b7fb906140eb62eb9fc66bd3e053d99b05d9bbf69204a453bcb47c294f7cd98505e7fa21ae76e02b03a06b2527f28d57a2b3701ed8f8e0208d5d739461d4"
+          "content" : "6b95e2ed309b5d49c8718551f98561c4dea078802481b4ce4f2a49c87615cb1ab10cf95bf8f877db10bdbb25f203ccb958d78395e66e0c8cada6e12af869968e"
         }
       ],
       "licenses" : [
@@ -9048,7 +9048,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/checksums-spi@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/checksums-spi@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -9062,44 +9062,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/retries-spi@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/retries-spi@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "retries-spi",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The AWS SDK for Java - Core is an umbrella module that contains child modules which are considered as core of the library.",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "5f89be1b7a3aea9f5305d417c655b717"
+          "content" : "5941eb516627a69f033f0882a4a15074"
         },
         {
           "alg" : "SHA-1",
-          "content" : "94c361049c558da7ac2aeef5dbf21c097781033a"
+          "content" : "3e3719f43ff53fc57a7f9e36fabdd649735ce891"
         },
         {
           "alg" : "SHA-256",
-          "content" : "d7202e2a74294bc5efee82464c40b3f2ab7d4a458ee8351e66da05fb895d1128"
+          "content" : "1d3886f0e0e7e62962c8edfdfecb0aaac32ca69ead18d5f31e2ff8578799a135"
         },
         {
           "alg" : "SHA-512",
-          "content" : "9b6e1ad94ce2db31014a4daeb1574abb77e28b7fb91431bf163d2b4df0d0167b2aa4cd0a6bcb43f2a2aba8b968af6ee1850c4be4e5976d169b41445388cf01a9"
+          "content" : "82f89bf8fbc5eceb3602d1acd5cdc28fe065578c36ee8cd0b53f19bab29212efbc2db1d531198d2df7f4cb5430ff4af6bf5b9aa143a94387cf68fedb06c3a442"
         },
         {
           "alg" : "SHA-384",
-          "content" : "5e74b83e3607256c41ffceeab7cc463bc8bb0b9bcc9f797d0bc042d5bb2a2a0de92f71494b7f2b699c1c0e1edba5e77e"
+          "content" : "e8971a1a832098dc3f4f952ef9a974742a906534da2748eea89f06b17be3e814384e9101f0d1d683edb799e039dc146c"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "fc4ea21bf40320179df5603f283011ae06e37050e34e60e2efe1590054c5182694cad2c7c7b423a0fa2e5f7b95ffacae"
+          "content" : "be7940ef832a60f7e48c28de3b38817a7baeabb28917d486c9a0ff8fc1f4fa9998f2baa1c8710dacd4c7eb125a891a13"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "7445430792cda8707355ba6f62d742103a7f8034e32dae7c3c4735df92f23558"
+          "content" : "6ccc42112ea7023fc243bfeda8ab97aeb1758416edb444e8469eafb3c3055ea8"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "4707ad69b248fe7f3abe60c837797bd29356d93605f5b2e1e5fdc826fb2e467ffe2b3c49fc073b4dce101578643a583dc1df9c7d67ad21642fb75ea9ed73183c"
+          "content" : "0c4a0056e3cb4a304e9be2e717f6333ecfef5d3ed0a19e4a16253978782fa75125ceb1e6ee209514b469d79d97ce76a4dfe802b08d33ff5fa87bc53bed31dbe1"
         }
       ],
       "licenses" : [
@@ -9109,7 +9109,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/retries-spi@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/retries-spi@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -9123,44 +9123,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/sdk-core@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/sdk-core@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "sdk-core",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The AWS SDK for Java - SDK Core runtime module holds the classes that are used by the individual service clients to interact with Amazon Web Services. Users need to depend on aws-java-sdk artifact for accessing individual client classes.",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "a2edb5ab856ecbae3f25f3d6a826668f"
+          "content" : "153c58e63681e87a33fb532125053b8b"
         },
         {
           "alg" : "SHA-1",
-          "content" : "2849f60df79f39d352712abb40d17fd0bb7462e4"
+          "content" : "233a71dadefd60d0af0e0c50efd509695d56d174"
         },
         {
           "alg" : "SHA-256",
-          "content" : "afe9123ff1611687fc008a1667477a4236916bfa92e44e7d078ddf2a3560f05f"
+          "content" : "97c49fe5e4d2315d499a410d3457609618ac10ec8d13a6a5feabcf3ed57088f6"
         },
         {
           "alg" : "SHA-512",
-          "content" : "bc9e3a00bb4b65eeb9974fb0e291416133b8abff44859b99c026a5cdc805edf35b8455feb26de623adf4f1062242d4930e9980177e9d8a1be6b10e7b802aa88b"
+          "content" : "145a16424e66c4b4cdeb72f2e83c6b73446cbb90baa25119e7c607fa1c0bfb36762b66a69b7e0c0a9a06b3b3e9d39f82b914687d638270874cb7a51af7e2bb60"
         },
         {
           "alg" : "SHA-384",
-          "content" : "885d0b8e56a678a37459521f3cf5cc08d91fdadda07fdc77caf850531cb4c09715832b9304d5ea433d1c71114f936223"
+          "content" : "dadb42689b58c6004af4d53ed35fa42ef2fdbe22f2ffec1363a74b53a08687405be58aa00a367f3ec9795486f09f78d0"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "19429d7abf44befd9bba8d8a7d46d2212b1c193ac496ff4afc925f157f159ee8ba325a5d5d11b3202183519744e541ee"
+          "content" : "0aeab84bb11afae393e40f69e621ce124d2941ab7c4916e3b15f7f3ab94c2f9056e5c039ace482501cc998bdd6e8de49"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "deb2a843ea6c36652463a11c0eba72bdec7c09bf342eae8b97f6f3ce0e2ff6cc"
+          "content" : "ff7a752057b9f443bc4d2ae26b4f8469326732d40aa60fa69786b5a1f22898d6"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "616e20bf8198682bd45b78217cb083ede481103f8e05706d3a34aaa561ed436cf14c61c8d80b18d1afb9f2208808b0bf8076dccff2268524d9d2298c88b876e3"
+          "content" : "2f0f68f153cd16561d53202c4b78fb1e48e2a3010194195278980c14d237f0c21fc992c5b0193758bcdde736d1916a332e1467099cbc69024ca68b68f5cef782"
         }
       ],
       "licenses" : [
@@ -9170,7 +9170,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/sdk-core@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/sdk-core@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -9184,44 +9184,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/retries@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/retries@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "retries",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The AWS SDK for Java - Core is an umbrella module that contains child modules which are considered as core of the library.",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "1e623773a260abd848e66632db72e6ba"
+          "content" : "33570e1571a08a9b7c5f8e1c09fae3b1"
         },
         {
           "alg" : "SHA-1",
-          "content" : "e6d3324a92ff017a7265a3a267ba9ff486384da8"
+          "content" : "934a590b3bec2c5b22d407939f60763bad95a3f3"
         },
         {
           "alg" : "SHA-256",
-          "content" : "5841419a7a8bc032f1d7c32cd4cad59aaa1bf0aa3baa68226026315b860d614d"
+          "content" : "d008c69fedbde052618851754ab2b50886e91dfa3480692d82b5443faa48edd8"
         },
         {
           "alg" : "SHA-512",
-          "content" : "84da57848adc875271eeac4210bf27220a59a123f52f340d23d40f23cc53a17f3168e1769c310d42638d554605d9314c22bc9ce49ff98da4c1f1e751cb1a8e6f"
+          "content" : "050a0585a932bb83c299267a6f36ff1dd88bfdbd26d4e497f49b5f5af2851f3220ba50120c208d761cf9a4e56f2def607a426fdf5df82fa3351e2c70099456ea"
         },
         {
           "alg" : "SHA-384",
-          "content" : "880fc1dc66943c01dd35f75239a14af3681a2c88a0d589bd5badf2723d3bbdb6e07cda889542fc58f9fa52414117c987"
+          "content" : "ad179ca3cf842b508fdea1595742d8b3cb00686b819f4de97e6b86064e4193c55cc0a23f5632c106fbc6ec2dd0eb8fc4"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "9d5e9ade3e2c33936784257fdcded426d6b4867465ea1070dd72572328169c382deb0a5e19363026af1b3de144507add"
+          "content" : "a6b086a48690a3c15095eb3c7e8c2b86cf890be6af3be3fd2ebec2880d5041ed011a0ba83a7e16b013633cb7668d8fbd"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "ee9b53f34151799c25e24fdc180962b2ed61040ac8a6f06268d8dedca8030dc2"
+          "content" : "74366368e88ad83424f7b36e7e8bd2fce2fd1aeb9ff25d3fa97a20e4971ff37f"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "7222a0590deb40b6e786d52fdb7ad96918606bd10d332904ec48d07564f8e6d18b38f067a7952f028d71ed9e826879e811b625360fa6fb545632627d4fda53f3"
+          "content" : "9a5377be617594136922c195008d16b61f0119a6f53044f177455429473d7a1d1bf7a2d4e3fc1b4aa87c8bc476af18f6070b3445c89f69794229b66fe250d5d7"
         }
       ],
       "licenses" : [
@@ -9231,7 +9231,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/retries@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/retries@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -9245,44 +9245,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/auth@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/auth@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "auth",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The AWS SDK for Java - Auth module holds the classes that are used for authentication with services",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "68f2525b10932b219f5c5dc6042b655e"
+          "content" : "142839d64f41a80a8e557181ac168cb8"
         },
         {
           "alg" : "SHA-1",
-          "content" : "9167da0a692bff3fd2e3980dfe85eddbd3083610"
+          "content" : "b69e7422da8609fa1905e3a1f2a2aecd0218307a"
         },
         {
           "alg" : "SHA-256",
-          "content" : "0e7a7e93b59a331afe96598129c57d0c08a2b00fdd5d5352264f10abc8dc4ff2"
+          "content" : "844cab0ec86f0bfcdfd22f217176a30bda373e98d646c5a601e332d393ebcfca"
         },
         {
           "alg" : "SHA-512",
-          "content" : "15f7eec316469dc03a390430235abb38dff64f516745b772961be25f7812a020bf297682eb3112d49183b14f860979ca0670df95369e8d77c5dff62bd3f8f6e7"
+          "content" : "1a2adab87e78629e9ef43bf761c3bfa1954b49627215ba050e0ea41e400db6980f80e0e41bae2e0591a6acbd56c9849406b7c878f45d831a05e29b26f8044a4a"
         },
         {
           "alg" : "SHA-384",
-          "content" : "7f244b4fd1cac4d3a6d07ddb2ac70040833e2500fb4659f751d2ab521d6c43b831f5688ca503beaafd532b3e6efd1a4f"
+          "content" : "c591e838bad0e6ab8e4d4fdd0c478013606218f47524a5e7357e46aedf188b29c4f38e678b4906751582a0e4d518822c"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "1b98ef7c9c73c99105ca5e4c4b1e592e378c2f37b032ab2ac9b5877308da65dc145cf4c5b4a91c8daf0ee9fc6379dec9"
+          "content" : "32c5178cb0057430d442616aab42e890c134ce5c358af6324aa244cf2f5d9a61afc732fdd437971d8fb26377b2bba1cd"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "d97d9edc3f0b1f645a6f10d22a61b83f101f7c05b932eb49c6fdc05a57e0aa2c"
+          "content" : "ddb951d683cb8055b61fef40987368be994b573db3b0c6955be331ee79b5d39d"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "f04a98b2395150a82dc770f1e2403845623a2fdba134436c52e141bdbe136e65ecb919706769f96e2cee9b8a7deaae48de2446e5faaf81b16936a4c1d33defac"
+          "content" : "d28ffd821570a8bd486d6b20a2261a95f37d5bb21df907271081fde1a2f49580308cca553f5c35937b97f62824f321c767353ae19cff83255317d9ec66c00b55"
         }
       ],
       "licenses" : [
@@ -9292,7 +9292,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/auth@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/auth@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -9306,44 +9306,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/http-auth-aws-eventstream@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/http-auth-aws-eventstream@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "http-auth-aws-eventstream",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The AWS SDK for Java - HTTP Auth AWS Event Stream module contains interfaces and implementations for AWS specific authentication of event streams in HTTP services.",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "8236e705ecf5457aa5eef011c2aaaad3"
+          "content" : "9252c77a3e659ed17b8a8839a56cab26"
         },
         {
           "alg" : "SHA-1",
-          "content" : "fa59219e6246ec000c45a3ce1b1ba1214be39ee0"
+          "content" : "acf7913af3252821f63475142edfef0a03674b3d"
         },
         {
           "alg" : "SHA-256",
-          "content" : "23b48e4ec64dc62238a716311d7f61d0a423f33661be08763d70566439a93f43"
+          "content" : "690e055205653b5ddd824ec281c696755f83894a6eeeed9f803f2f301ae8aff8"
         },
         {
           "alg" : "SHA-512",
-          "content" : "2ca594d8700b975acc190aa74f4ace2b59190f595cec68ea879518026ac6940f6d084d877d44eb0e70a04e7ca795c4b130860a3d640e2ad64408000f72080396"
+          "content" : "ad5617ff154b0f429ed360c41c0ff411e65f1bca0ec94e179b80b75c1ec15442e10588b43835103b7185f42b8400916dff3380ad072b28ca2b9cd37d65d3d707"
         },
         {
           "alg" : "SHA-384",
-          "content" : "4a3fd5565367246b0aa6c0e8a2ab1393111b434bac5b34762241e328d35a0982948d773562b4fff52bdde9d1f2cc2de0"
+          "content" : "7ee96539bf5339d60ba85bb353a131453ddf61f677193f6d610b63b4fa735006e64633395c6f722a9a5fedc2f3a99810"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "2f6e322e430021ae209b8b0e88ffffca81cb945b62526cec2a324ec01ea491aa32a131e5b037fd3e885fc759c4ecf315"
+          "content" : "80d806c105920fd0ac2a95b9d74952b0b1cb81771df5de13faa882e8b1b1ccc5523d6250329fe12b2fdd043dbfb8fedf"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "0afac6a5a2cca112624446150a113edb7ab1765f67368f950a823106a8a79268"
+          "content" : "c0fb4dc0d8e495d8986670aa87ac647735366157313cedc7f3ae99bff2e278bc"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "a36ca112eba84d04c7e3a42099ecbdb72d703e73bc7738314d615967c89e278c532cc6e2df9c7be960fa09935a7b6d018fef11776851324f310204f8ec3c3c9e"
+          "content" : "736cb36f5bbc1627369a95a9b2c8f521712a5dec77be6ba82a011228f37b3d63610ccfff810554d0b2a1208f44e6c62d083b4f8244ceb38376605eeeb7410ed7"
         }
       ],
       "licenses" : [
@@ -9353,7 +9353,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/http-auth-aws-eventstream@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/http-auth-aws-eventstream@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -9367,44 +9367,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/eventstream@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/eventstream@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "eventstream",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The AWS SDK for Java - EventStream module holds the classes that are used serializing and deserializing 'application/vnd.amazon.eventstream' request and response streams.",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "577c0eb5e79014b13ab61b9e2468975a"
+          "content" : "5b4ac1ac83e5c03dcc184c0bb627d18e"
         },
         {
           "alg" : "SHA-1",
-          "content" : "a70cb5fb1d1a0b06a9f45fcb86808578b9b47d30"
+          "content" : "7ab1cfa9381f7ba7f7f34b6d12b24f5cc9d07db5"
         },
         {
           "alg" : "SHA-256",
-          "content" : "7678ccb42d1a40a9269fe50c5dae7d5fe9484a8aa87590c0113c990b185923a7"
+          "content" : "51560fb3ebba1c18f7f61e200316bd269e8e5f7445915dd97dff34f19156f129"
         },
         {
           "alg" : "SHA-512",
-          "content" : "71edd90e967f4cb38a05c7ce37883516faf21055841d70e77a553e0a0035685b37ac0de40c0cfaa129058c5f536ef27e0ffa8819f330aabbef46eb772ffcaac3"
+          "content" : "3a95e95d9639466934d9027283c65d9f044858caf515e6d9190b96768d2bccf4de6d76b583f6be50d587e586a7e544852567737912a32a7198373eb2c1a51542"
         },
         {
           "alg" : "SHA-384",
-          "content" : "654769fadc19c7838581e8ce1e15e86ccb243aae62a226b8bf65cff4ad3be14e76449484adf51e1bb75e7151b1b22947"
+          "content" : "080b757fcc86f39d71a6c4ea3a07bca72c8ad210a562612b3242c37d2c41a8cbba4575be3c03e0fe102731952ef7b427"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "b2081c2ddae92bc611add94cc4d893b722ce87abbcfb810acdd75c11c52ae14d302a6b81536aeb06ab4cd5b7c98d3d72"
+          "content" : "999f287c16d0d639c674b890df45a6809f53531d65a1787f38c43e8b66f3c2b3c2171ab5f5b6201af95cf06e1db23747"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "611f069e831295d458b71484d70e2bb4c2cbc8ba7f7a970ac02cb6a5a364a812"
+          "content" : "c80d49063260094fea00fcef95840b4ae39b685d82378e1161cf0a39c78f13d0"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "19363691a42618e8fcbdce9a9c526a401bf9e528be0a338c535d414d0a215b90cc0aaad204e22c3f0103bedd9ae45fb1019d66384bffeb412ef4505345d2d101"
+          "content" : "5c6f9e5a95b36cc69b4d46a4610d5b83c9124cb0e3038cb61a2b292b3ee0616c62d94bf8d8716a04b66137712874f8f17bb2ea7aafca8b221b1ed9ea7cf166d7"
         }
       ],
       "licenses" : [
@@ -9414,7 +9414,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/eventstream@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/eventstream@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -9428,44 +9428,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/http-client-spi@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/http-client-spi@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "http-client-spi",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The Amazon Web Services SDK for Java provides Java APIs for building software on AWS' cost-effective, scalable, and reliable infrastructure products. The AWS Java SDK allows developers to code against APIs for all of Amazon's infrastructure web services (Amazon S3, Amazon EC2, Amazon SQS, Amazon Relational Database Service, Amazon AutoScaling, etc).",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "2cad0c99a78b3ec487a7057c8efa086b"
+          "content" : "93d7617ccdd0640a379489bdb0e481ce"
         },
         {
           "alg" : "SHA-1",
-          "content" : "c0d19c2f29da527dde2886fbd91d0a1762a42cb0"
+          "content" : "38221fc37011b46355171ffba6f424fa88af2072"
         },
         {
           "alg" : "SHA-256",
-          "content" : "b641488ae71c556479289502547478cc727424e0ff24a88fd06390a0f973ecc3"
+          "content" : "21fc6bbcbd17caad74e40fd050ad15bc8f0c5048f4ba71a9d9657157d779bae7"
         },
         {
           "alg" : "SHA-512",
-          "content" : "91641a4589c016c203a953d93534dfc4b886c159efdb3bfcaef72971615cfea3d9ca7e276bb0dba29e8eff52bc3a2ff7a14bafe8093fe6ae14a7bca5e3cd4d42"
+          "content" : "163833ead4ce1bc1553a17d60ebfabafc617f23abc2094098e2dfac85df72478a3739b5ab238e416dc0d64d3a44e1f7f028ad950cd4d698062984cd584c30c83"
         },
         {
           "alg" : "SHA-384",
-          "content" : "5a0fa1d975af59a50e7838675ffaf4f1e8fb9b01f7d337c3acff24309e969b502e91a9168c61156f170b8c3d2c1a251d"
+          "content" : "dc5fca1e3415f91a83a1523ba4ee6eddacb4380ebfabb130b5f2f024c439893576dae4e1f1f82be7346939b46ecf19c6"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "b7f6df73c3cd56bd5524a10b2a01199a1ddd70595af7f600951536430127937cc7f412e19bf0f82e8a176cf5f27b46d7"
+          "content" : "669daad045dbcf3fae6e25bd062d36c1e8847a512ded033dcdfa29c55b969f6ac496022d87b6e52ef4801210d4c04234"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "eab7597629324b63a9b8d070f3da48ca2eaa0ee8a07eaac54701b16cbf909022"
+          "content" : "e909873982549502670779666a4c8e9b9f7b92daa494a20946d200154779800f"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "c9554a8138e47c9ea27f01543cf4b443d55528de06813ee96582512d29784454b4d713f704b92b9fc806c633d99993defc020bba286e43768d9e04afee809db2"
+          "content" : "184bd4ee667b03c41146537f7d1f9aa2ddfa4e42ff857a79ee12eb267161ad654bd2dcdf81da38a002f2a0d47c49c810c3ddfb7174addcd96b078a33bfc4a173"
         }
       ],
       "licenses" : [
@@ -9475,7 +9475,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/http-client-spi@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/http-client-spi@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -9489,44 +9489,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/regions@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/regions@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "regions",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The AWS SDK for Java - Core is an umbrella module that contains child modules which are considered as core of the library.",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "b51cb6ad39d53fcf501e99fc5b1425dc"
+          "content" : "ccd8911ceefa4af63ab6b88379c4e94b"
         },
         {
           "alg" : "SHA-1",
-          "content" : "d0c049e0dbe3f43e51ba75ffc9469d16bb840824"
+          "content" : "20aa20ea8fdbb0e9f64d0351f706c11d53b06d0d"
         },
         {
           "alg" : "SHA-256",
-          "content" : "defb9a195db02d39d51f3cf89312d6be380d786debe1fa020088c15549cfedf2"
+          "content" : "fb75ba4c38237c60ee8366676f4334b2a4abfd9fa049dadbb4de6b29b9f00ead"
         },
         {
           "alg" : "SHA-512",
-          "content" : "d3651b477a37c40c5f4b6e6e6bd9dbfa6b10dd16da5f2a21cf9b91541d2dbb985b7f1abc2ef139b328601bcf9142f7317baed7c1ffee23a1a1fddbb8562ea832"
+          "content" : "203363c6cb1e73d56893836e64dff53b10b38676dcecc0ed1ab4ec11d686cba0e06f0e2aa0133a14a70a0ec2e1cb87e251e814fe225e75a4d2fade680fb22607"
         },
         {
           "alg" : "SHA-384",
-          "content" : "1a04a7013c6d3426c43e938a65b8acdaaebaea7e498432ead62fbddc60945b975e5e37343c91b88db9ef4ffa3a86649f"
+          "content" : "47e52bb31c5e55e9f3b25ae6a0e67bfdca57b423febee4e2a8eef8548d6d12577113c3471b7bc3d20981a5ec4fde5c12"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "6d1e819eba3d771b02be758dc56231a16ef824e8211425cdac288a5d0dab263b8c08e5b63686c0e1276639b2db3a2547"
+          "content" : "4bc8630e55d76b1613ebf31bde3e21c84813eb85b55d18a53e630a9c00a3f89dcc5b14ed51dc2c3cd7ece90133c8eec2"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "232808dcf78a83aacaf4fd3b55ed333d05c702acc6899871af593e8de13d284a"
+          "content" : "2e380cf1c29a3f7e326e339a68f9f3537ddb9b5a8012a002b82a708672b137a1"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "b64dac5466b70ffe923da135a7e6a984163964d70a2273ef0c6e63dd7da53e4941dc1bf729e5d21a3ba583a6b6940b89522bbb8f5a8b52ca6d6d45a5cd4ea6c1"
+          "content" : "35b7efacf01d1e72f23636ca619a2f581bdeecbb1e03e4cdcf9e477e10f0702c72c514e00257a5d0882cdd77738ce1aacf7877e7b219ec1cbe2403f057c106c8"
         }
       ],
       "licenses" : [
@@ -9536,7 +9536,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/regions@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/regions@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -9550,44 +9550,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "annotations",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The AWS SDK for Java - Core is an umbrella module that contains child modules which are considered as core of the library.",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "459fba0ebce9957622aab62db8088777"
+          "content" : "c682db6771e38f7cb66169d57b75f7ed"
         },
         {
           "alg" : "SHA-1",
-          "content" : "c2e5caec12bb869e05dfdc02743435931a3e938a"
+          "content" : "d953c9032a823dcfa73b4458be35b7de6f712770"
         },
         {
           "alg" : "SHA-256",
-          "content" : "afbb96740528162c4380ae59abe53907c8b129b616e874e86d9959508919a738"
+          "content" : "a4795a449d2c9d7c9ae396df4b5589eefd9fd63c48e7ebb4cf74e24828f05264"
         },
         {
           "alg" : "SHA-512",
-          "content" : "7942f2f9e5ef208cf60ad8856643da63a1fd1e2a81a04b1895d3cae596effd138548bb4ebe25e5a7c8394ce3f684a83ab239af5e216c84febe35edc37301678e"
+          "content" : "bc695e21fdef693aea785309a0b5c40815f8b1388211aa72c2653bafef3a443a42b822f3de068b28f250bc31e7c1c369b94b53ed828176d39d6aa6930bd30f6c"
         },
         {
           "alg" : "SHA-384",
-          "content" : "92c7b25d6d5531f2893a88461e6530541aa5485bcc8a508c8db204ab348abff4b242112f6668f88a2a370b2629216baa"
+          "content" : "1b48b958fd5d983dc8123f933af25f4125f5f1f33ec3ac53eae5ea8d167d25b22aa267918f79ac22625e5241593732ea"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "53e715c39787e048b2d6d92b615959bffa0e860ad96a78e09f537d7691aa609a16a1077e2f97ef06722d9d3bab650d49"
+          "content" : "a24d371ba179ce4b6dbe17be9c56538ae323e5b54628281219d420a8c8d6a793f35e9f76bbcce57b59cd6e106dbade01"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "b1f4338a12d58e0a42a6421d423fbd10f140080d4122fe5cc7b11c2e87ed5587"
+          "content" : "b1245298ae5a9dc3147de7d89c848dfd83320137f59e2151bb9dc43125497397"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "e1bd2bf07757a55c380ef50cf997b6976dcfd1b15427d76ac009fef7f141617cc747e6590bec2fbc2b840e91e892501cfa226867964989a470b328cf6920ce1b"
+          "content" : "829873fbd45dc7215935e84484b9e0416324c9020e5af6e59caac66d9d7fb471ca5efe4742582d1e23800c0c4acffe25254f6feb24e42172ec049eb254a0525f"
         }
       ],
       "licenses" : [
@@ -9597,7 +9597,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -9611,44 +9611,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "utils",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The Amazon Web Services SDK for Java provides Java APIs for building software on AWS' cost-effective, scalable, and reliable infrastructure products. The AWS Java SDK allows developers to code against APIs for all of Amazon's infrastructure web services (Amazon S3, Amazon EC2, Amazon SQS, Amazon Relational Database Service, Amazon AutoScaling, etc).",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "5b8c5ef3b39791cc816673258df81603"
+          "content" : "860373de55b21fba8ee2b5d25fcd67a2"
         },
         {
           "alg" : "SHA-1",
-          "content" : "a4e1995bd3c00e2f2c8c3558546165f5ad8d7a15"
+          "content" : "7be8f87fb7ae444111b520167552e22ffccd86af"
         },
         {
           "alg" : "SHA-256",
-          "content" : "cd3907fb0fcdd54d2934c62b9b6c035fcbdade6a2ffab932372a39d4c07a8adb"
+          "content" : "a0664dddbc7eca13c0ab262aba5adae6e28ad43ad89311e80ef2a0a5817c82db"
         },
         {
           "alg" : "SHA-512",
-          "content" : "8dd1b2b094050a3c475d31c8b32efc8d0938e5b3c52f3b0d57a31ada706965611a251d665dd21bb225d6d83bdd418c5d30aafe804a510361f8ac3eeb355cbf74"
+          "content" : "33978cc36aad9092f1070ce5ef9bbecd95a299e4fd4e94d498933c46526115dc062633f2766c7008a9dc8eadf21bc687b5214ef08ae5ab9b9ba6714a27984bee"
         },
         {
           "alg" : "SHA-384",
-          "content" : "e038ae036b8f3bb8e6398e0fc5d6eb33667f70902f90a77d5ed61f9757810a7882dce5a36ea741778ccb912bf54dc197"
+          "content" : "57482b7fee34252d50cceba81f6f6f3430bd5bab20d72bdd0e2be29cce56bd2ab6aa208e941ca301def2e285ed3ca646"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "722e213a3512810fd84f0e9d781ea767684799ece80526cf857af1525f43988bd74af9ac6b0da90ddb6db1bdd6d3e15c"
+          "content" : "69a4e37caef117a279dee7d11a97828502ba33fab751da18badb3566fb3c2c128e868259c272b1cd171bbbd4ace727a6"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "b490854433f44bfc7d2beb97e0322bdf846c8a3ba0ef82b6b28e3ce869522f3b"
+          "content" : "a02ee3df96a427f99ed15e094da5556a9d2201bcbbb6f394498ae3d056268fe5"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "aba31a804d5c3a494169b02f7f53b93b6acef04e69bb93b224cff3e126fca25ea1429f1010bd78e4f5edc97f4159012eee91d18187cd4858fc8b0844b48b61da"
+          "content" : "1658d8b08722cd3e271996ea3916816e9f50a529d53297af6b12ebda4d1b452031472d317da7595b2535f675e02ed4b3b7bcfecc4ee7b9b43b444302ad908163"
         }
       ],
       "licenses" : [
@@ -9658,7 +9658,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -9672,44 +9672,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/aws-core@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/aws-core@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "aws-core",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The AWS SDK for Java - Core runtime module holds the classes that are used by the individual service clients to interact with Amazon Web Services. Users need to depend on aws-java-sdk artifact for accessing individual client classes.",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "edbe54c0591d5316f02f9bc9abe6c937"
+          "content" : "38a5073136d37702d9ad757ea22a0642"
         },
         {
           "alg" : "SHA-1",
-          "content" : "500f0fc1bfaa9d6d410c3450444db3085e69237e"
+          "content" : "a584404fdd0d524eb8ed2f9722ce82ce53aea3db"
         },
         {
           "alg" : "SHA-256",
-          "content" : "b3d294b721ddcf7e494a91c6b9cfeb7f77df0b76a3775af1a9d114c273437937"
+          "content" : "47fe86f10eed0232a26b74f550ac9f5c0b47ca205279b30d74c66ecba8b84fb7"
         },
         {
           "alg" : "SHA-512",
-          "content" : "254a94fcea16eeee7e3cc3ffd206f91a322c58aadcf28e17595584fc7b2e4349c2b4b2c28685b7c6a10e46f8506a312332729b0fea9a27652494824d0651e14e"
+          "content" : "6e6b6cfff7f06f1b20e236b0e018a26394f226615dfc852423491d4170bf90ad412d6ddbeedd720d16bbd36301f2bc361aebb9e3cf2f86279c836964fb5a86fc"
         },
         {
           "alg" : "SHA-384",
-          "content" : "566bd7a64c3f2f62aefe0d4640960283cfd07b372c9bf7ce8a262a64297a9ba8cff670cf7c3c630582e0383d1a263353"
+          "content" : "1ed9e74f7c2d4d0ed5113d2653775e1dbabad9b8f35afd767359027828874fcf5c39432e4324be9fc8afc55013b9a4a3"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "390d19eb2de0f31bbda9e8fe0d6fb5c7db27c0dffe044e872d0033a8b4439b338c83d2b2bd0ee8db18545d6200b7fc0a"
+          "content" : "eea2ae9977a0ae721f5a4bc0216645b8f422b1f8c1ecf67366c91bb7ab28dbc867965af2ece611b012b63856883edc90"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "81250880d0ec80a31755b05c7a66eb34065314b3b771c493a1671a60a87f6b7b"
+          "content" : "e3901afe432fde13ea74d220b18d7884afb55fa1f4517c9c55e614c3de0f829b"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "3be1770553e4ae0d15c8685f8d120b82cbc734331779a2a6d7c4eb3a71833bd21124f495ae7fee05401076497411de938bb7c421a965a6b7fd18555113429b20"
+          "content" : "f47c4cd3036a8eb48adc356c98cee0316e3c21210a9da2750d55c3eaa0759ea8eff4f90da83b62926b39bb792b074401056fcc958c1b698068a1af7a75dfdfbf"
         }
       ],
       "licenses" : [
@@ -9719,7 +9719,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/aws-core@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/aws-core@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -9733,44 +9733,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/utils-lite@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/utils-lite@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "utils-lite",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "A package providing minimal external utils.",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "444705dd4088018641397004ca3d11f5"
+          "content" : "5d86a427e53105450ce9443aa5afee5f"
         },
         {
           "alg" : "SHA-1",
-          "content" : "eddc5935a23403e58cd01738f2695e86455a75db"
+          "content" : "0f39c77ff1d1f67ba50dc59d7b5e2e5aef853575"
         },
         {
           "alg" : "SHA-256",
-          "content" : "973a72d36c1565c3e58ae2706e1badb73079fcdf273715314d7e6c8eac3144a9"
+          "content" : "0b897ce37e94c8b8a5d2c17e496890b1754923c69811be1ddd9d8d7e4eb21fbb"
         },
         {
           "alg" : "SHA-512",
-          "content" : "2bb52db1042c71bf18f549b550f2b2fd04e6251b1fcbdcce5f2a2440c91a1e13d622ffc7077a81bf3f4c14428afd9a78799bacc3123651356052d91db63d187d"
+          "content" : "33827d30d9c7acbfaaa854337efd6b592c3a1b13b2148ce23f9c86da96fb639ba8446baf328dd36ab54f033b08b76318ee5fc8fcd9610a8c2a3897c62fc9ee8d"
         },
         {
           "alg" : "SHA-384",
-          "content" : "b0327e84b62fb4ebef34086e8cfc1895adac67e281189da9825b56b66dd8788d7a7d35a7867ca25c78762ddfb935aa02"
+          "content" : "c3973ce6ba8c7af6581e5f74430d72b1a0c32d5479864b49e98bacd411780ccb97792cfb81847acf6f8e47ed636f2529"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "105b1fa043564a7685847ed9a2c1a3ccf79afb7b183fb8407a2c7e6d124300eb909782591a03b25cc5fc9bde6f105037"
+          "content" : "a000d74f7dd1b8510aab62f243dc73490e8397261034807fc0de0394806df0cfe162735be86181ca374f5bc58710b6b6"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "ae228c5e02f84e0a35c06781917ec70c649084d78791d1dbf0147244897e0af1"
+          "content" : "3e7a8a50ee9806bf558423ced75b0928f638dc754d20b0b0661d429c249ec9f6"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "9d8d6263c0acc978797342b0a9ea234aa36afa989d46db96e8a3bb1d7a336b72135cbe9de9ef5df5224166426ab0188cf34b29c239cf552b5ed0c4035c5ebb4f"
+          "content" : "d44e765468c6fd0a493c961ceeaabe0db9da25d4e0893a4ae562c85962a592abbb5edf02951089febe18961e25b311c002ee457360a39c372df0433d60a949ad"
         }
       ],
       "licenses" : [
@@ -9780,7 +9780,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/utils-lite@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/utils-lite@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -9794,44 +9794,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/metrics-spi@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/metrics-spi@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "metrics-spi",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "This is the base module for SDK metrics feature. It contains the interfaces used for metrics feature that are used by other modules in the library.",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "5d2e6111b16675b2b37097efe2fc35d6"
+          "content" : "11f317c4c9d604ec48a3020b679f6497"
         },
         {
           "alg" : "SHA-1",
-          "content" : "2dca89fff8af129eb7291b349289487cf6a83ff7"
+          "content" : "78b3ac6665264e3f0295e1bcaef38894ed26bf48"
         },
         {
           "alg" : "SHA-256",
-          "content" : "84721fbd04094dfad3aced947658f0acf3bfb6e79b6b9f4c011b20c44caa95e2"
+          "content" : "46050d99a06797e51a656e321eb739e1e0d69c6fcce5f2fbb7d463eeb46daf76"
         },
         {
           "alg" : "SHA-512",
-          "content" : "257a8ee9ecbda12020131f6d5bbbd43772af1a0ea7ff09218e8f83119280301cad8c9fe33da0b11620109ebf47b033cce17ba04b9e7229a85194aab354f1672c"
+          "content" : "255290fd8ffae8099cd341fe797987ff99f36b6bf5755eb61dea0339742a3f80a08e113223649b51c1cb8372075fb61ccd65220e71a252a467c7e35ad10f163e"
         },
         {
           "alg" : "SHA-384",
-          "content" : "cfdaca944d0068a2e0cf58a708851b82abf892e3d04a780527d83ad88a787ba0d4b0c5518f59b09e5309464183452b97"
+          "content" : "5b8e7af1fc6be6869560b932665d4160fd4455864335345f0f67fce7bcd9dbae37ddfc70928779e2cbd3101ff899990e"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "d277593fa0d817b5bc80015d8da048c20e9caed7eb50d1f19def26085a0fc34eabac6985721e1f30d71f1e4712dd27a2"
+          "content" : "99ff15b8f27b1412dea958afefba0764a4eeee1f9bb862bf0bc639c0512c8c78e43894db50820e7ca86f71869867a206"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "cea97930368b1d1f714ba31c82bfebc976b50ba4604db0b2465030546442767b"
+          "content" : "6deb12ab3b0bd7e64b31744aa1d039c79ae21b630fc3e1883afa8847f2129bbd"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "ced32ee33cba296d9103400eaf594cf291c90f5f909af913760214095ecd6cb56598bdf83ab23dd92127940f6060f1c2fd99242e3e63b5b198d09d75c12126af"
+          "content" : "3f570e6ec26afb57f687a2f10b8fe243c3df053df328a99e0a8ca7903796598658cb25b23040f100a66dbfe4cf175707c305c5e462a77042fbe6fb7fae703404"
         }
       ],
       "licenses" : [
@@ -9841,7 +9841,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/metrics-spi@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/metrics-spi@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -9855,44 +9855,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/json-utils@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/json-utils@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "json-utils",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The AWS SDK for Java - Core is an umbrella module that contains child modules which are considered as core of the library.",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "0ba32209117d91ef676b8c37fe69f9ed"
+          "content" : "943df15b47f837cd679678be2cfcdb7d"
         },
         {
           "alg" : "SHA-1",
-          "content" : "e28562228471b30d298a8abaf7aa1ec9f5516730"
+          "content" : "cab3da59704213ca77386f4b8f8d57a3def10b17"
         },
         {
           "alg" : "SHA-256",
-          "content" : "2bbbf7449af7aa140ed5fe4ecf286916f25dd43a2a980f9bcc01eb58fea0cfe6"
+          "content" : "a7243b793d4d5afd4a1e22398c411f6d293dced733b59ec27d98506d74fd988f"
         },
         {
           "alg" : "SHA-512",
-          "content" : "97aaa279dca3c5864edc9d4698958056508aa9cbd95177c235bfd734e68c85fcb23d7e28d3ac4beb5fb0940bb906bac6a18dff5a78218e116d30d43ad695e128"
+          "content" : "c152981011cf8306faffd76aa358fa249c69f4e82260154ede2a99ed9e487b1fa0be85d7a63c1d85d341c9c862055bbe0cede548047ae7426231a6ef46adb771"
         },
         {
           "alg" : "SHA-384",
-          "content" : "626ebd140256e30d41a88d69c1b03623d29316438c583f66d8f6fd805151815142fd2a53c2e89e19f799df5c354895d3"
+          "content" : "5b8c9c6fe8323c001ff987df6ba05e03b5ec3cf13474040ed9b21034e4d7a8fa4b9a5304590bc5346bd63b37574a6a42"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "6c09df02200b46e8023e7d4f19c9e8322c5bc377c94db90e0c9bb5de5ec4fd00855a68eed749e80a72c780bcd3545010"
+          "content" : "fcd7e1b08c0408fcdfb23a447d58553460b79574abd743a43a9f61e8b4c8a06e5cfab21ce197b7c861015546b8ae7432"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "b0e8016a4ad418974b86c735e44d3d5261eb6a1b5e2800224d9dccb399922af3"
+          "content" : "b87c9cbf0e434cf6e1d35a53b540dfdcb5fe137e514cfeada8b672712a3b92a3"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "de159dc00fc6509ccdb512baf14752d8dddd48a74b87cca1ac167df9735a6b956f711511b7bd647a061fd15d30c62bf24c54acd174ddcf765e5af9915d1bb186"
+          "content" : "433c1731c68784def36b72cbb17d7d585c2d4ec3b578fdc56e53d7996c2b1cdd44455f4e6d5255fc96722a23cb0b9a82c0cedf89a24984f07a96bc607b3a25e3"
         }
       ],
       "licenses" : [
@@ -9902,7 +9902,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/json-utils@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/json-utils@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -9916,44 +9916,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/third-party-jackson-core@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/third-party-jackson-core@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "third-party-jackson-core",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The AWS SDK for Java - Third Party is an umbrella module that contains child modules which are shaded third- party dependencies.",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "66ffb6bbea01c1bb1557ab0236b6b44a"
+          "content" : "b637eff27b49cb5725e994fae8f078dd"
         },
         {
           "alg" : "SHA-1",
-          "content" : "7de7e0b7c0e9e33928694d4d11cc8b976b99f157"
+          "content" : "ecb952e82e29e4df86e6d385c2891e3a8d1591ca"
         },
         {
           "alg" : "SHA-256",
-          "content" : "33464ce306a3a63e98aaab06467893464ed243be61943d19c665d5d58566e41c"
+          "content" : "6f5355ab9a35dbe9e60f217cdf3da3730ce9872c7e70a845cc4c429ea07f692e"
         },
         {
           "alg" : "SHA-512",
-          "content" : "c2e05af52206044d5fb13a89ef18df7933fd7ec1c55688b66ecdf51f529fb3c40fa8accd9c36af8a9660622130e7643ef25f74f09b74b12fb936f0007db93432"
+          "content" : "5d18ea505bfa61dbf5c5ea41d4bf83873042f822f86f5f71c5f6dc3dddda078e92b3da48ec6b7f5c73970fa3e421d63bce7ea8fa31a5d8722e7255764cda3b62"
         },
         {
           "alg" : "SHA-384",
-          "content" : "43e1cd99fd0303557139b8fda463244a457eae98820a74b49316322bd551d84117239d3cc4a0d5756e153483d3e6edd8"
+          "content" : "1f178f2d1c3d3a5fffeb9e9fce89f3ab953706f55d9b0660e991e1b629269a9a69f5e1e833aa4813d77199eaa82870f2"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "844e9b47e72eceef42cef477af416d0c56e151ee367865afb583c3a412ae34721ae618ca284d347f9644dc947a94a94f"
+          "content" : "3b0b3ee3cbe93be3fdabd4674cf2652982b2e5b133c333dfd76930d785cdd480e8ec298f4fedca0b95d511f85d6f74ad"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "3ea24789e352890bfe50d837c75a94dd86e30a75ac206a08cbb97b43dca51ce9"
+          "content" : "62aefa64f880eb7fa76502b9df293563622d84594bbfb8359878c46e568b840c"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "fa4fc98049c8a47c6e56249b7c6330cd8e9b28857eb90353c630c6dd717ee66134b2fcd723e30c2830a51649028b353c9ddebce19ad84d390e8285f7ebb93977"
+          "content" : "57d7f1fb18dd6464f3627acfa44b1d7849314c23e71ca2bf4cc52fcc079aae2168807810e6169ca31261e8b9b8386c7580e0a91901b9e591b808bd0929653c17"
         }
       ],
       "licenses" : [
@@ -9963,7 +9963,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/third-party-jackson-core@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/third-party-jackson-core@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -9977,44 +9977,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/endpoints-spi@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/endpoints-spi@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "endpoints-spi",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The AWS SDK for Java - Core is an umbrella module that contains child modules which are considered as core of the library.",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "e710418d7c59bdd740b09212d92f6d21"
+          "content" : "7476b4e422c75007fa3feaa54f717f8f"
         },
         {
           "alg" : "SHA-1",
-          "content" : "a64efb462598e3414edee3c69a1fe3339bf1ccfc"
+          "content" : "059f79d3d9775f96c675aad1f58cf57fe708b634"
         },
         {
           "alg" : "SHA-256",
-          "content" : "91616c56210aeff06f9e866866b580027241845d326adc90dddd62ae0ef933bb"
+          "content" : "b01408f9d68f18c2289d9d8f2a2b2d0f869a55b38a21712a533671bf0c08a9e4"
         },
         {
           "alg" : "SHA-512",
-          "content" : "be897ca5064a893469b4c6df1e17ea7fb92d469cbfd493f4caa999db3850d31b0308b394de0f70a7ef688d83507bf48177b2049e3becf1d6de30ba29a15ffc6a"
+          "content" : "815b33e7e5f8e749114e510d7c01ae2896499ab442afc686f0648e85ee723202f44f7f6405663fdfdc347edab8038f8755c05b069bdea0c7489d0dc3f9615675"
         },
         {
           "alg" : "SHA-384",
-          "content" : "ecefb271cd2b18a4e4e0faaf2548e8295eb4eba69b7202dba27c3173a474bb1442a3e8674d6cace20909b0b0e597fd56"
+          "content" : "a31cd4c0102155ae1d83ceee0630388608e820a4c15bcfe07ec2fe23045197aae46f62e549c097a032a9cd9752626469"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "3c713523749add7aa3439fccffe094021b257292c6a6e25b6d297ebd31e49df5bba56eb67a0157126e17ed7f3a5d0ceb"
+          "content" : "567c616ab2b18cad5f71dc05e8246c85814102c2d5548041733e309a45ef699219dad245226a89459dc29a554854cff4"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "f3f9e0802764822978dabf64e8b5141375440521e0326a3ecdd6f8b35ce0d36d"
+          "content" : "d80f3d6dc876bddf96593590acd21685300ba94d9d8269b3da362cd9f1e8a62f"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "3fa0fe9c87781af0a84b0449b95e9820222990cfc6a16cc827bed95830e595f8f4b508345c0d3af36de639f6ea6c7517abbd1d55b5e7f9565832f526a1756714"
+          "content" : "74c85ae1e7efe3fd17145cb453aafdb1facc26cfbf4f5388e7c2e82c166b08fd515693aa9f07d77e6ad9e05375d7aa7a70557dcf0d92b2e5f6c2969453cd7076"
         }
       ],
       "licenses" : [
@@ -10024,7 +10024,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/endpoints-spi@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/endpoints-spi@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -10038,44 +10038,44 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/software.amazon.awssdk/url-connection-client@2.57.10?type=jar",
+      "bom-ref" : "pkg:maven/software.amazon.awssdk/url-connection-client@2.59.0?type=jar",
       "group" : "software.amazon.awssdk",
       "name" : "url-connection-client",
-      "version" : "2.57.10",
+      "version" : "2.59.0",
       "description" : "The Amazon Web Services SDK for Java provides Java APIs for building software on AWS' cost-effective, scalable, and reliable infrastructure products. The AWS Java SDK allows developers to code against APIs for all of Amazon's infrastructure web services (Amazon S3, Amazon EC2, Amazon SQS, Amazon Relational Database Service, Amazon AutoScaling, etc).",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "MD5",
-          "content" : "bc5285394cfee1e4c6b3a3cc78663122"
+          "content" : "79cca78c0ff603b5178233d44b78aa6e"
         },
         {
           "alg" : "SHA-1",
-          "content" : "d86cb3dfc770c2d88dc7c7437e7e2b578ffc49b6"
+          "content" : "e19071932da3689f7eb918e3987ddc4c5bdb4a6c"
         },
         {
           "alg" : "SHA-256",
-          "content" : "fd503c53d956520ce168fef4e945c7735a255b9f3dde97d44de0ac4faf78a38a"
+          "content" : "1f88671fc57aef9d3aa961f2fa50c6197f3738716ec3edc3f9d2fffb4fa82d0f"
         },
         {
           "alg" : "SHA-512",
-          "content" : "c267648fe0edc23999534cf327931efc33454df3f98d4159a0668c7d21d80b58f66947611be34ebfc5c0755cf38e2a2d49195032e177941feaa7d312cd18e520"
+          "content" : "d6bb21e45b0cf98f45fd5523e0f3fff5be78b6510c0ca1eacc00953f630394299cb2d022cfc34cf9dcd405696907f51b16946cd36d4577a207d581576477704d"
         },
         {
           "alg" : "SHA-384",
-          "content" : "9aefec560b8f9d6fb2e8db94b3d75c45717a6be26a9f25dbae1253dcae00adea82b0c3f8209ddd4b65d2c71abda12a5c"
+          "content" : "f66eaaad21d789f0cb2ca30e5a7fe05e75ac99962f52b55dfe0d7d6d993535f57de8856c4c4d782e80208c278ac5626a"
         },
         {
           "alg" : "SHA3-384",
-          "content" : "7cb4a3de9d787f9e9649454dd2cc32ae605d6c2abd0414b1491f0a65ff72b45eaa98c4ce3b600a9a77b03bf29751ee54"
+          "content" : "74821180a26a0cfaebdad88cc368ec704c6d3540be1150d5500b5099cc2d6812cbef9aa54fd0322beb3196fa09dfa697"
         },
         {
           "alg" : "SHA3-256",
-          "content" : "789f29dcdf929e7bed8a53dc3b209710ba83b527108ab9b2a285e14f93ca9bf6"
+          "content" : "6f2f01647a0936ec93e2dd060afc34cee20008269b43e185e1a7013481a0a337"
         },
         {
           "alg" : "SHA3-512",
-          "content" : "6b25c38047d9bde5e0e091db383d66d0efb18004ef008e6bcc6ac5cdb49d6d515e8f9b17e5d6044b63e966f9711b1ec406b6b8682af95ddbe3d582501984a0e9"
+          "content" : "3ed43f801c0297156b24fb5c39f8f094eaed236447ed20cf8b04b92d096ed31ee8289423901131c85115dd0c66ec6048e39b3235743c393a8f79c72aaa4b6f52"
         }
       ],
       "licenses" : [
@@ -10085,7 +10085,7 @@
           }
         }
       ],
-      "purl" : "pkg:maven/software.amazon.awssdk/url-connection-client@2.57.10?type=jar",
+      "purl" : "pkg:maven/software.amazon.awssdk/url-connection-client@2.59.0?type=jar",
       "externalReferences" : [
         {
           "type" : "website",
@@ -15058,8 +15058,8 @@
         "pkg:maven/org.flywaydb/flyway-database-postgresql@12.4.0?type=jar",
         "pkg:maven/org.postgresql/postgresql@42.7.14?type=jar",
         "pkg:maven/org.springdoc/springdoc-openapi-starter-webmvc-api@3.2.0?type=jar",
-        "pkg:maven/software.amazon.awssdk/s3@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/url-connection-client@2.57.10?type=jar",
+        "pkg:maven/software.amazon.awssdk/s3@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/url-connection-client@2.59.0?type=jar",
         "pkg:maven/org.projectlombok/lombok@1.18.48?type=jar"
       ]
     },
@@ -15860,102 +15860,102 @@
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/s3@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/s3@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/aws-xml-protocol@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/protocol-core@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/arns@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/profiles@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/crt-core@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/http-auth@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/identity-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/http-auth-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/http-auth-aws@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/checksums@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/checksums-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/retries-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/sdk-core@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/auth@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/http-client-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/regions@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/aws-core@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/metrics-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/json-utils@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/endpoints-spi@2.57.10?type=jar"
+        "pkg:maven/software.amazon.awssdk/aws-xml-protocol@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/protocol-core@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/arns@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/profiles@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/crt-core@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/http-auth@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/identity-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/http-auth-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/http-auth-aws@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/checksums@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/checksums-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/retries-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/sdk-core@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/auth@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/http-client-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/regions@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/aws-core@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/metrics-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/json-utils@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/endpoints-spi@2.59.0?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/aws-xml-protocol@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/aws-xml-protocol@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/aws-query-protocol@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/protocol-core@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/aws-core@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/sdk-core@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/http-client-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar"
+        "pkg:maven/software.amazon.awssdk/aws-query-protocol@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/protocol-core@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/aws-core@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/sdk-core@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/http-client-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/aws-query-protocol@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/aws-query-protocol@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/protocol-core@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/aws-core@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/sdk-core@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/http-client-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar"
+        "pkg:maven/software.amazon.awssdk/protocol-core@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/aws-core@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/sdk-core@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/http-client-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/protocol-core@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/protocol-core@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/sdk-core@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/http-client-spi@2.57.10?type=jar"
+        "pkg:maven/software.amazon.awssdk/sdk-core@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/http-client-spi@2.59.0?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/sdk-core@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/sdk-core@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/http-client-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/metrics-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/endpoints-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/http-auth-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/http-auth-aws@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/checksums-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/checksums@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/identity-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/profiles@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/retries-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/retries@2.57.10?type=jar",
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/http-client-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/metrics-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/endpoints-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/http-auth-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/http-auth-aws@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/checksums-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/checksums@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/identity-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/profiles@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/retries-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/retries@2.59.0?type=jar",
         "pkg:maven/org.slf4j/slf4j-api@2.0.20?type=jar",
         "pkg:maven/org.reactivestreams/reactive-streams@1.0.4?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
       "dependsOn" : [ ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/http-client-spi@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/http-client-spi@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/metrics-spi@2.57.10?type=jar",
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/metrics-spi@2.59.0?type=jar",
         "pkg:maven/org.reactivestreams/reactive-streams@1.0.4?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar",
       "dependsOn" : [
         "pkg:maven/org.reactivestreams/reactive-streams@1.0.4?type=jar",
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
         "pkg:maven/org.slf4j/slf4j-api@2.0.20?type=jar"
       ]
     },
@@ -15964,196 +15964,196 @@
       "dependsOn" : [ ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/metrics-spi@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/metrics-spi@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar"
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/endpoints-spi@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/endpoints-spi@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar"
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/http-auth-spi@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/http-auth-spi@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/http-client-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/checksums-spi@2.57.10?type=jar",
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/http-client-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/checksums-spi@2.59.0?type=jar",
         "pkg:maven/org.reactivestreams/reactive-streams@1.0.4?type=jar",
-        "pkg:maven/software.amazon.awssdk/identity-spi@2.57.10?type=jar"
+        "pkg:maven/software.amazon.awssdk/identity-spi@2.59.0?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/checksums-spi@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/checksums-spi@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar"
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/identity-spi@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/identity-spi@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar"
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/http-auth-aws@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/http-auth-aws@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/identity-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/http-client-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/http-auth-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/checksums-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/checksums@2.57.10?type=jar"
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/identity-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/http-client-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/http-auth-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/checksums-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/checksums@2.59.0?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/checksums@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/checksums@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/checksums-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar"
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/checksums-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/profiles@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/profiles@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar"
+        "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/retries-spi@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/retries-spi@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar"
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/retries@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/retries@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/retries-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar"
+        "pkg:maven/software.amazon.awssdk/retries-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/aws-core@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/aws-core@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/regions@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/auth@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/http-auth-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/identity-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/http-auth@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/profiles@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/sdk-core@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/http-client-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/metrics-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/endpoints-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/retries-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/retries@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/utils-lite@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/eventstream@2.57.10?type=jar"
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/regions@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/auth@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/http-auth-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/identity-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/http-auth@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/profiles@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/sdk-core@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/http-client-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/metrics-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/endpoints-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/retries-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/retries@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/utils-lite@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/eventstream@2.59.0?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/regions@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/regions@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/sdk-core@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/profiles@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/json-utils@2.57.10?type=jar",
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/sdk-core@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/profiles@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/json-utils@2.59.0?type=jar",
         "pkg:maven/org.slf4j/slf4j-api@2.0.20?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/json-utils@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/json-utils@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/third-party-jackson-core@2.57.10?type=jar"
+        "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/third-party-jackson-core@2.59.0?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/third-party-jackson-core@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/third-party-jackson-core@2.59.0?type=jar",
       "dependsOn" : [ ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/auth@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/auth@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/sdk-core@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/identity-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/regions@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/profiles@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/http-client-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/json-utils@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/http-auth-aws@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/http-auth-aws-eventstream@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/http-auth@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/http-auth-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/checksums-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/eventstream@2.57.10?type=jar"
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/sdk-core@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/identity-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/regions@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/profiles@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/http-client-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/json-utils@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/http-auth-aws@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/http-auth-aws-eventstream@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/http-auth@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/http-auth-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/checksums-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/eventstream@2.59.0?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/http-auth-aws-eventstream@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/http-auth-aws-eventstream@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/eventstream@2.57.10?type=jar"
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/eventstream@2.59.0?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/eventstream@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/eventstream@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar"
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/http-auth@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/http-auth@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/http-client-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/http-auth-spi@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/identity-spi@2.57.10?type=jar"
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/http-client-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/http-auth-spi@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/identity-spi@2.59.0?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/utils-lite@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/utils-lite@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar"
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/arns@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/arns@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar"
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/crt-core@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/crt-core@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar"
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar"
       ]
     },
     {
-      "ref" : "pkg:maven/software.amazon.awssdk/url-connection-client@2.57.10?type=jar",
+      "ref" : "pkg:maven/software.amazon.awssdk/url-connection-client@2.59.0?type=jar",
       "dependsOn" : [
-        "pkg:maven/software.amazon.awssdk/utils@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/annotations@2.57.10?type=jar",
-        "pkg:maven/software.amazon.awssdk/http-client-spi@2.57.10?type=jar"
+        "pkg:maven/software.amazon.awssdk/utils@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/annotations@2.59.0?type=jar",
+        "pkg:maven/software.amazon.awssdk/http-client-spi@2.59.0?type=jar"
       ]
     },
     {

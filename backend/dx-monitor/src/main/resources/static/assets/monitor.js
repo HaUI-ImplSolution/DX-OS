@@ -683,13 +683,20 @@
     var sources = data.addresses.map(function (item) {
       return { label: 'Nguồn ' + item.ip, value: item.denied + item.rateLimited + item.authRejected + item.failedLogins, ip: item.ip };
     }).filter(function (item) { return item.value > 0; }).slice(0, 5);
-    drawBars(document.getElementById('chart-sources'), sources, 'blocked', 'Không có nguồn đáng ngờ', function (item) {
-      document.getElementById('trace-request').value = '';
-      document.getElementById('trace-ip').value = item.ip;
-      document.getElementById('tech').open = true;
-      runTrace();
-      document.getElementById('tech').scrollIntoView({ behavior: 'smooth' });
-    });
+    if (data.sharedAddress) {
+      emptyChart(document.getElementById('chart-sources'), 180,
+        'Mọi sự việc đều từ ' + data.sharedAddress + ' (địa chỉ nội bộ), chưa phân biệt được nguồn');
+      document.getElementById('sources-note').hidden = false;
+    } else {
+      document.getElementById('sources-note').hidden = true;
+      drawBars(document.getElementById('chart-sources'), sources, 'blocked', 'Không có nguồn đáng ngờ', function (item) {
+        document.getElementById('trace-request').value = '';
+        document.getElementById('trace-ip').value = item.ip;
+        document.getElementById('tech').open = true;
+        runTrace();
+        document.getElementById('tech').scrollIntoView({ behavior: 'smooth' });
+      });
+    }
     var byFeature = {};
     data.errorPaths.forEach(function (item) {
       var name = featureName(item.path);

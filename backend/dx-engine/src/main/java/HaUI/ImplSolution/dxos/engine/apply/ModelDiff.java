@@ -74,6 +74,16 @@ public final class ModelDiff {
   // renamesOverride gives the renames from the outside, for a return to an earlier version.
   public static ModelDiff between(
       Model running, Model target, Map<String, Map<String, String>> renamesOverride) {
+    return between(running, target, renamesOverride, Map.of());
+  }
+
+  // sharedUnits are the units other running models declare, by name: a unit is one group of the
+  // whole system, so a new model that names one shares it and keeps the label it already has.
+  public static ModelDiff between(
+      Model running,
+      Model target,
+      Map<String, Map<String, String>> renamesOverride,
+      Map<String, Model.Unit> sharedUnits) {
     ModelDiff diff = new ModelDiff();
     diff.calendarsBefore = running == null ? Map.of() : running.calendars();
     diff.calendarsAfter = target.calendars();
@@ -93,7 +103,23 @@ public final class ModelDiff {
     target.units().stream()
         .filter(unit -> !units.contains(unit.name()))
         .forEach(
-            unit -> diff.changes.add(new Change(Level.SAFE, "ADD_UNIT", null, null, unit.name())));
+            unit -> {
+              Model.Unit shared = sharedUnits.get(unit.name());
+              if (shared == null) {
+                diff.changes.add(new Change(Level.SAFE, "ADD_UNIT", null, null, unit.name()));
+                return;
+              }
+              diff.changes.add(new Change(Level.SAFE, "SHARE_UNIT", null, null, unit.name()));
+              if (!Objects.equals(shared.label(), unit.label())) {
+                diff.changes.add(
+                    new Change(
+                        Level.SAFE,
+                        "UNIT_LABEL_KEPT",
+                        null,
+                        null,
+                        unit.name() + ": " + shared.label()));
+              }
+            });
     for (Entity entity : target.entities().values()) {
       Entity old = before.get(entity.name());
       if (old == null) {

@@ -56,7 +56,7 @@ cd ../frontend && npm install && npm run dev
 4. Gửi pull request vào `Khuong/main` và điền danh sách kiểm trong mẫu, kèm `Closes #<số issue>` khi pull request đủ đóng issue.
    Một check đỏ vì lỗi mạng hoặc hạn mức của dịch vụ mà job tải về (Maven Central, GitHub API) thì CI tự chạy lại, không cần chạy tay.
    Bước dựng image chạy lại ngay trong job tối đa ba lần, và workflow `Rerun` chạy lại các job lỗi của một run tối đa hai lần khi mọi job lỗi đều là lỗi loại đó; danh sách lỗi ở [`.github/scripts/transient_errors.txt`](.github/scripts/transient_errors.txt).
-   `Rerun` đọc log của job lỗi tối đa ba lần và chờ một đến hai phút trước khi chạy lại, để hạn mức của dịch vụ có thời gian qua.
+   `Rerun` đọc log của job lỗi tối đa ba lần, thêm một lần sau một phút nếu chưa đọc được lần nào (lý do không đọc được nằm trong tóm tắt của job), và chờ một đến hai phút trước khi chạy lại, để hạn mức của dịch vụ có thời gian qua.
    Lỗi biên dịch, test hỏng hay giấy phép sai không được chạy lại.
    Workflow `Platform` dựng năm image của repo một lần ở job `images` và giữ trong cache của Actions theo hash của các tệp tạo ra chúng, các job cần stack nạp image từ đó, nên một commit không đổi tệp nào trong số đó thì không dựng lại gì.
    Workflow `Rerun` chỉ có hiệu lực khi nằm trên `main`, vì GitHub chỉ kích hoạt `workflow_run` từ nhánh mặc định.
@@ -69,6 +69,8 @@ cd ../frontend && npm install && npm run dev
 | Toàn stack | Các script `e2e/api/check_*.py` theo thứ tự ở [`docs/TESTING.md`](./docs/TESTING.md), mục 4, trên stack mới dựng |
 | Giấy phép | `python3 .github/scripts/check_licenses.py`; `python3 .github/scripts/check_license_inventory.py check`; `python3 .github/scripts/check_license_texts.py` (cần mạng) |
 | Header giấy phép | `pipx run --spec reuse==6.3.0 reuse lint` |
+| Mã lõi không có từ của một lĩnh vực | `python3 .github/scripts/check_core_vocabulary.py` |
+| Bộ phân loại | `python3 -m unittest discover -s tools/classifier/tests`; `python3 tools/classifier/evaluate.py --task <task> --input tools/classifier/eval/acceptance/<task>.csv --check` |
 | Giấy phép của phiên bản đang dùng | `GITHUB_TOKEN=... python3 .github/scripts/check_upstream_licenses.py` và `python3 -m unittest discover -s .github/scripts/tests` |
 | Trích dẫn giữa các tài liệu | `python3 .github/scripts/check_doc_refs.py` |
 | Trang docs | `npm run build` trong `website/` |
@@ -88,6 +90,7 @@ cd ../frontend && npm install && npm run dev
 - **Issue và pull request:** viết bằng tiếng Việt hoặc tiếng Anh; nhóm đọc và trả lời cả hai.
 - **Thông báo của backend:** viết bằng tiếng Anh kèm `errorCode`; mỗi thông báo mới cần thêm một mẫu dịch ở `frontend/src/shell/backendMessages.ts`, nếu không giao diện hiện nguyên văn tiếng Anh.
 - **Mã lõi không chứa tên thực thể, vai hay luồng của một lĩnh vực**; nghiệp vụ nằm trong tệp mô hình.
+  `check_core_vocabulary.py` giữ điều này bằng một danh sách từ hẹp của lĩnh vực (ở đầu script); ví dụ trong mã dùng từ trung lập, còn từ của một lĩnh vực chỉ nằm ở các mẫu mô hình và bản dịch tên mẫu.
 - **Header giấy phép:** hai dòng `SPDX-FileCopyrightText: 2026 HaUI-ImplSolution` và `SPDX-License-Identifier: Apache-2.0` ở đầu mọi file mã nguồn; file không chèn được chú thích (hoặc đã phát hành, như migration SQL) khai trong `REUSE.toml`; `reuse lint` kiểm cả hai.
 
 ## Tình huống thường gặp

@@ -106,6 +106,8 @@ A valid lint result does not mean `apply` succeeds; a lint result with errors me
   A target entity without a `text` field makes the picker search by the number `id`.
 - A `user` field holds the id of an account; the interface lets you choose by name, and the API refuses an id that does not exist.
 - Units are declared in `units`, each unit being a Keycloak group; a field of type `unit` tells which unit a record belongs to.
+  A unit is shared by the whole system: two models that declare the same unit name share one group and keep the label of the model that declared it first; the plan says "Share a unit another model already has" and "Keep the label the unit already has" instead of "Add a unit".
+  A unit only limits the rows a role sees and gives no access to a model: the user still needs a role of that model.
   A complete example is in [`onestop.yaml`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/backend/dx-engine/src/main/resources/templates/onestop.yaml).
 
 ## Readable record codes
@@ -136,6 +138,7 @@ fields:
   There is no `^`, `$`, `\d`, `(?` or lazy quantifier.
   A group that has a quantifier inside must not be repeated with `*`, `+` or `{n,m}`, as in `([a-z]+)*`, because that way of writing can make the match run for a very long time.
   A value checked with `pattern` may be at most 1000 characters long, and the match may read only a certain number of characters; beyond that the value is refused with `is too complex to check against the pattern`.
+- A `text` field takes at most 10,000 characters, even without a `pattern`; a longer value is refused with `must be at most 10000 characters`, and the entry form stops it before sending.
 - A value that violates a constraint is refused by the API with the field name, and the table has a `CHECK` constraint, so writing straight into the database is also blocked.
 - Tightening or adding a constraint on a table that already has violating rows makes the plan refused and states the number of violating rows; loosening or removing a constraint puts the plan at level `SAFE`.
 

@@ -25,7 +25,7 @@ Closes #
 ### Trợ lý và bộ phân loại
 
 - [ ] `npm test` trong `assistant/`
-- [ ] Đổi dữ liệu hoặc trọng số: chạy lại `tools/classifier/evaluate.py`
+- [ ] Đổi dữ liệu hoặc trọng số: chạy lại `tools/classifier/evaluate.py` kèm `--check`
 - [ ] Đổi trọng số: sinh lại bộ đối chiếu bằng `make_parity_fixture.py`
 - [ ] `MODEL_CARD.md` và `DATA_CARD.md` khớp số đo và nguồn dữ liệu
 - [ ] Dữ liệu không chứa hồ sơ thật

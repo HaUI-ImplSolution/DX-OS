@@ -12,6 +12,7 @@ Service `seaweedfs` khai báo trong [`deploy/docker-compose.yml`](../deploy/dock
 - Khóa object là `<uuid>.<đuôi tệp>`, metadata `uploaded-by` (`sub` của người tải lên) và `source`.
 - Backend quét mã độc tệp bằng ClamAV (`STORAGE_SCAN_HOST`, xem [`docs/OPERATIONS.md`](OPERATIONS.md)) trước khi xử lý; tệp nhiễm bị từ chối và không chạm kho.
 - Backend kiểm tên và loại tệp (`engine.files.allowed-extensions`) rồi mới lưu, và từ chối tệp có chữ ký RAR vì ClamAV của dự án không mở được RAR; client không ghi thẳng vào kho.
+- Tệp lớn hơn `spring.servlet.multipart.max-file-size` (mặc định 10 MB) bị từ chối với `413` và `ERR_PAYLOAD_TOO_LARGE`; ứng dụng web kiểm dung lượng trước khi gửi.
 - Client nhận link tải có hạn (mặc định 15 phút, `storage.presign-ttl`), ký theo địa chỉ client dùng gọi API nên tải được qua mọi địa chỉ của gateway.
 - Cổng S3 không publish ra host: link đi qua gateway (route `/<bucket>/*`, chỉ `GET` và `HEAD`, giữ nguyên đường dẫn vì chữ ký phủ cả đường dẫn).
 

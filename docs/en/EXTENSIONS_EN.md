@@ -145,6 +145,7 @@ How to handle the errors of a call:
 | `401` | The entry point, when the token is missing or invalid; the body returned is HTML, not JSON | Get a new token and call again once |
 | `403` | The backend, `ERR_ACTION_NOT_ALLOWED` with `data.reason` (for example `OWNER_ONLY`, `ASSIGNED_TO_OTHER`, `CHECK_DENIED`) | Do not retry; change the role or fix the request |
 | `409` | The backend, `data.reason` is `WRONG_STATE`, `RECORD_CLOSED`, `IDEMPOTENCY_KEY_REUSED`, `CONDITION_NOT_MET` or `MODEL_VERSION_CHANGED`; editing a record returns `ERR_CONCURRENT_MODIFICATION` | Read the record again and decide; `IDEMPOTENCY_KEY_REUSED` means the key was used for other content; `MODEL_VERSION_CHANGED` means the model changed after the metadata was read |
+| `413` | The backend, `ERR_PAYLOAD_TOO_LARGE` when an uploaded file is larger than `spring.servlet.multipart.max-file-size` (10 MB by default) | Do not retry the same file; send a smaller one |
 | `429` | The entry point or the backend | Wait and call again; only the backend (`ERR_TOO_MANY_REQUESTS`) sends `Retry-After`, and the entry point sends `X-RateLimit-Reset`, the seconds left in the window |
 | `503` and timeouts | The backend, or the network between the two sides | Retry a limited number of times with growing spacing, keeping the same `Idempotency-Key` |
 

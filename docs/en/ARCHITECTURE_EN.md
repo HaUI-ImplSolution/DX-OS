@@ -285,7 +285,7 @@ The reasons for choosing each tool are on the [components page](https://haui-imp
 - **Context:** two models may use the same role name, while a unit is the shared organization structure of the whole system.
 - **Options:** roles and units shared by the whole system; both per model; roles per model and units shared.
 - **Decision:** the roles of each model live in the client `dxos-m-<model>`; a unit is a Keycloak group by name, giving only the scope of rows (sections 3 and 4).
-- **Consequence:** two models that use the same role name do not collide; a change of role or unit takes effect after at most about 5 minutes because it is read from the signed token.
+- **Consequence:** two models that use the same role name do not collide; a change of role or unit takes effect after at most about 5 minutes because it is read from the signed token; the plan says "Share a unit another model already has" when the unit is already declared by another model, and the Console warns when someone who holds a role that sees only the records of their own unit belongs to none of the units the model declares.
 
 ### QĐ-7: Tamper-evident history by a hash chain and an anchor outside the database
 

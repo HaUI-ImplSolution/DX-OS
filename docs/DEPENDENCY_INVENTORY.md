@@ -11,7 +11,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 
 | Nhóm | Số gói |
 |---|---|
-| npm: frontend | 289 |
+| npm: frontend | 290 |
 | npm: website | 1332 |
 | npm: assistant | 79 |
 | npm: e2e/web | 3 |
@@ -93,7 +93,6 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `@napi-rs/wasm-runtime` | 1.2.6 | MIT | dev |  |
 | `@oxc-project/types` | 0.156.0 | MIT | dev |  |
 | `@popperjs/core` | 2.11.8 | MIT | prod |  |
-| `@remix-run/router` | 1.23.4 | MIT | prod |  |
 | `@rolldown/binding-android-arm-eabi` | 1.2.19 | MIT | dev |  |
 | `@rolldown/binding-android-arm64` | 1.2.19 | MIT | dev |  |
 | `@rolldown/binding-darwin-arm64` | 1.2.19 | MIT | dev |  |
@@ -172,6 +171,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `classcat` | 5.0.5 | MIT | prod |  |
 | `clsx` | 2.1.1 | MIT | prod |  |
 | `convert-source-map` | 1.9.0 | MIT | prod |  |
+| `cookie` | 1.1.1 | MIT | prod |  |
 | `cosmiconfig` | 7.1.0 | MIT | prod |  |
 | `css-mediaquery` | 0.1.2 | BSD | prod | BSD 3-clause text in its LICENSE file (Yahoo), OSI approved; the package metadata only says BSD. Needed by react-admin. |
 | `csstype` | 3.2.3 | MIT | prod |  |
@@ -284,14 +284,15 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `react-hotkeys-hook` | 5.4.0 | MIT | prod |  |
 | `react-is` | 16.13.1 | MIT | prod |  |
 | `react-is` | 19.3.1 | MIT | prod |  |
-| `react-router` | 6.30.6 | MIT | prod |  |
-| `react-router-dom` | 6.30.6 | MIT | prod |  |
+| `react-router` | 7.18.7 | MIT | prod |  |
+| `react-router-dom` | 7.18.7 | MIT | prod |  |
 | `react-transition-group` | 4.4.5 | BSD-3-Clause | prod |  |
 | `remove-accents` | 0.4.4 | MIT | prod |  |
 | `resolve` | 1.22.13 | MIT | prod |  |
 | `resolve-from` | 4.0.0 | MIT | prod |  |
 | `rolldown` | 1.2.19 | MIT | dev |  |
 | `scheduler` | 0.23.2 | MIT | prod |  |
+| `set-cookie-parser` | 2.7.3 | MIT | prod |  |
 | `set-function-length` | 1.2.2 | MIT | prod |  |
 | `source-map` | 0.5.7 | BSD-3-Clause | prod |  |
 | `source-map-js` | 1.2.2 | BSD-3-Clause | dev |  |
@@ -884,7 +885,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `cose-base` | 1.0.3 | MIT | prod |  |
 | `cose-base` | 2.2.0 | MIT | prod |  |
 | `cosmiconfig` | 8.3.6 | MIT | prod |  |
-| `cross-spawn` | 7.0.6 | MIT | prod |  |
+| `cross-spawn` | 7.1.2 | MIT | prod |  |
 | `crypto-random-string` | 4.0.0 | MIT | prod |  |
 | `css-blank-pseudo` | 7.0.1 | MIT-0 | prod |  |
 | `css-declaration-sorter` | 7.4.0 | ISC | prod |  |
@@ -1101,7 +1102,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `http-errors` | 2.0.1 | MIT | prod |  |
 | `http-parser-js` | 0.5.10 | MIT | prod |  |
 | `http-proxy` | 1.18.1 | MIT | prod |  |
-| `http-proxy-middleware` | 2.0.11 | MIT | prod |  |
+| `http-proxy-middleware` | 2.0.12 | MIT | prod |  |
 | `http2-wrapper` | 2.2.1 | MIT | prod |  |
 | `human-signals` | 2.1.0 | Apache-2.0 | prod |  |
 | `hyperdyperid` | 1.2.0 | MIT | prod |  |
@@ -1641,15 +1642,15 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `webpack-merge` | 6.0.1 | MIT | prod |  |
 | `webpack-sources` | 3.6.0 | MIT | prod |  |
 | `webpackbar` | 7.0.0 | MIT | prod |  |
-| `websocket-driver` | 0.7.5 | Apache-2.0 | prod |  |
-| `websocket-extensions` | 0.1.4 | Apache-2.0 | prod |  |
+| `websocket-driver` | 0.8.3 | Apache-2.0 | prod |  |
+| `websocket-extensions` | 0.3.0 | Apache-2.0 | prod |  |
 | `which` | 2.0.2 | ISC | prod |  |
 | `widest-line` | 4.0.1 | MIT | prod |  |
 | `wildcard` | 2.0.1 | MIT | prod |  |
 | `wrap-ansi` | 8.1.0 | MIT | prod |  |
 | `write-file-atomic` | 3.0.3 | ISC | prod |  |
-| `ws` | 7.5.13 | MIT | prod |  |
-| `ws` | 8.22.0 | MIT | prod |  |
+| `ws` | 7.5.14 | MIT | prod |  |
+| `ws` | 8.23.1 | MIT | prod |  |
 | `wsl-utils` | 0.1.0 | MIT | prod |  |
 | `xdg-basedir` | 5.1.0 | MIT | prod |  |
 | `xml-js` | 1.6.11 | MIT | prod |  |
@@ -1668,9 +1669,9 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `@fastify/forwarded` | 3.1.2 | MIT | prod |  |
 | `@fastify/merge-json-schemas` | 0.2.2 | MIT | prod |  |
 | `@fastify/proxy-addr` | 5.1.2 | MIT | prod |  |
-| `@fastify/swagger` | 9.9.3 | MIT | prod |  |
+| `@fastify/swagger` | 9.9.5 | MIT | prod |  |
 | `@pinojs/redact` | 0.4.0 | MIT | prod |  |
-| `@types/node` | 24.10.0 | MIT | dev |  |
+| `@types/node` | 24.19.2 | MIT | dev |  |
 | `@typescript/typescript-aix-ppc64` | 7.0.2 | Apache-2.0 | dev |  |
 | `@typescript/typescript-darwin-arm64` | 7.0.2 | Apache-2.0 | dev |  |
 | `@typescript/typescript-darwin-x64` | 7.0.2 | Apache-2.0 | dev |  |
@@ -1710,7 +1711,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `fastq` | 1.20.3 | ISC | prod |  |
 | `find-my-way` | 9.10.0 | MIT | prod |  |
 | `ipaddr.js` | 2.5.0 | MIT | prod |  |
-| `jose` | 6.2.15 | MIT | prod |  |
+| `jose` | 6.2.18 | MIT | prod |  |
 | `json-schema-ref-resolver` | 3.0.1 | MIT | prod |  |
 | `json-schema-resolver` | 3.0.0 | MIT | prod |  |
 | `json-schema-traverse` | 1.0.0 | MIT | prod |  |
@@ -1738,16 +1739,16 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `thread-stream` | 4.2.1 | MIT | prod |  |
 | `toad-cache` | 3.7.4 | MIT | prod |  |
 | `typescript` | 7.0.2 | Apache-2.0 | dev |  |
-| `undici-types` | 7.16.0 | MIT | dev |  |
+| `undici-types` | 7.24.6 | MIT | dev |  |
 | `yaml` | 2.9.1 | ISC | prod |  |
 
 ## npm: e2e/web
 
 | Tên | Phiên bản | Giấy phép | Phạm vi | Ngoại lệ |
 |---|---|---|---|---|
-| `@playwright/test` | 1.65.0 | Apache-2.0 | dev |  |
-| `playwright` | 1.65.0 | Apache-2.0 | dev |  |
-| `playwright-core` | 1.65.0 | Apache-2.0 | dev |  |
+| `@playwright/test` | 1.65.1 | Apache-2.0 | dev |  |
+| `playwright` | 1.65.1 | Apache-2.0 | dev |  |
+| `playwright-core` | 1.65.1 | Apache-2.0 | dev |  |
 
 ## Maven: backend
 
@@ -1763,10 +1764,10 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `com.diffplug.spotless:spotless-lib-extra` | 3.3.1 | Apache-2.0 | plugin |  |
 | `com.diffplug.spotless:spotless-maven-plugin` | 2.46.1 | Apache-2.0 | plugin |  |
 | `com.fasterxml.jackson.core:jackson-annotations` | 2.21 | Apache-2.0 | compile,test,plugin |  |
-| `com.fasterxml.jackson.core:jackson-core` | 2.21.7 | Apache-2.0 | compile |  |
-| `com.fasterxml.jackson.core:jackson-databind` | 2.21.7 | Apache-2.0 | compile |  |
-| `com.fasterxml.jackson.dataformat:jackson-dataformat-yaml` | 2.21.7 | Apache-2.0 | compile |  |
-| `com.fasterxml.jackson.datatype:jackson-datatype-jsr310` | 2.21.7 | Apache-2.0 | compile |  |
+| `com.fasterxml.jackson.core:jackson-core` | 2.21.8 | Apache-2.0 | compile |  |
+| `com.fasterxml.jackson.core:jackson-databind` | 2.21.8 | Apache-2.0 | compile |  |
+| `com.fasterxml.jackson.dataformat:jackson-dataformat-yaml` | 2.21.8 | Apache-2.0 | compile |  |
+| `com.fasterxml.jackson.datatype:jackson-datatype-jsr310` | 2.21.8 | Apache-2.0 | compile |  |
 | `com.fasterxml.uuid:java-uuid-generator` | 5.1.0 | Apache-2.0 | compile |  |
 | `com.fasterxml:classmate` | 1.7.3 | Apache-2.0 | compile |  |
 | `com.github.cliftonlabs:json-simple` | 3.0.2 | Apache-2.0 | plugin |  |
@@ -1840,13 +1841,13 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `commons-logging:commons-logging` | 1.3.6 | Apache-2.0 | compile,test |  |
 | `commons-logging:commons-logging` | 1.4.0 | Apache-2.0 | plugin |  |
 | `dev.equo.ide:solstice` | 1.8.1 | EPL-2.0 | plugin |  |
-| `io.micrometer:micrometer-commons` | 1.16.8 | Apache-2.0 | plugin |  |
-| `io.micrometer:micrometer-commons` | 1.17.2 | Apache-2.0 | compile,test |  |
-| `io.micrometer:micrometer-core` | 1.17.2 | Apache-2.0 | compile |  |
-| `io.micrometer:micrometer-jakarta9` | 1.17.2 | Apache-2.0 | compile |  |
-| `io.micrometer:micrometer-observation` | 1.16.8 | Apache-2.0 | plugin |  |
-| `io.micrometer:micrometer-observation` | 1.17.2 | Apache-2.0 | compile,test |  |
-| `io.micrometer:micrometer-registry-prometheus` | 1.17.2 | Apache-2.0 | compile |  |
+| `io.micrometer:micrometer-commons` | 1.16.9 | Apache-2.0 | plugin |  |
+| `io.micrometer:micrometer-commons` | 1.17.3 | Apache-2.0 | compile,test |  |
+| `io.micrometer:micrometer-core` | 1.17.3 | Apache-2.0 | compile |  |
+| `io.micrometer:micrometer-jakarta9` | 1.17.3 | Apache-2.0 | compile |  |
+| `io.micrometer:micrometer-observation` | 1.16.9 | Apache-2.0 | plugin |  |
+| `io.micrometer:micrometer-observation` | 1.17.3 | Apache-2.0 | compile,test |  |
+| `io.micrometer:micrometer-registry-prometheus` | 1.17.3 | Apache-2.0 | compile |  |
 | `io.prometheus:prometheus-metrics-config` | 1.7.0 | Apache-2.0 | compile |  |
 | `io.prometheus:prometheus-metrics-core` | 1.7.0 | Apache-2.0 | compile |  |
 | `io.prometheus:prometheus-metrics-exposition-formats` | 1.7.0 | Apache-2.0 | runtime |  |
@@ -1868,13 +1869,13 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `javax.servlet:javax.servlet-api` | 3.1.0 | CDDL-1.1 OR GPL-2.0-only WITH Classpath-exception-2.0 | plugin |  |
 | `jaxen:jaxen` | 2.0.6 | BSD-3-Clause | plugin |  |
 | `joda-time:joda-time` | 2.14.0 | Apache-2.0 | compile |  |
-| `net.bytebuddy:byte-buddy` | 1.18.15 | Apache-2.0 | runtime,test |  |
-| `net.bytebuddy:byte-buddy-agent` | 1.18.15 | Apache-2.0 | test |  |
+| `net.bytebuddy:byte-buddy` | 1.18.17 | Apache-2.0 | runtime,test |  |
+| `net.bytebuddy:byte-buddy-agent` | 1.18.17 | Apache-2.0 | test |  |
 | `net.java.dev.jna:jna` | 5.17.0 | LGPL-2.1-or-later OR Apache-2.0 | plugin |  |
 | `net.java.dev.jna:jna` | 5.18.1 | LGPL-2.1-or-later OR Apache-2.0 | test |  |
 | `net.java.dev.jna:jna-platform` | 5.17.0 | LGPL-2.1-or-later OR Apache-2.0 | plugin |  |
-| `net.minidev:accessors-smart` | 2.6.0 | Apache-2.0 | compile,test |  |
-| `net.minidev:json-smart` | 2.6.0 | Apache-2.0 | compile,test |  |
+| `net.minidev:accessors-smart` | 2.6.1 | Apache-2.0 | compile,test |  |
+| `net.minidev:json-smart` | 2.6.1 | Apache-2.0 | compile,test |  |
 | `net.sf.saxon:Saxon-HE` | 12.10 | MPL-2.0 | plugin |  |
 | `org.antlr:antlr4-runtime` | 4.13.2 | BSD-3-Clause | compile,test |  |
 | `org.antlr:antlr4-runtime` | 4.7.2 | BSD-3-Clause | plugin |  |
@@ -1961,9 +1962,9 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `org.apache.velocity.tools:velocity-tools-generic` | 3.1 | Apache-2.0 | plugin |  |
 | `org.apache.velocity:velocity-engine-core` | 2.4.1 | Apache-2.0 | plugin |  |
 | `org.apiguardian:apiguardian-api` | 1.1.2 | Apache-2.0 | test |  |
-| `org.aspectj:aspectjweaver` | 1.9.25.1 | EPL-2.0 | compile,test |  |
+| `org.aspectj:aspectjweaver` | 1.9.27 | EPL-2.0 | compile,test |  |
 | `org.assertj:assertj-core` | 3.27.7 | Apache-2.0 | test |  |
-| `org.attoparser:attoparser` | 2.0.7.RELEASE | Apache-2.0 | compile |  |
+| `org.attoparser:attoparser` | 2.0.10.RELEASE | Apache-2.0 | compile |  |
 | `org.awaitility:awaitility` | 4.3.0 | Apache-2.0 | test |  |
 | `org.checkerframework:checker-qual` | 3.55.1 | MIT | runtime |  |
 | `org.checkerframework:checker-qual` | 4.2.3 | MIT | plugin |  |
@@ -2069,8 +2070,8 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `org.hamcrest:hamcrest` | 3.0 | BSD-3-Clause | test |  |
 | `org.hdrhistogram:HdrHistogram` | 2.2.2 | CC0-1.0 OR BSD-2-Clause | runtime |  |
 | `org.hibernate.models:hibernate-models` | 1.1.2 | Apache-2.0 | runtime,test |  |
-| `org.hibernate.orm:hibernate-core` | 7.4.13.Final | Apache-2.0 | compile,test |  |
-| `org.hibernate.validator:hibernate-validator` | 9.1.5.Final | Apache-2.0 | compile |  |
+| `org.hibernate.orm:hibernate-core` | 7.4.15.Final | Apache-2.0 | compile,test |  |
+| `org.hibernate.validator:hibernate-validator` | 9.1.6.Final | Apache-2.0 | compile |  |
 | `org.iq80.snappy:snappy` | 0.4 | Apache-2.0 | plugin |  |
 | `org.jacoco:jacoco-maven-plugin` | 0.8.13 | EPL-2.0 | plugin |  |
 | `org.jacoco:org.jacoco.agent` | 0.8.13 | EPL-2.0 | plugin |  |
@@ -2100,8 +2101,8 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `org.objenesis:objenesis` | 3.3 | Apache-2.0 | test |  |
 | `org.opentest4j:opentest4j` | 1.3.0 | Apache-2.0 | test |  |
 | `org.ow2.asm:asm` | 9.11 | BSD-3-Clause | plugin |  |
+| `org.ow2.asm:asm` | 9.11.1 | BSD-3-Clause | compile,test |  |
 | `org.ow2.asm:asm` | 9.7 | BSD-3-Clause | plugin |  |
-| `org.ow2.asm:asm` | 9.7.1 | BSD-3-Clause | compile,test |  |
 | `org.ow2.asm:asm` | 9.8 | BSD-3-Clause | plugin |  |
 | `org.ow2.asm:asm` | 9.9.1 | BSD-3-Clause | plugin |  |
 | `org.ow2.asm:asm-analysis` | 9.11 | BSD-3-Clause | plugin |  |
@@ -2127,104 +2128,104 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `org.sonatype.plexus:plexus-build-api` | 0.0.7 | Apache-2.0 | plugin |  |
 | `org.springdoc:springdoc-openapi-starter-common` | 3.2.0 | Apache-2.0 | compile |  |
 | `org.springdoc:springdoc-openapi-starter-webmvc-api` | 3.2.0 | Apache-2.0 | compile |  |
-| `org.springframework.boot:spring-boot` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-actuator` | 4.1.2 | Apache-2.0 | compile |  |
-| `org.springframework.boot:spring-boot-actuator-autoconfigure` | 4.1.2 | Apache-2.0 | compile |  |
-| `org.springframework.boot:spring-boot-autoconfigure` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-buildpack-platform` | 4.1.2 | Apache-2.0 | plugin |  |
-| `org.springframework.boot:spring-boot-data-commons` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-data-jpa` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-data-jpa-test` | 4.1.2 | Apache-2.0 | test |  |
-| `org.springframework.boot:spring-boot-flyway` | 4.1.2 | Apache-2.0 | compile |  |
-| `org.springframework.boot:spring-boot-health` | 4.1.2 | Apache-2.0 | compile |  |
-| `org.springframework.boot:spring-boot-hibernate` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-http-converter` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-jackson` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-jdbc` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-jdbc-test` | 4.1.2 | Apache-2.0 | test |  |
-| `org.springframework.boot:spring-boot-jpa` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-jpa-test` | 4.1.2 | Apache-2.0 | test |  |
-| `org.springframework.boot:spring-boot-loader-tools` | 4.1.2 | Apache-2.0 | plugin |  |
-| `org.springframework.boot:spring-boot-maven-plugin` | 4.1.2 | Apache-2.0 | plugin |  |
-| `org.springframework.boot:spring-boot-micrometer-metrics` | 4.1.2 | Apache-2.0 | compile |  |
-| `org.springframework.boot:spring-boot-micrometer-observation` | 4.1.2 | Apache-2.0 | compile |  |
-| `org.springframework.boot:spring-boot-persistence` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-resttestclient` | 4.1.2 | Apache-2.0 | test |  |
-| `org.springframework.boot:spring-boot-security` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-security-oauth2-client` | 4.1.2 | Apache-2.0 | compile |  |
-| `org.springframework.boot:spring-boot-security-oauth2-resource-server` | 4.1.2 | Apache-2.0 | compile |  |
-| `org.springframework.boot:spring-boot-security-test` | 4.1.2 | Apache-2.0 | test |  |
-| `org.springframework.boot:spring-boot-servlet` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-sql` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-starter` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-starter-actuator` | 4.1.2 | Apache-2.0 | compile |  |
-| `org.springframework.boot:spring-boot-starter-data-jpa` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-starter-data-jpa-test` | 4.1.2 | Apache-2.0 | test |  |
-| `org.springframework.boot:spring-boot-starter-flyway` | 4.1.2 | Apache-2.0 | compile |  |
-| `org.springframework.boot:spring-boot-starter-jackson` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-starter-jackson-test` | 4.1.2 | Apache-2.0 | test |  |
-| `org.springframework.boot:spring-boot-starter-jdbc` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-starter-jdbc-test` | 4.1.2 | Apache-2.0 | test |  |
-| `org.springframework.boot:spring-boot-starter-logging` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-starter-micrometer-metrics` | 4.1.2 | Apache-2.0 | compile |  |
-| `org.springframework.boot:spring-boot-starter-oauth2-client` | 4.1.2 | Apache-2.0 | compile |  |
-| `org.springframework.boot:spring-boot-starter-oauth2-resource-server` | 4.1.2 | Apache-2.0 | compile |  |
-| `org.springframework.boot:spring-boot-starter-parent` | 4.1.2 | Apache-2.0 | bom |  |
-| `org.springframework.boot:spring-boot-starter-security` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-starter-security-test` | 4.1.2 | Apache-2.0 | test |  |
-| `org.springframework.boot:spring-boot-starter-test` | 4.1.2 | Apache-2.0 | test |  |
-| `org.springframework.boot:spring-boot-starter-thymeleaf` | 4.1.2 | Apache-2.0 | compile |  |
-| `org.springframework.boot:spring-boot-starter-tomcat` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-starter-tomcat-runtime` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-starter-validation` | 4.1.2 | Apache-2.0 | compile |  |
-| `org.springframework.boot:spring-boot-starter-web` | 4.1.2 | Apache-2.0 | compile |  |
-| `org.springframework.boot:spring-boot-starter-webmvc` | 4.1.2 | Apache-2.0 | test |  |
-| `org.springframework.boot:spring-boot-starter-webmvc-test` | 4.1.2 | Apache-2.0 | test |  |
-| `org.springframework.boot:spring-boot-test` | 4.1.2 | Apache-2.0 | test |  |
-| `org.springframework.boot:spring-boot-test-autoconfigure` | 4.1.2 | Apache-2.0 | test |  |
-| `org.springframework.boot:spring-boot-testcontainers` | 4.1.2 | Apache-2.0 | test |  |
-| `org.springframework.boot:spring-boot-thymeleaf` | 4.1.2 | Apache-2.0 | compile |  |
-| `org.springframework.boot:spring-boot-tomcat` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-transaction` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-validation` | 4.1.2 | Apache-2.0 | compile |  |
-| `org.springframework.boot:spring-boot-web-server` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-webmvc` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.boot:spring-boot-webmvc-test` | 4.1.2 | Apache-2.0 | test |  |
-| `org.springframework.data:spring-data-commons` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.data:spring-data-jpa` | 4.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.security:spring-security-config` | 7.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.security:spring-security-core` | 7.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.security:spring-security-crypto` | 7.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework.security:spring-security-oauth2-client` | 7.1.2 | Apache-2.0 | compile |  |
-| `org.springframework.security:spring-security-oauth2-core` | 7.1.2 | Apache-2.0 | compile |  |
-| `org.springframework.security:spring-security-oauth2-jose` | 7.1.2 | Apache-2.0 | compile |  |
-| `org.springframework.security:spring-security-oauth2-resource-server` | 7.1.2 | Apache-2.0 | compile |  |
-| `org.springframework.security:spring-security-test` | 7.1.2 | Apache-2.0 | test |  |
-| `org.springframework.security:spring-security-web` | 7.1.2 | Apache-2.0 | compile,test |  |
-| `org.springframework:spring-aop` | 7.0.10 | Apache-2.0 | compile,test,plugin |  |
-| `org.springframework:spring-aspects` | 7.0.10 | Apache-2.0 | compile,test |  |
-| `org.springframework:spring-beans` | 7.0.10 | Apache-2.0 | compile,test,plugin |  |
-| `org.springframework:spring-context` | 7.0.10 | Apache-2.0 | compile,test,plugin |  |
-| `org.springframework:spring-core` | 7.0.10 | Apache-2.0 | compile,test,plugin |  |
-| `org.springframework:spring-expression` | 7.0.10 | Apache-2.0 | compile,test,plugin |  |
-| `org.springframework:spring-jdbc` | 7.0.10 | Apache-2.0 | compile,test |  |
-| `org.springframework:spring-orm` | 7.0.10 | Apache-2.0 | compile,test |  |
-| `org.springframework:spring-test` | 7.0.10 | Apache-2.0 | test |  |
-| `org.springframework:spring-tx` | 7.0.10 | Apache-2.0 | compile,test |  |
-| `org.springframework:spring-web` | 7.0.10 | Apache-2.0 | compile,test |  |
-| `org.springframework:spring-webmvc` | 7.0.10 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-actuator` | 4.1.3 | Apache-2.0 | compile |  |
+| `org.springframework.boot:spring-boot-actuator-autoconfigure` | 4.1.3 | Apache-2.0 | compile |  |
+| `org.springframework.boot:spring-boot-autoconfigure` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-buildpack-platform` | 4.1.3 | Apache-2.0 | plugin |  |
+| `org.springframework.boot:spring-boot-data-commons` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-data-jpa` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-data-jpa-test` | 4.1.3 | Apache-2.0 | test |  |
+| `org.springframework.boot:spring-boot-flyway` | 4.1.3 | Apache-2.0 | compile |  |
+| `org.springframework.boot:spring-boot-health` | 4.1.3 | Apache-2.0 | compile |  |
+| `org.springframework.boot:spring-boot-hibernate` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-http-converter` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-jackson` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-jdbc` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-jdbc-test` | 4.1.3 | Apache-2.0 | test |  |
+| `org.springframework.boot:spring-boot-jpa` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-jpa-test` | 4.1.3 | Apache-2.0 | test |  |
+| `org.springframework.boot:spring-boot-loader-tools` | 4.1.3 | Apache-2.0 | plugin |  |
+| `org.springframework.boot:spring-boot-maven-plugin` | 4.1.3 | Apache-2.0 | plugin |  |
+| `org.springframework.boot:spring-boot-micrometer-metrics` | 4.1.3 | Apache-2.0 | compile |  |
+| `org.springframework.boot:spring-boot-micrometer-observation` | 4.1.3 | Apache-2.0 | compile |  |
+| `org.springframework.boot:spring-boot-persistence` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-resttestclient` | 4.1.3 | Apache-2.0 | test |  |
+| `org.springframework.boot:spring-boot-security` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-security-oauth2-client` | 4.1.3 | Apache-2.0 | compile |  |
+| `org.springframework.boot:spring-boot-security-oauth2-resource-server` | 4.1.3 | Apache-2.0 | compile |  |
+| `org.springframework.boot:spring-boot-security-test` | 4.1.3 | Apache-2.0 | test |  |
+| `org.springframework.boot:spring-boot-servlet` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-sql` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-starter` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-starter-actuator` | 4.1.3 | Apache-2.0 | compile |  |
+| `org.springframework.boot:spring-boot-starter-data-jpa` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-starter-data-jpa-test` | 4.1.3 | Apache-2.0 | test |  |
+| `org.springframework.boot:spring-boot-starter-flyway` | 4.1.3 | Apache-2.0 | compile |  |
+| `org.springframework.boot:spring-boot-starter-jackson` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-starter-jackson-test` | 4.1.3 | Apache-2.0 | test |  |
+| `org.springframework.boot:spring-boot-starter-jdbc` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-starter-jdbc-test` | 4.1.3 | Apache-2.0 | test |  |
+| `org.springframework.boot:spring-boot-starter-logging` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-starter-micrometer-metrics` | 4.1.3 | Apache-2.0 | compile |  |
+| `org.springframework.boot:spring-boot-starter-oauth2-client` | 4.1.3 | Apache-2.0 | compile |  |
+| `org.springframework.boot:spring-boot-starter-oauth2-resource-server` | 4.1.3 | Apache-2.0 | compile |  |
+| `org.springframework.boot:spring-boot-starter-parent` | 4.1.3 | Apache-2.0 | bom |  |
+| `org.springframework.boot:spring-boot-starter-security` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-starter-security-test` | 4.1.3 | Apache-2.0 | test |  |
+| `org.springframework.boot:spring-boot-starter-test` | 4.1.3 | Apache-2.0 | test |  |
+| `org.springframework.boot:spring-boot-starter-thymeleaf` | 4.1.3 | Apache-2.0 | compile |  |
+| `org.springframework.boot:spring-boot-starter-tomcat` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-starter-tomcat-runtime` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-starter-validation` | 4.1.3 | Apache-2.0 | compile |  |
+| `org.springframework.boot:spring-boot-starter-web` | 4.1.3 | Apache-2.0 | compile |  |
+| `org.springframework.boot:spring-boot-starter-webmvc` | 4.1.3 | Apache-2.0 | test |  |
+| `org.springframework.boot:spring-boot-starter-webmvc-test` | 4.1.3 | Apache-2.0 | test |  |
+| `org.springframework.boot:spring-boot-test` | 4.1.3 | Apache-2.0 | test |  |
+| `org.springframework.boot:spring-boot-test-autoconfigure` | 4.1.3 | Apache-2.0 | test |  |
+| `org.springframework.boot:spring-boot-testcontainers` | 4.1.3 | Apache-2.0 | test |  |
+| `org.springframework.boot:spring-boot-thymeleaf` | 4.1.3 | Apache-2.0 | compile |  |
+| `org.springframework.boot:spring-boot-tomcat` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-transaction` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-validation` | 4.1.3 | Apache-2.0 | compile |  |
+| `org.springframework.boot:spring-boot-web-server` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-webmvc` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.boot:spring-boot-webmvc-test` | 4.1.3 | Apache-2.0 | test |  |
+| `org.springframework.data:spring-data-commons` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.data:spring-data-jpa` | 4.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.security:spring-security-config` | 7.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.security:spring-security-core` | 7.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.security:spring-security-crypto` | 7.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework.security:spring-security-oauth2-client` | 7.1.3 | Apache-2.0 | compile |  |
+| `org.springframework.security:spring-security-oauth2-core` | 7.1.3 | Apache-2.0 | compile |  |
+| `org.springframework.security:spring-security-oauth2-jose` | 7.1.3 | Apache-2.0 | compile |  |
+| `org.springframework.security:spring-security-oauth2-resource-server` | 7.1.3 | Apache-2.0 | compile |  |
+| `org.springframework.security:spring-security-test` | 7.1.3 | Apache-2.0 | test |  |
+| `org.springframework.security:spring-security-web` | 7.1.3 | Apache-2.0 | compile,test |  |
+| `org.springframework:spring-aop` | 7.0.11 | Apache-2.0 | compile,test,plugin |  |
+| `org.springframework:spring-aspects` | 7.0.11 | Apache-2.0 | compile,test |  |
+| `org.springframework:spring-beans` | 7.0.11 | Apache-2.0 | compile,test,plugin |  |
+| `org.springframework:spring-context` | 7.0.11 | Apache-2.0 | compile,test,plugin |  |
+| `org.springframework:spring-core` | 7.0.11 | Apache-2.0 | compile,test,plugin |  |
+| `org.springframework:spring-expression` | 7.0.11 | Apache-2.0 | compile,test,plugin |  |
+| `org.springframework:spring-jdbc` | 7.0.11 | Apache-2.0 | compile,test |  |
+| `org.springframework:spring-orm` | 7.0.11 | Apache-2.0 | compile,test |  |
+| `org.springframework:spring-test` | 7.0.11 | Apache-2.0 | test |  |
+| `org.springframework:spring-tx` | 7.0.11 | Apache-2.0 | compile,test |  |
+| `org.springframework:spring-web` | 7.0.11 | Apache-2.0 | compile,test |  |
+| `org.springframework:spring-webmvc` | 7.0.11 | Apache-2.0 | compile,test |  |
 | `org.testcontainers:testcontainers` | 2.0.5 | MIT | test |  |
 | `org.testcontainers:testcontainers-database-commons` | 2.0.5 | MIT | test |  |
 | `org.testcontainers:testcontainers-jdbc` | 2.0.5 | MIT | test |  |
 | `org.testcontainers:testcontainers-junit-jupiter` | 2.0.5 | MIT | test |  |
 | `org.testcontainers:testcontainers-postgresql` | 2.0.5 | MIT | test |  |
-| `org.thymeleaf:thymeleaf` | 3.1.5.RELEASE | Apache-2.0 | compile |  |
-| `org.thymeleaf:thymeleaf-spring6` | 3.1.5.RELEASE | Apache-2.0 | compile |  |
+| `org.thymeleaf:thymeleaf` | 3.1.7.RELEASE | Apache-2.0 | compile |  |
+| `org.thymeleaf:thymeleaf-spring6` | 3.1.7.RELEASE | Apache-2.0 | compile |  |
 | `org.tomlj:tomlj` | 1.0.0 | Apache-2.0 | plugin |  |
 | `org.tukaani:xz` | 1.11 | 0BSD | plugin |  |
 | `org.tukaani:xz` | 1.12 | 0BSD | plugin |  |
 | `org.tukaani:xz` | 1.9 | Public Domain | plugin | Public domain dedication of the xz Java library, not an OSI licence (later versions are 0BSD). Used only by a Maven plugin while the backend is built; the product uses the 0BSD versions or none. |
-| `org.unbescape:unbescape` | 1.1.6.RELEASE | Apache-2.0 | compile |  |
+| `org.unbescape:unbescape` | 1.1.8.RELEASE | Apache-2.0 | compile |  |
 | `org.vafer:jdependency` | 2.10 | Apache-2.0 | plugin |  |
 | `org.vafer:jdependency` | 2.15 | Apache-2.0 | plugin |  |
 | `org.wiremock:wiremock-standalone` | 3.13.2 | Apache-2.0 | test |  |
@@ -2261,8 +2262,8 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `software.amazon.awssdk:url-connection-client` | 2.57.10 | Apache-2.0 | compile |  |
 | `software.amazon.awssdk:utils` | 2.57.10 | Apache-2.0 | compile |  |
 | `software.amazon.awssdk:utils-lite` | 2.57.10 | Apache-2.0 | compile |  |
-| `tools.jackson.core:jackson-core` | 3.1.7 | Apache-2.0 | compile,test,plugin |  |
-| `tools.jackson.core:jackson-databind` | 3.1.7 | Apache-2.0 | compile,test,plugin |  |
+| `tools.jackson.core:jackson-core` | 3.1.8 | Apache-2.0 | compile,test,plugin |  |
+| `tools.jackson.core:jackson-databind` | 3.1.8 | Apache-2.0 | compile,test,plugin |  |
 
 ## GitHub Actions
 
@@ -2280,7 +2281,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `docker/build-push-action` | v7.4.0 | Apache-2.0 | ci |  |
 | `docker/login-action` | v4.8.0 | Apache-2.0 | ci |  |
 | `docker/setup-buildx-action` | v4.4.1 | Apache-2.0 | ci |  |
-| `github/codeql-action/upload-sarif` | v4.39.3 | MIT | ci |  |
+| `github/codeql-action/upload-sarif` | v4.39.4 | MIT | ci |  |
 | `ossf/scorecard-action` | v2.6.0 | Apache-2.0 | ci |  |
 
 ## Go: pgschema trong image backend
@@ -2782,7 +2783,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `gitleaks/gitleaks` | v8.30.1 | MIT | image |  |
 | `nginx` | 1.30-alpine-slim | BSD-2-Clause | image |  |
 | `node` | 22-alpine | MIT | image |  |
-| `node` | 24.16.0-alpine | MIT | image |  |
+| `node` | 24.22.3-alpine | MIT | image |  |
 | `pgplex/pgschema` | 1.13.4 | Apache-2.0 | image |  |
 | `postgres` | 16-bookworm | PostgreSQL | image |  |
 | `prom/prometheus` | v3.13.5 | Apache-2.0 | image |  |

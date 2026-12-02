@@ -148,6 +148,7 @@ State có sẵn mà thiếu hoặc sai master key thì trợ lý không khởi �
 
 Một trợ lý phục vụ nhiều người, mỗi người có state riêng; không chạy nhiều bản trên cùng SQLite.
 Số đo nghiệm thu của bộ phân loại lấy trên câu do đội viết, chưa trên hồ sơ thật.
+CI chặn khi số đo của một nhiệm vụ đã đạt tụt dưới điều kiện phát hành ([`tools/classifier/README.md`](../tools/classifier/README.md#điều-kiện-phát-hành)).
 Hỏi đáp mở, embedding, reranker và tác tử tự tạo đề xuất theo sự kiện chưa có.
 
 ### Thu hồi và thay khóa

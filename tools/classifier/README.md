@@ -32,7 +32,7 @@ Tệp [định nghĩa nhãn](labels.json) ghi thực thể, trường và tập 
 | `eval/tuning/` | Tập chỉnh theo từng nhiệm vụ, để chọn ngưỡng và siêu tham số |
 | `eval/acceptance/` | Bộ nghiệm thu do đội viết tay, để đo trước khi phát hành |
 | `model/` | Trọng số `<nhiệm vụ>.json` do `train.py` ghi |
-| `fetch.py`, `train.py`, `evaluate.py` | Lấy dữ liệu ngoài, huấn luyện, đo |
+| `fetch.py`, `train.py`, `evaluate.py` | Lấy dữ liệu ngoài, huấn luyện, đo và kiểm điều kiện nghiệm thu |
 | `features.py`, `noise.py` | Trích đặc trưng, lọc lệnh chèn, suy luận; sinh biến thể nhiễu của câu |
 | `make_parity_fixture.py` | Sinh bộ đối chiếu giữa Python và Node của trợ lý |
 | [`MODEL_CARD.md`](MODEL_CARD.md) | Số đo, giới hạn và cách dùng đúng |
@@ -80,7 +80,7 @@ Bản công bố [Kaggle phiên bản 2](https://www.kaggle.com/datasets/hittung
 3. **Huấn luyện và đo.**
    Từ gốc repo chạy `python3 tools/classifier/fetch.py`, rồi `python3 tools/classifier/train.py --task <task>`.
    Công cụ tạo `tools/classifier/model/<task>.json`.
-   Đo bộ nghiệm thu bằng `python3 tools/classifier/evaluate.py --task <task> --input tools/classifier/eval/acceptance/<task>.csv` và lưu kết quả để quyết định bật.
+   Đo bộ nghiệm thu bằng `python3 tools/classifier/evaluate.py --task <task> --input tools/classifier/eval/acceptance/<task>.csv` và lưu kết quả để quyết định bật; nhiệm vụ đạt điều kiện phát hành thì thêm vào vòng lặp của bước `The classifier reaches the release conditions` ở `.github/workflows/ci-assistant.yml`.
 4. **Nạp trọng số vào trợ lý.**
    Trong bản cài full, đặt tệp trọng số vào `deploy/data/assistant/private/classifiers/` sao cho tiến trình trong container đọc được.
    Đặt `ASSISTANT_CLASSIFIERS_DIR=/run/secrets/classifiers` trong `deploy/.env` và chạy `dxos start` để nạp lại dịch vụ với cấu hình đó.
@@ -117,6 +117,18 @@ JSONL nhận cùng tên cột CSV hoặc các khóa `id`, `title`, `text`, `labe
 Các cột bổ sung được bỏ qua.
 Dùng `--output` để lưu báo cáo vào đường dẫn chỉ định.
 Lệnh có `--input` chỉ cần trọng số và tệp đầu vào được chỉ định.
+
+### Điều kiện phát hành
+
+`--check` cùng `--input` thoát với mã 1 khi nhiệm vụ chưa đạt điều kiện phát hành của [`MODEL_CARD.md`](MODEL_CARD.md) trên bộ nghiệm thu: đúng trên câu có đề xuất ít nhất 95%, độ phủ ít nhất 50% và từ chối đủ mọi câu cần từ chối.
+Lệnh in từng điều kiện chưa đạt ra stderr; không có `--input` thì `--check` bị từ chối, vì điều kiện tính trên bộ nghiệm thu, không tính trên tập dev.
+
+```sh
+python3 tools/classifier/evaluate.py --task <task> --input tools/classifier/eval/acceptance/<task>.csv --check
+python3 -m unittest discover -s tools/classifier/tests
+```
+
+Workflow `Assistant` chạy cả hai lệnh cho `onestop`, `itaccess`, `support` và `clinic`; `retail` chưa đạt nên chưa nằm trong danh sách.
 
 ### Cách tính
 

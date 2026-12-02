@@ -8,6 +8,7 @@ import json
 from math import ceil
 import os
 from pathlib import Path
+import sys
 from time import perf_counter_ns
 import tempfile
 
@@ -33,6 +34,27 @@ def metrics(expected, proposals):
     refused_correctly = sum(gold == pred == REFUSE
                             for gold, pred in zip(expected, proposals, strict=True))
     return offered, correct, covered, in_scope, refused_correctly, len(expected) - in_scope
+
+
+# Điều kiện phát hành của một nhiệm vụ trên bộ nghiệm thu (MODEL_CARD.md): mức tối thiểu của đúng trên đề xuất và của độ
+# phủ, theo phần trăm, và từ chối đủ mọi câu cần từ chối.
+MIN_CORRECT_PERCENT = 95
+MIN_COVERAGE_PERCENT = 50
+
+
+def gate_failures(task, expected, proposals):
+    """Các điều kiện phát hành mà số đo của một nhiệm vụ chưa đạt; rỗng khi đạt cả ba."""
+    offered, correct, covered, in_scope, refused_correctly, out_of_scope = metrics(expected, proposals)
+    failures = []
+    if not offered or 100 * correct < MIN_CORRECT_PERCENT * offered:
+        failures.append(
+            f"{task}: đúng trên câu có đề xuất {percent(correct, offered)}, dưới {MIN_CORRECT_PERCENT}%"
+        )
+    if not in_scope or 100 * covered < MIN_COVERAGE_PERCENT * in_scope:
+        failures.append(f"{task}: độ phủ {percent(covered, in_scope)}, dưới {MIN_COVERAGE_PERCENT}%")
+    if not out_of_scope or refused_correctly < out_of_scope:
+        failures.append(f"{task}: từ chối đúng {percent(refused_correctly, out_of_scope)}, chưa đủ mọi câu cần từ chối")
+    return failures
 
 
 def percent(numerator, denominator):
@@ -190,7 +212,11 @@ def main():
     parser.add_argument("--task", required=True, choices=tasks)
     parser.add_argument("--input", type=Path)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--check", action="store_true",
+                        help="thoát với mã 1 khi bộ nghiệm thu của --input chưa đạt điều kiện phát hành")
     args = parser.parse_args()
+    if args.check and args.input is None:
+        parser.error("--check cần --input: điều kiện phát hành tính trên bộ nghiệm thu, không tính trên tập dev")
     model_path = ROOT / "model" / f"{args.task}.json"
     model_bytes = model_path.read_bytes()
     model = json.loads(model_bytes)
@@ -205,6 +231,14 @@ def main():
     if args.output is not None:
         write_report(args.output, args.task, section, args.input is None, tasks)
         print(f"Báo cáo đã ghi vào {args.output}.")
+    if args.check:
+        failures = gate_failures(args.task, [row["label"] for row in rows],
+                                 [predict(model, row)["label"] for row in rows])
+        for failure in failures:
+            print(f"Chưa đạt: {failure}", file=sys.stderr)
+        if failures:
+            sys.exit(1)
+        print(f"Đạt điều kiện phát hành: {args.task}.")
 
 
 if __name__ == "__main__":

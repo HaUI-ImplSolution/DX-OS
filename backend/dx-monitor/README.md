@@ -56,7 +56,7 @@ Nội dung viết cho người quản lý không chuyên IT: biểu đồ là ch
 
 ## Dữ liệu
 
-- Gateway gửi mọi request cho `monitor` theo đợt; `monitor` chỉ giữ `429`, `401`, `404`, `5xx` và request chậm từ 10 giây (`monitor.gateway.slow-exempt-paths` miễn các đường dẫn chậm có chủ đích).
+- Gateway gửi mọi request cho `monitor` theo đợt; `monitor` chỉ giữ `429`, `401`, `404`, `5xx` và request chậm từ 10 giây (`monitor.gateway.slow-exempt-paths` miễn các đường dẫn chậm có chủ đích; mặc định gồm `/inbox/stream`, kênh Hộp việc luôn mở, và người triển khai thêm kênh dài khác vào danh sách này).
   Bỏ qua `401` của chính `/monitor/` khi phiên hết hạn.
 - Mỗi địa chỉ giữ tối đa 100 bản ghi mỗi phút; phần dư cộng vào cột `suppressed` của bản ghi gần nhất cùng địa chỉ và loại, nên số tổng vẫn đủ.
 - Bảng `gateway_event` và `service_health_event` nằm ở schema `monitor` của database chính, xóa sau `monitor.retention-days` (30 ngày) lúc 03:30 mỗi đêm.

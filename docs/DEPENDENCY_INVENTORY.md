@@ -11,7 +11,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 
 | Nhóm | Số gói |
 |---|---|
-| npm: frontend | 289 |
+| npm: frontend | 290 |
 | npm: website | 1332 |
 | npm: assistant | 79 |
 | npm: e2e/web | 3 |
@@ -93,7 +93,6 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `@napi-rs/wasm-runtime` | 1.2.6 | MIT | dev |  |
 | `@oxc-project/types` | 0.156.0 | MIT | dev |  |
 | `@popperjs/core` | 2.11.8 | MIT | prod |  |
-| `@remix-run/router` | 1.23.4 | MIT | prod |  |
 | `@rolldown/binding-android-arm-eabi` | 1.2.19 | MIT | dev |  |
 | `@rolldown/binding-android-arm64` | 1.2.19 | MIT | dev |  |
 | `@rolldown/binding-darwin-arm64` | 1.2.19 | MIT | dev |  |
@@ -172,6 +171,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `classcat` | 5.0.5 | MIT | prod |  |
 | `clsx` | 2.1.1 | MIT | prod |  |
 | `convert-source-map` | 1.9.0 | MIT | prod |  |
+| `cookie` | 1.1.1 | MIT | prod |  |
 | `cosmiconfig` | 7.1.0 | MIT | prod |  |
 | `css-mediaquery` | 0.1.2 | BSD | prod | BSD 3-clause text in its LICENSE file (Yahoo), OSI approved; the package metadata only says BSD. Needed by react-admin. |
 | `csstype` | 3.2.3 | MIT | prod |  |
@@ -284,14 +284,15 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `react-hotkeys-hook` | 5.4.0 | MIT | prod |  |
 | `react-is` | 16.13.1 | MIT | prod |  |
 | `react-is` | 19.3.1 | MIT | prod |  |
-| `react-router` | 6.30.6 | MIT | prod |  |
-| `react-router-dom` | 6.30.6 | MIT | prod |  |
+| `react-router` | 7.18.7 | MIT | prod |  |
+| `react-router-dom` | 7.18.7 | MIT | prod |  |
 | `react-transition-group` | 4.4.5 | BSD-3-Clause | prod |  |
 | `remove-accents` | 0.4.4 | MIT | prod |  |
 | `resolve` | 1.22.13 | MIT | prod |  |
 | `resolve-from` | 4.0.0 | MIT | prod |  |
 | `rolldown` | 1.2.19 | MIT | dev |  |
 | `scheduler` | 0.23.2 | MIT | prod |  |
+| `set-cookie-parser` | 2.7.3 | MIT | prod |  |
 | `set-function-length` | 1.2.2 | MIT | prod |  |
 | `source-map` | 0.5.7 | BSD-3-Clause | prod |  |
 | `source-map-js` | 1.2.2 | BSD-3-Clause | dev |  |
@@ -1101,7 +1102,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `http-errors` | 2.0.1 | MIT | prod |  |
 | `http-parser-js` | 0.5.10 | MIT | prod |  |
 | `http-proxy` | 1.18.1 | MIT | prod |  |
-| `http-proxy-middleware` | 2.0.11 | MIT | prod |  |
+| `http-proxy-middleware` | 2.0.12 | MIT | prod |  |
 | `http2-wrapper` | 2.2.1 | MIT | prod |  |
 | `human-signals` | 2.1.0 | Apache-2.0 | prod |  |
 | `hyperdyperid` | 1.2.0 | MIT | prod |  |
@@ -1641,15 +1642,15 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `webpack-merge` | 6.0.1 | MIT | prod |  |
 | `webpack-sources` | 3.6.0 | MIT | prod |  |
 | `webpackbar` | 7.0.0 | MIT | prod |  |
-| `websocket-driver` | 0.7.5 | Apache-2.0 | prod |  |
-| `websocket-extensions` | 0.1.4 | Apache-2.0 | prod |  |
+| `websocket-driver` | 0.8.3 | Apache-2.0 | prod |  |
+| `websocket-extensions` | 0.3.0 | Apache-2.0 | prod |  |
 | `which` | 2.0.2 | ISC | prod |  |
 | `widest-line` | 4.0.1 | MIT | prod |  |
 | `wildcard` | 2.0.1 | MIT | prod |  |
 | `wrap-ansi` | 8.1.0 | MIT | prod |  |
 | `write-file-atomic` | 3.0.3 | ISC | prod |  |
-| `ws` | 7.5.13 | MIT | prod |  |
-| `ws` | 8.22.0 | MIT | prod |  |
+| `ws` | 7.5.14 | MIT | prod |  |
+| `ws` | 8.23.1 | MIT | prod |  |
 | `wsl-utils` | 0.1.0 | MIT | prod |  |
 | `xdg-basedir` | 5.1.0 | MIT | prod |  |
 | `xml-js` | 1.6.11 | MIT | prod |  |

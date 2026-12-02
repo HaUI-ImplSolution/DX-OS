@@ -17,6 +17,10 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 - Workflow `Rerun` đọc log của job lỗi thêm một lần sau một phút khi ba lần đọc đầu không được, và nêu lý do không đọc được trong tóm tắt.
 
+### Phụ thuộc
+
+- Giao diện web dùng `react-router-dom` 7.18; trang tài liệu nâng `websocket-driver` lên 0.8, `http-proxy-middleware` lên 2.0.12 và `ws` lên 7.5.14 và 8.23.1, để quét phụ thuộc không còn báo lỗ hổng HIGH và CRITICAL.
+
 ## [2.1.1] - 2026-12-01
 
 Sửa và bổ sung sau bản `2.1.0`: ô số của form nhận số kiểu Việt Nam, báo lỗi rõ khi tải tệp quá lớn hoặc nhập sai lúc tạo người dùng, kế hoạch và hộp thoại gán vai nói rõ đơn vị dùng chung, đăng nhập được khi đứng sau proxy HTTPS, kiểm tự động mã lõi không chứa từ của một lĩnh vực và bộ phân loại đạt điều kiện phát hành, cùng bản vá Spring Boot `4.1.3`.

@@ -9,6 +9,7 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ### Giám sát
 
+- Kết nối của Hộp việc (`/api/v1/inbox/stream`) được giữ mở theo thiết kế nên không còn bị ghi là "Phản hồi chậm"; `monitor.gateway.slow-exempt-paths` mặc định có `/inbox/stream`, và người triển khai thêm kênh dài khác vào danh sách này.
 - `dxos doctor` báo `WARN` khi cấu hình đứng sau proxy HTTPS mà mọi yêu cầu gần đây đều tới từ một địa chỉ riêng của mạng Docker, và nhắc dòng `header_up CF-Connecting-IP {remote_host}` còn thiếu.
 - Màn hình giám sát ghi chú điều đó ở mục "Nguồn truy cập gây nhiều sự việc nhất" thay vì xếp hạng một địa chỉ; `GET /api/v1/monitor/suspects` trả thêm `sharedAddress`.
 

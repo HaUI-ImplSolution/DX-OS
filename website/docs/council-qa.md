@@ -1,7 +1,7 @@
 # Bộ trả lời câu hỏi hội đồng
 
 Những câu hội đồng dễ hỏi sau phần trình diễn, kèm câu trả lời của đội cho bản `2.1.1`.
-Mười câu đầu theo thứ tự câu hỏi định hướng ở mục 13 của [đề thi](https://vfossa.vn/tin-tuc/de-thi-phan-mem-nguon-mo-olp-2026-798.html); các câu sau là câu hỏi phụ hay gặp.
+Mười câu đầu theo thứ tự câu hỏi định hướng ở mục 13 của [đề thi](https://vfossa.vn/tin-tuc/de-thi-phan-mem-nguon-mo-olp-2026-798.html); các câu từ 12 đến 23 là câu hỏi phụ hay gặp; các câu từ 24 trở đi nối từ bài trình bày và phần trình diễn, gồm tầm nhìn, các con số trong slide và các bước của demo.
 Mỗi câu trả lời nói được trong khoảng nửa phút.
 Dòng **Bằng chứng** là chỗ mở ngay khi hội đồng muốn xem: đường dẫn trong repository, lệnh, bước CI.
 Số liệu chỉ lấy từ số đã đo; chưa đo thì nói chưa đo.
@@ -32,6 +32,25 @@ Mức hoàn thiện của từng tính năng ở [Ma trận bằng chứng](./ev
 | 21 | Mất mạng thì hệ thống có chạy được không? |
 | 22 | Nhiều đội cũng khai báo nghiệp vụ bằng manifest hoặc gói, DX-OS khác ở đâu? |
 | 23 | Đề nêu bảy cụm dịch vụ Tầng 1, DX-OS còn thiếu cụm nào và vì sao? |
+| 24 | Nếu nói trong một câu, DX-OS là gì và giải bài toán nào? |
+| 25 | Phần đã làm nhỏ như vậy, giá trị nằm ở đâu? |
+| 26 | Đã có người dùng thật chưa, ba nỗi đau lấy từ đâu? |
+| 27 | Hai vụ Arup và Air Canada, DX-OS có chặn được không? |
+| 28 | AI làm sai thì ai chịu trách nhiệm? |
+| 29 | Khác gì công cụ duyệt kéo thả hay nền tảng chạy luồng tự động? |
+| 30 | Hai con số 71 giây và 91,93% được đo thế nào? |
+| 31 | "Tích hợp 109 dòng" gồm những gì? |
+| 32 | Sao mẫu trả hàng trong demo không có số tiền hoàn? |
+| 33 | Ứng dụng tự duyệt phiếu thì bị chặn: tài khoản máy là gì? |
+| 34 | Hôm nay Agent làm được gì với DX-OS? |
+| 35 | Để AI sửa quy trình có nguy hiểm không? |
+| 36 | Kho kỹ năng khác kho prompt ở đâu, ai bảo đảm một kỹ năng an toàn? |
+| 37 | Mạng cam kết là gì, có dùng OKDB không, đã chạy chưa? |
+| 38 | Sao các bên chịu dùng chung một kỹ năng, và bên kia có làm hại mình không? |
+| 39 | Luật bảo vệ dữ liệu cá nhân: DX-OS giúp được gì? |
+| 40 | Nguồn mở thì dự án duy trì thế nào? |
+| 41 | Bốn nguyên lý kỹ thuật của đề được đáp ứng ra sao? |
+| 42 | "Giao thức quy trình mở" là gì, đã có chuẩn nào chưa? |
 
 ## 1. Open-Core nằm ở đâu, thành phần nào chạy headless?
 
@@ -249,3 +268,151 @@ Mức hoàn thiện của từng tính năng ở [Ma trận bằng chứng](./ev
 - Chưa có: két bí mật, chữ ký số và PKI, đa thuê giữa các tổ chức, che dữ liệu cá nhân, tìm toàn văn, số liệu đóng băng theo kỳ, lớp ngữ nghĩa dựng sẵn cho báo cáo, kịch bản serverless và trục streaming riêng.
 - Lý do: lõi tự cài trên một máy, nên các cụm này là thành phần người triển khai gắn ở biên của lõi; đội chọn làm sâu việc khai báo mô hình và đổi mô hình an toàn thay vì mở rộng bề ngang. Mở lại nếu Ban tổ chức xác nhận cả bảy cụm là bắt buộc.
 - **Bằng chứng:** [`DANH_GIA.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/DANH_GIA.md) mục 3; [Việc tồn đọng](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md), dòng "Cụm Tầng 1 ngoài bốn dịch vụ bắt buộc".
+
+## 24. Nếu nói trong một câu, DX-OS là gì và giải bài toán nào?
+
+- Lớp giữ lan can cho người và AI cùng làm việc trong tổ chức: quy trình viết ra được, mọi hành động có dấu vết, mọi thay đổi có kiểm soát, dữ liệu ở yên nguồn.
+- Hôm nay chạy được là một lõi nguồn mở dựng hệ thống hồ sơ có quy trình từ một tệp mô hình; nó gỡ hai nỗi đau: không chứng minh được và không dám đổi quy trình.
+- Nỗi đau ốc đảo và việc mỗi nơi dựng lại cùng một quy trình là hướng phát triển (kho kỹ năng, mạng cam kết), chưa chạy.
+- **Bằng chứng:** [`docs/TRINH_BAY.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/TRINH_BAY.md), slide 4, 5 và 15; `README.md`; `ROADMAP.md`.
+
+## 25. Phần đã làm nhỏ như vậy, giá trị nằm ở đâu?
+
+- Nhỏ nhưng chạy thật và kiểm được: tám mục kiểm tự động của kịch bản trình diễn, mười một bản phát hành từ `v1.0.0` đến `v2.1.1`, dựng hệ thống từ một tệp trong 71 giây.
+- Nó là nền của các hướng sau: sự kiện có chữ ký, chuỗi bằng chứng, tài khoản máy với vai hẹp và kế hoạch rủi ro đều đã chạy.
+- Đội tách rõ ở slide 15: cột "hôm nay chạy được" kiểm được ở kho mã, cột "sẽ xây" là kế hoạch.
+- **Bằng chứng:** `python3 e2e/api/check_demo.py`; [Ma trận bằng chứng](./evidence-matrix.md); slide 8 và 15 của `docs/TRINH_BAY.md`.
+
+## 26. Đã có người dùng thật chưa, ba nỗi đau lấy từ đâu?
+
+- Chưa có tổ chức nào dùng thật; mọi kiểm chạy trên dữ liệu do script tạo trên stack rỗng.
+- Ba nỗi đau (không chứng minh được, không dám đổi quy trình, ốc đảo) là giả thuyết của đội, chưa qua phỏng vấn.
+- Hai vụ Arup và Air Canada là chuyện có thật nhưng đội đọc qua báo chí, chưa đọc hồ sơ gốc, và không dùng chúng như số liệu khảo sát.
+- Bước đầu của lộ trình là chạy thử một quy trình thật ở một đơn vị (duyệt hoàn tiền hoặc duyệt chi) để biết nỗi đau nào là thật.
+- **Bằng chứng:** câu 11; slide 15 và 16 của `docs/TRINH_BAY.md`; [Việc tồn đọng](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md).
+
+## 27. Hai vụ Arup và Air Canada, DX-OS có chặn được không?
+
+- Không chặn được deepfake và không nhận diện giả mạo; DX-OS không làm việc đó.
+- Nó đổi chỗ chốt của một khoản chi: khi khoản chi đi qua quy trình, người tạo không tự duyệt được, bước duyệt thuộc một vai khác, và mỗi bước có tên người cùng thời điểm; một cuộc gọi video không đủ để tiền ra.
+- Điều đó chỉ đúng với việc thật sự đi qua quy trình này; nó không thay kiểm soát nội bộ của tổ chức.
+- Với kiểu vụ Air Canada, DX-OS không bảo đảm một chatbot nói đúng; nó giúp truy lại ai làm gì và dựa trên gì, còn trách nhiệm vẫn thuộc tổ chức.
+- **Bằng chứng:** `python3 e2e/api/check_demo.py` (tiêu chí 4); `python3 e2e/api/check_conformance.py`; câu 17.
+
+## 28. AI làm sai thì ai chịu trách nhiệm?
+
+- Người duyệt: hệ thống không thay trách nhiệm mà làm rõ ai làm gì, lúc nào, dựa trên gì.
+- Hôm nay AI trong DX-OS chỉ đề xuất giá trị một trường; người dùng xác nhận trước khi ghi, và việc ghi đi qua API chung nên quyền và quy tắc vẫn áp dụng.
+- Một Agent là tài khoản máy với vai hẹp, chỉ làm được việc của vai đó; nhãn "hành động của Agent" và bằng chứng đính kèm mỗi quyết định chưa có.
+- Nghĩa vụ pháp lý cụ thể cần người am hiểu pháp lý xác nhận; đội không khẳng định thay.
+- **Bằng chứng:** câu 6 và 34; `docs/AI.md`.
+
+## 29. Khác gì công cụ duyệt kéo thả hay nền tảng chạy luồng tự động?
+
+- Các công cụ đó nối ứng dụng và chạy luồng, thường gắn với một nhà cung cấp hoặc tính phí theo người dùng.
+- DX-OS nhắm tới lớp giữ quy trình có trách nhiệm: ép thực thi quy tắc ở máy chủ, lịch sử chống sửa, đổi quy trình có kế hoạch rủi ro, chạy trên máy của người dùng bằng phần mềm nguồn mở.
+- Đội chưa so sánh chi tiết từng sản phẩm cụ thể nên không đưa ra bảng so sánh.
+- **Bằng chứng:** câu 13, 15, 16 và 22; [Thành phần được chọn và không chọn](./dependencies.md).
+
+## 30. Hai con số 71 giây và 91,93% được đo thế nào?
+
+- **71 giây:** đo trên máy đã có sẵn image, từ thư mục bản cài rỗng, lệnh `dxos start <tệp mô hình>` đưa các dịch vụ lên đủ, tạo tài khoản `admin` và áp dụng tệp; lần đầu còn thêm thời gian tải image, chưa đo.
+  Thêm một trường và đổi tên một trường trên bảng có 2 hồ sơ mất 0,7 giây.
+- **91,93%:** một luồng ticket cơ bản, 347 dòng Java viết tay của bản Lab so với một tệp YAML 28 dòng, tính `(347 − 28) / 347`.
+- Đó là đếm theo số dòng, không phải giờ công; chỉ một luồng chứ không phải cả hệ thống; nhóm đếm không gồm AI, trao đổi nội bộ hay SLA theo ưu tiên.
+- Core tái sử dụng mã nền tảng và giao diện sinh từ mô hình, phần đó không tính vào mã riêng của ứng dụng ticket; nên đây là mức giảm mã phải viết cho ứng dụng, không phải mức giảm của cả hệ thống.
+- **Bằng chứng:** `docs/TARGETS.md` mục "Thời gian dựng và đổi"; `examples/effort-benchmark/README.md` và `measure.py`.
+
+## 31. "Tích hợp 109 dòng" gồm những gì?
+
+- Là mã bên trong ứng dụng bán hàng ví dụ, không tính chú thích và dòng trống: tệp `app/dxos.mjs` (lấy token, gửi phiếu, tra sản phẩm, đọc trạng thái), hàm gửi phiếu 28 dòng và hàm làm mới trạng thái 7 dòng trong `app/server.mjs`.
+- Ứng dụng không có mã vòng duyệt, phân quyền hay lịch sử; những việc đó do DX-OS làm.
+- Đây là số của ứng dụng ví dụ này, không phải của mọi ứng dụng; quy trình đổi trả dùng nguyên mẫu, quy trình bảo hành là 15 dòng YAML.
+- **Bằng chứng:** `examples/appliance-store/README.md`, mục "Bạn đã thêm gì vào ứng dụng".
+
+## 32. Sao mẫu trả hàng trong demo không có số tiền hoàn?
+
+- Mẫu "Đổi trả hàng" ghi quyết định đổi hoặc trả hàng; chưa có trường số tiền hoàn.
+- Thêm trường đó là một thay đổi mức `SAFE`: khai thêm trường, kế hoạch báo `SAFE`, áp dụng khi hệ thống đang chạy và không build lại.
+- Thiếu trường này là việc của mẫu, không phải giới hạn của lõi.
+- **Bằng chứng:** `docs/DEMO.md`, Slide 6 và 7; câu 15.
+
+## 33. Ứng dụng tự duyệt phiếu thì bị chặn: tài khoản máy là gì?
+
+- Ứng dụng ngoài có một tài khoản máy với một vai hẹp (ở demo là `CUSTOMER` của mô hình `retail`), đăng ký bằng `dxos connect`; nó chỉ làm được việc của vai đó.
+- Gọi API duyệt phiếu bằng chính tài khoản đó trả `HTTP 403` kèm "Only STORE_STAFF can do this", và trạng thái phiếu không đổi; quyền được kiểm ở máy chủ, không ở giao diện.
+- Cùng token đó gọi dữ liệu của mô hình khác hoặc `/api/v1/users` cũng bị 403.
+- Dù ứng dụng lỗi hay bị chiếm quyền, nó vẫn chỉ làm được việc của vai mình.
+- **Bằng chứng:** `examples/appliance-store/README.md` (phép thử lách); `python3 e2e/api/check_conformance.py`; câu 17.
+
+## 34. Hôm nay Agent làm được gì với DX-OS?
+
+- Một Agent hôm nay là một tài khoản máy (OIDC) với vai hẹp, làm việc qua API chung nên quyền, quy tắc và quy trình vẫn áp dụng.
+- Lõi có sẵn chỗ để Agent đọc việc mới: hàng đợi sự kiện, webhook có chữ ký và `GET /api/v1/events`; gửi lại cùng việc dùng `Idempotency-Key` thì không bị làm hai lần.
+- Chưa có: nhãn "hành động của Agent", bằng chứng đính kèm mỗi quyết định, Agent tự soạn mô hình.
+- **Bằng chứng:** câu 6 và 11; `docs/API.md`; `docs/EXTENSIONS.md`.
+
+## 35. Để AI sửa quy trình có nguy hiểm không?
+
+- Vòng tự cải tiến có kiểm soát là kế hoạch, chưa chạy.
+- Thiết kế: AI đọc thống kê, chỉ ra chỗ nghẽn và đề xuất; kế hoạch báo mức rủi ro; người duyệt; rồi đo lại. Thay đổi mức `LOSS` bị từ chối nếu người duyệt chưa xác nhận rõ, và thay đổi làm hồ sơ cũ vi phạm bị từ chối hẳn; đây là thiết kế, AI không có đường tắt riêng.
+- Dữ liệu đầu vào đã có: thống kê thời gian xử lý và tỷ lệ đúng hạn.
+- **Bằng chứng:** câu 15; `python3 e2e/api/check_change.py`; slide 13 của `docs/TRINH_BAY.md`.
+
+## 36. Kho kỹ năng khác kho prompt ở đâu, ai bảo đảm một kỹ năng an toàn?
+
+- Một lời hướng dẫn thì Agent có thể bỏ qua; một kỹ năng là tệp mô hình mà lõi ép thực thi: trạng thái chỉ đổi qua quy trình, vai nào làm được bước nào, bước nào cần người duyệt, hạn xử lý.
+- Một mô hình ở mức 1 và 2 không chứa dòng mã nào (mười mẫu có 285 dòng khai báo, 0 dòng mã), nên tệp kỹ năng không chạy mã tùy ý; phần có mã ở mức 3 nằm ngoài lõi.
+- Hôm nay đã có: tệp mô hình chạy được, mười mẫu, `dxos lint` và `dxos plan` kiểm tệp, đóng góp mẫu bằng pull request.
+- Chưa có: định dạng gói chuẩn, kho công khai có đánh dấu "đã kiểm", phiên bản và cập nhật kỹ năng, hướng dẫn cho Agent.
+- **Bằng chứng:** câu 10 và 22; `docs/MODEL.md`; slide 11 của `docs/TRINH_BAY.md`.
+
+## 37. Mạng cam kết là gì, có dùng OKDB không, đã chạy chưa?
+
+- Mỗi đơn vị là một bản cài DX-OS giữ dữ liệu, quy trình và lịch sử của mình; khi cần việc từ đơn vị khác, Agent không đọc dữ liệu của họ mà mở một yêu cầu theo kỹ năng chung hai bên cùng chạy; kết quả quay về là sự kiện có chữ ký và hai bên cùng giữ chuỗi bằng chứng.
+- DX-OS không dùng mã hay sản phẩm của OKDB; đội chỉ mượn một ý tưởng: mỗi Agent có kho tri thức riêng và một lớp liên kết cho biết đi hỏi đúng nơi thay vì gom dữ liệu. DX-OS thêm hành động và bằng chứng.
+- Chưa chạy. Phần nhỏ nhất đã chạy là demo: ứng dụng ngoài gửi yêu cầu, người duyệt xử lý ở DX-OS, trạng thái quay về bằng sự kiện ký.
+- Nền đã có: sự kiện ký HMAC với `eventId` chống trùng, chuỗi hash, `Idempotency-Key`, tài khoản máy với vai hẹp, API riêng cho mỗi mô hình, đọc bù bằng `GET /api/v1/events`.
+- Chưa có: liên kết danh tính giữa các bản cài, danh bạ năng lực, quyền theo từng yêu cầu, thương lượng phiên bản kỹ năng giữa hai bên.
+- **Bằng chứng:** `examples/appliance-store/README.md`; câu 16 và 34; slide 12 của `docs/TRINH_BAY.md`.
+
+## 38. Sao các bên chịu dùng chung một kỹ năng, và bên kia có làm hại mình không?
+
+- Làm việc theo một hợp đồng có chữ ký, mỗi bên giữ một chuỗi bằng chứng, rẻ hơn và ít cãi hơn việc qua lại bằng email: hết cảnh "tôi gửi rồi, tôi chưa nhận".
+- Mạng cần đủ nhiều bên mới có giá trị; cách phá thế khởi đầu là một bên có nhiều đối tác kéo các bên còn lại vào, và trước hết nó hữu ích bên trong một tổ chức, giữa các bộ phận.
+- Yêu cầu từ bên ngoài đi qua quy trình và quyền của bên nhận, qua tài khoản máy với vai hẹp, và không đọc được dữ liệu của bên nhận.
+- Xác thực danh tính giữa các bản cài chưa làm, và phải xây trước khi nói mạng này an toàn.
+- **Bằng chứng:** câu 17 và 37; [Việc tồn đọng](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md).
+
+## 39. Luật bảo vệ dữ liệu cá nhân: DX-OS giúp được gì?
+
+- Đội chỉ nói điều luật nêu: Luật số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP có hiệu lực từ 01/01/2026; chuyển dữ liệu cá nhân ra nước ngoài phải lập hồ sơ đánh giá tác động và gửi cơ quan chuyên trách trong 60 ngày kể từ lần chuyển đầu tiên.
+- DX-OS tự cài trên máy của đơn vị nên dữ liệu ở lại đó; trợ lý AI chạy trên CPU trong mạng nội bộ, không gửi hồ sơ ra ngoài.
+- Với mạng cam kết, thiết kế là chỉ yêu cầu, quyết định và bằng chứng đi qua, dữ liệu cá nhân ở yên nguồn; đây là thiết kế, chưa chạy.
+- Đội không tuyên bố đạt chuẩn tuân thủ; nghĩa vụ cụ thể của từng đơn vị cần người am hiểu pháp lý xác nhận.
+- **Bằng chứng:** `docs/OPERATIONS.md`, mục "Dữ liệu cá nhân ra nước ngoài"; `docs/AI.md`.
+
+## 40. Nguồn mở thì dự án duy trì thế nào?
+
+- Mã theo Apache-2.0, chạy trên máy của đơn vị; đó là lý do lớp này phải là nguồn mở: tổ chức không giao quy trình và dữ liệu cho một nhà cung cấp kín, và các bên là đối thủ của nhau không chịu dùng chung lớp của một đối thủ.
+- Duy trì nhờ cộng đồng: mẫu và kỹ năng đóng góp qua pull request, người trong nghề viết; hỗ trợ và vận hành là dịch vụ; lõi vẫn mở.
+- Đội không nêu số tiền hay quy mô vì chưa có số liệu thật.
+- **Bằng chứng:** câu 10 và 18; `CONTRIBUTING.md`; slide 14 của `docs/TRINH_BAY.md`.
+
+## 41. Bốn nguyên lý kỹ thuật của đề được đáp ứng ra sao?
+
+| Nguyên lý | Đã có | Còn thiếu |
+|---|---|---|
+| (i) Tách theo vòng đời dữ liệu | `dxos archive` ghi hồ sơ đã đóng ra Parquet kèm manifest có hash, `dxos archive check` kiểm lại, `dxos archive query` đọc bằng DuckDB mà không cần quyền cơ sở dữ liệu | Phạm vi là kho hồ sơ, tệp Parquet không kèm lớp bảng |
+| (ii) Hội tụ IT và OT | `examples/itot-simulator`: chỉ số vượt ngưỡng, qua HTTP hoặc cầu nối MQTT tùy chọn, thành hồ sơ sự cố có quy trình và quyền như hồ sơ khác; gửi lại cùng lần đo không tạo hồ sơ mới | Lõi không giữ trạng thái thiết bị, chưa có bản sao số |
+| (iii) Quản trị dữ liệu, phả hệ, chất lượng | Tab Danh mục dữ liệu ở `/console`, mục chất lượng dữ liệu (độ đầy đủ, độ mới), `dxos history verify` | Phả hệ dừng ở mô hình, chưa đến từng trường |
+| (iv) Zero-Trust, GitOps, kiểm dịch mã độc, tự phục hồi | Token kiểm ở gateway và backend, tệp EICAR bị chặn khi quét bật, `dxos gitops status`, `dxos reconcile` dựng lại container bị xóa | Một máy chạy Compose; tự phục hồi chạy trên Compose |
+
+- **Bằng chứng:** `docs/DEMO.md`, Slide 17; [`DANH_GIA.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/DANH_GIA.md); câu 11 và 17.
+
+## 42. "Giao thức quy trình mở" là gì, đã có chuẩn nào chưa?
+
+- Đó là tầm nhìn xa nhất, như HTTP với web: một chuẩn mở để các tổ chức và Agent làm việc với nhau; đội chỉ nói ở lời kết, không dùng làm tên sản phẩm và chưa có đặc tả.
+- Theo hiểu biết của đội, đã có giao thức cho Agent dùng công cụ, nhưng chưa thấy chuẩn mở cho quy trình có trách nhiệm giữa các tổ chức; đội chưa khảo sát đầy đủ nên không khẳng định chắc.
+- Hôm nay phần gần nhất với nó là sự kiện ký, chuỗi bằng chứng và API riêng của mỗi mô hình.
+- **Bằng chứng:** câu 37; slide 12 và 16 của `docs/TRINH_BAY.md`.

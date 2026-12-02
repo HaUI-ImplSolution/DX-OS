@@ -2800,7 +2800,6 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `DuckDB httpfs` | 1.4.1 | MIT | runtime |  |
 | `DuckDB postgres` | 1.4.1 | MIT | runtime |  |
 | `FFmpeg` | machine | GPL-2.0-or-later | dev |  |
-| `Marp CLI` | machine | MIT | dev |  |
 | `Maven` | 3.10.0 | Apache-2.0 | build |  |
 | `Maven Wrapper` | 3.3.4 | Apache-2.0 | build |  |
 | `Trivy` | 0.58.1 | Apache-2.0 | ci |  |

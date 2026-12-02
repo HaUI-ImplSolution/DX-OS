@@ -56,7 +56,7 @@ cd ../frontend && npm install && npm run dev
 4. Gửi pull request vào `Khuong/main` và điền danh sách kiểm trong mẫu, kèm `Closes #<số issue>` khi pull request đủ đóng issue.
    Một check đỏ vì lỗi mạng hoặc hạn mức của dịch vụ mà job tải về (Maven Central, GitHub API) thì CI tự chạy lại, không cần chạy tay.
    Bước dựng image chạy lại ngay trong job tối đa ba lần, và workflow `Rerun` chạy lại các job lỗi của một run tối đa hai lần khi mọi job lỗi đều là lỗi loại đó; danh sách lỗi ở [`.github/scripts/transient_errors.txt`](.github/scripts/transient_errors.txt).
-   `Rerun` đọc log của job lỗi tối đa ba lần và chờ một đến hai phút trước khi chạy lại, để hạn mức của dịch vụ có thời gian qua.
+   `Rerun` đọc log của job lỗi tối đa ba lần, thêm một lần sau một phút nếu chưa đọc được lần nào (lý do không đọc được nằm trong tóm tắt của job), và chờ một đến hai phút trước khi chạy lại, để hạn mức của dịch vụ có thời gian qua.
    Lỗi biên dịch, test hỏng hay giấy phép sai không được chạy lại.
    Workflow `Platform` dựng năm image của repo một lần ở job `images` và giữ trong cache của Actions theo hash của các tệp tạo ra chúng, các job cần stack nạp image từ đó, nên một commit không đổi tệp nào trong số đó thì không dựng lại gì.
    Workflow `Rerun` chỉ có hiệu lực khi nằm trên `main`, vì GitHub chỉ kích hoạt `workflow_run` từ nhánh mặc định.

@@ -51,7 +51,9 @@ public final class Views {
 
   public record ErrorPath(String path, long count) {}
 
-  public record Suspects(String window, List<Suspect> addresses, List<ErrorPath> errorPaths) {}
+  // sharedAddress: the one private address every gateway event of the window came from, or null
+  public record Suspects(
+      String window, List<Suspect> addresses, List<ErrorPath> errorPaths, String sharedAddress) {}
 
   public record ServiceState(String service, String state, String detail, Instant since) {}
 

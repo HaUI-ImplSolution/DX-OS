@@ -102,6 +102,7 @@ Cách khai báo và nạp lại ở [Route riêng trong APISIX](EXTENSIONS.md#ro
 Nó kiểm Docker và Compose, RAM, ổ đĩa, `deploy/.env` (kể cả `DXOS_MODE` khớp với profile `app`) và các cổng.
 `.env` được so với các biến `${NAME:?}` mà Compose bắt buộc phải có: biến thiếu hoặc để trống bị báo `FAIL`.
 Biến có trong `.env` mà `.env.example` không liệt kê bị báo `WARN`.
+Khi `KEYCLOAK_HOSTNAME` được đặt (đứng sau proxy HTTPS) và mọi yêu cầu của một ngày gần nhất trong `monitor.gateway_event` đều tới từ một địa chỉ riêng của mạng Docker, `doctor` báo `WARN` kèm dòng `header_up CF-Connecting-IP {remote_host}` còn thiếu ở proxy; chưa có dữ liệu giám sát thì bỏ qua bước này.
 Với mỗi cổng `APISIX_HOST_PORT` và `POSTGRES_HOST_PORT`, nó phân biệt cổng do container của chính stack giữ (ổn, kể cả khi stack mới lên một phần và `dxos start` sẽ dựng nốt) với cổng bị chương trình khác ngoài stack giữ (FAIL).
 Cổng bị chương trình ngoài giữ thì `dxos stop` không giải phóng được: đổi giá trị của khóa đó trong `deploy/.env` hoặc dừng chương trình đó.
 Khi Docker không trả lời, `doctor` không kết luận cổng đang bị chương trình ngoài giữ: cổng đang dùng chỉ bị báo `WARN`, vì không biết container của stack có giữ nó không.

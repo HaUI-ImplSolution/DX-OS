@@ -175,6 +175,7 @@ Cơ sở dữ liệu của Keycloak không hạ phiên bản được, nên luô
 | Triệu chứng | Cách xử lý |
 |---|---|
 | Trình duyệt báo lỗi chứng chỉ | Kiểm bản ghi DNS, cổng 80 và 443, chế độ DNS only; đọc `sudo journalctl -u caddy -n 50` rồi `sudo systemctl restart caddy` |
+| Màn hình giám sát hoặc `dxos doctor` báo mọi yêu cầu cùng một địa chỉ riêng (như `172.19.0.1`) | `Caddyfile` thiếu `header_up CF-Connecting-IP {remote_host}`; thêm dòng đó (bước 3) rồi `sudo systemctl reload caddy` |
 | Trang trả `502` | Stack chưa sẵn sàng hoặc `APISIX_HOST_PORT` khác `127.0.0.1:9080`; chạy `dxos status` |
 | Lưu hồ sơ trả `403 Invalid CORS request` | `CORS_ALLOWED_ORIGINS` đúng `https://tên-miền`, không có dấu `/` cuối; rồi `dxos start` |
 | Trang báo `Đăng nhập thất bại` sau khi nhập mật khẩu | Chạy lệnh cuối ở bước 5; khác `0` thì kiểm `KEYCLOAK_HOSTNAME` rồi `dxos start` |

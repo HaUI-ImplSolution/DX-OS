@@ -72,6 +72,7 @@
           <h2>Nguồn truy cập gây nhiều sự việc nhất</h2>
           <p>Năm địa chỉ IP phát sinh nhiều sự việc bất thường nhất. Chọn một địa chỉ để tra cứu chi tiết.</p>
         </figcaption>
+        <p id="sources-note" class="zoom-note" hidden>Proxy phía trước gateway chưa gửi địa chỉ thật của người dùng. Thêm <code>header_up CF-Connecting-IP {remote_host}</code> vào Caddy (docs/DEPLOY.md, mục Cài Caddy).</p>
         <div id="chart-sources" class="chart"></div>
       </figure>
 

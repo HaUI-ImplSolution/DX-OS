@@ -560,7 +560,7 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `gnupg-keyboxd` | 2.4.9-r1 | GPL-3.0-or-later |  |
 | `gnupg-utils` | 2.4.9-r1 | GPL-3.0-or-later |  |
 | `gnupg-wks-client` | 2.4.9-r1 | GPL-3.0-or-later |  |
-| `gnutls` | 3.8.13-r0 | LGPL-2.1-or-later |  |
+| `gnutls` | 3.8.14-r0 | LGPL-2.1-or-later |  |
 | `gpg` | 2.4.9-r1 | GPL-3.0-or-later |  |
 | `gpg-agent` | 2.4.9-r1 | GPL-3.0-or-later |  |
 | `gpg-wks-server` | 2.4.9-r1 | GPL-3.0-or-later |  |
@@ -571,10 +571,10 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `libassuan` | 3.0.2-r0 | LGPL-2.1-or-later |  |
 | `libattr` | 2.5.2-r2 | LGPL-2.1-or-later |  |
 | `libbz2` | 1.0.8-r6 | bzip-2-1.0.6 | bzip-2-1.0.6 |
-| `libcrypto3` | 3.5.9-r0 | Apache-2.0 |  |
+| `libcrypto3` | 3.5.9-r1 | Apache-2.0 |  |
 | `libexpat` | 2.10.0-r0 | MIT |  |
 | `libffi` | 3.5.2-r1 | MIT |  |
-| `libfontenc` | 1.1.9-r0 | MIT |  |
+| `libfontenc` | 1.1.10-r0 | MIT |  |
 | `libgcc` | 15.2.0-r5 | GPL-2.0-or-later, LGPL-2.1-or-later |  |
 | `libgcrypt` | 1.12.2-r0 | GPL-2.0-or-later, LGPL-2.1-or-later |  |
 | `libgpg-error` | 1.61-r0 | GPL-2.0-or-later, LGPL-2.1-or-later |  |
@@ -585,7 +585,7 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `libncursesw` | 6.6_p20260516-r0 | X-11 | X-11 |
 | `libpng` | 1.6.59-r0 | Libpng | Libpng |
 | `libsasl` | 2.1.28-r9 | BSD-3-Clause-Attribution, BSD-4-Clause | BSD-3-Clause-Attribution, BSD-4-Clause |
-| `libssl3` | 3.5.9-r0 | Apache-2.0 |  |
+| `libssl3` | 3.5.9-r1 | Apache-2.0 |  |
 | `libstdc++` | 15.2.0-r5 | GPL-2.0-or-later, LGPL-2.1-or-later |  |
 | `libtasn1` | 4.21.0-r0 | LGPL-2.1-or-later |  |
 | `libunistring` | 1.4.2-r0 | GPL-2.0-or-later, LGPL-3.0-or-later |  |
@@ -597,7 +597,7 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `ncurses-terminfo-base` | 6.6_p20260516-r0 | X-11 | X-11 |
 | `nettle` | 3.10.2-r0 | GPL-2.0-or-later, LGPL-3.0-or-later |  |
 | `npth` | 1.8-r0 | LGPL-2.0-or-later |  |
-| `openssl` | 3.5.9-r0 | Apache-2.0 |  |
+| `openssl` | 3.5.9-r1 | Apache-2.0 |  |
 | `p11-kit` | 0.26.2-r0 | BSD-3-Clause |  |
 | `p11-kit-trust` | 0.26.2-r0 | BSD-3-Clause |  |
 | `pinentry` | 1.3.2-r0 | GPL-2.0-or-later |  |
@@ -641,7 +641,7 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `gnupg-keyboxd` | 2.4.9-r1 | GPL-3.0-or-later |  |
 | `gnupg-utils` | 2.4.9-r1 | GPL-3.0-or-later |  |
 | `gnupg-wks-client` | 2.4.9-r1 | GPL-3.0-or-later |  |
-| `gnutls` | 3.8.13-r0 | LGPL-2.1-or-later |  |
+| `gnutls` | 3.8.14-r0 | LGPL-2.1-or-later |  |
 | `gpg` | 2.4.9-r1 | GPL-3.0-or-later |  |
 | `gpg-agent` | 2.4.9-r1 | GPL-3.0-or-later |  |
 | `gpg-wks-server` | 2.4.9-r1 | GPL-3.0-or-later |  |
@@ -651,10 +651,10 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `libassuan` | 3.0.2-r0 | LGPL-2.1-or-later |  |
 | `libattr` | 2.5.2-r2 | LGPL-2.1-or-later |  |
 | `libbz2` | 1.0.8-r6 | bzip-2-1.0.6 | bzip-2-1.0.6 |
-| `libcrypto3` | 3.5.9-r0 | Apache-2.0 |  |
+| `libcrypto3` | 3.5.9-r1 | Apache-2.0 |  |
 | `libexpat` | 2.10.0-r0 | MIT |  |
 | `libffi` | 3.5.2-r1 | MIT |  |
-| `libfontenc` | 1.1.9-r0 | MIT |  |
+| `libfontenc` | 1.1.10-r0 | MIT |  |
 | `libgcrypt` | 1.12.2-r0 | GPL-2.0-or-later, LGPL-2.1-or-later |  |
 | `libgpg-error` | 1.61-r0 | GPL-2.0-or-later, LGPL-2.1-or-later |  |
 | `libidn2` | 2.3.8-r0 | GPL-2.0-or-later, LGPL-3.0-or-later |  |
@@ -664,7 +664,7 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `libncursesw` | 6.6_p20260516-r0 | X-11 | X-11 |
 | `libpng` | 1.6.59-r0 | Libpng | Libpng |
 | `libsasl` | 2.1.28-r9 | BSD-3-Clause-Attribution, BSD-4-Clause | BSD-3-Clause-Attribution, BSD-4-Clause |
-| `libssl3` | 3.5.9-r0 | Apache-2.0 |  |
+| `libssl3` | 3.5.9-r1 | Apache-2.0 |  |
 | `libtasn1` | 4.21.0-r0 | LGPL-2.1-or-later |  |
 | `libunistring` | 1.4.2-r0 | GPL-2.0-or-later, LGPL-3.0-or-later |  |
 | `mkfontscale` | 1.2.4-r0 | MIT |  |
@@ -675,7 +675,7 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `ncurses-terminfo-base` | 6.6_p20260516-r0 | X-11 | X-11 |
 | `nettle` | 3.10.2-r0 | GPL-2.0-or-later, LGPL-3.0-or-later |  |
 | `npth` | 1.8-r0 | LGPL-2.0-or-later |  |
-| `openssl` | 3.5.9-r0 | Apache-2.0 |  |
+| `openssl` | 3.5.9-r1 | Apache-2.0 |  |
 | `p11-kit` | 0.26.2-r0 | BSD-3-Clause |  |
 | `p11-kit-trust` | 0.26.2-r0 | BSD-3-Clause |  |
 | `pinentry` | 1.3.2-r0 | GPL-2.0-or-later |  |

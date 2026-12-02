@@ -3,9 +3,9 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
   "version": 1,
-  "serialNumber": "urn:uuid:d59582f7-fabe-4549-bee8-ce2505d7a128",
+  "serialNumber": "urn:uuid:9c9f35fb-01dc-4f85-86be-2d74c752e514",
   "metadata": {
-    "timestamp": "2026-11-27T14:51:57.464Z",
+    "timestamp": "2026-12-02T06:44:31.748Z",
     "tools": {
       "components": [
         {
@@ -59,7 +59,7 @@
           "type": "library",
           "name": "cyclonedx-library",
           "group": "@cyclonedx",
-          "version": "10.5.1",
+          "version": "10.4.0",
           "author": "Jan Kowalleck",
           "description": "Core functionality of CycloneDX for JavaScript (Node.js or WebBrowser).",
           "licenses": [
@@ -1110,8 +1110,8 @@
     {
       "type": "library",
       "name": "react-router-dom",
-      "version": "6.30.6",
-      "bom-ref": "dx-os-frontend@2.1.1|react-router-dom@6.30.6",
+      "version": "7.18.7",
+      "bom-ref": "dx-os-frontend@2.1.1|react-router-dom@7.18.7",
       "author": "Remix Software",
       "description": "Declarative routing for React web applications",
       "licenses": [
@@ -1122,7 +1122,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/react-router-dom@6.30.6",
+      "purl": "pkg:npm/react-router-dom@7.18.7",
       "externalReferences": [
         {
           "url": "git+https://github.com/remix-run/react-router.git#packages/react-router-dom",
@@ -1140,12 +1140,12 @@
           "comment": "as detected from PackageJson property \"bugs.url\""
         },
         {
-          "url": "https://registry.npmjs.org/react-router-dom/-/react-router-dom-6.30.6.tgz",
+          "url": "https://registry.npmjs.org/react-router-dom/-/react-router-dom-7.18.7.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "d111ca673ef0c1f7ef914fb6305553d8d9e32b8e2cb0b115fa6d02009692d8ab26a2baf08fb5b11f4d233b448e096dbafed20d5272474e85db943b37dc8dfc61"
+              "content": "101581295d538ef49c79b008be2768c0dd017e1f4183ba79e080c1455264157cf4c0129305b94334bc54bc27b0c7f19dcd3882ed5595fcc3a35aab0b58433280"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -1154,7 +1154,7 @@
       "properties": [
         {
           "name": "cdx:npm:package:constraint:engine:node",
-          "value": ">=14.0.0"
+          "value": ">=20.0.0"
         },
         {
           "name": "cdx:npm:package:path",
@@ -3821,8 +3821,8 @@
     {
       "type": "library",
       "name": "react-router",
-      "version": "6.30.6",
-      "bom-ref": "dx-os-frontend@2.1.1|react-router@6.30.6",
+      "version": "7.18.7",
+      "bom-ref": "dx-os-frontend@2.1.1|react-router@7.18.7",
       "author": "Remix Software",
       "description": "Declarative routing for React",
       "licenses": [
@@ -3833,7 +3833,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/react-router@6.30.6",
+      "purl": "pkg:npm/react-router@7.18.7",
       "externalReferences": [
         {
           "url": "git+https://github.com/remix-run/react-router.git#packages/react-router",
@@ -3851,12 +3851,12 @@
           "comment": "as detected from PackageJson property \"bugs.url\""
         },
         {
-          "url": "https://registry.npmjs.org/react-router/-/react-router-6.30.6.tgz",
+          "url": "https://registry.npmjs.org/react-router/-/react-router-7.18.7.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "e477caee4e629bb2d3381d04a824267efcb80b5dc6f764ac8f55539a8b932b7009bf28ca4e716e095d2f70c003fc94be242e03bc320146b9407892058e1e555a"
+              "content": "9d797aef6145a1bca6558fd8c1ba340e795757ff955ce079a4eb2509eb95aa87a0c302fbb1abb6c8049dc86a161ef3d1c40a2a501ac08856517658b89d3ed6a3"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -3865,7 +3865,7 @@
       "properties": [
         {
           "name": "cdx:npm:package:constraint:engine:node",
-          "value": ">=14.0.0"
+          "value": ">=20.0.0"
         },
         {
           "name": "cdx:npm:package:path",
@@ -3971,62 +3971,6 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/scheduler"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "router",
-      "group": "@remix-run",
-      "version": "1.23.4",
-      "bom-ref": "dx-os-frontend@2.1.1|@remix-run/router@1.23.4",
-      "author": "Remix Software",
-      "description": "Nested/Data-driven/Framework-agnostic Routing",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40remix-run/router@1.23.4",
-      "externalReferences": [
-        {
-          "url": "git+https://github.com/remix-run/react-router.git#packages/router",
-          "type": "vcs",
-          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
-        },
-        {
-          "url": "https://github.com/remix-run/react-router#readme",
-          "type": "website",
-          "comment": "as detected from PackageJson property \"homepage\""
-        },
-        {
-          "url": "https://github.com/remix-run/react-router/issues",
-          "type": "issue-tracker",
-          "comment": "as detected from PackageJson property \"bugs.url\""
-        },
-        {
-          "url": "https://registry.npmjs.org/@remix-run/router/-/router-1.23.4.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "abb8f981e2bbc6cdd4252766f7f8b2b5435c9419cb998c7512749e0855c73debad76a80831e15e1ed519812dc48652b1741100bbc3b0b490b098bac4ce94aced"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:constraint:engine:node",
-          "value": ">=14.0.0"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@remix-run/router"
         }
       ]
     },
@@ -6343,6 +6287,112 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/react-hotkeys-hook"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cookie",
+      "version": "1.1.1",
+      "bom-ref": "dx-os-frontend@2.1.1|cookie@1.1.1",
+      "author": "Roman Shtylman",
+      "description": "HTTP server cookie parsing and serialization",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/cookie@1.1.1",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/jshttp/cookie.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/jshttp/cookie#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/jshttp/cookie/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/cookie/-/cookie-1.1.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "7a2f00a2cee36b4c1e469173267100f541c9ffb5d09aa8256d1c277f60138dc07d5aaf3be15287f647e38e2acce94854dbf1397c561a77297284595d72a4a275"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=18"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/cookie"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "set-cookie-parser",
+      "version": "2.7.3",
+      "bom-ref": "dx-os-frontend@2.1.1|set-cookie-parser@2.7.3",
+      "author": "Nathan Friedly",
+      "description": "Parses set-cookie headers into objects",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/set-cookie-parser@2.7.3",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/nfriedly/set-cookie-parser.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/nfriedly/set-cookie-parser",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/nfriedly/set-cookie-parser/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/set-cookie-parser/-/set-cookie-parser-2.7.3.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "8ab647b53aaeacb9dae7b2901bfb3e7f33b0bff27a5d21f872cf0cfefb2b637b82690dd2ebe40982e007d1674de3b497964f36be8319e276963107fc7dd12822"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/set-cookie-parser"
         }
       ]
     },
@@ -10056,7 +10106,7 @@
         "dx-os-frontend@2.1.1|ra-language-english@5.15.7",
         "dx-os-frontend@2.1.1|react-admin@5.15.7",
         "dx-os-frontend@2.1.1|react-dom@18.3.1",
-        "dx-os-frontend@2.1.1|react-router-dom@6.30.6",
+        "dx-os-frontend@2.1.1|react-router-dom@7.18.7",
         "dx-os-frontend@2.1.1|react@18.3.1",
         "dx-os-frontend@2.1.1|yaml@2.9.1"
       ]
@@ -10237,8 +10287,8 @@
         "dx-os-frontend@2.1.1|ra-ui-materialui@5.15.7",
         "dx-os-frontend@2.1.1|react-dom@18.3.1",
         "dx-os-frontend@2.1.1|react-hook-form@7.91.0",
-        "dx-os-frontend@2.1.1|react-router-dom@6.30.6",
-        "dx-os-frontend@2.1.1|react-router@6.30.6",
+        "dx-os-frontend@2.1.1|react-router-dom@7.18.7",
+        "dx-os-frontend@2.1.1|react-router@7.18.7",
         "dx-os-frontend@2.1.1|react@18.3.1"
       ]
     },
@@ -10251,11 +10301,10 @@
       ]
     },
     {
-      "ref": "dx-os-frontend@2.1.1|react-router-dom@6.30.6",
+      "ref": "dx-os-frontend@2.1.1|react-router-dom@7.18.7",
       "dependsOn": [
-        "dx-os-frontend@2.1.1|@remix-run/router@1.23.4",
         "dx-os-frontend@2.1.1|react-dom@18.3.1",
-        "dx-os-frontend@2.1.1|react-router@6.30.6",
+        "dx-os-frontend@2.1.1|react-router@7.18.7",
         "dx-os-frontend@2.1.1|react@18.3.1"
       ]
     },
@@ -10538,8 +10587,8 @@
         "dx-os-frontend@2.1.1|react-error-boundary@4.1.2",
         "dx-os-frontend@2.1.1|react-hook-form@7.91.0",
         "dx-os-frontend@2.1.1|react-is@19.3.1",
-        "dx-os-frontend@2.1.1|react-router-dom@6.30.6",
-        "dx-os-frontend@2.1.1|react-router@6.30.6",
+        "dx-os-frontend@2.1.1|react-router-dom@7.18.7",
+        "dx-os-frontend@2.1.1|react-router@7.18.7",
         "dx-os-frontend@2.1.1|react@18.3.1"
       ]
     },
@@ -10576,8 +10625,8 @@
         "dx-os-frontend@2.1.1|react-hook-form@7.91.0",
         "dx-os-frontend@2.1.1|react-hotkeys-hook@5.4.0",
         "dx-os-frontend@2.1.1|react-is@19.3.1",
-        "dx-os-frontend@2.1.1|react-router-dom@6.30.6",
-        "dx-os-frontend@2.1.1|react-router@6.30.6",
+        "dx-os-frontend@2.1.1|react-router-dom@7.18.7",
+        "dx-os-frontend@2.1.1|react-router@7.18.7",
         "dx-os-frontend@2.1.1|react-transition-group@4.4.5",
         "dx-os-frontend@2.1.1|react@18.3.1"
       ]
@@ -10590,10 +10639,13 @@
       ]
     },
     {
-      "ref": "dx-os-frontend@2.1.1|react-router@6.30.6",
+      "ref": "dx-os-frontend@2.1.1|react-router@7.18.7",
       "dependsOn": [
-        "dx-os-frontend@2.1.1|@remix-run/router@1.23.4",
-        "dx-os-frontend@2.1.1|react@18.3.1"
+        "dx-os-frontend@2.1.1|@types/react@18.3.31",
+        "dx-os-frontend@2.1.1|cookie@1.1.1",
+        "dx-os-frontend@2.1.1|react-dom@18.3.1",
+        "dx-os-frontend@2.1.1|react@18.3.1",
+        "dx-os-frontend@2.1.1|set-cookie-parser@2.7.3"
       ]
     },
     {
@@ -10607,9 +10659,6 @@
       "dependsOn": [
         "dx-os-frontend@2.1.1|loose-envify@1.4.0"
       ]
-    },
-    {
-      "ref": "dx-os-frontend@2.1.1|@remix-run/router@1.23.4"
     },
     {
       "ref": "dx-os-frontend@2.1.1|@babel/helper-module-imports@7.29.7",
@@ -10842,6 +10891,12 @@
         "dx-os-frontend@2.1.1|react-dom@18.3.1",
         "dx-os-frontend@2.1.1|react@18.3.1"
       ]
+    },
+    {
+      "ref": "dx-os-frontend@2.1.1|cookie@1.1.1"
+    },
+    {
+      "ref": "dx-os-frontend@2.1.1|set-cookie-parser@2.7.3"
     },
     {
       "ref": "dx-os-frontend@2.1.1|js-tokens@4.0.0"

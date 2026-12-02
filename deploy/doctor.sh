@@ -146,6 +146,17 @@ else
 
   if docker compose config --quiet >/dev/null 2>&1; then ok "docker compose config is valid"; else fail "docker compose config fails: run it in deploy/ to see why"; fi
 
+  # Behind an HTTPS proxy the gateway reads the client address from CF-Connecting-IP; without that
+  # header every request arrives from the Docker network gateway and rate limits count one client.
+  if [[ -n "$(env_value KEYCLOAK_HOSTNAME)" && "$DOCKER_REACHABLE" == true ]]; then
+    recent_ips="$(docker compose exec -T postgres psql -U "$(env_value POSTGRES_USER)" -d "$(env_value POSTGRES_DB)" -tAc \
+      "SELECT DISTINCT ip FROM monitor.gateway_event WHERE occurred_at > now() - interval '1 day' LIMIT 2" 2>/dev/null | tr -d ' \r')"
+    if [[ -n "$recent_ips" && "$recent_ips" != *$'\n'* && "$recent_ips" =~ ^(10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.|f[cd][0-9a-f]*:) ]]; then
+      echo "Proxy"
+      warn "every request of the last day came from the private address $recent_ips: the proxy in front of the gateway does not send the client address; add header_up CF-Connecting-IP {remote_host} to its Caddyfile (docs/DEPLOY.md, Install Caddy) and reload it"
+    fi
+  fi
+
   echo "Ports"
   # Each published port: the .env key, the service and the port inside its container. A port that
   # this stack's own container holds is fine, also when the stack is only partly up; any other

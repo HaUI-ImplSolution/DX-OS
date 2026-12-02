@@ -217,7 +217,41 @@ public class MonitorQueryService {
             (rs, i) -> new ErrorPath(rs.getString("path"), rs.getLong("total")),
             from,
             PATH_LIMIT);
-    return new Suspects(window.code(), addresses, paths);
+    return new Suspects(window.code(), addresses, paths, sharedPrivateAddress(from));
+  }
+
+  // A proxy that does not pass the client address makes every event carry its own private
+  // address, so ranking sources is meaningless.
+  private String sharedPrivateAddress(Timestamp from) {
+    List<String> distinct =
+        jdbc.queryForList(
+            "SELECT DISTINCT ip FROM gateway_event WHERE occurred_at >= ? LIMIT 2",
+            String.class,
+            from);
+    return distinct.size() == 1 && isPrivate(distinct.get(0)) ? distinct.get(0) : null;
+  }
+
+  static boolean isPrivate(String ip) {
+    if (ip == null) {
+      return false;
+    }
+    String lower = ip.toLowerCase();
+    if (lower.startsWith("fc") || lower.startsWith("fd")) {
+      return lower.contains(":");
+    }
+    String[] parts = ip.split("\\.");
+    if (parts.length != 4) {
+      return false;
+    }
+    try {
+      int first = Integer.parseInt(parts[0]);
+      int second = Integer.parseInt(parts[1]);
+      return first == 10
+          || (first == 172 && second >= 16 && second <= 31)
+          || (first == 192 && second == 168);
+    } catch (NumberFormatException e) {
+      return false;
+    }
   }
 
   public Health health() {

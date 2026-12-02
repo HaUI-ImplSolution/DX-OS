@@ -7,6 +7,20 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ## [Unreleased]
 
+### Giám sát
+
+- Kết nối của Hộp việc (`/api/v1/inbox/stream`) được giữ mở theo thiết kế nên không còn bị ghi là "Phản hồi chậm"; `monitor.gateway.slow-exempt-paths` mặc định có `/inbox/stream`, và người triển khai thêm kênh dài khác vào danh sách này.
+- `dxos doctor` báo `WARN` khi cấu hình đứng sau proxy HTTPS mà mọi yêu cầu gần đây đều tới từ một địa chỉ riêng của mạng Docker, và nhắc dòng `header_up CF-Connecting-IP {remote_host}` còn thiếu.
+- Màn hình giám sát ghi chú điều đó ở mục "Nguồn truy cập gây nhiều sự việc nhất" thay vì xếp hạng một địa chỉ; `GET /api/v1/monitor/suspects` trả thêm `sharedAddress`.
+
+### Phát hành
+
+- Workflow `Rerun` đọc log của job lỗi thêm một lần sau một phút khi ba lần đọc đầu không được, và nêu lý do không đọc được trong tóm tắt.
+
+### Phụ thuộc
+
+- Giao diện web dùng `react-router-dom` 7.18; trang tài liệu nâng `websocket-driver` lên 0.8, `http-proxy-middleware` lên 2.0.12 và `ws` lên 7.5.14 và 8.23.1, để quét phụ thuộc không còn báo lỗ hổng HIGH và CRITICAL.
+
 ## [2.1.1] - 2026-12-01
 
 Sửa và bổ sung sau bản `2.1.0`: ô số của form nhận số kiểu Việt Nam, báo lỗi rõ khi tải tệp quá lớn hoặc nhập sai lúc tạo người dùng, kế hoạch và hộp thoại gán vai nói rõ đơn vị dùng chung, đăng nhập được khi đứng sau proxy HTTPS, kiểm tự động mã lõi không chứa từ của một lĩnh vực và bộ phân loại đạt điều kiện phát hành, cùng bản vá Spring Boot `4.1.3`.

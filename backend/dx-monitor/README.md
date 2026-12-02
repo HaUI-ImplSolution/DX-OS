@@ -24,7 +24,7 @@ Nội dung viết cho người quản lý không chuyên IT: biểu đồ là ch
 | Năm con số | Số dịch vụ đang chạy, truy cập bị chặn, lỗi hệ thống, truy cập quá nhiều, đăng nhập sai | `audit_log`, `monitor.gateway_event`, sự kiện đăng nhập của Keycloak, dò dịch vụ |
 | Sự việc bất thường theo thời gian, tỷ lệ các loại | Đỉnh bất thường bắt đầu lúc nào, loại nào nhiều nhất | Như trên |
 | Đăng nhập sai theo thời gian | Có ai đang đoán mật khẩu không | Sự kiện đăng nhập của Keycloak |
-| Nguồn truy cập gây nhiều sự việc nhất | Địa chỉ nào đáng ngờ; bấm để tra cứu chi tiết | Như trên |
+| Nguồn truy cập gây nhiều sự việc nhất | Địa chỉ nào đáng ngờ; bấm để tra cứu chi tiết; khi mọi sự việc đều từ một địa chỉ nội bộ thì hiện ghi chú nhắc proxy chưa gửi `CF-Connecting-IP` thay vì xếp hạng | Như trên |
 | Tình trạng các dịch vụ | Mỗi dịch vụ đang chạy hay đã ngừng, chạy được bao nhiêu phần trăm thời gian, lúc nào ngừng | `monitor.service_health_event` |
 | Chức năng gặp lỗi nhiều nhất | Người dùng gặp lỗi ở chức năng nào | `monitor.gateway_event` |
 | Thao tác quản trị gần đây | Ai đã đổi gì, thao tác nào không thành công | `audit_log` |

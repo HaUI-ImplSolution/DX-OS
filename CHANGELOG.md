@@ -7,6 +7,11 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ## [Unreleased]
 
+### Giám sát
+
+- `dxos doctor` báo `WARN` khi cấu hình đứng sau proxy HTTPS mà mọi yêu cầu gần đây đều tới từ một địa chỉ riêng của mạng Docker, và nhắc dòng `header_up CF-Connecting-IP {remote_host}` còn thiếu.
+- Màn hình giám sát ghi chú điều đó ở mục "Nguồn truy cập gây nhiều sự việc nhất" thay vì xếp hạng một địa chỉ; `GET /api/v1/monitor/suspects` trả thêm `sharedAddress`.
+
 ## [2.1.1] - 2026-12-01
 
 Sửa và bổ sung sau bản `2.1.0`: ô số của form nhận số kiểu Việt Nam, báo lỗi rõ khi tải tệp quá lớn hoặc nhập sai lúc tạo người dùng, kế hoạch và hộp thoại gán vai nói rõ đơn vị dùng chung, đăng nhập được khi đứng sau proxy HTTPS, kiểm tự động mã lõi không chứa từ của một lĩnh vực và bộ phân loại đạt điều kiện phát hành, cùng bản vá Spring Boot `4.1.3`.

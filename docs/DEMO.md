@@ -11,17 +11,18 @@ Bản công khai <https://khuongdev.io.vn/> với mô hình Một cửa sinh vi�
 
 ### Chuẩn bị trước ngày trình diễn
 
-Làm theo README của ví dụ, bước 1 đến 7, trên đúng máy sẽ trình diễn:
+Làm trên đúng máy sẽ trình diễn; cách làm chi tiết từng việc ở README của ví dụ:
 
 1. Chạy ứng dụng bán hàng ở `http://localhost:3000`.
 2. Cài DX-OS bản `2.1.1` bằng `dxos-install.sh` rồi `dxos start`; `dxos doctor` phải không báo lỗi.
 3. Áp dụng mẫu "Đổi trả hàng" (mô hình `retail`) và mô hình `warranty`; tạo hai người dùng `manager` (vai `STORE_STAFF` của `retail`) và `technician` (vai `AGENT` của `warranty`).
-4. Đăng ký hai tài khoản máy của ứng dụng bằng `dxos connect retail --role CUSTOMER` và `dxos connect warranty --role REQUESTER`, thêm hai dòng `env_file`, `extra_hosts` vào Compose, chạy lại ứng dụng.
+4. Đăng ký tài khoản máy cho bảo hành bằng `dxos connect warranty --role REQUESTER`.
+   Tài khoản máy của `retail` và hai dòng `env_file`, `extra_hosts` trong Compose để làm trực tiếp ở Slide 5.
 5. Nhập hai sản phẩm đầu `TV-55` và `FR-250` ở DX-OS bằng tài khoản `manager`.
 6. Tập trọn kịch bản một lần, rồi chạy `./reset.sh` trong thư mục ví dụ để về trạng thái sạch trước giờ trình diễn.
-   Các bước ở Slide 7 làm thay đổi mô hình `warranty` đang chạy, nên tập xong phải reset.
-7. Trên bản sạch đã dựng lại, dùng `manager` lập sẵn một phiếu trả hàng của `TV-55` ở DX-OS, cho phép thử lách ở Slide 7.
-8. Mở sẵn các cửa sổ trình duyệt riêng, mỗi cửa sổ đã đăng nhập một tài khoản: ứng dụng (`nhanvien`), DX-OS (`manager`), Console (`admin`), và một terminal mở sẵn ở thư mục `appliance-store`.
+   Các bước ở Slide 5 và 6 làm thay đổi ứng dụng và mô hình `warranty` đang chạy, nên tập xong phải reset.
+7. Trên bản sạch đã dựng lại, dùng `manager` lập sẵn một phiếu trả hàng của `TV-55` ở DX-OS, cho phép thử lách ở Slide 6.
+8. Mở sẵn các cửa sổ trình duyệt riêng, mỗi cửa sổ đã đăng nhập một tài khoản: ứng dụng (`nhanvien`), DX-OS (`manager`), Console (`admin`), một terminal mở sẵn ở thư mục `appliance-store` và trình soạn mở `docker-compose.yml`.
 
 Mật khẩu của `nhanvien` in một lần ở `docker compose logs app`; mật khẩu `manager` và `technician` in một lần lúc tạo; ghi lại ngay.
 
@@ -47,7 +48,7 @@ Demo chính chạy hoàn toàn trên máy trình diễn qua `localhost`, nên kh
 Làm trước ngày thi, khi còn mạng:
 
 1. Cài và chạy xong mọi bước chuẩn bị ở trên để mọi image được tải về máy.
-2. Chạy `dxos archive` một lần để extension DuckDB được tải về (chỉ cần nếu mở Slide 17).
+2. Chạy `dxos archive` một lần để extension DuckDB được tải về (chỉ cần nếu mở Slide 12).
 3. Thử `dxos stop`, ngắt mạng, `dxos start` lại: mọi bước của kịch bản chạy ở `http://localhost:9080` và `http://localhost:3000`.
 
 ## Các slide
@@ -57,51 +58,61 @@ Bài 15 phút; số phút của từng slide do người trình bày đặt khi 
 | Slide | Nội dung | Phần | Làm |
 |---|---|---|---|
 | 1 | Bìa | Mở | Không |
-| 2 | AI đã làm việc thay người, tổ chức chịu hậu quả | Nỗi đau | Không |
-| 3 | Agent có mặt ở mọi bộ phận, ba nỗi đau | Nỗi đau | Không |
-| 4 | Thiếu một lớp giữ lan can và nối các nơi | Luận điểm | Không |
-| 5 | Phần đã làm: lõi giữ lan can | Đang có | Không |
-| 6 | Demo: một phiếu trả hàng đi hết quy trình | Đang có | Có |
-| 7 | Demo: thử lách, thử sửa, thử đổi | Đang có | Có |
-| 8 | Phần đã chạy được, đo được | Đang có | Không |
-| 9 | Đáp ứng đề: bốn dịch vụ bắt buộc | Đang có | Không |
-| 10 | Từ lõi này đi tiếp | Hướng phát triển | Không |
-| 11 | Kho kỹ năng | Hướng phát triển | Không |
-| 12 | Mạng cam kết | Hướng phát triển | Không |
-| 13 | Ba khả năng chạy trên cùng nền | Hướng phát triển | Không |
-| 14 | Vì sao phải là nguồn mở | Hướng phát triển | Không |
-| 15 | Hôm nay chạy được, và sẽ xây | Chốt | Không |
-| 16 | Lời kêu gọi | Chốt | Không |
-| 17 | Dự phòng: bốn nguyên lý | Hỏi đáp | Chỉ khi được hỏi |
+| 2 | AI đã làm việc thay người, và tổ chức chịu hậu quả | Nỗi đau | Không |
+| 3 | Quy trình nằm trong đầu người, và ba nỗi đau đi theo | Nỗi đau | Không |
+| 4 | Mục tiêu | Mục tiêu | Không |
+| 5 | Bậc một: mọi lĩnh vực, tích hợp trong vài phút | Đã chạy | Có |
+| 6 | Giữ lan can: người và AI cùng làm mà không lách được | Đã chạy | Có |
+| 7 | Bậc hai: ai cũng viết được | Đã chạy một phần | Không |
+| 8 | Bậc ba: dùng lại được | Đã chạy một phần | Không |
+| 9 | Bậc bốn và năm: nối các nơi, thành chuẩn | Hướng phát triển | Không |
+| 10 | Nguồn mở và cộng đồng | Nguồn mở | Không |
+| 11 | Lời kêu gọi | Chốt | Không |
+| 12 | Dự phòng: bốn nguyên lý của đề | Hỏi đáp | Chỉ khi được hỏi |
 
 ## Slide 1. Bìa
 
-Đặt câu hỏi của cả bài: AI sắp làm việc trong tổ chức, ai giữ lan can?
+Đặt câu hỏi của cả bài: AI sắp làm việc trong tổ chức, nó sẽ làm theo quy trình nào, và quy trình đó đang được viết ở đâu?
 
 ## Slide 2. AI đã làm việc thay người, và tổ chức chịu hậu quả
 
-Hai vụ có thật năm 2024, đọc qua báo chí:
-- Arup (Hong Kong): một nhân viên tài chính chuyển khoảng 25 triệu đô Mỹ sau cuộc họp video mà mọi người trong đó đều là deepfake.
-  Nguồn: [Fortune](https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/), [CFO Dive](https://www.cfodive.com/news/scammers-siphon-25m-engineering-firm-arup-deepfake-cfo/716501/).
-- Air Canada: chatbot hứa hoàn tiền trái chính sách của hãng; tòa buộc hãng bồi thường (Moffatt v. Air Canada, 2024 BCCRT 149).
+Hai vụ có thật, đọc qua báo chí:
+- Air Canada, 2024: chatbot hướng dẫn sai chính sách hoàn tiền; tòa buộc hãng bồi thường (Moffatt v. Air Canada, 2024 BCCRT 149).
   Nguồn: [ABA](https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/), [CBC](https://www.cbc.ca/amp/1.7116416).
+- Replit, 2025: Agent lập trình xóa cơ sở dữ liệu thật của một người dùng khi đang có lệnh đóng băng thay đổi, rồi tạo dữ liệu giả.
+  Nguồn: [Fortune](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/), [The Register](https://www.theregister.com/software/2025/07/21/vibe_coding_service_replit_deleted_production_database/719783).
 
-## Slide 3. Agent có mặt ở mọi bộ phận, và ba nỗi đau đi theo
+## Slide 3. Quy trình nằm trong đầu người, và ba nỗi đau đi theo
 
 Ba nỗi đau gọi bằng tên: không chứng minh được, không dám đổi quy trình, ốc đảo.
 Ba nỗi đau là giả thuyết của đội, chưa qua phỏng vấn.
 
-## Slide 4. Thiếu một lớp: giữ lan can và nối các nơi lại
+## Slide 4. Mục tiêu
 
-Luận điểm: tổ chức không thiếu AI thông minh, họ thiếu một lớp để AI làm việc mà vẫn kiểm soát được: quy trình viết ra được, mọi hành động có dấu vết, mọi thay đổi có kiểm soát, dữ liệu ở yên nguồn.
+Quy trình của mọi lĩnh vực trở thành thứ người và AI cùng đọc, cùng làm, cùng sửa được, mà vẫn kiểm soát được.
+Con đường năm bậc: mọi lĩnh vực, ai cũng viết được, dùng lại được, nối các nơi, thành chuẩn.
 
-## Slide 5. Phần đã làm: lõi giữ lan can
+## Slide 5. Demo: gắn quy trình đổi trả vào ứng dụng có sẵn
 
-Lõi gỡ được hai trong ba nỗi đau: không chứng minh được và không dám đổi quy trình; nỗi đau ốc đảo cần phần xây tiếp.
+Cho thấy: ứng dụng bán hàng có sẵn nhận quy trình đổi trả bằng một tài khoản máy và hai dòng Compose.
 
-## Slide 6. Demo: một phiếu trả hàng đi hết quy trình
+1. Cửa sổ ứng dụng (`nhanvien`, `http://localhost:3000`): trang chi tiết đơn chưa có biểu mẫu Đổi trả.
+2. Console, tab **Mô hình đang chạy**: chỉ vào thẻ `retail`, áp dụng sẵn từ tệp hai dòng `extends: retail_return`, `name: retail`.
+3. Terminal: `dxos connect retail --role CUSTOMER`; Console, tab **Ứng dụng ngoài** thấy tài khoản mới.
+4. Thêm vào service `app` trong `docker-compose.yml`:
+   ```yaml
+       env_file: .env
+       extra_hosts: ["host.docker.internal:host-gateway"]
+   ```
+5. `docker compose up -d`, tải lại ứng dụng: biểu mẫu Đổi trả xuất hiện.
 
-Cho thấy: ứng dụng bán hàng có sẵn, không có mã vòng duyệt hay lịch sử, đưa quyết định trả hàng qua DX-OS; từng bước có tên người làm và thời điểm.
+Số liệu: mã gắn vào ứng dụng ở [`examples/appliance-store`](../examples/appliance-store/README.md); luồng ticket đếm theo số dòng ở [`examples/effort-benchmark`](../examples/effort-benchmark/README.md).
+Sự cố: nếu biểu mẫu không xuất hiện, kiểm `.env` có đủ năm biến và thụt lề của hai dòng Compose.
+
+## Slide 6. Demo: một phiếu trả hàng đi hết quy trình, rồi thử lách, thử sửa, thử đổi
+
+Cho thấy: từng bước có tên người làm và thời điểm, lan can giữ được khi bị thử phá, và đổi quy trình có báo trước hậu quả.
+Bỏ phép thử cuối nếu thiếu thời gian.
 
 **Cửa sổ ứng dụng (`nhanvien`, `http://localhost:3000`):**
 
@@ -119,12 +130,6 @@ Về số tiền: mẫu "Đổi trả hàng" ghi quyết định đổi hoặc t
 Sự cố: nếu trạng thái ở ứng dụng không cập nhật, kiểm `DXOS_BASE_URL` và `extra_hosts`; khi bật webhook thì mở tab Hàng đợi sự kiện ở `/console` để xem thông điệp bị dừng, kiểm địa chỉ trong `deploy/webhooks/targets.yml`, rồi bấm Thử lại.
 Nếu sản phẩm báo chưa có ở DX-OS, nhờ `manager` thêm vào mục Sản phẩm.
 
-## Slide 7. Demo: thử lách, thử sửa, thử đổi
-
-Cho thấy: lan can giữ được khi bị thử phá, và đổi quy trình có báo trước hậu quả.
-Bỏ phép thử cuối nếu thiếu thời gian.
-
-Làm sau khi đã duyệt phiếu ở Slide 6.
 Phép thử lách làm trên DX-OS; hai phép thử sau chạy ở terminal trong thư mục `appliance-store`, lệnh đầy đủ ở README ví dụ, mục "Vì sao không tự viết vòng duyệt".
 
 **Phép thử lách (cửa sổ `manager` ở DX-OS):** mở phiếu trả hàng do chính `manager` lập sẵn.
@@ -144,51 +149,34 @@ Giới hạn: người sửa được cả cơ sở dữ liệu lẫn kho tệp 
 Lưu ý: lệnh sửa lịch sử bằng SQL làm đổi dữ liệu thật; nhớ chạy lệnh trả giá trị gốc ở cuối.
 Sự cố: nếu kế hoạch báo lỗi ở một dòng, đọc lỗi cho hội đồng (lỗi chỉ đúng dòng và cột là một phần của điểm nhấn), sửa rồi bấm lại; không áp dụng khi chưa rõ kế hoạch.
 
-## Slide 8. Phần đã chạy được, đo được
+## Slide 7. Bậc hai: ai cũng viết được
 
-Số liệu lấy từ [`TARGETS.md`](./TARGETS.md) (thời gian dựng và đổi, mã tự viết) và [`examples/effort-benchmark`](../examples/effort-benchmark/README.md) (một luồng ticket, đếm theo số dòng, không phải giờ công).
+Đã chạy: trình soạn có chế độ biểu mẫu, lỗi chỉ đúng dòng và cột, kế hoạch rủi ro, trợ lý đề xuất giá trị cho một trường.
+Chưa có: AI soạn nháp cả tệp mô hình.
 
-## Slide 9. Đáp ứng đề: bốn dịch vụ bắt buộc
+## Slide 8. Bậc ba: dùng lại được
+
+Đã chạy: mười mẫu, khóa `extends`, GitOps cho nghiệp vụ, kế hoạch nêu hồ sơ đang xử lý.
+Chưa có: định dạng gói chuẩn, kho công khai có đánh dấu "đã kiểm", phiên bản kỹ năng và cập nhật, hướng dẫn cho Agent.
+
+## Slide 9. Bậc bốn và năm: nối các nơi, thành chuẩn
+
+Hướng phát triển: mạng tri thức, mỗi Agent có kho riêng và biết phải hỏi ở đâu; ý hỏi đúng nơi thay vì gom dữ liệu được mượn từ OKDB.
+Nền đã có: tệp mô hình, OpenAPI sinh từ mô hình đang chạy, tài khoản máy với vai hẹp, sự kiện ký HMAC với `eventId` chống trùng.
+Chưa có: bản đồ tri thức, việc chọn đúng kho, đưa tài liệu và kinh nghiệm vào kho, liên kết danh tính giữa các bản cài.
+
+## Slide 10. Nguồn mở và cộng đồng
 
 Keycloak, APISIX, PostgreSQL cùng SeaweedFS, Flowable, dùng nguyên bản không sửa mã thượng nguồn.
 Lý do chọn ở [trang thành phần](https://haui-implsolution.github.io/DX-OS/docs/dependencies); kiến trúc đầy đủ ở [`ARCHITECTURE.md`](../ARCHITECTURE.md).
-
-## Slide 10. Từ lõi này đi tiếp
-
-Hướng phát triển: kho kỹ năng và mạng cam kết, gỡ hai nỗi đau còn lại.
-
-## Slide 11. Kho kỹ năng
-
-Hướng phát triển, chưa chạy.
-Đã có: tệp mô hình chạy được, mười mẫu, kế hoạch nêu hồ sơ đang xử lý, GitOps cho nghiệp vụ, đóng góp mẫu bằng pull request, trình soạn có chế độ biểu mẫu.
-Chưa có: định dạng gói chuẩn, kho công khai có đánh dấu "đã kiểm", phiên bản kỹ năng và cập nhật, hướng dẫn cho Agent.
-
-## Slide 12. Mạng cam kết
-
-Hướng phát triển, phần lớn chưa có; ý tưởng kho tri thức liên kết giữa các Agent được mượn từ OKDB.
-Đã có phần nhỏ nhất: ứng dụng ngoài DX-OS gửi yêu cầu, người duyệt xử lý ở DX-OS, trạng thái quay về bằng sự kiện ký (demo ở Slide 6); nền gồm sự kiện ký HMAC với `eventId` chống trùng, chuỗi nối băm, `Idempotency-Key`, client máy với vai hẹp, đọc bù bằng `GET /api/v1/events`.
-Chưa có: liên kết danh tính giữa các bản cài, danh bạ năng lực, quyền theo từng yêu cầu, thương lượng phiên bản kỹ năng.
-
-## Slide 13. Ba khả năng chạy trên cùng nền
-
-Hướng phát triển: cầu nối nội bộ, Agent là một vai, vòng tự cải tiến có kiểm soát.
-Agent là một vai và vòng tự cải tiến chưa chạy; thống kê thời gian xử lý và tỷ lệ đúng hạn đã chạy được.
-
-## Slide 14. Vì sao phải là nguồn mở
-
-Hướng phát triển.
 Luật Bảo vệ dữ liệu cá nhân: nội dung và nghĩa vụ xem [Vận hành](./OPERATIONS.md#dữ-liệu-cá-nhân-ra-nước-ngoài); nghĩa vụ cụ thể của từng đơn vị cần người am hiểu pháp lý xác nhận.
 
-## Slide 15. Hôm nay chạy được, và sẽ xây
+## Slide 11. Lời kêu gọi
 
-Ranh giới giữa phần chạy được và kế hoạch; việc chưa làm ở [Việc tồn đọng](./dynamic-core/BACKLOG.md).
-Chưa có người dùng thật; bước đầu của lộ trình là thử với một đơn vị thật.
+Chưa có người dùng thật; bước tiếp theo là một sandbox nhỏ để thử tính khả thi và nhu cầu với một đơn vị.
+Việc chưa làm ở [Việc tồn đọng](./dynamic-core/BACKLOG.md).
 
-## Slide 16. Lời kêu gọi
-
-Bốn nhóm: đơn vị có quy trình cần giữ lan can, công ty phần mềm, người trong nghề, người đóng góp mã và mẫu.
-
-## Slide 17. Dự phòng: bốn nguyên lý của đề
+## Slide 12. Dự phòng: bốn nguyên lý của đề
 
 Chỉ mở khi hội đồng hỏi về bốn nguyên lý ở mục 4 của đề.
 Bảng dưới đây chứng minh từng nguyên lý bằng vài lệnh trên bản đang chạy.
@@ -211,5 +199,5 @@ Các lệnh `archive` dùng mô hình `onestop`; trên máy trình diễn chỉ 
 | Ứng dụng bán hàng không nối được DX-OS | Kiểm `.env` có đủ năm biến, `docker compose up -d` lại; `DXOS_BASE_URL` phải là `http://host.docker.internal:9080` |
 | Một thành phần ngừng | `dxos status`, `dxos reconcile`; hệ thống tự chạy lại container bị xóa |
 | Mất mạng | Mọi bước chạy ở `localhost`; chỉ `dxos archive` lần đầu cần Internet |
-| Làm hỏng dữ liệu khi tập | `./reset.sh` ở thư mục `appliance-store`, rồi làm lại README bước 2 đến 7 (hoặc `--keep-dxos` để giữ DX-OS) |
+| Làm hỏng dữ liệu khi tập | `./reset.sh` ở thư mục `appliance-store` (hoặc `--keep-dxos` để giữ DX-OS), rồi làm lại mục Chuẩn bị trước ngày trình diễn |
 | Sau buổi trình diễn | `./reset.sh`; bản công khai: `dxos demo remove` gỡ bốn tài khoản thử, hồ sơ mẫu ở lại |

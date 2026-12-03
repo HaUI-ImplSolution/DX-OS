@@ -153,7 +153,7 @@ Mọi mục "Hướng thiết kế gợi ý" và "Thứ tự hiện gợi ý" ch
 
 | Thử | Kết quả | Lợi ích |
 |---|---|---|
-| Ứng dụng tự duyệt phiếu của chính nó | Bị chặn 403 | Dù ứng dụng lỗi hay bị chiếm quyền, vai vẫn giữ |
+| Quản lý tự duyệt phiếu do chính mình lập | Không có nút Duyệt, máy chủ cũng từ chối | Không ai vừa lập vừa quyết |
 | Sửa một dòng lịch sử trong cơ sở dữ liệu | `dxos history verify` chỉ ra đúng dòng | Bằng chứng không sửa lén được |
 | Đổi quy trình khi đang có phiếu mở | `SAFE`, `LOSS`, hoặc từ chối | Biết hậu quả trước khi áp dụng |
 

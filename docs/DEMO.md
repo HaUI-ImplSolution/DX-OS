@@ -20,7 +20,8 @@ Làm theo README của ví dụ, bước 1 đến 7, trên đúng máy sẽ trì
 5. Nhập hai sản phẩm đầu `TV-55` và `FR-250` ở DX-OS bằng tài khoản `manager`.
 6. Tập trọn kịch bản một lần, rồi chạy `./reset.sh` trong thư mục ví dụ để về trạng thái sạch trước giờ trình diễn.
    Các bước ở Slide 7 làm thay đổi mô hình `warranty` đang chạy, nên tập xong phải reset.
-7. Mở sẵn các cửa sổ trình duyệt riêng, mỗi cửa sổ đã đăng nhập một tài khoản: ứng dụng (`nhanvien`), DX-OS (`manager`), Console (`admin`), và một terminal mở sẵn ở thư mục `appliance-store`.
+7. Trên bản sạch đã dựng lại, dùng `manager` lập sẵn một phiếu trả hàng của `TV-55` ở DX-OS, cho phép thử lách ở Slide 7.
+8. Mở sẵn các cửa sổ trình duyệt riêng, mỗi cửa sổ đã đăng nhập một tài khoản: ứng dụng (`nhanvien`), DX-OS (`manager`), Console (`admin`), và một terminal mở sẵn ở thư mục `appliance-store`.
 
 Mật khẩu của `nhanvien` in một lần ở `docker compose logs app`; mật khẩu `manager` và `technician` in một lần lúc tạo; ghi lại ngay.
 
@@ -123,11 +124,12 @@ Nếu sản phẩm báo chưa có ở DX-OS, nhờ `manager` thêm vào mục S�
 Cho thấy: lan can giữ được khi bị thử phá, và đổi quy trình có báo trước hậu quả.
 Bỏ phép thử cuối nếu thiếu thời gian.
 
-Chạy ở terminal trong thư mục `appliance-store`, sau khi đã có phiếu số 1 ở Slide 6.
-Lệnh đầy đủ ở README ví dụ, mục "Vì sao không tự viết vòng duyệt".
+Làm sau khi đã duyệt phiếu ở Slide 6.
+Phép thử lách làm trên DX-OS; hai phép thử sau chạy ở terminal trong thư mục `appliance-store`, lệnh đầy đủ ở README ví dụ, mục "Vì sao không tự viết vòng duyệt".
 
-**Phép thử lách:** dùng chính tài khoản máy trong `.env` của ứng dụng gọi API duyệt phiếu số 1.
-Kết quả: `HTTP 403` kèm "Only STORE_STAFF can do this", trạng thái phiếu không đổi.
+**Phép thử lách (cửa sổ `manager` ở DX-OS):** mở phiếu trả hàng do chính `manager` lập sẵn.
+Kết quả: phiếu không có nút **Duyệt**, chỉ còn nút **Rút lại**, vì người lập phiếu không được tự quyết định.
+Nếu được hỏi về việc gọi thẳng API: máy chủ cũng từ chối; để minh họa bằng tài khoản máy của ứng dụng, chạy lệnh ở README ví dụ với số của phiếu ứng dụng gửi (phiếu số 2, vì phiếu lập sẵn là số 1), nhận `HTTP 403` kèm "Only STORE_STAFF can do this".
 
 **Phép thử sửa:** sửa một dòng lịch sử trong cơ sở dữ liệu rồi chạy `dxos history verify` (trong `~/.dxos/deploy`).
 Kết quả: lần đầu `"intact": true`; sau khi sửa `"intact": false`, `firstBreak` nêu dòng và "its content was changed"; sau khi trả giá trị gốc thì `true`.

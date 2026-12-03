@@ -112,7 +112,7 @@ Sign in at `http://localhost:9080/console` as `admin`, change the password, pick
 ## Try it
 
 A public instance runs at <https://khuongdev.io.vn/> with the student one-stop model and sample records in several states.
-Pick a role to sign in; the shared password and the 15-minute demo script are in [`docs/DEMO.md`](./docs/DEMO.md#tài-khoản-thử) (Vietnamese).
+Pick a role to sign in; the shared password and the 15-minute demo script are in [`docs/DEMO.md`](./docs/DEMO.md#phương-án-dự-phòng-bản-công-khai) (Vietnamese).
 
 | To see | Sign in as |
 |---|---|
@@ -143,7 +143,7 @@ DX-OS is, in Tier 1, a headless core, in Tier 2 a web interface and a control pa
 | D, one source of truth | Data, history and queue in one database; tamper-evident history; every change reported outside by a signed webhook | Yes |
 | I, artificial intelligence | A business assistant with a Vietnamese record classifier the team trained, running on CPU with no outside model; the user confirms before saving | Yes, one component |
 
-The four technical principles of the brief (separating data by life cycle, converging IT and OT, data governance, Zero-Trust) and the detailed match of every point are in [`DANH_GIA.md`](./docs/dynamic-core/DANH_GIA.md) (Vietnamese); how to run each one is in [`docs/DEMO.md`](./docs/DEMO.md#slide-17-dự-phòng-bốn-nguyên-lý-của-đề) (Vietnamese).
+The four technical principles of the brief (separating data by life cycle, converging IT and OT, data governance, Zero-Trust) and the detailed match of every point are in [`DANH_GIA.md`](./docs/dynamic-core/DANH_GIA.md) (Vietnamese); how to run each one is in [`docs/DEMO.md`](./docs/DEMO.md#slide-12-dự-phòng-bốn-nguyên-lý-của-đề) (Vietnamese).
 
 ## Known limits
 

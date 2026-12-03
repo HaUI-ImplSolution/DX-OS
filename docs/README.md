@@ -10,7 +10,7 @@ Không cần cài gì:
 
 1. **Hệ thống là gì (1 phút):** [`README.md`](../README.md), mục Giới thiệu và sơ đồ ở mục Cách hoạt động; từ nào lạ thì tra ở [`GLOSSARY.md`](./GLOSSARY.md).
 2. **Dùng thử (2 phút):** <https://khuongdev.io.vn/>.
-   Tài khoản thử và mật khẩu ở [`DEMO.md`](./DEMO.md#tài-khoản-thử), mục Tài khoản thử.
+   Tài khoản thử và mật khẩu ở [`DEMO.md`](./DEMO.md#phương-án-dự-phòng-bản-công-khai), mục Phương án dự phòng.
    Bấm gì ở từng bước, theo vai: [người nộp](https://haui-implsolution.github.io/DX-OS/docs/huong-dan/nguoi-nop), [người xử lý](https://haui-implsolution.github.io/DX-OS/docs/huong-dan/nguoi-xu-ly) và [người triển khai](https://haui-implsolution.github.io/DX-OS/docs/huong-dan/nguoi-trien-khai).
 3. **Đổi nghiệp vụ bằng tệp (1 phút):** hai đoạn video ở [trang hình ảnh](https://haui-implsolution.github.io/DX-OS/docs/hinh-anh): một hồ sơ đi từ nộp đến duyệt, và một lần sửa tệp mô hình rồi áp dụng mà dữ liệu cũ vẫn còn.
 4. **Mức hoàn thiện (30 giây):** [ma trận bằng chứng](https://haui-implsolution.github.io/DX-OS/docs/evidence-matrix) cho từng tính năng: cách kiểm, bước CI, lệnh chạy lại và giới hạn đã biết.
@@ -36,7 +36,7 @@ Tự cài và nối vào ứng dụng của bạn thì theo [`QUICKSTART.md`](./
 | [`STORAGE.md`](./STORAGE.md) | Kho tệp đính kèm SeaweedFS: cách hoạt động và cấu hình |
 | [`TESTING.md`](./TESTING.md) | Các loại kiểm, độ phủ, cách dựng stack, các script kiểm API và danh sách kiểm tay trước khi phát hành |
 | [`DEMO.md`](./DEMO.md) | Kịch bản trình diễn 15 phút và cách xử lý khi sự cố |
-| [`TRINH_BAY.md`](./TRINH_BAY.md) | Đặc tả từng slide của bài trình bày chung kết 15 phút, theo bốn phần của đề |
+| [`TRINH_BAY.md`](./TRINH_BAY.md) | Đặc tả từng slide của bài trình bày chung kết 15 phút |
 | [`SIZING.md`](./SIZING.md) | Số người dùng đồng thời và cấu hình nhỏ nhất, kèm cách đo lại |
 | [`TARGETS.md`](./TARGETS.md) | Kiểm chứng các chỉ số mục tiêu: mã tự viết, thời gian dựng, chi phí tự cài |
 | [`COMPATIBILITY.md`](./COMPATIBILITY.md) | Những gì giữ nguyên giữa các bản: API, số đo, tệp mô hình, webhook, cơ sở dữ liệu |

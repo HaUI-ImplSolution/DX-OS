@@ -19,11 +19,11 @@ Một tiêu chí chỉ được ✅ khi mọi dòng của nó và mọi điều 
 | 1. Kho mã nguồn và lịch sử phát triển | 5 | ✅ | |
 | 2. Giấy phép và tính tương thích | 10 | ✅ | |
 | 3. Release và quản lý phiên bản | 5 | ✅ | |
-| 4. Build và cài đặt từ mã nguồn | 10 | ⚠️ | Bài dựng từ bản clone chưa chạy lại trên máy sạch |
+| 4. Build và cài đặt từ mã nguồn | 10 | ✅ | |
 | 5. Thư viện, phụ thuộc, nguồn gốc | 10 | ✅ | |
-| 6. Tài liệu, quản lý lỗi, giao tiếp | 10 | ⚠️ | Chưa kiểm được private vulnerability reporting |
+| 6. Tài liệu, quản lý lỗi, giao tiếp | 10 | ✅ | |
 
-Không có lỗi loại trừ: repository công khai, có `LICENSE`, đã có release (hiện đến `v2.1.1`), không phát hiện bí mật.
+Không có lỗi loại trừ: repository công khai, có `LICENSE`, đã có release (hiện đến `v2.1.2`), không phát hiện bí mật.
 
 ## 2. Điều kiện kiểm tra trước khi chấm
 
@@ -31,8 +31,8 @@ Không có lỗi loại trừ: repository công khai, có `LICENSE`, đã có re
 |---|---|---|---|
 | 1 | Repository công khai, có web viewer | ✅ | `HaUI-ImplSolution/DX-OS`, `visibility: public`, API trả 200 không đăng nhập |
 | 2 | Giấy phép OSI, có `LICENSE` toàn văn, có thông báo | ✅ | `LICENSE` Apache-2.0, GitHub nhận đúng `Apache-2.0`; `NOTICE`; `DEPENDENCIES.txt` |
-| 3 | Có release hoặc tag trước hạn nộp, không dùng định dạng độc quyền | ✅ | 11 release `v1.0.0` đến `v2.1.1`, mỗi release có `.tar.gz` |
-| 4 | Có hướng dẫn build và cài, chạy lại được | ⚠️ | `README.md` mục Bắt đầu nhanh; `dxos-install.sh` của `v2.0.0` đã chạy được trên máy sạch, còn bài dựng từ bản clone (`docker compose up -d --build`) chưa chạy lại trên máy sạch |
+| 3 | Có release hoặc tag trước hạn nộp, không dùng định dạng độc quyền | ✅ | 12 release `v1.0.0` đến `v2.1.2`, mỗi release có `.tar.gz` |
+| 4 | Có hướng dẫn build và cài, chạy lại được | ✅ | `README.md` mục Bắt đầu nhanh; trên container Ubuntu 24.04 mới, Docker chưa có image nào: dựng từ bản clone và cài từ bản phát hành đều chạy được (tiêu chí 4) |
 | 5 | Khai báo thư viện, phiên bản, nguồn, giấy phép | ✅ | `DEPENDENCIES.txt`, `sbom/`, `.github/licenses/component-catalog.json` |
 | 6 | README, CHANGELOG, bug tracker, tài liệu đúng trạng thái | ✅ | Xem tiêu chí 6 |
 | 7 | Không lộ bí mật hay dữ liệu cá nhân | ✅ | Xem mục 9 |
@@ -44,11 +44,11 @@ Không có lỗi loại trừ: repository công khai, có `LICENSE`, đã có re
 |---|---|---|---|
 | ✅ | Kho công khai trên Internet, có web viewer | GitHub: duyệt mã, lịch sử, blame trên trình duyệt | −3 |
 | ✅ | Truy cập mở, không cần đăng nhập | API không đăng nhập trả 200 cho repository, release, tag, `LICENSE` | −3 |
-| ✅ | Repository được dùng thật | 1326 commit trên nhánh làm việc; 285 pull request đã gộp (GitHub); CI chạy trên mọi pull request | −5 |
-| ✅ | Lịch sử trải đều | Mười bốn tuần ISO liên tiếp từ W36 đến W49 đều có commit: 3, 80, 82, 53, 93, 97, 85, 84, 138, 119, 192, 127, 129, 37 | |
-| ✅ | Nhiều người đóng góp | 3 sinh viên: `KhuongSpring` 986, `nddKhanh` 165, `tung51652-alt` 159 commit, cộng `dependabot` 14 và `Khuong-PlanB` 2 | |
+| ✅ | Repository được dùng thật | 1347 commit trên nhánh làm việc; 292 pull request đã gộp (GitHub); CI chạy trên mọi pull request | −5 |
+| ✅ | Lịch sử trải đều | Mười bốn tuần ISO liên tiếp từ W36 đến W49 đều có commit: 3, 80, 82, 53, 93, 97, 85, 84, 138, 119, 192, 127, 137, 57 | |
+| ✅ | Nhiều người đóng góp | 3 sinh viên: `KhuongSpring` 1004, `nddKhanh` 165, `tung51652-alt` 159 commit, cộng `dependabot` 17 và `Khuong-PlanB` 2 | |
 | ✅ | Nhận diện tác giả | `.mailmap` gom các danh tính về một tên mỗi người | |
-| ✅ | Bug tracker có lịch sử | 122 issue (113 đã đóng) và 285 pull request đã gộp | |
+| ✅ | Bug tracker có lịch sử | 125 issue (125 đã đóng) và 292 pull request đã gộp | |
 
 ```bash
 git log --pretty='%h %ad %an %s' --date=short | tail -20     # lịch sử có trải đều không
@@ -77,12 +77,12 @@ head -3 LICENSE                                # toàn văn, không phải liên
 
 | Trạng thái | Yêu cầu | Bằng chứng | Mức trừ nếu thiếu |
 |---|---|---|---|
-| ✅ | Có ít nhất một release trước hạn nộp | Trang Releases: `v1.0.0`, `v1.0.1`, `v1.0.2`, `v1.0.3`, `v1.1.0`, `v1.1.1`, `v2.0.0`, `v2.0.1`, `v2.0.2`, `v2.1.0`, `v2.1.1` | −5 |
-| ✅ | Release là sản phẩm dự thi | `main` chứa mọi việc đã gộp và tag `v2.1.1` đặt trên `main` | −5 |
+| ✅ | Có ít nhất một release trước hạn nộp | Trang Releases: `v1.0.0`, `v1.0.1`, `v1.0.2`, `v1.0.3`, `v1.1.0`, `v1.1.1`, `v2.0.0`, `v2.0.1`, `v2.0.2`, `v2.1.0`, `v2.1.1`, `v2.1.2` | −5 |
+| ✅ | Release là sản phẩm dự thi | `main` chứa mọi việc đã gộp và tag `v2.1.2` đặt trên `main` | −5 |
 | ✅ | Phát hành theo phiên bản | Thẻ SemVer; `CHANGELOG.md` theo Keep a Changelog có mục cho mọi bản và `[Unreleased]` | −3 |
 | ✅ | Định dạng mở cho gói phát hành | Workflow `Release Package` chạy khi đẩy tag `v*`, đính kèm `dx-os-X.Y.Z.tar.gz`, `.sha256` và SBOM `.cdx.json`; không có `.zip` | −3 |
 | ✅ | Gói được kiểm trước khi đăng | `check_archive.sh` kiểm gói có `LICENSE`, `NOTICE`, `DEPENDENCIES.txt`, `README.md`, `CHANGELOG.md` và không có tệp giống bí mật; chạy ở job `Test the install` của workflow `Platform` của mọi pull request và trong `Release Package` trước khi đăng | |
-| ✅ | Image theo phiên bản | Workflow `Release Images` đẩy image `vX.Y.Z` lên GHCR; `dxos-install.sh` kéo image này, bản `2.0.0` cài được bằng một lệnh | |
+| ✅ | Image theo phiên bản | Workflow `Release Images` đẩy image `vX.Y.Z` lên GHCR; `dxos-install.sh` kéo image này, bản `2.1.1` cài được bằng một lệnh | |
 
 GitHub tự đính kèm `Source code (zip)` vào mỗi release và không xóa được; phần mô tả release ghi rõ `dx-os-X.Y.Z.tar.gz` mới là gói phát hành chính thức.
 
@@ -96,7 +96,7 @@ GitHub tự đính kèm `Source code (zip)` vào mỗi release và không xóa �
 | ✅ | Dịch bằng công cụ nguồn mở | Docker, Compose, Git, Maven wrapper, npm | −5 |
 | ✅ | Chạy được ngoài thư mục mã nguồn | `dxos-install.sh` cài vào `~/.dxos`, `install.sh` từ chối cài vào chính thư mục mã nguồn; job `Test the install` của workflow `Platform` cài từ gói, gói sai SHA-256 bị từ chối, mọi tệp Compose mount đều có | −5 |
 | ✅ | Hệ thống dựng từ trạng thái rỗng dùng được qua trình duyệt | Job `Test in a browser`: dựng image của commit, khởi động stack rỗng, Playwright đăng nhập bằng Keycloak, áp dụng một mẫu và thấy mô hình chạy (`e2e/web/tests/console.spec.ts`) | |
-| ✅ | Chạy lại chuỗi trên máy sạch | `dxos-install.sh` của release `v2.0.0` cài vào `~/.dxos` trên máy chủ không còn stack cũ, `dxos start` kéo image từ GHCR, áp dụng `onestop.yaml` và `dxos demo` chạy được | |
+| ✅ | Chạy lại chuỗi trên máy sạch | trên container Ubuntu 24.04 mới, Docker chưa có image nào: clone, `deploy/make_env.sh`, `docker compose up -d --build` lên đủ dịch vụ mà không sửa tệp nào, `./dxos admin` tạo được tài khoản; `dxos-install.sh` của release `v2.1.1` kéo image từ GHCR, `dxos start`, `dxos doctor` (không lỗi) và `dxos demo` chạy được | |
 
 Bài kiểm tra bắt buộc làm trước ngày chấm, giả lập thao tác của giám khảo:
 
@@ -131,13 +131,13 @@ git ls-files | grep -E '(^|/)(vendor|third_party|node_modules)/|\.patch$' && ech
 
 | Trạng thái | Yêu cầu | Bằng chứng | Mức trừ nếu thiếu |
 |---|---|---|---|
-| ✅ | Có bug tracker | GitHub Issues đã bật; mẫu `bug_report.yml`, `feature_request.yml`; 114 issue | −5 |
-| ✅ | Có changelog | `CHANGELOG.md` theo Keep a Changelog, mục `[Unreleased]` và mục cho mọi bản đến `[2.1.1]` | −5 |
+| ✅ | Có bug tracker | GitHub Issues đã bật; mẫu `bug_report.yml`, `feature_request.yml`; 125 issue | −5 |
+| ✅ | Có changelog | `CHANGELOG.md` theo Keep a Changelog, mục `[Unreleased]` và mục cho mọi bản đến `[2.1.2]` | −5 |
 | ✅ | Có README và hướng dẫn | `README.md`, `README_EN.md`; `ARCHITECTURE.md`; `docs/TESTING.md`; `docs/OPERATIONS.md`; API qua đặc tả OpenAPI và `check_docs.py` kiểm tài liệu khớp OpenAPI; job `Check required files` báo lỗi nếu thiếu một tài liệu bắt buộc hoặc `CHANGELOG.md` mất mục `[Unreleased]`; job `Build the docs site` dựng trang docs, trong đó có các tài liệu của `docs/` và `deploy/` chép lại mỗi lần dựng, và dừng khi có liên kết hỏng | −5 |
 | ✅ | Hướng dẫn đóng góp | `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, mẫu pull request | |
 | ✅ | Chính sách bảo mật | `SECURITY.md` | |
-| ✅ | Bảo vệ nhánh và tag | Hai ruleset đang `active` (API GitHub, 14/11): `main` (cấm xóa, cấm ghi đè lịch sử, bắt buộc pull request, 16 check phải xanh; một đối tượng được bỏ qua) và `tags-v-immutable` (cấm sửa và xóa tag `v*`); khớp với `.github/rulesets/main.json` và `tags.json` | |
-| ⚠️ | Private vulnerability reporting | Cần quyền chủ repository nên chưa kiểm được từ bên ngoài | Kiểm ở Settings của repository |
+| ✅ | Bảo vệ nhánh và tag | Hai ruleset đang `active` (API GitHub): `main` (cấm xóa, cấm ghi đè lịch sử, bắt buộc pull request, 16 check phải xanh; một đối tượng được bỏ qua) và `tags-v-immutable` (cấm sửa và xóa tag `v*`); khớp với `.github/rulesets/main.json` và `tags.json` | |
+| ✅ | Private vulnerability reporting | Đang bật: `GET /repos/HaUI-ImplSolution/DX-OS/private-vulnerability-reporting` trả `enabled: true`; cách báo ở `SECURITY.md` | |
 
 ## 9. Lộ bí mật và dữ liệu cá nhân
 
@@ -154,8 +154,8 @@ git ls-files | grep -E '(^|/)(vendor|third_party|node_modules)/|\.patch$' && ech
 |---|---|---|
 | Repository không công khai | Không chấm PoF | Không vi phạm |
 | Không có `LICENSE` hoặc giấy phép không rõ | −5 đến −10 | Không vi phạm |
-| Không có release hoặc tag | −5 | Không vi phạm; `v2.1.1` là tag mới nhất |
-| Không build hoặc cài được từ mã nguồn | −5 đến −10 | Rủi ro thấp; còn cần chạy lại trên máy sạch với image phát hành |
+| Không có release hoặc tag | −5 | Không vi phạm; `v2.1.2` là tag mới nhất |
+| Không build hoặc cài được từ mã nguồn | −5 đến −10 | Không vi phạm; đã chạy trên container Ubuntu 24.04 mới, Docker chưa có image nào |
 | Không có README hoặc hướng dẫn chạy | −5 | Không vi phạm |
 | Không có CHANGELOG hoặc bug tracker | −3 đến −5 | Không vi phạm |
 | Commit bí mật hoặc dữ liệu nhạy cảm | Trừ nghiêm trọng | Không thấy |
@@ -168,10 +168,8 @@ Lần kiểm ở các bảng trên không thay cho lần rà soát đó.
 
 ## 12. Phạm vi kiểm tra
 
-Đã kiểm: cây Git và lịch sử cục bộ, API công khai của GitHub (repository, release, tag, issue, pull request), tệp trong repository, `check_licenses.py`, danh sách tệp bị theo dõi.
+Đã kiểm: cây Git và lịch sử cục bộ, API công khai của GitHub (repository, release, tag, issue, pull request, private vulnerability reporting), hai ruleset, tệp trong repository, `check_licenses.py`, danh sách tệp bị theo dõi, dựng từ bản clone và cài từ bản phát hành trên môi trường sạch.
 
 Chưa kiểm được:
 
-- Cài đặt GitHub cần quyền chủ repository: Private vulnerability reporting, và việc hai ruleset đã được nhập.
-- Cài đặt từ image phát hành thật của bản `2.0.0`.
 - Số lượt chạy xanh của từng workflow trên commit gắn tag; xem tab Actions.

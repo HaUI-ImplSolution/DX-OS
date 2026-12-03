@@ -50,7 +50,7 @@ Test chậm gắn `@Tag("slow")`, bỏ qua bằng `-DexcludedGroups=slow`.
 
 ### Test của backend
 
-`./mvnw verify` chạy 476 test, khoảng một đến hai phút ở máy dev.
+`./mvnw verify` chạy 478 test, khoảng một đến hai phút ở máy dev.
 Test không cần Docker:
 
 | Nhóm | Kiểm gì |
@@ -88,11 +88,11 @@ Lệnh `python3 .github/scripts/check_coverage.py backend` (chạy ở thư mụ
 | Phần | Dòng | Nhánh |
 |---|---|---|
 | `dx-model` | 75,2% | 63,4% |
-| `dx-engine` | 64,3% | 58,9% |
-| `dx-core` | 52,1% | 44,3% |
-| `dx-monitor` | 64,0% | 50,9% |
-| Toàn backend | 64,8% | 58,9% |
-| Mã web | 28,9% | 21,4% |
+| `dx-engine` | 64,4% | 59,1% |
+| `dx-core` | 52,9% | 45,5% |
+| `dx-monitor` | 63,2% | 47,5% |
+| Toàn backend | 64,9% | 58,8% |
+| Mã web | 29,2% | 21,8% |
 
 Số đo của backend không gồm các script `e2e/api/check_*.py` và kịch bản trình duyệt.
 

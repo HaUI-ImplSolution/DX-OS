@@ -68,7 +68,10 @@ public class MonitorApiController {
       summary = "Client addresses with the most refusals, plus the paths failing most",
       description =
           "ADMIN only. Addresses are ranked by refused requests, rate-limited requests,"
-              + " rejected tokens, unknown paths and failed sign-ins together.")
+              + " rejected tokens, unknown paths and failed sign-ins together."
+              + " sharedAddress is set when every gateway event of the window came from one"
+              + " private address, which means the proxy in front of the gateway does not pass"
+              + " the client address.")
   public ApiResponse<Suspects> suspects(@RequestParam(defaultValue = "24h") String window) {
     return ApiResponse.success(queries.suspects(Window.of(window)));
   }

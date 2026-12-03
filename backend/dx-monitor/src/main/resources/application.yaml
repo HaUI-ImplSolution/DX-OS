@@ -82,8 +82,10 @@ monitor:
     # Shared secret of the gateway; empty refuses every delivery.
     ingest-key: ${MONITOR_INGEST_KEY:}
     # A request at least this slow is kept, except when its path contains an exempt text.
+    # The inbox stream is held open by design.
     slow-seconds: 10
-    slow-exempt-paths: []
+    slow-exempt-paths:
+      - /inbox/stream
     max-per-ip-minute: 100
 
   probe:

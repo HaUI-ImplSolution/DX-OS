@@ -148,13 +148,6 @@
       "note": "library of google-java-format"
     },
     {
-      "name": "Marp CLI",
-      "version": "machine",
-      "license": "MIT",
-      "scope": "dev",
-      "note": "renders the slides of docs/TRINH_BAY.md on a developer machine"
-    },
-    {
       "name": "FFmpeg",
       "version": "machine",
       "license": "GPL-2.0-or-later",

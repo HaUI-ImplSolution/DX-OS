@@ -11,11 +11,11 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 
 | Nhóm | Số gói |
 |---|---|
-| npm: frontend | 289 |
+| npm: frontend | 290 |
 | npm: website | 1332 |
 | npm: assistant | 79 |
 | npm: e2e/web | 3 |
-| Maven: backend | 510 |
+| Maven: backend | 509 |
 | GitHub Actions | 14 |
 | Go: pgschema trong image backend | 16 |
 | Keycloak trong image sso | 438 |
@@ -42,17 +42,17 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `@babel/traverse` | 7.29.12 | MIT | prod |  |
 | `@babel/types` | 7.29.11 | MIT | prod |  |
 | `@bcoe/v8-coverage` | 1.0.2 | MIT | dev |  |
-| `@biomejs/biome` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-android-arm64` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-android-x64` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-darwin-arm64` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-darwin-x64` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-linux-arm64` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-linux-arm64-musl` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-linux-x64` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-linux-x64-musl` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-win32-arm64` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
-| `@biomejs/cli-win32-x64` | 2.6.8 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/biome` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-android-arm64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-android-x64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-darwin-arm64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-darwin-x64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-linux-arm64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-linux-arm64-musl` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-linux-x64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-linux-x64-musl` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-win32-arm64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
+| `@biomejs/cli-win32-x64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
 | `@dagrejs/dagre` | 3.1.3 | MIT | prod |  |
 | `@dagrejs/graphlib` | 4.0.6 | MIT | prod |  |
 | `@emnapi/core` | 2.0.0-beta.2 | MIT | dev |  |
@@ -93,7 +93,6 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `@napi-rs/wasm-runtime` | 1.2.6 | MIT | dev |  |
 | `@oxc-project/types` | 0.156.0 | MIT | dev |  |
 | `@popperjs/core` | 2.11.8 | MIT | prod |  |
-| `@remix-run/router` | 1.23.4 | MIT | prod |  |
 | `@rolldown/binding-android-arm-eabi` | 1.2.19 | MIT | dev |  |
 | `@rolldown/binding-android-arm64` | 1.2.19 | MIT | dev |  |
 | `@rolldown/binding-darwin-arm64` | 1.2.19 | MIT | dev |  |
@@ -172,6 +171,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `classcat` | 5.0.5 | MIT | prod |  |
 | `clsx` | 2.1.1 | MIT | prod |  |
 | `convert-source-map` | 1.9.0 | MIT | prod |  |
+| `cookie` | 1.1.1 | MIT | prod |  |
 | `cosmiconfig` | 7.1.0 | MIT | prod |  |
 | `css-mediaquery` | 0.1.2 | BSD | prod | BSD 3-clause text in its LICENSE file (Yahoo), OSI approved; the package metadata only says BSD. Needed by react-admin. |
 | `csstype` | 3.2.3 | MIT | prod |  |
@@ -284,14 +284,15 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `react-hotkeys-hook` | 5.4.0 | MIT | prod |  |
 | `react-is` | 16.13.1 | MIT | prod |  |
 | `react-is` | 19.3.1 | MIT | prod |  |
-| `react-router` | 6.30.6 | MIT | prod |  |
-| `react-router-dom` | 6.30.6 | MIT | prod |  |
+| `react-router` | 7.18.7 | MIT | prod |  |
+| `react-router-dom` | 7.18.7 | MIT | prod |  |
 | `react-transition-group` | 4.4.5 | BSD-3-Clause | prod |  |
 | `remove-accents` | 0.4.4 | MIT | prod |  |
 | `resolve` | 1.22.13 | MIT | prod |  |
 | `resolve-from` | 4.0.0 | MIT | prod |  |
 | `rolldown` | 1.2.19 | MIT | dev |  |
 | `scheduler` | 0.23.2 | MIT | prod |  |
+| `set-cookie-parser` | 2.7.3 | MIT | prod |  |
 | `set-function-length` | 1.2.2 | MIT | prod |  |
 | `source-map` | 0.5.7 | BSD-3-Clause | prod |  |
 | `source-map-js` | 1.2.2 | BSD-3-Clause | dev |  |
@@ -1101,7 +1102,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `http-errors` | 2.0.1 | MIT | prod |  |
 | `http-parser-js` | 0.5.10 | MIT | prod |  |
 | `http-proxy` | 1.18.1 | MIT | prod |  |
-| `http-proxy-middleware` | 2.0.11 | MIT | prod |  |
+| `http-proxy-middleware` | 2.0.12 | MIT | prod |  |
 | `http2-wrapper` | 2.2.1 | MIT | prod |  |
 | `human-signals` | 2.1.0 | Apache-2.0 | prod |  |
 | `hyperdyperid` | 1.2.0 | MIT | prod |  |
@@ -1641,15 +1642,15 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `webpack-merge` | 6.0.1 | MIT | prod |  |
 | `webpack-sources` | 3.6.0 | MIT | prod |  |
 | `webpackbar` | 7.0.0 | MIT | prod |  |
-| `websocket-driver` | 0.7.5 | Apache-2.0 | prod |  |
-| `websocket-extensions` | 0.1.4 | Apache-2.0 | prod |  |
+| `websocket-driver` | 0.8.3 | Apache-2.0 | prod |  |
+| `websocket-extensions` | 0.3.0 | Apache-2.0 | prod |  |
 | `which` | 2.0.2 | ISC | prod |  |
 | `widest-line` | 4.0.1 | MIT | prod |  |
 | `wildcard` | 2.0.1 | MIT | prod |  |
 | `wrap-ansi` | 8.1.0 | MIT | prod |  |
 | `write-file-atomic` | 3.0.3 | ISC | prod |  |
-| `ws` | 7.5.13 | MIT | prod |  |
-| `ws` | 8.22.0 | MIT | prod |  |
+| `ws` | 7.5.14 | MIT | prod |  |
+| `ws` | 8.23.1 | MIT | prod |  |
 | `wsl-utils` | 0.1.0 | MIT | prod |  |
 | `xdg-basedir` | 5.1.0 | MIT | prod |  |
 | `xml-js` | 1.6.11 | MIT | prod |  |
@@ -1832,6 +1833,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `commons-collections:commons-collections` | 3.2.2 | Apache-2.0 | plugin |  |
 | `commons-io:commons-io` | 2.11.0 | Apache-2.0 | plugin |  |
 | `commons-io:commons-io` | 2.16.1 | Apache-2.0 | plugin |  |
+| `commons-io:commons-io` | 2.19.0 | Apache-2.0 | plugin |  |
 | `commons-io:commons-io` | 2.20.0 | Apache-2.0 | test |  |
 | `commons-io:commons-io` | 2.21.0 | Apache-2.0 | compile |  |
 | `commons-io:commons-io` | 2.22.0 | Apache-2.0 | plugin |  |
@@ -1935,7 +1937,6 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `org.apache.maven.resolver:maven-resolver-transport-wagon` | 1.4.1 | Apache-2.0 | plugin |  |
 | `org.apache.maven.resolver:maven-resolver-util` | 1.4.1 | Apache-2.0 | plugin |  |
 | `org.apache.maven.resolver:maven-resolver-util` | 1.9.22 | Apache-2.0 | plugin |  |
-| `org.apache.maven.shared:file-management` | 3.1.0 | Apache-2.0 | plugin |  |
 | `org.apache.maven.shared:file-management` | 3.2.0 | Apache-2.0 | plugin |  |
 | `org.apache.maven.shared:maven-common-artifact-filters` | 3.4.0 | Apache-2.0 | plugin |  |
 | `org.apache.maven.shared:maven-filtering` | 3.5.0 | Apache-2.0 | plugin |  |
@@ -2072,10 +2073,10 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `org.hibernate.orm:hibernate-core` | 7.4.15.Final | Apache-2.0 | compile,test |  |
 | `org.hibernate.validator:hibernate-validator` | 9.1.6.Final | Apache-2.0 | compile |  |
 | `org.iq80.snappy:snappy` | 0.4 | Apache-2.0 | plugin |  |
-| `org.jacoco:jacoco-maven-plugin` | 0.8.13 | EPL-2.0 | plugin |  |
-| `org.jacoco:org.jacoco.agent` | 0.8.13 | EPL-2.0 | plugin |  |
-| `org.jacoco:org.jacoco.core` | 0.8.13 | EPL-2.0 | plugin |  |
-| `org.jacoco:org.jacoco.report` | 0.8.13 | EPL-2.0 | plugin |  |
+| `org.jacoco:jacoco-maven-plugin` | 0.8.16 | EPL-2.0 | plugin |  |
+| `org.jacoco:org.jacoco.agent` | 0.8.16 | EPL-2.0 | plugin |  |
+| `org.jacoco:org.jacoco.core` | 0.8.16 | EPL-2.0 | plugin |  |
+| `org.jacoco:org.jacoco.report` | 0.8.16 | EPL-2.0 | plugin |  |
 | `org.jboss.logging:jboss-logging` | 3.6.3.Final | Apache-2.0 | compile,test |  |
 | `org.jdom:jdom2` | 2.0.6.1 | Similar to Apache License but with the acknowledgment clause removed | plugin | JDOM licence: the Apache-1.1 text without its acknowledgment clause, a BSD-style licence the OSI does not list under this text. Used only by SpotBugs while the backend is built; it is in no image or jar of the product. |
 | `org.jetbrains.kotlin:kotlin-stdlib` | 1.8.21 | Apache-2.0 | plugin |  |
@@ -2100,18 +2101,17 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `org.objenesis:objenesis` | 3.3 | Apache-2.0 | test |  |
 | `org.opentest4j:opentest4j` | 1.3.0 | Apache-2.0 | test |  |
 | `org.ow2.asm:asm` | 9.11 | BSD-3-Clause | plugin |  |
-| `org.ow2.asm:asm` | 9.11.1 | BSD-3-Clause | compile,test |  |
+| `org.ow2.asm:asm` | 9.11.1 | BSD-3-Clause | compile,test,plugin |  |
 | `org.ow2.asm:asm` | 9.7 | BSD-3-Clause | plugin |  |
-| `org.ow2.asm:asm` | 9.8 | BSD-3-Clause | plugin |  |
 | `org.ow2.asm:asm` | 9.9.1 | BSD-3-Clause | plugin |  |
 | `org.ow2.asm:asm-analysis` | 9.11 | BSD-3-Clause | plugin |  |
 | `org.ow2.asm:asm-commons` | 9.11 | BSD-3-Clause | plugin |  |
+| `org.ow2.asm:asm-commons` | 9.11.1 | BSD-3-Clause | plugin |  |
 | `org.ow2.asm:asm-commons` | 9.7 | BSD-3-Clause | plugin |  |
-| `org.ow2.asm:asm-commons` | 9.8 | BSD-3-Clause | plugin |  |
 | `org.ow2.asm:asm-commons` | 9.9.1 | BSD-3-Clause | plugin |  |
 | `org.ow2.asm:asm-tree` | 9.11 | BSD-3-Clause | plugin |  |
+| `org.ow2.asm:asm-tree` | 9.11.1 | BSD-3-Clause | plugin |  |
 | `org.ow2.asm:asm-tree` | 9.7 | BSD-3-Clause | plugin |  |
-| `org.ow2.asm:asm-tree` | 9.8 | BSD-3-Clause | plugin |  |
 | `org.ow2.asm:asm-tree` | 9.9.1 | BSD-3-Clause | plugin |  |
 | `org.ow2.asm:asm-util` | 9.11 | BSD-3-Clause | plugin |  |
 | `org.postgresql:postgresql` | 42.7.14 | BSD-2-Clause | compile,runtime |  |
@@ -2231,36 +2231,36 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `org.xmlresolver:xmlresolver` | 5.3.3 | Apache-2.0 | plugin |  |
 | `org.xmlunit:xmlunit-core` | 2.11.0 | Apache-2.0 | test |  |
 | `org.yaml:snakeyaml` | 2.6 | Apache-2.0 | compile,test |  |
-| `software.amazon.awssdk:annotations` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:arns` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:auth` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:aws-core` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:aws-query-protocol` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:aws-xml-protocol` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:checksums` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:checksums-spi` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:crt-core` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:endpoints-spi` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:eventstream` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:http-auth` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:http-auth-aws` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:http-auth-aws-eventstream` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:http-auth-spi` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:http-client-spi` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:identity-spi` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:json-utils` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:metrics-spi` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:profiles` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:protocol-core` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:regions` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:retries` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:retries-spi` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:s3` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:sdk-core` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:third-party-jackson-core` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:url-connection-client` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:utils` | 2.57.10 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:utils-lite` | 2.57.10 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:annotations` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:arns` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:auth` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:aws-core` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:aws-query-protocol` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:aws-xml-protocol` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:checksums` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:checksums-spi` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:crt-core` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:endpoints-spi` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:eventstream` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:http-auth` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:http-auth-aws` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:http-auth-aws-eventstream` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:http-auth-spi` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:http-client-spi` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:identity-spi` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:json-utils` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:metrics-spi` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:profiles` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:protocol-core` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:regions` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:retries` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:retries-spi` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:s3` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:sdk-core` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:third-party-jackson-core` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:url-connection-client` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:utils` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:utils-lite` | 2.59.0 | Apache-2.0 | compile |  |
 | `tools.jackson.core:jackson-core` | 3.1.8 | Apache-2.0 | compile,test,plugin |  |
 | `tools.jackson.core:jackson-databind` | 3.1.8 | Apache-2.0 | compile,test,plugin |  |
 
@@ -2800,7 +2800,6 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `DuckDB httpfs` | 1.4.1 | MIT | runtime |  |
 | `DuckDB postgres` | 1.4.1 | MIT | runtime |  |
 | `FFmpeg` | machine | GPL-2.0-or-later | dev |  |
-| `Marp CLI` | machine | MIT | dev |  |
 | `Maven` | 3.10.0 | Apache-2.0 | build |  |
 | `Maven Wrapper` | 3.3.4 | Apache-2.0 | build |  |
 | `Trivy` | 0.58.1 | Apache-2.0 | ci |  |

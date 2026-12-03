@@ -225,3 +225,4 @@ The default stack does not run it and the core does not change.
 
 The `monitor` service gathers the gateway log, `audit_log`, the Keycloak sign-in events and the state of the services into one screen `/monitor/` for ADMINs, with alerts through a webhook when one is configured.
 How to read it, how to trace an incident, the data, the alerts and the configuration are in [`backend/dx-monitor/README.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/backend/dx-monitor/README.md) (Vietnamese).
+A request of 10 seconds or more is recorded as `SLOW`, except when its path is in `monitor.gateway.slow-exempt-paths`; the list holds `/inbox/stream` by default, the inbox channel that is held open by design, and operators add other long-lived channels to it.

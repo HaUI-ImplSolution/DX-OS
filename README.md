@@ -112,7 +112,7 @@ Bộ cài tải bản phát hành mới nhất, kiểm SHA-256 rồi cài vào `
 ## Dùng thử
 
 Bản chạy công khai tại <https://khuongdev.io.vn/> với mô hình Một cửa sinh viên và hồ sơ mẫu ở nhiều trạng thái.
-Chọn một vai để đăng nhập; mật khẩu chung và kịch bản trình diễn 15 phút ở [`docs/DEMO.md`](./docs/DEMO.md#tài-khoản-thử).
+Chọn một vai để đăng nhập; mật khẩu chung và kịch bản trình diễn 15 phút ở [`docs/DEMO.md`](./docs/DEMO.md#phương-án-dự-phòng-bản-công-khai).
 
 | Muốn xem | Đăng nhập |
 |---|---|
@@ -143,7 +143,7 @@ DX-OS ở Tầng 1 là lõi không giao diện, ở Tầng 2 là giao diện web
 | D, một nguồn sự thật | Dữ liệu, lịch sử và hàng đợi cùng một cơ sở dữ liệu; lịch sử chống sửa; mọi thay đổi báo ra ngoài bằng webhook có chữ ký | Có |
 | I, trí tuệ nhân tạo | Trợ lý nghiệp vụ dùng bộ phân loại hồ sơ tiếng Việt do đội tự huấn luyện, chạy trên CPU không cần model ngoài; người dùng xác nhận trước khi lưu | Có, một thành phần |
 
-Bốn nguyên lý kỹ thuật của đề (tách theo vòng đời dữ liệu, hội tụ IT và OT, quản trị dữ liệu, Zero-Trust) và đối chiếu chi tiết từng ý ở [`DANH_GIA.md`](./docs/dynamic-core/DANH_GIA.md); cách chạy từng việc ở [`docs/DEMO.md`](./docs/DEMO.md#slide-17-dự-phòng-bốn-nguyên-lý-của-đề).
+Bốn nguyên lý kỹ thuật của đề (tách theo vòng đời dữ liệu, hội tụ IT và OT, quản trị dữ liệu, Zero-Trust) và đối chiếu chi tiết từng ý ở [`DANH_GIA.md`](./docs/dynamic-core/DANH_GIA.md); cách chạy từng việc ở [`docs/DEMO.md`](./docs/DEMO.md#slide-12-dự-phòng-bốn-nguyên-lý-của-đề).
 
 ## Giới hạn đã biết
 

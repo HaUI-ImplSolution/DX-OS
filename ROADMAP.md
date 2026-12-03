@@ -19,6 +19,15 @@ Mọi việc dưới đây giữ hướng đó: thêm nghiệp vụ là thêm t�
 
 - **Quy trình:** thêm họ mẫu (Kiểm tra định kỳ, Đánh giá và chọn lọc) khi có đủ ba miền chạy được bằng tham số.
 
+## Định hướng xa hơn
+
+Các ý dưới đây là hướng muốn đi, DX-OS chưa có.
+Trong đó Agent chỉ làm việc khi được gọi; tác tử tự nghe sự kiện thuộc mục "Đã cân nhắc và không làm".
+
+- **Agent làm việc qua quy trình:** Agent dùng tài khoản máy mang một vai và đi qua đúng API mà đặc tả sinh từ tệp mô hình đã tả; bước muốn làm tiếp là bộ nối đưa API đó thành công cụ cho Agent, ví dụ qua MCP.
+- **Kho quy trình dùng lại được:** một kho công khai, nơi mỗi quy trình đi kèm tệp mô hình, hướng dẫn cho Agent, bài kiểm tự động và dữ liệu mẫu, có dấu đã kiểm và đưa bản cập nhật tới nơi đang dùng.
+- **Mạng tri thức:** tri thức ở yên nơi sinh ra, và một bản đồ chỉ cho Agent biết phải hỏi ở đâu mà không gom dữ liệu về một chỗ; tệp mô hình đã khai mỗi nơi giữ gì và ai được xem, nên bản đồ có thể sinh ra từ đó.
+
 ## Đã cân nhắc và không làm
 
 Tìm trong nội dung tệp, hỏi đáp có trích nguồn và tác tử nghe sự kiện, ủy quyền có thời hạn, quyền theo từng trường và vài việc khác đã được cân nhắc rồi giữ nguyên; lý do ở mục "Giới hạn chấp nhận" của [`BACKLOG.md`](./docs/dynamic-core/BACKLOG.md), và chỉ mở lại khi có yêu cầu thật.

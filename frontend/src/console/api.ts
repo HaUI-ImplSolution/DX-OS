@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 // SPDX-License-Identifier: Apache-2.0
 import { translateBackend } from "../shell/backendMessages";
-import { json, queryString, request } from "../shell/api";
+import { API_BASE, json, queryString, request } from "../shell/api";
 import type { ProcessCondition } from "../admin/types";
 
 export interface Change {
@@ -573,3 +573,40 @@ export const saveDraft = (id: number, content: string, revision: number, base?: 
 export const discardDraft = (id: number) => request<Draft>(`/model-drafts/${id}`, { method: "DELETE" });
 export const applyDraft = (id: number, revision: number, accept?: string) =>
   request<Applied>(`/model-drafts/${id}/apply${query({ revision, accept })}`, { method: "POST" });
+
+// A session an agent keeps to author models for a person. sharesBrowser: ending it also signs out the
+// browser that connected the agent; current: that browser is this one.
+export interface AgentSession {
+  id: string;
+  userId: string;
+  username: string;
+  connectedAt: string;
+  lastUsedAt: string;
+  sharesBrowser: boolean;
+  current: boolean;
+}
+
+// What an agent needs to connect, as model authoring tells it; null while it cannot take agents.
+export interface AgentConnection {
+  url: string;
+  clientId: string;
+  callbackPort: number;
+}
+
+export async function getAgentConnection(): Promise<AgentConnection | null> {
+  try {
+    const response = await fetch(`${API_BASE}/authoring-api/v1/features`, { signal: AbortSignal.timeout(5000) });
+    if (!response.ok) return null;
+    const features = (await response.json()) as { ready?: boolean; agent?: AgentConnection };
+    return features.ready && features.agent ? features.agent : null;
+  } catch {
+    return null;
+  }
+}
+
+export const listAgentSessions = () => request<{ items: AgentSession[]; more: boolean }>("/agent-sessions?all=true");
+
+export const endAgentSession = (session: AgentSession) =>
+  request<void>(`/agent-sessions/${encodeURIComponent(session.id)}?user=${encodeURIComponent(session.userId)}`, { method: "DELETE" });
+
+export const disconnectAgents = (userId: string) => request<void>(`/agent-sessions?user=${encodeURIComponent(userId)}`, { method: "DELETE" });

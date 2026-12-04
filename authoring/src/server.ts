@@ -13,13 +13,16 @@ import { llmConfig } from './chat/llm.js';
 import { chatRoutes, type ChatConfig } from './chat/routes.js';
 
 // publicUrl is the address of the gateway that people and agents use; issuer signs their tokens; web is false in core
-// mode, which has no console; chat is left out when no language model is configured.
+// mode, which has no console; chat is left out when no language model is configured; agent is the client agents sign
+// in with and the port of its callback.
 export type Services = {
   verify: ReturnType<typeof identityVerifier>; exchange: TokenExchange; core: CoreClient;
   publicUrl: URL; issuer: string; guideFile: string; web?: boolean; chat?: ChatConfig | undefined;
+  agent: { clientId: string; callbackPort: number };
 };
 
-export async function createServer({ verify, exchange, core, publicUrl, issuer, guideFile, web, chat }: Services) {
+export async function createServer({ verify, exchange, core, publicUrl, issuer, guideFile, web, chat, agent }: Services) {
+  const resource = new URL('/mcp', publicUrl).toString();
   const app = Fastify({ bodyLimit: 1048576, requestTimeout: 60000, logger: false });
   await app.register(swagger, { openapi: {
     info: { title: 'DX-OS Model Authoring API', version: '2.1.2',
@@ -39,7 +42,9 @@ export async function createServer({ verify, exchange, core, publicUrl, issuer, 
   app.get('/health', { schema: { hide: true } }, async () => ({ status: 'UP' }));
   app.get('/authoring-api/v1/features', { schema: {
     summary: 'Whether model authoring runs; ready is false until the identity service client is set up', security: [],
-  } }, async () => ({ enabled: true, ready: exchange.ready() }));
+    description: 'agent is what an agent needs to connect: the address of the MCP server, the client it signs in with and '
+      + 'the port of its callback.',
+  } }, async () => ({ enabled: true, ready: exchange.ready(), agent: { url: resource, ...agent } }));
   app.get('/authoring-api/v1/openapi.json', { schema: { summary: 'This document' } }, async request => {
     await verify(request.headers.authorization);
     return app.swagger();
@@ -56,7 +61,6 @@ export async function createServer({ verify, exchange, core, publicUrl, issuer, 
   chatRoutes(app, { chat, verify, core, tools: authoringTools(guideFile), guideFile });
 
   // How an agent finds where to sign in (RFC 9728). offline_access gives the agent a session it can renew.
-  const resource = new URL('/mcp', publicUrl).toString();
   const metadataUrl = new URL('/.well-known/oauth-protected-resource/mcp', publicUrl).toString();
   const metadata = { resource, resource_name: 'DX-OS model authoring', authorization_servers: [issuer],
     scopes_supported: ['openid', 'offline_access'], bearer_methods_supported: ['header'] };
@@ -68,8 +72,8 @@ export async function createServer({ verify, exchange, core, publicUrl, issuer, 
   app.addHook('onClose', () => mcp.close());
   app.route({ method: ['GET', 'POST', 'DELETE'], url: '/mcp', schema: {
     summary: 'MCP server over streamable HTTP with the authoring tools',
-    description: 'Follows the Model Context Protocol. A request without a valid token answers 401 and names the '
-      + 'metadata document in WWW-Authenticate.',
+    description: 'Follows the Model Context Protocol. A request without a valid token, or of a session that was ended, '
+      + 'answers 401 and names the metadata document in WWW-Authenticate.',
   }, handler: async (request, reply) => {
     // A browser page of another origin must not reach the server with the session of its visitor.
     const origin = request.headers.origin;
@@ -78,6 +82,9 @@ export async function createServer({ verify, exchange, core, publicUrl, issuer, 
     let caller;
     try {
       caller = await verify(request.headers.authorization);
+      // The token outlives its session for some minutes, so the identity service is asked at every request: an agent
+      // that was cut off is refused at once, whatever it asks for.
+      await exchange.coreToken(caller);
     } catch (error) {
       if (error instanceof ApiError && error.status === 401) reply.header('WWW-Authenticate',
         `Bearer ${request.headers.authorization ? 'error="invalid_token", ' : ''}resource_metadata="${metadataUrl}", `
@@ -99,15 +106,18 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const issuer = required('AUTHORING_OIDC_ISSUER');
   const jwksUrl = new URL(required('AUTHORING_OIDC_JWKS_URL'));
   const clientId = required('AUTHORING_CLIENT_ID');
+  const agentClient = required('AUTHORING_AGENT_CLIENT');
+  const callbackPort = Number(process.env.AUTHORING_AGENT_CALLBACK_PORT || 18792);
+  if (!Number.isInteger(callbackPort) || callbackPort < 1 || callbackPort > 65535) throw new Error('Invalid callback port');
   const verify = identityVerifier({ issuer, jwksUrl, audience: clientId,
-    consoleClient: required('AUTHORING_CONSOLE_CLIENT'), agentClient: required('AUTHORING_AGENT_CLIENT') });
+    consoleClient: required('AUTHORING_CONSOLE_CLIENT'), agentClient });
   const exchange = new TokenExchange({ issuer, jwksUrl, clientId, tokenUrl: new URL(required('AUTHORING_OIDC_TOKEN_URL')),
     secretFile: required('AUTHORING_CLIENT_SECRET_FILE'), coreAudience: required('AUTHORING_CORE_AUDIENCE') });
   const llm = llmConfig(process.env, console.warn);
   const perHour = Number(process.env.AUTHORING_LLM_HOURLY_LIMIT?.trim() || 60);
   if (!Number.isInteger(perHour) || perHour < 1) throw new Error('AUTHORING_LLM_HOURLY_LIMIT must be a whole number from 1');
   const app = await createServer({ verify, exchange, chat: llm && { ...llm, perHour }, core: new CoreClient(new URL(required('AUTHORING_CORE_URL')), exchange),
-    publicUrl: new URL(required('AUTHORING_PUBLIC_URL')), issuer,
+    publicUrl: new URL(required('AUTHORING_PUBLIC_URL')), issuer, agent: { clientId: agentClient, callbackPort },
     web: process.env.AUTHORING_WEB_MODE?.trim() !== 'core',
     guideFile: fileURLToPath(new URL('../guide/MODEL.md', import.meta.url)) });
   const port = Number(required('AUTHORING_PORT'));

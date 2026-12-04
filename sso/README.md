@@ -11,7 +11,7 @@ Cơ sở dữ liệu `keycloak` và vai `keycloak_app` do [`deploy/postgres/init
 
 | Thành phần | Cách dùng |
 |---|---|
-| Dịch vụ lõi | OAuth2 Resource Server, xác thực token bằng `jwk-set-uri`; tạo client và vai của mô hình, và quản lý người dùng, qua Admin API bằng client `dxos-backend-admin` |
+| Dịch vụ lõi | OAuth2 Resource Server, xác thực token bằng `jwk-set-uri`; tạo client và vai của mô hình, quản lý người dùng, và xem, thu hồi phiên Agent, qua Admin API bằng client `dxos-backend-admin` |
 | Web | Client `dxos-web`, Authorization Code + PKCE, tự chuyển sang Keycloak khi chưa có phiên |
 | Giao diện ngoài | Public client `dxos-browser-<tên>` do `dxos client browser add` tạo, Authorization Code + PKCE S256, redirect URI và web origin chính xác |
 | Màn hình giám sát | Client `dxos-monitor`, chỉ cho vai `ADMIN` |

@@ -309,11 +309,15 @@ Phần bộ mở tự chạy theo dõi ở #489.
 - Trang "Kết nối Agent": lệnh `claude mcp add` điền sẵn địa chỉ, mã client và cổng callback.
 - API lõi liệt kê và thu hồi phiên Agent của chính người đăng nhập; quản trị viên thu hồi được của người khác.
 - Trang và API là của DX-OS, không đưa người dùng sang trang tài khoản của Keycloak.
-- Dịch vụ soạn đổi token ở mỗi lần gọi và không giữ lại token đổi, nên thu hồi phiên có hiệu lực ngay ở lần gọi kế tiếp.
+- Phiên là offline session của client `dxos-agent` do Keycloak giữ; lõi đọc và kết thúc qua Admin API bằng `dxos-backend-admin`, không thêm quyền hay bảng.
+- Trình duyệt đã nối Agent còn đăng nhập trên cùng phiên thì Keycloak đăng xuất cả trình duyệt đó khi thu hồi phiên; hộp xác nhận nói trước.
+- Ngắt mọi Agent của một người bằng cách rút quyền đã cấp cho `dxos-agent`, không đăng xuất trình duyệt nào.
+- Danh sách của mọi người lấy phiên theo từng người, vì danh sách theo client của Keycloak giữ cả phiên đã hết hạn.
+- Dịch vụ soạn đổi token ở mỗi yêu cầu MCP và mỗi lần gọi lõi, nên Agent bị thu hồi nhận 401 ngay.
 
 **Phạm vi ảnh hưởng**
 
-- Module: `dx-engine`, frontend.
+- Module: `dx-core`, `dx-engine`, `authoring`, frontend.
 
 **Phụ thuộc, lưu ý**: WP16-06.
 
@@ -326,7 +330,7 @@ Phần bộ mở tự chạy theo dõi ở #489.
 | Loại | Đối tượng | Thay đổi | Phá tương thích? |
 |---|---|---|---|
 | Endpoint | `/api/v1/model-drafts`, `/{id}`, `/{id}/review`, `/{id}/ai-review`, `/{id}/apply` | Mới | Không |
-| Endpoint | API phiên Agent | Mới | Không |
+| Endpoint | `/api/v1/agent-sessions`, `/{id}` | Mới | Không |
 | Endpoint | `/mcp`, `/authoring-api/*`, `/.well-known/oauth-protected-resource` | Mới, do `authoring` phục vụ | Không |
 | Endpoint | `/.well-known/oauth-authorization-server/realms/dxos` | Trả thông tin của Keycloak | Không |
 | Tệp mô hình | | Không đổi | Không |

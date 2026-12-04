@@ -290,6 +290,7 @@ Sửa trong trình soạn thì lưu lại vào nháp rồi áp dụng ở màn x
 Quản trị viên nối Agent của mình vào địa chỉ MCP `<GATEWAY_PUBLIC_URL>/mcp` để soạn mô hình.
 Agent đọc đặc tả, mô hình và mẫu, kiểm tệp rồi lưu bản nháp; áp dụng và bỏ bản nháp do người làm.
 Bản nháp lưu qua Agent kèm đường dẫn màn xem lại trên bảng điều khiển; ở chế độ lõi, kèm lệnh `dxos model draft show <số>`.
+Tab **Kết nối Agent** của bảng điều khiển ghi sẵn lệnh cho bản cài đang chạy.
 Với Claude Code:
 
 ```bash
@@ -301,6 +302,17 @@ Lệnh thứ hai mở trang đăng nhập của DX-OS trên trình duyệt.
 Sau khi đăng nhập, DX-OS hỏi bạn có cấp quyền cho `DX-OS agent` không; chỉ đồng ý khi chính bạn vừa chạy lệnh nối.
 Máy không mở được trình duyệt thì thêm `--no-browser`, mở đường dẫn được in ra rồi dán lại địa chỉ trình duyệt được chuyển tới.
 Agent khác cần hỗ trợ MCP qua streamable HTTP và đăng nhập OAuth bằng client khai sẵn `dxos-agent`, callback `http://localhost:18792/callback`.
+
+Cùng tab đó liệt kê phiên Agent để quản trị viên cắt, của mình hoặc của người khác:
+
+- **Thu hồi** cắt một phiên.
+  Phiên là một lần đăng nhập của trình duyệt đã nối Agent, và các Agent nối trong cùng lần đăng nhập đó chung phiên.
+  Trình duyệt đó còn đăng nhập trên phiên thì cũng bị đăng xuất, và hộp xác nhận nói trước.
+- **Ngắt mọi Agent** cắt mọi phiên Agent của một người mà không đăng xuất trình duyệt nào; lần nối sau DX-OS hỏi cấp quyền lại.
+- Agent bị cắt bị từ chối ngay ở yêu cầu kế tiếp và phải đăng nhập lại.
+- Đăng xuất bảng điều khiển không cắt Agent.
+
+Ở chế độ lõi, xem và thu hồi bằng `/api/v1/agent-sessions` ([`docs/API.md`](./API.md)).
 
 | Biến trong `deploy/.env` | Ý nghĩa |
 |---|---|

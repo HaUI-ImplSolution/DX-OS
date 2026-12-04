@@ -8,8 +8,10 @@ import HaUI.ImplSolution.dxos.core.exception.KeycloakAdminException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
@@ -38,6 +40,15 @@ public class KeycloakAdminClient {
   // An outside application: a client that signs in with its own secret and holds one role of one
   // model.
   public record AppClient(String clientId, String model, String role, boolean enabled) {}
+
+  // A sign-in session of a user; clients names the clients signed in on it.
+  public record Session(
+      String id,
+      String userId,
+      String username,
+      Instant start,
+      Instant lastAccess,
+      Set<String> clients) {}
 
   public static final String APP_CLIENT_PREFIX = "dxos-app-";
   private static final String APP_ATTRIBUTE = "dxos.app";
@@ -500,6 +511,82 @@ public class KeycloakAdminClient {
         .filter(found -> clientId.equals(found.get("clientId")))
         .findFirst()
         .map(found -> found.get("id").toString());
+  }
+
+  // The offline sessions of one client over all users, at most max; none when there is no such
+  // client.
+  public List<Session> offlineSessions(String clientId, int max) {
+    return findClientUuid(clientId)
+        .map(
+            uuid ->
+                sessions("/admin/realms/{realm}/clients/{uuid}/offline-sessions?max=" + max, uuid))
+        .orElse(List.of());
+  }
+
+  // The offline sessions one user holds with a client.
+  public List<Session> offlineSessionsOf(String userId, String clientId) {
+    return findClientUuid(clientId)
+        .map(
+            uuid ->
+                sessions(
+                    "/admin/realms/{realm}/users/{user}/offline-sessions/{uuid}", userId, uuid))
+        .orElse(List.of());
+  }
+
+  // The sessions of the browsers and applications the user is signed in with now.
+  public List<Session> onlineSessionsOf(String userId) {
+    return sessions("/admin/realms/{realm}/users/{user}/sessions", userId);
+  }
+
+  // Ends one offline session. Keycloak also ends the sign-in of the browser it was made from, when
+  // that is still signed in. An ended session changes nothing.
+  public void endOfflineSession(String sessionId) {
+    delete("/admin/realms/{realm}/sessions/{session}?isOffline=true", sessionId);
+  }
+
+  // Takes back what the user granted a client and ends every offline session of the user with it;
+  // browsers stay signed in. Nothing granted changes nothing.
+  public void withdrawConsent(String userId, String clientId) {
+    delete("/admin/realms/{realm}/users/{user}/consents/{client}", userId, clientId);
+  }
+
+  @SuppressWarnings("unchecked")
+  private List<Session> sessions(String uri, Object... variables) {
+    return rows(uri, variables).stream()
+        .map(
+            row ->
+                new Session(
+                    row.get("id").toString(),
+                    (String) row.get("userId"),
+                    (String) row.get("username"),
+                    Instant.ofEpochMilli(((Number) row.get("start")).longValue()),
+                    Instant.ofEpochMilli(((Number) row.get("lastAccess")).longValue()),
+                    Set.copyOf(
+                        ((Map<String, String>) row.getOrDefault("clients", Map.of())).values())))
+        .toList();
+  }
+
+  private void delete(String uri, Object... variables) {
+    Object[] all = new Object[variables.length + 1];
+    all[0] = realm;
+    System.arraycopy(variables, 0, all, 1, variables.length);
+    try {
+      restClient
+          .delete()
+          .uri(uri, all)
+          .headers(h -> h.setBearerAuth(accessToken()))
+          .retrieve()
+          .toBodilessEntity();
+    } catch (RestClientResponseException e) {
+      if (e.getStatusCode().value() != 404) {
+        throw new KeycloakAdminException(
+            "Keycloak refused to end a session: HTTP " + e.getStatusCode().value(), e);
+      }
+    } catch (KeycloakAdminException e) {
+      throw e;
+    } catch (RuntimeException e) {
+      throw new KeycloakAdminException("Keycloak is unreachable", e);
+    }
   }
 
   // Creates the group when it does not exist yet; an existing group is left as it is.

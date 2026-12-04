@@ -5,6 +5,7 @@ package HaUI.ImplSolution.dxos.engine.config;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import HaUI.ImplSolution.dxos.core.api.security.AllowedRequest;
+import HaUI.ImplSolution.dxos.engine.agents.AgentSessionController;
 import HaUI.ImplSolution.dxos.engine.apply.ModelController;
 import HaUI.ImplSolution.dxos.engine.catalog.CatalogController;
 import HaUI.ImplSolution.dxos.engine.drafts.ModelDraftController;
@@ -43,7 +44,11 @@ class AuthoringClientPolicyTest {
                 .map((AllowedRequest request) -> request.method() + " " + request.pathPattern())
                 .toList();
     List<String> existing =
-        Stream.of(ModelController.class, CatalogController.class, ModelDraftController.class)
+        Stream.of(
+                ModelController.class,
+                CatalogController.class,
+                ModelDraftController.class,
+                AgentSessionController.class)
             .flatMap(controller -> endpoints(controller).stream())
             .toList();
 
@@ -56,6 +61,9 @@ class AuthoringClientPolicyTest {
             "POST /api/v1/models/{model}/rollback",
             "POST /api/v1/models/{model}/resume",
             "POST /api/v1/models/{model}/abandon",
-            "GET /api/v1/models/{model}/data-catalog");
+            "GET /api/v1/models/{model}/data-catalog",
+            "GET /api/v1/agent-sessions",
+            "DELETE /api/v1/agent-sessions",
+            "DELETE /api/v1/agent-sessions/{id}");
   }
 }

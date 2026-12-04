@@ -89,10 +89,14 @@ class ConsentForm(html.parser.HTMLParser):
             self.hidden[attributes["name"]] = attributes.get("value", "")
 
 
-def sign_in(auth_url, redirect, user, accept=True):
+def new_cookies():
+    return http.cookiejar.CookieJar(LoopbackCookiePolicy())
+
+
+def sign_in(auth_url, redirect, user, accept=True, cookies=None):
     """Fills the login page and, when the client asks for it, the consent page; answers the address the browser is sent
-    back to and whether consent was asked."""
-    cookies = http.cookiejar.CookieJar(LoopbackCookiePolicy())
+    back to and whether consent was asked. With the cookies of an earlier call it is the same browser."""
+    cookies = new_cookies() if cookies is None else cookies
     opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cookies), NoRedirect())
 
     def visit(url, fields=None):
@@ -108,7 +112,10 @@ def sign_in(auth_url, redirect, user, accept=True):
     location, page = visit(auth_url)
     form = LoginForm()
     form.feed(page)
-    location, page = visit(urllib.parse.urljoin(auth_url, form.action), dict(form.hidden, username=user, password=PASSWORD))
+    # A browser that is signed in already is not asked to sign in again.
+    if form.action:
+        location, page = visit(urllib.parse.urljoin(auth_url, form.action),
+                               dict(form.hidden, username=user, password=PASSWORD))
     asked = False
     for _ in range(5):
         if location and location.startswith(redirect):
@@ -129,7 +136,7 @@ def authorization_code(client_id=CLIENT_ID, redirect=REDIRECT, user=USER):
     return login_tokens(client_id, redirect, user)["access_token"]
 
 
-def login_tokens(client_id, redirect, user, scope="openid profile"):
+def login_tokens(client_id, redirect, user, scope="openid profile", cookies=None):
     """Signs in by the login page with PKCE, as a browser would, and answers what the token endpoint gives."""
     verifier = secrets.token_urlsafe(64)
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
@@ -141,7 +148,8 @@ def login_tokens(client_id, redirect, user, scope="openid profile"):
         "code_challenge": challenge,
         "code_challenge_method": "S256",
     })
-    location, asked = sign_in(f"{kc.BASE}/realms/dxos/protocol/openid-connect/auth?{query}", redirect, user)
+    location, asked = sign_in(f"{kc.BASE}/realms/dxos/protocol/openid-connect/auth?{query}", redirect, user,
+                              cookies=cookies)
     callback = urllib.parse.urlparse(location)
     values = urllib.parse.parse_qs(callback.query)
     assert "code" in values and "error" not in values, values

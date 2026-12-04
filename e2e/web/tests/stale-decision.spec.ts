@@ -13,6 +13,13 @@ function helper(...args: string[]) {
   return execFileSync("python3", [HELPER, ...args], { encoding: "utf-8" });
 }
 
+// A second person changes something once the page has finished loading; a read still on its way would show the
+// officer the change.
+async function changeBehind(page: Page, ...args: string[]) {
+  await page.waitForLoadState("networkidle");
+  helper(...args);
+}
+
 // The student files a request; the officer opens `address` with the event stream cut, so the page cannot
 // read the record again by itself and the officer has not seen what changes next.
 async function officerOpens(page: Page, reason: string, address: (record: number) => string) {
@@ -29,7 +36,7 @@ test("a decision on a record that changed is refused and the record is shown aga
   const record = await officerOpens(page, "Decide first", (id) => `/onestop-request/${id}/show`);
   await expect(page.getByRole("heading", { name: "Decide first" })).toBeVisible();
 
-  helper("edit", String(record), "Decide second");
+  await changeBehind(page, "edit", String(record), "Decide second");
   await page.getByRole("button", APPROVE).click();
 
   await expect(page.getByText(CHANGED)).toBeVisible();
@@ -41,7 +48,7 @@ test("taking a record that changed is refused and the record is shown again", as
   const record = await officerOpens(page, "Take first", (id) => `/onestop-request/${id}/show`);
   await expect(page.getByText("Chưa giao ai")).toBeVisible();
 
-  helper("edit", String(record), "Take second");
+  await changeBehind(page, "edit", String(record), "Take second");
   await page.getByRole("button", { name: "Nhận việc", exact: true }).click();
 
   await expect(page.getByText(CHANGED)).toBeVisible();
@@ -54,7 +61,7 @@ test("a batch decision on a record that changed is refused for that record", asy
   const row = page.getByRole("row").filter({ hasText: "Batch first" });
   await row.getByRole("checkbox").check();
 
-  helper("edit", String(record), "Batch second");
+  await changeBehind(page, "edit", String(record), "Batch second");
   await page.getByRole("button", APPROVE).click();
   await page.getByRole("button", { name: "Thực hiện", exact: true }).click();
 
@@ -66,7 +73,7 @@ test("a decision after the model changed is refused and the page asks for a relo
   await officerOpens(page, "Model first", (id) => `/onestop-request/${id}/show`);
   await expect(page.getByRole("heading", { name: "Model first" })).toBeVisible();
 
-  helper("model");
+  await changeBehind(page, "model");
   await page.getByRole("button", APPROVE).click();
 
   await expect(page.getByText("Mô hình vừa được đổi, hãy tải lại trang rồi thử lại")).toBeVisible();

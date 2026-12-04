@@ -32,11 +32,13 @@ const base: Property = {
 type Applied = { model: string; version: number };
 type Template = Record<string, unknown> & { id: string; content?: string };
 
-// Where a person reads, edits and applies a draft.
+// Where a person reviews a draft: its page of the console, or the command on the server when there is no web app.
 export const reviewPath = (draft: number) => `/console?draft=${draft}`;
+export const reviewCommand = (draft: number) => `dxos model draft show ${draft}`;
 
-export function authoringTools(guideFile: string): Tool[] {
-  const withReview = (draft: { id: number }) => ({ ...draft, reviewPath: reviewPath(draft.id) });
+export function authoringTools(guideFile: string, web = true): Tool[] {
+  const withReview = (draft: { id: number }) =>
+    ({ ...draft, ...(web ? { reviewPath: reviewPath(draft.id) } : { reviewCommand: reviewCommand(draft.id) }) });
   return [
     {
       name: 'read_spec', readOnly: true, input: input(),
@@ -120,7 +122,7 @@ export function authoringTools(guideFile: string): Tool[] {
     },
     {
       name: 'save_draft', readOnly: false, input: input({ content, request, base }, ['content']),
-      description: 'Saves a new draft for a person to review and apply at reviewPath. It does not apply anything.',
+      description: 'Saves a new draft for a person to review and apply; the answer says where. It does not apply anything.',
       run: async (core, args) => withReview(await core.call<{ id: number }>('POST', '/model-drafts',
         { json: { ...args, source: core.caller.source } })),
     },

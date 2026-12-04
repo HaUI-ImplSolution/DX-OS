@@ -288,7 +288,8 @@ Sửa trong trình soạn thì lưu lại vào nháp rồi áp dụng ở màn x
 ### Kết nối Agent soạn mô hình
 
 Quản trị viên nối Agent của mình vào địa chỉ MCP `<GATEWAY_PUBLIC_URL>/mcp` để soạn mô hình.
-Agent đọc đặc tả, mô hình và mẫu, kiểm tệp rồi lưu bản nháp; áp dụng và bỏ bản nháp do người làm trên bảng điều khiển.
+Agent đọc đặc tả, mô hình và mẫu, kiểm tệp rồi lưu bản nháp; áp dụng và bỏ bản nháp do người làm.
+Bản nháp lưu qua Agent kèm đường dẫn màn xem lại trên bảng điều khiển; ở chế độ lõi, kèm lệnh `dxos model draft show <số>`.
 Với Claude Code:
 
 ```bash

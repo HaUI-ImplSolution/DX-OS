@@ -234,7 +234,7 @@ Mốc chạy trọn đầu tiên là WP16-04 cùng WP16-06: soạn bằng Claude
   - Phiên Agent không dùng 7 ngày thì hết (`client.offline.session.idle.timeout`), đổi được bằng cấu hình.
 - Dịch vụ phục vụ `/mcp` (streamable HTTP) và `/.well-known/oauth-protected-resource`, trong đó `scopes_supported` là `openid` và `offline_access`.
 - APISIX: route cho hai đường trên; thêm route chuyển `/.well-known/oauth-authorization-server/realms/dxos` tới `/realms/dxos/.well-known/oauth-authorization-server` của Keycloak, khai route công khai trong `render.lua`.
-- Công cụ MCP: lớp công cụ của WP16-05; kết quả lưu nháp trả đường dẫn màn xem lại.
+- Công cụ MCP: lớp công cụ của WP16-05; kết quả lưu nháp trả đường dẫn màn xem lại, ở chế độ lõi trả lệnh `dxos model draft show`.
 
 **Phạm vi ảnh hưởng**
 

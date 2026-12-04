@@ -146,8 +146,13 @@ def main():
     name = f"ag{int(time.time())}"
     status, failed, draft = tool(token, "save_draft", {"content": MODEL.format(name=name), "request": "a list of items"})
     rt.check("T16-07 a new model is saved as a draft of the agent",
-             status == 200 and not failed and draft["source"] == "agent" and draft["model"] == name
-             and draft["reviewUrl"] == f"{kc.BASE}/console?draft={draft['id']}", str(draft)[:300])
+             status == 200 and not failed and draft["source"] == "agent" and draft["model"] == name, str(draft)[:300])
+    # Core mode has no console, so the draft names the command that reviews it instead of a page.
+    core = kc.ENV.get("DXOS_MODE") == "core"
+    where = ({"reviewCommand": f"dxos model draft show {draft['id']}"} if core
+             else {"reviewUrl": f"{kc.BASE}/console?draft={draft['id']}"})
+    rt.check("T16-07 the draft says where a person reviews it",
+             {key: draft[key] for key in ("reviewUrl", "reviewCommand") if key in draft} == where, str(draft)[:300])
     admin = kc.token("admin1")
     status, body = kc.api(admin, "GET", f"/model-drafts/{draft['id']}")
     rt.check("T16-07 the draft waits in the core for a person", status == 200 and body["data"]["status"] == "open",

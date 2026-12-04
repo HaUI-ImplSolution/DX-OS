@@ -165,6 +165,9 @@ test('the tools reach only what the core opens to the authoring client', async t
     const line = `${call.method} ${call.url}`;
     assert.ok(allowed.some(pattern => pattern.test(line)), line);
   }
+  assert.equal((await runTool(tools, 'read_draft', core, { id: 1 })).reviewPath, '/console?draft=1');
+  const headless = await runTool(authoringTools(guide, false), 'read_draft', core, { id: 1 });
+  assert.deepEqual(headless, { id: 1, reviewCommand: 'dxos model draft show 1' });
   assert.deepEqual(await runTool(tools, 'list_templates', core, {}), [{ id: 'leave' }]);
 });
 

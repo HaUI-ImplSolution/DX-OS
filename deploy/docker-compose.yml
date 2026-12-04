@@ -519,6 +519,8 @@ services:
       AUTHORING_AGENT_CLIENT: dxos-agent
       AUTHORING_CORE_AUDIENCE: dxos-api
       AUTHORING_PUBLIC_URL: ${GATEWAY_PUBLIC_URL:?}
+      # Core mode has no console, so a draft is reviewed with the dxos command
+      AUTHORING_WEB_MODE: ${DXOS_MODE:-full}
     volumes:
       - ./data/authoring/private:/run/secrets:ro
     tmpfs: ["/tmp:rw,nosuid,nodev,noexec,size=64m"]

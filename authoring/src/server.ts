@@ -10,13 +10,14 @@ import { CoreClient } from './core/client.js';
 import { mcpEndpoint } from './mcp/server.js';
 import { authoringTools } from './tools/authoring.js';
 
-// publicUrl is the address of the gateway that people and agents use; issuer signs their tokens.
+// publicUrl is the address of the gateway that people and agents use; issuer signs their tokens; web is false in core
+// mode, which has no console.
 export type Services = {
   verify: ReturnType<typeof identityVerifier>; exchange: TokenExchange; core: CoreClient;
-  publicUrl: URL; issuer: string; guideFile: string;
+  publicUrl: URL; issuer: string; guideFile: string; web?: boolean;
 };
 
-export async function createServer({ verify, exchange, core, publicUrl, issuer, guideFile }: Services) {
+export async function createServer({ verify, exchange, core, publicUrl, issuer, guideFile, web }: Services) {
   const app = Fastify({ bodyLimit: 1048576, requestTimeout: 60000, logger: false });
   await app.register(swagger, { openapi: {
     info: { title: 'DX-OS Model Authoring API', version: '2.1.2',
@@ -59,7 +60,7 @@ export async function createServer({ verify, exchange, core, publicUrl, issuer, 
     app.get(path, { schema: { summary: 'Where an agent signs in to use the MCP server', security: [] } },
       async () => metadata);
 
-  const mcp = mcpEndpoint(authoringTools(guideFile), core, publicUrl);
+  const mcp = mcpEndpoint(authoringTools(guideFile, web), core, publicUrl);
   app.addHook('onClose', () => mcp.close());
   app.route({ method: ['GET', 'POST', 'DELETE'], url: '/mcp', schema: {
     summary: 'MCP server over streamable HTTP with the authoring tools',
@@ -100,6 +101,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     secretFile: required('AUTHORING_CLIENT_SECRET_FILE'), coreAudience: required('AUTHORING_CORE_AUDIENCE') });
   const app = await createServer({ verify, exchange, core: new CoreClient(new URL(required('AUTHORING_CORE_URL')), exchange),
     publicUrl: new URL(required('AUTHORING_PUBLIC_URL')), issuer,
+    web: process.env.AUTHORING_WEB_MODE?.trim() !== 'core',
     guideFile: fileURLToPath(new URL('../guide/MODEL.md', import.meta.url)) });
   const port = Number(required('AUTHORING_PORT'));
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid authoring port');

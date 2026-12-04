@@ -1,7 +1,7 @@
 # Dịch vụ soạn mô hình
 
 Dịch vụ Node.js soạn tệp mô hình bằng AI thay cho một quản trị viên.
-Nó không giữ dữ liệu: bản nháp nằm ở lõi, người áp dụng bản nháp trên bảng điều khiển.
+Nó không giữ dữ liệu: bản nháp nằm ở lõi, người áp dụng bản nháp trên bảng điều khiển hoặc bằng lệnh `dxos`.
 Nó chạy ở cả chế độ full và core, và lỗi của nó chỉ cảnh báo, không giữ nền tảng.
 Nền tảng không kèm và không bắt buộc một mô hình ngôn ngữ hay dịch vụ LLM nào.
 
@@ -32,6 +32,7 @@ Cách nối Agent ở [`docs/OPERATIONS.md`](../docs/OPERATIONS.md#kết-nối-a
 
 `src/tools/authoring.ts` giữ một danh sách công cụ, mỗi công cụ có tên, mô tả và JSON Schema của tham số.
 Qua MCP, kết quả về bản nháp có thêm `reviewUrl`, đường dẫn màn xem lại trên bảng điều khiển.
+Ở chế độ lõi (`AUTHORING_WEB_MODE=core`) thay bằng `reviewCommand`, lệnh `dxos` xem bản nháp.
 
 | Công cụ | Làm gì |
 |---|---|

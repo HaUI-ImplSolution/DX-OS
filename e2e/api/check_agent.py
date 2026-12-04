@@ -1,0 +1,196 @@
+# SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
+# SPDX-License-Identifier: Apache-2.0
+"""Checks of an agent connected over MCP: how it finds where to sign in, the sign-in with PKCE, saving a draft, and
+what its tokens cannot reach.
+
+    python3 e2e/api/check_agent.py
+Settings: DXOS_ENV_FILE, DXOS_BASE_URL. The gateway address of the env file must be the one of DXOS_BASE_URL.
+"""
+import base64
+import json
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+import check_api as rt
+import check_browser as browser
+import kc
+
+PORT = kc.ENV.get("AUTHORING_AGENT_CALLBACK_PORT") or "18792"
+REDIRECT = f"http://localhost:{PORT}/callback"
+SERVICE = kc.ENV.get("AUTHORING_CLIENT_ID") or "dxos-authoring"
+TOKEN = f"{kc.BASE}/realms/dxos/protocol/openid-connect/token"
+MODEL = """format: 1
+name: {name}
+roles:
+  - name: KEEPER
+entities:
+  item:
+    label: Item
+    fields:
+      title: {{type: text, required: true}}
+    access: {{KEEPER: all}}
+"""
+
+
+def claims(token):
+    part = token.split(".")[1]
+    return json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)))
+
+
+def send(url, body=None, headers=None):
+    request = urllib.request.Request(url, data=None if body is None else json.dumps(body).encode(),
+                                     headers=headers or {}, method="GET" if body is None else "POST")
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return response.status, response.headers, response.read().decode()
+    except urllib.error.HTTPError as error:
+        return error.code, error.headers, error.read().decode()
+
+
+def mcp(token, method, params=None, **headers):
+    headers = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream", **headers}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    message = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params or {}}
+    status, answered, text = send(f"{kc.BASE}/mcp", message, headers)
+    if text.startswith("event:") or text.startswith("data:"):
+        text = next(line[5:] for line in text.splitlines() if line.startswith("data:"))
+    return status, answered, json.loads(text) if text else None
+
+
+def tool(token, name, arguments=None):
+    status, _, body = mcp(token, "tools/call", {"name": name, "arguments": arguments or {}})
+    result = (body or {}).get("result") or {}
+    content = result.get("content") or [{}]
+    try:
+        value = json.loads(content[0].get("text", ""))
+    except ValueError:
+        value = content[0].get("text")
+    return status, result.get("isError", False), value
+
+
+def client_of(name):
+    status, found = kc.kc("GET", f"/clients?clientId={name}")
+    return found[0] if status == 200 and found else None
+
+
+def main():
+    kc.ensure_client()
+    kc.ensure_user("admin1", ["ADMIN"])
+    kc.ensure_user("req1", [])
+    # The clients are registered by a job that ends after the backend answers; the ADMIN role of the agent client is
+    # the last thing it sets.
+    for _ in range(60):
+        agent = client_of("dxos-agent")
+        mapped = agent and kc.kc("GET", f"/clients/{agent['id']}/scope-mappings/realm")[1]
+        if mapped and mcp(None, "tools/list")[0] == 401:
+            break
+        time.sleep(5)
+    rt.check("T16-07 the clients of the agent and of the service are registered",
+             bool(client_of(SERVICE)) and [role["name"] for role in mapped or []] == ["ADMIN"], str(mapped))
+    rt.check("T16-08 the agent client is public, carries no full scope and expires when unused",
+             agent["publicClient"] and not agent["fullScopeAllowed"] and not agent["directAccessGrantsEnabled"]
+             and agent["consentRequired"]
+             and agent["attributes"].get("client.offline.session.idle.timeout", "").isdigit(), str(agent.get("attributes")))
+
+    status, headers, _ = send(f"{kc.BASE}/mcp", {"jsonrpc": "2.0", "id": 1, "method": "tools/list"},
+                              {"Content-Type": "application/json"})
+    challenge = headers.get("WWW-Authenticate", "")
+    rt.check("T16-07 without a token the server names its metadata",
+             status == 401 and "resource_metadata=" in challenge, f"{status} {challenge}")
+    metadata = json.loads(send(challenge.split('resource_metadata="')[1].split('"')[0])[2])
+    issuer = metadata["authorization_servers"][0]
+    base, realm = issuer.split("/realms/")
+    status, headers, text = send(f"{base}/.well-known/oauth-authorization-server/realms/{realm}")
+    rt.check("T16-07 the metadata of the identity service is where RFC 8414 puts it",
+             status == 200 and json.loads(text).get("issuer") == issuer
+             and metadata["resource"] == f"{kc.BASE}/mcp" and "offline_access" in metadata["scopes_supported"],
+             f"{status} {text[:200]}")
+
+    # A consent given before is withdrawn, so the person is asked again.
+    person_id = kc.kc("GET", "/users?username=admin1&exact=true")[1][0]["id"]
+    kc.kc("DELETE", f"/users/{person_id}/consents/dxos-agent")
+    query = urllib.parse.urlencode({"client_id": "dxos-agent", "redirect_uri": REDIRECT, "response_type": "code",
+                                    "scope": "openid offline_access", "code_challenge": "a" * 43,
+                                    "code_challenge_method": "S256"})
+    back, asked = browser.sign_in(f"{kc.BASE}/realms/dxos/protocol/openid-connect/auth?{query}", REDIRECT, "admin1",
+                                  accept=False)
+    rt.check("T16-08 the person is asked before an agent connects, and refusing gives no code",
+             asked and "error=access_denied" in back and "code=" not in back, back[:200])
+    signed = browser.login_tokens("dxos-agent", REDIRECT, "admin1", "openid offline_access")
+    rt.check("T16-07 the person confirms the connection", signed["consent_asked"])
+    token = signed["access_token"]
+    audience = claims(token)["aud"]
+    rt.check("T16-08 the token of the agent is meant for model authoring only", audience in (SERVICE, [SERVICE]),
+             str(audience))
+    status, renewed = kc.form(TOKEN, {"grant_type": "refresh_token", "client_id": "dxos-agent",
+                                      "refresh_token": signed["refresh_token"]})
+    rt.check("T16-07 the agent holds an offline session it can renew",
+             status == 200 and claims(signed["refresh_token"]).get("typ") == "Offline", str(status))
+    token = renewed["access_token"]
+
+    status, _, body = mcp(token, "initialize", {"protocolVersion": "2025-11-25", "capabilities": {},
+                                                "clientInfo": {"name": "check", "version": "1"}})
+    rt.check("T16-07 the MCP server answers the handshake",
+             status == 200 and body["result"]["serverInfo"]["name"] == "dxos-authoring", f"{status} {body}"[:300])
+    status, _, body = mcp(token, "tools/list")
+    names = [item["name"] for item in body["result"]["tools"]]
+    rt.check("T16-07 it offers the authoring tools, none of which applies or discards",
+             len(names) == 12 and not [n for n in names if "apply" in n or "discard" in n], str(names))
+    status, failed, spec = tool(token, "read_spec")
+    rt.check("T16-07 the format and its guide are read", status == 200 and not failed and spec["schema"] and spec["guide"],
+             str(spec)[:200])
+    name = f"ag{int(time.time())}"
+    status, failed, draft = tool(token, "save_draft", {"content": MODEL.format(name=name), "request": "a list of items"})
+    rt.check("T16-07 a new model is saved as a draft of the agent",
+             status == 200 and not failed and draft["source"] == "agent" and draft["model"] == name, str(draft)[:300])
+    # Core mode has no console, so the draft names the command that reviews it instead of a page.
+    core = kc.ENV.get("DXOS_MODE") == "core"
+    where = ({"reviewCommand": f"dxos model draft show {draft['id']}"} if core
+             else {"reviewUrl": f"{kc.BASE}/console?draft={draft['id']}"})
+    rt.check("T16-07 the draft says where a person reviews it",
+             {key: draft[key] for key in ("reviewUrl", "reviewCommand") if key in draft} == where, str(draft)[:300])
+    admin = kc.token("admin1")
+    status, body = kc.api(admin, "GET", f"/model-drafts/{draft['id']}")
+    rt.check("T16-07 the draft waits in the core for a person", status == 200 and body["data"]["status"] == "open",
+             f"{status} {body}"[:300])
+    status, body = kc.api(admin, "GET", "/models")
+    rt.check("T16-07 nothing is applied", name not in [m["model"] for m in body["data"]])
+
+    status, _ = kc.api(token, "GET", "/models")
+    rt.check("T16-08 the core refuses the token of the agent", status == 401, str(status))
+    status, _, _ = send(f"{kc.BASE}/realms/dxos/account", headers={"Authorization": f"Bearer {token}",
+                                                                   "Accept": "application/json"})
+    rt.check("T16-08 the account API refuses the token of the agent", status == 401, str(status))
+    status, found = kc.kc("GET", f"/clients/{client_of(SERVICE)['id']}/client-secret")
+    status, exchanged = kc.form(TOKEN, {
+        "grant_type": "urn:ietf:params:oauth:grant-type:token-exchange", "client_id": SERVICE,
+        "client_secret": found["value"], "subject_token": token,
+        "subject_token_type": "urn:ietf:params:oauth:token-type:access_token",
+        "requested_token_type": "urn:ietf:params:oauth:token-type:access_token"})
+    rt.check("T16-08 the exchanged token is meant for the core",
+             status == 200 and claims(exchanged["access_token"])["aud"] in ("dxos-api", ["dxos-api"]), str(status))
+    status, _, _ = send(f"{kc.BASE}/realms/dxos/account", headers={
+        "Authorization": f"Bearer {exchanged['access_token']}", "Accept": "application/json"})
+    rt.check("T16-08 the account API refuses the exchanged token", status == 401, str(status))
+    status, _, _ = mcp(admin, "tools/list")
+    rt.check("T16-08 a token of another client does not open the MCP server", status == 401, str(status))
+    status, _, _ = mcp(token, "tools/list", Origin="https://other.example.test")
+    rt.check("T16-08 a page of another origin is refused", status == 403, str(status))
+    person = browser.login_tokens("dxos-agent", REDIRECT, "req1", "openid offline_access")["access_token"]
+    status, _, body = mcp(person, "tools/list")
+    rt.check("T16-08 a person without ADMIN is refused", status == 403, f"{status} {body}")
+    status, answer = kc.form(TOKEN, {"grant_type": "password", "client_id": "dxos-agent",
+                                     "username": "admin1", "password": "Test1234!"})
+    rt.check("T16-08 the agent client takes no password", status in (400, 401), f"{status} {answer}"[:200])
+
+    failed = [case for case, ok in rt.results if not ok]
+    print(f"\n{len(rt.results) - len(failed)}/{len(rt.results)} passed", failed)
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()

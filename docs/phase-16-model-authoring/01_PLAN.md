@@ -229,12 +229,12 @@ Mốc chạy trọn đầu tiên là WP16-04 cùng WP16-06: soạn bằng Claude
 **Hướng làm**
 
 - Keycloak, đồng bộ lúc khởi động như `deploy/lib/assistant-sso.sh`:
-  - Client công khai cho Agent: PKCE, callback localhost cổng cố định, tắt full scope, audience chỉ là `dxos-authoring`, `offline_access` là scope mặc định.
+  - Client công khai cho Agent: PKCE, hỏi người dùng đồng ý, callback localhost cổng cố định, tắt full scope, audience chỉ là `dxos-authoring`, `offline_access` là scope mặc định.
   - Client bí mật `dxos-authoring`: bật standard token exchange, audience `dxos-api`, tắt full scope và chỉ gắn vai `ADMIN`.
   - Phiên Agent không dùng 7 ngày thì hết (`client.offline.session.idle.timeout`), đổi được bằng cấu hình.
 - Dịch vụ phục vụ `/mcp` (streamable HTTP) và `/.well-known/oauth-protected-resource`, trong đó `scopes_supported` là `openid` và `offline_access`.
 - APISIX: route cho hai đường trên; thêm route chuyển `/.well-known/oauth-authorization-server/realms/dxos` tới `/realms/dxos/.well-known/oauth-authorization-server` của Keycloak, khai route công khai trong `render.lua`.
-- Công cụ MCP: lớp công cụ của WP16-05; kết quả lưu nháp trả đường dẫn màn xem lại.
+- Công cụ MCP: lớp công cụ của WP16-05; kết quả lưu nháp trả đường dẫn màn xem lại, ở chế độ lõi trả lệnh `dxos model draft show`.
 
 **Phạm vi ảnh hưởng**
 
@@ -247,6 +247,8 @@ Mốc chạy trọn đầu tiên là WP16-04 cùng WP16-06: soạn bằng Claude
 
 **Phụ thuộc, lưu ý**: WP16-02, WP16-03, WP16-05.
 Dựng theo kết quả kiểm của WP16-01.
+Hai client do dịch vụ `authoring-sso` đăng ký từ mô tả mà `authoring-init` sinh; cả hai chỉ được gắn vai realm `ADMIN`.
+Cổng callback mặc định 18792; thời hạn phiên và cổng đổi bằng `AUTHORING_AGENT_IDLE_DAYS`, `AUTHORING_AGENT_CALLBACK_PORT`.
 
 ## WP16-07: Soạn bằng hội thoại trong Console
 

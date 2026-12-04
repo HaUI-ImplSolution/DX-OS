@@ -221,6 +221,7 @@ Flowable sets the `search_path` of the connection it uses to `engine` and does n
   It runs on an internal network with no route to the Internet.
   The Core checks the permissions together with `modelVersion` and `version` in the write transaction.
 - The [`authoring/`](../../authoring/README.md) service authors model files with an AI: it exchanges the token of an administrator and calls the authoring APIs of the core, keeps no data and cannot apply.
+- The agent of an administrator connects to this service over MCP at `/mcp` and signs in at Keycloak; the token of the agent reaches only the authoring service.
   It sits on its own network, reaches the core, Keycloak and the gateway, and has a way out of the stack.
 - Operation details are in [`docs/OPERATIONS.md`](../OPERATIONS.md), logs and audit in [`docs/MONITORING.md`](./MONITORING_EN.md), webhooks and tamper-evident history in [`docs/INTEGRATIONS.md`](./INTEGRATIONS_EN.md).
 

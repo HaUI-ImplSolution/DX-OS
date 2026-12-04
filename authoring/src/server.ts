@@ -2,15 +2,22 @@
 // SPDX-License-Identifier: Apache-2.0
 import Fastify from 'fastify';
 import swagger from '@fastify/swagger';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ApiError } from './errors.js';
 import { identityVerifier } from './auth/identity.js';
 import { TokenExchange } from './auth/exchange.js';
 import { CoreClient } from './core/client.js';
+import { mcpEndpoint } from './mcp/server.js';
+import { authoringTools } from './tools/authoring.js';
 
-export type Services = { verify: ReturnType<typeof identityVerifier>; exchange: TokenExchange; core: CoreClient };
+// publicUrl is the address of the gateway that people and agents use; issuer signs their tokens; web is false in core
+// mode, which has no console.
+export type Services = {
+  verify: ReturnType<typeof identityVerifier>; exchange: TokenExchange; core: CoreClient;
+  publicUrl: URL; issuer: string; guideFile: string; web?: boolean;
+};
 
-export async function createServer({ verify, exchange, core }: Services) {
+export async function createServer({ verify, exchange, core, publicUrl, issuer, guideFile, web }: Services) {
   const app = Fastify({ bodyLimit: 1048576, requestTimeout: 60000, logger: false });
   await app.register(swagger, { openapi: {
     info: { title: 'DX-OS Model Authoring API', version: '2.1.2',
@@ -43,6 +50,39 @@ export async function createServer({ verify, exchange, core }: Services) {
     const models = await core.as(caller).call<unknown[]>('GET', '/models');
     return { success: true, message: 'OK', data: { subject: caller.subject, source: caller.source, models: models.length } };
   });
+
+  // How an agent finds where to sign in (RFC 9728). offline_access gives the agent a session it can renew.
+  const resource = new URL('/mcp', publicUrl).toString();
+  const metadataUrl = new URL('/.well-known/oauth-protected-resource/mcp', publicUrl).toString();
+  const metadata = { resource, resource_name: 'DX-OS model authoring', authorization_servers: [issuer],
+    scopes_supported: ['openid', 'offline_access'], bearer_methods_supported: ['header'] };
+  for (const path of ['/.well-known/oauth-protected-resource', '/.well-known/oauth-protected-resource/mcp'])
+    app.get(path, { schema: { summary: 'Where an agent signs in to use the MCP server', security: [] } },
+      async () => metadata);
+
+  const mcp = mcpEndpoint(authoringTools(guideFile, web), core, publicUrl);
+  app.addHook('onClose', () => mcp.close());
+  app.route({ method: ['GET', 'POST', 'DELETE'], url: '/mcp', schema: {
+    summary: 'MCP server over streamable HTTP with the authoring tools',
+    description: 'Follows the Model Context Protocol. A request without a valid token answers 401 and names the '
+      + 'metadata document in WWW-Authenticate.',
+  }, handler: async (request, reply) => {
+    // A browser page of another origin must not reach the server with the session of its visitor.
+    const origin = request.headers.origin;
+    if (origin !== undefined && origin !== publicUrl.origin)
+      throw new ApiError(403, 'ERR_FORBIDDEN', 'This origin may not use the MCP server');
+    let caller;
+    try {
+      caller = await verify(request.headers.authorization);
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 401) reply.header('WWW-Authenticate',
+        `Bearer ${request.headers.authorization ? 'error="invalid_token", ' : ''}resource_metadata="${metadataUrl}", `
+        + 'scope="openid offline_access"');
+      throw error;
+    }
+    reply.hijack();
+    await mcp.serve(request.raw, reply.raw, caller, request.body);
+  } });
   return app;
 }
 
@@ -59,7 +99,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     consoleClient: required('AUTHORING_CONSOLE_CLIENT'), agentClient: required('AUTHORING_AGENT_CLIENT') });
   const exchange = new TokenExchange({ issuer, jwksUrl, clientId, tokenUrl: new URL(required('AUTHORING_OIDC_TOKEN_URL')),
     secretFile: required('AUTHORING_CLIENT_SECRET_FILE'), coreAudience: required('AUTHORING_CORE_AUDIENCE') });
-  const app = await createServer({ verify, exchange, core: new CoreClient(new URL(required('AUTHORING_CORE_URL')), exchange) });
+  const app = await createServer({ verify, exchange, core: new CoreClient(new URL(required('AUTHORING_CORE_URL')), exchange),
+    publicUrl: new URL(required('AUTHORING_PUBLIC_URL')), issuer,
+    web: process.env.AUTHORING_WEB_MODE?.trim() !== 'core',
+    guideFile: fileURLToPath(new URL('../guide/MODEL.md', import.meta.url)) });
   const port = Number(required('AUTHORING_PORT'));
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid authoring port');
   for (const signal of ['SIGTERM', 'SIGINT'] as const) process.once(signal, () => { void app.close(); });

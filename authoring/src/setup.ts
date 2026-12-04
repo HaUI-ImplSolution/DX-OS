@@ -1,23 +1,41 @@
 // SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 // SPDX-License-Identifier: Apache-2.0
-import { chmodSync, chownSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { chmodSync, chownSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { isAbsolute, join } from 'node:path';
+import { agentClient, serviceClient } from './clients.js';
 
-// Prepares, as root and before the service starts, the secret of its client in the identity service. A secret that
-// exists is kept.
+// Prepares, as root and before the service starts, the secret of its client in the identity service and the
+// descriptions of the two clients that are registered there. A secret that exists is kept.
 const [command, directory] = process.argv.slice(2);
 if (command !== 'prepare' || !directory || !isAbsolute(directory) || directory === '/') {
   console.error('usage: node dist/setup.js prepare <absolute directory>');
   process.exit(2);
 }
+const number = (name: string, fallback: number, highest: number) => {
+  const value = Number(process.env[name] || fallback);
+  if (!Number.isInteger(value) || value < 1 || value > highest) throw new Error(`${name} must be from 1 to ${highest}`);
+  return value;
+};
+const clientId = process.env.AUTHORING_CLIENT_ID || 'dxos-authoring';
+const callbackPort = number('AUTHORING_AGENT_CALLBACK_PORT', 18792, 65535);
+const idleDays = number('AUTHORING_AGENT_IDLE_DAYS', 7, 365);
+
 const owner = 1000;
 const secrets = join(directory, 'private');
-mkdirSync(secrets, { recursive: true });
+const sso = join(directory, 'sso');
+for (const path of [secrets, sso]) mkdirSync(path, { recursive: true });
 const secret = join(secrets, 'client.secret');
 if (!existsSync(secret)) writeFileSync(secret, randomBytes(32).toString('base64url') + '\n', { flag: 'wx', mode: 0o600 });
-chownSync(secrets, owner, owner);
-chmodSync(secrets, 0o700);
-chownSync(secret, owner, owner);
-chmodSync(secret, 0o600);
-console.log('The client secret of model authoring is in place.');
+const files = {
+  'service.json': serviceClient(clientId, readFileSync(secret, 'utf8').trim()),
+  'agent.json': agentClient(clientId, callbackPort, idleDays),
+};
+for (const [name, content] of Object.entries(files))
+  writeFileSync(join(sso, name), JSON.stringify(content), { mode: 0o600 });
+for (const path of [secrets, sso]) { chownSync(path, owner, owner); chmodSync(path, 0o700); }
+for (const path of [secret, ...Object.keys(files).map(name => join(sso, name))]) {
+  chownSync(path, owner, owner);
+  chmodSync(path, 0o600);
+}
+console.log('The client secret and the client descriptions of model authoring are in place.');

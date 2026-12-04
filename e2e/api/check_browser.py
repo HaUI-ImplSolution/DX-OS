@@ -75,38 +75,73 @@ class LoopbackCookiePolicy(http.cookiejar.DefaultCookiePolicy):
         return super().return_ok_secure(cookie, request)
 
 
+class ConsentForm(html.parser.HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.action = ""
+        self.hidden = {}
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if tag == "form" and "login-actions/consent" in attributes.get("action", ""):
+            self.action = attributes["action"]
+        if tag == "input" and attributes.get("type") == "hidden" and attributes.get("name"):
+            self.hidden[attributes["name"]] = attributes.get("value", "")
+
+
+def sign_in(auth_url, redirect, user, accept=True):
+    """Fills the login page and, when the client asks for it, the consent page; answers the address the browser is sent
+    back to and whether consent was asked."""
+    cookies = http.cookiejar.CookieJar(LoopbackCookiePolicy())
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cookies), NoRedirect())
+
+    def visit(url, fields=None):
+        data = None if fields is None else urllib.parse.urlencode(fields).encode()
+        try:
+            with opener.open(urllib.request.Request(url, data=data)) as response:
+                return None, response.read().decode()
+        except urllib.error.HTTPError as error:
+            if error.code not in (301, 302, 303, 307, 308):
+                raise
+            return urllib.parse.urljoin(url, error.headers.get("Location", "")), ""
+
+    location, page = visit(auth_url)
+    form = LoginForm()
+    form.feed(page)
+    location, page = visit(urllib.parse.urljoin(auth_url, form.action), dict(form.hidden, username=user, password=PASSWORD))
+    asked = False
+    for _ in range(5):
+        if location and location.startswith(redirect):
+            return location, asked
+        if location:
+            location, page = visit(location)
+            continue
+        consent = ConsentForm()
+        consent.feed(page)
+        assert consent.action and not asked, "Keycloak login did not redirect to the browser callback"
+        asked = True
+        button = {"accept": "Yes"} if accept else {"cancel": "No"}
+        location, page = visit(urllib.parse.urljoin(auth_url, consent.action), dict(consent.hidden, **button))
+    raise AssertionError("Keycloak login did not redirect to the browser callback")
+
+
 def authorization_code(client_id=CLIENT_ID, redirect=REDIRECT, user=USER):
+    return login_tokens(client_id, redirect, user)["access_token"]
+
+
+def login_tokens(client_id, redirect, user, scope="openid profile"):
+    """Signs in by the login page with PKCE, as a browser would, and answers what the token endpoint gives."""
     verifier = secrets.token_urlsafe(64)
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
     query = urllib.parse.urlencode({
         "client_id": client_id,
         "redirect_uri": redirect,
         "response_type": "code",
-        "scope": "openid profile",
+        "scope": scope,
         "code_challenge": challenge,
         "code_challenge_method": "S256",
     })
-    cookies = http.cookiejar.CookieJar(LoopbackCookiePolicy())
-    opener = urllib.request.build_opener(
-        urllib.request.HTTPCookieProcessor(cookies), NoRedirect())
-    auth_url = f"{kc.BASE}/realms/dxos/protocol/openid-connect/auth?{query}"
-    response = opener.open(auth_url)
-    form = LoginForm()
-    form.feed(response.read().decode())
-    fields = dict(form.hidden, username=user, password=PASSWORD)
-    request = urllib.request.Request(
-        urllib.parse.urljoin(auth_url, form.action),
-        data=urllib.parse.urlencode(fields).encode(),
-        headers={"Content-Type": "application/x-www-form-urlencoded"},
-        method="POST")
-    try:
-        opener.open(request)
-    except urllib.error.HTTPError as error:
-        if error.code not in (301, 302, 303, 307, 308):
-            raise
-        location = error.headers.get("Location", "")
-    else:
-        raise AssertionError("Keycloak login did not redirect to the browser callback")
+    location, asked = sign_in(f"{kc.BASE}/realms/dxos/protocol/openid-connect/auth?{query}", redirect, user)
     callback = urllib.parse.urlparse(location)
     values = urllib.parse.parse_qs(callback.query)
     assert "code" in values and "error" not in values, values
@@ -115,7 +150,7 @@ def authorization_code(client_id=CLIENT_ID, redirect=REDIRECT, user=USER):
         "redirect_uri": redirect, "code": values["code"][0],
         "code_verifier": verifier})
     assert status == 200 and token.get("access_token"), (status, token)
-    return token["access_token"]
+    return dict(token, consent_asked=asked)
 
 
 def main():

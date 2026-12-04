@@ -8,6 +8,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { generateKeyPair, exportJWK, SignJWT } from 'jose';
+import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
+import { agentClient, serviceClient } from '../dist/clients.js';
 import { identityVerifier } from '../dist/auth/identity.js';
 import { TokenExchange } from '../dist/auth/exchange.js';
 import { CoreClient } from '../dist/core/client.js';
@@ -61,7 +63,8 @@ async function stack(t, { exchanged = {}, refuse, core } = {}) {
   const exchange = new TokenExchange({ issuer, jwksUrl, clientId: 'dxos-authoring', coreAudience: 'dxos-api',
     tokenUrl: new URL('/token', identity), secretFile });
   const client = new CoreClient(coreUrl, exchange);
-  const app = await createServer({ verify, exchange, core: client });
+  const app = await createServer({ verify, exchange, core: client, issuer, guideFile: guide,
+    publicUrl: new URL('https://dxos.invalid') });
   t.after(() => app.close());
   const as = async options => client.as(await verify(`Bearer ${await sign(options)}`));
   const me = async options => app.inject({ url: '/authoring-api/v1/me',
@@ -162,5 +165,65 @@ test('the tools reach only what the core opens to the authoring client', async t
     const line = `${call.method} ${call.url}`;
     assert.ok(allowed.some(pattern => pattern.test(line)), line);
   }
+  assert.equal((await runTool(tools, 'read_draft', core, { id: 1 })).reviewPath, '/console?draft=1');
+  const headless = await runTool(authoringTools(guide, false), 'read_draft', core, { id: 1 });
+  assert.deepEqual(headless, { id: 1, reviewCommand: 'dxos model draft show 1' });
   assert.deepEqual(await runTool(tools, 'list_templates', core, {}), [{ id: 'leave' }]);
+});
+
+// The open MCP client against the listening service, in both protocol eras.
+for (const mode of ['legacy', 'auto']) test(`an MCP client lists the tools and saves a draft of the agent (${mode})`, async t => {
+  const { app, sign, calls } = await stack(t, { core: (request, body) => request.method === 'POST'
+    ? [201, { success: true, data: { id: 7, ...JSON.parse(body) } }] : undefined });
+  const address = await app.listen({ host: '127.0.0.1', port: 0 });
+  const client = new Client({ name: 'test', version: '1' }, { versionNegotiation: { mode } });
+  const transport = new StreamableHTTPClientTransport(new URL('/mcp', address),
+    { requestInit: { headers: { authorization: `Bearer ${await sign()}` } } });
+  await client.connect(transport);
+  t.after(() => client.close());
+  const { tools } = await client.listTools();
+  assert.equal(tools.length, 12);
+  assert.ok(tools.every(tool => !/apply|discard/.test(tool.name)));
+  assert.deepEqual(tools.find(tool => tool.name === 'save_draft').inputSchema.required, ['content']);
+  const saved = await client.callTool({ name: 'save_draft', arguments: { content: 'format: 1' } });
+  const draft = JSON.parse(saved.content[0].text);
+  assert.equal(draft.source, 'agent');
+  assert.equal(draft.reviewUrl, 'https://dxos.invalid/console?draft=7');
+  assert.equal(calls.length, 1);
+  const refused = await client.callTool({ name: 'save_draft', arguments: { content: 'format: 1', source: 'console' } });
+  assert.equal(refused.isError, true);
+  assert.equal(calls.length, 1);
+});
+
+test('without a valid token the MCP server names where to sign in, and refuses other callers and origins', async t => {
+  const { app, sign, exchanges } = await stack(t);
+  const post = async (authorization, headers = {}) => app.inject({ method: 'POST', url: '/mcp',
+    headers: { ...(authorization ? { authorization } : {}), ...headers },
+    payload: { jsonrpc: '2.0', id: 1, method: 'tools/list' } });
+  const anonymous = await post();
+  assert.equal(anonymous.statusCode, 401);
+  const metadata = 'https://dxos.invalid/.well-known/oauth-protected-resource/mcp';
+  assert.ok(anonymous.headers['www-authenticate'].includes(`resource_metadata="${metadata}"`));
+  assert.ok((await post('Bearer nonsense')).headers['www-authenticate'].includes('invalid_token'));
+  assert.equal((await post(`Bearer ${await sign({ roles: ['STAFF'] })}`)).statusCode, 403);
+  assert.equal((await post(`Bearer ${await sign()}`, { origin: 'https://other.invalid' })).statusCode, 403);
+  assert.equal(exchanges.length, 0);
+  const found = (await app.inject({ url: new URL(metadata).pathname })).json();
+  assert.equal(found.resource, 'https://dxos.invalid/mcp');
+  assert.deepEqual(found.authorization_servers, [issuer]);
+  assert.deepEqual(found.scopes_supported, ['openid', 'offline_access']);
+});
+
+test('the clients of the identity service carry no more than they need', () => {
+  const service = serviceClient('dxos-authoring', 'secret');
+  const agent = agentClient('dxos-authoring', 18792, 7);
+  for (const client of [service, agent]) {
+    assert.equal(client.fullScopeAllowed, false);
+    assert.equal(client.directAccessGrantsEnabled, false);
+  }
+  assert.equal(agent.publicClient, true);
+  assert.equal(agent.consentRequired, true);
+  assert.equal(agent.attributes['client.offline.session.idle.timeout'], '604800');
+  assert.deepEqual(agent.redirectUris, ['http://localhost:18792/callback', 'http://127.0.0.1:18792/callback']);
+  assert.deepEqual(agent.protocolMappers.map(item => item.config['included.custom.audience']), ['dxos-authoring']);
 });

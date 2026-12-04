@@ -465,8 +465,32 @@ services:
     network_mode: none
     read_only: true
     command: [dist/setup.js, prepare, /bootstrap]
+    environment:
+      AUTHORING_CLIENT_ID: ${AUTHORING_CLIENT_ID:-dxos-authoring}
+      AUTHORING_AGENT_CALLBACK_PORT: ${AUTHORING_AGENT_CALLBACK_PORT:-18792}
+      AUTHORING_AGENT_IDLE_DAYS: ${AUTHORING_AGENT_IDLE_DAYS:-7}
     volumes:
       - ./data/authoring:/bootstrap
+
+  # Registers the clients of model authoring and of agents; a failure is only a warning, Core is not affected.
+  authoring-sso:
+    <<: *hardened
+    logging: *default-logging
+    image: ${DXOS_IMAGE_PREFIX:-dxos}-sso:${DXOS_IMAGE_TAG:-local}
+    read_only: true
+    depends_on:
+      authoring-init:
+        condition: service_completed_successfully
+      keycloak:
+        condition: service_healthy
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USERNAME:?}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?}
+    volumes:
+      - ./lib/authoring-sso.sh:/authoring-sso.sh:ro
+      - ./data/authoring/sso:/bootstrap:ro
+    entrypoint: [bash, -c, "bash /authoring-sso.sh || echo 'WARNING: the clients of model authoring were not set up; Core is not affected.' >&2"]
+    tmpfs: ["/tmp:rw,nosuid,nodev,noexec,size=64m,mode=1777"]
 
   authoring:
     <<: *hardened
@@ -494,6 +518,9 @@ services:
       AUTHORING_CONSOLE_CLIENT: dxos-web
       AUTHORING_AGENT_CLIENT: dxos-agent
       AUTHORING_CORE_AUDIENCE: dxos-api
+      AUTHORING_PUBLIC_URL: ${GATEWAY_PUBLIC_URL:?}
+      # Core mode has no console, so a draft is reviewed with the dxos command
+      AUTHORING_WEB_MODE: ${DXOS_MODE:-full}
     volumes:
       - ./data/authoring/private:/run/secrets:ro
     tmpfs: ["/tmp:rw,nosuid,nodev,noexec,size=64m"]

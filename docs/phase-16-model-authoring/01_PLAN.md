@@ -172,11 +172,16 @@ Mốc chạy trọn đầu tiên là WP16-04 cùng WP16-06: soạn bằng Claude
 
 **Hướng làm**
 
-- `GET /api/v1/model-drafts/{id}/review`: kế hoạch, sơ đồ, dữ kiện tóm tắt của bản mới (vai, thực thể, trường, ai xem được gì, các bước, ai làm, hạn), nội dung bản đang chạy.
+- `GET /api/v1/model-drafts/{id}/review`: kế hoạch, dữ kiện tóm tắt (vai, thực thể, trường, ai xem được gì, các bước, ai làm, hạn) của bản nháp và của bản đem so, kèm nội dung hai bản.
 - Dữ kiện do lõi đọc từ mô hình đã phân tích; Console dựng câu tiếng Việt và tiếng Anh từ dữ kiện đó, không qua LLM.
 - Phần thay đổi: danh sách thay đổi của kế hoạch, kèm so sánh chữ hai bản; mục bị bỏ hiện riêng, trên cùng.
-- Dùng lại `PlanPanel`, `ProcessDiagram`, `AccessMatrix`.
+- Tóm tắt đánh dấu từng dòng là mới, đổi (cũ và mới) hay bỏ; nháp đã đóng so với phiên bản mà nó được viết trên đó.
+- Bố cục: mục bị bỏ, rồi kế hoạch kèm nút áp dụng cạnh tệp mô hình, rồi tóm tắt với một bảng vai và quyền.
+- Dùng lại `PlanPanel`.
 - Nút áp dụng đòi chọn mức rủi ro khi kế hoạch cao hơn `SAFE`; nút mở bản nháp trong trình soạn để sửa tay.
+- Mục bị bỏ do lõi so hai tệp theo tên, kể cả vai và đơn vị mà kế hoạch không có dòng riêng.
+- Sửa trong trình soạn thì lưu lại vào bản nháp, áp dụng chỉ ở màn xem lại; nháp cũ được lưu lên phiên bản đang chạy khi người sửa xác nhận đã đối chiếu.
+- Địa chỉ `/console?draft=<số>` mở thẳng màn xem lại.
 
 **Phạm vi ảnh hưởng**
 

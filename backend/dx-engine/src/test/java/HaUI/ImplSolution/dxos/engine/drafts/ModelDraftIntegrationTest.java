@@ -4,6 +4,7 @@ package HaUI.ImplSolution.dxos.engine.drafts;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -19,6 +20,7 @@ import HaUI.ImplSolution.dxos.core.scheduling.AdvisoryJobLock;
 import HaUI.ImplSolution.dxos.engine.apply.ApplyService;
 import HaUI.ImplSolution.dxos.engine.apply.TemplateResolver;
 import HaUI.ImplSolution.dxos.engine.catalog.CatalogService;
+import HaUI.ImplSolution.dxos.engine.catalog.ProcessDiagramService;
 import HaUI.ImplSolution.dxos.model.ModelException;
 import java.util.List;
 import org.flywaydb.core.Flyway;
@@ -181,5 +183,61 @@ class ModelDraftIntegrationTest {
     assertThrows(InvalidStateException.class, () -> service.apply(draft.id(), 1, null, ADMIN));
 
     assertEquals("open", service.get(draft.id()).status());
+  }
+
+  @Test
+  void theReviewComparesAnOpenDraftWithTheVersionThatRuns() {
+    jdbc.update(
+        "INSERT INTO engine.model_version (model, version, hash, content, applied_by) "
+            + "VALUES ('stock', 1, 'h', ?, 'admin')",
+        FILE.replace("    fields:\n", "    fields:\n      note: {type: text}\n"));
+    var draft = saved();
+
+    var review = reviews().review(draft.id());
+
+    assertEquals(1, review.previous().version());
+    assertEquals(2, review.previous().facts().entities().get(0).fields().size());
+    assertEquals(List.of("note"), review.removed().stream().map(Removal::name).toList());
+    assertEquals("item", review.facts().entities().get(0).name());
+    assertTrue(review.problems().isEmpty());
+  }
+
+  @Test
+  void theReviewSaysWhyThereIsNoPlanAndStillShowsTheFile() {
+    when(models.plan(anyString())).thenThrow(new InvalidStateException("an apply stopped halfway"));
+    var draft = saved();
+
+    var review = reviews().review(draft.id());
+
+    assertNull(review.plan());
+    assertNull(review.previous());
+    assertEquals(List.of("an apply stopped halfway"), review.problems());
+    assertEquals(FILE, review.content());
+  }
+
+  @Test
+  void theReviewOfAClosedDraftMakesNoPlan() {
+    var draft = saved();
+    service.discard(draft.id(), ADMIN);
+
+    var review = reviews().review(draft.id());
+
+    assertNull(review.plan());
+    assertEquals("item", review.facts().entities().get(0).name());
+    verify(models, never()).plan(anyString());
+  }
+
+  @Test
+  void theReviewOfAClosedDraftComparesWithTheVersionItWasWrittenOn() {
+    runs(1);
+    var draft = saved();
+    service.discard(draft.id(), ADMIN);
+    runs(2);
+
+    assertEquals(1, reviews().review(draft.id()).previous().version());
+  }
+
+  private ModelReviewService reviews() {
+    return new ModelReviewService(service, models, new ProcessDiagramService(), jdbc);
   }
 }

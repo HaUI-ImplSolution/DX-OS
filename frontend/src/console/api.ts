@@ -454,3 +454,112 @@ export const setProjectMember = (project: string, userId: string, level: "MEMBER
   request<ProjectMember>(`/projects/${project}/members/${userId}`, json("PUT", { level }));
 export const removeProjectMember = (project: string, userId: string) =>
   request<null>(`/projects/${project}/members/${userId}`, { method: "DELETE" });
+
+export type DraftStatus = "open" | "applied" | "discarded";
+
+// A model file saved to be looked at before it is applied. content is left out of lists.
+export interface Draft {
+  id: number;
+  model: string;
+  status: DraftStatus;
+  baseVersion: number;
+  // The version the model runs, 0 when it does not.
+  currentVersion: number;
+  // An open draft written on another version than the one that runs.
+  stale: boolean;
+  revision: number;
+  source: "console" | "agent";
+  request: string | null;
+  createdByName: string | null;
+  createdAt: string;
+  updatedByName: string | null;
+  updatedAt: string;
+  closedByName: string | null;
+  closedAt: string | null;
+  appliedVersion: number | null;
+  content: string | null;
+}
+
+export interface DraftPage {
+  items: Draft[];
+  page: number;
+  size: number;
+  totalElements: number;
+  totalPages: number;
+}
+
+export interface FieldFacts {
+  name: string;
+  label: string;
+  type: string;
+  required: boolean;
+  requiredWhen: string | null;
+  unique: boolean;
+  multiple: boolean;
+  options: string[] | null;
+  to: string | null;
+  // The name the field takes its values over from.
+  renamedFrom: string | null;
+  defaultValue: string | null;
+  min: string | null;
+  max: string | null;
+  pattern: string | null;
+  format: string | null;
+}
+
+export interface EntityFacts {
+  name: string;
+  label: string;
+  fields: FieldFacts[];
+  // The scope of every role that reaches the entity.
+  access: Record<string, string>;
+  ownerVia: string | null;
+  // The working calendar of the deadline, null for round the clock.
+  calendar: string | null;
+  workingDays: boolean;
+}
+
+export interface ModelFacts {
+  roles: { name: string; description: string | null; staff: boolean }[];
+  units: { name: string; label: string }[];
+  entities: EntityFacts[];
+}
+
+// Something the running version declares and the draft no longer does.
+export interface Removal {
+  kind: string;
+  entity: string | null;
+  name: string;
+  label: string | null;
+  losesData: boolean;
+}
+
+export interface DraftReview {
+  draft: Draft;
+  // The file with its template merged in.
+  content: string;
+  facts: ModelFacts | null;
+  processes: ProcessView[];
+  plan: Plan | null;
+  // The version compared with: the running one for an open draft, the one a closed draft was written on.
+  previous: { version: number; content: string; facts: ModelFacts; processes: ProcessView[] } | null;
+  removed: Removal[];
+  problems: string[];
+}
+
+export const listDrafts = (status: DraftStatus | undefined, page: number, size: number) =>
+  request<DraftPage>(`/model-drafts${query({ status, page, size })}`);
+export const reviewDraft = async (id: number) => {
+  const review = await request<DraftReview>(`/model-drafts/${id}/review`);
+  return {
+    ...review,
+    plan: review.plan ? readable(review.plan) : null,
+    problems: review.problems.map((text) => translateBackend(text)),
+  };
+};
+// base left out keeps the version the draft was written on.
+export const saveDraft = (id: number, content: string, revision: number, base?: number) =>
+  request<Draft>(`/model-drafts/${id}`, json("PUT", { content, revision, base }));
+export const discardDraft = (id: number) => request<Draft>(`/model-drafts/${id}`, { method: "DELETE" });
+export const applyDraft = (id: number, revision: number, accept?: string) =>
+  request<Applied>(`/model-drafts/${id}/apply${query({ revision, accept })}`, { method: "POST" });

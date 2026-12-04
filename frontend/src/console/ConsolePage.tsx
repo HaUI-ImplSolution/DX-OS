@@ -1,10 +1,12 @@
 // SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 // SPDX-License-Identifier: Apache-2.0
 import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, MenuItem, Skeleton, Snackbar, Tab, Tabs, TextField } from "@mui/material";
 import AccountTreeOutlinedIcon from "@mui/icons-material/AccountTreeOutlined";
 import AutoAwesomeMosaicOutlinedIcon from "@mui/icons-material/AutoAwesomeMosaicOutlined";
 import EditNoteOutlinedIcon from "@mui/icons-material/EditNoteOutlined";
+import FactCheckOutlinedIcon from "@mui/icons-material/FactCheckOutlined";
 import FolderOutlinedIcon from "@mui/icons-material/FolderOutlined";
 import LayersOutlinedIcon from "@mui/icons-material/LayersOutlined";
 import ApiOutlinedIcon from "@mui/icons-material/ApiOutlined";
@@ -12,9 +14,11 @@ import PeopleOutlineIcon from "@mui/icons-material/PeopleOutline";
 import SyncAltIcon from "@mui/icons-material/SyncAlt";
 import { Title } from "react-admin";
 import PageHeader from "../shell/PageHeader";
-import { getProjectScope, getSchema, listTemplates, type ProjectScope, type Template } from "./api";
+import { getProjectScope, getSchema, listTemplates, type Draft, type ProjectScope, type Template } from "./api";
+import DraftReview from "./DraftReview";
+import DraftsTab from "./DraftsTab";
 import { describeSchema } from "./formGuide";
-import EditorTab from "./EditorTab";
+import EditorTab, { type EditedDraft } from "./EditorTab";
 import ModelsTab from "./ModelsTab";
 import { registerModelSchema } from "./monacoSetup";
 import OutboxTab from "./OutboxTab";
@@ -88,9 +92,17 @@ function ScopedConsole({ projects }: { projects: ProjectScope["projects"] }) {
   );
 }
 
-// The control panel of the implementer: pick a template, write the model, see the plan, apply.
+const DRAFTS_TAB = 8;
+
+// The control panel of the implementer: pick a template, write the model, see the plan, apply, and
+// review the saved drafts. ?draft=<id> opens the review of that draft.
 function FullConsole() {
-  const [tab, setTab] = useState(0);
+  const [params, setParams] = useSearchParams();
+  const asked = Number(params.get("draft"));
+  const reviewed = Number.isInteger(asked) && asked > 0 ? asked : null;
+  const [tab, setTab] = useState(reviewed === null ? 0 : DRAFTS_TAB);
+  // The draft whose file is in the editor, if it came from one.
+  const [draft, setDraft] = useState<EditedDraft | null>(null);
   const [schema, setSchema] = useState<Record<string, unknown> | null>(null);
   const [templates, setTemplates] = useState<Template[]>([]);
   const [text, setText] = useState(BLANK);
@@ -118,9 +130,10 @@ function FullConsole() {
   }, []);
 
   // What waits for an answer while the editor holds changes that are not applied.
-  const [pending, setPending] = useState<{ content: string; label: string } | null>(null);
+  const [pending, setPending] = useState<{ content: string; label: string; draft: EditedDraft | null } | null>(null);
 
-  const open = (content: string, label: string) => {
+  const open = (content: string, label: string, from: EditedDraft | null) => {
+    setDraft(from);
     baselineRef.current = content;
     setText(content);
     setSource(label);
@@ -128,9 +141,28 @@ function FullConsole() {
   };
 
   // Opening a model or a template replaces the text; the editor asks first when that would lose changes.
-  const edit = (content: string, label: string) => {
-    if (textRef.current === baselineRef.current) open(content, label);
-    else setPending({ content, label });
+  const edit = (content: string, label: string, from: EditedDraft | null = null) => {
+    if (textRef.current === baselineRef.current) open(content, label, from);
+    else setPending({ content, label, draft: from });
+  };
+
+  const review = (id: number | null) => {
+    setParams(id === null ? {} : { draft: String(id) });
+    setTab(DRAFTS_TAB);
+  };
+  const editDraft = (item: Draft) =>
+    edit(item.content ?? "", t("Bản nháp #{id}: {model}", { id: item.id, model: item.model }), {
+      id: item.id,
+      revision: item.revision,
+      baseVersion: item.baseVersion,
+      currentVersion: item.currentVersion,
+      stale: item.stale,
+    });
+  // A draft that is applied or discarded no longer takes what the editor holds.
+  const closed = (id: number, text: string) => {
+    if (draft?.id === id) setDraft(null);
+    setNote(text);
+    setRefresh((value) => value + 1);
   };
 
   if (error) return <Alert severity="error">{error}</Alert>;
@@ -150,14 +182,15 @@ function FullConsole() {
         scrollButtons="auto"
         sx={{ mb: 2.5, borderBottom: 1, borderColor: "divider" }}
       >
-        <Tab icon={<LayersOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Mô hình đang chạy")} />
-        <Tab icon={<AutoAwesomeMosaicOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Thư viện mẫu")} />
-        <Tab icon={<EditNoteOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Soạn và áp dụng")} />
-        <Tab icon={<SyncAltIcon fontSize="small" />} iconPosition="start" label={t("Hàng đợi sự kiện")} />
-        <Tab icon={<PeopleOutlineIcon fontSize="small" />} iconPosition="start" label={t("Người dùng")} />
-        <Tab icon={<ApiOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Ứng dụng ngoài")} />
-        <Tab icon={<AccountTreeOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Danh mục dữ liệu")} />
-        <Tab icon={<FolderOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Dự án")} />
+        <Tab value={0} icon={<LayersOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Mô hình đang chạy")} />
+        <Tab value={1} icon={<AutoAwesomeMosaicOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Thư viện mẫu")} />
+        <Tab value={2} icon={<EditNoteOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Soạn và áp dụng")} />
+        <Tab value={DRAFTS_TAB} icon={<FactCheckOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Bản nháp")} />
+        <Tab value={3} icon={<SyncAltIcon fontSize="small" />} iconPosition="start" label={t("Hàng đợi sự kiện")} />
+        <Tab value={4} icon={<PeopleOutlineIcon fontSize="small" />} iconPosition="start" label={t("Người dùng")} />
+        <Tab value={5} icon={<ApiOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Ứng dụng ngoài")} />
+        <Tab value={6} icon={<AccountTreeOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Danh mục dữ liệu")} />
+        <Tab value={7} icon={<FolderOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Dự án")} />
       </Tabs>
       {!schema && (
         <Box>
@@ -186,6 +219,14 @@ function FullConsole() {
           source={source}
           changed={text !== baselineRef.current}
           schema={schema}
+          draft={draft}
+          onDraftSaved={(id) => {
+            baselineRef.current = textRef.current;
+            setDraft(null);
+            setNote(t("Đã lưu bản nháp #{id}", { id }));
+            setRefresh((value) => value + 1);
+            review(id);
+          }}
           onText={setText}
           onApplied={(message) => {
             baselineRef.current = textRef.current;
@@ -200,6 +241,26 @@ function FullConsole() {
       {schema && tab === 5 && <AppsTab />}
       {schema && tab === 6 && <DataCatalogTab />}
       {schema && tab === 7 && <ProjectsTab />}
+      {schema && tab === DRAFTS_TAB && reviewed === null && <DraftsTab refresh={refresh} onReview={review} />}
+      {schema && tab === DRAFTS_TAB && reviewed !== null && (
+        <DraftReview
+          key={reviewed}
+          id={reviewed}
+          onBack={() => review(null)}
+          onEdit={editDraft}
+          onApplied={(id, text) => {
+            // The editor held the file that now runs, so nothing in it waits to be applied.
+            if (draft?.id === id) baselineRef.current = textRef.current;
+            closed(id, text);
+            setParams({});
+            setTab(0);
+          }}
+          onDiscarded={(id, text) => {
+            closed(id, text);
+            review(null);
+          }}
+        />
+      )}
       <Dialog open={pending !== null} onClose={() => setPending(null)} maxWidth="xs" fullWidth>
         <DialogTitle>{t("Thay bản đang soạn?")}</DialogTitle>
         <DialogContent>
@@ -211,7 +272,7 @@ function FullConsole() {
             color="warning"
             variant="contained"
             onClick={() => {
-              if (pending) open(pending.content, pending.label);
+              if (pending) open(pending.content, pending.label, pending.draft);
               setPending(null);
             }}
           >

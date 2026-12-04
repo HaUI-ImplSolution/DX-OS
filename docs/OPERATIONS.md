@@ -277,6 +277,11 @@ Bản nháp là tệp mô hình đã lưu trên hệ thống để một quản 
 `dxos model draft apply <số> --revision N [--accept MỨC]` áp dụng đúng lần sửa `N` đã đọc; nháp đã sửa sau đó thì bị từ chối và cần đọc lại.
 Mô hình đã đổi phiên bản kể từ khi nháp được viết thì nháp ghi là cũ và không áp dụng được.
 Chế độ chỉ lõi áp dụng nháp bằng các lệnh này.
+Ở bảng điều khiển, tab **Bản nháp** mở màn xem lại của từng nháp: mục bị bỏ, kế hoạch, tệp mô hình so với bản trước và tóm tắt bằng câu chữ.
+Tóm tắt đánh dấu từng dòng về vai, quyền, trường và quy trình là mới, đổi (kèm cũ và mới) hay bỏ, và mặc định chỉ hiện phần thay đổi.
+Áp dụng, bỏ hoặc mở trong trình soạn ngay tại đó; kế hoạch cao hơn `SAFE` đòi xác nhận mức rủi ro.
+Sửa trong trình soạn thì lưu lại vào nháp rồi áp dụng ở màn xem lại.
+Địa chỉ `/console?draft=<số>` mở thẳng một nháp.
 
 ### Kiểm tệp mô hình và rào chắn của lõi
 

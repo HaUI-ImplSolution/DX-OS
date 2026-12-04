@@ -343,7 +343,10 @@ AUTHORING_LLM_API_KEY=
 
 Ví dụ trên trỏ tới một máy chủ suy luận chạy ngay trên máy cài; máy chủ đó phải nghe ở địa chỉ mà container gọi tới được.
 Với `llama-server` của llama.cpp, thêm `--jinja` để gọi được công cụ.
+Mô hình có chế độ suy nghĩ thì tắt chế độ đó trong template, ví dụ `--chat-template-kwargs '{"enable_thinking":false}'`; cắt phần suy nghĩ bằng `--reasoning-budget 0` có thể làm mô hình trả lời bằng chữ thay vì gọi công cụ.
 Mỗi lượt gửi kèm hướng dẫn định dạng tệp mô hình, nên mô hình cần cửa sổ ngữ cảnh từ khoảng 32 nghìn token.
+Trên máy chỉ có CPU, lần gọi đầu sau khi bật máy chủ suy luận đọc cả hướng dẫn nên có thể quá thời hạn của lượt; các lượt sau dùng lại phần đã đọc và nhanh hơn nhiều.
+Mô hình nhỏ đủ chạy trên CPU thường gọi được công cụ nhưng ít khi viết đúng tệp, nên đo bằng bộ đề dưới đây trước khi dùng.
 
 | Biến trong `deploy/.env` | Ý nghĩa |
 |---|---|

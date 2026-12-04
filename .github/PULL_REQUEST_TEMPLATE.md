@@ -22,6 +22,10 @@ Closes #
 
 - [ ] `npx tsc --noEmit`, `npm run lint` và `npm test`
 
+### Dịch vụ soạn mô hình
+
+- [ ] `npm test` trong `authoring/`
+
 ### Trợ lý và bộ phân loại
 
 - [ ] `npm test` trong `assistant/`

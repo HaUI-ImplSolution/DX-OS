@@ -198,3 +198,40 @@ updates:
     groups:
       assistant:
         update-types: [minor, patch]
+
+  # Model authoring (Node 24 image and npm packages). A new version of the MCP packages that carries other libraries
+  # fails its tests until authoring/licenses is brought up to date.
+  - package-ecosystem: docker
+    directory: /authoring
+    target-branch: Khuong/main
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 1
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "chore(deps)"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      authoring-base-image:
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /authoring
+    target-branch: Khuong/main
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    cooldown:
+      default-days: 7
+      semver-minor-days: 14
+    commit-message:
+      prefix: "chore(deps)"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      authoring:
+        update-types: [minor, patch]

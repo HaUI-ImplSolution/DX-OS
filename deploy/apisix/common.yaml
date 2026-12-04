@@ -114,6 +114,25 @@ routes:
         key: remote_addr
         rejected_code: 429
   # assistant:end
+  - id: authoring-api
+    vars: [["server_port", "==", "9080"]]
+    priority: 20
+    uri: /authoring-api/*
+    upstream:
+      type: roundrobin
+      nodes:
+        "authoring:18791": 1
+      timeout:
+        connect: 5
+        send: 60
+        read: 60
+    plugins:
+      limit-count:
+        count: 120
+        time_window: 60
+        key_type: var
+        key: remote_addr
+        rejected_code: 429
   # Service status for the portal: public, limited per client address.
   - id: api-system-status
     vars: [["server_port", "==", "9080"]]

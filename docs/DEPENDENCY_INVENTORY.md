@@ -3,7 +3,7 @@
 Tệp này do `.github/scripts/check_license_inventory.py generate` sinh, không sửa tay.
 Nó liệt kê mọi gói dự án dùng ở bất kỳ bước nào: chạy thật, dựng, kiểm thử, CI, kể cả gói dev, gói test, plugin Maven và gói kéo theo.
 Mỗi dòng có tên, phiên bản chính xác đang khóa, giấy phép SPDX của đúng phiên bản đó và phạm vi (`prod`, `dev`, `compile`, `runtime`, `test`, `plugin`, `bom`, `ci`, `build`, `image`...).
-Giấy phép đọc từ lockfile của npm và từ POM của Maven; gói cho chọn nhiều giấy phép ghi bằng `OR` và chỉ cần một phương án được OSI công nhận.
+Giấy phép đọc từ lockfile của npm và từ POM của Maven; mã mà một gói mang sẵn trong tệp của nó, cùng giấy phép đầy đủ của gói đó, khai ở `authoring/licenses/bundled.json`; gói cho chọn nhiều giấy phép ghi bằng `OR` và chỉ cần một phương án được OSI công nhận.
 Danh sách OSI nằm ở `.github/licenses/osi-approved.json`, đối chiếu với danh sách SPDX và opensource.org.
 Cột Ngoại lệ nêu lý do khi giấy phép chưa nằm trong danh sách OSI, lấy từ `.github/licenses/dependency-exceptions.json`.
 Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](../DEPENDENCIES.txt); ngoại lệ gộp theo nhóm ở phần "Giấy phép ngoài danh sách OSI" của tệp đó.
@@ -14,14 +14,16 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | npm: frontend | 290 |
 | npm: website | 1332 |
 | npm: assistant | 79 |
+| npm: authoring | 95 |
 | npm: e2e/web | 3 |
+| Mã nhúng trong gói npm của authoring | 9 |
 | Maven: backend | 509 |
 | GitHub Actions | 14 |
 | Go: pgschema trong image backend | 16 |
 | Keycloak trong image sso | 438 |
 | ClamAV: phần nhúng trong image clamav | 13 |
 | Image | 21 |
-| Công cụ CI và dựng | 23 |
+| Công cụ CI và dựng | 22 |
 | Công cụ của máy chạy | 8 |
 | Thư viện Python | 1 |
 | Phông và model | 10 |
@@ -1742,6 +1744,106 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `undici-types` | 7.24.6 | MIT | dev |  |
 | `yaml` | 2.9.1 | ISC | prod |  |
 
+## npm: authoring
+
+| Tên | Phiên bản | Giấy phép | Phạm vi | Ngoại lệ |
+|---|---|---|---|---|
+| `@fastify/ajv-compiler` | 4.0.7 | MIT | prod |  |
+| `@fastify/deepmerge` | 3.2.4 | MIT | prod |  |
+| `@fastify/error` | 4.2.1 | MIT | prod |  |
+| `@fastify/fast-json-stringify-compiler` | 5.1.1 | MIT | prod |  |
+| `@fastify/forwarded` | 3.1.2 | MIT | prod |  |
+| `@fastify/merge-json-schemas` | 0.2.2 | MIT | prod |  |
+| `@fastify/proxy-addr` | 5.1.2 | MIT | prod |  |
+| `@fastify/swagger` | 9.9.5 | MIT | prod |  |
+| `@hono/node-server` | 2.1.11 | MIT | prod |  |
+| `@modelcontextprotocol/client` | 2.4.0 | MIT AND Apache-2.0 | dev |  |
+| `@modelcontextprotocol/core` | 2.4.0 | MIT AND Apache-2.0 | prod |  |
+| `@modelcontextprotocol/node` | 2.1.2 | MIT AND Apache-2.0 | prod |  |
+| `@modelcontextprotocol/server` | 2.4.0 | MIT AND Apache-2.0 | prod |  |
+| `@pinojs/redact` | 0.4.0 | MIT | prod |  |
+| `@types/node` | 24.19.2 | MIT | dev |  |
+| `@typescript/typescript-aix-ppc64` | 7.0.2 | Apache-2.0 | dev |  |
+| `@typescript/typescript-darwin-arm64` | 7.0.2 | Apache-2.0 | dev |  |
+| `@typescript/typescript-darwin-x64` | 7.0.2 | Apache-2.0 | dev |  |
+| `@typescript/typescript-freebsd-arm64` | 7.0.2 | Apache-2.0 | dev |  |
+| `@typescript/typescript-freebsd-x64` | 7.0.2 | Apache-2.0 | dev |  |
+| `@typescript/typescript-linux-arm` | 7.0.2 | Apache-2.0 | dev |  |
+| `@typescript/typescript-linux-arm64` | 7.0.2 | Apache-2.0 | dev |  |
+| `@typescript/typescript-linux-loong64` | 7.0.2 | Apache-2.0 | dev |  |
+| `@typescript/typescript-linux-mips64el` | 7.0.2 | Apache-2.0 | dev |  |
+| `@typescript/typescript-linux-ppc64` | 7.0.2 | Apache-2.0 | dev |  |
+| `@typescript/typescript-linux-riscv64` | 7.0.2 | Apache-2.0 | dev |  |
+| `@typescript/typescript-linux-s390x` | 7.0.2 | Apache-2.0 | dev |  |
+| `@typescript/typescript-linux-x64` | 7.0.2 | Apache-2.0 | dev |  |
+| `@typescript/typescript-netbsd-arm64` | 7.0.2 | Apache-2.0 | dev |  |
+| `@typescript/typescript-netbsd-x64` | 7.0.2 | Apache-2.0 | dev |  |
+| `@typescript/typescript-openbsd-arm64` | 7.0.2 | Apache-2.0 | dev |  |
+| `@typescript/typescript-openbsd-x64` | 7.0.2 | Apache-2.0 | dev |  |
+| `@typescript/typescript-sunos-x64` | 7.0.2 | Apache-2.0 | dev |  |
+| `@typescript/typescript-win32-arm64` | 7.0.2 | Apache-2.0 | dev |  |
+| `@typescript/typescript-win32-x64` | 7.0.2 | Apache-2.0 | dev |  |
+| `abstract-logging` | 2.0.1 | MIT | prod |  |
+| `ajv` | 8.20.0 | MIT | prod |  |
+| `ajv-formats` | 3.0.1 | MIT | prod |  |
+| `atomic-sleep` | 1.0.0 | MIT | prod |  |
+| `avvio` | 9.3.1 | MIT | prod |  |
+| `cookie` | 2.0.2 | MIT | prod |  |
+| `cross-spawn` | 7.1.2 | MIT | dev |  |
+| `debug` | 4.4.3 | MIT | prod |  |
+| `dequal` | 2.0.3 | MIT | prod |  |
+| `eventsource` | 3.0.7 | MIT | dev |  |
+| `eventsource-parser` | 3.1.1 | MIT | dev |  |
+| `fast-decode-uri-component` | 1.0.1 | MIT | prod |  |
+| `fast-deep-equal` | 3.1.3 | MIT | prod |  |
+| `fast-json-stringify` | 7.3.1 | MIT | prod |  |
+| `fast-querystring` | 1.1.2 | MIT | prod |  |
+| `fast-uri` | 3.1.9 | BSD-3-Clause | prod |  |
+| `fast-uri` | 4.2.3 | BSD-3-Clause | prod |  |
+| `fastify` | 5.12.8 | MIT | prod |  |
+| `fastify-plugin` | 6.0.1 | MIT | prod |  |
+| `fastq` | 1.20.3 | ISC | prod |  |
+| `find-my-way` | 9.10.0 | MIT | prod |  |
+| `hono` | 4.13.23 | MIT | prod |  |
+| `ipaddr.js` | 2.5.0 | MIT | prod |  |
+| `isexe` | 2.0.0 | ISC | dev |  |
+| `jose` | 6.2.18 | MIT | prod |  |
+| `json-schema-ref-resolver` | 3.0.1 | MIT | prod |  |
+| `json-schema-resolver` | 3.0.0 | MIT | prod |  |
+| `json-schema-traverse` | 1.0.0 | MIT | prod |  |
+| `light-my-request` | 6.8.0 | BSD-3-Clause | prod |  |
+| `ms` | 2.1.3 | MIT | prod |  |
+| `on-exit-leak-free` | 2.1.2 | MIT | prod |  |
+| `openapi-types` | 12.1.3 | MIT | prod |  |
+| `path-key` | 3.1.1 | MIT | dev |  |
+| `pino` | 10.4.0 | MIT | prod |  |
+| `pino-abstract-transport` | 3.0.0 | MIT | prod |  |
+| `pino-std-serializers` | 7.1.0 | MIT | prod |  |
+| `pkce-challenge` | 5.0.2 | MIT | dev |  |
+| `process-warning` | 5.1.1 | MIT | prod |  |
+| `quick-format-unescaped` | 4.0.4 | MIT | prod |  |
+| `real-require` | 1.0.0 | MIT | prod |  |
+| `require-from-string` | 2.0.2 | MIT | prod |  |
+| `ret` | 0.5.1 | MIT | prod |  |
+| `reusify` | 1.1.0 | MIT | prod |  |
+| `rfdc` | 1.4.1 | MIT | prod |  |
+| `safe-regex2` | 5.1.2 | MIT | prod |  |
+| `safe-stable-stringify` | 2.5.0 | MIT | prod |  |
+| `secure-json-parse` | 4.1.1 | BSD-3-Clause | prod |  |
+| `semver` | 7.8.6 | ISC | prod |  |
+| `set-cookie-parser` | 3.2.2 | MIT | prod |  |
+| `shebang-command` | 2.0.0 | MIT | dev |  |
+| `shebang-regex` | 3.0.0 | MIT | dev |  |
+| `sonic-boom` | 4.2.1 | MIT | prod |  |
+| `split2` | 4.2.0 | ISC | prod |  |
+| `thread-stream` | 4.2.1 | MIT | prod |  |
+| `toad-cache` | 3.7.4 | MIT | prod |  |
+| `typescript` | 7.0.2 | Apache-2.0 | dev |  |
+| `undici-types` | 7.24.6 | MIT | dev |  |
+| `which` | 2.0.2 | ISC | dev |  |
+| `yaml` | 2.9.1 | ISC | prod |  |
+| `zod` | 4.6.7 | MIT | prod |  |
+
 ## npm: e2e/web
 
 | Tên | Phiên bản | Giấy phép | Phạm vi | Ngoại lệ |
@@ -1749,6 +1851,20 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `@playwright/test` | 1.65.1 | Apache-2.0 | dev |  |
 | `playwright` | 1.65.1 | Apache-2.0 | dev |  |
 | `playwright-core` | 1.65.1 | Apache-2.0 | dev |  |
+
+## Mã nhúng trong gói npm của authoring
+
+| Tên | Phiên bản | Giấy phép | Phạm vi | Ngoại lệ |
+|---|---|---|---|---|
+| `@cfworker/json-schema` | 4.1.1 | MIT | prod |  |
+| `ajv` | 8.18.0 | MIT | prod |  |
+| `ajv-formats` | 3.0.1 | MIT | prod |  |
+| `content-type` | 1.0.5 | MIT | prod |  |
+| `fast-deep-equal` | 3.1.3 | MIT | prod |  |
+| `fast-uri` | 3.1.8 | BSD-3-Clause | prod |  |
+| `jose` | 6.2.2 | MIT | dev |  |
+| `json-schema-traverse` | 1.0.0 | MIT | prod |  |
+| `json-schema-typed` | 8.0.2 | BSD-2-Clause | prod |  |
 
 ## Maven: backend
 

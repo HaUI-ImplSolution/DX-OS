@@ -32,6 +32,7 @@ cd ../frontend && npm install && npm run dev
 | `backend/dx-monitor` | Ứng dụng | Màn hình giám sát và truy vết |
 | `frontend` | Ứng dụng | Giao diện react-admin dựng từ metadata, có tiếng Việt và tiếng Anh |
 | `assistant` | Ứng dụng | Trợ lý nghiệp vụ: dịch vụ Node.js đề xuất giá trị một trường bằng bộ phân loại tự huấn luyện ([`assistant/README.md`](./assistant/README.md)) |
+| `authoring` | Ứng dụng | Dịch vụ soạn mô hình bằng AI thay cho quản trị viên ([`authoring/README.md`](./authoring/README.md)) |
 | `portal` | Ứng dụng | Trang liên kết các địa chỉ và trạng thái dịch vụ |
 | `sso` | Lõi | Keycloak realm |
 | `deploy` | Dùng chung | Compose, gateway APISIX, bộ cài và lệnh `dxos`, script vận hành |

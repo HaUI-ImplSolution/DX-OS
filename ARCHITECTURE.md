@@ -210,7 +210,7 @@ Flowable đặt `search_path` của kết nối nó dùng về `engine` và khô
 
 ## 12. Triển khai
 
-- Compose chạy lõi (`postgres`, `keycloak`, `seaweedfs`, `backend`, `apisix`) và Tầng 2 (`frontend`, `portal`, `monitor`, `assistant-control`); `clamav` chạy với profile `av`, có sẵn trong cấu hình mặc định.
+- Compose chạy lõi (`postgres`, `keycloak`, `seaweedfs`, `backend`, `apisix`), dịch vụ soạn mô hình `authoring` và Tầng 2 (`frontend`, `portal`, `monitor`, `assistant-control`); `clamav` chạy với profile `av`, có sẵn trong cấu hình mặc định.
 - `dxos start --core` chỉ chạy lõi: không có Tầng 2, kể cả trợ lý, và gateway không có route của nó.
   Keycloak Admin Console mặc định không mở ra gateway.
 - Gateway kiểm token cho mọi route API; các route không kiểm token nằm trong danh sách công khai kiểm bởi `e2e/api/check_routes.py`.
@@ -220,6 +220,8 @@ Flowable đặt `search_path` của kết nối nó dùng về `engine` và khô
   Nó có SQLite riêng và không truy cập cơ sở dữ liệu nghiệp vụ.
   Nó chạy trên network nội bộ không có đường ra Internet.
   Core kiểm quyền cùng `modelVersion` và `version` trong giao dịch ghi.
+- Dịch vụ [`authoring/`](./authoring/README.md) soạn tệp mô hình bằng AI: đổi token của quản trị viên rồi gọi các API soạn của lõi, không giữ dữ liệu và không áp dụng được.
+  Nó ở network riêng, tới được lõi, Keycloak và cổng vào, và có đường ra ngoài stack.
 - Chi tiết vận hành ở [`docs/OPERATIONS.md`](./docs/OPERATIONS.md), log và audit ở [`docs/MONITORING.md`](./docs/MONITORING.md), webhook và lịch sử chống sửa ở [`docs/INTEGRATIONS.md`](./docs/INTEGRATIONS.md).
 
 ## 13. Đối chiếu với yêu cầu của đề

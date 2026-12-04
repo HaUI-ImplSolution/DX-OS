@@ -2,6 +2,7 @@
 
 The table below lists the main paths under `/api/v1` and `/assistant-api/v1`; the full specification is in the OpenAPI (`/v3/api-docs`) of the running backend; the backend ships no interface for trying calls, so feed the specification to your own tool (Postman, Insomnia or a code generator).
 Every response is wrapped in `ApiResponse`, and errors carry a stable `errorCode`.
+A token issued to the client of the model authoring service (`dxos-authoring`) may call only `GET /api/v1/models`, `/models/schema`, `/families`, `/templates`, `/{model}/versions`, `/{model}/versions/{version}` and `POST /api/v1/models/plan`, `/merge`, `/diagram`, still according to the roles of the user; every other path of the core and every path of the assistant that takes a token answers 403.
 The script `e2e/api/check_docs.py` checks that the Core paths in the table are in the OpenAPI.
 
 | Path | What it does |

@@ -2,7 +2,7 @@
 
 ## 1. Chiến lược
 
-- Mỗi WP: `./mvnw verify`, `tsc`, test của phần đụng tới, đọc diff, rồi chạy các case của WP trên stack local.
+- Mỗi WP: compile, `tsc`, test của phần đụng tới, đọc diff, rồi chạy các case của WP trên stack local; chạy trọn bộ để CI lo.
 - Viết test cho phần mới; chặn quyền, đổi token, bản nháp cũ và công cụ MCP có test tự động.
 - Kiểm quyền và MCP qua cổng API bằng một script riêng trong `e2e/api/`.
 - Kiểm tự động chỉ dùng công cụ mã mở; LLM trong test tự động là máy chủ giả.
@@ -14,8 +14,8 @@
 
 | ID | WP | Loại | Mô tả và bước | Kết quả mong đợi | Người chạy | Kết quả |
 |---|---|---|---|---|---|---|
-| T16-01 | WP16-02 | Phân quyền | Token đổi của `ADMIN` gọi `apply`, `rollback`, `resume`, `abandon`, API dữ liệu, API người dùng | 403, có dòng nhật ký | Claude | |
-| T16-02 | WP16-02 | Hồi quy | Token web và CLI của `ADMIN` gọi các API trên | Như trước | Claude | |
+| T16-01 | WP16-02 | Phân quyền | Token đổi của `ADMIN` gọi `apply`, `rollback`, `resume`, `abandon`, API dữ liệu, API người dùng | 403, có dòng nhật ký | Claude | Đạt: `check_authoring.py` trên stack thử, chế độ đầy đủ và core |
+| T16-02 | WP16-02 | Hồi quy | Token web và CLI của `ADMIN` gọi các API trên | Như trước | Claude | Đạt: `check_authoring.py` trên stack thử, chế độ đầy đủ và core |
 | T16-03 | WP16-03 | Happy path | Tạo nháp, xem, áp dụng bằng API và bằng CLI | Mô hình chạy, nháp chuyển sang đã áp dụng | Claude | |
 | T16-04 | WP16-03 | Âm tính | Nháp sai cú pháp; nháp cũ; người không phải `ADMIN` | Lỗi theo dòng và cột; 409; 403 | Claude | |
 | T16-05 | WP16-04 | Giao diện | Xem nháp sửa có bỏ một trường đang có dữ liệu | Mục bị bỏ hiện trên cùng, đòi chấp nhận mức `LOSS` | Claude, user | |

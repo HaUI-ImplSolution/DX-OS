@@ -141,6 +141,8 @@ services:
       # Virus scan of uploads: the host of clamd (service clamav, profile av); empty turns it off
       STORAGE_SCAN_HOST: ${STORAGE_SCAN_HOST:-}
       RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}
+      # Keycloak client of the model authoring service: its tokens may call only the authoring APIs
+      AUTHORING_CLIENT_ID: ${AUTHORING_CLIENT_ID:-dxos-authoring}
       # Password of the user "metrics" that scrapes /actuator/prometheus on the internal network only; empty closes it
       METRICS_PASSWORD: ${METRICS_PASSWORD:-}
       # Milliseconds between two counts of the numbers /actuator/prometheus serves
@@ -429,6 +431,7 @@ services:
       ASSISTANT_OIDC_ISSUER: ${GATEWAY_PUBLIC_URL:?}/realms/dxos
       ASSISTANT_OIDC_AUDIENCE: dxos-api
       ASSISTANT_CORE_AUDIENCE: dxos-api
+      ASSISTANT_REFUSED_CLIENT: ${AUTHORING_CLIENT_ID:-dxos-authoring}
       ASSISTANT_OIDC_JWKS_URL: http://keycloak:8080/realms/dxos/protocol/openid-connect/certs
       ASSISTANT_OIDC_TOKEN_URL: http://keycloak:8080/realms/dxos/protocol/openid-connect/token
       ASSISTANT_OIDC_CLIENT_ID: dxos-assistant

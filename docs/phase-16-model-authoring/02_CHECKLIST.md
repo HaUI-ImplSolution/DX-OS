@@ -12,10 +12,11 @@ Ký hiệu: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[-]` bỏ (ghi lý 
 
 ## WP16-02: Giới hạn quyền cho dịch vụ soạn
 
-- [ ] WP16-02-DOC-01 `docs/API.md`: client soạn gọi được API nào.
-- [ ] WP16-02-BE-01 [dx-core] Hợp đồng giới hạn theo client, mặc định từ chối, ghi nhật ký.
-- [ ] WP16-02-BE-02 [dx-engine] Danh sách API của client soạn.
-- [ ] WP16-02-TEST-01 Case T16-01, T16-02.
+- [x] WP16-02-DOC-01 `docs/API.md`: client soạn gọi được API nào.
+- [x] WP16-02-BE-01 [dx-core] Hợp đồng giới hạn theo client, mặc định từ chối, ghi nhật ký.
+- [x] WP16-02-BE-02 [dx-engine] Danh sách API của client soạn.
+- [x] WP16-02-BE-03 [assistant] Từ chối token của client soạn.
+- [x] WP16-02-TEST-01 Case T16-01, T16-02.
 
 ## WP16-03: Bản nháp mô hình
 

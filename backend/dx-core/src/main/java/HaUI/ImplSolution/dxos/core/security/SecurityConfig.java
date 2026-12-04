@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 package HaUI.ImplSolution.dxos.core.security;
 
+import HaUI.ImplSolution.dxos.core.api.security.ClientAllowListPolicy;
 import HaUI.ImplSolution.dxos.core.api.security.ClientRestrictionPolicy;
 import HaUI.ImplSolution.dxos.core.api.security.EndpointPolicyContributor;
 import HaUI.ImplSolution.dxos.core.api.security.RateLimitContributor;
@@ -76,6 +77,7 @@ public class SecurityConfig {
       MetricsBasicAuthFilter metricsBasicAuthFilter,
       ObjectProvider<EndpointPolicyContributor> endpointPolicies,
       ObjectProvider<ClientRestrictionPolicy> clientPolicies,
+      ObjectProvider<ClientAllowListPolicy> allowListPolicies,
       ObjectProvider<RateLimitContributor> rateLimitContributors,
       UserRateLimiter userRateLimiter,
       ObjectMapper objectMapper,
@@ -130,6 +132,12 @@ public class SecurityConfig {
     if (!restrictions.isEmpty()) {
       http.addFilterAfter(
           new ClientRestrictionFilter(restrictions, appRoles.staffRoles(), accessDeniedHandler),
+          BearerTokenAuthenticationFilter.class);
+    }
+    List<ClientAllowListPolicy> allowLists = allowListPolicies.orderedStream().toList();
+    if (!allowLists.isEmpty()) {
+      http.addFilterAfter(
+          new ClientAllowListFilter(allowLists, accessDeniedHandler),
           BearerTokenAuthenticationFilter.class);
     }
     List<RateLimitRule> rateLimits =

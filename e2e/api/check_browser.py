@@ -75,12 +75,12 @@ class LoopbackCookiePolicy(http.cookiejar.DefaultCookiePolicy):
         return super().return_ok_secure(cookie, request)
 
 
-def authorization_code():
+def authorization_code(client_id=CLIENT_ID, redirect=REDIRECT, user=USER):
     verifier = secrets.token_urlsafe(64)
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
     query = urllib.parse.urlencode({
-        "client_id": CLIENT_ID,
-        "redirect_uri": REDIRECT,
+        "client_id": client_id,
+        "redirect_uri": redirect,
         "response_type": "code",
         "scope": "openid profile",
         "code_challenge": challenge,
@@ -93,7 +93,7 @@ def authorization_code():
     response = opener.open(auth_url)
     form = LoginForm()
     form.feed(response.read().decode())
-    fields = dict(form.hidden, username=USER, password=PASSWORD)
+    fields = dict(form.hidden, username=user, password=PASSWORD)
     request = urllib.request.Request(
         urllib.parse.urljoin(auth_url, form.action),
         data=urllib.parse.urlencode(fields).encode(),
@@ -111,8 +111,8 @@ def authorization_code():
     values = urllib.parse.parse_qs(callback.query)
     assert "code" in values and "error" not in values, values
     status, token = kc.form(f"{kc.BASE}/realms/dxos/protocol/openid-connect/token", {
-        "grant_type": "authorization_code", "client_id": CLIENT_ID,
-        "redirect_uri": REDIRECT, "code": values["code"][0],
+        "grant_type": "authorization_code", "client_id": client_id,
+        "redirect_uri": redirect, "code": values["code"][0],
         "code_verifier": verifier})
     assert status == 200 and token.get("access_token"), (status, token)
     return token["access_token"]

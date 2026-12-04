@@ -12,6 +12,7 @@ on:
       - 'authoring/**'
       - 'docs/MODEL.md'
       - 'deploy/docker-compose.yml'
+      - 'deploy/lib/authoring-sso.sh'
       - 'sbom/authoring.cdx.json'
       - '.github/workflows/ci-authoring.yml'
   pull_request:
@@ -25,6 +26,7 @@ on:
       - 'authoring/**'
       - 'docs/MODEL.md'
       - 'deploy/docker-compose.yml'
+      - 'deploy/lib/authoring-sso.sh'
       - 'sbom/authoring.cdx.json'
       - '.github/workflows/ci-authoring.yml'
 

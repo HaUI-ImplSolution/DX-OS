@@ -285,6 +285,33 @@ Tóm tắt đánh dấu từng dòng về vai, quyền, trường và quy trình
 Sửa trong trình soạn thì lưu lại vào nháp rồi áp dụng ở màn xem lại.
 Địa chỉ `/console?draft=<số>` mở thẳng một nháp.
 
+### Kết nối Agent soạn mô hình
+
+Quản trị viên nối Agent của mình vào địa chỉ MCP `<GATEWAY_PUBLIC_URL>/mcp` để soạn mô hình.
+Agent đọc đặc tả, mô hình và mẫu, kiểm tệp rồi lưu bản nháp; áp dụng và bỏ bản nháp do người làm trên bảng điều khiển.
+Với Claude Code:
+
+```bash
+claude mcp add --transport http --client-id dxos-agent --callback-port 18792 dxos http://localhost:9080/mcp
+claude mcp login dxos
+```
+
+Lệnh thứ hai mở trang đăng nhập của DX-OS trên trình duyệt.
+Sau khi đăng nhập, DX-OS hỏi bạn có cấp quyền cho `DX-OS agent` không; chỉ đồng ý khi chính bạn vừa chạy lệnh nối.
+Máy không mở được trình duyệt thì thêm `--no-browser`, mở đường dẫn được in ra rồi dán lại địa chỉ trình duyệt được chuyển tới.
+Agent khác cần hỗ trợ MCP qua streamable HTTP và đăng nhập OAuth bằng client khai sẵn `dxos-agent`, callback `http://localhost:18792/callback`.
+
+| Biến trong `deploy/.env` | Ý nghĩa |
+|---|---|
+| `AUTHORING_AGENT_CALLBACK_PORT` | Cổng trên máy người dùng mà trình duyệt trả về sau đăng nhập, mặc định 18792 |
+| `AUTHORING_AGENT_IDLE_DAYS` | Số ngày không dùng thì phiên của Agent hết hạn, mặc định 7; tối đa theo offline session của realm (mặc định 30 ngày) |
+| `AUTHORING_CLIENT_ID` | Tên client Keycloak của dịch vụ soạn, mặc định `dxos-authoring` |
+
+Đổi biến thì chạy lại `docker compose up -d`; `authoring-sso` cập nhật hai client lúc khởi động và không đổi client, người dùng hay vai khác.
+Nếu mật khẩu quản trị Keycloak trong `deploy/.env` không còn đúng, `authoring-sso` chỉ ghi cảnh báo; xem `docker compose logs authoring-sso`.
+Token của Agent chỉ gọi được dịch vụ soạn, không gọi thẳng lõi.
+Ranh giới này không giữ được nếu người dùng đưa cho Agent mật khẩu quản trị hoặc terminal của máy chủ.
+
 ### Kiểm tệp mô hình và rào chắn của lõi
 
 `dxos lint <tệp>...` chạy được khi chưa có `deploy/.env`; hợp đồng đầu vào, đầu ra và mã thoát ở [`docs/MODEL.md`](MODEL.md#kiểm-tệp-trước-khi-áp-dụng).

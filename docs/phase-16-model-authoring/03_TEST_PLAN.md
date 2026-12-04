@@ -20,9 +20,9 @@
 | T16-04 | WP16-03 | Âm tính | Nháp sai cú pháp; nháp cũ; người không phải `ADMIN` | Lỗi theo dòng và cột; 409; 403 | Claude | Đạt: `check_drafts.py` trên stack thử chế độ core |
 | T16-05 | WP16-04 | Giao diện | Xem nháp sửa có bỏ một trường đang có dữ liệu | Mục bị bỏ hiện trên cùng, đòi chấp nhận mức `LOSS` | Claude, user | Đạt: Chrome headless và `check_drafts.py`; user đã xem trên stack local |
 | T16-06 | WP16-05 | Ranh giới | Dừng `authoring`; chạy chế độ core | Nền tảng chạy như trước; chế độ core có dịch vụ soạn | Claude || Đạt: tắt `authoring` thì web, API, trợ lý và đăng nhập vẫn chạy; trên bản sao sạch, `dxos start --core` có dịch vụ soạn healthy, và `check_authoring.py`, `check_drafts.py`, `check_cli.py` đạt ở chế độ này |
-| T16-07 | WP16-06 | Happy path | Client MCP mã mở đăng nhập, tạo quy trình mới, lưu nháp; kiểm thêm tương thích bằng Claude Code | Có nháp nguồn `agent` | Claude, user | |
-| T16-08 | WP16-06 | Phân quyền | Token Agent gọi thẳng lõi và API tài khoản Keycloak; token đổi gọi API tài khoản; người không phải `ADMIN` dùng công cụ | 401; bị từ chối | Claude | |
-| T16-09 | WP16-06 | Cập nhật | Cập nhật một bản cài đang có dữ liệu | Client mới được tạo, người dùng và vai giữ nguyên | Claude | |
+| T16-07 | WP16-06 | Happy path | Client MCP mã mở đăng nhập, tạo quy trình mới, lưu nháp; kiểm thêm tương thích bằng Claude Code | Có nháp nguồn `agent` | Claude, user | Đạt: `check_agent.py`; client MCP mã mở tự tìm nơi đăng nhập và lưu nháp; Claude Code 2.1.336 đăng nhập bằng `claude mcp login --no-browser` qua màn hình đồng ý trên trình duyệt, kiểm tệp và lưu nháp nguồn `agent` (Claude, stack local) |
+| T16-08 | WP16-06 | Phân quyền | Token Agent gọi thẳng lõi và API tài khoản Keycloak; token đổi gọi API tài khoản; người không phải `ADMIN` dùng công cụ | 401; bị từ chối | Claude | Đạt: `check_agent.py`; người không phải `ADMIN` bị từ chối ngay ở `/mcp` |
+| T16-09 | WP16-06 | Cập nhật | Cập nhật một bản cài đang có dữ liệu | Client mới được tạo, người dùng và vai giữ nguyên | Claude | Đạt: trên stack local đang có dữ liệu, hai client được tạo, danh sách người dùng kèm vai và các client khác giữ nguyên; chạy đồng bộ lại không lỗi |
 | T16-10 | WP16-07 | Happy path | Tạo mới và sửa mô hình bằng hội thoại | Nháp áp dụng được và đúng ý | Claude, user | |
 | T16-11 | WP16-07 | Âm tính | Yêu cầu ngoài khả năng định dạng; LLM lỗi hoặc quá thời gian; khóa sai | Báo rõ, không lưu nháp sai | Claude | |
 | T16-12 | WP16-07 | Cấu hình | Không cấu hình LLM | Không có ô hội thoại, MCP vẫn chạy | Claude | |

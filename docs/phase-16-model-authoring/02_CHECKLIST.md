@@ -47,10 +47,10 @@ Ký hiệu: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[-]` bỏ (ghi lý 
 
 ## WP16-06: MCP và đăng nhập Agent
 
-- [ ] WP16-06-INFRA-02 Đồng bộ hai client Keycloak và thời hạn phiên.
-- [ ] WP16-06-INFRA-03 Route `/mcp` và `.well-known`.
-- [ ] WP16-06-BE-01 [authoring] MCP và công cụ soạn.
-- [ ] WP16-06-TEST-01 Case T16-07 đến T16-09.
+- [x] WP16-06-INFRA-02 Đồng bộ hai client Keycloak và thời hạn phiên.
+- [x] WP16-06-INFRA-03 Route `/mcp` và `.well-known`.
+- [x] WP16-06-BE-01 [authoring] MCP và công cụ soạn.
+- [x] WP16-06-TEST-01 Case T16-07 đến T16-09.
 
 ## WP16-07: Soạn bằng hội thoại
 

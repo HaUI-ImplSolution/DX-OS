@@ -20,6 +20,7 @@ Mức hoàn thiện của từng tính năng và bài kiểm của nó ở [`web
 |---|---|---|
 | Định dạng, biên dịch, test của backend | `cd backend && ./mvnw verify` | Workflow `Backend` |
 | Trợ lý, không cần key | `cd assistant && npm ci && npm test` (Node 24.16) | Workflow `Assistant` |
+| Dịch vụ soạn mô hình, gồm danh sách mã nhúng của gói MCP | `cd authoring && npm ci --ignore-scripts && npm test` (Node 24.16) | Workflow `Authoring`, kèm build image và chạy thử dịch vụ |
 | Điều kiện phát hành của bộ phân loại | `python3 tools/classifier/evaluate.py --task <task> --input tools/classifier/eval/acceptance/<task>.csv --check`; `python3 -m unittest discover -s tools/classifier/tests` | `Test the assistant` của `Assistant` |
 | Kiểu của web | `cd frontend && npx tsc --noEmit` | Workflow `Frontend` |
 | Phân tích tĩnh của web | `cd frontend && npm run lint` | Workflow `Frontend` |

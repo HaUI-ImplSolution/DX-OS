@@ -210,7 +210,7 @@ Flowable sets the `search_path` of the connection it uses to `engine` and does n
 
 ## 12. Deployment
 
-- Compose runs the core (`postgres`, `keycloak`, `seaweedfs`, `backend`, `apisix`) and Tier 2 (`frontend`, `portal`, `monitor`, `assistant-control`); `clamav` runs with the profile `av`, which is in the default configuration.
+- Compose runs the core (`postgres`, `keycloak`, `seaweedfs`, `backend`, `apisix`), the model authoring service `authoring` and Tier 2 (`frontend`, `portal`, `monitor`, `assistant-control`); `clamav` runs with the profile `av`, which is in the default configuration.
 - `dxos start --core` runs only the core: no Tier 2, the assistant included, and the gateway has no route for it.
   The Keycloak Admin Console is not opened to the gateway by default.
 - The gateway checks the token for every API route; the routes that do not check a token are in a public list checked by `e2e/api/check_routes.py`.
@@ -220,6 +220,8 @@ Flowable sets the `search_path` of the connection it uses to `engine` and does n
   It has its own SQLite and does not access the business database.
   It runs on an internal network with no route to the Internet.
   The Core checks the permissions together with `modelVersion` and `version` in the write transaction.
+- The [`authoring/`](../../authoring/README.md) service authors model files with an AI: it exchanges the token of an administrator and calls the authoring APIs of the core, keeps no data and cannot apply.
+  It sits on its own network, reaches the core, Keycloak and the gateway, and has a way out of the stack.
 - Operation details are in [`docs/OPERATIONS.md`](../OPERATIONS.md), logs and audit in [`docs/MONITORING.md`](./MONITORING_EN.md), webhooks and tamper-evident history in [`docs/INTEGRATIONS.md`](./INTEGRATIONS_EN.md).
 
 ## 13. Match with the requirements of the brief

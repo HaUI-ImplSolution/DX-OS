@@ -51,9 +51,10 @@ Thứ tự làm: Spec → Swagger → Code.
 | `fastify`, `@fastify/swagger`, `jose` | như `assistant/` | MIT | Đã có trong repo |
 
 - Cây chạy thật có 63 gói: 51 MIT, 5 BSD-3-Clause, 4 ISC, 3 Apache-2.0; không gói nào có script cài đặt.
-- So với bộ thư viện của trợ lý, chỉ thêm 6 gói.
+- So với bộ thư viện của trợ lý, chỉ thêm 6 tên gói.
+- Gói máy chủ MCP mang sẵn trong `dist/` mã của 8 thư viện (MIT, BSD-3-Clause, BSD-2-Clause) mà lockfile không liệt kê; chúng được kê ở `authoring/licenses/bundled.json`, đối chiếu với sourcemap ở mỗi lần test và build.
 - Gói `@modelcontextprotocol/sdk` 1.32.2 làm cây thành 143 gói nên không chọn.
-- Tệp `LICENSE` của các gói MCP ghi dự án đang chuyển từ MIT sang Apache-2.0, phần đóng góp chưa đổi vẫn là MIT, tài liệu theo CC-BY-4.0; kiểm kê ghi `MIT AND Apache-2.0`, và WP16-05 xác định tệp nào trong gói thuộc phần tài liệu.
+- Tệp `LICENSE` của các gói MCP ghi dự án đang chuyển từ MIT sang Apache-2.0, phần đóng góp chưa đổi vẫn là MIT, tài liệu theo CC-BY-4.0; kiểm kê ghi `MIT AND Apache-2.0`, và image bỏ `README.md`, tệp tài liệu duy nhất trong các gói.
 - `abstract-logging` 2.0.1 khai giấy phép nhưng không kèm tệp giấy phép; gói này đã có trong cây của trợ lý.
 - Thư viện chỉ dùng khi build và test được kiểm kê cùng cách ở WP16-05.
 
@@ -200,7 +201,8 @@ Mốc chạy trọn đầu tiên là WP16-04 cùng WP16-06: soạn bằng Claude
 **Hướng làm**
 
 - Node/TypeScript theo cách đóng gói của `assistant/`; không giữ dữ liệu, bản nháp nằm ở lõi.
-- Nhận token, kiểm chữ ký, issuer, audience `dxos-authoring` và `azp` thuộc web hoặc Agent; đổi sang token `dxos-api` bằng token exchange rồi gọi lõi.
+- Nhận token, kiểm chữ ký, issuer, audience `dxos-authoring`, `azp` thuộc web hoặc Agent (`dxos-web`, `dxos-agent`) và vai `ADMIN`; đổi sang token `dxos-api` bằng token exchange rồi gọi lõi.
+- Secret của client `dxos-authoring` do `authoring-init` sinh; client được đăng ký vào Keycloak ở WP16-06.
 - Chạy ở cả hai chế độ core và full; lỗi của dịch vụ chỉ cảnh báo, không giữ nền tảng.
 - Bộ công cụ soạn là một lớp dùng chung cho MCP và vòng hội thoại: đọc đặc tả, liệt kê và đọc mô hình, đọc mẫu, kiểm và lập kế hoạch, lưu và đọc bản nháp.
 - Đặc tả đưa cho AI lấy từ `GET /api/v1/models/schema` và `docs/MODEL.md` đóng vào image.

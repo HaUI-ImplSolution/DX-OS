@@ -11,6 +11,7 @@ local lfs = require("lfs")
 
 local public = {
     ["assistant-api"] = "feature probe and SSO callback; assistant verifies JWT on account routes",
+    ["authoring-api"] = "feature probe; model authoring verifies JWT on every other route",
     ["api-system-status"] = "status before sign-in",
     ["api-preflight"] = "CORS preflight carries no token",
     ["api-docs"] = "OpenAPI and Swagger UI",

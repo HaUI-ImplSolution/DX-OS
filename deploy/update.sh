@@ -43,10 +43,11 @@ if command -v flock >/dev/null 2>&1 && ! flock -w 300 9; then
 fi
 
 # In core mode the web app, the portal, the monitor and the assistant are not part of the stack, so they are neither pulled nor checked.
+# Model authoring runs in both modes.
 if [[ "$(env_value DXOS_MODE)" == core ]]; then
-  SERVICES=(backend keycloak)
+  SERVICES=(backend keycloak authoring)
 else
-  SERVICES=(backend monitor frontend portal assistant-control keycloak)
+  SERVICES=(backend monitor frontend portal assistant-control keycloak authoring)
 fi
 PROJECT_SERVICES="$(docker compose config --services)"
 BEHIND_GATEWAY=("${SERVICES[@]}")
@@ -65,22 +66,33 @@ echo "==> Pulling images"
 for service in "${PULLED[@]}"; do
   if [[ "$service" == assistant-control ]]; then
     docker compose pull "$service" || echo "WARNING: the assistant image was not pulled; the platform is updated without it." >&2
+  elif [[ "$service" == authoring ]]; then
+    docker compose pull "$service" || echo "WARNING: the model authoring image was not pulled; the platform is updated without it." >&2
   else
     docker compose pull "$service"
   fi
 done
 
-# The assistant is started after the platform, so a failure of the assistant never holds the update.
+# The assistant and model authoring are started after the platform, so a failure of either never holds the update.
 echo "==> Recreating the services whose image changed"
 PLATFORM=()
 ASSISTANT=()
+AUTHORING=()
 while read -r service; do
-  if [[ "$service" == assistant-* ]]; then ASSISTANT+=("$service"); else PLATFORM+=("$service"); fi
+  case "$service" in
+    assistant-*) ASSISTANT+=("$service") ;;
+    authoring | authoring-*) AUTHORING+=("$service") ;;
+    *) PLATFORM+=("$service") ;;
+  esac
 done < <(docker compose config --services)
 docker compose up -d --no-build "${PLATFORM[@]}"
 if ((${#ASSISTANT[@]} > 0)); then
   docker compose up -d --no-build "${ASSISTANT[@]}" \
     || echo "WARNING: the assistant did not start; the platform is updated and running." >&2
+fi
+if ((${#AUTHORING[@]} > 0)); then
+  docker compose up -d --no-build "${AUTHORING[@]}" \
+    || echo "WARNING: model authoring did not start; the platform is updated and running." >&2
 fi
 
 REPLACED=false

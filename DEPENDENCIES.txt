@@ -23,7 +23,8 @@ Danh sách giấy phép được OSI công nhận: https://opensource.org/licens
 | Phần                                        | Giấy phép             | Ghi chú                                      |
 +=============================================+=======================+==============================================+
 | backend, frontend, website, deploy, portal, | Apache-2.0 (LICENSE)  | SPDX header ở mọi file mã nguồn              |
-| sso, seaweedfs, e2e, examples, assistant    |                       |                                              |
+| sso, seaweedfs, e2e, examples, assistant,   |                       |                                              |
+| authoring                                   |                       |                                              |
 +---------------------------------------------+-----------------------+----------------------------------------------+
 | docs, tệp .md, ảnh, video, sơ đồ            | Apache-2.0 (LICENSE)  | Khai ở REUSE.toml vì tệp không có dòng SPDX  |
 +---------------------------------------------+-----------------------+----------------------------------------------+
@@ -32,7 +33,8 @@ Danh sách giấy phép được OSI công nhận: https://opensource.org/licens
 |                                             |                       |                                              |
 +---------------------------------------------+-----------------------+----------------------------------------------+
 | image phát hành: backend, monitor,          | Apache-2.0 (LICENSE)  | Nhãn OCI licenses; LICENSE, NOTICE và        |
-| frontend, portal, sso, assistant, clamav    |                       | giấy phép thư viện ở /licenses               |
+| frontend, portal, sso, assistant,           |                       | giấy phép thư viện ở /licenses               |
+| authoring, clamav                           |                       |                                              |
 |                                             |                       |                                              |
 +---------------------------------------------+-----------------------+----------------------------------------------+
 | khai báo trong pom.xml, package.json,       | Apache-2.0            | check_licenses.py kiểm khớp một loại         |
@@ -188,6 +190,26 @@ ngoại lệ, nếu có, ghi kèm lý do ở .github/licenses/dependency-excepti
 | Node.js 24.22.3                                              | MIT          | Chạy trợ lý và SQLite tích hợp       |
 +--------------------------------------------------------------+--------------+--------------------------------------+
 | @types/node                                                  | MIT          | Chỉ khi build và test trợ lý         |
++--------------------------------------------------------------+--------------+--------------------------------------+
+| Fastify, @fastify/swagger, jose, Node.js 24.22.3             | MIT          | API, OpenAPI, xác thực JWT và môi    |
+|                                                              |              | trường chạy của dịch vụ soạn mô hình |
++--------------------------------------------------------------+--------------+--------------------------------------+
+| @modelcontextprotocol/server, node, core                     | MIT AND      | Giao thức MCP của dịch vụ soạn mô    |
+|                                                              | Apache-2.0   | hình [14]                            |
++--------------------------------------------------------------+--------------+--------------------------------------+
+| hono, @hono/node-server, zod (qua các gói MCP)               | MIT          | HTTP và kiểm dữ liệu của SDK MCP     |
++--------------------------------------------------------------+--------------+--------------------------------------+
+| ajv, ajv-formats, content-type, fast-deep-equal,             | MIT          | Kiểm JSON Schema và header [14]      |
+| json-schema-traverse, @cfworker/json-schema (mang sẵn trong  |              |                                      |
+| @modelcontextprotocol/server)                                |              |                                      |
++--------------------------------------------------------------+--------------+--------------------------------------+
+| fast-uri 3.1.8 (mang sẵn trong @modelcontextprotocol/server) | BSD-3-Clause | Phân tích URI trong JSON Schema [14] |
++--------------------------------------------------------------+--------------+--------------------------------------+
+| json-schema-typed 8.0.2 (mang sẵn trong                      | BSD-2-Clause | Kiểu của JSON Schema [14]            |
+| @modelcontextprotocol/server)                                |              |                                      |
++--------------------------------------------------------------+--------------+--------------------------------------+
+| @modelcontextprotocol/client; TypeScript, @types/node        | Apache-2.0,  | Chỉ khi build và test dịch vụ soạn   |
+|                                                              | MIT          |                                      |
 +--------------------------------------------------------------+--------------+--------------------------------------+
 
 4. HẠ TẦNG VÀ CÔNG CỤ
@@ -383,6 +405,12 @@ ngoại lệ, nếu có, ghi kèm lý do ở .github/licenses/dependency-excepti
 
 [13] Tệp nhị phân của hai extension DuckDB liên kết sẵn thư viện khác, như OpenSSL (Apache-2.0), libcurl (curl) và AWS SDK for C++ (Apache-2.0); extension postgres dùng libpq (PostgreSQL License).
 
+[14] Tệp LICENSE của các gói MCP ghi dự án đang chuyển từ MIT sang Apache-2.0, nên kiểm kê ghi MIT AND Apache-2.0.
+    Tài liệu của dự án đó theo CC-BY-4.0; trong gói đó là tệp README.md, và image authoring được build bỏ các tệp này.
+    Gói máy chủ mang sẵn mã của một số thư viện trong tệp của nó mà lockfile không liệt kê.
+    authoring/licenses/bundled.json kê từng thư viện kèm phiên bản, authoring/scripts/bundled.mjs đối chiếu danh sách với sourcemap của gói đã cài ở mỗi lần chạy test và build image, và thêm chúng vào sbom/authoring.cdx.json.
+    Bản quyền và văn bản giấy phép của chúng ở authoring/licenses/THIRD-PARTY-ASSETS.txt, đi vào /licenses/THIRD-PARTY-LICENSES.txt của image.
+
 6. TRANG CHỦ VÀ NGUỒN
 =====================
 
@@ -436,7 +464,7 @@ Mọi giấy phép của dự án và của thành phần dùng đều thuộc d
 .github/scripts/check_licenses.py chỉ nhận một gói ngoài danh sách khi gói được nêu tên kèm lý do ở .github/licenses/dependency-exceptions.json.
 Với REUSE.toml, script chặn mọi giấy phép ngoài danh sách, trừ CC-BY-4.0 ở đúng các đường dẫn dữ liệu của bộ phân loại.
 .github/scripts/check_license_inventory.py áp cùng luật cho mọi gói ở docs/DEPENDENCY_INVENTORY.md, kể cả gói dev, gói test và plugin build.
-.github/scripts/check_license_texts.py đọc tệp giấy phép trong gói npm production của frontend, assistant và thư viện Maven compile, runtime của backend, và báo đỏ khi văn bản hạn chế việc sử dụng hoặc không phải giấy phép mở.
+.github/scripts/check_license_texts.py đọc tệp giấy phép trong gói npm production của frontend, assistant, authoring và thư viện Maven compile, runtime của backend, và báo đỏ khi văn bản hạn chế việc sử dụng hoặc không phải giấy phép mở.
 
 Dữ liệu chỉ đọc lúc dựng trang tài liệu, không có trong trang đã dựng:
   - caniuse-lite: CC-BY-4.0.
@@ -477,7 +505,7 @@ Lớp nền của image dự án phát hành lên GHCR được phân phối l�
   - backend, monitor: eclipse-temurin:21-jre-alpine, không sửa.
   - sso: eclipse-temurin:21-jre-jammy (Ubuntu), không sửa.
   - frontend, portal: nginx:1.30-alpine-slim, không sửa.
-  - assistant: node:24.22.3-alpine, đã xóa npm, corepack và yarn.
+  - assistant, authoring: node:24.22.3-alpine, đã xóa npm, corepack và yarn.
   - clamav: clamav/clamav:1.5.4, đã xóa libclamunrar.
 Gói ngoài OSI trong các lớp đó hiện ở cột Ngoài OSI của docs/IMAGE_PACKAGES.md; nơi lấy nguồn của gói hệ điều hành và thành phần GPL ở /licenses/SOURCES.txt của từng image.
 

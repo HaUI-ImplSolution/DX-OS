@@ -37,13 +37,13 @@ Ký hiệu: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[-]` bỏ (ghi lý 
 
 ## WP16-05: Khung dịch vụ soạn
 
-- [ ] WP16-05-INFRA-00 Duyệt cây thư viện (chạy và build) trước khi thêm.
-- [ ] WP16-05-BE-01 [authoring] Khung dịch vụ, kiểm token, token exchange, gọi lõi.
-- [ ] WP16-05-BE-02 [authoring] Lớp công cụ soạn.
-- [ ] WP16-05-INFRA-01 Compose, route, `dxos`, `update.sh`, `reset.sh`, `.env.example`, hai chế độ core và full.
-- [ ] WP16-05-INFRA-02 Image trên nền Node đang ghim, `ci-authoring.yml`, release image, dependabot.
-- [ ] WP16-05-INFRA-03 Kiểm kê giấy phép, `DEPENDENCIES.txt`, `NOTICE`, SBOM, giấy phép trong image; ghi đúng giấy phép các gói MCP.
-- [ ] WP16-05-TEST-01 Case T16-06.
+- [x] WP16-05-INFRA-00 Duyệt cây thư viện (chạy và build) trước khi thêm.
+- [x] WP16-05-BE-01 [authoring] Khung dịch vụ, kiểm token, token exchange, gọi lõi.
+- [x] WP16-05-BE-02 [authoring] Lớp công cụ soạn.
+- [x] WP16-05-INFRA-01 Compose, route, `dxos`, `update.sh`, `reset.sh`, `.env.example`, hai chế độ core và full.
+- [x] WP16-05-INFRA-02 Image trên nền Node đang ghim, `ci-authoring.yml`, release image, dependabot.
+- [x] WP16-05-INFRA-03 Kiểm kê giấy phép, `DEPENDENCIES.txt`, `NOTICE`, SBOM, giấy phép trong image; ghi đúng giấy phép các gói MCP.
+- [x] WP16-05-TEST-01 Case T16-06.
 
 ## WP16-06: MCP và đăng nhập Agent
 

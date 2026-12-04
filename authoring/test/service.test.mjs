@@ -1,0 +1,166 @@
+// SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
+// SPDX-License-Identifier: Apache-2.0
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer as httpServer } from 'node:http';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { generateKeyPair, exportJWK, SignJWT } from 'jose';
+import { identityVerifier } from '../dist/auth/identity.js';
+import { TokenExchange } from '../dist/auth/exchange.js';
+import { CoreClient } from '../dist/core/client.js';
+import { authoringTools, runTool } from '../dist/tools/authoring.js';
+import { createServer } from '../dist/server.js';
+
+const issuer = 'https://identity.invalid/realms/dxos';
+const guide = fileURLToPath(new URL('../../docs/MODEL.md', import.meta.url));
+
+async function listen(t, handler) {
+  const server = httpServer(async (request, response) => {
+    const chunks = [];
+    for await (const chunk of request) chunks.push(chunk);
+    const [status, body] = handler(request, Buffer.concat(chunks).toString('utf8'));
+    const answer = await body;
+    response.writeHead(status, { 'Content-Type': 'application/json' });
+    response.end(JSON.stringify(answer));
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise(resolve => { server.closeAllConnections(); server.close(resolve); }));
+  return new URL(`http://127.0.0.1:${server.address().port}`);
+}
+
+// An identity service and a core that only record what reaches them.
+async function stack(t, { exchanged = {}, refuse, core } = {}) {
+  const { privateKey, publicKey } = await generateKeyPair('RS256');
+  const jwk = { ...await exportJWK(publicKey), kid: 'key', alg: 'RS256' };
+  const sign = ({ subject = 'person', audience = 'dxos-authoring', client = 'dxos-agent', roles = ['ADMIN'],
+    from = issuer, expiry = '2m' } = {}) => new SignJWT({ azp: client, realm_access: { roles } })
+    .setProtectedHeader({ alg: 'RS256', kid: 'key' }).setSubject(subject).setIssuer(from).setAudience(audience)
+    .setIssuedAt().setExpirationTime(expiry).sign(privateKey);
+  const exchanges = [], calls = [];
+  const identity = await listen(t, (request, body) => {
+    if (request.method === 'GET') return [200, { keys: [jwk] }];
+    exchanges.push({ host: request.headers.host, form: Object.fromEntries(new URLSearchParams(body)) });
+    if (refuse) return refuse;
+    return [200, sign({ audience: 'dxos-api', client: 'dxos-authoring', ...exchanged })
+      .then(access_token => ({ access_token }))];
+  });
+  const coreUrl = await listen(t, (request, body) => {
+    calls.push({ method: request.method, url: request.url, headers: request.headers, body });
+    return core?.(request, body) ?? [200, { success: true, data: [] }];
+  });
+  const directory = mkdtempSync(join(tmpdir(), 'authoring-'));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const secretFile = join(directory, 'client.secret');
+  writeFileSync(secretFile, 'synthetic-secret\n');
+  const jwksUrl = new URL('/certs', identity);
+  const verify = identityVerifier({ issuer, jwksUrl, audience: 'dxos-authoring', consoleClient: 'dxos-web',
+    agentClient: 'dxos-agent' });
+  const exchange = new TokenExchange({ issuer, jwksUrl, clientId: 'dxos-authoring', coreAudience: 'dxos-api',
+    tokenUrl: new URL('/token', identity), secretFile });
+  const client = new CoreClient(coreUrl, exchange);
+  const app = await createServer({ verify, exchange, core: client });
+  t.after(() => app.close());
+  const as = async options => client.as(await verify(`Bearer ${await sign(options)}`));
+  const me = async options => app.inject({ url: '/authoring-api/v1/me',
+    headers: { authorization: `Bearer ${await sign(options)}` } });
+  return { app, sign, verify, exchanges, calls, secretFile, as, me };
+}
+
+test('only an administrator through the web app or the agent client gets in', async t => {
+  const { me, app, exchanges } = await stack(t);
+  for (const [options, status] of [[{ audience: 'dxos-api' }, 401], [{ from: 'https://other.invalid' }, 401],
+    [{ expiry: 0 }, 401], [{ client: 'dxos-cli' }, 403], [{ roles: ['STAFF'] }, 403]])
+    assert.equal((await me(options)).statusCode, status, JSON.stringify(options));
+  assert.equal((await app.inject({ url: '/authoring-api/v1/me' })).statusCode, 401);
+  assert.equal(exchanges.length, 0);
+});
+
+test('every call to the core goes with a token exchanged for it, and never with the token of the caller', async t => {
+  const { me, exchanges, calls } = await stack(t);
+  for (const client of ['dxos-agent', 'dxos-web']) assert.equal((await me({ client })).statusCode, 200);
+  assert.equal(exchanges.length, 2);
+  const [first] = exchanges;
+  assert.equal(first.host, 'identity.invalid');
+  assert.equal(first.form.grant_type, 'urn:ietf:params:oauth:grant-type:token-exchange');
+  assert.equal(first.form.audience, undefined);
+  assert.equal(first.form.client_secret, 'synthetic-secret');
+  assert.notEqual(calls[0].headers.authorization, `Bearer ${first.form.subject_token}`);
+});
+
+test('a token the core would not limit to authoring is not used', async t => {
+  for (const exchanged of [{ client: 'dxos-agent' }, { subject: 'someone-else' }, { audience: 'dxos-authoring' }]) {
+    const { me, calls } = await stack(t, { exchanged });
+    assert.equal((await me()).statusCode, 502, JSON.stringify(exchanged));
+    assert.equal(calls.length, 0);
+  }
+});
+
+test('without a usable client secret the service stays up and calls nothing', async t => {
+  const refused = await stack(t, { refuse: [401, { error: 'unauthorized_client' }] });
+  assert.equal((await refused.me()).json().errorCode, 'ERR_NOT_CONFIGURED');
+  const missing = await stack(t);
+  rmSync(missing.secretFile);
+  assert.equal((await missing.me()).statusCode, 503);
+  assert.deepEqual((await missing.app.inject({ url: '/authoring-api/v1/features' })).json(), { enabled: true, ready: false });
+  assert.equal((await missing.app.inject({ url: '/health' })).statusCode, 200);
+  assert.equal(missing.calls.length + refused.calls.length, 0);
+});
+
+test('a session the identity service has ended is refused', async t => {
+  const { me, calls } = await stack(t, { refuse: [400, { error: 'invalid_request' }] });
+  assert.equal((await me()).statusCode, 401);
+  assert.equal(calls.length, 0);
+});
+
+test('a saved draft is marked by who saved it, and the arguments cannot say otherwise', async t => {
+  const { as, calls } = await stack(t, { core: () => [200, { success: true, data: { id: 7 } }] });
+  const tools = authoringTools(guide);
+  const saved = await runTool(tools, 'save_draft', await as({ client: 'dxos-agent' }), { content: 'name: x' });
+  assert.deepEqual(saved, { id: 7, reviewPath: '/console?draft=7' });
+  await runTool(tools, 'save_draft', await as({ client: 'dxos-web' }), { content: 'name: x' });
+  assert.deepEqual(calls.map(call => JSON.parse(call.body).source), ['agent', 'console']);
+  const core = await as();
+  for (const [tool, args] of [['save_draft', { content: 'name: x', source: 'console' }],
+    ['read_model', { model: '../users' }], ['read_draft', { id: '1/apply' }], ['read_draft', {}],
+    ['update_draft', { id: 1, content: 'name: x' }], ['list_drafts', { status: 'any' }]])
+    await assert.rejects(runTool(tools, tool, core, args), { errorCode: 'ERR_ARGUMENTS' }, tool);
+  await assert.rejects(runTool(tools, 'apply_draft', core, { id: 1 }), { errorCode: 'ERR_UNKNOWN_TOOL' });
+  assert.equal(calls.length, 2);
+});
+
+test('the problems of a file come back as the core words them, and another refusal keeps its status', async t => {
+  const problems = ['line 3, column 1: unknown key'];
+  const { as, calls } = await stack(t, { core: request => request.url.endsWith('/models/plan')
+    ? [400, { success: false, errorCode: 'ERR_MODEL_INVALID', message: 'The model file has problems', data: problems }]
+    : [409, { success: false, errorCode: 'ERR_CONFLICT', message: 'Changed', data: { reason: 'DRAFT_CHANGED' } }] });
+  const tools = authoringTools(guide);
+  const core = await as();
+  assert.deepEqual(await runTool(tools, 'check_model', core, { content: 'name: x' }), { valid: false, problems });
+  assert.equal(calls[0].headers['content-type'], 'application/yaml');
+  await assert.rejects(runTool(tools, 'update_draft', core, { id: 4, revision: 1, content: 'name: x' }),
+    { status: 409, data: { reason: 'DRAFT_CHANGED' } });
+  assert.equal(calls[1].url, '/api/v1/model-drafts/4');
+});
+
+test('the tools reach only what the core opens to the authoring client', async t => {
+  const { as, calls } = await stack(t, { core: request => [200, { success: true,
+    data: request.url.endsWith('/versions') ? [{ model: 'x', version: 2 }]
+      : request.url.endsWith('/templates') ? [{ id: 'leave', content: 'file' }] : { id: 1 } }] });
+  const tools = authoringTools(guide);
+  const core = await as();
+  const args = { read_model: { model: 'x' }, read_template: { id: 'leave' }, read_draft: { id: 1 },
+    check_model: { content: 'x' }, show_process: { content: 'x' }, save_draft: { content: 'x' },
+    update_draft: { id: 1, revision: 1, content: 'x' } };
+  for (const tool of tools) await runTool(tools, tool.name, core, args[tool.name] ?? {});
+  const allowed = [/^GET \/api\/v1\/models$/, /^GET \/api\/v1\/models\/(schema|families|templates)$/,
+    /^GET \/api\/v1\/models\/x\/versions(\/2)?$/, /^POST \/api\/v1\/models\/(plan|diagram)$/,
+    /^(GET|POST) \/api\/v1\/model-drafts(\?)?$/, /^(GET|PUT) \/api\/v1\/model-drafts\/1$/];
+  for (const call of calls) {
+    const line = `${call.method} ${call.url}`;
+    assert.ok(allowed.some(pattern => pattern.test(line)), line);
+  }
+  assert.deepEqual(await runTool(tools, 'list_templates', core, {}), [{ id: 'leave' }]);
+});

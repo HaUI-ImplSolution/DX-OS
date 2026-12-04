@@ -7,7 +7,8 @@
 #                              start the stack, wait until it is ready, create the first ADMIN account;
 #                              with a model file, the backend applies it on start when it is new;
 #                              --core runs only tier 1 (API, Keycloak, core service, PostgreSQL, file store),
-#                              --full also runs the web app, the portal, the monitor and the assistant; the mode is kept
+#                              --full also runs the web app, the portal, the monitor and the assistant; the mode is kept;
+#                              model authoring runs in both modes
 #   dxos stop                  stop the stack, keeping the data
 #   dxos status                state of every service and the addresses to open
 #   dxos logs [service]        follow the logs
@@ -154,16 +155,25 @@ recreate_backend() {
   compose restart apisix
 }
 
-# Starts the platform first and the assistant after it, so a failure of the assistant is a warning and never holds the platform.
+# Starts the platform first, then the assistant and model authoring, so a failure of either is a warning and never holds
+# the platform.
 up_stack() {
-  local platform=() assistant=() service
+  local platform=() assistant=() authoring=() service
   while read -r service; do
-    if [[ "$service" == assistant-* ]]; then assistant+=("$service"); else platform+=("$service"); fi
+    case "$service" in
+      assistant-*) assistant+=("$service") ;;
+      authoring | authoring-*) authoring+=("$service") ;;
+      *) platform+=("$service") ;;
+    esac
   done < <(compose config --services)
   compose up -d --no-build --pull missing "${platform[@]}" || return
   if ((${#assistant[@]} > 0)); then
     compose up -d --no-build --pull missing "${assistant[@]}" \
       || echo "WARNING: the assistant did not start; the platform is not affected (see: docker compose logs assistant-init assistant-sso assistant-control)." >&2
+  fi
+  if ((${#authoring[@]} > 0)); then
+    compose up -d --no-build --pull missing "${authoring[@]}" \
+      || echo "WARNING: model authoring did not start; the platform is not affected (see: docker compose logs authoring-init authoring)." >&2
   fi
 }
 
@@ -239,8 +249,8 @@ pending_services() {
     [[ -n "$id" ]] || continue
     read -r service name status health exit_code <<<"$(docker inspect -f \
       '{{index .Config.Labels "com.docker.compose.service"}} {{.Name}} {{.State.Status}} {{if .State.Health}}{{.State.Health.Status}}{{else}}-{{end}} {{.State.ExitCode}}' "$id")"
-    # The assistant never holds the start of the platform.
-    [[ "$service" == assistant-* ]] && continue
+    # The assistant and model authoring never hold the start of the platform.
+    [[ "$service" == assistant-* || "$service" == authoring* ]] && continue
     case "$status:$health:$exit_code" in
       running:healthy:*|running:-:*|exited:*:0) ;;
       *) pending+=("${name#/}($status/$health)") ;;

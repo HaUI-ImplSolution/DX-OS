@@ -1,0 +1,50 @@
+# Kế hoạch kiểm thử: Phase 16
+
+## 1. Chiến lược
+
+- Mỗi WP: `./mvnw verify`, `tsc`, test của phần đụng tới, đọc diff, rồi chạy các case của WP trên stack local.
+- Viết test cho phần mới; chặn quyền, đổi token, bản nháp cũ và công cụ MCP có test tự động.
+- Kiểm quyền và MCP qua cổng API bằng một script riêng trong `e2e/api/`.
+- Kiểm tự động chỉ dùng công cụ mã mở; LLM trong test tự động là máy chủ giả.
+- Bộ kiểm đầy đủ `e2e` để CI của pull request từ nhánh phase chạy.
+- Case đổi cấu hình Keycloak chạy trên stack thử riêng, không trên dữ liệu của stack chính.
+- Dữ liệu và tài khoản test: một `ADMIN`, một người không phải `ADMIN`, mô hình `onestop`.
+
+## 2. Test case
+
+| ID | WP | Loại | Mô tả và bước | Kết quả mong đợi | Người chạy | Kết quả |
+|---|---|---|---|---|---|---|
+| T16-01 | WP16-02 | Phân quyền | Token đổi của `ADMIN` gọi `apply`, `rollback`, `resume`, `abandon`, API dữ liệu, API người dùng | 403, có dòng nhật ký | Claude | |
+| T16-02 | WP16-02 | Hồi quy | Token web và CLI của `ADMIN` gọi các API trên | Như trước | Claude | |
+| T16-03 | WP16-03 | Happy path | Tạo nháp, xem, áp dụng bằng API và bằng CLI | Mô hình chạy, nháp chuyển sang đã áp dụng | Claude | |
+| T16-04 | WP16-03 | Âm tính | Nháp sai cú pháp; nháp cũ; người không phải `ADMIN` | Lỗi theo dòng và cột; 409; 403 | Claude | |
+| T16-05 | WP16-04 | Giao diện | Xem nháp sửa có bỏ một trường đang có dữ liệu | Mục bị bỏ hiện trên cùng, đòi chấp nhận mức `LOSS` | Claude, user | |
+| T16-06 | WP16-05 | Ranh giới | Dừng `authoring`; chạy chế độ core | Nền tảng chạy như trước; core có MCP | Claude | |
+| T16-07 | WP16-06 | Happy path | Client MCP mã mở đăng nhập, tạo quy trình mới, lưu nháp; kiểm thêm tương thích bằng Claude Code | Có nháp nguồn `agent` | Claude, user | |
+| T16-08 | WP16-06 | Phân quyền | Token Agent gọi thẳng lõi và API tài khoản Keycloak; token đổi gọi API tài khoản; người không phải `ADMIN` dùng công cụ | 401; bị từ chối | Claude | |
+| T16-09 | WP16-06 | Cập nhật | Cập nhật một bản cài đang có dữ liệu | Client mới được tạo, người dùng và vai giữ nguyên | Claude | |
+| T16-10 | WP16-07 | Happy path | Tạo mới và sửa mô hình bằng hội thoại | Nháp áp dụng được và đúng ý | Claude, user | |
+| T16-11 | WP16-07 | Âm tính | Yêu cầu ngoài khả năng định dạng; LLM lỗi hoặc quá thời gian; khóa sai | Báo rõ, không lưu nháp sai | Claude | |
+| T16-12 | WP16-07 | Cấu hình | Không cấu hình LLM | Không có ô hội thoại, MCP vẫn chạy | Claude | |
+| T16-13 | WP16-08 | Happy path | Nháp cố ý bỏ một bước mà lời yêu cầu không nhắc; sửa nháp sau review | Có cảnh báo; kết quả hiện là đã cũ | Claude | |
+| T16-14 | WP16-09 | Phân quyền | Tự thu hồi, rồi quản trị viên thu hồi của người khác; cho Agent gọi tiếp ngay | Lần gọi bị từ chối, phải đăng nhập lại | Claude, user | |
+| T16-15 | WP16-05 | Giấy phép | Chạy các script giấy phép, `reuse lint`, soát giấy phép trong image | Đạt, không có ngoại lệ mới | Claude | |
+| T16-16 | WP16-07 | Nguồn mở | Chạy kịch bản hội thoại với máy chủ suy luận mã mở và mô hình mở | Ra bản nháp áp dụng được, ghi tỷ lệ đạt của bộ đề mẫu | Claude, user | |
+
+## 3. Hồi quy (không được hỏng)
+
+- [ ] Đăng nhập SSO của web, CLI, màn giám sát và trợ lý.
+- [ ] Trình soạn, kế hoạch, áp dụng và quay về trên Console.
+- [ ] `dxos plan`, `dxos apply`, đồng bộ GitOps.
+- [ ] Cổng API: route đang có và trang web không đổi sau khi thêm route `.well-known`.
+- [ ] Dựng từ clone sạch lên đủ dịch vụ healthy.
+- [ ] `python3 e2e/api/check_conformance.py onestop` đạt.
+
+## 4. Tiêu chí đạt của phase
+
+- Tất cả case đạt, không còn lỗi nghiêm trọng mở.
+- Lỗi còn lại có issue và được chấp nhận ở [`04_TRADEOFFS_RISKS.md`](./04_TRADEOFFS_RISKS.md).
+
+## 5. Bằng chứng và báo lỗi
+
+- Bằng chứng ghi vào cột "Kết quả" và mô tả pull request.

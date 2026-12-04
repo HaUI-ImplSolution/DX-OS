@@ -81,8 +81,9 @@ def main():
     refused = [kc.api(user, method, path, payload)[0] for method, path, payload in (
         ("GET", "/model-drafts", None), ("POST", "/model-drafts", {"content": first}),
         ("GET", f"/model-drafts/{draft['id']}", None), ("DELETE", f"/model-drafts/{draft['id']}", None),
+        ("GET", f"/model-drafts/{draft['id']}/review", None),
         ("POST", f"/model-drafts/{draft['id']}/apply?revision=1", None))]
-    rt.check("T16-04 a user without ADMIN is refused every draft call", refused == [403] * 5, str(refused))
+    rt.check("T16-04 a user without ADMIN is refused every draft call", refused == [403] * 6, str(refused))
 
     status, body = apply(draft["id"], 1)
     done = read(draft["id"])
@@ -108,6 +109,14 @@ def main():
              status == 200 and body["data"]["revision"] == 2 and not body["data"]["stale"], f"{status} {body}")
     rt.check("T16-04 the revision read before the change is not applied",
              reason(apply(older["id"], 1)) == (409, "DRAFT_CHANGED"))
+    status, body = kc.api(admin, "GET", f"/model-drafts/{older['id']}/review")
+    seen = body["data"] if status == 200 else {}
+    rt.check("T16-05 the review lists the dropped field, the plan, the facts and the running version with its facts",
+             status == 200 and [(r["kind"], r["name"], r["losesData"]) for r in seen["removed"]] == [("FIELD", "place", True)]
+             and seen["plan"]["level"] == "LOSS" and seen["previous"]["version"] == 2
+             and [f["name"] for f in seen["previous"]["facts"]["entities"][0]["fields"]] == ["title", "place"]
+             and [f["name"] for f in seen["facts"]["entities"][0]["fields"]] == ["title", "note"], f"{status} {body}")
+
     status, body = apply(older["id"], 2)
     rt.check("T16-04 a change that loses data is not applied without accept=LOSS, and the draft stays open",
              status == 409 and read(older["id"])["status"] == "open", f"{status} {body}")

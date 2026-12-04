@@ -18,7 +18,7 @@
 | T16-02 | WP16-02 | Hồi quy | Token web và CLI của `ADMIN` gọi các API trên | Như trước | Claude | Đạt: `check_authoring.py` trên stack thử, chế độ đầy đủ và core |
 | T16-03 | WP16-03 | Happy path | Tạo nháp, xem, áp dụng bằng API và bằng CLI | Mô hình chạy, nháp chuyển sang đã áp dụng | Claude | Đạt: `check_drafts.py` trên stack thử chế độ core |
 | T16-04 | WP16-03 | Âm tính | Nháp sai cú pháp; nháp cũ; người không phải `ADMIN` | Lỗi theo dòng và cột; 409; 403 | Claude | Đạt: `check_drafts.py` trên stack thử chế độ core |
-| T16-05 | WP16-04 | Giao diện | Xem nháp sửa có bỏ một trường đang có dữ liệu | Mục bị bỏ hiện trên cùng, đòi chấp nhận mức `LOSS` | Claude, user | |
+| T16-05 | WP16-04 | Giao diện | Xem nháp sửa có bỏ một trường đang có dữ liệu | Mục bị bỏ hiện trên cùng, đòi chấp nhận mức `LOSS` | Claude, user | Claude đạt: Chrome headless trên stack thử chế độ đầy đủ, `check_drafts.py`; user chưa xem |
 | T16-06 | WP16-05 | Ranh giới | Dừng `authoring`; chạy chế độ core | Nền tảng chạy như trước; core có MCP | Claude | |
 | T16-07 | WP16-06 | Happy path | Client MCP mã mở đăng nhập, tạo quy trình mới, lưu nháp; kiểm thêm tương thích bằng Claude Code | Có nháp nguồn `agent` | Claude, user | |
 | T16-08 | WP16-06 | Phân quyền | Token Agent gọi thẳng lõi và API tài khoản Keycloak; token đổi gọi API tài khoản; người không phải `ADMIN` dùng công cụ | 401; bị từ chối | Claude | |

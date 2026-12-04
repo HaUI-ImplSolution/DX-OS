@@ -32,10 +32,13 @@ import org.springframework.web.bind.annotation.RestController;
 public class ModelDraftController {
 
   private final ModelDraftService service;
+  private final ModelReviewService reviews;
   private final UserContext user;
 
-  public ModelDraftController(ModelDraftService service, UserContext user) {
+  public ModelDraftController(
+      ModelDraftService service, ModelReviewService reviews, UserContext user) {
     this.service = service;
+    this.reviews = reviews;
     this.user = user;
   }
 
@@ -58,6 +61,22 @@ public class ModelDraftController {
   @Operation(summary = "A draft with its content", description = "404 when there is no such draft.")
   public ApiResponse<Draft> get(@PathVariable long id) {
     return ApiResponse.success(service.get(id));
+  }
+
+  @GetMapping("/{id}/review")
+  @Operation(
+      summary = "What a person looks at before applying a draft",
+      description =
+          "content is the file with its template merged in; facts are the roles, units, entities,"
+              + " fields and access it declares, and processes the steps, who takes them and the"
+              + " deadlines. previous is the version compared with, in the same form: the one that"
+              + " runs now for an open draft, the one the draft was written on for a closed draft,"
+              + " null when there is none; removed is what it declares and the draft no longer"
+              + " does. plan is what applying an open draft would do; it is null and problems says"
+              + " why when no plan can be made. facts is null for a file that is no longer accepted."
+              + " Nothing of the model changes. 404 when there is no such draft.")
+  public ApiResponse<ModelReviewService.Review> review(@PathVariable long id) {
+    return ApiResponse.success(reviews.review(id));
   }
 
   @PostMapping

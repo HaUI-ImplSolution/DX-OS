@@ -29,11 +29,11 @@ Ký hiệu: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[-]` bỏ (ghi lý 
 
 ## WP16-04: Màn xem lại
 
-- [ ] WP16-04-BE-01 [dx-engine] API xem lại: kế hoạch, sơ đồ, dữ kiện tóm tắt, bản đang chạy.
-- [ ] WP16-04-FE-01 Danh sách bản nháp.
-- [ ] WP16-04-FE-02 Màn xem lại: tóm tắt, phần thay đổi, sơ đồ, ma trận quyền, kế hoạch.
-- [ ] WP16-04-FE-03 Áp dụng, bỏ, mở trong trình soạn; chữ tiếng Việt và tiếng Anh.
-- [ ] WP16-04-TEST-01 Case T16-05.
+- [x] WP16-04-BE-01 [dx-engine] API xem lại: kế hoạch, sơ đồ, dữ kiện tóm tắt, bản đang chạy.
+- [x] WP16-04-FE-01 Danh sách bản nháp.
+- [x] WP16-04-FE-02 Màn xem lại: tóm tắt thay đổi, vai và quyền, tệp mô hình, kế hoạch.
+- [x] WP16-04-FE-03 Áp dụng, bỏ, mở trong trình soạn; chữ tiếng Việt và tiếng Anh.
+- [x] WP16-04-TEST-01 Case T16-05.
 
 ## WP16-05: Khung dịch vụ soạn
 

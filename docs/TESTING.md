@@ -128,7 +128,7 @@ Chạy trên stack mới dựng, cơ sở dữ liệu rỗng, vì script áp d�
 Mỗi script phụ thuộc các script đứng trước trong cùng nhóm, nên chạy đúng thứ tự:
 
 ```bash
-for c in api recovery case change process booking demo guards users docs conformance cli browser; do
+for c in api recovery case change process booking demo guards users authoring docs conformance cli browser; do
   python3 e2e/api/check_$c.py
 done
 ```
@@ -153,6 +153,7 @@ python3 e2e/api/check_bootstrap.py
 | `check_demo.py` | Tám tiêu chí của kịch bản trình diễn |
 | `check_guards.py` | Người giữ vai, vai của nền tảng, xóa thực thể còn hồ sơ đang chạy, lần áp dụng dừng giữa chừng (tiếp tục và hủy bỏ) |
 | `check_users.py` | Quản trị người dùng: gán và gỡ vai và đơn vị, tạo, khóa, đặt lại mật khẩu, audit; quản trị viên dự án chỉ thấy và gán vai trong dự án của mình, 403 ngoài phạm vi, người ở hai dự án, mô hình chưa có dự án |
+| `check_authoring.py` | Token của dịch vụ soạn mô hình (đổi từ token của `ADMIN`): chỉ đọc và kiểm được tệp mô hình, mọi đường khác của Core 403 và vào audit, trợ lý cũng từ chối; token web và dòng lệnh không đổi |
 | `check_docs.py` | Mọi endpoint các tài liệu nêu có trong OpenAPI của backend đang chạy, đúng phương thức |
 | `check_conformance.py` | Rào chắn của lõi giữ với mọi mô hình đã áp dụng (hoặc các mô hình nêu tên): không ghi được `status`, không token thì 401, không đọc được dữ liệu mô hình khác |
 | `check_cli.py` | Lệnh `dxos`: `lint`, `conformance`, `plan`, `apply --accept`, `model upgrade`, `archive` (kể cả `--store`, `check`, `query`, `list`, `auto`), `project` và `--project` của `client add`, lịch sử ghi tài khoản của lệnh, bộ mô phỏng IT/OT gửi lại không thêm hồ sơ; cần Docker và tự áp dụng một mô hình riêng |

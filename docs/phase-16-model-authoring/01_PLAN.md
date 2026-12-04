@@ -12,7 +12,7 @@ Thứ tự làm: Spec → Swagger → Code.
 - Mỗi WP có một issue, WP16-01 đến WP16-10 lần lượt là #471 đến #480; nhánh con đặt `<type>/<issue#>-<slug>`, commit nhắc `#N`.
 - Pull request con ghi `Refs #N`; merge xong thì đóng issue bằng tay kèm bình luận kết quả, vì GitHub chỉ tự đóng khi merge vào `main`.
 - Commit và push chỉ khi user ra lệnh cho lần đó.
-- Pull request vào nhánh phase không có CI, nên trước mỗi lần xin merge chạy tại máy: `./mvnw verify`, `tsc` và test của phần đụng tới, các script `.github/scripts/check_*.py` liên quan.
+- Pull request vào nhánh phase không có CI, nên trước mỗi lần xin merge chạy tại máy: format, compile, `tsc`, test của phần đụng tới, các script `.github/scripts/check_*.py` liên quan; chạy trọn bộ để CI lo.
 - Sau khi WP16-01 merge, mở một pull request nháp từ nhánh phase vào `Khuong/main`: mỗi lần một nhánh con merge vào, CI chạy trên cả phase mà không phải sửa workflow.
 - Pull request đó chỉ chuyển sang sẵn sàng merge khi đóng phase.
 
@@ -114,13 +114,14 @@ Mốc chạy trọn đầu tiên là WP16-04 cùng WP16-06: soạn bằng Claude
 **Hướng làm**
 
 - `dx-core` thêm một hợp đồng giới hạn theo client: mã client và danh sách cặp phương thức, đường dẫn được phép; mặc định từ chối. `ClientRestrictionPolicy` giữ nguyên vì nó bỏ qua tài khoản staff.
-- `dx-engine` khai danh sách cho client soạn: `GET /api/v1/models`, `/models/schema`, `/models/families`, `/models/templates`, `/models/{model}/versions`; `POST /api/v1/models/plan`, `/merge`, `/diagram`; các API bản nháp trừ áp dụng.
+- `dx-engine` khai danh sách cho client soạn: `GET /api/v1/models`, `/models/schema`, `/models/families`, `/models/templates`, `/models/{model}/versions`, `/models/{model}/versions/{version}`; `POST /api/v1/models/plan`, `/merge`, `/diagram`; các API bản nháp trừ áp dụng.
 - Vai `ADMIN` vẫn được kiểm như trước, sau lớp giới hạn.
 
 **Phạm vi ảnh hưởng**
 
 - Module: `dx-core`, `dx-engine`.
-- Biến môi trường: mã client soạn, mặc định `dxos-authoring`.
+- Trợ lý cũng nhận token có audience `dxos-api`, nên từ chối mọi token có `azp` là client soạn.
+- Biến môi trường: `AUTHORING_CLIENT_ID` (cấu hình `security.authoring.client-id`), mặc định `dxos-authoring`.
 - Tương thích ngược: không đổi hành vi của client đang có.
 
 **Kết quả đầu ra**

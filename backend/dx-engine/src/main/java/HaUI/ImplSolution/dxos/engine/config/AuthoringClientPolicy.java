@@ -1,0 +1,46 @@
+// SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
+// SPDX-License-Identifier: Apache-2.0
+package HaUI.ImplSolution.dxos.engine.config;
+
+import HaUI.ImplSolution.dxos.core.api.security.AllowedRequest;
+import HaUI.ImplSolution.dxos.core.api.security.ClientAllowListPolicy;
+import java.util.List;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+
+// What the model authoring service may call for the signed-in person: reading and checking model
+// files. Applying a model, records and accounts are not on the list.
+@Component
+public class AuthoringClientPolicy implements ClientAllowListPolicy {
+
+  private static final List<AllowedRequest> ALLOWED =
+      List.of(
+          AllowedRequest.get("/api/v1/models"),
+          AllowedRequest.get("/api/v1/models/schema"),
+          AllowedRequest.get("/api/v1/models/families"),
+          AllowedRequest.get("/api/v1/models/templates"),
+          AllowedRequest.get("/api/v1/models/{model}/versions"),
+          AllowedRequest.get("/api/v1/models/{model}/versions/{version}"),
+          AllowedRequest.post("/api/v1/models/plan"),
+          AllowedRequest.post("/api/v1/models/merge"),
+          AllowedRequest.post("/api/v1/models/diagram"));
+
+  private final String clientId;
+
+  public AuthoringClientPolicy(@Value("${security.authoring.client-id}") String clientId) {
+    if (clientId.isBlank()) {
+      throw new IllegalStateException("security.authoring.client-id must name a client");
+    }
+    this.clientId = clientId;
+  }
+
+  @Override
+  public String clientId() {
+    return clientId;
+  }
+
+  @Override
+  public List<AllowedRequest> allowedRequests() {
+    return ALLOWED;
+  }
+}

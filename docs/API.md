@@ -2,6 +2,7 @@
 
 Bảng dưới liệt kê các đường dẫn chính dưới `/api/v1` và `/assistant-api/v1`; đặc tả đầy đủ ở OpenAPI (`/v3/api-docs`) của backend đang chạy; backend không kèm giao diện thử gọi, đưa đặc tả vào công cụ của bạn (Postman, Insomnia hay trình sinh mã).
 Mọi phản hồi bọc trong `ApiResponse`, và lỗi có `errorCode` ổn định.
+Token cấp cho client của dịch vụ soạn mô hình (`dxos-authoring`) chỉ gọi được `GET /api/v1/models`, `/models/schema`, `/families`, `/templates`, `/{model}/versions`, `/{model}/versions/{version}` và `POST /api/v1/models/plan`, `/merge`, `/diagram`, vẫn theo vai của người dùng; mọi đường khác của Core và mọi đường cần token của trợ lý trả 403.
 Script `e2e/api/check_docs.py` kiểm các đường dẫn của Core trong bảng có trong OpenAPI.
 
 | Đường dẫn | Việc |

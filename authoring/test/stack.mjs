@@ -59,7 +59,7 @@ export async function stack(t, { exchanged = {}, refuse, core, chat } = {}) {
     tokenUrl: new URL('/token', identity), secretFile });
   const client = new CoreClient(coreUrl, exchange);
   const app = await createServer({ verify, exchange, core: client, issuer, guideFile: guide, chat,
-    publicUrl: new URL('https://dxos.invalid') });
+    publicUrl: new URL('https://dxos.invalid'), agent: { clientId: 'dxos-agent', callbackPort: 18792 } });
   t.after(() => app.close());
   const as = async options => client.as(await verify(`Bearer ${await sign(options)}`));
   const me = async options => app.inject({ url: '/authoring-api/v1/me',

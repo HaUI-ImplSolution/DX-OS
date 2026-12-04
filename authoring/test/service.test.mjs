@@ -43,7 +43,8 @@ test('without a usable client secret the service stays up and calls nothing', as
   const missing = await stack(t);
   rmSync(missing.secretFile);
   assert.equal((await missing.me()).statusCode, 503);
-  assert.deepEqual((await missing.app.inject({ url: '/authoring-api/v1/features' })).json(), { enabled: true, ready: false });
+  assert.deepEqual((await missing.app.inject({ url: '/authoring-api/v1/features' })).json(), { enabled: true, ready: false,
+    agent: { url: 'https://dxos.invalid/mcp', clientId: 'dxos-agent', callbackPort: 18792 } });
   assert.equal((await missing.app.inject({ url: '/health' })).statusCode, 200);
   assert.equal(missing.calls.length + refused.calls.length, 0);
 });
@@ -148,6 +149,15 @@ test('without a valid token the MCP server names where to sign in, and refuses o
   assert.equal(found.resource, 'https://dxos.invalid/mcp');
   assert.deepEqual(found.authorization_servers, [issuer]);
   assert.deepEqual(found.scopes_supported, ['openid', 'offline_access']);
+});
+
+test('an agent whose session was ended is refused at once, even for what needs no core', async t => {
+  const { app, sign, calls } = await stack(t, { refuse: [400, { error: 'invalid_request' }] });
+  const response = await app.inject({ method: 'POST', url: '/mcp', headers: { authorization: `Bearer ${await sign()}` },
+    payload: { jsonrpc: '2.0', id: 1, method: 'tools/list' } });
+  assert.equal(response.statusCode, 401);
+  assert.ok(response.headers['www-authenticate'].includes('error="invalid_token", resource_metadata='));
+  assert.equal(calls.length, 0);
 });
 
 test('the clients of the identity service carry no more than they need', () => {

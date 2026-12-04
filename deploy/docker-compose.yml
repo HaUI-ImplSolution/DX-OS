@@ -517,6 +517,7 @@ services:
       AUTHORING_CLIENT_SECRET_FILE: /run/secrets/client.secret
       AUTHORING_CONSOLE_CLIENT: dxos-web
       AUTHORING_AGENT_CLIENT: dxos-agent
+      AUTHORING_AGENT_CALLBACK_PORT: ${AUTHORING_AGENT_CALLBACK_PORT:-18792}
       AUTHORING_CORE_AUDIENCE: dxos-api
       AUTHORING_PUBLIC_URL: ${GATEWAY_PUBLIC_URL:?}
       # Core mode has no console, so a draft is reviewed with the dxos command

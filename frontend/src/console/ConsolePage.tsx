@@ -12,11 +12,13 @@ import ForumOutlinedIcon from "@mui/icons-material/ForumOutlined";
 import LayersOutlinedIcon from "@mui/icons-material/LayersOutlined";
 import ApiOutlinedIcon from "@mui/icons-material/ApiOutlined";
 import PeopleOutlineIcon from "@mui/icons-material/PeopleOutline";
+import SmartToyOutlinedIcon from "@mui/icons-material/SmartToyOutlined";
 import SyncAltIcon from "@mui/icons-material/SyncAlt";
 import { Title } from "react-admin";
 import PageHeader from "../shell/PageHeader";
 import { getProjectScope, getSchema, listTemplates, type Draft, type ProjectScope, type Template } from "./api";
 import { getChatStatus, type ChatStatus } from "./chatApi";
+import AgentsTab from "./AgentsTab";
 import ChatTab from "./ChatTab";
 import DraftReview from "./DraftReview";
 import DraftsTab from "./DraftsTab";
@@ -97,6 +99,7 @@ function ScopedConsole({ projects }: { projects: ProjectScope["projects"] }) {
 
 const DRAFTS_TAB = 8;
 const CHAT_TAB = 9;
+const AGENTS_TAB = 10;
 
 // The control panel of the implementer: pick a template, write the model, see the plan, apply, and
 // review the saved drafts. ?draft=<id> opens the review of that draft.
@@ -201,6 +204,7 @@ function FullConsole() {
         {chat?.enabled && <Tab value={CHAT_TAB} icon={<ForumOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Soạn bằng lời")} />}
         <Tab value={2} icon={<EditNoteOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Soạn và áp dụng")} />
         <Tab value={DRAFTS_TAB} icon={<FactCheckOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Bản nháp")} />
+        <Tab value={AGENTS_TAB} icon={<SmartToyOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Kết nối Agent")} />
         <Tab value={3} icon={<SyncAltIcon fontSize="small" />} iconPosition="start" label={t("Hàng đợi sự kiện")} />
         <Tab value={4} icon={<PeopleOutlineIcon fontSize="small" />} iconPosition="start" label={t("Người dùng")} />
         <Tab value={5} icon={<ApiOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Ứng dụng ngoài")} />
@@ -262,6 +266,7 @@ function FullConsole() {
       {schema && tab === 5 && <AppsTab />}
       {schema && tab === 6 && <DataCatalogTab />}
       {schema && tab === 7 && <ProjectsTab />}
+      {schema && tab === AGENTS_TAB && <AgentsTab />}
       {schema && tab === DRAFTS_TAB && reviewed === null && <DraftsTab refresh={refresh} onReview={review} />}
       {schema && tab === DRAFTS_TAB && reviewed !== null && (
         <DraftReview

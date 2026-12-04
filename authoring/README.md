@@ -9,6 +9,7 @@ Nền tảng không kèm và không bắt buộc một mô hình ngôn ngữ hay
 
 1. Dịch vụ nhận token có audience là client của nó (`dxos-authoring`), cấp cho ứng dụng web (`dxos-web`) hoặc client Agent (`dxos-agent`), của tài khoản có vai `ADMIN`.
 2. Mỗi lời gọi tới lõi, nó đổi token đó lấy token `dxos-api` (token exchange, RFC 8693), dùng một lần và không giữ lại.
+   Ở `/mcp`, nó đổi thử ngay khi nhận yêu cầu, nên phiên đã thu hồi bị từ chối dù token chưa hết hạn.
 3. Lõi giới hạn token có `azp` là `dxos-authoring` vào danh sách API soạn: không áp dụng, không bỏ nháp, không đọc hồ sơ hay tài khoản.
 
 `authoring-sso` đăng ký hai client vào Keycloak lúc khởi động bằng [`deploy/lib/authoring-sso.sh`](../deploy/lib/authoring-sso.sh):
@@ -26,7 +27,7 @@ Khi Keycloak chưa nhận client, dịch vụ vẫn healthy; lời gọi cần t
 ## MCP
 
 `/mcp` phục vụ [Model Context Protocol](https://modelcontextprotocol.io) qua streamable HTTP, không giữ phiên: mỗi yêu cầu mang token riêng.
-Yêu cầu thiếu token nhận 401 kèm đường dẫn metadata (RFC 9728), từ đó Agent tìm tới Keycloak (RFC 8414).
+Yêu cầu thiếu token hoặc thuộc phiên đã thu hồi nhận 401 kèm đường dẫn metadata (RFC 9728), từ đó Agent tìm tới Keycloak (RFC 8414).
 Yêu cầu từ trang web khác nguồn bị từ chối.
 Cách nối Agent ở [`docs/OPERATIONS.md`](../docs/OPERATIONS.md#kết-nối-agent-soạn-mô-hình).
 
@@ -73,7 +74,7 @@ Qua MCP, kết quả về bản nháp có thêm `reviewUrl`, đường dẫn mà
 
 | Đường dẫn | Xác thực | Trả về |
 |---|---|---|
-| `GET /authoring-api/v1/features` | Không | `enabled`; `ready` đúng khi đã có secret của client |
+| `GET /authoring-api/v1/features` | Không | `enabled`; `ready` đúng khi đã có secret của client; `agent` gồm địa chỉ MCP, mã client và cổng callback để nối Agent |
 | `GET /authoring-api/v1/me` | Bearer | Người gọi, nguồn và số mô hình đọc được từ lõi bằng token đã đổi |
 | `GET /authoring-api/v1/openapi.json` | Bearer | OpenAPI của dịch vụ |
 | `GET /authoring-api/v1/chat` | Bearer của ứng dụng web | `enabled`, địa chỉ và tên mô hình nhận nội dung |

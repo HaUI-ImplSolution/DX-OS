@@ -71,9 +71,9 @@ Ký hiệu: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[-]` bỏ (ghi lý 
 
 ## WP16-09: Kết nối và thu hồi Agent
 
-- [ ] WP16-09-BE-01 [dx-engine] API liệt kê và thu hồi phiên Agent.
-- [ ] WP16-09-FE-01 Trang "Kết nối Agent".
-- [ ] WP16-09-TEST-01 Case T16-14.
+- [x] WP16-09-BE-01 [dx-engine] API liệt kê và thu hồi phiên Agent.
+- [x] WP16-09-FE-01 Trang "Kết nối Agent".
+- [x] WP16-09-TEST-01 Case T16-14.
 
 ## WP16-10: Tài liệu
 

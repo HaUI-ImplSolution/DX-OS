@@ -1,7 +1,8 @@
 # SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 # SPDX-License-Identifier: Apache-2.0
 """Checks of an agent connected over MCP: how it finds where to sign in, the sign-in with PKCE, saving a draft, and
-what its tokens cannot reach.
+what its tokens cannot reach, and
+how its sessions are listed and ended.
 
     python3 e2e/api/check_agent.py
 Settings: DXOS_ENV_FILE, DXOS_BASE_URL. The gateway address of the env file must be the one of DXOS_BASE_URL.
@@ -75,6 +76,74 @@ def tool(token, name, arguments=None):
 def client_of(name):
     status, found = kc.kc("GET", f"/clients?clientId={name}")
     return found[0] if status == 200 and found else None
+
+
+def renew(client, tokens):
+    return kc.form(TOKEN, {"grant_type": "refresh_token", "client_id": client,
+                           "refresh_token": tokens["refresh_token"]})[0]
+
+
+def session_of(tokens):
+    return claims(tokens["access_token"])["sid"]
+
+
+def sessions_of_agents(person_id):
+    """T16-14: a person ends an agent session of their own, then another ADMIN ends those of the person."""
+    kc.ensure_user("admin2", ["ADMIN"])
+    kc.kc("DELETE", f"/users/{person_id}/consents/dxos-agent")
+    kc.kc("POST", f"/users/{person_id}/logout")
+    home = browser.new_cookies()
+    console = browser.login_tokens("dxos-web", f"{kc.BASE}/", "admin1", cookies=home)
+    near = browser.login_tokens("dxos-agent", REDIRECT, "admin1", "openid offline_access", cookies=home)
+    far = browser.login_tokens("dxos-agent", REDIRECT, "admin1", "openid offline_access")
+    web = console["access_token"]
+
+    def listed(token, query=""):
+        status, body = kc.api(token, "GET", f"/agent-sessions{query}")
+        return {item["id"]: item for item in body["data"]["items"]} if status == 200 else status
+
+    own = listed(web)
+    rt.check("T16-14 a person sees their own agent sessions", set(own) == {session_of(near), session_of(far)}, str(own))
+    shared, alone = own[session_of(near)], own[session_of(far)]
+    rt.check("T16-14 a session shared with the signed-in browser is marked",
+             shared["sharesBrowser"] and shared["current"] and not alone["sharesBrowser"] and not alone["current"],
+             str(own))
+    user = kc.token("req1")
+    refused = [kc.api(user, method, path)[0] for method, path in (
+        ("GET", "/agent-sessions?all=true"), ("DELETE", f"/agent-sessions?user={person_id}"),
+        ("DELETE", f"/agent-sessions/{session_of(far)}?user={person_id}"))]
+    rt.check("T16-14 a user without ADMIN reaches no session of others", refused == [403] * 3, str(refused))
+    status, _ = kc.api(user, "DELETE", f"/agent-sessions/{session_of(far)}")
+    plain = browser.login_tokens("dxos-web", f"{kc.BASE}/", "admin1")
+    other, _ = kc.api(web, "DELETE", f"/agent-sessions/{session_of(plain)}")
+    rt.check("T16-14 only an agent session of its owner is ended",
+             status == 404 and other == 404 and renew("dxos-web", plain) == 200, f"{status} {other}")
+
+    status, body = kc.api(web, "DELETE", f"/agent-sessions/{session_of(far)}")
+    answered, headers, _ = mcp(far["access_token"], "tools/list")
+    rt.check("T16-14 an ended agent is refused at its next call and told to sign in",
+             status == 200 and answered == 401 and "resource_metadata=" in headers.get("WWW-Authenticate", ""),
+             f"{status} {body} {answered}")
+    kept = (renew("dxos-agent", far), mcp(near["access_token"], "tools/list")[0], renew("dxos-web", console))
+    rt.check("T16-14 it cannot renew its token, and the others stay", kept == (400, 200, 200), str(kept))
+
+    second = kc.token("admin2")
+    rt.check("T16-14 another ADMIN sees the sessions of a person", session_of(near) in listed(second, "?all=true"))
+    status, body = kc.api(second, "DELETE", f"/agent-sessions?user={person_id}")
+    rt.check("T16-14 and disconnects every agent of the person",
+             status == 200 and mcp(near["access_token"], "tools/list")[0] == 401 and renew("dxos-agent", near) == 400
+             and listed(web) == {}, f"{status} {body}")
+    rt.check("T16-14 without signing the browser of the person out", renew("dxos-web", console) == 200)
+
+    again = browser.login_tokens("dxos-agent", REDIRECT, "admin1", "openid offline_access", cookies=home)
+    rt.check("T16-14 a new connection asks for the grant again", again["consent_asked"])
+    status, _ = kc.api(web, "DELETE", f"/agent-sessions/{session_of(again)}")
+    rt.check("T16-14 ending the shared session also signs that browser out, as the list warns",
+             status == 200 and renew("dxos-agent", again) == 400 and renew("dxos-web", console) == 400, str(status))
+    for action in ("AGENT_SESSION_REVOKED", "AGENT_DISCONNECTED"):
+        status, body = kc.api(second, "GET", f"/audit-logs?action={action}&size=50")
+        rt.check(f"T16-14 {action} is in the audit log",
+                 status == 200 and any(e["targetId"] == person_id for e in body["data"]["items"]), f"{status}")
 
 
 def main():
@@ -186,6 +255,8 @@ def main():
     status, answer = kc.form(TOKEN, {"grant_type": "password", "client_id": "dxos-agent",
                                      "username": "admin1", "password": "Test1234!"})
     rt.check("T16-08 the agent client takes no password", status in (400, 401), f"{status} {answer}"[:200])
+
+    sessions_of_agents(person_id)
 
     failed = [case for case, ok in rt.results if not ok]
     print(f"\n{len(rt.results) - len(failed)}/{len(rt.results)} passed", failed)

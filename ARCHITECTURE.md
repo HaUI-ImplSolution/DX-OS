@@ -317,3 +317,13 @@ Lý do chọn từng công cụ ở [trang thành phần](https://haui-implsolut
   Một nghiệp vụ mới cần nhãn, dữ liệu và kiểm định riêng.
   Các đề xuất yếu bị từ chối theo ngưỡng và quyết định lưu thuộc người có thẩm quyền.
   [Thiết kế và kết quả đo](./docs/AI.md)
+
+### QĐ-10: Soạn mô hình bằng AI qua bản nháp do người áp dụng
+
+- **Bối cảnh:** người dùng thường không muốn viết YAML, và người không viết được thì cũng khó đọc YAML để kiểm.
+- **Phương án:** gộp vào trợ lý; để AI áp dụng thẳng; dịch vụ soạn riêng chỉ lưu bản nháp.
+- **Quyết định:** dịch vụ `authoring` riêng phục vụ MCP và ô hội thoại, chỉ được đọc, kiểm tệp và lưu nháp; lõi từ chối mọi API khác từ client của nó, không gọi mô hình ngôn ngữ, và người xem lại rồi áp dụng.
+- **Hệ quả:** tắt dịch vụ thì nền tảng chạy như cũ.
+  Dịch vụ AI do người triển khai chọn và không đi kèm sản phẩm.
+  Ai đưa terminal hoặc mật khẩu quản trị cho Agent thì Agent đi vòng được ranh giới này.
+  [Dịch vụ soạn mô hình](./authoring/README.md)

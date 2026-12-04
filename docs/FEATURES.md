@@ -21,6 +21,19 @@ Mỗi tính năng đối chiếu với bài kiểm của nó ở [ma trận bằ
 - **Đổi nghiệp vụ khi đã có dữ liệu.**
   Xem trước tác động, cảnh báo rủi ro, giữ nguyên dữ liệu khi đổi tên, và quay về được phiên bản trước.
 
+## Soạn mô hình không cần viết tệp
+
+- **Mô tả bằng lời trên bảng điều khiển.**
+  Quản trị viên nói cần gì, AI hỏi lại chỗ thiếu, tự kiểm tệp và lưu thành bản nháp; có thể tạo mô hình mới hoặc sửa mô hình đang chạy.
+- **Dùng trợ lý AI của chính mình.**
+  Quản trị viên nối trợ lý trên máy mình vào bản cài để soạn, và xem hay cắt kết nối ngay trên bảng điều khiển.
+- **Xem lại rồi mới áp dụng.**
+  Màn xem lại tóm tắt bằng lời, chỉ ra phần bị bỏ, vẽ quy trình, bảng quyền và tác động lên dữ liệu; người bấm áp dụng luôn là quản trị viên.
+- **Nhờ AI rà bản nháp.**
+  Một lượt đọc độc lập nêu chỗ đáng ngờ so với điều đã yêu cầu; cảnh báo chỉ để tham khảo.
+- **AI là tùy chọn.**
+  Không cấu hình dịch vụ AI thì nền tảng vẫn chạy đủ; khi cấu hình, màn hình ghi rõ nội dung được gửi tới đâu.
+
 ## Quyền và dấu vết
 
 - **Phân quyền đến từng dòng.**

@@ -3,15 +3,15 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
   "version": 1,
-  "serialNumber": "urn:uuid:9c9f35fb-01dc-4f85-86be-2d74c752e514",
+  "serialNumber": "urn:uuid:23c32088-07af-4452-837a-85cee0abc450",
   "metadata": {
-    "timestamp": "2026-12-02T06:44:31.748Z",
+    "timestamp": "2026-12-04T14:21:10.715Z",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "npm",
-          "version": "11.16.0"
+          "version": "11.13.0"
         },
         {
           "type": "application",
@@ -59,7 +59,7 @@
           "type": "library",
           "name": "cyclonedx-library",
           "group": "@cyclonedx",
-          "version": "10.4.0",
+          "version": "10.5.1",
           "author": "Jan Kowalleck",
           "description": "Core functionality of CycloneDX for JavaScript (Node.js or WebBrowser).",
           "licenses": [
@@ -2783,8 +2783,8 @@
     {
       "type": "library",
       "name": "dompurify",
-      "version": "3.4.17",
-      "bom-ref": "dx-os-frontend@2.1.2|dompurify@3.4.17",
+      "version": "3.5.1",
+      "bom-ref": "dx-os-frontend@2.1.2|dompurify@3.5.1",
       "author": "Dr.-Ing. Mario Heiderich, Cure53",
       "description": "DOMPurify is a DOM-only, super-fast, uber-tolerant XSS sanitizer for HTML, MathML and SVG. It runs as JavaScript and works in all modern browsers, as well as in Node.js (via jsdom). DOMPurify is written by security people who have vast background in web attacks and XSS. Fear not.",
       "licenses": [
@@ -2793,7 +2793,7 @@
           "acknowledgement": "declared"
         }
       ],
-      "purl": "pkg:npm/dompurify@3.4.17",
+      "purl": "pkg:npm/dompurify@3.5.1",
       "externalReferences": [
         {
           "url": "git://github.com/cure53/DOMPurify.git",
@@ -2811,12 +2811,12 @@
           "comment": "as detected from PackageJson property \"bugs.url\""
         },
         {
-          "url": "https://registry.npmjs.org/dompurify/-/dompurify-3.4.17.tgz",
+          "url": "https://registry.npmjs.org/dompurify/-/dompurify-3.5.1.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "07fa52958547439f24a88483ff20e3b89d727f3237e26d60178940a1dd9bc1246188de0ae429771fc01fee1a81d8f9932fdd75b5d12e7679d79f9167851a33d3"
+              "content": "f5f45333440985a483cd1db2e189b9f405b7277c2f348b10ac54260e2942b04c4403f0da92cdade545e1ef9b44dfc3c1eeff12dbfdfe24fd544fcf59a3d62f12"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -10231,7 +10231,7 @@
     {
       "ref": "dx-os-frontend@2.1.2|monaco-editor@0.57.0",
       "dependsOn": [
-        "dx-os-frontend@2.1.2|dompurify@3.4.17",
+        "dx-os-frontend@2.1.2|dompurify@3.5.1",
         "dx-os-frontend@2.1.2|marked@14.0.0"
       ]
     },
@@ -10507,7 +10507,7 @@
       ]
     },
     {
-      "ref": "dx-os-frontend@2.1.2|dompurify@3.4.17",
+      "ref": "dx-os-frontend@2.1.2|dompurify@3.5.1",
       "dependsOn": [
         "dx-os-frontend@2.1.2|@types/trusted-types@2.0.7"
       ]
@@ -10614,7 +10614,7 @@
         "dx-os-frontend@2.1.2|css-mediaquery@0.1.2",
         "dx-os-frontend@2.1.2|csstype@3.2.3",
         "dx-os-frontend@2.1.2|diacritic@0.0.2",
-        "dx-os-frontend@2.1.2|dompurify@3.4.17",
+        "dx-os-frontend@2.1.2|dompurify@3.5.1",
         "dx-os-frontend@2.1.2|inflection@3.0.2",
         "dx-os-frontend@2.1.2|jsonexport@3.2.0",
         "dx-os-frontend@2.1.2|lodash@4.18.1",

@@ -45,6 +45,15 @@ Cách nối Agent ở [`docs/OPERATIONS.md`](../docs/OPERATIONS.md#kết-nối-a
 Cấu hình ở [`docs/OPERATIONS.md`](../docs/OPERATIONS.md#soạn-bằng-hội-thoại-trong-console).
 Bộ đề mẫu ở `eval/cases.json`; `python3 e2e/api/eval_authoring.py` đo chúng trên một stack đã cấu hình dịch vụ AI.
 
+## Rà bản nháp
+
+`src/review/` cho mô hình AI đọc một bản nháp đang mở trong ngữ cảnh mới, khi người xem bấm nút trên màn xem lại.
+
+- Mô hình nhận lời yêu cầu, tệp đang chạy, tệp của nháp, các mục bị bỏ và thay đổi do lõi tính, cùng hướng dẫn định dạng; nó không thấy cuộc hội thoại đã soạn ra nháp.
+- Nó trả cảnh báo qua một công cụ duy nhất; dịch vụ lưu chúng ở lõi cùng bản nháp.
+- Cảnh báo không chặn áp dụng và không sửa nháp; nội dung đã đổi thì lõi báo cảnh báo đã cũ.
+- Chỉ token của ứng dụng web yêu cầu được lượt rà; lượt rà tính chung hạn mức với hội thoại.
+
 ## Công cụ soạn
 
 `src/tools/authoring.ts` giữ một danh sách công cụ, mỗi công cụ có tên, mô tả và JSON Schema của tham số.
@@ -69,6 +78,7 @@ Qua MCP, kết quả về bản nháp có thêm `reviewUrl`, đường dẫn mà
 | `GET /authoring-api/v1/openapi.json` | Bearer | OpenAPI của dịch vụ |
 | `GET /authoring-api/v1/chat` | Bearer của ứng dụng web | `enabled`, địa chỉ và tên mô hình nhận nội dung |
 | `POST /authoring-api/v1/chat` | Bearer của ứng dụng web | Một lượt: `messages` là cả cuộc hội thoại, `draft` là bản nháp đang soạn; trả NDJSON gồm `step`, `ping`, rồi `done` hoặc `error` |
+| `POST /authoring-api/v1/drafts/{id}/review` | Bearer của ứng dụng web | Rà một bản nháp đang mở, `language` là `vi` hoặc `en`; trả NDJSON gồm `ping`, rồi `done` kèm `review` hoặc `error` |
 | `POST /mcp` | Bearer | Máy chủ MCP với các công cụ soạn |
 | `GET /.well-known/oauth-protected-resource[/mcp]` | Không | Nơi Agent đăng nhập |
 
@@ -85,7 +95,7 @@ npm ci --ignore-scripts
 npm test
 ```
 
-`npm test` build, đối chiếu danh sách mã nhúng với gói đã cài (`scripts/bundled.mjs check`) rồi chạy test với một dịch vụ định danh và một lõi giả, gồm client MCP mã mở, và hội thoại với một mô hình giả.
+`npm test` build, đối chiếu danh sách mã nhúng với gói đã cài (`scripts/bundled.mjs check`) rồi chạy test với một dịch vụ định danh và một lõi giả, gồm client MCP mã mở, và hội thoại cùng lượt rà với một mô hình giả.
 `python3 e2e/api/check_agent.py` kiểm đăng nhập và MCP, `check_chat.py` kiểm đường của ô hội thoại trên stack đang chạy.
 
 ## Giấy phép

@@ -30,7 +30,8 @@ public class ModelReviewService {
   // file is no longer accepted. previous is the version that runs now for an open draft and the one
   // the draft was written on for a closed draft, null when there is none; removed is what it
   // declares and the draft does not. plan is what applying an open draft would do, null when none
-  // can be made, and problems says why.
+  // can be made, and problems says why. aiReview holds the warnings of a language model, null when
+  // none was asked.
   public record Review(
       ModelDraftService.Draft draft,
       String content,
@@ -39,19 +40,23 @@ public class ModelReviewService {
       ApplyService.Plan plan,
       Version previous,
       List<Removal> removed,
-      List<String> problems) {}
+      List<String> problems,
+      DraftAiReviewService.AiReview aiReview) {}
 
   private final ModelDraftService drafts;
+  private final DraftAiReviewService aiReviews;
   private final ApplyService models;
   private final ProcessDiagramService diagrams;
   private final JdbcTemplate jdbc;
 
   public ModelReviewService(
       ModelDraftService drafts,
+      DraftAiReviewService aiReviews,
       ApplyService models,
       ProcessDiagramService diagrams,
       JdbcTemplate jdbc) {
     this.drafts = drafts;
+    this.aiReviews = aiReviews;
     this.models = models;
     this.diagrams = diagrams;
     this.jdbc = jdbc;
@@ -65,7 +70,16 @@ public class ModelReviewService {
       file = models.parse(draft.content());
     } catch (ModelException e) {
       e.problems().forEach(problem -> problems.add(problem.toString()));
-      return new Review(draft, draft.content(), null, List.of(), null, null, List.of(), problems);
+      return new Review(
+          draft,
+          draft.content(),
+          null,
+          List.of(),
+          null,
+          null,
+          List.of(),
+          problems,
+          aiReviews.of(draft));
     }
     Model model = file.model();
     boolean open = "open".equals(draft.status());
@@ -100,7 +114,8 @@ public class ModelReviewService {
         plan,
         previous,
         removed,
-        problems);
+        problems,
+        aiReviews.of(draft));
   }
 
   private record Stored(int version, String content) {}

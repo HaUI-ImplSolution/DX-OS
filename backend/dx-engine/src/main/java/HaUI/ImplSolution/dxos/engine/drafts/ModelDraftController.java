@@ -33,12 +33,17 @@ public class ModelDraftController {
 
   private final ModelDraftService service;
   private final ModelReviewService reviews;
+  private final DraftAiReviewService aiReviews;
   private final UserContext user;
 
   public ModelDraftController(
-      ModelDraftService service, ModelReviewService reviews, UserContext user) {
+      ModelDraftService service,
+      ModelReviewService reviews,
+      DraftAiReviewService aiReviews,
+      UserContext user) {
     this.service = service;
     this.reviews = reviews;
+    this.aiReviews = aiReviews;
     this.user = user;
   }
 
@@ -74,7 +79,9 @@ public class ModelDraftController {
               + " null when there is none; removed is what it declares and the draft no longer"
               + " does. plan is what applying an open draft would do; it is null and problems says"
               + " why when no plan can be made. facts is null for a file that is no longer accepted."
-              + " Nothing of the model changes. 404 when there is no such draft.")
+              + " aiReview holds the warnings kept by PUT /{id}/ai-review, null when there are"
+              + " none; current is false once the file, the request or the version compared with"
+              + " is another one. Nothing of the model changes. 404 when there is no such draft.")
   public ApiResponse<ModelReviewService.Review> review(@PathVariable long id) {
     return ApiResponse.success(reviews.review(id));
   }
@@ -101,6 +108,22 @@ public class ModelDraftController {
               + " data.reason DRAFT_CLOSED, DRAFT_CHANGED or DRAFT_BUSY.")
   public ApiResponse<Draft> update(@PathVariable long id, @RequestBody ChangedDraft change) {
     return ApiResponse.success(service.update(id, change, actor()));
+  }
+
+  @PutMapping("/{id}/ai-review")
+  @Operation(
+      summary = "Keep the warnings a language model gave on an open draft",
+      description =
+          "The core calls no language model; it keeps what is reported. revision is the revision"
+              + " of the draft that was read, comparedWith the version of the model it was read"
+              + " against, 0 for none, and reviewer the name of the language model. findings is a"
+              + " list of at most 30, each with a kind (removed, access, process, request or"
+              + " other), a message and optionally an entity. The draft is not changed and applying"
+              + " it does not depend on them. 409 with data.reason DRAFT_CLOSED, DRAFT_CHANGED or"
+              + " DRAFT_BUSY.")
+  public ApiResponse<DraftAiReviewService.AiReview> keepAiReview(
+      @PathVariable long id, @RequestBody DraftAiReviewService.NewReview review) {
+    return ApiResponse.success(aiReviews.save(id, review, actor()));
   }
 
   @DeleteMapping("/{id}")

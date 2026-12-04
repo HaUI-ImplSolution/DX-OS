@@ -293,6 +293,10 @@ Phần bộ mở tự chạy theo dõi ở #489.
 - Chỉ cảnh báo: không chặn áp dụng, không sửa bản nháp.
 - Kết quả gắn hash nội dung; nội dung đổi thì kết quả hiện là đã cũ.
 - Áp dụng cho nháp từ cả hai nguồn khi đã cấu hình LLM; chưa cấu hình thì màn xem lại ghi là không có review.
+- Lượt review chỉ chạy khi người xem bấm nút, nên không có gì được gửi tới dịch vụ AI chỉ vì mở màn xem lại.
+- `authoring` gọi mô hình và lưu kết quả bằng `PUT /api/v1/model-drafts/{id}/ai-review`; client soạn được thêm API này và `GET /{id}/review`.
+- Hash gồm nội dung, lời yêu cầu và phiên bản đem so.
+- Lượt review tính chung hạn mức giờ với hội thoại.
 
 **Phụ thuộc, lưu ý**: WP16-07.
 
@@ -321,7 +325,7 @@ Phần bộ mở tự chạy theo dõi ở #489.
 
 | Loại | Đối tượng | Thay đổi | Phá tương thích? |
 |---|---|---|---|
-| Endpoint | `/api/v1/model-drafts`, `/{id}`, `/{id}/review`, `/{id}/apply` | Mới | Không |
+| Endpoint | `/api/v1/model-drafts`, `/{id}`, `/{id}/review`, `/{id}/ai-review`, `/{id}/apply` | Mới | Không |
 | Endpoint | API phiên Agent | Mới | Không |
 | Endpoint | `/mcp`, `/authoring-api/*`, `/.well-known/oauth-protected-resource` | Mới, do `authoring` phục vụ | Không |
 | Endpoint | `/.well-known/oauth-authorization-server/realms/dxos` | Trả thông tin của Keycloak | Không |

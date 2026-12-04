@@ -17,6 +17,7 @@ import kc
 
 REDIRECT = f"{kc.BASE}/"
 CHAT = f"{kc.BASE}/authoring-api/v1/chat"
+REVIEW = f"{kc.BASE}/authoring-api/v1/drafts/1/review"
 MESSAGE = {"messages": [{"role": "user", "content": "a list of items"}]}
 
 
@@ -54,9 +55,14 @@ def main():
         status, _, text = call(token, CHAT, MESSAGE)
         rt.check("T16-12 without a language model a turn is refused", status == 503 and "ERR_CHAT_OFF" in text,
                  f"{status} {text}"[:200])
+        status, _, text = call(token, REVIEW, {})
+        rt.check("T16-13 without a language model a review is refused", status == 503 and "ERR_CHAT_OFF" in text,
+                 f"{status} {text}"[:200])
     person = browser.login_tokens("dxos-web", REDIRECT, "req1")["access_token"]
     status, _, _ = call(person, CHAT)
     rt.check("T16-12 a person without ADMIN does not chat", status == 403, str(status))
+    status, _, _ = call(person, REVIEW, {})
+    rt.check("T16-13 a person without ADMIN does not ask for a review", status == 403, str(status))
 
     failed = [case for case, ok in rt.results if not ok]
     print(f"\n{len(rt.results) - len(failed)}/{len(rt.results)} passed", failed)

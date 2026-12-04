@@ -16,7 +16,7 @@ const LONGEST_WAIT_MS = 60000;
 export function llmConfig(env: Record<string, string | undefined>, warn: (text: string) => void): LlmConfig | undefined {
   const address = env.AUTHORING_LLM_BASE_URL?.trim(), model = env.AUTHORING_LLM_MODEL?.trim();
   if (!address && !model) return undefined;
-  const off = (problem: string) => { warn(`WARNING: ${problem}; the chat of the console is off.`); return undefined; };
+  const off = (problem: string) => { warn(`WARNING: ${problem}; the chat and the review of drafts are off.`); return undefined; };
   if (!address || !model) return off('set both AUTHORING_LLM_BASE_URL and AUTHORING_LLM_MODEL');
   let baseUrl: URL;
   try { baseUrl = new URL(address); }

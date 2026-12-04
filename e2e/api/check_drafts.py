@@ -82,14 +82,24 @@ def main():
         ("GET", "/model-drafts", None), ("POST", "/model-drafts", {"content": first}),
         ("GET", f"/model-drafts/{draft['id']}", None), ("DELETE", f"/model-drafts/{draft['id']}", None),
         ("GET", f"/model-drafts/{draft['id']}/review", None),
+        ("PUT", f"/model-drafts/{draft['id']}/ai-review", {}),
         ("POST", f"/model-drafts/{draft['id']}/apply?revision=1", None))]
-    rt.check("T16-04 a user without ADMIN is refused every draft call", refused == [403] * 6, str(refused))
+    rt.check("T16-04 a user without ADMIN is refused every draft call", refused == [403] * 7, str(refused))
 
+    def keep_review(saved, compared, findings=()):
+        return kc.api(admin, "PUT", f"/model-drafts/{saved}/ai-review",
+                      {"revision": 1, "comparedWith": compared, "reviewer": "check", "findings": list(findings)})
+
+    def reviewed(saved):
+        return kc.api(admin, "GET", f"/model-drafts/{saved}/review")[1]["data"]["aiReview"]
+
+    keep_review(draft["id"], 0)
     status, body = apply(draft["id"], 1)
     done = read(draft["id"])
     rt.check("T16-03 applying the draft runs the model",
              status == 200 and body["data"]["version"] == 1 and done["status"] == "applied" and done["appliedVersion"] == 1,
              f"{status} {body} {done['status']}")
+    rt.check("T16-13 an applied draft keeps the review it was applied with", reviewed(draft["id"])["current"])
     rt.check("T16-04 an applied draft is not applied again", reason(apply(draft["id"], 1)) == (409, "DRAFT_CLOSED"))
     status, body = kc.api(admin, "GET", "/audit-logs?action=MODEL_DRAFT_APPLIED&size=50")
     rt.check("T16-03 the apply of a draft is in the audit log",
@@ -97,10 +107,14 @@ def main():
 
     older = save(second)[1]["data"]
     newer = save(third)[1]["data"]
+    keep_review(older["id"], 1)
+    before = reviewed(older["id"])["current"]
     status, body = apply(newer["id"], 1)
     rt.check("T16-03 a change of a running model is applied from its draft", status == 200 and body["data"]["version"] == 2,
              f"{status} {body}")
     rt.check("T16-04 the other draft of the earlier version is marked out of date", read(older["id"])["stale"])
+    rt.check("T16-13 its review is out of date once the running version changes",
+             before and not reviewed(older["id"])["current"])
     rt.check("T16-04 and is refused", reason(apply(older["id"], 1)) == (409, "DRAFT_STALE"))
 
     # Written again on the running version, it removes the field the other draft added.
@@ -134,6 +148,16 @@ def main():
              and read(older["id"])["status"] == "applied", out[-300:])
 
     last = save(third)[1]["data"]
+    warning = {"kind": "request", "entity": "item", "message": "The note is not there"}
+    rt.check("T16-13 a draft that nobody had reviewed has no warnings", reviewed(last["id"]) is None)
+    status, body = keep_review(last["id"], last["currentVersion"], [warning])
+    kept = reviewed(last["id"])
+    rt.check("T16-13 the warnings of a review are kept with the draft",
+             status == 200 and kept["current"] and kept["findings"] == [warning], f"{status} {body} {kept}")
+    kc.api(admin, "PUT", f"/model-drafts/{last['id']}", {"content": third, "request": "a note", "revision": 1})
+    rt.check("T16-13 they are out of date once the draft changes", reviewed(last["id"])["current"] is False)
+    rt.check("T16-13 a review of the earlier revision is not kept",
+             reason(keep_review(last["id"], last["currentVersion"])) == (409, "DRAFT_CHANGED"))
     status, body = kc.api(admin, "DELETE", f"/model-drafts/{last['id']}")
     rt.check("T16-03 a draft is discarded and kept",
              status == 200 and body["data"]["status"] == "discarded" and read(last["id"])["content"] == third, f"{status} {body}")

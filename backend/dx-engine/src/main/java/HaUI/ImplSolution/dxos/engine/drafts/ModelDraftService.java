@@ -212,7 +212,7 @@ public class ModelDraftService {
   }
 
   // One change of a draft at a time, so a draft is not edited or discarded while it is applied.
-  private <T> T holding(long id, Supplier<T> work) {
+  <T> T holding(long id, Supplier<T> work) {
     AtomicReference<T> result = new AtomicReference<>();
     if (!lock.runIfFree("model-draft." + id, () -> result.set(work.get()))) {
       throw new InvalidStateException(
@@ -221,7 +221,7 @@ public class ModelDraftService {
     return result.get();
   }
 
-  private Draft open(long id, int revision) {
+  Draft open(long id, int revision) {
     Draft draft = get(id);
     requireOpen(draft);
     if (draft.revision() != revision) {

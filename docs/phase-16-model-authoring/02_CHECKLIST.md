@@ -64,10 +64,10 @@ Ký hiệu: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[-]` bỏ (ghi lý 
 
 ## WP16-08: AI review
 
-- [ ] WP16-08-AI-01 Lượt review độc lập và định dạng cảnh báo.
-- [ ] WP16-08-BE-01 [dx-engine] Lưu kết quả review kèm hash.
-- [ ] WP16-08-FE-01 Hiện cảnh báo, kết quả cũ, trường hợp không có review.
-- [ ] WP16-08-TEST-01 Case T16-13.
+- [x] WP16-08-AI-01 Lượt review độc lập và định dạng cảnh báo.
+- [x] WP16-08-BE-01 [dx-engine] Lưu kết quả review kèm hash.
+- [x] WP16-08-FE-01 Hiện cảnh báo, kết quả cũ, trường hợp không có review.
+- [x] WP16-08-TEST-01 Case T16-13.
 
 ## WP16-09: Kết nối và thu hồi Agent
 

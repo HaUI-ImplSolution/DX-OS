@@ -318,6 +318,8 @@ Ranh giới này không giữ được nếu người dùng đưa cho Agent mậ
 Quản trị viên không có Agent riêng mô tả nhu cầu bằng lời ở tab **Soạn bằng lời** của bảng điều khiển.
 AI hỏi lại chỗ thiếu, kiểm tệp, tự sửa theo lỗi rồi lưu bản nháp; người xem lại và áp dụng như mọi bản nháp.
 Tab chỉ hiện khi đã cấu hình một dịch vụ AI; nền tảng không kèm và không bắt buộc dịch vụ hay mô hình nào.
+Cùng dịch vụ đó rà bản nháp từ cả hai nguồn khi người xem bấm **Nhờ AI rà** trên màn xem lại: một lượt đọc riêng nêu chỗ đáng ngờ, không chặn áp dụng và không sửa nháp.
+Cảnh báo có thể sai hoặc thiếu, nên không thay cho việc xem lại; chưa cấu hình thì màn xem lại ghi là không có rà soát của AI.
 Dịch vụ đó cần phục vụ `chat/completions` kiểu OpenAI-compatible có gọi công cụ (tool calling); đây là giao diện phổ biến trên thực tế, không phải chuẩn của tổ chức tiêu chuẩn.
 
 ```bash
@@ -336,10 +338,10 @@ Mỗi lượt gửi kèm hướng dẫn định dạng tệp mô hình, nên mô
 | `AUTHORING_LLM_BASE_URL` | Địa chỉ của dịch vụ, thường kết thúc bằng `/v1` |
 | `AUTHORING_LLM_MODEL` | Tên mô hình; thiếu địa chỉ hoặc tên thì hội thoại tắt |
 | `AUTHORING_LLM_API_KEY` | Khóa của dịch vụ, để trống nếu máy chủ không đòi; chỉ dịch vụ soạn giữ |
-| `AUTHORING_LLM_HOURLY_LIMIT` | Số lượt mỗi người trong một giờ, mặc định 60 |
+| `AUTHORING_LLM_HOURLY_LIMIT` | Số lượt hội thoại và rà bản nháp của mỗi người trong một giờ, mặc định 60 |
 
 Đổi biến thì chạy lại `docker compose up -d`.
-Lời người soạn, tệp mô hình, mẫu và bản nháp mà AI đọc được gửi tới địa chỉ đã cấu hình; ô hội thoại ghi rõ địa chỉ đó, và hồ sơ cùng tài khoản không được gửi đi.
+Lời người soạn, tệp mô hình, mẫu và bản nháp mà AI đọc được gửi tới địa chỉ đã cấu hình; ô hội thoại và màn xem lại ghi rõ địa chỉ đó, và hồ sơ cùng tài khoản không được gửi đi.
 Dịch vụ soạn không lưu hội thoại: rời trang là mất, bản nháp thì còn.
 Mỗi người chạy một lượt một lúc, và một lượt phải xong trong thời hạn phiên đăng nhập (khoảng 5 phút).
 Một lượt soạn thường gọi mô hình vài lần đến hơn mười lần, nên hạn mức theo phút và theo ngày của dịch vụ cần đủ cho mức đó; gói miễn phí thường rất thấp.

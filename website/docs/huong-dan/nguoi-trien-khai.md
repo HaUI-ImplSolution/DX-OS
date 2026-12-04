@@ -42,6 +42,14 @@ Kế hoạch bị từ chối không đổi gì; hệ thống vẫn chạy phiê
 Từ dòng lệnh dùng `dxos plan <tệp>` và `dxos apply <tệp>`.
 Muốn tệp mô hình nằm trong git và tự được đối chiếu với hệ thống đang chạy thì dùng `dxos gitops`.
 
+## Để AI soạn mô hình
+
+- **Soạn bằng lời:** đặt địa chỉ và tên mô hình của một dịch vụ AI tương thích OpenAI trong `deploy/.env` thì bảng điều khiển có tab **Soạn bằng lời**; nội dung trao đổi và tệp mô hình được gửi tới dịch vụ đó.
+- **Dùng Agent của bạn:** tab **Kết nối Agent** ghi sẵn lệnh nối, và là nơi thu hồi kết nối.
+- **Áp dụng:** mọi bản nháp nằm ở tab **Bản nháp**; đọc màn xem lại rồi mới bấm áp dụng.
+
+Cấu hình ở [`docs/OPERATIONS.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/OPERATIONS.md#kết-nối-agent-soạn-mô-hình).
+
 ## Người dùng và vai
 
 Tab **Người dùng** của `/console` cho tìm người dùng, tạo người dùng, gán và gỡ vai và đơn vị, khóa và mở tài khoản, đặt lại mật khẩu.

@@ -21,6 +21,19 @@ Each feature is matched with its test in the [evidence matrix](https://haui-impl
 - **Change a business that already has data.**
   Preview the impact, a risk warning, keeping the data when a field is renamed, and going back to the previous version.
 
+## Authoring a model without writing the file
+
+- **Describe it in words in the control panel.**
+  An administrator says what is needed; the AI asks for what is missing, checks the file itself and saves it as a draft, for a new model or a running one.
+- **Use your own AI agent.**
+  An administrator connects the agent on their machine to the install, and sees or ends the connection in the control panel.
+- **Review before applying.**
+  The review screen sums the draft up in words, points out what is dropped, draws the workflow, the permission table and the effect on data; applying is always done by an administrator.
+- **Ask the AI to review a draft.**
+  An independent reading points out what looks off compared with the request; the warnings are advice only.
+- **AI is optional.**
+  Without a configured AI service the platform works in full; with one, the screen says where the text is sent.
+
 ## Permissions and traces
 
 - **Permissions down to the row.**

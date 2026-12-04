@@ -106,10 +106,10 @@ Hướng MCP chạy trọn trước vì không cần khóa LLM; ô hội thoại
 
 ## 10. Tài liệu cần cập nhật khi xong
 
-- [ ] `README.md`, `README_EN.md`, `CHANGELOG.md` (chỉ ghi trạng thái cuối).
-- [ ] Swagger (springdoc) và `docs/API.md`.
-- [ ] `ARCHITECTURE.md` (dịch vụ mới, sơ đồ), `docs/OPERATIONS.md` (cấu hình, kết nối Agent), `docs/MODEL.md` nếu mục cách soạn đổi.
-- [ ] `DEPENDENCIES.txt`, `docs/DEPENDENCY_INVENTORY.md`, `docs/IMAGE_PACKAGES.md`, `NOTICE`, `sbom/`, `website/docs/dependencies.md`, `deploy/.env.example`.
-- [ ] `docs/dynamic-core/BACKLOG.md`: viết lại dòng "Phạm vi AI", thêm việc phát sinh.
-- [ ] `docs/dynamic-core/README.md`: cần user cho phép trước khi sửa.
-- [ ] Đồng bộ bản tiếng Anh và đóng dấu `docs/translations.json`.
+- [x] `README.md`, `README_EN.md`, `CHANGELOG.md` (chỉ ghi trạng thái cuối).
+- [x] Swagger (springdoc) và `docs/API.md`.
+- [x] `ARCHITECTURE.md` (dịch vụ mới, sơ đồ), `docs/OPERATIONS.md` (cấu hình, kết nối Agent), `docs/MODEL.md` nếu mục cách soạn đổi.
+- [x] `DEPENDENCIES.txt`, `docs/DEPENDENCY_INVENTORY.md`, `docs/IMAGE_PACKAGES.md`, `NOTICE`, `sbom/`, `website/docs/dependencies.md`, `deploy/.env.example`.
+- [x] `docs/dynamic-core/BACKLOG.md`: viết lại dòng "Phạm vi AI", thêm việc phát sinh.
+- [x] `docs/dynamic-core/README.md`: cần user cho phép trước khi sửa.
+- [x] Đồng bộ bản tiếng Anh và đóng dấu `docs/translations.json`.

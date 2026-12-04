@@ -42,6 +42,14 @@ A refused plan changes nothing; the system keeps running the old version.
 From the command line use `dxos plan <file>` and `dxos apply <file>`.
 To keep the model files in git and have them compared with the running system automatically, use `dxos gitops`.
 
+## Letting AI write the model {#để-ai-soạn-mô-hình}
+
+- **In words:** set the address and model name of an OpenAI-compatible AI service in `deploy/.env` and the control panel gets the **Soạn bằng lời** tab; the conversation and the model files are sent to that service.
+- **With your own agent:** the **Kết nối Agent** tab shows the commands that connect it, and is where a connection is ended.
+- **Applying:** every draft is in the **Bản nháp** tab; read its review screen before applying.
+
+Settings are in [`docs/OPERATIONS.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/OPERATIONS.md#kết-nối-agent-soạn-mô-hình) (Vietnamese).
+
 ## Users and roles {#người-dùng-và-vai}
 
 The **Users** tab of `/console` lets you find users, create users, assign and remove roles and units, lock and unlock accounts, and reset passwords.

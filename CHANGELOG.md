@@ -7,6 +7,23 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ## [Unreleased]
 
+Soạn mô hình không cần viết YAML: mô tả bằng lời trên bảng điều khiển hoặc dùng Agent của mình, xem lại bản nháp rồi tự áp dụng.
+Nâng cấp từ `2.1.2` giữ nguyên dữ liệu; một migration mới thêm bảng bản nháp mô hình.
+
+### Soạn mô hình
+
+- Bản nháp mô hình: `/api/v1/model-drafts` lưu, liệt kê, xem lại, áp dụng và bỏ bản nháp; bản nháp soạn trên phiên bản cũ của mô hình bị từ chối khi áp dụng; `dxos model draft list|show|apply`.
+- Màn xem lại bản nháp ở tab **Bản nháp**: tóm tắt bằng lời dựng từ dữ kiện của lõi, mục bị bỏ, phần thay đổi, sơ đồ quy trình, ma trận quyền và kế hoạch áp dụng.
+- Dịch vụ `authoring` chạy ở cả chế độ full và core, có MCP ở `/mcp` cho Agent của quản trị viên; đăng nhập tại Keycloak, Agent chỉ soạn và lưu nháp.
+- Tab **Soạn bằng lời**: hội thoại với một dịch vụ AI tương thích OpenAI do người triển khai đặt bằng `AUTHORING_LLM_*`; chưa đặt thì tab ẩn.
+- **Nhờ AI rà**: một lượt AI đọc bản nháp so với lời yêu cầu và bản đang chạy; cảnh báo không chặn áp dụng.
+- Tab **Kết nối Agent** và `/api/v1/agent-sessions`: lệnh nối điền sẵn, xem và thu hồi phiên Agent.
+
+### Phân quyền
+
+- Lõi giới hạn token của dịch vụ soạn vào các API soạn, mặc định từ chối mọi API khác.
+- `authoring-sso` đăng ký client `dxos-authoring`, `dxos-agent` và thêm audience của dịch vụ soạn vào client web lúc khởi động, kể cả với realm đã có.
+
 ## [2.1.2] - 2026-12-03
 
 Sửa và bổ sung sau bản `2.1.1`: giám sát không còn báo kết nối Hộp việc là phản hồi chậm và cảnh báo khi proxy che địa chỉ client, bài trình bày chung kết cùng bộ trả lời câu hỏi hội đồng được viết lại, và các phụ thuộc được cập nhật.

@@ -53,6 +53,7 @@ The whole system is assembled from open-source software under OSI-approved licen
 ## Highlights
 
 - **One file builds the whole system:** data tables, accounts, roles, workflow, screens and API documentation are all generated from the model file.
+- **No need to write the file yourself:** an administrator describes the need in words, or lets an AI agent on their own machine write it, reviews it as a diagram and a summary, then applies it; the AI service is optional and chosen by whoever runs the install.
 - **Change the business while it runs:** preview the impact and the risk level, keep the existing data, go back to the previous version.
 - **A workflow that cannot be bypassed:** a status changes only through the workflow, a rejection needs a reason, nobody approves their own record, and an overdue record is reported and escalated.
 - **Permissions down to the row:** each person sees only their own work, their unit's work, or work assigned to them.
@@ -149,7 +150,8 @@ The four technical principles of the brief (separating data by life cycle, conve
 
 **Product**
 
-- The AI part is one assistant that suggests a value for one field, and the user confirms before saving; it works for a few of the shipped templates, and a new business needs its own data and training; there is no question answering over internal knowledge.
+- The AI on records is one assistant that suggests a value for one field, and the user confirms before saving; it works for a few of the shipped templates, and a new business needs its own data and training; there is no question answering over internal knowledge.
+- Authoring a model with AI needs an AI service or the agent of the user, and the platform ships neither; a draft can miss the intent, so whoever applies it has to read it, and a draft cannot be tried out before applying.
 - The assistant's accuracy was measured on sentences the team wrote, not on real cases; it can reject a valid sentence or suggest a wrong value for a phrasing it has not seen.
 - An install runs on one machine with Docker Compose; the core does not run as several replicas.
 - Device readings enter the core through the common API; the core keeps no device state.

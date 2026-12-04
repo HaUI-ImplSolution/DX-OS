@@ -77,7 +77,7 @@ Ký hiệu: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[-]` bỏ (ghi lý 
 
 ## WP16-10: Tài liệu
 
-- [ ] WP16-10-DOC-01 Mục 10 của `00_OVERVIEW.md`.
+- [x] WP16-10-DOC-01 Mục 10 của `00_OVERVIEW.md`.
 
 ## Đóng phase
 

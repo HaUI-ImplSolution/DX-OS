@@ -14,10 +14,10 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.time.Instant;
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Supplier;
@@ -68,6 +68,11 @@ public class ModelDraftService {
   private static final String SELECT =
       "SELECT d.*, " + CURRENT_VERSION + " AS current_version FROM engine.model_draft d";
 
+  // A filter that is left out matches every draft.
+  private static final String FILTER =
+      " WHERE (CAST(? AS text) IS NULL OR d.status = ?)"
+          + " AND (CAST(? AS text) IS NULL OR d.model = ?)";
+
   private final JdbcTemplate jdbc;
   private final ApplyService models;
   private final JobLock lock;
@@ -88,27 +93,25 @@ public class ModelDraftService {
     if (page < 0 || size < 1 || size > PAGE_SIZE) {
       throw new IllegalArgumentException("page starts at 0 and size is 1 to " + PAGE_SIZE);
     }
-    List<String> conditions = new ArrayList<>();
-    List<Object> values = new ArrayList<>();
-    if (status != null) {
-      conditions.add("d.status = ?");
-      values.add(status);
-    }
-    if (model != null) {
-      conditions.add("d.model = ?");
-      values.add(model);
-    }
-    String where = conditions.isEmpty() ? "" : " WHERE " + String.join(" AND ", conditions);
     long total =
-        jdbc.queryForObject(
-            "SELECT count(*) FROM engine.model_draft d" + where, Long.class, values.toArray());
-    values.add(size);
-    values.add((long) page * size);
+        Objects.requireNonNull(
+            jdbc.queryForObject(
+                "SELECT count(*) FROM engine.model_draft d" + FILTER,
+                Long.class,
+                status,
+                status,
+                model,
+                model));
     List<Draft> items =
         jdbc.query(
-            SELECT + where + " ORDER BY d.id DESC LIMIT ? OFFSET ?",
+            SELECT + FILTER + " ORDER BY d.id DESC LIMIT ? OFFSET ?",
             (row, index) -> draft(row, false),
-            values.toArray());
+            status,
+            status,
+            model,
+            model,
+            size,
+            (long) page * size);
     return new PageResponse<>(items, page, size, total, (int) ((total + size - 1) / size));
   }
 
@@ -126,19 +129,20 @@ public class ModelDraftService {
     String model = modelOf(draft.content());
     int current = currentVersion(model);
     long id =
-        jdbc.queryForObject(
-            "INSERT INTO engine.model_draft (model, content, base_version, source, request, "
-                + "created_by, created_by_name, updated_by_name) VALUES (?, ?, ?, ?, ?, ?, ?, ?) "
-                + "RETURNING id",
-            Long.class,
-            model,
-            draft.content(),
-            base(draft.base(), current),
-            source,
-            request(draft.request()),
-            actor.id(),
-            actor.name(),
-            actor.name());
+        Objects.requireNonNull(
+            jdbc.queryForObject(
+                "INSERT INTO engine.model_draft (model, content, base_version, source, request, "
+                    + "created_by, created_by_name, updated_by_name) "
+                    + "VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING id",
+                Long.class,
+                model,
+                draft.content(),
+                base(draft.base(), current),
+                source,
+                request(draft.request()),
+                actor.id(),
+                actor.name(),
+                actor.name()));
     return audited("MODEL_DRAFT_CREATED", get(id));
   }
 
@@ -254,10 +258,11 @@ public class ModelDraftService {
   }
 
   private int currentVersion(String model) {
-    return jdbc.queryForObject(
-        "SELECT COALESCE(max(version), 0) FROM engine.model_version WHERE model = ?",
-        Integer.class,
-        model);
+    return Objects.requireNonNull(
+        jdbc.queryForObject(
+            "SELECT COALESCE(max(version), 0) FROM engine.model_version WHERE model = ?",
+            Integer.class,
+            model));
   }
 
   private static int base(Integer asked, int current) {

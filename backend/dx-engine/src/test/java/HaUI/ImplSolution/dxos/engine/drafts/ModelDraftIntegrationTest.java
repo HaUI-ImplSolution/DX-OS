@@ -116,6 +116,19 @@ class ModelDraftIntegrationTest {
   }
 
   @Test
+  void theListIsFilteredByStatusAndModelAndPaged() {
+    var first = saved();
+    var second = saved();
+    service.discard(first.id(), ADMIN);
+
+    assertEquals(2, service.list(null, null, 0, 20).totalElements());
+    assertEquals(second.id(), service.list("open", "stock", 0, 20).items().get(0).id());
+    assertEquals(1, service.list("discarded", null, 0, 20).totalElements());
+    assertEquals(0, service.list(null, "other", 0, 20).totalElements());
+    assertEquals(first.id(), service.list(null, null, 1, 1).items().get(0).id());
+  }
+
+  @Test
   void aDraftIsAppliedOnceOnTheVersionItWasWrittenOn() {
     var draft = saved();
 

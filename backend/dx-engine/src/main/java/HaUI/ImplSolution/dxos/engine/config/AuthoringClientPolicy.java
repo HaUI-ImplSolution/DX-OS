@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 // and
 // accounts are not on the list.
 @Component
-public class AuthoringClientPolicy implements ClientAllowListPolicy {
+public final class AuthoringClientPolicy implements ClientAllowListPolicy {
 
   private static final List<AllowedRequest> ALLOWED =
       List.of(

@@ -521,6 +521,14 @@ services:
       AUTHORING_PUBLIC_URL: ${GATEWAY_PUBLIC_URL:?}
       # Core mode has no console, so a draft is reviewed with the dxos command
       AUTHORING_WEB_MODE: ${DXOS_MODE:-full}
+      # The chat of the console is off until the address and the name of a language model are set
+      AUTHORING_LLM_BASE_URL: ${AUTHORING_LLM_BASE_URL:-}
+      AUTHORING_LLM_API_KEY: ${AUTHORING_LLM_API_KEY:-}
+      AUTHORING_LLM_MODEL: ${AUTHORING_LLM_MODEL:-}
+      AUTHORING_LLM_HOURLY_LIMIT: ${AUTHORING_LLM_HOURLY_LIMIT:-60}
+    # A language model server of the host is reached as host.docker.internal
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - ./data/authoring/private:/run/secrets:ro
     tmpfs: ["/tmp:rw,nosuid,nodev,noexec,size=64m"]

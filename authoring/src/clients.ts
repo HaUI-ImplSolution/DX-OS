@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 // SPDX-License-Identifier: Apache-2.0
 
-// The two clients of the identity service that model authoring needs. Neither gets every role of a person: each
+// The two clients of the identity service that model authoring adds. Neither gets every role of a person: each
 // carries only the ADMIN realm role, which the synchronization maps to it.
 const managed = { 'dxos.authoring.managed': 'true' };
 
@@ -23,6 +23,9 @@ export const serviceClient = (clientId: string, secret: string) => ({
   defaultClientScopes: ['basic', 'acr', 'profile', 'email', 'roles'], optionalClientScopes: [],
   protocolMappers: [audience('dxos-api-audience', 'dxos-api')],
 });
+
+// The web app calls model authoring too, so its token also names the service. This mapper is added to its client.
+export const webAudience = (service: string) => audience('dxos-authoring-audience', service);
 
 // The public client an agent signs in with, through the browser of the person and back to a port of their machine.
 // The person confirms the connection, because any program of the machine can start this sign-in. Its token is meant

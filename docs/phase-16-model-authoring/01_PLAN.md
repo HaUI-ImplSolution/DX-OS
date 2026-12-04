@@ -10,6 +10,7 @@ Thứ tự làm: Spec → Swagger → Code.
 - Mỗi WP là một nhánh con tách từ nhánh phase và một pull request vào nhánh phase.
 - WP sau tách từ nhánh phase sau khi WP nó phụ thuộc đã merge.
 - Mỗi WP có một issue, WP16-01 đến WP16-10 lần lượt là #471 đến #480; nhánh con đặt `<type>/<issue#>-<slug>`, commit nhắc `#N`.
+- Phần chạy với máy chủ suy luận mã mở và mô hình mở của WP16-07 có issue riêng, #489.
 - Pull request con ghi `Refs #N`; merge xong thì đóng issue bằng tay kèm bình luận kết quả, vì GitHub chỉ tự đóng khi merge vào `main`.
 - Commit và push chỉ khi user ra lệnh cho lần đó.
 - Pull request vào nhánh phase không có CI, nên trước mỗi lần xin merge chạy tại máy: format, compile, `tsc`, test của phần đụng tới, các script `.github/scripts/check_*.py` liên quan; chạy trọn bộ để CI lo.
@@ -275,6 +276,11 @@ Cổng callback mặc định 18792; thời hạn phiên và cổng đổi bằn
 - Bộ đề mẫu chạy lại được bằng một lệnh và báo số đề đạt.
 
 **Phụ thuộc, lưu ý**: WP16-04, WP16-05, Q1.
+Chỉ token của ứng dụng web dùng được hội thoại; `authoring-sso` thêm audience `dxos-authoring` vào client `dxos-web`.
+Mô hình đang chạy chỉ được sửa sau khi AI đọc tệp của nó; AI chỉ sửa bản nháp của cuộc hội thoại hoặc bản nháp người dùng nêu số.
+Một lượt tối đa 16 lần gọi mô hình và 5 lần sửa tệp lỗi; mỗi người một lượt một lúc, số lượt một giờ đặt bằng `AUTHORING_LLM_HOURLY_LIMIT`, mặc định 60.
+Bộ đề mẫu ở `authoring/eval/cases.json`, đo bằng `python3 e2e/api/eval_authoring.py`.
+Phần bộ mở tự chạy theo dõi ở #489.
 
 ## WP16-08: AI review bản nháp
 

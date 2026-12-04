@@ -220,7 +220,8 @@ Flowable đặt `search_path` của kết nối nó dùng về `engine` và khô
   Nó có SQLite riêng và không truy cập cơ sở dữ liệu nghiệp vụ.
   Nó chạy trên network nội bộ không có đường ra Internet.
   Core kiểm quyền cùng `modelVersion` và `version` trong giao dịch ghi.
-- Dịch vụ [`authoring/`](./authoring/README.md) soạn tệp mô hình bằng AI: đổi token của quản trị viên rồi gọi các API soạn của lõi, không giữ dữ liệu và không áp dụng được.
+- Dịch vụ [`authoring/`](./authoring/README.md) soạn tệp mô hình bằng AI, qua MCP cho Agent của người dùng hoặc qua ô hội thoại của Console: đổi token của quản trị viên rồi gọi các API soạn của lõi, không giữ dữ liệu và không áp dụng được.
+- Dịch vụ AI của ô hội thoại do người triển khai cấu hình; chỉ dịch vụ soạn gọi ra đó, lõi không gọi mô hình nào.
 - Agent của quản trị viên nối vào dịch vụ này qua MCP ở `/mcp` và đăng nhập tại Keycloak; token của Agent chỉ gọi được dịch vụ soạn.
   Nó ở network riêng, tới được lõi, Keycloak và cổng vào, và có đường ra ngoài stack.
 - Chi tiết vận hành ở [`docs/OPERATIONS.md`](./docs/OPERATIONS.md), log và audit ở [`docs/MONITORING.md`](./docs/MONITORING.md), webhook và lịch sử chống sửa ở [`docs/INTEGRATIONS.md`](./docs/INTEGRATIONS.md).

@@ -4,7 +4,7 @@ Ký hiệu: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[-]` bỏ (ghi lý 
 
 ## WP16-01: Plan và kiểm trước
 
-- [ ] WP16-01-DOC-01 Thư mục plan vào pull request đầu của nhánh phase.
+- [x] WP16-01-DOC-01 Thư mục plan vào pull request đầu của nhánh phase.
 - [x] WP16-01-INFRA-01 Token đổi khi client Agent tắt full scope.
 - [x] WP16-01-INFRA-02 Phiên offline và thời hạn.
 - [x] WP16-01-INFRA-03 Route `.well-known` ở APISIX.
@@ -54,13 +54,13 @@ Ký hiệu: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[-]` bỏ (ghi lý 
 
 ## WP16-07: Soạn bằng hội thoại
 
-- [ ] WP16-07-AI-01 Vòng soạn: công cụ, hỏi lại, tự sửa có giới hạn, từ chối phần ngoài định dạng.
-- [ ] WP16-07-AI-02 Bộ đề mẫu do thành viên viết và lệnh đo.
-- [ ] WP16-07-AI-03 Chạy với máy chủ suy luận mã mở và mô hình mở.
-- [ ] WP16-07-BE-01 [authoring] API hội thoại, giới hạn yêu cầu, báo trạng thái cấu hình.
-- [ ] WP16-07-FE-01 Ô hội thoại, thông báo dữ liệu gửi ra ngoài.
-- [ ] WP16-07-INFRA-01 Biến `AUTHORING_LLM_*`, audience trên client web.
-- [ ] WP16-07-TEST-01 Case T16-10 đến T16-12.
+- [x] WP16-07-AI-01 Vòng soạn: công cụ, hỏi lại, tự sửa có giới hạn, từ chối phần ngoài định dạng.
+- [x] WP16-07-AI-02 Bộ đề mẫu do thành viên viết và lệnh đo.
+- [-] WP16-07-AI-03 Chạy với máy chủ suy luận mã mở và mô hình mở: tách thành #489.
+- [x] WP16-07-BE-01 [authoring] API hội thoại, giới hạn yêu cầu, báo trạng thái cấu hình.
+- [x] WP16-07-FE-01 Ô hội thoại, thông báo dữ liệu gửi ra ngoài.
+- [x] WP16-07-INFRA-01 Biến `AUTHORING_LLM_*`, audience trên client web.
+- [x] WP16-07-TEST-01 Case T16-10 đến T16-12.
 
 ## WP16-08: AI review
 

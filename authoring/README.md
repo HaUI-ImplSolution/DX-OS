@@ -18,6 +18,8 @@ Nền tảng không kèm và không bắt buộc một mô hình ngôn ngữ hay
 | `dxos-authoring` | Bí mật, chỉ đổi token | Audience `dxos-api`, chỉ mang vai realm `ADMIN` |
 | `dxos-agent` | Công khai, Authorization Code + PKCE, hỏi người dùng đồng ý, callback localhost cổng cố định, phiên offline | Audience chỉ là `dxos-authoring`, chỉ mang vai realm `ADMIN` |
 
+Nó cũng thêm audience `dxos-authoring` vào client `dxos-web`, để bảng điều khiển gọi được dịch vụ.
+
 Client đã có mà không do DX-OS quản lý thì không bị sửa.
 Khi Keycloak chưa nhận client, dịch vụ vẫn healthy; lời gọi cần tới lõi bị từ chối.
 
@@ -27,6 +29,21 @@ Khi Keycloak chưa nhận client, dịch vụ vẫn healthy; lời gọi cần t
 Yêu cầu thiếu token nhận 401 kèm đường dẫn metadata (RFC 9728), từ đó Agent tìm tới Keycloak (RFC 8414).
 Yêu cầu từ trang web khác nguồn bị từ chối.
 Cách nối Agent ở [`docs/OPERATIONS.md`](../docs/OPERATIONS.md#kết-nối-agent-soạn-mô-hình).
+
+## Hội thoại
+
+`src/chat/` chạy vòng soạn của ô hội thoại trong bảng điều khiển trên cùng lớp công cụ, trừ `read_spec` vì hướng dẫn định dạng đã nằm trong lời dẫn.
+
+- Dịch vụ AI là một địa chỉ OpenAI-compatible, gọi bằng `fetch`, không thêm thư viện.
+- Mô hình đang chạy chỉ được sửa sau khi AI đã đọc tệp của nó trong lượt đó.
+- AI chỉ sửa bản nháp của chính cuộc hội thoại, hoặc bản nháp người dùng nêu số dạng `#12`; bản nháp của cuộc hội thoại được sửa tiếp thay vì lưu thêm.
+- Một lượt có tối đa 16 lần gọi mô hình và 5 lần sửa tệp lỗi, và kết thúc trước khi token của người gọi hết hạn.
+- Dịch vụ AI trả 429 hoặc 503 thì lượt chờ rồi gọi lại, tối đa ba lần; bị đòi chờ quá một phút thì báo hết sức chứa.
+- Chỉ token của ứng dụng web dùng được; Agent mang mô hình của nó.
+- Dịch vụ không lưu hội thoại: bảng điều khiển gửi lại cả cuộc mỗi lượt.
+
+Cấu hình ở [`docs/OPERATIONS.md`](../docs/OPERATIONS.md#soạn-bằng-hội-thoại-trong-console).
+Bộ đề mẫu ở `eval/cases.json`; `python3 e2e/api/eval_authoring.py` đo chúng trên một stack đã cấu hình dịch vụ AI.
 
 ## Công cụ soạn
 
@@ -50,12 +67,14 @@ Qua MCP, kết quả về bản nháp có thêm `reviewUrl`, đường dẫn mà
 | `GET /authoring-api/v1/features` | Không | `enabled`; `ready` đúng khi đã có secret của client |
 | `GET /authoring-api/v1/me` | Bearer | Người gọi, nguồn và số mô hình đọc được từ lõi bằng token đã đổi |
 | `GET /authoring-api/v1/openapi.json` | Bearer | OpenAPI của dịch vụ |
+| `GET /authoring-api/v1/chat` | Bearer của ứng dụng web | `enabled`, địa chỉ và tên mô hình nhận nội dung |
+| `POST /authoring-api/v1/chat` | Bearer của ứng dụng web | Một lượt: `messages` là cả cuộc hội thoại, `draft` là bản nháp đang soạn; trả NDJSON gồm `step`, `ping`, rồi `done` hoặc `error` |
 | `POST /mcp` | Bearer | Máy chủ MCP với các công cụ soạn |
 | `GET /.well-known/oauth-protected-resource[/mcp]` | Không | Nơi Agent đăng nhập |
 
 ## Cấu hình
 
-Compose đặt sẵn mọi biến; ba biến một bản cài có thể đổi ghi ở [`docs/OPERATIONS.md`](../docs/OPERATIONS.md#kết-nối-agent-soạn-mô-hình).
+Compose đặt sẵn mọi biến; biến một bản cài có thể đổi ghi ở [`docs/OPERATIONS.md`](../docs/OPERATIONS.md#kết-nối-agent-soạn-mô-hình) và mục hội thoại cạnh đó.
 Secret của client do `authoring-init` sinh một lần ở `deploy/data/authoring/private/client.secret`; mô tả hai client nằm ở `deploy/data/authoring/sso/`.
 
 ## Phát triển
@@ -66,8 +85,8 @@ npm ci --ignore-scripts
 npm test
 ```
 
-`npm test` build, đối chiếu danh sách mã nhúng với gói đã cài (`scripts/bundled.mjs check`) rồi chạy test với một dịch vụ định danh và một lõi giả, gồm client MCP mã mở.
-`python3 e2e/api/check_agent.py` kiểm đăng nhập và MCP trên stack đang chạy.
+`npm test` build, đối chiếu danh sách mã nhúng với gói đã cài (`scripts/bundled.mjs check`) rồi chạy test với một dịch vụ định danh và một lõi giả, gồm client MCP mã mở, và hội thoại với một mô hình giả.
+`python3 e2e/api/check_agent.py` kiểm đăng nhập và MCP, `check_chat.py` kiểm đường của ô hội thoại trên stack đang chạy.
 
 ## Giấy phép
 

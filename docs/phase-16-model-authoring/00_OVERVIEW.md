@@ -97,7 +97,7 @@ Hướng MCP chạy trọn trước vì không cần khóa LLM; ô hội thoại
 
 | # | Câu hỏi | Lựa chọn và khuyến nghị | Cần trước | Kết luận |
 |---|---|---|---|---|
-| Q1 | LLM thử đầu tiên cho ô hội thoại và AI review | Dịch vụ OpenAI-compatible đã có khóa / mô hình mở tự chạy; dù chọn gì vẫn phải đạt một lần với bộ mở theo D15 | WP16-07 | _(user cân nhắc sau)_ |
+| Q1 | LLM thử đầu tiên cho ô hội thoại và AI review | Dịch vụ OpenAI-compatible đã có khóa / mô hình mở tự chạy; dù chọn gì vẫn phải đạt một lần với bộ mở theo D15 | WP16-07 | Dịch vụ OpenAI-compatible đã có khóa (Gemini) dùng khi phát triển, không thuộc sản phẩm; bộ mở tự chạy ở #489 |
 | Q2 | CI cho nhánh phase | Thêm bộ lọc nhánh / không | WP16-01 | Không thêm; kiểm khi nhánh phase có pull request vào `Khuong/main` |
 | Q3 | Viết test | | WP16-02 | Được viết test |
 | Q4 | Bộ đề mẫu đo chất lượng soạn | | WP16-07 | Có |

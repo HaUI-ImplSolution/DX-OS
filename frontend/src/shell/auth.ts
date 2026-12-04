@@ -73,6 +73,13 @@ export async function getToken(): Promise<string | null> {
   return oidcUser && !oidcUser.expired ? oidcUser.access_token : null;
 }
 
+// A token that lasts at least the given seconds, renewed first when it does not: a long call is bounded by it.
+export async function getTokenLasting(seconds: number): Promise<string | null> {
+  let oidcUser = await userManager.getUser();
+  if (oidcUser && (oidcUser.expires_in ?? 0) < seconds) oidcUser = await userManager.signinSilent().catch(() => oidcUser);
+  return oidcUser && !oidcUser.expired ? oidcUser.access_token : null;
+}
+
 const RETURN_PATH_KEY = "dxos.returnPath";
 
 // Remembers the page that asked for a login, so the callback can return to it.

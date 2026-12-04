@@ -19,6 +19,10 @@ Nâng cấp từ `2.1.2` giữ nguyên dữ liệu; một migration mới thêm 
 - **Nhờ AI rà**: một lượt AI đọc bản nháp so với lời yêu cầu và bản đang chạy; cảnh báo không chặn áp dụng.
 - Tab **Kết nối Agent** và `/api/v1/agent-sessions`: lệnh nối điền sẵn, xem và thu hồi phiên Agent.
 
+### Phụ thuộc
+
+- `dompurify` của ứng dụng web và trang tài liệu lên `3.5.1`, sửa CVE-2026-144292 (mức cao).
+
 ### Phân quyền
 
 - Lõi giới hạn token của dịch vụ soạn vào các API soạn, mặc định từ chối mọi API khác.

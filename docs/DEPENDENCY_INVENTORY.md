@@ -193,7 +193,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `detect-libc` | 2.1.2 | Apache-2.0 | dev |  |
 | `diacritic` | 0.0.2 | MIT | prod |  |
 | `dom-helpers` | 5.2.1 | MIT | prod |  |
-| `dompurify` | 3.4.17 | MPL-2.0 OR Apache-2.0 | prod |  |
+| `dompurify` | 3.5.1 | MPL-2.0 OR Apache-2.0 | prod |  |
 | `dunder-proto` | 1.0.1 | MIT | prod |  |
 | `error-ex` | 1.3.4 | MIT | prod |  |
 | `es-define-property` | 1.0.1 | MIT | prod |  |
@@ -979,7 +979,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `domelementtype` | 2.3.0 | BSD-2-Clause | prod |  |
 | `domhandler` | 4.3.1 | BSD-2-Clause | prod |  |
 | `domhandler` | 5.0.3 | BSD-2-Clause | prod |  |
-| `dompurify` | 3.4.17 | MPL-2.0 OR Apache-2.0 | prod |  |
+| `dompurify` | 3.5.1 | MPL-2.0 OR Apache-2.0 | prod |  |
 | `domutils` | 2.8.0 | BSD-2-Clause | prod |  |
 | `domutils` | 3.2.2 | BSD-2-Clause | prod |  |
 | `dot-case` | 3.0.4 | MIT | prod |  |

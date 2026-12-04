@@ -114,7 +114,7 @@ Mốc chạy trọn đầu tiên là WP16-04 cùng WP16-06: soạn bằng Claude
 **Hướng làm**
 
 - `dx-core` thêm một hợp đồng giới hạn theo client: mã client và danh sách cặp phương thức, đường dẫn được phép; mặc định từ chối. `ClientRestrictionPolicy` giữ nguyên vì nó bỏ qua tài khoản staff.
-- `dx-engine` khai danh sách cho client soạn: `GET /api/v1/models`, `/models/schema`, `/models/families`, `/models/templates`, `/models/{model}/versions`, `/models/{model}/versions/{version}`; `POST /api/v1/models/plan`, `/merge`, `/diagram`; các API bản nháp trừ áp dụng.
+- `dx-engine` khai danh sách cho client soạn: `GET /api/v1/models`, `/models/schema`, `/models/families`, `/models/templates`, `/models/{model}/versions`, `/models/{model}/versions/{version}`; `POST /api/v1/models/plan`, `/merge`, `/diagram`; các API bản nháp trừ áp dụng và bỏ.
 - Vai `ADMIN` vẫn được kiểm như trước, sau lớp giới hạn.
 
 **Phạm vi ảnh hưởng**
@@ -145,7 +145,8 @@ Mốc chạy trọn đầu tiên là WP16-04 cùng WP16-06: soạn bằng Claude
 - Bản nháp giữ: tên mô hình, nội dung, phiên bản gốc, người tạo, nguồn (`console` hoặc `agent`), lời yêu cầu, trạng thái, kết quả AI review kèm hash nội dung đã review.
 - Tạo và sửa nháp chạy bộ đọc mô hình; nội dung lỗi được trả lỗi theo dòng và cột, không lưu.
 - Áp dụng đi qua đúng đường áp dụng đang có, với `base` là phiên bản gốc và `accept` do người chọn.
-- CLI: `dxos model draft list | show <id> | apply <id>`, để chế độ chỉ lõi áp dụng được nháp.
+- Mỗi lần sửa nội dung tăng số lần sửa của nháp; áp dụng và sửa phải nêu số đã đọc, nên cái được áp dụng đúng là cái đã xem.
+- CLI: `dxos model draft list | show <id> | apply <id> --revision N`, để chế độ chỉ lõi áp dụng được nháp.
 
 **Phạm vi ảnh hưởng**
 

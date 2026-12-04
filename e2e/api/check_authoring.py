@@ -72,7 +72,8 @@ def authoring_calls(notes):
     return [("GET", "/models", None), ("GET", "/models/schema", None), ("GET", "/models/families", None),
             ("GET", "/models/templates", None), ("GET", "/models/notes/versions", None),
             ("GET", "/models/notes/versions/1", None), ("POST", "/models/plan", notes),
-            ("POST", "/models/merge", notes), ("POST", "/models/diagram", notes)]
+            ("POST", "/models/merge", notes), ("POST", "/models/diagram", notes),
+            ("GET", "/model-drafts", None)]
 
 
 # Rollback, resume and abandon name a model that does not exist, so a token that is let through
@@ -84,6 +85,7 @@ def other_calls(notes):
             ("GET", "/models/notes/data-catalog", None), ("GET", "/data/notes/note", None),
             ("POST", "/data/notes/note", {"title": "x"}), ("GET", "/users", None),
             ("POST", "/users", {"username": "zz_authoring"}), ("GET", "/audit-logs", None),
+            ("POST", "/model-drafts/0/apply?revision=1", None),
             ("GET", "/meta/models", None)]
 
 
@@ -133,6 +135,17 @@ def main():
         answers = run(token, authoring_calls(notes))
         wrong = {call: status for call, (status, _) in answers.items() if status != 200}
         rt.check("T16-01 the same token reads and checks model files", not wrong, str(wrong))
+
+        status, body = kc.api(token, "POST", "/model-drafts", {"content": notes, "source": "agent"})
+        draft = body["data"]["id"] if status == 200 else 0
+        kept = [status, kc.api(token, "GET", f"/model-drafts/{draft}")[0],
+                kc.api(token, "PUT", f"/model-drafts/{draft}", {"content": notes, "revision": 1})[0]]
+        applying = kc.api(token, "POST", f"/model-drafts/{draft}/apply?revision=2")
+        discarding = kc.api(token, "DELETE", f"/model-drafts/{draft}")
+        rt.check("T16-01 the same token saves, reads and changes a draft", kept == [200] * 3, str(kept))
+        rt.check("T16-01 and can neither apply nor discard it", refused(applying) and refused(discarding),
+                 f"{applying} {discarding}")
+        kc.api(admin, "DELETE", f"/model-drafts/{draft}")
 
         # Core mode runs no assistant.
         assistant = f"{kc.BASE}/assistant-api/v1/me"

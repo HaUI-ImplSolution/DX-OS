@@ -13,4 +13,8 @@ public record AllowedRequest(String method, String pathPattern) {
   public static AllowedRequest post(String pathPattern) {
     return new AllowedRequest("POST", pathPattern);
   }
+
+  public static AllowedRequest put(String pathPattern) {
+    return new AllowedRequest("PUT", pathPattern);
+  }
 }

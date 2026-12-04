@@ -67,6 +67,7 @@ Gateway ở cổng `APISIX_HOST_PORT` (mặc định 9080); từ trình duyệt 
 | `dxos lint <tệp>...` | Kiểm tệp mô hình bằng bộ đọc của backend, không cần hệ thống đang chạy ([Kiểm tệp mô hình](#kiểm-tệp-mô-hình-và-rào-chắn-của-lõi)) |
 | `dxos conformance <mô hình> [--allow-test-users]` | Kiểm các rào chắn của lõi cho một mô hình đã áp dụng ([Kiểm tệp mô hình](#kiểm-tệp-mô-hình-và-rào-chắn-của-lõi)) |
 | `dxos model upgrade [--write] <tệp>` | Xem diff nâng tuần tự tệp lên format hiện hành; `--write` thay tệp nguyên tử sau khi in diff ([Nâng format](#nâng-format-tệp-mô-hình)) |
+| `dxos model draft list`, `show <số>`, `apply <số> --revision N [--accept MỨC]` | Liệt kê, đọc kèm kế hoạch và áp dụng bản nháp mô hình ([Bản nháp mô hình](#bản-nháp-mô-hình)) |
 | `dxos model merge <tệp>` | In tệp mô hình đầy đủ của một tệp có `extends` (xem [`MODEL.md`](./MODEL.md#mở-rộng-từ-mẫu)) |
 | `dxos gitops sync [models\|infra]`, `status [models\|infra]`, `approve [infra] <commit> [--accept MỨC]`, `install`, `uninstall` | Kéo hạ tầng và tệp mô hình từ git, so với bản cài và mô hình đang chạy; `install` chạy mỗi 5 phút bằng systemd user timer ([Kéo từ git](#kéo-từ-git-gitops)) |
 
@@ -267,6 +268,15 @@ Việc kiểm lệch chỉ chạy khi xem kế hoạch hoặc áp dụng, không
 Lệnh đăng nhập bằng client `dxos-cli` của realm, dùng `DXOS_CLI_SECRET` trong `.env`; tài khoản dịch vụ của client giữ vai `ADMIN`, và lịch sử áp dụng ghi tên nó (`service-account-dxos-cli`).
 Bí mật nằm trong `.env` của máy chủ, nên chạy được trong pipeline GitOps trên chính máy đó.
 Realm đã import từ trước chưa có client này: thêm client `dxos-cli` ở Keycloak Admin Console (mở theo [Keycloak Admin Console](#keycloak-admin-console)) hoặc dựng lại realm.
+
+### Bản nháp mô hình
+
+Bản nháp là tệp mô hình đã lưu trên hệ thống để một quản trị viên xem rồi mới áp dụng ([`API.md`](./API.md)).
+`dxos model draft list` liệt kê các nháp đang mở, `--all` thêm nháp đã áp dụng và đã bỏ.
+`dxos model draft show <số>` in nguồn, người lưu, lời yêu cầu, nội dung và kế hoạch của nháp so với mô hình đang chạy, kèm lệnh áp dụng.
+`dxos model draft apply <số> --revision N [--accept MỨC]` áp dụng đúng lần sửa `N` đã đọc; nháp đã sửa sau đó thì bị từ chối và cần đọc lại.
+Mô hình đã đổi phiên bản kể từ khi nháp được viết thì nháp ghi là cũ và không áp dụng được.
+Chế độ chỉ lõi áp dụng nháp bằng các lệnh này.
 
 ### Kiểm tệp mô hình và rào chắn của lõi
 

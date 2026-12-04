@@ -20,12 +20,12 @@ Ký hiệu: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[-]` bỏ (ghi lý 
 
 ## WP16-03: Bản nháp mô hình
 
-- [ ] WP16-03-DOC-01 Spec và Swagger của `/api/v1/model-drafts`.
-- [ ] WP16-03-DATA-01 [dx-engine] Migration `V14`.
-- [ ] WP16-03-BE-01 [dx-engine] Tạo, danh sách, xem, sửa, bỏ.
-- [ ] WP16-03-BE-02 [dx-engine] Áp dụng nháp, đánh dấu nháp cũ, ghi nhật ký quản trị.
-- [ ] WP16-03-INFRA-01 `dxos model draft list | show | apply`.
-- [ ] WP16-03-TEST-01 Case T16-03, T16-04.
+- [x] WP16-03-DOC-01 Spec và Swagger của `/api/v1/model-drafts`.
+- [x] WP16-03-DATA-01 [dx-engine] Migration `V14`.
+- [x] WP16-03-BE-01 [dx-engine] Tạo, danh sách, xem, sửa, bỏ.
+- [x] WP16-03-BE-02 [dx-engine] Áp dụng nháp, đánh dấu nháp cũ, ghi nhật ký quản trị.
+- [x] WP16-03-INFRA-01 `dxos model draft list | show | apply`.
+- [x] WP16-03-TEST-01 Case T16-03, T16-04.
 
 ## WP16-04: Màn xem lại
 

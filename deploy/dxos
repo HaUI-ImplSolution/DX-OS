@@ -35,6 +35,9 @@
 #                              --write replaces the file atomically after printing the diff
 #   dxos model merge <model-file>
 #                              print the complete model of a file that extends a template, as plan and apply use it
+#   dxos model draft list [--all] | show <id> | apply <id> --revision N [--accept SAFE|MIGRATION|LOSS]
+#                              the saved model drafts: list them (--all with the applied and discarded ones), read one
+#                              with its plan, apply the revision that was read
 #   dxos model project <model> <project|->
 #                              put an applied model in a project, - takes it out
 #   dxos history verify|anchor check that the history of records was not changed, or anchor it now

@@ -3,10 +3,10 @@
 import { chmodSync, chownSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { isAbsolute, join } from 'node:path';
-import { agentClient, serviceClient } from './clients.js';
+import { agentClient, serviceClient, webAudience } from './clients.js';
 
-// Prepares, as root and before the service starts, the secret of its client in the identity service and the
-// descriptions of the two clients that are registered there. A secret that exists is kept.
+// Prepares, as root and before the service starts, the secret of its client in the identity service, the descriptions
+// of the two clients that are registered there and the mapper added to the web client. A secret that exists is kept.
 const [command, directory] = process.argv.slice(2);
 if (command !== 'prepare' || !directory || !isAbsolute(directory) || directory === '/') {
   console.error('usage: node dist/setup.js prepare <absolute directory>');
@@ -30,6 +30,7 @@ if (!existsSync(secret)) writeFileSync(secret, randomBytes(32).toString('base64u
 const files = {
   'service.json': serviceClient(clientId, readFileSync(secret, 'utf8').trim()),
   'agent.json': agentClient(clientId, callbackPort, idleDays),
+  'web-audience.json': webAudience(clientId),
 };
 for (const [name, content] of Object.entries(files))
   writeFileSync(join(sso, name), JSON.stringify(content), { mode: 0o600 });

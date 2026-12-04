@@ -43,8 +43,9 @@ Cơ sở dữ liệu `keycloak` và vai `keycloak_app` do [`deploy/postgres/init
 
 - Mật khẩu chỉ nằm ở Keycloak, lưu dạng băm Argon2id (mặc định của Keycloak 26).
 - `dxos-web` có mapper `dxos-api-audience` thêm `dxos-api` vào `aud`; dịch vụ lõi (`security.jwt.audience`) trả `401` cho token thiếu audience.
+- `authoring-sso` thêm cho `dxos-web` mapper `dxos-authoring-audience`, kể cả với realm đã import, để token của web gọi được hội thoại soạn mô hình.
 - `dxos-web` có mapper `groups` đưa tên nhóm vào token; quyền `unit` của mô hình dựa trên claim này, nên đổi nhóm chỉ có hiệu lực khi người dùng lấy token mới.
-- Client `dxos-browser-<tên>` có cùng mapper audience, nhóm và scope vai như `dxos-web`, nhưng chỉ nhận các redirect URI đã đưa cho lệnh đăng ký và không có secret, password grant hay service account.
+- Client `dxos-browser-<tên>` có cùng mapper `dxos-api-audience`, nhóm và scope vai như `dxos-web`, nhưng chỉ nhận các redirect URI đã đưa cho lệnh đăng ký và không có secret, password grant hay service account.
 - Áp dụng mô hình tạo client, vai và nhóm bằng tài khoản dịch vụ `dxos-backend-admin`, và không xóa chúng khi mô hình bỏ đi; Hủy bỏ lần áp dụng đầu của một mô hình xóa client `dxos-m-<mô hình>` (nhóm đơn vị được giữ vì các mô hình dùng chung).
 - Vai của mô hình nằm ở client riêng `dxos-m-<mô hình>` (không cho ai đăng nhập), nên hai mô hình dùng được cùng tên vai mà người giữ không chung.
 - `dxos-web` giữ `fullScopeAllowed` mặc định (bật) và scope mặc định `roles`, nên token mang vai client ở `resource_access`; tắt một trong hai thì người dùng mất quyền vào mọi mô hình.

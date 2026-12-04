@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 // SPDX-License-Identifier: Apache-2.0
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, MenuItem, Skeleton, Snackbar, Tab, Tabs, TextField } from "@mui/material";
 import AccountTreeOutlinedIcon from "@mui/icons-material/AccountTreeOutlined";
@@ -8,6 +8,7 @@ import AutoAwesomeMosaicOutlinedIcon from "@mui/icons-material/AutoAwesomeMosaic
 import EditNoteOutlinedIcon from "@mui/icons-material/EditNoteOutlined";
 import FactCheckOutlinedIcon from "@mui/icons-material/FactCheckOutlined";
 import FolderOutlinedIcon from "@mui/icons-material/FolderOutlined";
+import ForumOutlinedIcon from "@mui/icons-material/ForumOutlined";
 import LayersOutlinedIcon from "@mui/icons-material/LayersOutlined";
 import ApiOutlinedIcon from "@mui/icons-material/ApiOutlined";
 import PeopleOutlineIcon from "@mui/icons-material/PeopleOutline";
@@ -15,6 +16,8 @@ import SyncAltIcon from "@mui/icons-material/SyncAlt";
 import { Title } from "react-admin";
 import PageHeader from "../shell/PageHeader";
 import { getProjectScope, getSchema, listTemplates, type Draft, type ProjectScope, type Template } from "./api";
+import { getChatStatus, type ChatStatus } from "./chatApi";
+import ChatTab from "./ChatTab";
 import DraftReview from "./DraftReview";
 import DraftsTab from "./DraftsTab";
 import { describeSchema } from "./formGuide";
@@ -93,6 +96,7 @@ function ScopedConsole({ projects }: { projects: ProjectScope["projects"] }) {
 }
 
 const DRAFTS_TAB = 8;
+const CHAT_TAB = 9;
 
 // The control panel of the implementer: pick a template, write the model, see the plan, apply, and
 // review the saved drafts. ?draft=<id> opens the review of that draft.
@@ -105,6 +109,8 @@ function FullConsole() {
   const [draft, setDraft] = useState<EditedDraft | null>(null);
   const [schema, setSchema] = useState<Record<string, unknown> | null>(null);
   const [templates, setTemplates] = useState<Template[]>([]);
+  // Offered only when a language model is configured.
+  const [chat, setChat] = useState<ChatStatus | null>(null);
   const [text, setText] = useState(BLANK);
   const [source, setSource] = useState(t("Tệp mới"));
   const [refresh, setRefresh] = useState(0);
@@ -115,7 +121,11 @@ function FullConsole() {
   const baselineRef = useRef(text);
   textRef.current = text;
 
-  useEffect(() => guardUnsavedWork(() => textRef.current !== baselineRef.current), []);
+  const chatHeld = useRef(false);
+  const holdChat = useCallback((holds: boolean) => {
+    chatHeld.current = holds;
+  }, []);
+  useEffect(() => guardUnsavedWork(() => textRef.current !== baselineRef.current || chatHeld.current), []);
 
   useEffect(() => {
     Promise.all([getSchema(), listTemplates()]).then(
@@ -127,6 +137,10 @@ function FullConsole() {
       },
       (e: unknown) => setError(e instanceof Error ? e.message : t("Không đọc được dữ liệu của bảng điều khiển")),
     );
+  }, []);
+
+  useEffect(() => {
+    void getChatStatus().then(setChat);
   }, []);
 
   // What waits for an answer while the editor holds changes that are not applied.
@@ -184,6 +198,7 @@ function FullConsole() {
       >
         <Tab value={0} icon={<LayersOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Mô hình đang chạy")} />
         <Tab value={1} icon={<AutoAwesomeMosaicOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Thư viện mẫu")} />
+        {chat?.enabled && <Tab value={CHAT_TAB} icon={<ForumOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Soạn bằng lời")} />}
         <Tab value={2} icon={<EditNoteOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Soạn và áp dụng")} />
         <Tab value={DRAFTS_TAB} icon={<FactCheckOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Bản nháp")} />
         <Tab value={3} icon={<SyncAltIcon fontSize="small" />} iconPosition="start" label={t("Hàng đợi sự kiện")} />
@@ -212,6 +227,12 @@ function FullConsole() {
       )}
       {schema && tab === 1 && (
         <TemplatesTab templates={templates} onUse={(template) => edit(template.content, t("Mẫu {name}", { name: template.name }))} />
+      )}
+      {/* Kept while another tab shows, so the conversation is still there after a review. */}
+      {schema && chat?.enabled && (
+        <Box sx={{ display: tab === CHAT_TAB ? "block" : "none" }}>
+          <ChatTab status={chat} onReview={review} onSaved={() => setRefresh((value) => value + 1)} onHolds={holdChat} />
+        </Box>
       )}
       {schema && tab === 2 && (
         <EditorTab

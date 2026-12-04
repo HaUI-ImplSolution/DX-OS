@@ -14,7 +14,7 @@ export type Core = {
 
 const LIMIT = 4 * 1048576;
 
-async function read(response: Response): Promise<string> {
+export async function readAnswer(response: Response): Promise<string> {
   const reader = response.body?.getReader();
   if (!reader) return '';
   const parts: Uint8Array[] = []; let bytes = 0;
@@ -51,7 +51,7 @@ export class CoreClient {
         : 'The core did not answer; read the drafts before trying again');
     }
     let answer: { success?: boolean; data?: unknown; errorCode?: unknown; message?: unknown };
-    try { answer = JSON.parse(await read(response)) as typeof answer; }
+    try { answer = JSON.parse(await readAnswer(response)) as typeof answer; }
     catch { throw new ApiError(502, 'ERR_CORE_RESPONSE', 'The core returned an invalid answer'); }
     if (response.ok && answer.success === true) return answer.data as T;
     // A refusal of the request is passed on as the core worded it; anything else is not.

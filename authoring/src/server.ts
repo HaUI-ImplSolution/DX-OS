@@ -9,15 +9,17 @@ import { TokenExchange } from './auth/exchange.js';
 import { CoreClient } from './core/client.js';
 import { mcpEndpoint } from './mcp/server.js';
 import { authoringTools } from './tools/authoring.js';
+import { llmConfig } from './chat/llm.js';
+import { chatRoutes, type ChatConfig } from './chat/routes.js';
 
 // publicUrl is the address of the gateway that people and agents use; issuer signs their tokens; web is false in core
-// mode, which has no console.
+// mode, which has no console; chat is left out when no language model is configured.
 export type Services = {
   verify: ReturnType<typeof identityVerifier>; exchange: TokenExchange; core: CoreClient;
-  publicUrl: URL; issuer: string; guideFile: string; web?: boolean;
+  publicUrl: URL; issuer: string; guideFile: string; web?: boolean; chat?: ChatConfig | undefined;
 };
 
-export async function createServer({ verify, exchange, core, publicUrl, issuer, guideFile, web }: Services) {
+export async function createServer({ verify, exchange, core, publicUrl, issuer, guideFile, web, chat }: Services) {
   const app = Fastify({ bodyLimit: 1048576, requestTimeout: 60000, logger: false });
   await app.register(swagger, { openapi: {
     info: { title: 'DX-OS Model Authoring API', version: '2.1.2',
@@ -50,6 +52,8 @@ export async function createServer({ verify, exchange, core, publicUrl, issuer, 
     const models = await core.as(caller).call<unknown[]>('GET', '/models');
     return { success: true, message: 'OK', data: { subject: caller.subject, source: caller.source, models: models.length } };
   });
+
+  chatRoutes(app, { chat, verify, core, tools: authoringTools(guideFile), guideFile });
 
   // How an agent finds where to sign in (RFC 9728). offline_access gives the agent a session it can renew.
   const resource = new URL('/mcp', publicUrl).toString();
@@ -99,7 +103,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     consoleClient: required('AUTHORING_CONSOLE_CLIENT'), agentClient: required('AUTHORING_AGENT_CLIENT') });
   const exchange = new TokenExchange({ issuer, jwksUrl, clientId, tokenUrl: new URL(required('AUTHORING_OIDC_TOKEN_URL')),
     secretFile: required('AUTHORING_CLIENT_SECRET_FILE'), coreAudience: required('AUTHORING_CORE_AUDIENCE') });
-  const app = await createServer({ verify, exchange, core: new CoreClient(new URL(required('AUTHORING_CORE_URL')), exchange),
+  const llm = llmConfig(process.env, console.warn);
+  const perHour = Number(process.env.AUTHORING_LLM_HOURLY_LIMIT?.trim() || 60);
+  if (!Number.isInteger(perHour) || perHour < 1) throw new Error('AUTHORING_LLM_HOURLY_LIMIT must be a whole number from 1');
+  const app = await createServer({ verify, exchange, chat: llm && { ...llm, perHour }, core: new CoreClient(new URL(required('AUTHORING_CORE_URL')), exchange),
     publicUrl: new URL(required('AUTHORING_PUBLIC_URL')), issuer,
     web: process.env.AUTHORING_WEB_MODE?.trim() !== 'core',
     guideFile: fileURLToPath(new URL('../guide/MODEL.md', import.meta.url)) });

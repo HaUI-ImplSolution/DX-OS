@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 # SPDX-License-Identifier: Apache-2.0
-# Synchronizes the two clients of model authoring during stack startup: the confidential client of the service and the
-# public client agents sign in with. Other clients, users and roles are not changed.
+# Synchronizes the clients of model authoring during stack startup: the confidential client of the service and the
+# public client agents sign in with, and adds the audience of the service to the web client. Other clients, users and
+# roles are not changed.
 set -euo pipefail
 config="$(mktemp /tmp/kcadm-authoring.XXXXXX)"
 trap 'rm -f "$config"' EXIT
@@ -44,4 +45,11 @@ for file in /bootstrap/service.json /bootstrap/agent.json; do
   done
   printf '[%s]' "$role" | kc create "clients/$client/scope-mappings/realm" -r dxos -f - >/dev/null
 done
+
+# The web app calls model authoring too: only this mapper of its client is set.
+web="$(kc get clients -r dxos -q clientId=dxos-web --fields id --format csv --noquotes)"
+[[ -n "$web" ]] || fail "The realm has no dxos-web client; the console cannot call model authoring."
+mapper="$(id_of "clients/$web/protocol-mappers/models" dxos-authoring-audience)"
+[[ -z "$mapper" ]] || kc delete "clients/$web/protocol-mappers/models/$mapper" -r dxos >/dev/null
+kc create "clients/$web/protocol-mappers/models" -r dxos -f /bootstrap/web-audience.json >/dev/null
 echo "The clients of model authoring are ready; other clients, users and roles were not changed."

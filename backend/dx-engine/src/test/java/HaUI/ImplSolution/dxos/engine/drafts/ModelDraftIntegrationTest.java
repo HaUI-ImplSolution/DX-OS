@@ -32,6 +32,7 @@ import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
+import tools.jackson.databind.ObjectMapper;
 
 // Drafts on PostgreSQL: what is saved, and what keeps a draft from being applied. Applying itself
 // stands in as a test double.
@@ -237,7 +238,24 @@ class ModelDraftIntegrationTest {
     assertEquals(1, reviews().review(draft.id()).previous().version());
   }
 
+  @Test
+  void theWarningsOfALanguageModelAreOutOfDateOnceTheDraftChanges() {
+    var draft = saved();
+    var warning = new DraftAiReviewService.Finding("request", null, "No quantity");
+    var review = new DraftAiReviewService.NewReview(1, 0, "a model", List.of(warning));
+
+    assertTrue(aiReviews().save(draft.id(), review, ADMIN).current());
+    assertEquals(List.of(warning), reviews().review(draft.id()).aiReview().findings());
+    service.update(draft.id(), new ModelDraftService.ChangedDraft(FILE, "more", null, 1), ADMIN);
+    assertFalse(reviews().review(draft.id()).aiReview().current());
+    assertEquals("DRAFT_CHANGED", reason(() -> aiReviews().save(draft.id(), review, ADMIN)));
+  }
+
   private ModelReviewService reviews() {
-    return new ModelReviewService(service, models, new ProcessDiagramService(), jdbc);
+    return new ModelReviewService(service, aiReviews(), models, new ProcessDiagramService(), jdbc);
+  }
+
+  private DraftAiReviewService aiReviews() {
+    return new DraftAiReviewService(jdbc, service, mock(AuditRecorder.class), new ObjectMapper());
   }
 }

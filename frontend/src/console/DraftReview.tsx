@@ -23,6 +23,7 @@ import OpenInFullIcon from "@mui/icons-material/OpenInFull";
 import { formatDateTime } from "../shell/format";
 import { t } from "../shell/t";
 import { applyDraft, discardDraft, reviewDraft, type Draft, type DraftReview as Review, type Plan } from "./api";
+import AiReviewPanel from "./AiReviewPanel";
 import ChangeSummary from "./ChangeSummary";
 import { DRAFT_SOURCE, DraftChips } from "./DraftsTab";
 import { CHANGE_KIND, label } from "./labels";
@@ -230,6 +231,13 @@ export default function DraftReview({ id, onBack, onEdit, onApplied, onDiscarded
           </Box>
         </Alert>
       )}
+      <AiReviewPanel
+        key={`${draft.id}-${reading}`}
+        id={draft.id}
+        open={open}
+        saved={review.aiReview}
+        onReviewed={(aiReview) => setReview((current) => current && { ...current, aiReview })}
+      />
       <Box sx={{ display: "grid", gap: 2, alignItems: "start", gridTemplateColumns: { xs: "minmax(0, 1fr)", lg: plan ? "minmax(0, 3fr) minmax(0, 2fr)" : "minmax(0, 1fr)" } }}>
         <ModelFile before={previous?.content ?? null} after={review.content} version={previous?.version ?? null} />
         {plan && (

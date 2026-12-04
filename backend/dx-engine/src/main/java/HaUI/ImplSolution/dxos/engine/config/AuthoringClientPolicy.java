@@ -9,9 +9,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 // What the model authoring service may call for the signed-in person: reading and checking model
-// files, and saving and changing drafts. Applying a model or a draft, discarding a draft, records
-// and
-// accounts are not on the list.
+// files, saving, changing and reading the review of drafts, and keeping the warnings of a language
+// model on them. Applying a model or a draft, discarding a draft, records and accounts are not on
+// the list.
 @Component
 public final class AuthoringClientPolicy implements ClientAllowListPolicy {
 
@@ -29,7 +29,9 @@ public final class AuthoringClientPolicy implements ClientAllowListPolicy {
           AllowedRequest.get("/api/v1/model-drafts"),
           AllowedRequest.get("/api/v1/model-drafts/{id}"),
           AllowedRequest.post("/api/v1/model-drafts"),
-          AllowedRequest.put("/api/v1/model-drafts/{id}"));
+          AllowedRequest.get("/api/v1/model-drafts/{id}/review"),
+          AllowedRequest.put("/api/v1/model-drafts/{id}"),
+          AllowedRequest.put("/api/v1/model-drafts/{id}/ai-review"));
 
   private final String clientId;
 

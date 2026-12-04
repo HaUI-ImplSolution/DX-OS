@@ -534,6 +534,15 @@ export interface Removal {
   losesData: boolean;
 }
 
+// The warnings a language model gave on a draft; current is false once what it read has changed.
+export interface AiReview {
+  findings: { kind: "removed" | "access" | "process" | "request" | "other"; entity: string | null; message: string }[];
+  reviewer: string;
+  requestedByName: string | null;
+  reviewedAt: string;
+  current: boolean;
+}
+
 export interface DraftReview {
   draft: Draft;
   // The file with its template merged in.
@@ -545,6 +554,7 @@ export interface DraftReview {
   previous: { version: number; content: string; facts: ModelFacts; processes: ProcessView[] } | null;
   removed: Removal[];
   problems: string[];
+  aiReview: AiReview | null;
 }
 
 export const listDrafts = (status: DraftStatus | undefined, page: number, size: number) =>

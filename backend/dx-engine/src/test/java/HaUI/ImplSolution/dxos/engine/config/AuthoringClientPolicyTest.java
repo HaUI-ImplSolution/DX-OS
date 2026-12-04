@@ -53,7 +53,6 @@ class AuthoringClientPolicyTest {
             "POST /api/v1/models/apply",
             "POST /api/v1/model-drafts/{id}/apply",
             "DELETE /api/v1/model-drafts/{id}",
-            "GET /api/v1/model-drafts/{id}/review",
             "POST /api/v1/models/{model}/rollback",
             "POST /api/v1/models/{model}/resume",
             "POST /api/v1/models/{model}/abandon",

@@ -178,4 +178,6 @@ test('without a language model the chat is off and the rest runs', async t => {
     { enabled: false, service: null, model: null });
   const posted = await app.inject({ method: 'POST', url: '/authoring-api/v1/chat', headers, payload: asked('x') });
   assert.equal(posted.json().errorCode, 'ERR_CHAT_OFF');
+  const reviewed = await app.inject({ method: 'POST', url: '/authoring-api/v1/drafts/1/review', headers, payload: {} });
+  assert.equal(reviewed.json().errorCode, 'ERR_CHAT_OFF');
 });

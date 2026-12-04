@@ -521,7 +521,7 @@ services:
       AUTHORING_PUBLIC_URL: ${GATEWAY_PUBLIC_URL:?}
       # Core mode has no console, so a draft is reviewed with the dxos command
       AUTHORING_WEB_MODE: ${DXOS_MODE:-full}
-      # The chat of the console is off until the address and the name of a language model are set
+      # The chat and the review of drafts are off until the address and the name of a language model are set
       AUTHORING_LLM_BASE_URL: ${AUTHORING_LLM_BASE_URL:-}
       AUTHORING_LLM_API_KEY: ${AUTHORING_LLM_API_KEY:-}
       AUTHORING_LLM_MODEL: ${AUTHORING_LLM_MODEL:-}

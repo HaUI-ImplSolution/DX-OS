@@ -33,6 +33,7 @@ Open `http://localhost:9080/console`, sign in as `admin` and change the password
 ### Step 2. Create and apply the model
 
 A model is a YAML file that describes which fields a record has, who may do what, and how the approval goes.
+If you would rather not write the file, let an AI write it as a draft, then review and apply it, see [connecting an authoring agent](../OPERATIONS.md#kết-nối-agent-soạn-mô-hình) (Vietnamese).
 Create any working folder (for example `mkdir ~/dxos-model && cd ~/dxos-model`) and save the following as `dxos.yaml` there.
 The file lives outside the install folder `~/.dxos`, so updating DX-OS never touches it; keep it in your own git.
 With the Console you need not save a file, only paste the content.

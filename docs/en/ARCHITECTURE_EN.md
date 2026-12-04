@@ -34,6 +34,8 @@ Keycloak keeps the accounts, the passwords and the roles; the realm `dxos` is im
 | `dxos-cli` | The commands `dxos plan`, `dxos apply` and `dxos gitops`; the service account holds the role `ADMIN` |
 | `dxos-backend-admin` | The service account of the backend that calls the Admin API: creating clients, roles, groups and managing users |
 | `dxos-assistant` | The business assistant links with the account of each person through PKCE; the assistant calls the Core with the session of that very person and has no service account of its own |
+| `dxos-authoring` | The authoring service exchanges the token of an administrator to call the authoring APIs of the core |
+| `dxos-agent` | The agent of an administrator signs in with PKCE; its token reaches only the authoring service |
 | `dxos-m-<model>` | Only to hold the roles of a model; nobody signs in with it |
 | `dxos-app-<name>` | An outside application that calls the API with a machine token; its service account holds exactly one role of one model |
 
@@ -226,6 +228,24 @@ Flowable sets the `search_path` of the connection it uses to `engine` and does n
   Keycloak holds the sessions of agents; an administrator lists and ends them through the API of the core, and the authoring service refuses an ended session at the next request.
   It sits on its own network, reaches the core, Keycloak and the gateway, and has a way out of the stack.
 - Operation details are in [`docs/OPERATIONS.md`](../OPERATIONS.md), logs and audit in [`docs/MONITORING.md`](./MONITORING_EN.md), webhooks and tamper-evident history in [`docs/INTEGRATIONS.md`](./INTEGRATIONS_EN.md).
+
+The path of a model draft authored with AI:
+
+```mermaid
+sequenceDiagram
+  participant U as Administrator
+  participant A as Agent of the administrator
+  participant S as authoring
+  participant K as Keycloak
+  participant D as dx-engine
+  participant L as AI service (optional)
+  A->>S: call tools over MCP (/mcp)
+  U->>S: chat in the console
+  S->>L: words of the author, model files
+  S->>K: exchange the token of the caller
+  S->>D: read, check files, save a draft
+  U->>D: review the draft, then apply
+```
 
 ## 13. Match with the requirements of the brief
 

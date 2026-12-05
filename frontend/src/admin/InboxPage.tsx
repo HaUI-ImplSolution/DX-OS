@@ -25,14 +25,14 @@ import AssignmentTurnedInOutlinedIcon from "@mui/icons-material/AssignmentTurned
 import HourglassTopIcon from "@mui/icons-material/HourglassTop";
 import ReportProblemOutlinedIcon from "@mui/icons-material/ReportProblemOutlined";
 import TaskAltIcon from "@mui/icons-material/TaskAlt";
-import { Link, Title } from "react-admin";
+import { Link, Title, usePermissions } from "react-admin";
 import { useAddress } from "../shell/back";
 import PageHeader from "../shell/PageHeader";
 import { formatDateTime, timeAgo } from "../shell/format";
 import { onLiveChange } from "../shell/liveChanges";
 import { reviewRecords, useAssistantModel, type ClassifierReview, type RecordTarget } from "../assistant/api";
 import { getInboxReviews, inboxReviewSignal, saveInboxReview, selectInboxReview, subscribeInboxReviews } from "../assistant/inboxReview";
-import { listInbox, listMine } from "./api";
+import { countAppliedModels, listInbox, listMine } from "./api";
 import { useNames } from "./people";
 import { StatusChip } from "./StatusChip";
 import { modelTitle, resourceName, type InboxItem, type ModelMeta, type Page } from "./types";
@@ -112,7 +112,17 @@ export default function InboxPage({ models }: { models: ModelMeta[] }) {
   const [reviewError, setReviewError] = useState<string | null>(null);
   const reviewRequest = useRef<AbortController | null>(null);
   const waiting = data?.page === page ? data.result.items : null;
-  const phone = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
+  // The table needs room for its fixed columns: narrow windows list cards, medium ones leave out the creation time.
+  const cards = useMediaQuery((theme: Theme) => theme.breakpoints.down("md"));
+  const compact = useMediaQuery((theme: Theme) => theme.breakpoints.down("lg"));
+  const { permissions } = usePermissions();
+  // An administrator without a role of any running model sees none of its screens; the models listed
+  // here are only those a role reaches.
+  const unreached = Array.isArray(permissions) && permissions.includes("ADMIN") && models.length === 0;
+  const [roleless, setRoleless] = useState(false);
+  useEffect(() => {
+    if (unreached) void countAppliedModels().then((count) => setRoleless(count > 0), () => setRoleless(false));
+  }, [unreached]);
 
   // Another person's action can add or remove a record here, so the list is read again when one changes.
   useEffect(() => onLiveChange(() => setReload((value) => value + 1)), []);
@@ -236,6 +246,11 @@ export default function InboxPage({ models }: { models: ModelMeta[] }) {
           })}
         </Alert>
       )}
+      {roleless && (
+        <Alert severity="info" sx={{ mb: 2.5 }} action={<Button color="inherit" size="small" component={Link} to="/console/users">{t("Gán vai")}</Button>}>
+          {t("Tài khoản này chưa có vai nào của các mô hình đang chạy nên chưa thấy màn hình nghiệp vụ. Gán vai cho tài khoản ở trang Người dùng.")}
+        </Alert>
+      )}
       {sentByMe > 0 && (
         <Tabs value={tab} onChange={(_, next: "waiting" | "mine") => change({ tab: next })} sx={{ mb: 2, borderBottom: 1, borderColor: "divider" }}>
           <Tab value="waiting" label={t("Đang chờ tôi ({n})", { n: data?.result.totalElements ?? 0 })} />
@@ -281,7 +296,7 @@ export default function InboxPage({ models }: { models: ModelMeta[] }) {
             )}
           </Box>
         )}
-        {items && items.length > 0 && phone && (
+        {items && items.length > 0 && cards && (
           <Box>
             {orderedItems.map(({ item, flags }) => {
               const entity = entityOf(item);
@@ -312,14 +327,14 @@ export default function InboxPage({ models }: { models: ModelMeta[] }) {
             })}
           </Box>
         )}
-        {items && items.length > 0 && !phone && (
+        {items && items.length > 0 && !cards && (
           <Table size="small" sx={{ tableLayout: "fixed", "& td": { py: 1, verticalAlign: "middle" } }}>
             <TableHead>
               <TableRow>
                 <TableCell>{t("Hồ sơ")}</TableCell>
                 <TableCell sx={{ width: 210 }}>{t("Trạng thái")}</TableCell>
                 <TableCell sx={{ width: 180 }}>{t("Người xử lý")}</TableCell>
-                <TableCell sx={{ width: 150 }}>{t("Tạo lúc")}</TableCell>
+                {!compact && <TableCell sx={{ width: 150 }}>{t("Tạo lúc")}</TableCell>}
                 <TableCell sx={{ width: 150 }}>{t("Cập nhật lúc")}</TableCell>
               </TableRow>
             </TableHead>
@@ -352,8 +367,8 @@ export default function InboxPage({ models }: { models: ModelMeta[] }) {
                         {assigneeOf(item)}
                       </Typography>
                     </TableCell>
-                    {[item.createdAt, item.updatedAt].map((time, column) => (
-                      <TableCell key={column === 0 ? "created" : "updated"}>
+                    {(compact ? [item.updatedAt] : [item.createdAt, item.updatedAt]).map((time, column) => (
+                      <TableCell key={column === 0 ? "first" : "second"}>
                         <Typography variant="body2">{timeAgo(time)}</Typography>
                         <Typography variant="caption" component="div" color="text.secondary">
                           {formatDateTime(time)}

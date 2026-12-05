@@ -17,9 +17,18 @@ const number = (name: string, fallback: number, highest: number) => {
   if (!Number.isInteger(value) || value < 1 || value > highest) throw new Error(`${name} must be from 1 to ${highest}`);
   return value;
 };
+// Callback addresses of further agents, separated by spaces or commas. A wildcard would let any page take the sign-in.
+const redirects = (name: string) => (process.env[name] ?? '').split(/[\s,]+/).filter(Boolean).map(value => {
+  const url = URL.canParse(value) ? new URL(value) : null;
+  const local = url?.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname);
+  if (!url || !(url.protocol === 'https:' || local) || /[*#"\\]/.test(value) || url.username || url.password)
+    throw new Error(`${name} takes https addresses or http addresses of this machine, without wildcard or fragment`);
+  return value;
+});
 const clientId = process.env.AUTHORING_CLIENT_ID || 'dxos-authoring';
 const callbackPort = number('AUTHORING_AGENT_CALLBACK_PORT', 18792, 65535);
 const idleDays = number('AUTHORING_AGENT_IDLE_DAYS', 7, 365);
+const agentRedirects = redirects('AUTHORING_AGENT_REDIRECT_URIS');
 
 const owner = 1000;
 const secrets = join(directory, 'private');
@@ -29,7 +38,7 @@ const secret = join(secrets, 'client.secret');
 if (!existsSync(secret)) writeFileSync(secret, randomBytes(32).toString('base64url') + '\n', { flag: 'wx', mode: 0o600 });
 const files = {
   'service.json': serviceClient(clientId, readFileSync(secret, 'utf8').trim()),
-  'agent.json': agentClient(clientId, callbackPort, idleDays),
+  'agent.json': agentClient(clientId, callbackPort, idleDays, agentRedirects),
   'web-audience.json': webAudience(clientId),
 };
 for (const [name, content] of Object.entries(files))

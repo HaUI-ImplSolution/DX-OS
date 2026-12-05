@@ -2,6 +2,8 @@
 
 Giao diện web của DX-OS.
 Web đăng nhập OIDC qua Keycloak và dựng mọi màn hình từ metadata của lõi bằng react-admin: hộp việc, danh sách, biểu mẫu, chi tiết, hành động của quy trình, tệp đính kèm, chế độ xem lịch (kéo một lượt để đổi giờ), bảng điều khiển của người triển khai (`/console`), giao việc và dòng lịch sử.
+Cửa sổ hẹp hơn 1024 px tự thu gọn menu bên trái; người dùng vẫn mở lại được.
+Hộp việc đổi từ bảng sang danh sách thẻ khi cửa sổ hẹp hơn 900 px.
 
 ## Cấu trúc
 
@@ -16,6 +18,7 @@ Web đăng nhập OIDC qua Keycloak và dựng mọi màn hình từ metadata c�
 ## Ngôn ngữ
 
 Giao diện có tiếng Việt và tiếng Anh, chọn bằng nút VI và EN.
+Trang đăng nhập Keycloak theo ngôn ngữ đang chọn (`ui_locales`).
 Lựa chọn nằm ở `localStorage` với khóa `dxos.locale` và được portal đọc chung; đổi ngôn ngữ thì tải lại trang.
 Khi trình soạn của bảng điều khiển còn bản chưa áp dụng, nút hỏi xác nhận trước khi tải lại (`guardUnsavedWork` ở `shell/locale.ts`).
 Backend trả thông báo tiếng Anh kèm `errorCode` ổn định; `shell/backendMessages.ts` dịch chúng theo từng mẫu câu, nên thông báo mới của backend cần thêm một mẫu ở đó, nếu không sẽ hiện nguyên văn.

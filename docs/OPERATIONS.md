@@ -51,7 +51,7 @@ Gateway ở cổng `APISIX_HOST_PORT` (mặc định 9080); từ trình duyệt 
 | `dxos status` | Trạng thái từng dịch vụ, các địa chỉ và trạng thái quét mã độc |
 | `dxos logs [dịch vụ]` | Theo dõi log |
 | `dxos admin` | Đặt mật khẩu tạm mới cho `admin`, tạo tài khoản nếu chưa có |
-| `dxos update [vX.Y.Z]` | Cài bản mới hơn (mặc định bản mới nhất): thay tệp chạy, giữ `.env`, `data/` và `apisix/local.yaml`, thêm biến mới, rồi chạy `update.sh`; script này gán cho `dxos-backend-admin` scope `kc-admin-api` mà Keycloak 26.8 đòi (`lib/keycloak-admin-scope.sh`, chạy lại được), và nên sao lưu trước vì cơ sở dữ liệu của Keycloak không hạ phiên bản được |
+| `dxos update [vX.Y.Z]` | Cài bản mới hơn (mặc định bản mới nhất): thay tệp chạy, giữ `.env`, `data/` và `apisix/local.yaml`, thêm biến mới, rồi chạy `update.sh`; script này gán cho `dxos-backend-admin` scope `kc-admin-api` mà Keycloak 26.8 đòi (`lib/keycloak-admin-scope.sh`, chạy lại được), bật tiếng Việt và tiếng Anh cho trang đăng nhập của realm chưa đặt ngôn ngữ (`lib/keycloak-locale.sh`), và nên sao lưu trước vì cơ sở dữ liệu của Keycloak không hạ phiên bản được |
 | `dxos doctor`, `dxos backup` | Chạy `doctor.sh`, `backup.sh` |
 | `dxos av [on\|off]` | Bật hoặc tắt quét mã độc tệp tải lên ([Quét mã độc tệp tải lên](#quét-mã-độc-tệp-tải-lên)); không có đối số thì in trạng thái quét |
 | `dxos reconcile [install\|uninstall]` | Đưa stack về đúng khai báo; `install` chạy mỗi phút bằng systemd user timer ([Tự phục hồi](#tự-phục-hồi)) |
@@ -303,6 +303,29 @@ Lệnh thứ hai mở trang đăng nhập của DX-OS trên trình duyệt.
 Sau khi đăng nhập, DX-OS hỏi bạn có cấp quyền cho `DX-OS agent` không; chỉ đồng ý khi chính bạn vừa chạy lệnh nối.
 Máy không mở được trình duyệt thì thêm `--no-browser`, mở đường dẫn được in ra rồi dán lại địa chỉ trình duyệt được chuyển tới.
 Agent khác cần hỗ trợ MCP qua streamable HTTP và đăng nhập OAuth bằng client khai sẵn `dxos-agent`, callback `http://localhost:18792/callback`.
+DX-OS không hỗ trợ Dynamic Client Registration, nên cấu hình của Agent phải khai mã client này.
+
+Agent dùng callback riêng thì khai địa chỉ đó vào `AUTHORING_AGENT_REDIRECT_URIS` rồi chạy `dxos start` (chạy từ mã nguồn: `docker compose up -d` trong `deploy/`).
+Ví dụ với Antigravity, đặt trong `deploy/.env`:
+
+```bash
+AUTHORING_AGENT_REDIRECT_URIS=https://antigravity.google/oauth-callback
+```
+
+và thêm vào `mcp_config.json` của Antigravity, thay địa chỉ bằng địa chỉ MCP của bản cài:
+
+```json
+{
+  "mcpServers": {
+    "dxos": {
+      "serverUrl": "http://localhost:9080/mcp",
+      "oauth": { "clientId": "dxos-agent" }
+    }
+  }
+}
+```
+
+Mã đăng nhập được gửi tới địa chỉ khai thêm, nên chỉ khai địa chỉ của Agent mà đơn vị tin dùng.
 
 Cùng trang đó liệt kê phiên Agent để quản trị viên cắt, của mình hoặc của người khác:
 
@@ -318,6 +341,7 @@ Cùng trang đó liệt kê phiên Agent để quản trị viên cắt, của m
 | Biến trong `deploy/.env` | Ý nghĩa |
 |---|---|
 | `AUTHORING_AGENT_CALLBACK_PORT` | Cổng trên máy người dùng mà trình duyệt trả về sau đăng nhập, mặc định 18792 |
+| `AUTHORING_AGENT_REDIRECT_URIS` | Địa chỉ callback thêm cho Agent khác, cách nhau bằng dấu phẩy: `https`, hoặc `http` của `localhost`; không nhận ký tự đại diện |
 | `AUTHORING_AGENT_IDLE_DAYS` | Số ngày không dùng thì phiên của Agent hết hạn, mặc định 7; tối đa theo offline session của realm (mặc định 30 ngày) |
 | `AUTHORING_CLIENT_ID` | Tên client Keycloak của dịch vụ soạn, mặc định `dxos-authoring` |
 

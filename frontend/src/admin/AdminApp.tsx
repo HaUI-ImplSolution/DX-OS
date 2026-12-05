@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { Suspense, lazy, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Route, useLocation } from "react-router-dom";
-import { Box, ButtonBase, Chip, Collapse, ListItemIcon, ListItemText, ListSubheader, MenuItem, Typography } from "@mui/material";
+import { Box, ButtonBase, Chip, Collapse, ListItemIcon, ListItemText, ListSubheader, MenuItem, Typography, useMediaQuery } from "@mui/material";
 import AccountTreeOutlinedIcon from "@mui/icons-material/AccountTreeOutlined";
 import ApiOutlinedIcon from "@mui/icons-material/ApiOutlined";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
@@ -144,6 +144,27 @@ function ModelSection({ model, many, children }: { model: string; many: number; 
   );
 }
 
+// Below this width an open sidebar leaves too little room for the page.
+const NARROW = "(max-width: 1023.95px)";
+
+// Closes the sidebar when the window becomes narrow and opens it again when there is room; the person can still toggle it.
+function FitSidebar() {
+  const narrow = useMediaQuery(NARROW, { noSsr: true });
+  const [open, setOpen] = useSidebarState();
+  const [fitted, setFitted] = useStore("dxos.sidebar.fitted", false);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: acts only when the width crosses the limit
+  useEffect(() => {
+    if (narrow && open) {
+      setFitted(true);
+      setOpen(false);
+    } else if (!narrow && fitted) {
+      setFitted(false);
+      setOpen(true);
+    }
+  }, [narrow]);
+  return null;
+}
+
 // The drafts that wait for a person, counted again on each page change and when the console changes one.
 function DraftsLabel() {
   const { pathname, search } = useLocation();
@@ -265,6 +286,7 @@ export default function AdminApp() {
     const menu = makeMenu(models ?? [], assistantEnabled);
     return ({ children }: LayoutProps) => (
       <Layout menu={menu} appBar={AppTopBar}>
+        <FitSidebar />
         <LiveRefresh />
         <Trail />
         {children}

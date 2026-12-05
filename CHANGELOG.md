@@ -20,6 +20,8 @@ Nâng cấp từ `2.1.2` giữ nguyên dữ liệu; một migration mới thêm 
 - **Nhờ AI rà**: một lượt AI đọc bản nháp so với lời yêu cầu và bản đang chạy; cảnh báo không chặn áp dụng.
 - Trang **Dịch vụ AI** ở mục **Tích hợp**: trạng thái, dịch vụ và mô hình đang dùng, các biến cần đặt và nút **Thử kết nối**.
 - Trang **Agent (MCP)** và `/api/v1/agent-sessions`: lệnh nối điền sẵn, xem và thu hồi phiên Agent.
+- `AUTHORING_AGENT_REDIRECT_URIS` khai thêm callback cho Agent không dùng cổng cố định; tài liệu có cấu hình mẫu cho Antigravity.
+- Cổng phục vụ `/.well-known/openid-configuration/realms/dxos` và trả `404` cho đường dẫn `/.well-known/*` không có.
 
 ### Giao diện web
 
@@ -28,6 +30,11 @@ Nâng cấp từ `2.1.2` giữ nguyên dữ liệu; một migration mới thêm 
 - Trình soạn lưu được tệp đang soạn thành bản nháp.
 - Hộp việc nêu người xử lý, lúc tạo và lúc cập nhật; người nộp xem hồ sơ đã gửi ở tab **Tôi đã gửi** (`GET /api/v1/inbox/mine`).
 - **Thống kê** có mục riêng trên menu; bảng theo trạng thái bỏ bộ lọc và ô tìm.
+- Cửa sổ hẹp hơn 1024 px tự thu gọn menu; màn xem lại bản nháp đưa kế hoạch lên trước tệp mô hình.
+- Hộp việc ở cửa sổ hẹp hơn 900 px hiện danh sách thẻ.
+- Quản trị viên chưa có vai nghiệp vụ được gợi ý gán vai ngay ở Hộp việc.
+- Trang đăng nhập có tiếng Việt và tiếng Anh.
+- `/portal/` báo "ngừng" khi dịch vụ trả lỗi hoặc không trả lời.
 - Ô nhập và ô chọn dùng chung một kiểu viền.
 
 ### Phụ thuộc

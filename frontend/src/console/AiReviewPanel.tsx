@@ -54,6 +54,21 @@ export default function AiReviewPanel({ id, open, saved, onReviewed }: Props) {
   const offered = open && status?.enabled;
   if (!saved && (!open || !status)) return null;
   const title = t("AI rà bản nháp");
+  const how = (
+    <>
+      {t("Chưa cấu hình dịch vụ AI nên bản nháp này không có rà soát của AI.")}{" "}
+      <Link component={RouterLink} to="/console/integrations/ai">
+        {t("Xem cách bật")}
+      </Link>
+    </>
+  );
+  // Without a service there is nothing to ask, so one line says so and leaves the room to the draft.
+  if (!saved && !status?.enabled)
+    return (
+      <Typography component="section" aria-label={title} variant="body2" color="text.secondary">
+        {how}
+      </Typography>
+    );
 
   return (
     <Card component="section" aria-label={title} sx={{ p: 2.5, display: "grid", gap: 1.5 }}>
@@ -70,14 +85,6 @@ export default function AiReviewPanel({ id, open, saved, onReviewed }: Props) {
       {offered && (
         <Typography variant="body2" color="text.secondary">
           {t("Khi bấm, lời yêu cầu và tệp mô hình của bản nháp cùng bản đang chạy được gửi tới dịch vụ AI.")}
-        </Typography>
-      )}
-      {open && status && !status.enabled && !saved && (
-        <Typography variant="body2" color="text.secondary">
-          {t("Chưa cấu hình dịch vụ AI nên bản nháp này không có rà soát của AI.")}{" "}
-          <Link component={RouterLink} to="/console/integrations/ai">
-            {t("Xem cách bật")}
-          </Link>
         </Typography>
       )}
       {running && (

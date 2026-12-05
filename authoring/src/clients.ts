@@ -27,13 +27,13 @@ export const serviceClient = (clientId: string, secret: string) => ({
 // The web app calls model authoring too, so its token also names the service. This mapper is added to its client.
 export const webAudience = (service: string) => audience('dxos-authoring-audience', service);
 
-// The public client an agent signs in with, through the browser of the person and back to a port of their machine.
-// The person confirms the connection, because any program of the machine can start this sign-in. Its token is meant
+// The public client an agent signs in with, through the browser of the person and back to a port of their machine,
+// or to one of the further addresses the operator names for agents that cannot use that port. The person confirms the connection, because any program of the machine can start this sign-in. Its token is meant
 // for model authoring only, and its session ends after the given days without use.
-export const agentClient = (service: string, callbackPort: number, idleDays: number) => ({
+export const agentClient = (service: string, callbackPort: number, idleDays: number, redirectUris: string[] = []) => ({
   ...client('dxos-agent', 'DX-OS agent'),
   publicClient: true, standardFlowEnabled: true, consentRequired: true,
-  redirectUris: ['localhost', '127.0.0.1'].map(host => `http://${host}:${callbackPort}/callback`),
+  redirectUris: [...['localhost', '127.0.0.1'].map(host => `http://${host}:${callbackPort}/callback`), ...redirectUris],
   webOrigins: [],
   attributes: { ...managed, 'pkce.code.challenge.method': 'S256',
     'display.on.consent.screen': 'true',

@@ -23,6 +23,8 @@ Cơ sở dữ liệu `keycloak` và vai `keycloak_app` do [`deploy/postgres/init
 - Realm import chỉ có vai `ADMIN` và các client trên (realm đã import từ trước chưa có `dxos-cli`: thêm ở Admin Console với tài khoản dịch vụ giữ vai `ADMIN`, hoặc dựng lại bằng `deploy/reset.sh`); client `dxos-m-<mô hình>` và vai của một mô hình do dịch vụ lõi tạo khi áp dụng mô hình.
 - Tài khoản dịch vụ `dxos-backend-admin` có ở `realm-management` các quyền `manage-users`, `view-users`, `view-realm`, `manage-realm`, `manage-clients`, `view-clients` và `query-clients`.
   Realm đã import từ trước chưa có ba quyền client: cấp tay ở Admin Console (Clients, `dxos-backend-admin`, Service accounts roles, Assign role, lọc theo client `realm-management`), nếu không áp dụng mô hình báo lỗi 403 ở bước `ENSURE_CLIENT`.
+- Trang đăng nhập có tiếng Việt (mặc định) và tiếng Anh, theo ngôn ngữ đang chọn của ứng dụng web.
+  Realm đã import từ trước chạy `deploy/lib/keycloak-locale.sh` (`deploy/update.sh` gọi nó; realm đã đặt ngôn ngữ thì giữ nguyên).
 - Realm chỉ import lần đầu; Keycloak đã có dữ liệu thì thêm client hoặc vai qua Admin Console (cấu hình như `realm-dxos.json`, secret của `dxos-monitor` là `MONITOR_OIDC_CLIENT_SECRET`) hoặc dựng lại bằng `deploy/reset.sh`.
 - Realm import lấy `GATEWAY_PUBLIC_URL` làm redirect URI của `dxos-web` (cùng `localhost` cho dev), nên đổi `PUBLIC_HOST` trước lần khởi động đầu tiên của Keycloak.
 - Hồ sơ người dùng của realm không bắt buộc `lastName`, nên người dùng có tên một từ không bị hỏi thêm hồ sơ ở lần đăng nhập đầu.

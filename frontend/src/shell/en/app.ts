@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0
 // The sign-in flow, the record screens, the inbox, the calendar and the statistics.
 export const app: Record<string, string> = {
+  "Gán vai": "Assign roles",
+  "Tài khoản này chưa có vai nào của các mô hình đang chạy nên chưa thấy màn hình nghiệp vụ. Gán vai cho tài khoản ở trang Người dùng.": "This account holds no role of a running model, so it sees no business screen. Assign roles to it on the Users page.",
   // Field rules and filters
   "Bắt buộc nhập khi {condition}": "Required when {condition}",
   "Bắt buộc khi {condition}": "Required when {condition}",

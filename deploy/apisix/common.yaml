@@ -166,6 +166,30 @@ routes:
         headers:
           set:
             X-Forwarded-For: "$remote_addr"
+  - id: openid-metadata
+    vars: [["server_port", "==", "9080"]]
+    priority: 20
+    uri: /.well-known/openid-configuration/realms/dxos
+    methods: ["GET"]
+    upstream_id: keycloak
+    plugins:
+      proxy-rewrite:
+        uri: /realms/dxos/.well-known/openid-configuration
+        headers:
+          set:
+            X-Forwarded-For: "$remote_addr"
+  # A client that tries the discovery paths one by one needs a 404 here, not the page of the web app.
+  - id: well-known-unknown
+    vars: [["server_port", "==", "9080"]]
+    priority: 1
+    uri: /.well-known/*
+    plugins:
+      fault-injection:
+        abort:
+          http_status: 404
+          headers:
+            Content-Type: application/json
+          body: '{"success":false,"message":"Not found","errorCode":"ERR_NOT_FOUND"}'
   # Service status for the portal: public, limited per client address.
   - id: api-system-status
     vars: [["server_port", "==", "9080"]]

@@ -182,7 +182,7 @@ export default function DraftReview({ id, onBack, onEdit, onApplied, onDiscarded
               <Button variant="outlined" disabled={busy} onClick={() => onEdit(draft)}>
                 {t("Mở trong trình soạn")}
               </Button>
-              <Button color="warning" disabled={busy} onClick={() => setAsking(true)}>
+              <Button color="warning" disabled={busy} onClick={() => setAsking(true)} sx={{ whiteSpace: "nowrap" }}>
                 {t("Bỏ bản nháp")}
               </Button>
             </>
@@ -239,9 +239,10 @@ export default function DraftReview({ id, onBack, onEdit, onApplied, onDiscarded
         onReviewed={(aiReview) => setReview((current) => current && { ...current, aiReview })}
       />
       <Box sx={{ display: "grid", gap: 2, alignItems: "start", gridTemplateColumns: { xs: "minmax(0, 1fr)", lg: plan ? "minmax(0, 3fr) minmax(0, 2fr)" : "minmax(0, 1fr)" } }}>
+        {/* On a narrow window the plan and its apply button come before the long file. */}
         <ModelFile before={previous?.content ?? null} after={review.content} version={previous?.version ?? null} />
         {plan && (
-          <Card sx={{ p: 2.5, minWidth: 0, overflowX: "auto" }}>
+          <Card sx={{ p: 2.5, minWidth: 0, overflowX: "auto", order: { xs: -1, lg: 0 } }}>
             <PlanPanel key={reading} actionFirst plan={plan} busy={busy} applyLabel={t("Áp dụng bản nháp")} onApply={draft.stale ? undefined : apply} />
           </Card>
         )}

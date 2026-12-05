@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { UserManager, WebStorageStateStore, type User as OidcUser } from "oidc-client-ts";
 import { clearInboxReviews } from "../assistant/inboxReview";
+import { getLocale } from "./locale";
 
 // Empty in the packaged build: Keycloak is served by the gateway on the same origin as the app.
 const KEYCLOAK_URL =
@@ -27,6 +28,8 @@ const userManager = new UserManager({
   post_logout_redirect_uri: window.location.origin,
   response_type: "code",
   scope: "openid profile",
+  // The sign-in pages follow the language of the interface.
+  ui_locales: getLocale(),
   userStore: new WebStorageStateStore({ store: window.sessionStorage }),
   // Tự phát hiện khi phiên Keycloak kết thúc ở nơi khác (app khác, Keycloak Account Console) để
   // đăng xuất theo - single logout, xem sso/README.md.

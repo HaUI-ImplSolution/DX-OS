@@ -52,7 +52,7 @@ function Connection({ connection }: { connection: AgentConnection }) {
       <Typography variant="body2">{t("Chạy hai lệnh này trên máy của bạn:")}</Typography>
       <Box
         component="pre"
-        sx={{ m: 0, p: 1.5, bgcolor: "action.hover", borderRadius: 1, fontSize: 13, whiteSpace: "pre-wrap", wordBreak: "break-all" }}
+        sx={{ m: 0, p: 1.5, bgcolor: "action.hover", borderRadius: 1, fontSize: 13, whiteSpace: "pre", overflowX: "auto" }}
       >
         {commands}
       </Box>
@@ -65,13 +65,13 @@ function Connection({ connection }: { connection: AgentConnection }) {
       {values.map((item) => (
         <Box key={item.label} sx={{ display: "flex", gap: 1, alignItems: "center" }}>
           <TextField size="small" margin="none" label={item.label} value={item.value} slotProps={{ htmlInput: { readOnly: true } }} sx={{ maxWidth: 640 }} fullWidth />
-          <Button variant="outlined" size="small" aria-label={t("Sao chép {what}", { what: item.label })} onClick={() => void copy(item.value)}>
+          <Button variant="outlined" size="small" aria-label={t("Sao chép {what}", { what: item.label })} onClick={() => void copy(item.value)} sx={{ flexShrink: 0, whiteSpace: "nowrap" }}>
             {copied === item.value ? t("Đã sao chép") : t("Sao chép")}
           </Button>
         </Box>
       ))}
       <Typography variant="body2" color="text.secondary">
-        {t("Khi nối, Agent mở trang đăng nhập trên trình duyệt. Chỉ đồng ý cấp quyền cho DX-OS agent khi chính bạn vừa nối.")}
+        {t("Khi kết nối, Agent mở trang đăng nhập trên trình duyệt. Chỉ đồng ý cấp quyền cho DX-OS agent khi chính bạn vừa kết nối.")}
       </Typography>
     </>
   );
@@ -146,16 +146,16 @@ export default function AgentsTab() {
       </Box>
       {rows.length === 0 ? (
         <Typography variant="body2" color="text.secondary">
-          {t("Chưa có Agent nào đang nối.")}
+          {t("Chưa có Agent nào đang kết nối.")}
         </Typography>
       ) : (
         <Box sx={{ overflowX: "auto" }}>
           <Table size="small">
             <TableHead>
               <TableRow>
-                <TableCell>{t("Nối lúc")}</TableCell>
+                <TableCell>{t("Kết nối lúc")}</TableCell>
                 <TableCell>{t("Dùng gần nhất")}</TableCell>
-                <TableCell>{t("Trình duyệt đã nối")}</TableCell>
+                <TableCell>{t("Trình duyệt đã kết nối")}</TableCell>
                 <TableCell align="right" />
               </TableRow>
             </TableHead>
@@ -193,7 +193,7 @@ export default function AgentsTab() {
         <Typography variant="h6">{t("Kết nối Agent")}</Typography>
         <Typography variant="body2">{t("Agent trên máy bạn đọc mô hình, soạn tệp và lưu bản nháp. Áp dụng vẫn do người làm.")}</Typography>
         {connection === undefined && <Skeleton height={48} />}
-        {connection === null && <Alert severity="info">{t("Dịch vụ soạn mô hình chưa sẵn sàng nên chưa nối được Agent mới.")}</Alert>}
+        {connection === null && <Alert severity="info">{t("Dịch vụ soạn mô hình chưa sẵn sàng nên chưa kết nối được Agent mới.")}</Alert>}
         {connection && <Connection connection={connection} />}
       </Card>
       {error && <Alert severity="error">{error}</Alert>}
@@ -215,12 +215,12 @@ export default function AgentsTab() {
                 <Alert severity="warning" sx={{ mt: 1.5 }}>
                   {pending.session.current
                     ? t("Phiên này chung với đăng nhập của trình duyệt này, nên bạn cũng bị đăng xuất. Dùng “Ngắt mọi Agent” nếu không muốn đăng xuất.")
-                    : t("Phiên này chung với đăng nhập của trình duyệt đã nối Agent, nên trình duyệt đó cũng bị đăng xuất. Dùng “Ngắt mọi Agent” nếu không muốn đăng xuất ai.")}
+                    : t("Phiên này chung với đăng nhập của trình duyệt đã kết nối Agent, nên trình duyệt đó cũng bị đăng xuất. Dùng “Ngắt mọi Agent” nếu không muốn đăng xuất ai.")}
                 </Alert>
               )}
             </>
           ) : (
-            <DialogContentText>{t("Mọi Agent của người này bị từ chối ngay và phải nối lại. Không trình duyệt nào bị đăng xuất.")}</DialogContentText>
+            <DialogContentText>{t("Mọi Agent của người này bị từ chối ngay và phải kết nối lại. Không trình duyệt nào bị đăng xuất.")}</DialogContentText>
           )}
         </DialogContent>
         <DialogActions>

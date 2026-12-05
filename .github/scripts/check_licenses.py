@@ -364,8 +364,8 @@ SHIPPED_BASES = {
     "frontend": "nginx:1.30-alpine-slim",
     "portal": "nginx:1.30-alpine-slim",
     "sso": "eclipse-temurin:21-jre-jammy",
-    "assistant": "node:24.22.3-alpine",
-    "authoring": "node:24.22.3-alpine",
+    "assistant": "node:24.23.0-alpine",
+    "authoring": "node:24.23.0-alpine",
     "clamav": "clamav/clamav:1.5.4",
 }
 COPIED_SCRIPTS = [

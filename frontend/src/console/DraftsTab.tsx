@@ -141,19 +141,19 @@ export default function DraftsTab({ refresh, onReview }: { refresh: number; onRe
                         {draft.baseVersion === 0 ? t("Mô hình mới") : t("Viết trên phiên bản {version}", { version: draft.baseVersion })}
                       </Typography>
                     </TableCell>
-                    <TableCell sx={{ maxWidth: 360, overflowWrap: "anywhere" }}>{draft.request ?? "—"}</TableCell>
+                    <TableCell sx={{ minWidth: 200, maxWidth: 360, overflowWrap: "anywhere" }}>{draft.request ?? "—"}</TableCell>
                     <TableCell>
                       <DraftChips draft={draft} />
                     </TableCell>
-                    <TableCell>{DRAFT_SOURCE[draft.source] ?? draft.source}</TableCell>
-                    <TableCell>
+                    <TableCell sx={{ whiteSpace: "nowrap" }}>{DRAFT_SOURCE[draft.source] ?? draft.source}</TableCell>
+                    <TableCell sx={{ whiteSpace: "nowrap" }}>
                       {formatDateTime(draft.updatedAt)}
                       <Typography variant="caption" color="text.secondary" display="block">
                         {draft.updatedByName}
                       </Typography>
                     </TableCell>
                     <TableCell align="right">
-                      <Button size="small" variant="outlined" onClick={() => onReview(draft.id)}>
+                      <Button size="small" variant="outlined" onClick={() => onReview(draft.id)} sx={{ whiteSpace: "nowrap" }}>
                         {t("Xem lại")}
                       </Button>
                     </TableCell>
@@ -169,6 +169,7 @@ export default function DraftsTab({ refresh, onReview }: { refresh: number; onRe
             rowsPerPage={size}
             rowsPerPageOptions={[10, 20, 50]}
             labelRowsPerPage={t("Số dòng mỗi trang")}
+            labelDisplayedRows={({ from, to, count }) => t("{from}–{to} trên {count}", { from, to, count })}
             onPageChange={(_, next) => setPage(next)}
             onRowsPerPageChange={(event) => {
               change({ size: Number(event.target.value) === 20 ? null : String(event.target.value), page: null });

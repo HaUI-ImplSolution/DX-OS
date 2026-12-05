@@ -284,7 +284,7 @@
   /* ---------- Service status ---------- */
   .status-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 10px;
   }
 
@@ -309,7 +309,7 @@
 
   .status-item[data-state="up"] .status-dot { background: var(--accent); }
   .status-item[data-state="down"] .status-dot { background: #c0392b; }
-  .status-state { margin-left: auto; color: var(--muted); font-size: 0.8rem; }
+  .status-state { margin-left: auto; color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
   .status-item[data-state="down"] .status-state { color: #c0392b; font-weight: 600; }
 
   /* ---------- Footer ---------- */
@@ -321,6 +321,11 @@
   }
 
   footer .foot-brand { color: var(--muted); font-weight: 600; }
+
+  /* Two columns fit here, so a card left alone on the last row takes the whole row. */
+  @media (min-width: 593px) and (max-width: 870px) {
+    .apps > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
 
   @media (max-width: 520px) {
     .hero { padding: 56px 16px 80px; }
@@ -478,11 +483,14 @@
         rows[key].lastChild.textContent = up ? text("hoạt động", "running") : text("ngừng", "down");
       }
 
-      function probe(key, url, sameOrigin) {
-        var options = { cache: "no-store" };
-        if (!sameOrigin) options.mode = "no-cors";
+      // loose: a sign-in refusal also means the service answers, and a redirect to an access proxy
+      // gives an opaque response whose status cannot be read.
+      function probe(key, url, loose) {
+        // A stopped service may leave the request hanging, so it counts as down after a few seconds.
+        var options = { cache: "no-store", signal: AbortSignal.timeout(8000) };
+        if (loose) options.redirect = "manual";
         return fetch(url, options).then(
-          function (r) { set(key, sameOrigin ? r.ok : true); },
+          function (r) { set(key, r.ok || (loose && (r.type === "opaqueredirect" || r.status === 401 || r.status === 403))); },
           function () { set(key, false); });
       }
 
@@ -493,9 +501,9 @@
       });
 
       function refresh() {
-        probe("web", "/", true);
-        probe("sso", "/realms/dxos/.well-known/openid-configuration", true);
-        probe("monitor", "/monitor/actuator/health", false);
+        probe("web", "/", false);
+        probe("sso", "/realms/dxos/.well-known/openid-configuration", false);
+        probe("monitor", "/monitor/actuator/health", true);
         fetch("/api/v1/system/status", { cache: "no-store" })
           .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
           .then(function (body) {

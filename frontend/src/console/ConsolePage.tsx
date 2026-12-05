@@ -254,7 +254,7 @@ function FullConsole() {
       {section === "data" && <PageHeader title={t("Danh mục dữ liệu")} />}
       {section.startsWith("integrations") && (
         <>
-          <PageHeader title={t("Tích hợp")} subtitle={t("Sự kiện gửi ra, ứng dụng ngoài, Agent nối vào hệ thống và dịch vụ AI soạn mô hình.")} />
+          <PageHeader title={t("Tích hợp")} subtitle={t("Sự kiện gửi ra, ứng dụng ngoài, Agent kết nối vào hệ thống và dịch vụ AI soạn mô hình.")} />
           <Tabs value={section} onChange={(_, next: string) => navigate(`/console/${next}`)} sx={{ mb: 2.5, borderBottom: 1, borderColor: "divider" }}>
             {INTEGRATIONS.map((item) => (
               <Tab key={item.section} value={item.section} label={item.label} />

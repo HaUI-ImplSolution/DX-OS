@@ -108,5 +108,8 @@ fi
 echo "==> Checking the Keycloak admin client"
 lib/keycloak-admin-scope.sh || echo "WARNING: model apply stays refused until this works; run lib/keycloak-admin-scope.sh once Keycloak is up." >&2
 
+echo "==> Checking the languages of the sign-in pages"
+lib/keycloak-locale.sh || echo "WARNING: the sign-in pages stay in English; run lib/keycloak-locale.sh once Keycloak is up." >&2
+
 docker image prune -f >/dev/null
 echo "==> Up to date. Check: docker compose ps"

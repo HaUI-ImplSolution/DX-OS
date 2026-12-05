@@ -4,6 +4,8 @@ import { json, queryString, request, requestFile } from "../shell/api";
 import type { AttachmentItem, EntityMeta, InboxItem, ModelMeta, Page, Person, PrintableDocument, RecordEvent } from "./types";
 
 export const listModels = () => request<ModelMeta[]>("/meta/models");
+// Every applied model, whether or not the caller holds a role of it; for administrators.
+export const countAppliedModels = () => request<unknown[]>("/models").then((models) => models.length);
 
 export const getEntityMeta = (model: string, entity: string) =>
   request<EntityMeta>(`/meta/models/${model}/entities/${entity}`);

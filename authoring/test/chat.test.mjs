@@ -164,20 +164,34 @@ test('only an administrator in the web app chats, a limited number of turns an h
 
 test('without a language model the chat is off and the rest runs', async t => {
   const warnings = [];
-  const warn = text => warnings.push(text);
+  const warn = (text, problem) => warnings.push(problem);
   assert.equal(llmConfig({}, warn), undefined);
   assert.equal(warnings.length, 0);
   for (const env of [{ AUTHORING_LLM_BASE_URL: 'http://model:8080/v1' }, { AUTHORING_LLM_MODEL: 'x' },
     { AUTHORING_LLM_BASE_URL: 'nonsense', AUTHORING_LLM_MODEL: 'x' }]) assert.equal(llmConfig(env, warn), undefined);
-  assert.equal(warnings.length, 3);
+  assert.deepEqual(warnings, ['incomplete', 'incomplete', 'address']);
   assert.deepEqual(Object.keys(llmConfig({ AUTHORING_LLM_BASE_URL: 'http://model:8080/v1', AUTHORING_LLM_MODEL: 'x',
     AUTHORING_LLM_API_KEY: ' ' }, warn)), ['baseUrl', 'model']);
   const { app, sign } = await stack(t);
   const headers = { authorization: `Bearer ${await sign({ client: 'dxos-web' })}` };
   assert.deepEqual((await app.inject({ url: '/authoring-api/v1/chat', headers })).json().data,
-    { enabled: false, service: null, model: null });
+    { enabled: false, service: null, model: null, keySet: false, hourlyLimit: null, problem: null });
   const posted = await app.inject({ method: 'POST', url: '/authoring-api/v1/chat', headers, payload: asked('x') });
   assert.equal(posted.json().errorCode, 'ERR_CHAT_OFF');
   const reviewed = await app.inject({ method: 'POST', url: '/authoring-api/v1/drafts/1/review', headers, payload: {} });
   assert.equal(reviewed.json().errorCode, 'ERR_CHAT_OFF');
+});
+
+test('a test of the connection offers a tool and answers at once what is wrong', async t => {
+  const { app, sign, received } = await chat(t, [says('OK'), [401, {}], [503, {}]]);
+  const headers = { authorization: `Bearer ${await sign({ client: 'dxos-web' })}` };
+  const status = (await app.inject({ url: '/authoring-api/v1/chat', headers })).json().data;
+  assert.deepEqual([status.keySet, status.hourlyLimit, status.problem], [true, 60, null]);
+  const probe = async () => JSON.parse((await app.inject({ method: 'POST', url: '/authoring-api/v1/chat/test', headers }))
+    .payload.trim().split('\n').at(-1));
+  assert.deepEqual(await probe(), { type: 'done' });
+  assert.equal(received[0].tools.length, 1);
+  assert.equal((await probe()).errorCode, 'ERR_LLM_KEY');
+  assert.equal((await probe()).errorCode, 'ERR_LLM_UNAVAILABLE');
+  assert.equal(received.length, 3);
 });

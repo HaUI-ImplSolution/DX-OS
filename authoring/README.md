@@ -77,8 +77,9 @@ Qua MCP, kết quả về bản nháp có thêm `reviewUrl`, đường dẫn mà
 | `GET /authoring-api/v1/features` | Không | `enabled`; `ready` đúng khi đã có secret của client; `agent` gồm địa chỉ MCP, mã client và cổng callback để nối Agent |
 | `GET /authoring-api/v1/me` | Bearer | Người gọi, nguồn và số mô hình đọc được từ lõi bằng token đã đổi |
 | `GET /authoring-api/v1/openapi.json` | Bearer | OpenAPI của dịch vụ |
-| `GET /authoring-api/v1/chat` | Bearer của ứng dụng web | `enabled`, địa chỉ và tên mô hình nhận nội dung |
+| `GET /authoring-api/v1/chat` | Bearer của ứng dụng web | `enabled`, địa chỉ và tên mô hình nhận nội dung, `keySet`, `hourlyLimit`; `problem` là `incomplete` hoặc `address` khi cấu hình chưa dùng được |
 | `POST /authoring-api/v1/chat` | Bearer của ứng dụng web | Một lượt: `messages` là cả cuộc hội thoại, `draft` là bản nháp đang soạn; trả NDJSON gồm `step`, `ping`, rồi `done` hoặc `error` |
+| `POST /authoring-api/v1/chat/test` | Bearer của ứng dụng web | Một lượt gọi ngắn tới dịch vụ AI kèm một công cụ; trả NDJSON gồm `ping`, rồi `done` hoặc `error` |
 | `POST /authoring-api/v1/drafts/{id}/review` | Bearer của ứng dụng web | Rà một bản nháp đang mở, `language` là `vi` hoặc `en`; trả NDJSON gồm `ping`, rồi `done` kèm `review` hoặc `error` |
 | `POST /mcp` | Bearer | Máy chủ MCP với các công cụ soạn |
 | `GET /.well-known/oauth-protected-resource[/mcp]` | Không | Nơi Agent đăng nhập |

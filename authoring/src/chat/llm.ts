@@ -11,18 +11,25 @@ export type LlmConfig = { baseUrl: URL; model: string; apiKey?: string; waitsMs?
 const WAITS_MS = [5000, 15000, 40000];
 const LONGEST_WAIT_MS = 60000;
 
+// Why a configured service cannot be used: one of the two settings is missing, or the address is not usable.
+export type LlmProblem = 'incomplete' | 'address';
+
 // An OpenAI-compatible chat service is configured by its address and a model name; the key is left out for a server
 // that asks for none. Without a usable address and name the chat stays off and the rest of the service runs.
-export function llmConfig(env: Record<string, string | undefined>, warn: (text: string) => void): LlmConfig | undefined {
+export function llmConfig(env: Record<string, string | undefined>,
+    warn: (text: string, problem: LlmProblem) => void): LlmConfig | undefined {
   const address = env.AUTHORING_LLM_BASE_URL?.trim(), model = env.AUTHORING_LLM_MODEL?.trim();
   if (!address && !model) return undefined;
-  const off = (problem: string) => { warn(`WARNING: ${problem}; the chat and the review of drafts are off.`); return undefined; };
-  if (!address || !model) return off('set both AUTHORING_LLM_BASE_URL and AUTHORING_LLM_MODEL');
+  const off = (problem: LlmProblem, text: string) => {
+    warn(`WARNING: ${text}; the chat and the review of drafts are off.`, problem);
+    return undefined;
+  };
+  if (!address || !model) return off('incomplete', 'set both AUTHORING_LLM_BASE_URL and AUTHORING_LLM_MODEL');
   let baseUrl: URL;
   try { baseUrl = new URL(address); }
-  catch { return off('AUTHORING_LLM_BASE_URL is not an address'); }
+  catch { return off('address', 'AUTHORING_LLM_BASE_URL is not an address'); }
   if (!['http:', 'https:'].includes(baseUrl.protocol) || baseUrl.username || baseUrl.password)
-    return off('AUTHORING_LLM_BASE_URL must be an http or https address without a user name');
+    return off('address', 'AUTHORING_LLM_BASE_URL must be an http or https address without a user name');
   const apiKey = env.AUTHORING_LLM_API_KEY?.trim();
   return { baseUrl, model, ...(apiKey ? { apiKey } : {}) };
 }

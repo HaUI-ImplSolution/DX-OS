@@ -1,7 +1,8 @@
 // SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 // SPDX-License-Identifier: Apache-2.0
 import { useEffect, useRef, useState } from "react";
-import { Alert, Box, Button, Card, Chip, LinearProgress, Typography } from "@mui/material";
+import { Link as RouterLink } from "react-router-dom";
+import { Alert, Box, Button, Card, Chip, LinearProgress, Link, Typography } from "@mui/material";
 import { formatDateTime } from "../shell/format";
 import { t } from "../shell/t";
 import type { AiReview } from "./api";
@@ -73,7 +74,10 @@ export default function AiReviewPanel({ id, open, saved, onReviewed }: Props) {
       )}
       {open && status && !status.enabled && !saved && (
         <Typography variant="body2" color="text.secondary">
-          {t("Chưa cấu hình dịch vụ AI nên bản nháp này không có rà soát của AI.")}
+          {t("Chưa cấu hình dịch vụ AI nên bản nháp này không có rà soát của AI.")}{" "}
+          <Link component={RouterLink} to="/console/integrations/ai">
+            {t("Xem cách bật")}
+          </Link>
         </Typography>
       )}
       {running && (

@@ -16,6 +16,11 @@ export interface ChatStatus {
   enabled: boolean;
   service: string | null;
   model: string | null;
+  // Whether a key is sent to the service; the key itself stays on the server.
+  keySet: boolean;
+  hourlyLimit: number | null;
+  // Why settings that are present cannot be used.
+  problem: "incomplete" | "address" | null;
 }
 
 export interface ChatMessage {
@@ -79,14 +84,19 @@ export class ChatError extends Error {
   }
 }
 
+export async function readChatStatus(): Promise<ChatStatus> {
+  const response = await fetch(CHAT, { headers: { Authorization: `Bearer ${await getToken()}` }, signal: AbortSignal.timeout(5000) });
+  const answer = response.ok ? ((await response.json()) as { data?: ChatStatus }).data : undefined;
+  if (!answer) throw new ChatError(undefined);
+  return answer;
+}
+
 // Off when the authoring service does not answer, so the console never offers a chat that cannot run.
 export async function getChatStatus(): Promise<ChatStatus> {
-  const off: ChatStatus = { enabled: false, service: null, model: null };
   try {
-    const response = await fetch(CHAT, { headers: { Authorization: `Bearer ${await getToken()}` }, signal: AbortSignal.timeout(5000) });
-    return response.ok ? (((await response.json()) as { data: ChatStatus }).data ?? off) : off;
+    return await readChatStatus();
   } catch {
-    return off;
+    return { enabled: false, service: null, model: null, keySet: false, hourlyLimit: null, problem: null };
   }
 }
 
@@ -94,8 +104,8 @@ export async function getChatStatus(): Promise<ChatStatus> {
 async function streamed<E extends { type: string }>(url: string, body: unknown, signal: AbortSignal, onEvent: (event: E) => void) {
   const response = await fetch(url, {
     method: "POST",
-    headers: { Authorization: `Bearer ${await getTokenLasting(TOKEN_SECONDS)}`, "Content-Type": "application/json" },
-    body: JSON.stringify(body),
+    headers: { Authorization: `Bearer ${await getTokenLasting(TOKEN_SECONDS)}`, ...(body === undefined ? {} : { "Content-Type": "application/json" }) },
+    body: body === undefined ? undefined : JSON.stringify(body),
     signal,
   });
   if (!response.ok || !response.body) {
@@ -125,6 +135,11 @@ export async function sendChat(
   });
   const result = done as Extract<ChatEvent, { type: "done" }>;
   return { reply: result.reply, draft: result.draft };
+}
+
+// One short call that shows whether the configured service answers.
+export async function testChat(signal: AbortSignal): Promise<void> {
+  await streamed(`${CHAT}/test`, undefined, signal, () => {});
 }
 
 // Asks the language model to read an open draft; it answers with the warnings that are now kept with the draft.

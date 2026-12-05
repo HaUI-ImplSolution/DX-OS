@@ -11,15 +11,18 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  MenuItem,
   Skeleton,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableRow,
+  TextField,
   Tooltip,
   Typography,
 } from "@mui/material";
+import { useStore } from "react-admin";
 import HistoryIcon from "@mui/icons-material/History";
 import LayersOutlinedIcon from "@mui/icons-material/LayersOutlined";
 import { formatDateTime, timeAgo } from "../shell/format";
@@ -43,6 +46,8 @@ import {
 import { FAMILY_LABEL, RUN_STATUS, STEP_KIND, label, summarize, type ModelSummary } from "./labels";
 import PlanPanel from "./PlanPanel";
 import { ALL, ProjectFilter, ProjectSelect, inFilter } from "./ProjectFilter";
+import { useAddress, useAddressSearch } from "../shell/back";
+import { modelTitle } from "../admin/types";
 import { t } from "../shell/t";
 
 interface Props {
@@ -53,11 +58,24 @@ interface Props {
 }
 
 const message = (error: unknown) => (error instanceof Error ? error.message : t("Không xử lý được"));
-const modelTitle = (name: string) => name.replace(/_/g, " ").replace(/^./, (first) => first.toUpperCase());
 const shortId = (id: string) => (id.length > 12 ? `${id.slice(0, 8)}…` : id);
 // The name of who applied a version, or a short form of the user id for versions without one.
 const applier = (version: { applied_by: string; applied_by_name: string | null }) =>
   version.applied_by_name || shortId(version.applied_by);
+
+type Order = "recent" | "oldest" | "name" | "entities";
+
+const ORDERS: Record<Order, string> = {
+  recent: t("Sửa gần nhất"),
+  oldest: t("Sửa lâu nhất"),
+  name: t("Tên A đến Z"),
+  entities: t("Nhiều thực thể nhất"),
+};
+
+// A model that does not run, stopped half way or has warnings waits for the administrator.
+const troubled = (model: AppliedModel) => model.leftOut || model.held || model.warnings.length > 0;
+// Compared without case and accents, so "ho tro" finds "Hỗ trợ".
+const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/gi, "d").toLowerCase();
 
 // The models running now, with their history and the way back to the version before.
 export default function ModelsTab({ refresh, onBrowse, onOpen, onChanged }: Props) {
@@ -69,7 +87,13 @@ export default function ModelsTab({ refresh, onBrowse, onOpen, onChanged }: Prop
   const [giveUp, setGiveUp] = useState<AppliedModel | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [projects, setProjects] = useState<Project[]>([]);
-  const [filter, setFilter] = useState(ALL);
+  const [params, change] = useAddress();
+  const filter = params.get("project") ?? ALL;
+  const setFilter = (next: string) => change({ project: next === ALL ? null : next });
+  const [words, setWords] = useAddressSearch("q");
+  const onlyTroubled = params.get("troubled") === "1";
+  const setOnlyTroubled = (next: boolean) => change({ troubled: next ? "1" : null });
+  const [order, setOrder] = useStore<Order>("dxos.models.order", "recent");
   // A change of project waits here until the administrator confirms it.
   const [moving, setMoving] = useState<{ model: AppliedModel; project: string | null } | null>(null);
 
@@ -149,6 +173,20 @@ export default function ModelsTab({ refresh, onBrowse, onOpen, onChanged }: Prop
     );
   }
 
+  const wanted = plain(words.trim());
+  const count = models.filter(troubled).length;
+  const size = (model: AppliedModel) => summaries[model.model]?.entities.length ?? 0;
+  const shown = models
+    .filter((model) => inFilter(filter, model.project))
+    .filter((model) => !onlyTroubled || troubled(model))
+    .filter((model) => !wanted || plain([model.model, modelTitle(model.model), ...(summaries[model.model]?.entities ?? []).map((entity) => entity.label)].join(" ")).includes(wanted))
+    .sort((a, b) => {
+      if (order === "name") return a.model.localeCompare(b.model);
+      if (order === "entities") return size(b) - size(a) || a.model.localeCompare(b.model);
+      const newer = Date.parse(b.applied_at) - Date.parse(a.applied_at);
+      return order === "oldest" ? -newer : newer;
+    });
+
   return (
     <Box>
       {problem && (
@@ -156,13 +194,31 @@ export default function ModelsTab({ refresh, onBrowse, onOpen, onChanged }: Prop
           {problem}
         </Alert>
       )}
-      {projects.length > 0 && (
-        <Box sx={{ mb: 2 }}>
-          <ProjectFilter projects={projects} value={filter} onChange={setFilter} />
-        </Box>
+      <Box sx={{ mb: 2, display: "flex", gap: 1.5, alignItems: "center", flexWrap: "wrap" }}>
+        <TextField size="small" type="search" label={t("Tìm mô hình")} placeholder={t("Tên mô hình hoặc loại hồ sơ")} value={words} onChange={(event) => setWords(event.target.value)} sx={{ width: 300, maxWidth: "100%" }} />
+        <TextField select size="small" label={t("Sắp xếp")} value={order} onChange={(event) => setOrder(event.target.value as Order)} sx={{ width: 210 }}>
+          {(Object.keys(ORDERS) as Order[]).map((key) => (
+            <MenuItem key={key} value={key}>
+              {ORDERS[key]}
+            </MenuItem>
+          ))}
+        </TextField>
+        {projects.length > 0 && <ProjectFilter projects={projects} value={filter} onChange={setFilter} />}
+        {(count > 0 || onlyTroubled) && (
+          <Chip color="warning" variant={onlyTroubled ? "filled" : "outlined"} label={t("Cần xử lý ({n})", { n: count })} onClick={() => setOnlyTroubled(!onlyTroubled)} aria-pressed={onlyTroubled} />
+        )}
+        <Box sx={{ flexGrow: 1 }} />
+        <Typography variant="body2" color="text.secondary">
+          {t("{shown}/{total} mô hình", { shown: shown.length, total: models.length })}
+        </Typography>
+      </Box>
+      {shown.length === 0 && (
+        <Typography variant="body2" color="text.secondary">
+          {t("Không có mô hình nào khớp.")}
+        </Typography>
       )}
       <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: "repeat(auto-fill, minmax(min(360px, 100%), 1fr))" }}>
-        {models.filter((model) => inFilter(filter, model.project)).map((model) => {
+        {shown.map((model) => {
           const summary = summaries[model.model];
           return (
             <Card key={model.model} sx={{ p: 2.5, display: "flex", flexDirection: "column", gap: 1.5 }}>

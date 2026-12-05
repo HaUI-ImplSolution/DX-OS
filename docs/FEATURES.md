@@ -58,7 +58,7 @@ Mỗi tính năng đối chiếu với bài kiểm của nó ở [ma trận bằ
   Dịch vụ ngoài đăng ký với đúng một vai và mã bí mật riêng.
   Giao diện ở tên miền khác đăng nhập người dùng theo chuẩn OIDC (luồng Authorization Code với PKCE).
 - **Bảng điều khiển cho người triển khai.**
-  Thư viện mẫu, trình soạn mô hình, xem kế hoạch, áp dụng, lịch sử, quản lý người dùng và thống kê hồ sơ.
+  Mẫu có sẵn, trình soạn mô hình, bản nháp, xem kế hoạch, áp dụng, lịch sử, quản lý người dùng và thống kê hồ sơ.
   Trình soạn cho viết tệp trực tiếp hoặc dựng bằng form có cây cấu trúc, bảng quyền và sơ đồ quy trình bấm vào để sửa.
   Có hướng dẫn nói rõ viết được và mở rộng được gì, và sơ đồ quy trình vẽ theo tệp đang soạn.
 - **Nhập hồ sơ từ bảng tính.**
@@ -94,6 +94,7 @@ Mỗi tính năng đối chiếu với bài kiểm của nó ở [ma trận bằ
   Chỉ hiện hồ sơ mà người xem được quyền thấy.
 - **Hộp việc tự cập nhật.**
   Khi hồ sơ đổi, hộp việc, danh sách và trang chi tiết đang mở tự làm mới, không cần tải lại trang.
+  Người nộp xem các hồ sơ mình đã gửi ngay ở hộp việc.
 - **Dùng thử ngay.**
   Một lệnh tạo tài khoản thử cho từng vai cùng hồ sơ mẫu ở nhiều trạng thái, để người xem đăng nhập là thấy hệ thống có việc đang chạy.
 - **Cài và vận hành đơn giản.**

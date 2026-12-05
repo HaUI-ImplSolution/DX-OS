@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Alert, Box, Button, Card, LinearProgress, Paper, TextField, Typography } from "@mui/material";
 import SendOutlinedIcon from "@mui/icons-material/SendOutlined";
 import { t } from "../shell/t";
-import { ChatError, sendChat, STEPS, type ChatDraft, type ChatMessage, type ChatStatus } from "./chatApi";
+import { ChatError, sendChat, STEPS, type ChatDraft, type ChatMessage } from "./chatApi";
 
 const MESSAGE_LENGTH = 8000;
 const REPLY_LENGTH = 20000;
@@ -12,12 +12,10 @@ const REPLY_LENGTH = 20000;
 // Authoring by conversation: the person describes what they need, the AI asks for what is missing and saves a draft,
 // and the draft is reviewed and applied on its own screen. The conversation lives only in this page.
 export default function ChatTab({
-  status,
   onReview,
   onSaved,
   onHolds,
 }: {
-  status: ChatStatus;
   onReview: (id: number) => void;
   onSaved: () => void;
   onHolds: (holds: boolean) => void;
@@ -90,18 +88,13 @@ export default function ChatTab({
   return (
     <Card sx={{ p: 2 }}>
       <Box sx={{ display: "flex", gap: 2, alignItems: "center", flexWrap: "wrap", mb: 1.5 }}>
-        <Typography variant="h6" sx={{ flexGrow: 1 }}>
-          {t("Soạn bằng lời")}
-        </Typography>
+        <Box sx={{ flexGrow: 1 }} />
         <Button size="small" onClick={restart} disabled={messages.length === 0}>
           {t("Cuộc hội thoại mới")}
         </Button>
       </Box>
       <Alert severity="info" sx={{ mb: 2 }}>
-        {t("Lời bạn nhập và các tệp mô hình liên quan được gửi tới dịch vụ AI tại {service} (mô hình {model}). Đừng nhập mật khẩu hay dữ liệu cá nhân.", {
-          service: status.service ?? "",
-          model: status.model ?? "",
-        })}
+        {t("Lời bạn nhập và các tệp mô hình liên quan được gửi tới dịch vụ AI do quản trị viên cấu hình. Đừng nhập mật khẩu hay dữ liệu cá nhân.")}
       </Alert>
       <Box sx={{ display: "flex", flexDirection: "column", gap: 1, mb: 2 }} aria-live="polite">
         {messages.length === 0 && (

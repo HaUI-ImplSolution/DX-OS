@@ -16,7 +16,8 @@ You see only your own records.
 3. If there is a **Đơn vị xử lý** (handling unit) box, choose the office that will handle the record.
 4. Save.
 
-When your inbox is empty, that page has a **Create** button for each kind of record you may create; click one to open its form.
+When your inbox is empty, that page has a **Create** button for each kind of record with a workflow that you may create; click one to open its form.
+Once you have sent a record, the inbox has a **Sent by me** tab listing your records, the most recently changed first.
 
 A box that picks another record (for example a product or a room) lets you type part of the name to narrow the list, including records that are not among the items shown; type the Vietnamese accents correctly, and when no record matches, the box says there is no result.
 

@@ -58,7 +58,7 @@ Each feature is matched with its test in the [evidence matrix](https://haui-impl
   An outside service registers with exactly one role and a secret of its own.
   An interface on another domain signs users in by the OIDC standard (the Authorization Code flow with PKCE).
 - **A control panel for the deployer.**
-  A template library, a model editor, plan preview, apply, history, user management and record statistics.
+  Ready-made templates, a model editor, drafts, plan preview, apply, history, user management and record statistics.
   The editor lets you write the file directly or build it with a form that has a tree, a permission table and a workflow diagram you click to edit.
   It has a guide that says what you can write and extend, and a workflow diagram drawn from the file being edited.
 - **Import records from a spreadsheet.**
@@ -94,6 +94,7 @@ Each feature is matched with its test in the [evidence matrix](https://haui-impl
   Only the records the viewer may see are shown.
 - **An inbox that refreshes by itself.**
   When a record changes, the inbox, the list and the detail page that are open refresh by themselves, with no page reload.
+  A submitter sees the records they sent right in the inbox.
 - **Try it at once.**
   One command creates a trial account for each role together with sample records in several states, so that whoever signs in sees a system with work in progress.
 - **Simple to install and operate.**

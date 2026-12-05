@@ -15,13 +15,15 @@ test("opening a template asks first when the editor holds changes that are not a
   const dialog = page.getByRole("dialog", { name: "Thay bản đang soạn?" });
   const unapplied = page.getByText("Có thay đổi chưa áp dụng");
   const useTemplate = async () => {
-    await page.getByRole("tab", { name: "Thư viện mẫu" }).click();
+    await page.getByRole("menuitem", { name: "Mô hình" }).click();
+    await page.getByRole("button", { name: "Từ mẫu có sẵn" }).click();
     await page.getByRole("button", { name: "Dùng mẫu này" }).first().click();
   };
+  const heading = (name: string) => page.getByRole("heading", { level: 1, name, exact: true });
 
   // Nothing is written yet, so a template opens at once.
   await useTemplate();
-  await expect(page.getByRole("tab", { name: "Soạn và áp dụng", selected: true })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /^Soạn và áp dụng/ })).toBeVisible();
   await expect(dialog).toHaveCount(0);
 
   await page.locator(".monaco-editor").first().click();
@@ -34,13 +36,14 @@ test("opening a template asks first when the editor holds changes that are not a
   await expect(dialog).toBeVisible();
   await dialog.getByRole("button", { name: "Hủy" }).click();
   await expect(dialog).toHaveCount(0);
-  await expect(page.getByRole("tab", { name: "Thư viện mẫu", selected: true })).toBeVisible();
-  await page.getByRole("tab", { name: "Soạn và áp dụng" }).click();
+  await expect(heading("Mẫu có sẵn")).toBeVisible();
+  await page.getByRole("menuitem", { name: "Mô hình" }).click();
+  await page.getByRole("button", { name: "Soạn tiếp" }).click();
   await expect(unapplied).toBeVisible();
 
   // Replace opens the template and drops the draft.
   await useTemplate();
   await dialog.getByRole("button", { name: "Thay thế" }).click();
-  await expect(page.getByRole("tab", { name: "Soạn và áp dụng", selected: true })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /^Soạn và áp dụng/ })).toBeVisible();
   await expect(unapplied).toHaveCount(0);
 });

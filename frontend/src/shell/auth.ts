@@ -131,11 +131,11 @@ export function callbackError(): string | null {
 }
 
 export function clearCallbackParams() {
-  window.history.replaceState({}, document.title, window.location.pathname);
+  window.history.replaceState(window.history.state, document.title, window.location.pathname);
 }
 
 export async function handleCallback(): Promise<CurrentUser | null> {
   const oidcUser = await userManager.signinRedirectCallback();
-  window.history.replaceState({}, document.title, window.location.pathname);
+  window.history.replaceState(window.history.state, document.title, window.location.pathname);
   return refreshCachedUser(oidcUser);
 }

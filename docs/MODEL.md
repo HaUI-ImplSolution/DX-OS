@@ -30,7 +30,7 @@ entities:
     process: {family: approval, handler: KEEPER}
 ```
 
-Các mẫu dùng được nằm ở [`templates/`](../backend/dx-engine/src/main/resources/templates) và hiện trong tab Thư viện mẫu của bảng điều khiển.
+Các mẫu dùng được nằm ở [`templates/`](../backend/dx-engine/src/main/resources/templates) và hiện ở trang Mẫu có sẵn của bảng điều khiển.
 
 ## Nâng định dạng
 
@@ -86,7 +86,7 @@ Trên máy không có DX-OS, tải `dxos-lint.jar` ở trang Release và chạy 
 Ví dụ workflow CI cho kho mô hình ở [`examples/model-repo`](../examples/model-repo).
 
 Một khóa viết hai lần trong cùng một khối bị từ chối, kèm dòng và cột của lần viết thứ hai (`key BORROWER is written twice`), để một dòng quyền hay một trường không biến mất lặng lẽ.
-Mô hình đã lưu từ trước có khóa trùng vẫn chạy, khóa sau được dùng, và hiện cảnh báo trên tab Mô hình đang chạy; sửa tệp rồi áp dụng lại để hết cảnh báo.
+Mô hình đã lưu từ trước có khóa trùng vẫn chạy, khóa sau được dùng, và hiện cảnh báo trên trang Mô hình; sửa tệp rồi áp dụng lại để hết cảnh báo.
 
 Lint chỉ kiểm tệp, nên `dxos plan` còn so tệp với mô hình đang chạy, đích webhook và dữ liệu hiện có.
 Kết quả lint hợp lệ không có nghĩa là `apply` thành công; kết quả lint có lỗi thì `plan` cũng từ chối đúng những lỗi đó.
@@ -200,7 +200,7 @@ Ví dụ đầy đủ ở [`asset_register.yaml`](../backend/dx-engine/src/main/
 | `assigned` | Dòng được giao cho mình |
 
 Đổi `access` không chạm dữ liệu, và kế hoạch ghi mỗi vai có mức đổi thành một dòng `vai: cũ → mới`.
-Cấp thêm (`GRANT_ACCESS`) và mở rộng (`WIDEN_ACCESS`) ở mức `MIGRATION`, kèm một câu hỏi nêu vai và thực thể, vì người đang giữ vai có quyền mới ngay khi áp dụng; cần `--accept MIGRATION` hoặc xác nhận ở tab Kế hoạch.
+Cấp thêm (`GRANT_ACCESS`) và mở rộng (`WIDEN_ACCESS`) ở mức `MIGRATION`, kèm một câu hỏi nêu vai và thực thể, vì người đang giữ vai có quyền mới ngay khi áp dụng; cần `--accept MIGRATION` hoặc xác nhận ở khung Kế hoạch.
 Ba loại còn lại ở mức `SAFE`.
 Dòng đó thuộc một trong năm loại: cấp thêm cho một vai chưa có (`GRANT_ACCESS`), thu hồi (`REVOKE_ACCESS`), mở rộng (`WIDEN_ACCESS`), thu hẹp (`NARROW_ACCESS`) và đổi (`CHANGE_ACCESS`).
 Mở rộng hay thu hẹp so theo hai điều: số dòng vai chạm tới (`own` và `assigned`, rồi `unit`, rồi `all` và `read`) và quyền ghi (`read` không ghi).
@@ -329,7 +329,7 @@ Ví dụ ở [`room_booking.yaml`](../backend/dx-engine/src/main/resources/templ
 `after` gán danh sách thao tác cho một trạng thái cuối, ví dụ `after: {approved: [{do: add_to_group, user: created_by, group_from: nhom}]}`.
 Thao tác chạy sau khi giao dịch xong và được thử lại nếu lỗi.
 Thao tác có sẵn là `add_to_group` và `remove_from_group`.
-Nhóm Keycloak phải có sẵn; thiếu thì thông điệp xem được ở tab Hàng đợi sự kiện.
+Nhóm Keycloak phải có sẵn; thiếu thì thông điệp xem được ở trang Hàng đợi sự kiện.
 Trường người dùng hoặc nhóm để trống thì thao tác bị bỏ qua và hồ sơ có thêm dòng lịch sử `completion_skipped` kèm lý do.
 Ví dụ ở [`itaccess.yaml`](../backend/dx-engine/src/main/resources/templates/itaccess.yaml).
 

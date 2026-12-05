@@ -19,7 +19,7 @@ Where a term appears in the Vietnamese documents or interface, the Vietnamese wo
 | `dx-model` | The module that reads and checks model files and reports errors by line and column; it does not depend on Spring | [Architecture](./ARCHITECTURE_EN.md#2-backend-modules) |
 | `dx-core` | The shared library of the backend: security, audit, storage, file scanning, the Keycloak client | [Architecture](./ARCHITECTURE_EN.md#2-backend-modules) |
 | `dx-monitor` | The monitoring service that runs on its own and does not depend on the other modules | [Monitoring and logs](./MONITORING_EN.md) |
-| Control panel (bảng điều khiển) | The deployer's page `/console` (ADMIN): template library, model editor, plan, apply, users, outside applications, data catalog, projects | [`TESTING.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/TESTING.md) (Vietnamese) |
+| Control panel (bảng điều khiển) | The deployer's page `/console` (ADMIN): models, ready-made templates, model editor, drafts, plan, apply, integrations, users, outside applications, data catalog, projects | [`TESTING.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/TESTING.md) (Vietnamese) |
 | Portal | The page `/portal/` that lists the addresses and the state of the services | [`README_EN.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/README_EN.md) |
 | Core-only mode | `dxos start --core` runs only Tier 1: no web app, portal, monitoring or assistant | [Install and operations](../OPERATIONS.md#chế-độ-chỉ-lõi) (Vietnamese) |
 | Extension point (điểm mở rộng) | Where users add their own service, webhook receiver, custom interface or custom route outside the core | [Extension points](./EXTENSIONS_EN.md) |

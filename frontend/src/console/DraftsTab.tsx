@@ -19,6 +19,7 @@ import {
   Typography,
 } from "@mui/material";
 import { formatDateTime } from "../shell/format";
+import { useAddress, useAddressSearch } from "../shell/back";
 import { t } from "../shell/t";
 import { listDrafts, type Draft, type DraftPage, type DraftStatus } from "./api";
 
@@ -44,30 +45,47 @@ const ALL = "all";
 
 // The saved drafts, newest first; opening one shows its review.
 export default function DraftsTab({ refresh, onReview }: { refresh: number; onReview: (id: number) => void }) {
-  const [status, setStatus] = useState<DraftStatus | typeof ALL>("open");
-  const [page, setPage] = useState(0);
-  const [size, setSize] = useState(20);
+  const [params, change] = useAddress();
+  const asked = params.get("status");
+  const status: DraftStatus | typeof ALL = asked === ALL || (asked !== null && asked in DRAFT_STATUS) ? (asked as DraftStatus | typeof ALL) : "open";
+  const page = Math.max(0, Math.trunc(Number(params.get("page"))) || 0);
+  const size = [10, 50].find((value) => value === Number(params.get("size"))) ?? 20;
+  const [typed, setTyped, search] = useAddressSearch("q", "page");
+  const setStatus = (next: DraftStatus | typeof ALL) => change({ status: next === "open" ? null : next, page: null });
+  const setPage = (next: number) => change({ page: next > 0 ? String(next) : null });
   const [loaded, setLoaded] = useState<DraftPage | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: setPage is made again on every render
   useEffect(() => {
     let current = true;
     setError(null);
-    listDrafts(status === ALL ? undefined : status, page, size).then(
-      (result) => current && setLoaded(result),
+    listDrafts(status === ALL ? undefined : status, page, size, search).then(
+      (result) => {
+        if (!current) return;
+        // The page asked for emptied since it was left.
+        if (result.items.length === 0 && page > 0) setPage(Math.max(0, Math.ceil(result.totalElements / size) - 1));
+        else setLoaded(result);
+      },
       (e: unknown) => current && setError(e instanceof Error ? e.message : t("Không đọc được dữ liệu của bảng điều khiển")),
     );
     return () => {
       current = false;
     };
-  }, [status, page, size, refresh]);
+  }, [status, page, size, search, refresh]);
 
   return (
     <Card sx={{ p: 2 }}>
       <Box sx={{ display: "flex", gap: 2, alignItems: "center", flexWrap: "wrap", mb: 1.5 }}>
-        <Typography variant="h6" sx={{ flexGrow: 1 }}>
-          {t("Bản nháp mô hình")}
-        </Typography>
+        <TextField
+          size="small"
+          type="search"
+          label={t("Tìm theo mã")}
+          placeholder={t("Số bản nháp hoặc tên mô hình")}
+          value={typed}
+          sx={{ width: 320, maxWidth: "100%" }}
+          onChange={(event) => setTyped(event.target.value)}
+        />
         <TextField
           select
           size="small"
@@ -76,7 +94,6 @@ export default function DraftsTab({ refresh, onReview }: { refresh: number; onRe
           sx={{ width: 200 }}
           onChange={(event) => {
             setStatus(event.target.value as DraftStatus | typeof ALL);
-            setPage(0);
           }}
         >
           {(Object.keys(DRAFT_STATUS) as DraftStatus[]).map((key) => (
@@ -90,9 +107,16 @@ export default function DraftsTab({ refresh, onReview }: { refresh: number; onRe
       {error && <Alert severity="error">{error}</Alert>}
       {!error && !loaded && <Skeleton height={48} />}
       {!error && loaded && loaded.items.length === 0 && (
-        <Typography variant="body2" color="text.secondary">
-          {t("Chưa có bản nháp nào ở trạng thái này.")}
-        </Typography>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
+          <Typography variant="body2" color="text.secondary">
+            {search ? t("Không có bản nháp nào khớp “{search}”.", { search }) : t("Chưa có bản nháp nào ở trạng thái này.")}
+          </Typography>
+          {search && status !== ALL && (
+            <Button size="small" onClick={() => setStatus(ALL)}>
+              {t("Tìm ở mọi trạng thái")}
+            </Button>
+          )}
+        </Box>
       )}
       {!error && loaded && loaded.items.length > 0 && (
         <>
@@ -147,8 +171,7 @@ export default function DraftsTab({ refresh, onReview }: { refresh: number; onRe
             labelRowsPerPage={t("Số dòng mỗi trang")}
             onPageChange={(_, next) => setPage(next)}
             onRowsPerPageChange={(event) => {
-              setSize(Number(event.target.value));
-              setPage(0);
+              change({ size: Number(event.target.value) === 20 ? null : String(event.target.value), page: null });
             }}
           />
         </>

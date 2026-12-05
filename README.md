@@ -102,7 +102,7 @@ dxos start
 
 Bộ cài tải bản phát hành mới nhất, kiểm SHA-256 rồi cài vào `~/.dxos`.
 `dxos start` tải image ở lần đầu, chờ mọi dịch vụ sẵn sàng, tạo tài khoản `admin` với mật khẩu tạm in ra màn hình, rồi in các địa chỉ.
-Đăng nhập `http://localhost:9080/console` bằng `admin`, đổi mật khẩu, chọn một mẫu ở tab Thư viện mẫu, xem kế hoạch rồi áp dụng.
+Đăng nhập `http://localhost:9080/console` bằng `admin`, đổi mật khẩu, vào **Mô hình**, bấm **Từ mẫu có sẵn** để chọn một mẫu, xem kế hoạch rồi áp dụng.
 
 - **Nối vào ứng dụng của bạn:** [bắt đầu nhanh](./docs/QUICKSTART.md) có hai đường, không cần code và có code, từ máy sạch đến quy trình chạy được.
 - **Chỉ cần nền tảng API:** `dxos start --core`, xem [Chế độ chỉ lõi](./docs/OPERATIONS.md#chế-độ-chỉ-lõi).

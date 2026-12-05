@@ -39,6 +39,7 @@ import {
   type UserPage,
 } from "./api";
 import { formatDateTime } from "../shell/format";
+import { modelTitle } from "../admin/types";
 import { t } from "../shell/t";
 import { unitNotice } from "./unitNotice";
 
@@ -46,8 +47,6 @@ const SIZE = 20;
 const HISTORY_SIZE = 20;
 
 const message = (error: unknown) => (error instanceof Error ? error.message : t("Không xử lý được"));
-const modelTitle = (name: string) => name.replace(/_/g, " ").replace(/^./, (first) => first.toUpperCase());
-
 // What an audit record says was done, in words; an action that is not known shows its code.
 function describe(item: UserHistoryItem, options: UserOptions): string {
   const meta = item.metadata ?? {};

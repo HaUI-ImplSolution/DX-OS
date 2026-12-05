@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 // SPDX-License-Identifier: Apache-2.0
 import { Box, Button, Card, Chip, Skeleton, Typography } from "@mui/material";
-import { Link, useCreatePath, useGetList, useListContext, useResourceContext } from "react-admin";
+import { Link, useCreatePath, useGetList, useResourceContext } from "react-admin";
 import type { EntityMeta } from "./types";
 import { timeAgo } from "../shell/format";
 import { t } from "../shell/t";
@@ -20,12 +20,11 @@ function Column({
   state: { name: string; label: string };
   onAll: (status: string) => void;
 }) {
-  const { filterValues } = useListContext();
   const createPath = useCreatePath();
   const { data, total, isPending } = useGetList(resource, {
     pagination: { page: 1, perPage: PER_COLUMN },
     sort: { field: "id", order: "DESC" },
-    filter: { ...filterValues, status: state.name },
+    filter: { status: state.name },
   });
   return (
     <Box sx={{ flex: "0 0 270px", minWidth: 0 }}>
@@ -45,7 +44,7 @@ function Column({
             to={createPath({ resource, type: "show", id: record.id })}
             sx={{ p: 1.5, textDecoration: "none", color: "inherit", "&:hover": { borderColor: "primary.main" } }}
           >
-            <Typography variant="body2" sx={{ fontWeight: 600, overflowWrap: "anywhere" }}>
+            <Typography variant="body2" sx={{ fontWeight: 600, overflowWrap: "anywhere", display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
               {String(record[titleField] ?? `#${record.id}`)}
             </Typography>
             <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, mt: 0.5, flexWrap: "wrap" }}>

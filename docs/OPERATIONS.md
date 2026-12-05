@@ -279,10 +279,11 @@ Bản nháp là tệp mô hình đã lưu trên hệ thống để một quản 
 `dxos model draft apply <số> --revision N [--accept MỨC]` áp dụng đúng lần sửa `N` đã đọc; nháp đã sửa sau đó thì bị từ chối và cần đọc lại.
 Mô hình đã đổi phiên bản kể từ khi nháp được viết thì nháp ghi là cũ và không áp dụng được.
 Chế độ chỉ lõi áp dụng nháp bằng các lệnh này.
-Ở bảng điều khiển, tab **Bản nháp** mở màn xem lại của từng nháp: mục bị bỏ, kế hoạch, tệp mô hình so với bản trước và tóm tắt bằng câu chữ.
+Ở bảng điều khiển, trang **Bản nháp** liệt kê các nháp, tìm theo mã và lọc theo trạng thái, và mở màn xem lại của từng nháp: mục bị bỏ, kế hoạch, tệp mô hình so với bản trước và tóm tắt bằng câu chữ.
 Tóm tắt đánh dấu từng dòng về vai, quyền, trường và quy trình là mới, đổi (kèm cũ và mới) hay bỏ, và mặc định chỉ hiện phần thay đổi.
 Áp dụng, bỏ hoặc mở trong trình soạn ngay tại đó; kế hoạch cao hơn `SAFE` đòi xác nhận mức rủi ro.
-Sửa trong trình soạn thì lưu lại vào nháp rồi áp dụng ở màn xem lại.
+Sửa trong trình soạn thì bấm **Lưu vào bản nháp** rồi áp dụng ở màn xem lại.
+Tệp đang soạn mà chưa thuộc nháp nào thì **Lưu bản nháp** tạo nháp mới.
 Địa chỉ `/console?draft=<số>` mở thẳng một nháp.
 
 ### Kết nối Agent soạn mô hình
@@ -290,7 +291,7 @@ Sửa trong trình soạn thì lưu lại vào nháp rồi áp dụng ở màn x
 Quản trị viên nối Agent của mình vào địa chỉ MCP `<GATEWAY_PUBLIC_URL>/mcp` để soạn mô hình.
 Agent đọc đặc tả, mô hình và mẫu, kiểm tệp rồi lưu bản nháp; áp dụng và bỏ bản nháp do người làm.
 Bản nháp lưu qua Agent kèm đường dẫn màn xem lại trên bảng điều khiển; ở chế độ lõi, kèm lệnh `dxos model draft show <số>`.
-Tab **Kết nối Agent** của bảng điều khiển ghi sẵn lệnh cho bản cài đang chạy.
+Trang **Tích hợp** → **Agent (MCP)** của bảng điều khiển ghi sẵn lệnh nối cho bản cài đang chạy, cùng địa chỉ MCP, mã client và địa chỉ callback để sao chép.
 Với Claude Code:
 
 ```bash
@@ -303,7 +304,7 @@ Sau khi đăng nhập, DX-OS hỏi bạn có cấp quyền cho `DX-OS agent` kh�
 Máy không mở được trình duyệt thì thêm `--no-browser`, mở đường dẫn được in ra rồi dán lại địa chỉ trình duyệt được chuyển tới.
 Agent khác cần hỗ trợ MCP qua streamable HTTP và đăng nhập OAuth bằng client khai sẵn `dxos-agent`, callback `http://localhost:18792/callback`.
 
-Cùng tab đó liệt kê phiên Agent để quản trị viên cắt, của mình hoặc của người khác:
+Cùng trang đó liệt kê phiên Agent để quản trị viên cắt, của mình hoặc của người khác:
 
 - **Thu hồi** cắt một phiên.
   Phiên là một lần đăng nhập của trình duyệt đã nối Agent, và các Agent nối trong cùng lần đăng nhập đó chung phiên.
@@ -327,9 +328,9 @@ Ranh giới này không giữ được nếu người dùng đưa cho Agent mậ
 
 ### Soạn bằng hội thoại trong Console
 
-Quản trị viên không có Agent riêng mô tả nhu cầu bằng lời ở tab **Soạn bằng lời** của bảng điều khiển.
+Quản trị viên không có Agent riêng mô tả nhu cầu bằng lời bằng nút **Sinh mô hình từ mô tả** ở trang **Mô hình** của bảng điều khiển.
 AI hỏi lại chỗ thiếu, kiểm tệp, tự sửa theo lỗi rồi lưu bản nháp; người xem lại và áp dụng như mọi bản nháp.
-Tab chỉ hiện khi đã cấu hình một dịch vụ AI; nền tảng không kèm và không bắt buộc dịch vụ hay mô hình nào.
+Nút chỉ hiện khi đã cấu hình một dịch vụ AI; nền tảng không kèm và không bắt buộc dịch vụ hay mô hình nào.
 Cùng dịch vụ đó rà bản nháp từ cả hai nguồn khi người xem bấm **Nhờ AI rà** trên màn xem lại: một lượt đọc riêng nêu chỗ đáng ngờ, không chặn áp dụng và không sửa nháp.
 Cảnh báo có thể sai hoặc thiếu, nên không thay cho việc xem lại; chưa cấu hình thì màn xem lại ghi là không có rà soát của AI.
 Dịch vụ đó cần phục vụ `chat/completions` kiểu OpenAI-compatible có gọi công cụ (tool calling); đây là giao diện phổ biến trên thực tế, không phải chuẩn của tổ chức tiêu chuẩn.
@@ -494,17 +495,17 @@ Mô hình `leftOut` chưa sửa được bằng `dxos apply`, vì kế hoạch v
 
 ### Quản trị người dùng
 
-Tab Người dùng của bảng điều khiển (`/console`, ADMIN) cho tìm người dùng, xem vai theo từng ứng dụng, gán và gỡ vai và đơn vị của các mô hình đang chạy, tạo người dùng, khóa và mở, đặt lại mật khẩu.
+Trang Người dùng của bảng điều khiển (`/console`, ADMIN) cho tìm người dùng, xem vai theo từng ứng dụng, gán và gỡ vai và đơn vị của các mô hình đang chạy, tạo người dùng, khóa và mở, đặt lại mật khẩu.
 Mật khẩu tạm do hệ thống sinh, hiện một lần và người dùng phải đổi ở lần đăng nhập đầu.
 Tên đăng nhập, email, họ tên hoặc mật khẩu tạm sai khuôn bị từ chối với 400 nêu trường và lý do; hộp thoại Tạo người dùng kiểm tên đăng nhập và email trước khi gửi.
 Vai chỉ thấy hồ sơ của đơn vị mình (quyền `unit`) có ghi chú ở hộp thoại người dùng, và hộp thoại nhắc khi người đó chưa thuộc đơn vị nào mà mô hình khai, vì danh sách hồ sơ của họ sẽ rỗng.
-Vai `ADMIN` của nền tảng không cấp được ở tab này; cấp ở Keycloak Admin Console (Users, Role mapping), mở theo [Keycloak Admin Console](#keycloak-admin-console).
+Vai `ADMIN` của nền tảng không cấp được ở trang này; cấp ở Keycloak Admin Console (Users, Role mapping), mở theo [Keycloak Admin Console](#keycloak-admin-console).
 Người dùng đăng nhập bằng nhà cung cấp ngoài, chính sách mật khẩu và MFA do Keycloak quản lý.
 Backend cần tài khoản dịch vụ `dxos-backend-admin` có quyền client và scope `kc-admin-api`; `update.sh` gán scope này cho Keycloak dựng từ trước (xem [`sso/README.md`](../sso/README.md)).
 
 ### Ứng dụng ngoài
 
-Một dịch vụ ngoài gọi API bằng token máy; đăng ký nó ở tab Ứng dụng ngoài của bảng điều khiển (`/console`, ADMIN), bằng `dxos client add <tên> --model <mô hình> --role <vai>`, hoặc bằng `dxos connect` khi cần nối một ứng dụng với một hay nhiều vai.
+Một dịch vụ ngoài gọi API bằng token máy; đăng ký nó ở trang Ứng dụng ngoài của bảng điều khiển (`/console`, ADMIN), bằng `dxos client add <tên> --model <mô hình> --role <vai>`, hoặc bằng `dxos connect` khi cần nối một ứng dụng với một hay nhiều vai.
 Mỗi ứng dụng là một client Keycloak `dxos-app-<tên>` dạng client credentials, giữ đúng một vai của một mô hình; vai `ADMIN` và các vai của nền tảng không cấp được.
 Mã bí mật hiện một lần khi đăng ký hoặc đổi, hệ thống không giữ lại và không ghi vào nhật ký hay lịch sử.
 Ứng dụng lấy token bằng `grant_type=client_credentials` ở `<địa chỉ>/realms/dxos/protocol/openid-connect/token`, rồi gọi API dữ liệu của mô hình đó; mô hình khác, API quản trị và API người dùng trả 403.
@@ -514,7 +515,7 @@ Chạy lại thì client đã có secret trong tệp được giữ nguyên; cli
 `--app` đổi tên dùng để đặt tên client, `--prefix` đổi tiền tố biến, `--env-file` đổi tệp ghi và `--base-url` đổi địa chỉ ghi vào `DXOS_BASE_URL` (mặc định `http://host.docker.internal:<cổng>`, dùng được từ container trên cùng máy khi service có `extra_hosts: ["host.docker.internal:host-gateway"]`).
 `dxos client test <tên>` đăng nhập bằng client đó rồi gọi API của mô hình của nó, và nói bước nào hỏng: không tới được địa chỉ, sai mã bí mật, hay mô hình chưa áp dụng.
 Mã bí mật lấy từ `--secret-file`, biến `DXOS_CLIENT_SECRET` hoặc hỏi lúc chạy, không bao giờ nằm trên dòng lệnh; `--url` đổi địa chỉ cổng vào cần thử.
-`dxos client list` liệt kê ứng dụng kèm mô hình và vai, `dxos client role <tên> --role <vai>` (hoặc nút đổi vai ở tab Ứng dụng ngoài) chuyển ứng dụng sang vai khác của cùng mô hình mà giữ nguyên tên và mã bí mật, `dxos client rotate <tên>` cấp mã mới và mã cũ hết hiệu lực ngay, `dxos client remove <tên>` xóa client; hồ sơ ứng dụng đã tạo vẫn còn.
+`dxos client list` liệt kê ứng dụng kèm mô hình và vai, `dxos client role <tên> --role <vai>` (hoặc nút đổi vai ở trang Ứng dụng ngoài) chuyển ứng dụng sang vai khác của cùng mô hình mà giữ nguyên tên và mã bí mật, `dxos client rotate <tên>` cấp mã mới và mã cũ hết hiệu lực ngay, `dxos client remove <tên>` xóa client; hồ sơ ứng dụng đã tạo vẫn còn.
 Token đã cấp trước khi đổi mã, đổi vai hoặc xóa ứng dụng vẫn dùng được đến khi hết hạn, tối đa khoảng 5 phút; token đổi vai vẫn mang vai cũ cho đến lúc đó.
 Đổi sang mô hình khác thì gỡ ứng dụng rồi đăng ký lại.
 Tài khoản dịch vụ của ứng dụng không hiện trong danh sách người dùng, và nhật ký quản trị ghi `CLIENT_CREATED`, `CLIENT_SECRET_ROTATED` và `CLIENT_DELETED` kèm tên ứng dụng, và mô hình và vai của nó khi tạo hoặc xóa.
@@ -554,7 +555,7 @@ Một mô hình thuộc tối đa một dự án, một ứng dụng ngoài cũn
 Ứng dụng có dự án riêng của nó, không theo dự án của mô hình nó gọi, nên ứng dụng của dự án B gọi mô hình của dự án A là cách dùng chung một mô hình.
 Client trình duyệt (`dxos client browser`) chưa có dự án.
 
-Quản lý dự án ở tab Dự án của bảng điều khiển (`/console`, ADMIN); hai tab Mô hình đang chạy và Ứng dụng ngoài lọc theo dự án và cho đổi dự án ngay trên từng dòng, và Danh mục dữ liệu ghi dự án của mô hình.
+Quản lý dự án ở trang Dự án của bảng điều khiển (`/console`, ADMIN); hai trang Mô hình và Ứng dụng ngoài lọc theo dự án và cho đổi dự án ngay trên từng dòng, và Danh mục dữ liệu ghi dự án của mô hình.
 Hoặc bằng lệnh:
 
 ```bash
@@ -597,7 +598,7 @@ dxos project member add <dự án> <tên đăng nhập> [--admin]      # --admin
 dxos project member remove <dự án> <tên đăng nhập>
 ```
 
-Thành viên cũng quản lý ở tab Dự án của bảng điều khiển (nút Thành viên); quản trị viên dự án đăng nhập thấy hai tab Người dùng và Thành viên dự án.
+Thành viên cũng quản lý ở trang Dự án của bảng điều khiển (nút Thành viên); quản trị viên dự án đăng nhập thấy hai mục Người dùng và Thành viên dự án.
 
 Nhiều dự án dùng chung một bản cài khi cùng một nhóm quản trị chịu trách nhiệm cho tất cả, hoặc khi mỗi dự án chỉ cần người quản trị người dùng riêng cho các mô hình của mình.
 Quản trị viên dự án không phải ranh giới giữa các tổ chức: các dự án vẫn chung một realm, một danh sách tài khoản (nhìn thấy qua `ADMIN` của hệ thống và qua tìm người), một hạ tầng và một `ADMIN`.
@@ -777,11 +778,11 @@ Mỗi bước ghi lại thời điểm và việc đã làm.
    Bật lại stack khi đường vào từ Internet đã cắt (`dxos start`), rồi `dxos history verify`.
    Lệnh tính lại chuỗi hash của lịch sử hồ sơ và so với các điểm neo ở ngoài PostgreSQL; chuỗi hỏng thì in dòng đầu tiên bị sửa, xóa hoặc chèn.
    Chuỗi nguyên vẹn nghĩa là lịch sử tới điểm neo gần nhất không bị đổi, không có nghĩa là dữ liệu hiện tại sạch.
-   Xem ai đã làm gì ở `audit_log` (nhật ký quản trị ở tab Người dùng) và ở màn hình giám sát `/monitor/`.
+   Xem ai đã làm gì ở `audit_log` (nhật ký quản trị ở trang Người dùng) và ở màn hình giám sát `/monitor/`.
    `./backup.sh snapshots` liệt kê các bản sao lưu để chọn bản chụp trước lúc sự cố.
 3. **Làm sạch.**
    Cài lại đúng bản phát hành đang dùng bằng `dxos update vX.Y.Z`, hoặc bằng bộ cài trên một máy mới nếu nghi máy chủ bị chiếm quyền root; chép `deploy/.env` từ bản lưu ngoài máy sang máy mới.
-   Đổi bí mật nghi bị lộ: `dxos admin` cấp mật khẩu tạm mới cho `admin`, `dxos client rotate <tên>` cấp mã mới cho từng ứng dụng ngoài, và khóa hoặc đặt lại mật khẩu tài khoản nghi bị lộ ở tab Người dùng.
+   Đổi bí mật nghi bị lộ: `dxos admin` cấp mật khẩu tạm mới cho `admin`, `dxos client rotate <tên>` cấp mã mới cho từng ứng dụng ngoài, và khóa hoặc đặt lại mật khẩu tài khoản nghi bị lộ ở trang Người dùng.
    Các bí mật khác trong `deploy/.env` đổi theo hướng dẫn của thành phần tương ứng.
    Không đổi `BACKUP_PASSWORD`, vì các bản sao lưu đã có sẽ không đọc được nữa.
 4. **Khôi phục.**

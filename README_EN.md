@@ -102,7 +102,7 @@ dxos start
 
 The installer downloads the latest release, checks its SHA-256 and installs it into `~/.dxos`.
 On the first run `dxos start` pulls the images, waits for every service, creates the `admin` account with a temporary password printed on screen, and prints the addresses.
-Sign in at `http://localhost:9080/console` as `admin`, change the password, pick a template on the Template library tab, preview the plan and apply it.
+Sign in at `http://localhost:9080/console` as `admin`, change the password, open **Model**, click **From a template** to pick one, preview the plan and apply it.
 
 - **Connect your own application:** the [quick start](./docs/en/QUICKSTART_EN.md) has two paths, without code and with code, from a clean machine to a working process.
 - **Only the API platform:** `dxos start --core`, see [Core-only mode](./docs/OPERATIONS.md#chế-độ-chỉ-lõi) (Vietnamese).

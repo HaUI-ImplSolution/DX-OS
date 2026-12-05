@@ -38,7 +38,7 @@ const { session, location, replaceState } = vi.hoisted(() => {
       setItem: (key: string, value: string) => session.set(key, value),
       removeItem: (key: string) => session.delete(key),
     },
-    history: { replaceState },
+    history: { replaceState, state: { idx: 0 } },
   });
   vi.stubGlobal("document", { title: "DX-OS" });
   return { session, location, replaceState };
@@ -179,7 +179,7 @@ describe("the return from the sign-in page", () => {
   it("takes the code and state off the address", () => {
     location.pathname = "/inbox";
     auth.clearCallbackParams();
-    expect(replaceState).toHaveBeenCalledWith({}, "DX-OS", "/inbox");
+    expect(replaceState).toHaveBeenCalledWith({ idx: 0 }, "DX-OS", "/inbox");
   });
 
   it("finishes the sign-in, cleans the address and returns the user", async () => {

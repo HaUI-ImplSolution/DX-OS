@@ -30,7 +30,7 @@ entities:
     process: {family: approval, handler: KEEPER}
 ```
 
-The templates you can use are in [`templates/`](https://github.com/HaUI-ImplSolution/DX-OS/tree/main/backend/dx-engine/src/main/resources/templates) and show on the Template library tab of the control panel.
+The templates you can use are in [`templates/`](https://github.com/HaUI-ImplSolution/DX-OS/tree/main/backend/dx-engine/src/main/resources/templates) and show on the Templates page of the control panel.
 
 ## Upgrading the format
 
@@ -86,7 +86,7 @@ On a machine without DX-OS, download `dxos-lint.jar` from the Release page and r
 An example CI workflow for a model repository is in [`examples/model-repo`](https://github.com/HaUI-ImplSolution/DX-OS/tree/main/examples/model-repo).
 
 A key written twice in the same block is refused, with the line and column of the second one (`key BORROWER is written twice`), so that a permission row or a field does not vanish quietly.
-A model saved earlier that has a duplicate key still runs, the later key is used, and a warning shows on the Running models tab; edit the file and apply again to clear the warning.
+A model saved earlier that has a duplicate key still runs, the later key is used, and a warning shows on the Model page; edit the file and apply again to clear the warning.
 
 Lint checks only the file, so `dxos plan` also compares the file with the running model, the webhook target and the existing data.
 A valid lint result does not mean `apply` succeeds; a lint result with errors means `plan` refuses exactly those errors too.
@@ -200,7 +200,7 @@ A complete example is in [`asset_register.yaml`](https://github.com/HaUI-ImplSol
 | `assigned` | The rows assigned to the person |
 
 Changing `access` touches no data, and the plan records each role whose level changes as a line `role: old → new`.
-Granting more (`GRANT_ACCESS`) and widening (`WIDEN_ACCESS`) are at level `MIGRATION`, with a question naming the role and the entity, because the person who holds the role has the new permission as soon as it is applied; you need `--accept MIGRATION` or a confirmation on the Plan tab.
+Granting more (`GRANT_ACCESS`) and widening (`WIDEN_ACCESS`) are at level `MIGRATION`, with a question naming the role and the entity, because the person who holds the role has the new permission as soon as it is applied; you need `--accept MIGRATION` or a confirmation in the Plan panel.
 The other three kinds are at level `SAFE`.
 That line belongs to one of five kinds: granting to a role that had none (`GRANT_ACCESS`), revoking (`REVOKE_ACCESS`), widening (`WIDEN_ACCESS`), narrowing (`NARROW_ACCESS`) and changing (`CHANGE_ACCESS`).
 Widening or narrowing is judged on two things: the number of rows the role touches (`own` and `assigned`, then `unit`, then `all` and `read`) and the write permission (`read` cannot write).
@@ -329,7 +329,7 @@ An example is in [`room_booking.yaml`](https://github.com/HaUI-ImplSolution/DX-O
 `after` assigns a list of operations to a final status, for example `after: {approved: [{do: add_to_group, user: created_by, group_from: nhom}]}`.
 The operations run after the transaction ends and are retried on error.
 The operations available are `add_to_group` and `remove_from_group`.
-The Keycloak group must already exist; if it does not, the message can be seen on the Event queue tab.
+The Keycloak group must already exist; if it does not, the message can be seen on the Event queue page.
 When the user or group field is empty, the operation is skipped and the record gets one more history row `completion_skipped` with the reason.
 An example is in [`itaccess.yaml`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/backend/dx-engine/src/main/resources/templates/itaccess.yaml).
 

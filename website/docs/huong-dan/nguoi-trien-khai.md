@@ -22,7 +22,7 @@ dxos start
 
 Vào `/console` bằng tài khoản `ADMIN`.
 
-- **Thư viện mẫu:** chọn một trong các mẫu có sẵn (một cửa sinh viên, hỗ trợ kỹ thuật, đặt phòng, mượn thiết bị và các mẫu khác) rồi áp dụng.
+- **Mẫu có sẵn:** chọn một trong các mẫu có sẵn (một cửa sinh viên, hỗ trợ kỹ thuật, đặt phòng, mượn thiết bị và các mẫu khác) rồi áp dụng.
 - **Soạn và áp dụng:** viết tệp mô hình, hoặc dựng bằng form: cây bên trái cho thấy cả mô hình, bấm một trạng thái hay mũi tên trên sơ đồ quy trình là tới chỗ sửa nó, và lỗi được chỉ đúng mục cần sửa.
   Mỗi phần có hướng dẫn nói rõ viết được những gì.
   Mở một mẫu hoặc một mô hình khác khi bản đang soạn có thay đổi chưa áp dụng thì bảng điều khiển hỏi trước; chọn Hủy giữ nguyên bản đang soạn.
@@ -31,12 +31,12 @@ Thêm một nghiệp vụ mới là thêm một tệp mô hình; cách viết �
 
 ## Đổi nghiệp vụ khi đã có dữ liệu
 
-1. Mở phiên bản đang chạy ở tab **Soạn và áp dụng** và sửa.
+1. Mở phiên bản đang chạy trong trình soạn (nút **Sửa mô hình** ở trang **Mô hình**) và sửa.
 2. Bấm **Xem kế hoạch**: kế hoạch nêu mức an toàn, thay đổi nào chuyển được dữ liệu, thay đổi nào bị từ chối và vì sao.
    Lỗi trong tệp được chỉ đúng dòng và cột.
    Khi một hành động của quy trình đổi, kế hoạch nói hành động nào đổi gì; nếu hành động đó vừa đòi thêm một trường, kế hoạch cho biết có bao nhiêu hồ sơ đang chờ còn thiếu trường ấy và sẽ bị từ chối cho đến khi được bổ sung.
 3. Bấm **Áp dụng** khi kế hoạch đúng ý; hệ thống đang chạy không bị dừng.
-4. Muốn quay lại, ở tab **Mô hình đang chạy** bấm **Lịch sử** của mô hình rồi **Quay về phiên bản trước**; việc quay về cũng có kế hoạch để xem trước.
+4. Muốn quay lại, ở trang **Mô hình** bấm **Lịch sử** của mô hình rồi **Quay về phiên bản trước**; việc quay về cũng có kế hoạch để xem trước.
 
 Kế hoạch bị từ chối không đổi gì; hệ thống vẫn chạy phiên bản cũ.
 Từ dòng lệnh dùng `dxos plan <tệp>` và `dxos apply <tệp>`.
@@ -44,29 +44,29 @@ Muốn tệp mô hình nằm trong git và tự được đối chiếu với h�
 
 ## Để AI soạn mô hình
 
-- **Soạn bằng lời:** đặt địa chỉ và tên mô hình của một dịch vụ AI tương thích OpenAI trong `deploy/.env` thì bảng điều khiển có tab **Soạn bằng lời**; nội dung trao đổi và tệp mô hình được gửi tới dịch vụ đó.
-- **Dùng Agent của bạn:** tab **Kết nối Agent** ghi sẵn lệnh nối, và là nơi thu hồi kết nối.
-- **Áp dụng:** mọi bản nháp nằm ở tab **Bản nháp**; đọc màn xem lại rồi mới bấm áp dụng.
+- **Soạn bằng lời:** đặt địa chỉ và tên mô hình của một dịch vụ AI tương thích OpenAI trong `deploy/.env` thì trang **Mô hình** có nút **Sinh mô hình từ mô tả**; nội dung trao đổi và tệp mô hình được gửi tới dịch vụ đó.
+- **Dùng Agent của bạn:** trang **Tích hợp** → **Agent (MCP)** ghi sẵn lệnh nối, và là nơi thu hồi kết nối.
+- **Áp dụng:** mọi bản nháp nằm ở trang **Bản nháp**; đọc màn xem lại rồi mới bấm áp dụng.
 
 Cấu hình ở [`docs/OPERATIONS.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/OPERATIONS.md#kết-nối-agent-soạn-mô-hình).
 
 ## Người dùng và vai
 
-Tab **Người dùng** của `/console` cho tìm người dùng, tạo người dùng, gán và gỡ vai và đơn vị, khóa và mở tài khoản, đặt lại mật khẩu.
+Trang **Người dùng** của `/console` cho tìm người dùng, tạo người dùng, gán và gỡ vai và đơn vị, khóa và mở tài khoản, đặt lại mật khẩu.
 Mật khẩu tạm hiện một lần và người dùng phải đổi ở lần đăng nhập đầu.
-Vai `ADMIN` của nền tảng không cấp ở tab này mà cấp ở Keycloak Admin Console.
+Vai `ADMIN` của nền tảng không cấp ở trang này mà cấp ở Keycloak Admin Console.
 
 ## Nối hệ thống khác
 
 - **Webhook:** mọi thay đổi của hồ sơ được báo tới địa chỉ web hoặc kênh chat, có chữ ký để bên nhận kiểm tra; chi tiết ở [`docs/INTEGRATIONS.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/INTEGRATIONS.md).
-- **Ứng dụng ngoài:** tab **Ứng dụng ngoài**, `dxos client add` hoặc `dxos connect` (một lệnh cho mọi vai, ghi sẵn `.env` của ứng dụng) đăng ký một ứng dụng gọi API với đúng một vai của một mô hình.
-- **Dự án:** tab **Dự án** hoặc `dxos project add` gom các mô hình và ứng dụng ngoài của một hệ thống tích hợp để lọc và xem phạm vi ảnh hưởng; dự án không cấp quyền và không tách dữ liệu, còn quản trị viên của dự án (`dxos project member add --admin`) tự gán vai của các mô hình trong dự án cho thành viên của mình, chi tiết ở [`docs/OPERATIONS.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/OPERATIONS.md#dự-án).
-- **Hàng đợi sự kiện:** tab cùng tên cho xem việc chờ gửi và thử lại khi lỗi.
+- **Ứng dụng ngoài:** **Tích hợp** → **Ứng dụng ngoài**, `dxos client add` hoặc `dxos connect` (một lệnh cho mọi vai, ghi sẵn `.env` của ứng dụng) đăng ký một ứng dụng gọi API với đúng một vai của một mô hình.
+- **Dự án:** trang **Dự án** hoặc `dxos project add` gom các mô hình và ứng dụng ngoài của một hệ thống tích hợp để lọc và xem phạm vi ảnh hưởng; dự án không cấp quyền và không tách dữ liệu, còn quản trị viên của dự án (`dxos project member add --admin`) tự gán vai của các mô hình trong dự án cho thành viên của mình, chi tiết ở [`docs/OPERATIONS.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/OPERATIONS.md#dự-án).
+- **Hàng đợi sự kiện:** trang **Tích hợp** → **Hàng đợi sự kiện** cho xem việc chờ gửi và thử lại khi lỗi.
 - **Công cụ báo cáo:** nối bằng vai chỉ đọc `report_ro`; xem [`docs/REPORTING.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/REPORTING.md).
 
 ## Dữ liệu và an toàn
 
-- **Danh mục dữ liệu:** tab cùng tên cho biết dữ liệu của mỗi mô hình nằm ở đâu, ai được xem, đi vào từ đâu và đi ra đâu, đến từng trường.
+- **Danh mục dữ liệu:** trang cùng tên cho biết dữ liệu của mỗi mô hình nằm ở đâu, ai được xem, đi vào từ đâu và đi ra đâu, đến từng trường.
 - **Sao lưu:** `dxos backup` chụp bản mã hóa của cơ sở dữ liệu và tệp; cất mật khẩu sao lưu ở nơi khác máy chủ.
 - **Lịch sử chống sửa:** `dxos history verify` kiểm chuỗi lịch sử của hồ sơ chưa bị sửa.
 - **Lưu trữ dài hạn:** `dxos archive` ghi hồ sơ đã đóng ra tệp để lưu và kiểm lại.

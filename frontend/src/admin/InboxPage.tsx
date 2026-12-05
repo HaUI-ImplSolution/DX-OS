@@ -9,11 +9,13 @@ import {
   Chip,
   Pagination,
   Skeleton,
+  Tab,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableRow,
+  Tabs,
   Typography,
   alpha,
   useMediaQuery,
@@ -24,17 +26,21 @@ import HourglassTopIcon from "@mui/icons-material/HourglassTop";
 import ReportProblemOutlinedIcon from "@mui/icons-material/ReportProblemOutlined";
 import TaskAltIcon from "@mui/icons-material/TaskAlt";
 import { Link, Title } from "react-admin";
+import { useAddress } from "../shell/back";
 import PageHeader from "../shell/PageHeader";
 import { formatDateTime, timeAgo } from "../shell/format";
 import { onLiveChange } from "../shell/liveChanges";
 import { reviewRecords, useAssistantModel, type ClassifierReview, type RecordTarget } from "../assistant/api";
 import { getInboxReviews, inboxReviewSignal, saveInboxReview, selectInboxReview, subscribeInboxReviews } from "../assistant/inboxReview";
-import { listInbox } from "./api";
+import { listInbox, listMine } from "./api";
+import { useNames } from "./people";
 import { StatusChip } from "./StatusChip";
-import { resourceName, type InboxItem, type ModelMeta, type Page } from "./types";
+import { modelTitle, resourceName, type InboxItem, type ModelMeta, type Page } from "./types";
 import { t } from "../shell/t";
 
 const PAGE_SIZE = 50;
+// A long title stays within two lines, even one written without spaces.
+const TWO_LINES = { display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", overflowWrap: "anywhere" } as const;
 const REVIEW_SIZE = 25;
 const targetKey = (item: RecordTarget) => `${item.model}/${item.entity}/${item.id}`;
 const reviewKey = (item: InboxItem) => `${targetKey(item)}/${item.updatedAt}`;
@@ -94,15 +100,18 @@ function Stat({ icon, label, value, tone }: { icon: JSX.Element; label: string; 
 
 // The records waiting for the signed-in user, on every model.
 export default function InboxPage({ models }: { models: ModelMeta[] }) {
-  const [data, setData] = useState<{ page: number; result: Page<InboxItem> } | null>(null);
+  const [data, setData] = useState<{ page: number; result: Page<InboxItem> & { overdue: number } } | null>(null);
   const [page, setPage] = useState(0);
+  const [mine, setMine] = useState<{ page: number; result: Page<InboxItem> } | null>(null);
+  const [minePage, setMinePage] = useState(0);
+  const [params, change] = useAddress();
   const [error, setError] = useState<string | null>(null);
   const [reload, setReload] = useState(0);
   const batches = useSyncExternalStore(subscribeInboxReviews, getInboxReviews);
   const [reviewing, setReviewing] = useState(false);
   const [reviewError, setReviewError] = useState<string | null>(null);
   const reviewRequest = useRef<AbortController | null>(null);
-  const items = data?.page === page ? data.result.items : null;
+  const waiting = data?.page === page ? data.result.items : null;
   const phone = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
 
   // Another person's action can add or remove a record here, so the list is read again when one changes.
@@ -119,8 +128,27 @@ export default function InboxPage({ models }: { models: ModelMeta[] }) {
     });
     return () => { active = false; };
   }, [page, reload]);
+  useEffect(() => {
+    let active = true;
+    void listMine(minePage, PAGE_SIZE).then((result) => {
+      if (active) setMine({ page: minePage, result });
+    }, (e: unknown) => {
+      if (active) setError(e instanceof Error ? e.message : t("Không đọc được hộp việc"));
+    });
+    return () => { active = false; };
+  }, [minePage, reload]);
   useEffect(() => () => reviewRequest.current?.abort(), []);
+  // What waits for the person, or what they sent; someone with nothing waiting opens on what they sent.
+  const asked = params.get("tab");
+  const sentByMe = mine?.result.totalElements ?? 0;
+  const tab = sentByMe === 0 ? "waiting" : asked === "mine" || (asked === null && data?.result.totalElements === 0) ? "mine" : "waiting";
+  const items = tab === "waiting" ? waiting : mine?.page === minePage ? mine.result.items : null;
+  const listed = tab === "waiting" ? data?.result : mine?.result;
 
+  const names = useNames((items ?? []).flatMap((item) => (item.assignee ? [item.assignee] : [])));
+  const assigneeOf = (item: InboxItem) => (item.assignee ? (names[item.assignee] ?? item.assignee) : t("Chưa có người nhận"));
+  // Which record it is: its kind, its number and, with several models, the model.
+  const aboutOf = (item: InboxItem) => [`${item.entityLabel} #${item.id}`, ...(models.length > 1 ? [modelTitle(item.model)] : [])].join(" · ");
   const entityOf = (item: InboxItem) =>
     models.find((model) => model.name === item.model)?.entities.find((entity) => entity.name === item.entity);
   const declared = models.filter((model) => !model.held).flatMap((model) => model.entities.filter((entity) => entity.canWrite)
@@ -131,11 +159,11 @@ export default function InboxPage({ models }: { models: ModelMeta[] }) {
   const checked = new Set(batches.flatMap((batch) => batch.checked));
   const sent = new Set(batches.flatMap((batch) => batch.sent));
   const flagsByItem = new Map(canReview ? batches.flatMap((batch) => [...batch.flagged]) : []);
-  const orderedItems = (items ?? []).map((item) => ({ item, flags: flagsByItem.get(reviewKey(item)) }))
+  const orderedItems = (items ?? []).map((item) => ({ item, flags: tab === "waiting" ? flagsByItem.get(reviewKey(item)) : undefined }))
     .sort((a, b) => Number(!!b.flags) - Number(!!a.flags));
   const pageBatches = batches.filter((batch) => batch.page === page);
   const latestBatch = pageBatches[pageBatches.length - 1];
-  const nextBatch = canReview ? (items ?? []).filter((item) => {
+  const nextBatch = canReview ? (waiting ?? []).filter((item) => {
     const entity = entityOf(item);
     return entity?.canWrite && !checked.has(reviewKey(item)) &&
       !entity.process?.states.some((state) => state.name === item.status && state.terminal) &&
@@ -174,18 +202,19 @@ export default function InboxPage({ models }: { models: ModelMeta[] }) {
       }
     }
   };
-  const overdue = items?.filter((item) => item.overdue).length ?? 0;
-  // The entities the user may create, offered when nothing waits for them.
-  const creatable = models
+  const overdue = data?.result.overdue ?? 0;
+  // The entities the user may create, offered when nothing waits for them: those with a process, if any.
+  const writable = models
     .filter((model) => !model.held)
     .flatMap((model) => model.entities.filter((entity) => entity.canWrite).map((entity) => ({ model: model.name, entity })));
+  const creatable = writable.some(({ entity }) => entity.hasProcess) ? writable.filter(({ entity }) => entity.hasProcess) : writable;
 
   return (
     <Box>
       <Title title={t("Hộp việc")} />
-      <PageHeader title={t("Hộp việc")} subtitle={canReview ? t("Những hồ sơ đang chờ bạn xử lý.") :
+      <PageHeader title={t("Hộp việc")} subtitle={tab === "mine" ? t("Những hồ sơ bạn đã tạo, mới thay đổi lên đầu.") : canReview ? t("Những hồ sơ đang chờ bạn xử lý.") :
         t("Những hồ sơ đang chờ bạn xử lý, việc quá hạn lên đầu.")}
-        actions={canReview && (
+        actions={canReview && tab === "waiting" && (waiting?.length ?? 0) > 0 && (
           <Box sx={{ textAlign: { xs: "left", sm: "right" } }}>
             <Button variant="outlined" disabled={reviewing || !nextBatch.length} onClick={() => void reviewNextBatch()}>
               {reviewing ? t("Đang rà loại hồ sơ…") : t("Rà loại hồ sơ")}
@@ -207,11 +236,19 @@ export default function InboxPage({ models }: { models: ModelMeta[] }) {
           })}
         </Alert>
       )}
-      <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap", mb: 2.5 }}>
-        <Stat icon={<AssignmentTurnedInOutlinedIcon />} label={t("Việc đang chờ")} value={data?.result.totalElements ?? 0} tone="primary" />
-        <Stat icon={<ReportProblemOutlinedIcon />} label={t("Quá hạn")} value={overdue} tone="error" />
-        <Stat icon={<HourglassTopIcon />} label={t("Trong hạn")} value={(items?.length ?? 0) - overdue} tone="success" />
-      </Box>
+      {sentByMe > 0 && (
+        <Tabs value={tab} onChange={(_, next: "waiting" | "mine") => change({ tab: next })} sx={{ mb: 2, borderBottom: 1, borderColor: "divider" }}>
+          <Tab value="waiting" label={t("Đang chờ tôi ({n})", { n: data?.result.totalElements ?? 0 })} />
+          <Tab value="mine" label={t("Tôi đã gửi ({n})", { n: sentByMe })} />
+        </Tabs>
+      )}
+      {tab === "waiting" && (data?.result.totalElements ?? 0) > 0 && (
+        <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap", mb: 2.5 }}>
+          <Stat icon={<AssignmentTurnedInOutlinedIcon />} label={t("Việc đang chờ")} value={data?.result.totalElements ?? 0} tone="primary" />
+          <Stat icon={<ReportProblemOutlinedIcon />} label={t("Quá hạn")} value={overdue} tone="error" />
+          <Stat icon={<HourglassTopIcon />} label={t("Trong hạn")} value={(data?.result.totalElements ?? 0) - overdue} tone="success" />
+        </Box>
+      )}
       <Card>
         {reviewError && <Alert severity="error">{reviewError}</Alert>}
         {error && (
@@ -256,16 +293,18 @@ export default function InboxPage({ models }: { models: ModelMeta[] }) {
                 >
                   <Link
                     to={`/${resourceName(item.model, item.entity)}/${item.id}/show`}
-                    sx={{ fontWeight: 600, color: "primary.main", textDecoration: "none", overflowWrap: "anywhere" }}
+                    sx={{ fontWeight: 600, color: "primary.main", textDecoration: "none", ...TWO_LINES }}
                   >
                     {item.title ?? `#${item.id}`}
                   </Link>
                   <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 0.75 }}>
-                    <Chip size="small" label={item.entityLabel} />
                     {entity ? <StatusChip entity={entity} status={item.status} overdue={item.overdue} /> : item.status}
                   </Box>
+                  <Typography variant="caption" color="text.secondary" sx={{ overflowWrap: "anywhere" }}>
+                    {aboutOf(item)} · {assigneeOf(item)}
+                  </Typography>
                   <Typography variant="caption" color="text.secondary">
-                    {timeAgo(item.updatedAt)} · {formatDateTime(item.updatedAt)}
+                    {t("Tạo lúc")} {formatDateTime(item.createdAt)} · {t("Cập nhật")} {timeAgo(item.updatedAt)}
                   </Typography>
                   {flags && <ReviewFlags item={item} flags={flags} />}
                 </Box>
@@ -274,13 +313,14 @@ export default function InboxPage({ models }: { models: ModelMeta[] }) {
           </Box>
         )}
         {items && items.length > 0 && !phone && (
-          <Table size="medium">
+          <Table size="small" sx={{ tableLayout: "fixed", "& td": { py: 1, verticalAlign: "middle" } }}>
             <TableHead>
               <TableRow>
-                <TableCell>{t("Loại")}</TableCell>
                 <TableCell>{t("Hồ sơ")}</TableCell>
-                <TableCell>{t("Trạng thái")}</TableCell>
-                <TableCell>{t("Cập nhật lúc")}</TableCell>
+                <TableCell sx={{ width: 210 }}>{t("Trạng thái")}</TableCell>
+                <TableCell sx={{ width: 180 }}>{t("Người xử lý")}</TableCell>
+                <TableCell sx={{ width: 150 }}>{t("Tạo lúc")}</TableCell>
+                <TableCell sx={{ width: 150 }}>{t("Cập nhật lúc")}</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -292,26 +332,34 @@ export default function InboxPage({ models }: { models: ModelMeta[] }) {
                     "& > :first-of-type": reviewBorder,
                   }}>
                     <TableCell>
-                      <Chip size="small" label={item.entityLabel} />
-                    </TableCell>
-                    <TableCell>
                       <Link
                         to={`/${resourceName(item.model, item.entity)}/${item.id}/show`}
-                        sx={{ fontWeight: 600, color: "primary.main", textDecoration: "none", "&:hover": { textDecoration: "underline" } }}
+                        title={item.title ?? undefined}
+                        sx={{ fontWeight: 600, color: "primary.main", textDecoration: "none", "&:hover": { textDecoration: "underline" }, ...TWO_LINES }}
                       >
                         {item.title ?? `#${item.id}`}
                       </Link>
+                      <Typography variant="caption" component="div" color="text.secondary" noWrap>
+                        {aboutOf(item)}
+                      </Typography>
                       {flags && <ReviewFlags item={item} flags={flags} />}
                     </TableCell>
                     <TableCell>
                       {entity ? <StatusChip entity={entity} status={item.status} overdue={item.overdue} /> : item.status}
                     </TableCell>
                     <TableCell>
-                      <Typography variant="body2">{timeAgo(item.updatedAt)}</Typography>
-                      <Typography variant="caption" color="text.secondary">
-                        {formatDateTime(item.updatedAt)}
+                      <Typography variant="body2" noWrap color={item.assignee ? "text.primary" : "text.secondary"}>
+                        {assigneeOf(item)}
                       </Typography>
                     </TableCell>
+                    {[item.createdAt, item.updatedAt].map((time, column) => (
+                      <TableCell key={column === 0 ? "created" : "updated"}>
+                        <Typography variant="body2">{timeAgo(time)}</Typography>
+                        <Typography variant="caption" component="div" color="text.secondary">
+                          {formatDateTime(time)}
+                        </Typography>
+                      </TableCell>
+                    ))}
                   </TableRow>
                 );
               })}
@@ -319,13 +367,17 @@ export default function InboxPage({ models }: { models: ModelMeta[] }) {
           </Table>
         )}
       </Card>
-      {data && data.result.totalPages > 1 && (
-        <Pagination sx={{ mt: 2 }} count={data.result.totalPages} page={page + 1} onChange={(_, next) => {
+      {listed && listed.totalPages > 1 && (
+        <Pagination sx={{ mt: 2 }} count={listed.totalPages} page={(tab === "waiting" ? page : minePage) + 1} onChange={(_, next) => {
+          setError(null);
+          if (tab === "mine") {
+            setMinePage(next - 1);
+            return;
+          }
           reviewRequest.current?.abort();
           reviewRequest.current = null;
           setReviewing(false);
           setReviewError(null);
-          setError(null);
           setPage(next - 1);
         }} />
       )}

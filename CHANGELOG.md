@@ -8,16 +8,26 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 ## [Unreleased]
 
 Soạn mô hình không cần viết YAML: mô tả bằng lời trên bảng điều khiển hoặc dùng Agent của mình, xem lại bản nháp rồi tự áp dụng.
+Ứng dụng web sắp xếp lại menu và khung trang; hộp việc có thêm hồ sơ đã gửi.
 Nâng cấp từ `2.1.2` giữ nguyên dữ liệu; một migration mới thêm bảng bản nháp mô hình.
 
 ### Soạn mô hình
 
 - Bản nháp mô hình: `/api/v1/model-drafts` lưu, liệt kê, xem lại, áp dụng và bỏ bản nháp; bản nháp soạn trên phiên bản cũ của mô hình bị từ chối khi áp dụng; `dxos model draft list|show|apply`.
-- Màn xem lại bản nháp ở tab **Bản nháp**: tóm tắt bằng lời dựng từ dữ kiện của lõi, mục bị bỏ, phần thay đổi, sơ đồ quy trình, ma trận quyền và kế hoạch áp dụng.
+- Màn xem lại bản nháp ở trang **Bản nháp**: tóm tắt bằng lời dựng từ dữ kiện của lõi, mục bị bỏ, phần thay đổi, sơ đồ quy trình, ma trận quyền và kế hoạch áp dụng.
 - Dịch vụ `authoring` chạy ở cả chế độ full và core, có MCP ở `/mcp` cho Agent của quản trị viên; đăng nhập tại Keycloak, Agent chỉ soạn và lưu nháp.
-- Tab **Soạn bằng lời**: hội thoại với một dịch vụ AI tương thích OpenAI do người triển khai đặt bằng `AUTHORING_LLM_*`; chưa đặt thì tab ẩn.
+- **Sinh mô hình từ mô tả**: hội thoại với một dịch vụ AI tương thích OpenAI do người triển khai đặt bằng `AUTHORING_LLM_*`; chưa đặt thì nút ẩn.
 - **Nhờ AI rà**: một lượt AI đọc bản nháp so với lời yêu cầu và bản đang chạy; cảnh báo không chặn áp dụng.
-- Tab **Kết nối Agent** và `/api/v1/agent-sessions`: lệnh nối điền sẵn, xem và thu hồi phiên Agent.
+- Trang **Agent (MCP)** và `/api/v1/agent-sessions`: lệnh nối điền sẵn, xem và thu hồi phiên Agent.
+
+### Giao diện web
+
+- Menu bên trái chia mục quản trị thành **Mô hình**, **Bản nháp**, **Danh mục dữ liệu**, **Tích hợp**, **Người dùng** và **Dự án**; mỗi trang có tiêu đề và nút **Quay lại** về đúng trang vừa đứng.
+- Trang **Mô hình** có tìm kiếm, sắp xếp, lọc theo dự án và các nút tạo mô hình mới; trang **Bản nháp** tìm theo mã.
+- Trình soạn lưu được tệp đang soạn thành bản nháp.
+- Hộp việc nêu người xử lý, lúc tạo và lúc cập nhật; người nộp xem hồ sơ đã gửi ở tab **Tôi đã gửi** (`GET /api/v1/inbox/mine`).
+- **Thống kê** có mục riêng trên menu; bảng theo trạng thái bỏ bộ lọc và ô tìm.
+- Ô nhập và ô chọn dùng chung một kiểu viền.
 
 ### Phụ thuộc
 

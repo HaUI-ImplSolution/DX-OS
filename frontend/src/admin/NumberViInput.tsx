@@ -96,7 +96,6 @@ export default function NumberViInput({
       error={shown}
       helperText={<InputHelperText error={shown ? fieldState.error?.message : undefined} helperText={helperText} />}
       slotProps={{ htmlInput: { inputMode: "decimal" } }}
-      variant="filled"
       size="small"
       margin="dense"
       fullWidth

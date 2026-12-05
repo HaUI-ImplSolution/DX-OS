@@ -67,7 +67,7 @@ If you do not want to start from nothing, pick a ready template and edit it.
 
 Apply the model:
 
-- **Console:** the **Write and apply** tab, paste the content of the file, click **Show the plan**, then **Apply**. A file with a YAML syntax error gets the error in words from the editor, and **Show the plan** cannot be clicked. The **Template library** tab has ready-made templates.
+- **Console:** on the **Model** page click **Write it** to open the editor, paste the content of the file, click **Show the plan**, then **Apply**. A file with a YAML syntax error gets the error in words from the editor, and **Show the plan** cannot be clicked. The **From a template** button on the **Model** page opens the ready-made templates.
 - **CLI:** run in the folder that holds `dxos.yaml` (or give the full path of the file).
 
   ```bash
@@ -77,14 +77,14 @@ Apply the model:
   ```
 
 You need to apply only once, with the Console or the CLI, not both.
-The result: the **Running models** tab has an **Order approval** card, version 1.
+The result: the **Model** page has an **Order approval** card, version 1.
 
 Later, when you edit the file, run `dxos plan` and then `dxos apply` again.
 If the plan reports a change of level `MIGRATION` or `LOSS`, add `--accept MIGRATION` or `--accept LOSS` to `dxos apply`.
 
 ### Step 3. Create users and assign roles
 
-On the **Users** tab of the Console, click **Create a user** for each real person, and fill in the username and the full name.
+On the **Users** page of the Console, click **Create a user** for each real person, and fill in the username and the full name.
 The username has no spaces and 3 to 255 characters, and an email, if given, must be in the right form; the dialog names the field and the reason for anything wrong.
 The system generates a temporary password and shows it only once: copy it to that person, who must change it at the first sign-in.
 Then find the person in the list, click the name and click the role to assign in the **Order approval** section: `REQUESTER` for the submitter, `APPROVER` for the approver.
@@ -165,7 +165,7 @@ dxos plan dxos.yaml    # see what will change, nothing is changed yet
 dxos apply dxos.yaml
 ```
 
-To use the interface: open `http://localhost:9080/console` (from another machine use the address of `PUBLIC_HOST`), sign in as `admin`, go to the **Write and apply** tab, paste the content of the file and click **Apply**.
+To use the interface: open `http://localhost:9080/console` (from another machine use the address of `PUBLIC_HOST`), sign in as `admin`, open **Model**, click **Write it**, paste the content of the file and click **Apply**.
 
 ### Step 3. Connect the application to DX-OS
 
@@ -190,7 +190,7 @@ A client that is already registered but whose secret is no longer in `.env` make
 This `.env` file holds secrets, so do not put it in git.
 In WSL2, a project on a Windows drive has a path like `/mnt/c/...`, while the WSL home folder is somewhere else; run `pwd` and `ls .env` to be sure you are in the right folder before you run the command.
 
-You can also register each client with `dxos client add <name> --model M --role R --env <PREFIX>`, or on the **Outside applications** tab of the Console: click **Register an application**, enter the name, choose the model and the role, and click **Register**.
+You can also register each client with `dxos client add <name> --model M --role R --env <PREFIX>`, or under **Integrations** → **Outside applications** of the Console: click **Register an application**, enter the name, choose the model and the role, and click **Register**.
 That way shows the `clientId` (in the form `dxos-app-<name>`) and the secret only once; copy both into `.env` by hand.
 
 ### Step 4. Add two lines to the service of the application

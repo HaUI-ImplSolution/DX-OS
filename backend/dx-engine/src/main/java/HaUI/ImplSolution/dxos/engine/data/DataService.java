@@ -853,9 +853,57 @@ public class DataService {
   public long countWaiting(Model model, Entity entity) {
     MapSqlParameterSource values = new MapSqlParameterSource();
     String where = waitingCondition(model, entity, values);
+    return where == null ? 0 : count(model, entity, where, values);
+  }
+
+  // How many of the records waiting for the caller are past their deadline.
+  @Transactional(readOnly = true)
+  public long countWaitingOverdue(Model model, Entity entity) {
+    MapSqlParameterSource values = new MapSqlParameterSource();
+    String where = waitingCondition(model, entity, values);
+    return where == null ? 0 : count(model, entity, where + " AND handle_by < now()", values);
+  }
+
+  // The records the caller created, of an entity with a process, the most recently changed first.
+  @Transactional(readOnly = true)
+  public List<Map<String, Object>> created(Model model, Entity entity, int limit) {
+    MapSqlParameterSource values = new MapSqlParameterSource("limit", limit);
+    String where = createdCondition(model, entity, values);
     if (where == null) {
-      return 0;
+      return List.of();
     }
+    return jdbc
+        .queryForList(
+            "SELECT "
+                + columns(entity)
+                + " FROM "
+                + table(model, entity)
+                + " WHERE "
+                + where
+                + " ORDER BY updated_at DESC, id DESC LIMIT :limit",
+            values)
+        .stream()
+        .map(DataService::present)
+        .toList();
+  }
+
+  @Transactional(readOnly = true)
+  public long countCreated(Model model, Entity entity) {
+    MapSqlParameterSource values = new MapSqlParameterSource();
+    String where = createdCondition(model, entity, values);
+    return where == null ? 0 : count(model, entity, where, values);
+  }
+
+  private String createdCondition(Model model, Entity entity, MapSqlParameterSource values) {
+    Access access = access(model, entity);
+    if (entity.process() == null || !access.read()) {
+      return null;
+    }
+    values.addValue("me", user.currentUserId());
+    return "created_by = :me AND " + scope(model, entity, access.reads(), values);
+  }
+
+  private long count(Model model, Entity entity, String where, MapSqlParameterSource values) {
     Long count =
         jdbc.queryForObject(
             "SELECT count(*) FROM " + table(model, entity) + " WHERE " + where, values, Long.class);

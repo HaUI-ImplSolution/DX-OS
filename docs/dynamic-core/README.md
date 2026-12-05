@@ -102,7 +102,7 @@ Các hàm ý sau là suy luận từ cách đề viết, người ra đề khôn
 | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | Phân tách theo vòng đời và tốc độ của dữ liệu, đẩy dữ liệu lịch sử xuống hồ dữ liệu | `dxos archive --store` ghi hồ sơ đã đóng và lịch sử của chúng ra tệp Parquet vào một bucket riêng của SeaweedFS, kèm manifest và hash để kiểm lại; `dxos archive query` đọc chỉ một lần chạy bằng DuckDB; `dxos archive schedule install` đặt lịch chạy hằng ngày cho hồ sơ đã đóng quá `ARCHIVE_AFTER_DAYS`; dữ liệu trong cơ sở dữ liệu giữ nguyên; công cụ báo cáo vẫn có thể đọc dữ liệu đang chạy qua vai `report_ro` |
 | Hội tụ dữ liệu hành chính và dữ liệu vận hành, bản sao số | `examples/itot-simulator` và mẫu `plant_incident` đưa số đo của thiết bị vào thành hồ sơ sự cố đi qua cùng quy trình, quyền và lịch sử với hồ sơ hành chính; lõi không giữ trạng thái thời gian thực của thiết bị, nên bản sao số chỉ được phủ một phần |
-| Quản trị dữ liệu, phả hệ và nguồn gốc | Mô hình là danh mục dữ liệu; tab Danh mục dữ liệu đọc từ đó nơi dữ liệu đi vào, nơi đi ra, liên kết giữa các thực thể, quyền theo vai, số bản ghi và số đo chất lượng của từng thực thể (độ điền, thiếu theo điều kiện, vi phạm ràng buộc, độ mới), cùng phả hệ của từng trường (đi vào từ đâu, quy tắc nào đọc, đi ra đâu; không có bước biến đổi vì lõi giữ nguyên giá trị); lịch sử mỗi hồ sơ nối thành chuỗi hash |
+| Quản trị dữ liệu, phả hệ và nguồn gốc | Mô hình là danh mục dữ liệu; trang Danh mục dữ liệu đọc từ đó nơi dữ liệu đi vào, nơi đi ra, liên kết giữa các thực thể, quyền theo vai, số bản ghi và số đo chất lượng của từng thực thể (độ điền, thiếu theo điều kiện, vi phạm ràng buộc, độ mới), cùng phả hệ của từng trường (đi vào từ đâu, quy tắc nào đọc, đi ra đâu; không có bước biến đổi vì lõi giữ nguyên giá trị); lịch sử mỗi hồ sơ nối thành chuỗi hash |
 | Zero-Trust gắn với GitOps, kiểm dịch mã độc, tự phục hồi                                        | APISIX và API chung đều kiểm token, ClamAV quét tệp tải lên và từ chối khi chưa quét được, hạ tầng và nghiệp vụ kéo từ git    |
 
 ## Tư tưởng thiết kế
@@ -278,15 +278,16 @@ Phân phối bằng một tệp compose gồm nhiều image, vì mỗi dịch v�
 Người triển khai làm việc qua bảng điều khiển; CLI `dxos` là máy khách mỏng dùng cho CI.
 Bảng điều khiển thuộc tầng 2, nằm ở tuyến `/console` của ứng dụng web, chỉ dành cho vai ADMIN và chỉ gọi API của lõi.
 
-- **Thư viện mẫu:** chọn họ mẫu và mô hình mẫu, kèm mô tả mỗi mẫu cần gì.
+- **Mẫu có sẵn:** chọn họ mẫu và mô hình mẫu, kèm mô tả mỗi mẫu cần gì.
 - **Soạn mô hình có hướng dẫn:** trình dựng mô hình theo cây cấu trúc, dựng từ JSON Schema của định dạng mô hình, gồm vai trò, đơn vị và với mỗi thực thể là trường, quyền, quy trình, giao diện, mẫu in và trợ lý; bấm một trạng thái hay mũi tên trên sơ đồ quy trình thì mở chỗ sửa nó.
   Trình soạn YAML có gợi ý và báo lỗi theo schema, và sơ đồ quy trình vẽ từ tệp đang soạn.
+  Tệp đang soạn lưu được thành bản nháp để xem lại rồi áp dụng.
 - **Màn hình kế hoạch:** khác biệt, mức rủi ro, dòng vi phạm và xác nhận thay đổi mất dữ liệu; mỗi vai đổi quyền truy cập là một dòng `vai: cũ → mới`, phân loại là cấp thêm, thu hồi, mở rộng, thu hẹp hoặc đổi.
 - **Lịch sử áp dụng:** từng phiên bản và từng bước của mỗi lần áp dụng, kèm quay về phiên bản trước.
 - **Sơ đồ quy trình:** trạng thái và hành động của quy trình mà thực thể dùng, vẽ cả từ tệp đang soạn, chỉ để xem.
 - **Người dùng:** tìm, gán và gỡ vai và đơn vị, tạo người dùng với mật khẩu tạm, khóa và mở, đặt lại mật khẩu; mỗi thay đổi được ghi vào nhật ký: ai đổi gì, lúc nào.
   Tài khoản không khai báo trong tệp mô hình vì tệp là cấu trúc nằm trong git, còn người dùng là dữ liệu có email và mật khẩu, nên tài khoản nằm ở Keycloak.
-  Tab chỉ mở API mỏng trên Keycloak; chính sách mật khẩu, MFA và phiên để Keycloak lo, và người dùng cuối tự đổi ở Account Console, mở từ mục "Tài khoản của tôi".
+  Trang này chỉ mở API mỏng trên Keycloak; chính sách mật khẩu, MFA và phiên để Keycloak lo, và người dùng cuối tự đổi ở Account Console, mở từ mục "Tài khoản của tôi".
 - **Ứng dụng ngoài:** đăng ký một ứng dụng với đúng một vai của một mô hình, hiện mã bí mật một lần, đổi mã, đổi vai và xóa; ứng dụng không gọi được bảng điều khiển hay quản trị người dùng.
 
 Bảng điều khiển đọc và ghi đúng tệp mô hình, và tệp luôn là nguồn sự thật.

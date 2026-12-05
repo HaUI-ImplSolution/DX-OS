@@ -115,7 +115,7 @@ class ModelDraftIntegrationTest {
 
     assertThrows(ModelException.class, () -> service.create(draft, ADMIN));
 
-    assertEquals(0, service.list(null, null, 0, 20).totalElements());
+    assertEquals(0, service.list(null, null, null, 0, 20).totalElements());
   }
 
   @Test
@@ -124,11 +124,11 @@ class ModelDraftIntegrationTest {
     var second = saved();
     service.discard(first.id(), ADMIN);
 
-    assertEquals(2, service.list(null, null, 0, 20).totalElements());
-    assertEquals(second.id(), service.list("open", "stock", 0, 20).items().get(0).id());
-    assertEquals(1, service.list("discarded", null, 0, 20).totalElements());
-    assertEquals(0, service.list(null, "other", 0, 20).totalElements());
-    assertEquals(first.id(), service.list(null, null, 1, 1).items().get(0).id());
+    assertEquals(2, service.list(null, null, null, 0, 20).totalElements());
+    assertEquals(second.id(), service.list("open", "stock", null, 0, 20).items().get(0).id());
+    assertEquals(1, service.list("discarded", null, null, 0, 20).totalElements());
+    assertEquals(0, service.list(null, "other", null, 0, 20).totalElements());
+    assertEquals(first.id(), service.list(null, null, null, 1, 1).items().get(0).id());
   }
 
   @Test

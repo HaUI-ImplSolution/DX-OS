@@ -83,7 +83,7 @@ Mỗi việc dùng một phần mềm nguồn mở trưởng thành; đội tự
 
 Không đổi lõi: nghiệp vụ nằm hoàn toàn trong tệp mô hình.
 
-- Thư viện mẫu có mười mô hình, phủ cả ba họ quy trình và cùng chạy trên một lõi; đưa một mô hình thuộc họ khác vào thì chạy được mà không sửa mã lõi, không build lại giao diện.
+- Bộ mẫu có sẵn gồm mười mô hình, phủ cả ba họ quy trình và cùng chạy trên một lõi; đưa một mô hình thuộc họ khác vào thì chạy được mà không sửa mã lõi, không build lại giao diện.
 - Hai mô hình dùng cùng tên vai vẫn không vào được dữ liệu của nhau, vì mỗi mô hình có Keycloak client riêng.
 - Đội tự viết: định dạng tệp mô hình và bộ kiểm báo lỗi theo dòng và cột; phần điều khiển so sánh hai phiên bản thành `SAFE`, `MIGRATION`, `LOSS`; API chung đọc mô hình lúc chạy; ba họ quy trình; hàng đợi sự kiện, webhook có chữ ký, chuỗi hash của lịch sử; bảng điều khiển và lệnh `dxos`.
 - Phần dùng được thì dùng nguyên bản: Keycloak, Flowable, APISIX, pgschema.
@@ -211,7 +211,7 @@ Cả bốn đáp ứng ở mức một máy chạy Compose; phần còn thiếu 
 |---|---|---|
 | (i) Tách theo vòng đời dữ liệu | `dxos archive` ghi hồ sơ đã đóng ra Parquet kèm manifest có hash, `dxos archive check` kiểm lại, `dxos archive query` đọc bằng DuckDB | Phạm vi là kho hồ sơ, tệp Parquet không kèm lớp bảng |
 | (ii) Hội tụ IT và OT | `examples/itot-simulator`: chỉ số vượt ngưỡng, qua HTTP hoặc cầu nối MQTT, thành hồ sơ sự cố có quy trình và quyền như hồ sơ khác | Lõi không giữ trạng thái thiết bị, chưa có bản sao số |
-| (iii) Quản trị dữ liệu, phả hệ, chất lượng | Tab Danh mục dữ liệu ở `/console`, chất lượng dữ liệu (độ đầy đủ, độ mới), `dxos history verify` | Phả hệ dừng ở mô hình, chưa đến từng trường |
+| (iii) Quản trị dữ liệu, phả hệ, chất lượng | Trang Danh mục dữ liệu ở `/console`, chất lượng dữ liệu (độ đầy đủ, độ mới), `dxos history verify` | Phả hệ dừng ở mô hình, chưa đến từng trường |
 | (iv) Zero-Trust, GitOps, kiểm dịch mã độc, tự phục hồi | Token kiểm ở gateway và backend, tệp EICAR bị chặn, `dxos gitops status`, `dxos reconcile` dựng lại container bị xóa | Một máy chạy Compose |
 
 - **Bằng chứng:** `docs/DEMO.md`, Slide 12; [`DANH_GIA.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/DANH_GIA.md); câu 5 và 14.

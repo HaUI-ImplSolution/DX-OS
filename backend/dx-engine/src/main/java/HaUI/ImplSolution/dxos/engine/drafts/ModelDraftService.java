@@ -71,7 +71,9 @@ public class ModelDraftService {
   // A filter that is left out matches every draft.
   private static final String FILTER =
       " WHERE (CAST(? AS text) IS NULL OR d.status = ?)"
-          + " AND (CAST(? AS text) IS NULL OR d.model = ?)";
+          + " AND (CAST(? AS text) IS NULL OR d.model = ?)"
+          + " AND (CAST(? AS text) IS NULL OR CAST(d.id AS text) = ltrim(?, '#')"
+          + " OR strpos(d.model, lower(?)) > 0)";
 
   private final JdbcTemplate jdbc;
   private final ApplyService models;
@@ -86,13 +88,14 @@ public class ModelDraftService {
     this.audit = audit;
   }
 
-  public PageResponse<Draft> list(String status, String model, int page, int size) {
+  public PageResponse<Draft> list(String status, String model, String search, int page, int size) {
     if (status != null && !STATUSES.contains(status)) {
       throw new IllegalArgumentException("status is one of open, applied, discarded");
     }
     if (page < 0 || size < 1 || size > PAGE_SIZE) {
       throw new IllegalArgumentException("page starts at 0 and size is 1 to " + PAGE_SIZE);
     }
+    String words = search == null || search.isBlank() ? null : search.strip();
     long total =
         Objects.requireNonNull(
             jdbc.queryForObject(
@@ -101,7 +104,10 @@ public class ModelDraftService {
                 status,
                 status,
                 model,
-                model));
+                model,
+                words,
+                words,
+                words));
     List<Draft> items =
         jdbc.query(
             SELECT + FILTER + " ORDER BY d.id DESC LIMIT ? OFFSET ?",
@@ -110,6 +116,9 @@ public class ModelDraftService {
             status,
             model,
             model,
+            words,
+            words,
+            words,
             size,
             (long) page * size);
     return new PageResponse<>(items, page, size, total, (int) ((total + size - 1) / size));

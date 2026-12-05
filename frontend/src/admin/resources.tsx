@@ -63,6 +63,7 @@ import { conditionMet, conditionText } from "./condition";
 import { PersonField, PersonInput } from "./people";
 import { StatusChip } from "./StatusChip";
 import { resourceName, type EntityMeta, type FieldMeta, type ModelMeta } from "./types";
+import PageHeader, { BackLink } from "../shell/PageHeader";
 import { t } from "../shell/t";
 import { formatDate, formatNumber, intlLocale, timeAgo } from "../shell/format";
 
@@ -414,7 +415,10 @@ const SAVE_ONLY = (
   </Toolbar>
 );
 
-const CARD_SX = { "& .RaCreate-card, & .RaEdit-card": { maxWidth: 760 } };
+// A form stays at a readable width in the middle of the page.
+const FORM_PAGE = { width: "100%", maxWidth: 760, mx: "auto", pt: 1 };
+
+const modelTitle = (name: string) => name.replace(/_/g, " ").replace(/^./, (first) => first.toUpperCase());
 
 // The screens of one entity, built from its metadata.
 export function screens(model: ModelMeta, entity: EntityMeta) {
@@ -497,7 +501,6 @@ export function screens(model: ModelMeta, entity: EntityMeta) {
       <FilterButton />
       {view === "list" && <SelectColumnsButton />}
       <ExportCsvButton entity={entity} units={catalog.units} />
-      {entity.canWrite && <CreateButton />}
       {calendar && (
         <Button component={Link} to={`/calendar/${resourceName(model.name, entity.name)}`} label={t("Lịch")}>
           <EventIcon />
@@ -591,36 +594,50 @@ export function screens(model: ModelMeta, entity: EntityMeta) {
   const EntityList = () => {
     const [view] = useStore<"list" | "board">(viewKey, "list");
     return (
-      <List
-        filters={filters}
-        actions={<ListActions />}
-        sort={defaultSort}
-        exporter={false}
-        pagination={view === "board" && entity.hasProcess ? false : undefined}
-      >
-        <ListBody />
-      </List>
+      <Box sx={{ pt: 1 }}>
+        <PageHeader title={entity.label} subtitle={modelTitle(model.name)} actions={entity.canWrite ? <CreateButton variant="contained" /> : undefined} />
+        <List
+          filters={filters}
+          actions={<ListActions />}
+          sort={defaultSort}
+          exporter={false}
+          pagination={view === "board" && entity.hasProcess ? false : undefined}
+        >
+          <ListBody />
+        </List>
+      </Box>
     );
   };
 
+  const back = { to: `/${resourceName(model.name, entity.name)}`, label: entity.label };
+
   const EntityShow = () => (
-    <Show actions={false} component="div">
-      <ShowBody model={model.name} entity={entity} catalog={catalog} />
-    </Show>
+    <Box sx={{ pt: 1 }}>
+      <BackLink {...back} />
+      <Show actions={false} component="div">
+        <ShowBody model={model.name} entity={entity} catalog={catalog} />
+      </Show>
+    </Box>
   );
 
   const EntityCreate = () => (
-    <Create redirect="show" sx={CARD_SX}>
-      <SimpleForm sx={FORM_SX}>{formInputs(entity, catalog)}</SimpleForm>
-    </Create>
+    <Box sx={FORM_PAGE}>
+      <PageHeader title={t("Tạo {what}", { what: entity.label })} back={back} />
+      <Create redirect="show">
+        <SimpleForm sx={FORM_SX}>{formInputs(entity, catalog)}</SimpleForm>
+      </Create>
+    </Box>
   );
 
   const EntityEdit = () => (
-    <Edit mutationMode="pessimistic" redirect="show" sx={CARD_SX}>
-      <SimpleForm sx={FORM_SX} toolbar={entity.hasProcess ? SAVE_ONLY : undefined}>
-        {formInputs(entity, catalog)}
-      </SimpleForm>
-    </Edit>
+    <Box sx={FORM_PAGE}>
+      <PageHeader title={t("Sửa {what}", { what: entity.label })} back={back} />
+      <Edit mutationMode="pessimistic" redirect="show" actions={false}>
+        <SimpleForm sx={FORM_SX} toolbar={entity.hasProcess ? SAVE_ONLY : undefined}>
+          {formInputs(entity, catalog)}
+        </SimpleForm>
+      </Edit>
+    </Box>
   );
 
   return { list: EntityList, show: EntityShow, create: EntityCreate, edit: EntityEdit };

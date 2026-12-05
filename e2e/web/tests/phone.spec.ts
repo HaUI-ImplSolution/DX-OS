@@ -21,13 +21,13 @@ test("the console and the inbox fit a phone screen", async ({ page }) => {
   await page.locator("#username").fill(USER);
   await page.locator("#password").fill(PASSWORD);
   await page.locator("#kc-login").click();
-  await expect(page.getByRole("tab").first()).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Mô hình", exact: true })).toBeVisible();
   await fitsScreen(page, "console");
 
-  for (const label of ["Thư viện mẫu", "Soạn và áp dụng", "Hàng đợi sự kiện", "Người dùng"]) {
-    await page.getByRole("tab", { name: label }).click();
-    await expect(page.getByRole("tab", { name: label, selected: true })).toBeVisible();
-    await fitsScreen(page, label);
+  for (const path of ["models/templates", "models/editor", "integrations", "users"]) {
+    await page.goto(`/console/${path}`);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await fitsScreen(page, path);
   }
 
   // The language switch and the account menu stay on the screen next to the page title.

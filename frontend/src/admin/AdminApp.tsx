@@ -1,15 +1,21 @@
 // SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 // SPDX-License-Identifier: Apache-2.0
-import { Suspense, lazy, useEffect, useMemo, useState } from "react";
-import { Route } from "react-router-dom";
-import { Box, ListItemIcon, ListItemText, ListSubheader, MenuItem, Typography } from "@mui/material";
+import { Suspense, lazy, useEffect, useMemo, useState, type ReactNode } from "react";
+import { Route, useLocation } from "react-router-dom";
+import { Box, ButtonBase, Chip, Collapse, ListItemIcon, ListItemText, ListSubheader, MenuItem, Typography } from "@mui/material";
+import AccountTreeOutlinedIcon from "@mui/icons-material/AccountTreeOutlined";
+import ApiOutlinedIcon from "@mui/icons-material/ApiOutlined";
+import ExpandLessIcon from "@mui/icons-material/ExpandLess";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import FolderOutlinedIcon from "@mui/icons-material/FolderOutlined";
+import LayersOutlinedIcon from "@mui/icons-material/LayersOutlined";
+import PeopleOutlineIcon from "@mui/icons-material/PeopleOutline";
 import ManageAccountsOutlinedIcon from "@mui/icons-material/ManageAccountsOutlined";
 import EventSeatOutlinedIcon from "@mui/icons-material/EventSeatOutlined";
 import FactCheckOutlinedIcon from "@mui/icons-material/FactCheckOutlined";
 import HubIcon from "@mui/icons-material/Hub";
 import SupportAgentOutlinedIcon from "@mui/icons-material/SupportAgentOutlined";
 import TableChartOutlinedIcon from "@mui/icons-material/TableChartOutlined";
-import TuneIcon from "@mui/icons-material/Tune";
 import {
   Admin,
   AppBar,
@@ -18,11 +24,13 @@ import {
   Logout,
   Menu,
   Resource,
-  TitlePortal,
   UserMenu,
   usePermissions,
+  useSidebarState,
+  useStore,
   type LayoutProps,
 } from "react-admin";
+import { DRAFTS_CHANGED, listDrafts } from "../console/api";
 import { ACCOUNT_URL } from "../shell/auth";
 import { i18nProvider } from "../shell/i18n";
 import LanguageSwitch from "../shell/LanguageSwitch";
@@ -59,7 +67,7 @@ const modelTitle = (name: string) => name.replace(/_/g, " ").replace(/^./, (firs
 
 function Brand() {
   return (
-    <Box sx={{ display: "flex", alignItems: "center", gap: 1, mr: { xs: 1, sm: 2 }, pr: { xs: 0, sm: 2 }, borderRight: { sm: 1 }, borderColor: "divider" }}>
+    <Box sx={{ display: "flex", alignItems: "center", gap: 1, flex: 1 }}>
       <HubIcon color="primary" />
       <Typography sx={{ fontWeight: 800, letterSpacing: 0.3, display: { xs: "none", sm: "block" } }} color="primary">
         DX-OS
@@ -91,7 +99,6 @@ const AppTopBar = () => (
     sx={{ backgroundColor: "background.paper", color: "text.primary", borderBottom: 1, borderColor: "divider" }}
   >
     <Brand />
-    <TitlePortal />
     <LanguageSwitch />
   </AppBar>
 );
@@ -109,6 +116,53 @@ function menuGroups(entities: EntityMeta[]) {
     found.items.push(entity);
   }
   return groups.filter((group) => group.items.length > 0);
+}
+
+const MENU_HEADING = { background: "transparent", lineHeight: "32px", mt: 1, fontSize: 11, fontWeight: 700, letterSpacing: 0.6, textTransform: "uppercase" } as const;
+// With more models than this, a model starts closed unless the page shown belongs to it.
+const OPEN_MODELS = 4;
+
+// The entries of one model, which a person can close to keep a long menu short.
+function ModelSection({ model, many, children }: { model: string; many: number; children: ReactNode }) {
+  const { pathname } = useLocation();
+  const [chosen, setChosen] = useStore<boolean | null>(`dxos.menu.${model}`, null);
+  const here = pathname.includes(`/${model}-`);
+  const [wide] = useSidebarState();
+  // The narrow sidebar has no headings to open a model with, so it shows every entry.
+  const open = !wide || (chosen ?? (many <= OPEN_MODELS || here));
+  return (
+    <Box>
+      <ListSubheader disableSticky disableGutters sx={MENU_HEADING}>
+        <ButtonBase onClick={() => setChosen(!open)} aria-expanded={open} sx={{ width: "100%", justifyContent: "space-between", px: 2, font: "inherit", letterSpacing: "inherit", textTransform: "inherit", textAlign: "left" }}>
+          {modelTitle(model)}
+          {open ? <ExpandLessIcon fontSize="small" /> : <ExpandMoreIcon fontSize="small" />}
+        </ButtonBase>
+      </ListSubheader>
+      <Collapse in={open} unmountOnExit>{children}</Collapse>
+    </Box>
+  );
+}
+
+// The drafts that wait for a person, counted again on each page change and when the console changes one.
+function DraftsLabel() {
+  const { pathname, search } = useLocation();
+  const [count, setCount] = useState(0);
+  const [changed, setChanged] = useState(0);
+  useEffect(() => {
+    const again = () => setChanged((value) => value + 1);
+    window.addEventListener(DRAFTS_CHANGED, again);
+    return () => window.removeEventListener(DRAFTS_CHANGED, again);
+  }, []);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new page or a change counts again
+  useEffect(() => {
+    listDrafts("open", 0, 1).then((page) => setCount(page.totalElements), () => setCount(0));
+  }, [pathname, search, changed]);
+  return (
+    <Box component="span" sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1 }}>
+      {t("Bản nháp")}
+      {count > 0 && <Chip component="span" size="small" color="primary" label={count} aria-label={t("{n} bản nháp đang chờ xem", { n: count })} />}
+    </Box>
+  );
 }
 
 // The entities are grouped under their model, so two models that both have a "Hồ sơ" stay apart.
@@ -140,33 +194,45 @@ const makeMenu = (models: ModelMeta[], assistantEnabled: boolean) =>
         {assistantEnabled && <Menu.Item to="/assistant" primaryText={t("Trợ lý nghiệp vụ")} leftIcon={<SupportAgentOutlinedIcon />} />}
         {reachable
           .filter((group) => group.entities.length > 0)
-          .map(({ model, entities }) => (
-            <Box key={model.name}>
-              {models.length > 1 && (
-                <ListSubheader disableSticky sx={{ background: "transparent", lineHeight: "32px", mt: 1, fontSize: 11, fontWeight: 700, letterSpacing: 0.6, textTransform: "uppercase" }}>
-                  {modelTitle(model.name)}
-                </ListSubheader>
-              )}
-              {menuGroups(entities).map(({ group, items }) => (
-                <Box key={group ?? ""}>
-                  {group && (
-                    <ListSubheader disableSticky sx={{ background: "transparent", lineHeight: "28px", pl: 3, fontSize: 11, fontWeight: 600 }}>
-                      {group}
-                    </ListSubheader>
-                  )}
-                  {items.map((entity) => (
-                    <Menu.ResourceItem key={entity.name} name={resourceName(model.name, entity.name)} />
-                  ))}
-                </Box>
-              ))}
-            </Box>
-          ))}
+          .map(({ model, entities }, _, shown) => {
+            const items = menuGroups(entities).map(({ group, items }) => (
+              <Box key={group ?? ""}>
+                {group && (
+                  <ListSubheader disableSticky sx={{ background: "transparent", lineHeight: "28px", pl: 3, fontSize: 11, fontWeight: 600 }}>
+                    {group}
+                  </ListSubheader>
+                )}
+                {items.map((entity) => (
+                  <Menu.ResourceItem key={entity.name} name={resourceName(model.name, entity.name)} />
+                ))}
+              </Box>
+            ));
+            return models.length > 1 ? (
+              <ModelSection key={model.name} model={model.name} many={shown.length}>{items}</ModelSection>
+            ) : (
+              <Box key={model.name}>{items}</Box>
+            );
+          })}
         {(admin || projectAdmin) && (
           <Box>
-            <ListSubheader disableSticky sx={{ background: "transparent", lineHeight: "32px", mt: 1, fontSize: 11, fontWeight: 700, letterSpacing: 0.6, textTransform: "uppercase" }}>
+            <ListSubheader disableSticky sx={MENU_HEADING}>
               {t("Quản trị")}
             </ListSubheader>
-            <Menu.Item to="/console" primaryText={t("Bảng điều khiển")} leftIcon={<TuneIcon />} />
+            {admin ? (
+              <>
+                <Menu.Item to="/console/models" primaryText={t("Mô hình")} leftIcon={<LayersOutlinedIcon />} />
+                <Menu.Item to="/console/drafts" primaryText={<DraftsLabel />} leftIcon={<FactCheckOutlinedIcon />} />
+                <Menu.Item to="/console/data" primaryText={t("Danh mục dữ liệu")} leftIcon={<AccountTreeOutlinedIcon />} />
+                <Menu.Item to="/console/integrations" primaryText={t("Tích hợp")} leftIcon={<ApiOutlinedIcon />} />
+                <Menu.Item to="/console/users" primaryText={t("Người dùng")} leftIcon={<PeopleOutlineIcon />} />
+                <Menu.Item to="/console/projects" primaryText={t("Dự án")} leftIcon={<FolderOutlinedIcon />} />
+              </>
+            ) : (
+              <>
+                <Menu.Item to="/console/users" primaryText={t("Người dùng")} leftIcon={<PeopleOutlineIcon />} />
+                <Menu.Item to="/console/members" primaryText={t("Thành viên dự án")} leftIcon={<FolderOutlinedIcon />} />
+              </>
+            )}
           </Box>
         )}
       </Menu>

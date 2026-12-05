@@ -90,9 +90,7 @@ export default function ChatTab({
   return (
     <Card sx={{ p: 2 }}>
       <Box sx={{ display: "flex", gap: 2, alignItems: "center", flexWrap: "wrap", mb: 1.5 }}>
-        <Typography variant="h6" sx={{ flexGrow: 1 }}>
-          {t("Soạn bằng lời")}
-        </Typography>
+        <Box sx={{ flexGrow: 1 }} />
         <Button size="small" onClick={restart} disabled={messages.length === 0}>
           {t("Cuộc hội thoại mới")}
         </Button>

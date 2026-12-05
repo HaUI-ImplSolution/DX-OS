@@ -557,8 +557,11 @@ export interface DraftReview {
   aiReview: AiReview | null;
 }
 
-export const listDrafts = (status: DraftStatus | undefined, page: number, size: number) =>
-  request<DraftPage>(`/model-drafts${query({ status, page, size })}`);
+// Sent on the window when a draft is saved, applied or discarded here.
+export const DRAFTS_CHANGED = "dxos:drafts-changed";
+
+export const listDrafts = (status: DraftStatus | undefined, page: number, size: number, search?: string) =>
+  request<DraftPage>(`/model-drafts${query({ status, search: search || undefined, page, size })}`);
 export const reviewDraft = async (id: number) => {
   const review = await request<DraftReview>(`/model-drafts/${id}/review`);
   return {

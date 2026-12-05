@@ -51,15 +51,17 @@ public class ModelDraftController {
   @Operation(
       summary = "List the drafts, newest first, without their content",
       description =
-          "status is open, applied or discarded and model is the name of a model; both are"
+          "status is open, applied or discarded, model is the name of a model and search is"
+              + " a draft number, with or without #, or a part of a model name; all are"
               + " optional. size is 1 to 100. currentVersion is the version the model runs, 0 when"
               + " it does not; stale is true for an open draft written on another version.")
   public ApiResponse<PageResponse<Draft>> list(
       @RequestParam(required = false) String status,
       @RequestParam(required = false) String model,
+      @RequestParam(required = false) String search,
       @RequestParam(defaultValue = "0") int page,
       @RequestParam(defaultValue = "20") int size) {
-    return ApiResponse.success(service.list(status, model, page, size));
+    return ApiResponse.success(service.list(status, model, search, page, size));
   }
 
   @GetMapping("/{id}")

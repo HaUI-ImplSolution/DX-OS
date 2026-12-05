@@ -48,26 +48,43 @@ export default function DraftsTab({ refresh, onReview }: { refresh: number; onRe
   const [page, setPage] = useState(0);
   const [size, setSize] = useState(20);
   const [loaded, setLoaded] = useState<DraftPage | null>(null);
+  const [typed, setTyped] = useState("");
+  const [search, setSearch] = useState("");
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let current = true;
     setError(null);
-    listDrafts(status === ALL ? undefined : status, page, size).then(
+    listDrafts(status === ALL ? undefined : status, page, size, search).then(
       (result) => current && setLoaded(result),
       (e: unknown) => current && setError(e instanceof Error ? e.message : t("Không đọc được dữ liệu của bảng điều khiển")),
     );
     return () => {
       current = false;
     };
-  }, [status, page, size, refresh]);
+  }, [status, page, size, search, refresh]);
+
+  // The list is asked again once the typing pauses.
+  useEffect(() => {
+    const wait = setTimeout(() => {
+      setSearch(typed.trim());
+      setPage(0);
+    }, 300);
+    return () => clearTimeout(wait);
+  }, [typed]);
 
   return (
     <Card sx={{ p: 2 }}>
       <Box sx={{ display: "flex", gap: 2, alignItems: "center", flexWrap: "wrap", mb: 1.5 }}>
-        <Typography variant="h6" sx={{ flexGrow: 1 }}>
-          {t("Bản nháp mô hình")}
-        </Typography>
+        <TextField
+          size="small"
+          type="search"
+          label={t("Tìm theo mã")}
+          placeholder={t("Số bản nháp hoặc tên mô hình")}
+          value={typed}
+          sx={{ width: 320, maxWidth: "100%" }}
+          onChange={(event) => setTyped(event.target.value)}
+        />
         <TextField
           select
           size="small"
@@ -90,9 +107,16 @@ export default function DraftsTab({ refresh, onReview }: { refresh: number; onRe
       {error && <Alert severity="error">{error}</Alert>}
       {!error && !loaded && <Skeleton height={48} />}
       {!error && loaded && loaded.items.length === 0 && (
-        <Typography variant="body2" color="text.secondary">
-          {t("Chưa có bản nháp nào ở trạng thái này.")}
-        </Typography>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
+          <Typography variant="body2" color="text.secondary">
+            {search ? t("Không có bản nháp nào khớp “{search}”.", { search }) : t("Chưa có bản nháp nào ở trạng thái này.")}
+          </Typography>
+          {search && status !== ALL && (
+            <Button size="small" onClick={() => setStatus(ALL)}>
+              {t("Tìm ở mọi trạng thái")}
+            </Button>
+          )}
+        </Box>
       )}
       {!error && loaded && loaded.items.length > 0 && (
         <>

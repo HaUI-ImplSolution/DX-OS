@@ -205,7 +205,7 @@ Mỗi mục nêu điều phải thấy; lệnh và biến cấu hình chi tiết
    Người đã gửi hồ sơ thấy hai tab "Đang chờ tôi" và "Tôi đã gửi" kèm số hồ sơ, và hộp việc mở ở "Tôi đã gửi" khi không có việc đang chờ; người chưa gửi gì không thấy hai tab.
    Bảng của hộp việc nêu người xử lý, lúc tạo và lúc cập nhật; tên dài cắt ở hai dòng; số "Quá hạn" đếm trên mọi hồ sơ đang chờ, không chỉ trang đang xem.
    `GET /api/v1/inbox/stream` không token thì 401, có token thì 200 `text/event-stream` kèm `: ping` mỗi 20 giây và đóng sau 600 giây.
-6. **Hàng đợi sự kiện:** ba danh sách Lỗi, Chờ gửi, Đã gửi; thông điệp lỗi hiện lỗi gần nhất và nút Thử lại ngay.
+6. **Hàng đợi sự kiện:** bốn danh sách Lỗi, Đã dừng, Chờ gửi, Đã gửi; thông điệp lỗi hiện lỗi gần nhất và nút Thử lại ngay.
 7. **Tệp đính kèm:** tải `.html` lên bị từ chối (400); tải `.pdf` rồi mở link thì trình duyệt lưu thành tệp; gỡ tệp rồi mở link cũ thì 404.
 8. **Lịch đặt chỗ:** kéo một lượt để đổi giờ, kéo cạnh dưới để đổi giờ kết thúc; lượt trùng giờ quay về chỗ cũ kèm lỗi.
 9. **Lịch sử và ghi đè:** chi tiết hồ sơ hiện `Nhãn: cũ → mới` của từng trường; sửa hồ sơ đã bị người khác đổi thì báo "Bản ghi vừa được người khác thay đổi".

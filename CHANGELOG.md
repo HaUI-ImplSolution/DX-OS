@@ -8,6 +8,7 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 ## [Unreleased]
 
 Soạn mô hình không cần viết YAML: mô tả bằng lời trên bảng điều khiển hoặc dùng Agent của mình, xem lại bản nháp rồi tự áp dụng.
+Ứng dụng web sắp xếp lại menu và khung trang; hộp việc có thêm hồ sơ đã gửi.
 Nâng cấp từ `2.1.2` giữ nguyên dữ liệu; một migration mới thêm bảng bản nháp mô hình.
 
 ### Soạn mô hình

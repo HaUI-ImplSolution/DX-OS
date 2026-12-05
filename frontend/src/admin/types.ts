@@ -173,3 +173,9 @@ export function splitResource(resource: string): { model: string; entity: string
   const at = resource.indexOf("-");
   return { model: resource.slice(0, at), entity: resource.slice(at + 1) };
 }
+
+export const modelTitle = (name: string) => name.replace(/_/g, " ").replace(/^./, (first) => first.toUpperCase());
+
+// The entities a person can see counts of: those with a process that they may read.
+export const statsTargets = (models: ModelMeta[]) =>
+  models.flatMap((model) => model.entities.filter((entity) => entity.canRead && entity.hasProcess).map((entity) => ({ model: model.name, entity })));

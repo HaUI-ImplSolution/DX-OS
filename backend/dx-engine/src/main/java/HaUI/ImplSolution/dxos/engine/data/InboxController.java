@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.function.ToLongBiFunction;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -39,6 +40,9 @@ public class InboxController {
       Instant createdAt,
       Instant updatedAt) {}
 
+  public record Waiting(
+      List<Item> items, int page, int size, long totalElements, int totalPages, long overdue) {}
+
   private final ModelRegistry registry;
   private final DataService data;
 
@@ -57,15 +61,68 @@ public class InboxController {
               + " them, on every applied model. A record that was just created, resubmitted or reopened"
               + " comes before one that has waited unchanged. page starts at 0 and size is at most "
               + MAX_SIZE
-              + ".")
-  public ApiResponse<PageResponse<Item>> inbox(
+              + ". overdue counts every waiting record past its deadline, whatever the page.")
+  public ApiResponse<Waiting> inbox(
       @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "50") int size) {
+    PageResponse<Item> found =
+        merged(
+            page,
+            size,
+            data::countWaiting,
+            data::waiting,
+            Comparator.comparing((Item item) -> !item.overdue()).thenComparing(newestFirst()));
+    long overdue = 0;
+    for (Model model : registry.all()) {
+      for (Entity entity : model.entities().values()) {
+        overdue += data.countWaitingOverdue(model, entity);
+      }
+    }
+    return ApiResponse.success(
+        new Waiting(
+            found.items(),
+            found.page(),
+            found.size(),
+            found.totalElements(),
+            found.totalPages(),
+            overdue));
+  }
+
+  @GetMapping("/mine")
+  @Operation(
+      summary = "The records the caller created, the most recently changed first",
+      description =
+          "Records of entities with a process that the caller created and can still read, in any"
+              + " state, on every applied model. page starts at 0 and size is at most "
+              + MAX_SIZE
+              + ".")
+  public ApiResponse<PageResponse<Item>> mine(
+      @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "50") int size) {
+    return ApiResponse.success(
+        merged(page, size, data::countCreated, data::created, newestFirst()));
+  }
+
+  private static Comparator<Item> newestFirst() {
+    return Comparator.comparing(Item::updatedAt, Comparator.reverseOrder())
+        .thenComparing(Item::id, Comparator.reverseOrder());
+  }
+
+  private interface Rows {
+    List<Map<String, Object>> of(Model model, Entity entity, int limit);
+  }
+
+  // One page of records gathered from every entity of every model, in the given order.
+  private PageResponse<Item> merged(
+      int page,
+      int size,
+      ToLongBiFunction<Model, Entity> counted,
+      Rows rows,
+      Comparator<Item> order) {
     int limit = Math.max(1, Math.min(size, MAX_SIZE));
     long first = (long) Math.max(0, page) * limit;
     long total = 0;
     for (Model model : registry.all()) {
       for (Entity entity : model.entities().values()) {
-        total += data.countWaiting(model, entity);
+        total += counted.applyAsLong(model, entity);
       }
     }
     List<Item> items = new ArrayList<>();
@@ -74,20 +131,16 @@ public class InboxController {
       int upto = (int) Math.min(first + limit, Integer.MAX_VALUE);
       for (Model model : registry.all()) {
         for (Entity entity : model.entities().values()) {
-          data.waiting(model, entity, upto).forEach(row -> items.add(item(model, entity, row)));
+          rows.of(model, entity, upto).forEach(row -> items.add(item(model, entity, row)));
         }
       }
-      items.sort(
-          Comparator.comparing((Item item) -> !item.overdue())
-              .thenComparing(Item::updatedAt, Comparator.reverseOrder())
-              .thenComparing(Item::id, Comparator.reverseOrder()));
+      items.sort(order);
     }
     List<Item> shown =
         items.subList(
             (int) Math.min(first, items.size()), (int) Math.min(first + limit, items.size()));
-    return ApiResponse.success(
-        new PageResponse<>(
-            shown, Math.max(0, page), limit, total, (int) ((total + limit - 1) / limit)));
+    return new PageResponse<>(
+        shown, Math.max(0, page), limit, total, (int) ((total + limit - 1) / limit));
   }
 
   private static Item item(Model model, Entity entity, Map<String, Object> row) {

@@ -3,7 +3,8 @@
 import type { ReactNode } from "react";
 import { Box, Button, Typography } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
-import { Link } from "react-router-dom";
+import { useBack } from "./back";
+import { t } from "./t";
 
 // The heading every custom page opens with: a title, one line that says what the page is for, and the actions.
 export default function PageHeader({
@@ -15,12 +16,13 @@ export default function PageHeader({
   title: string;
   subtitle?: string;
   actions?: ReactNode;
-  back?: { to: string; label: string };
+  // Shows a way back; the address is where it leads when the page was opened directly.
+  back?: string;
 }) {
   return (
     <Box sx={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 2, flexWrap: "wrap", mb: 2.5 }}>
       <Box>
-        {back && <BackLink {...back} />}
+        {back && <BackLink to={back} />}
         <Typography variant="h5" component="h1">{title}</Typography>
         {subtitle && (
           <Typography variant="body2" color="text.secondary" sx={{ mt: 0.25 }}>
@@ -33,11 +35,12 @@ export default function PageHeader({
   );
 }
 
-// The way up from a page that sits under another one.
-export function BackLink({ to, label }: { to: string; label: string }) {
+// The way back to the page the person came from.
+export function BackLink({ to }: { to: string }) {
+  const back = useBack(to);
   return (
-    <Button component={Link} to={to} size="small" startIcon={<ArrowBackIcon />} sx={{ ml: -0.75, mb: 0.5 }}>
-      {label}
+    <Button size="small" startIcon={<ArrowBackIcon />} onClick={back} sx={{ ml: -0.75, mb: 0.5 }}>
+      {t("Quay lại")}
     </Button>
   );
 }

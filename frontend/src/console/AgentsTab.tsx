@@ -18,6 +18,7 @@ import {
   TableCell,
   TableHead,
   TableRow,
+  TextField,
   Typography,
 } from "@mui/material";
 import { clearSession, getCachedUser, signIn } from "../shell/auth";
@@ -29,21 +30,26 @@ const message = (error: unknown) => (error instanceof Error ? error.message : t(
 
 type Pending = { session: AgentSession } | { everyAgentOf: AgentSession };
 
-// The commands that connect an agent, filled in for this installation.
+// The commands and the values an agent is connected with, filled in for this installation.
 function Connection({ connection }: { connection: AgentConnection }) {
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState("");
   const commands = `claude mcp add --transport http --client-id ${connection.clientId} --callback-port ${connection.callbackPort} dxos ${connection.url}\nclaude mcp login dxos`;
-  const copy = async () => {
+  const values = [
+    { label: t("Địa chỉ MCP"), value: connection.url },
+    { label: t("Mã client"), value: connection.clientId },
+    { label: t("Địa chỉ callback"), value: `http://localhost:${connection.callbackPort}/callback` },
+  ];
+  const copy = async (value: string) => {
     try {
-      await navigator.clipboard.writeText(commands);
-      setCopied(true);
+      await navigator.clipboard.writeText(value);
+      setCopied(value);
     } catch {
-      setCopied(false);
+      setCopied("");
     }
   };
   return (
     <>
-      <Typography variant="body2">{t("Với Claude Code, chạy hai lệnh này trên máy của bạn:")}</Typography>
+      <Typography variant="body2">{t("Chạy hai lệnh này trên máy của bạn:")}</Typography>
       <Box
         component="pre"
         sx={{ m: 0, p: 1.5, bgcolor: "action.hover", borderRadius: 1, fontSize: 13, whiteSpace: "pre-wrap", wordBreak: "break-all" }}
@@ -51,19 +57,21 @@ function Connection({ connection }: { connection: AgentConnection }) {
         {commands}
       </Box>
       <Box>
-        <Button variant="outlined" size="small" onClick={() => void copy()}>
-          {copied ? t("Đã sao chép") : t("Sao chép lệnh")}
+        <Button variant="outlined" size="small" onClick={() => void copy(commands)}>
+          {copied === commands ? t("Đã sao chép") : t("Sao chép lệnh")}
         </Button>
       </Box>
+      <Typography variant="body2">{t("Hoặc thêm một máy chủ MCP vào Agent khác, kiểu streamable HTTP, đăng nhập OAuth, với ba giá trị sau:")}</Typography>
+      {values.map((item) => (
+        <Box key={item.label} sx={{ display: "flex", gap: 1, alignItems: "center" }}>
+          <TextField size="small" margin="none" label={item.label} value={item.value} slotProps={{ htmlInput: { readOnly: true } }} sx={{ maxWidth: 640 }} fullWidth />
+          <Button variant="outlined" size="small" aria-label={t("Sao chép {what}", { what: item.label })} onClick={() => void copy(item.value)}>
+            {copied === item.value ? t("Đã sao chép") : t("Sao chép")}
+          </Button>
+        </Box>
+      ))}
       <Typography variant="body2" color="text.secondary">
-        {t("Lệnh sau mở trang đăng nhập trên trình duyệt. Chỉ đồng ý cấp quyền cho DX-OS agent khi chính bạn vừa chạy lệnh.")}
-      </Typography>
-      <Typography variant="body2" color="text.secondary">
-        {t("Agent khác cần MCP qua streamable HTTP và đăng nhập OAuth: địa chỉ {url}, mã client {client}, callback {callback}.", {
-          url: connection.url,
-          client: connection.clientId,
-          callback: `http://localhost:${connection.callbackPort}/callback`,
-        })}
+        {t("Khi nối, Agent mở trang đăng nhập trên trình duyệt. Chỉ đồng ý cấp quyền cho DX-OS agent khi chính bạn vừa nối.")}
       </Typography>
     </>
   );

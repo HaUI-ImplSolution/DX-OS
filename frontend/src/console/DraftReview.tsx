@@ -116,7 +116,7 @@ export default function DraftReview({ id, onBack, onEdit, onApplied, onDiscarded
 
   const back = (
     <Button startIcon={<ArrowBackIcon />} onClick={onBack} sx={{ justifySelf: "start" }}>
-      {t("Danh sách bản nháp")}
+      {t("Quay lại")}
     </Button>
   );
   if (failure) {

@@ -33,7 +33,7 @@ export default function QuickStart({
     ...(chat
       ? [{ label: t("Sinh mô hình từ mô tả"), hint: t("Gõ yêu cầu bằng lời, AI hỏi lại chỗ thiếu rồi sinh tệp mô hình thành bản nháp."), icon: <ForumOutlinedIcon />, onClick: onChat }]
       : []),
-    { label: t("Soạn bằng Agent qua MCP"), hint: t("Nối Claude Code hay Agent hỗ trợ MCP; Agent đọc mô hình, soạn tệp và lưu bản nháp."), icon: <SmartToyOutlinedIcon />, onClick: onAgent },
+    { label: t("Soạn bằng Agent qua MCP"), hint: t("Nối Agent hỗ trợ MCP trên máy bạn; Agent đọc mô hình, soạn tệp và lưu bản nháp."), icon: <SmartToyOutlinedIcon />, onClick: onAgent },
     { label: t("Tự viết"), hint: t("Soạn tệp YAML hoặc điền biểu mẫu từ một tệp trống."), icon: <EditNoteOutlinedIcon />, onClick: onBlank },
   ];
   const resume = (action: () => void, label: string) => (

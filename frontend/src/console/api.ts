@@ -570,6 +570,9 @@ export const reviewDraft = async (id: number) => {
     problems: review.problems.map((text) => translateBackend(text)),
   };
 };
+// base is the version of the model the file was written on; left out, the one that runs now.
+export const createDraft = (content: string, base?: number) =>
+  request<Draft>("/model-drafts", json("POST", { content, source: "console", base }));
 // base left out keeps the version the draft was written on.
 export const saveDraft = (id: number, content: string, revision: number, base?: number) =>
   request<Draft>(`/model-drafts/${id}`, json("PUT", { content, revision, base }));

@@ -32,10 +32,12 @@ import {
 } from "react-admin";
 import { DRAFTS_CHANGED, listDrafts } from "../console/api";
 import { ACCOUNT_URL } from "../shell/auth";
+import { Trail } from "../shell/back";
 import { i18nProvider } from "../shell/i18n";
 import LanguageSwitch from "../shell/LanguageSwitch";
 import { darkTheme, lightTheme } from "../shell/theme";
 import { listModels } from "./api";
+import InsightsOutlinedIcon from "@mui/icons-material/InsightsOutlined";
 import { getProjectScope } from "../console/api";
 import authProvider from "./authProvider";
 import { createDataProvider } from "./dataProvider";
@@ -43,7 +45,7 @@ import InboxPage from "./InboxPage";
 import LiveRefresh from "./LiveRefresh";
 import { uiIcon } from "./uiIcons";
 import { screens } from "./resources";
-import { resourceName, type EntityMeta, type ModelMeta } from "./types";
+import { statsTargets, modelTitle, resourceName, type EntityMeta, type ModelMeta } from "./types";
 import { useAssistantEnabled } from "../assistant/api";
 import { t } from "../shell/t";
 
@@ -63,7 +65,6 @@ const FAMILY_ICONS = {
 const entityIcon = (entity: EntityMeta) =>
   uiIcon(entity.ui?.icon) ?? FAMILY_ICONS[entity.process?.family ?? ""] ?? <TableChartOutlinedIcon />;
 
-const modelTitle = (name: string) => name.replace(/_/g, " ").replace(/^./, (first) => first.toUpperCase());
 
 function Brand() {
   return (
@@ -191,6 +192,7 @@ const makeMenu = (models: ModelMeta[], assistantEnabled: boolean) =>
     return (
       <Menu>
         <Menu.DashboardItem primaryText={t("Hộp việc")} />
+        {statsTargets(models).length > 0 && <Menu.Item to="/stats" primaryText={t("Thống kê")} leftIcon={<InsightsOutlinedIcon />} />}
         {assistantEnabled && <Menu.Item to="/assistant" primaryText={t("Trợ lý nghiệp vụ")} leftIcon={<SupportAgentOutlinedIcon />} />}
         {reachable
           .filter((group) => group.entities.length > 0)
@@ -264,6 +266,7 @@ export default function AdminApp() {
     return ({ children }: LayoutProps) => (
       <Layout menu={menu} appBar={AppTopBar}>
         <LiveRefresh />
+        <Trail />
         {children}
       </Layout>
     );
@@ -299,6 +302,14 @@ export default function AdminApp() {
           element={
             <Suspense fallback={<p className="section-subtitle">{t("Đang tải...")}</p>}>
               <CalendarPage byResource={byResource} />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/stats"
+          element={
+            <Suspense fallback={<p className="section-subtitle">{t("Đang tải...")}</p>}>
+              <StatsPage models={models} />
             </Suspense>
           }
         />

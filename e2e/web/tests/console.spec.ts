@@ -31,7 +31,7 @@ test("an admin signs in, applies a template and sees the model running", async (
   await shot(page, "02-templates");
   await page.getByRole("button", { name: "Dùng mẫu này" }).first().click();
 
-  await expect(heading("Soạn và áp dụng")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /^Soạn và áp dụng/ })).toBeVisible();
   await page.getByRole("button", { name: "Xem kế hoạch" }).click();
   await expect(page.getByText("Áp dụng được ngay, không cần chuyển dữ liệu.")).toBeVisible();
   await shot(page, "03-plan");

@@ -46,6 +46,8 @@ import {
 import { FAMILY_LABEL, RUN_STATUS, STEP_KIND, label, summarize, type ModelSummary } from "./labels";
 import PlanPanel from "./PlanPanel";
 import { ALL, ProjectFilter, ProjectSelect, inFilter } from "./ProjectFilter";
+import { useAddress, useAddressSearch } from "../shell/back";
+import { modelTitle } from "../admin/types";
 import { t } from "../shell/t";
 
 interface Props {
@@ -56,7 +58,6 @@ interface Props {
 }
 
 const message = (error: unknown) => (error instanceof Error ? error.message : t("Không xử lý được"));
-const modelTitle = (name: string) => name.replace(/_/g, " ").replace(/^./, (first) => first.toUpperCase());
 const shortId = (id: string) => (id.length > 12 ? `${id.slice(0, 8)}…` : id);
 // The name of who applied a version, or a short form of the user id for versions without one.
 const applier = (version: { applied_by: string; applied_by_name: string | null }) =>
@@ -86,9 +87,12 @@ export default function ModelsTab({ refresh, onBrowse, onOpen, onChanged }: Prop
   const [giveUp, setGiveUp] = useState<AppliedModel | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [projects, setProjects] = useState<Project[]>([]);
-  const [filter, setFilter] = useState(ALL);
-  const [words, setWords] = useState("");
-  const [onlyTroubled, setOnlyTroubled] = useState(false);
+  const [params, change] = useAddress();
+  const filter = params.get("project") ?? ALL;
+  const setFilter = (next: string) => change({ project: next === ALL ? null : next });
+  const [words, setWords] = useAddressSearch("q");
+  const onlyTroubled = params.get("troubled") === "1";
+  const setOnlyTroubled = (next: boolean) => change({ troubled: next ? "1" : null });
   const [order, setOrder] = useStore<Order>("dxos.models.order", "recent");
   // A change of project waits here until the administrator confirms it.
   const [moving, setMoving] = useState<{ model: AppliedModel; project: string | null } | null>(null);

@@ -68,10 +68,7 @@ export default function AiReviewPanel({ id, open, saved, onReviewed }: Props) {
       </Box>
       {offered && (
         <Typography variant="body2" color="text.secondary">
-          {t("Khi bấm, lời yêu cầu và tệp mô hình của bản nháp cùng bản đang chạy được gửi tới dịch vụ AI tại {service} (mô hình {model}).", {
-            service: status.service ?? "",
-            model: status.model ?? "",
-          })}
+          {t("Khi bấm, lời yêu cầu và tệp mô hình của bản nháp cùng bản đang chạy được gửi tới dịch vụ AI.")}
         </Typography>
       )}
       {open && status && !status.enabled && !saved && (
@@ -105,8 +102,7 @@ export default function AiReviewPanel({ id, open, saved, onReviewed }: Props) {
             </Box>
           )}
           <Typography variant="caption" color="text.secondary">
-            {t("Mô hình {model} rà lúc {time} theo yêu cầu của {name}. Cảnh báo có thể sai hoặc thiếu và không chặn việc áp dụng.", {
-              model: saved.reviewer,
+            {t("AI rà lúc {time} theo yêu cầu của {name}. Cảnh báo có thể sai hoặc thiếu và không chặn việc áp dụng.", {
               time: formatDateTime(saved.reviewedAt),
               name: saved.requestedByName ?? "—",
             })}

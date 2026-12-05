@@ -23,7 +23,7 @@ test("opening a template asks first when the editor holds changes that are not a
 
   // Nothing is written yet, so a template opens at once.
   await useTemplate();
-  await expect(heading("Soạn và áp dụng")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /^Soạn và áp dụng/ })).toBeVisible();
   await expect(dialog).toHaveCount(0);
 
   await page.locator(".monaco-editor").first().click();
@@ -44,6 +44,6 @@ test("opening a template asks first when the editor holds changes that are not a
   // Replace opens the template and drops the draft.
   await useTemplate();
   await dialog.getByRole("button", { name: "Thay thế" }).click();
-  await expect(heading("Soạn và áp dụng")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /^Soạn và áp dụng/ })).toBeVisible();
   await expect(unapplied).toHaveCount(0);
 });

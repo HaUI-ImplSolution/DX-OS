@@ -47,7 +47,7 @@ import ViewKanbanOutlinedIcon from "@mui/icons-material/ViewKanbanOutlined";
 import ViewListOutlinedIcon from "@mui/icons-material/ViewListOutlined";
 import EventIcon from "@mui/icons-material/Event";
 import InsightsOutlinedIcon from "@mui/icons-material/InsightsOutlined";
-import { Labeled } from "react-admin";
+import { Labeled, useNotify } from "react-admin";
 import { Link } from "react-router-dom";
 import { BulkBar } from "./BulkActions";
 import { ActionButtons, AssignPanel, FilesPanel, HistoryPanel } from "./caseParts";
@@ -62,8 +62,9 @@ import { MAX_TEXT_LENGTH } from "./api";
 import { conditionMet, conditionText } from "./condition";
 import { PersonField, PersonInput } from "./people";
 import { StatusChip } from "./StatusChip";
-import { resourceName, type EntityMeta, type FieldMeta, type ModelMeta } from "./types";
+import { modelTitle, resourceName, type EntityMeta, type FieldMeta, type ModelMeta } from "./types";
 import PageHeader, { BackLink } from "../shell/PageHeader";
+import { useLeave } from "../shell/back";
 import { t } from "../shell/t";
 import { formatDate, formatNumber, intlLocale, timeAgo } from "../shell/format";
 
@@ -418,8 +419,6 @@ const SAVE_ONLY = (
 // A form stays at a readable width in the middle of the page.
 const FORM_PAGE = { width: "100%", maxWidth: 760, mx: "auto", pt: 1 };
 
-const modelTitle = (name: string) => name.replace(/_/g, " ").replace(/^./, (first) => first.toUpperCase());
-
 // The screens of one entity, built from its metadata.
 export function screens(model: ModelMeta, entity: EntityMeta) {
   const catalog: Catalog = {
@@ -482,10 +481,17 @@ export function screens(model: ModelMeta, entity: EntityMeta) {
   const viewKey = `dxos.view.${resourceName(model.name, entity.name)}`;
   const ListActions = () => {
     const [view, setView] = useStore<"list" | "board">(viewKey, "list");
+    const { setFilters } = useListContext();
+    // The board shows every record by state, so it takes no filter or search.
+    const board = view === "board" && entity.hasProcess;
+    const show = (next: "list" | "board") => {
+      if (next === "board") setFilters({}, {});
+      setView(next);
+    };
     return (
     <TopToolbar>
       {entity.hasProcess && (
-        <ToggleButtonGroup exclusive size="small" value={view} onChange={(_, next: "list" | "board" | null) => next && setView(next)} sx={{ mr: 0.5 }}>
+        <ToggleButtonGroup exclusive size="small" value={view} onChange={(_, next: "list" | "board" | null) => next && show(next)} sx={{ mr: 0.5 }}>
           <ToggleButton value="list" aria-label={t("Danh sách")}>
             <Tooltip title={t("Danh sách")}>
               <ViewListOutlinedIcon fontSize="small" />
@@ -498,9 +504,9 @@ export function screens(model: ModelMeta, entity: EntityMeta) {
           </ToggleButton>
         </ToggleButtonGroup>
       )}
-      <FilterButton />
-      {view === "list" && <SelectColumnsButton />}
-      <ExportCsvButton entity={entity} units={catalog.units} />
+      {!board && <FilterButton />}
+      {!board && <SelectColumnsButton />}
+      {!board && <ExportCsvButton entity={entity} units={catalog.units} />}
       {calendar && (
         <Button component={Link} to={`/calendar/${resourceName(model.name, entity.name)}`} label={t("Lịch")}>
           <EventIcon />
@@ -534,7 +540,7 @@ export function screens(model: ModelMeta, entity: EntityMeta) {
   // The records as a table, or, for an entity with a process, by state; the choice is kept in the browser.
   const ListBody = () => {
     const [view, setView] = useStore<"list" | "board">(viewKey, "list");
-    const { filterValues, setFilters } = useListContext();
+    const { setFilters } = useListContext();
     // A phone shows each record as a row of text, not a table that needs sideways scrolling.
     const phone = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
     if (view === "board" && entity.hasProcess) {
@@ -543,7 +549,7 @@ export function screens(model: ModelMeta, entity: EntityMeta) {
           entity={entity}
           titleField={displayField(entity)}
           onAll={(status) => {
-            setFilters({ ...filterValues, status }, {});
+            setFilters({ status }, {});
             setView("list");
           }}
         />
@@ -597,7 +603,7 @@ export function screens(model: ModelMeta, entity: EntityMeta) {
       <Box sx={{ pt: 1 }}>
         <PageHeader title={entity.label} subtitle={modelTitle(model.name)} actions={entity.canWrite ? <CreateButton variant="contained" /> : undefined} />
         <List
-          filters={filters}
+          filters={view === "board" && entity.hasProcess ? undefined : filters}
           actions={<ListActions />}
           sort={defaultSort}
           exporter={false}
@@ -609,36 +615,62 @@ export function screens(model: ModelMeta, entity: EntityMeta) {
     );
   };
 
-  const back = { to: `/${resourceName(model.name, entity.name)}`, label: entity.label };
+  const back = `/${resourceName(model.name, entity.name)}`;
+  const shownAt = (id: unknown) => `${back}/${encodeURIComponent(String(id))}/show`;
 
   const EntityShow = () => (
     <Box sx={{ pt: 1 }}>
-      <BackLink {...back} />
+      <BackLink to={back} />
       <Show actions={false} component="div">
         <ShowBody model={model.name} entity={entity} catalog={catalog} />
       </Show>
     </Box>
   );
 
-  const EntityCreate = () => (
-    <Box sx={FORM_PAGE}>
-      <PageHeader title={t("Tạo {what}", { what: entity.label })} back={back} />
-      <Create redirect="show">
-        <SimpleForm sx={FORM_SX}>{formInputs(entity, catalog)}</SimpleForm>
-      </Create>
-    </Box>
-  );
+  // A saved form leaves the history, so the way back from the record does not open the form again.
+  const EntityCreate = () => {
+    const leave = useLeave();
+    const notify = useNotify();
+    return (
+      <Box sx={FORM_PAGE}>
+        <PageHeader title={t("Tạo {what}", { what: entity.label })} back={back} />
+        <Create
+          mutationOptions={{
+            onSuccess: (record: { id: unknown }) => {
+              notify("ra.notification.created", { type: "info", messageArgs: { smart_count: 1 } });
+              leave(shownAt(record.id));
+            },
+          }}
+        >
+          <SimpleForm sx={FORM_SX}>{formInputs(entity, catalog)}</SimpleForm>
+        </Create>
+      </Box>
+    );
+  };
 
-  const EntityEdit = () => (
-    <Box sx={FORM_PAGE}>
-      <PageHeader title={t("Sửa {what}", { what: entity.label })} back={back} />
-      <Edit mutationMode="pessimistic" redirect="show" actions={false}>
-        <SimpleForm sx={FORM_SX} toolbar={entity.hasProcess ? SAVE_ONLY : undefined}>
-          {formInputs(entity, catalog)}
-        </SimpleForm>
-      </Edit>
-    </Box>
-  );
+  const EntityEdit = () => {
+    const leave = useLeave();
+    const notify = useNotify();
+    return (
+      <Box sx={FORM_PAGE}>
+        <PageHeader title={t("Sửa {what}", { what: entity.label })} back={back} />
+        <Edit
+          mutationMode="pessimistic"
+          actions={false}
+          mutationOptions={{
+            onSuccess: (record: { id: unknown }) => {
+              notify("ra.notification.updated", { type: "info", messageArgs: { smart_count: 1 } });
+              leave(shownAt(record.id));
+            },
+          }}
+        >
+          <SimpleForm sx={FORM_SX} toolbar={entity.hasProcess ? SAVE_ONLY : undefined}>
+            {formInputs(entity, catalog)}
+          </SimpleForm>
+        </Edit>
+      </Box>
+    );
+  };
 
   return { list: EntityList, show: EntityShow, create: EntityCreate, edit: EntityEdit };
 }

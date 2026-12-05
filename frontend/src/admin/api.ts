@@ -8,7 +8,8 @@ export const listModels = () => request<ModelMeta[]>("/meta/models");
 export const getEntityMeta = (model: string, entity: string) =>
   request<EntityMeta>(`/meta/models/${model}/entities/${entity}`);
 
-export const listInbox = (page: number, size: number) => request<Page<InboxItem>>(`/inbox?page=${page}&size=${size}`);
+export const listInbox = (page: number, size: number) => request<Page<InboxItem> & { overdue: number }>(`/inbox?page=${page}&size=${size}`);
+export const listMine = (page: number, size: number) => request<Page<InboxItem>>(`/inbox/mine?page=${page}&size=${size}`);
 
 export interface EntityStats {
   total: number;

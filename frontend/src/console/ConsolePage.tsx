@@ -4,14 +4,24 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, MenuItem, Skeleton, Snackbar, Tab, Tabs, TextField } from "@mui/material";
 import PageHeader from "../shell/PageHeader";
-import { DRAFTS_CHANGED, getProjectScope, getSchema, listTemplates, type Draft, type ProjectScope, type Template } from "./api";
+import {
+  DRAFTS_CHANGED,
+  getProjectScope,
+  getSchema,
+  listTemplates,
+  type Draft,
+  type ProjectScope,
+  type Template,
+  createDraft,
+  saveDraft,
+} from "./api";
 import { getChatStatus, type ChatStatus } from "./chatApi";
 import AgentsTab from "./AgentsTab";
 import ChatTab from "./ChatTab";
 import DraftReview from "./DraftReview";
 import DraftsTab from "./DraftsTab";
 import { describeSchema } from "./formGuide";
-import EditorTab, { type EditedDraft } from "./EditorTab";
+import EditorTab, { writtenOn, type EditedDraft } from "./EditorTab";
 import ModelsTab from "./ModelsTab";
 import QuickStart from "./QuickStart";
 import TemplatesTab from "./TemplatesTab";
@@ -22,7 +32,9 @@ import ProjectsTab from "./ProjectsTab";
 import AppsTab from "./AppsTab";
 import DataCatalogTab from "./DataCatalogTab";
 import UsersTab from "./UsersTab";
+import { useBack, useLeave } from "../shell/back";
 import { guardUnsavedWork } from "../shell/locale";
+import { ApiError } from "../shell/api";
 import { t } from "../shell/t";
 
 const BLANK = `# SPDX-License-Identifier: Apache-2.0
@@ -154,9 +166,13 @@ function FullConsole() {
   }, [refresh]);
 
   // What waits for an answer while the editor holds changes that are not applied.
-  const [pending, setPending] = useState<{ content: string; label: string; draft: EditedDraft | null } | null>(null);
+  const [pending, setPending] = useState<{ content: string; label: string; draft: EditedDraft | null; running: { model: string; version: number } | null } | null>(null);
 
-  const open = (content: string, label: string, from: EditedDraft | null) => {
+  // The running version the file in the editor was opened from.
+  const [base, setBase] = useState<{ model: string; version: number } | null>(null);
+
+  const open = (content: string, label: string, from: EditedDraft | null, running: { model: string; version: number } | null = null) => {
+    setBase(running);
     setDraft(from);
     baselineRef.current = content;
     setText(content);
@@ -165,14 +181,38 @@ function FullConsole() {
   };
 
   // Opening a model or a template replaces the text; the editor asks first when that would lose changes.
-  const edit = (content: string, label: string, from: EditedDraft | null = null) => {
-    if (textRef.current === baselineRef.current) open(content, label, from);
-    else setPending({ content, label, draft: from });
+  const edit = (content: string, label: string, from: EditedDraft | null = null, running: { model: string; version: number } | null = null) => {
+    if (textRef.current === baselineRef.current) open(content, label, from, running);
+    else setPending({ content, label, draft: from, running });
   };
 
-  const review = (id: number | null) => {
-    navigate(id === null ? "/console/drafts" : `/console/drafts?draft=${id}`);
+  const [keeping, setKeeping] = useState(false);
+  const [unkept, setUnkept] = useState<string[]>([]);
+  const dismiss = () => {
+    setPending(null);
+    setUnkept([]);
   };
+  // Saves the work in the editor as a draft, then opens what was asked for.
+  const keepThenOpen = async () => {
+    if (!pending) return;
+    setKeeping(true);
+    setUnkept([]);
+    try {
+      const kept = draft ? await saveDraft(draft.id, textRef.current, draft.revision) : await createDraft(textRef.current, writtenOn(textRef.current, base));
+      setNote(t("Đã lưu bản nháp #{id}", { id: kept.id }));
+      setRefresh((value) => value + 1);
+      open(pending.content, pending.label, pending.draft, pending.running);
+      setPending(null);
+    } catch (e) {
+      setUnkept(e instanceof ApiError && Array.isArray(e.data) ? (e.data as string[]) : [e instanceof Error ? e.message : t("Không xử lý được")]);
+    } finally {
+      setKeeping(false);
+    }
+  };
+
+  const leave = useLeave();
+  const backToList = useBack("/console/drafts");
+  const review = (id: number) => navigate(`/console/drafts?draft=${id}`);
   const editDraft = (item: Draft) =>
     edit(item.content ?? "", t("Bản nháp #{id}: {model}", { id: item.id, model: item.model }), {
       id: item.id,
@@ -203,9 +243,9 @@ function FullConsole() {
           subtitle={t("Dựng, thay đổi và theo dõi các mô hình nghiệp vụ. Sửa tệp mô hình là đổi nghiệp vụ, không đổi mã.")}
         />
       )}
-      {section === "models/templates" && <PageHeader title={t("Mẫu có sẵn")} back={{ to: MODELS, label: t("Mô hình") }} />}
-      {section === "models/chat" && <PageHeader title={t("Sinh mô hình từ mô tả")} back={{ to: MODELS, label: t("Mô hình") }} />}
-      {section === "models/editor" && <PageHeader title={t("Soạn và áp dụng")} back={{ to: MODELS, label: t("Mô hình") }} />}
+      {section === "models/templates" && <PageHeader title={t("Mẫu có sẵn")} back={MODELS} />}
+      {section === "models/chat" && <PageHeader title={t("Sinh mô hình từ mô tả")} back={MODELS} />}
+      {section === "models/editor" && <PageHeader title={t("Soạn và áp dụng: {source}", { source })} back={draft ? `/console/drafts?draft=${draft.id}` : MODELS} />}
       {section === "drafts" && reviewed === null && (
         <PageHeader title={t("Bản nháp")} subtitle={t("Bản nháp mô hình chờ người xem lại rồi áp dụng.")} />
       )}
@@ -245,7 +285,7 @@ function FullConsole() {
         <ModelsTab
           refresh={refresh}
           onBrowse={() => navigate(TEMPLATES)}
-          onOpen={(model, content, version) => edit(content, t("{model}, phiên bản {version}", { model, version }))}
+          onOpen={(model, content, version) => edit(content, t("{model}, phiên bản {version}", { model, version }), null, { model, version })}
           onChanged={(message) => {
             setNote(message);
             setRefresh((value) => value + 1);
@@ -258,14 +298,13 @@ function FullConsole() {
       {/* Kept while another page of the console shows, so the conversation is still there after a review. */}
       {schema && chat?.enabled && (
         <Box sx={{ display: section === "models/chat" ? "block" : "none" }}>
-          <ChatTab status={chat} onReview={review} onSaved={() => setRefresh((value) => value + 1)} onHolds={holdChat} />
+          <ChatTab onReview={review} onSaved={() => setRefresh((value) => value + 1)} onHolds={holdChat} />
         </Box>
       )}
       {section === "models/chat" && chat && !chat.enabled && <Alert severity="info">{t("Chưa cấu hình dịch vụ AI nên chưa soạn bằng lời được.")}</Alert>}
       {schema && section === "models/editor" && (
         <EditorTab
           text={text}
-          source={source}
           changed={unapplied}
           schema={schema}
           draft={draft}
@@ -274,14 +313,15 @@ function FullConsole() {
             setDraft(null);
             setNote(t("Đã lưu bản nháp #{id}", { id }));
             setRefresh((value) => value + 1);
-            review(id);
+            leave(`/console/drafts?draft=${id}`);
           }}
+          base={base}
           onText={setText}
           onApplied={(message) => {
             baselineRef.current = textRef.current;
             setNote(message);
             setRefresh((value) => value + 1);
-            navigate(MODELS);
+            leave(MODELS);
           }}
         />
       )}
@@ -296,36 +336,49 @@ function FullConsole() {
         <DraftReview
           key={reviewed}
           id={reviewed}
-          onBack={() => review(null)}
+          onBack={backToList}
           onEdit={editDraft}
           onApplied={(id, text) => {
             // The editor held the file that now runs, so nothing in it waits to be applied.
             if (draft?.id === id) baselineRef.current = textRef.current;
             closed(id, text);
-            navigate(MODELS);
+            leave(MODELS);
           }}
           onDiscarded={(id, text) => {
             closed(id, text);
-            review(null);
+            leave("/console/drafts");
           }}
         />
       )}
-      <Dialog open={pending !== null} onClose={() => setPending(null)} maxWidth="xs" fullWidth>
+      <Dialog open={pending !== null} onClose={() => !keeping && dismiss()} maxWidth="sm" fullWidth>
         <DialogTitle>{t("Thay bản đang soạn?")}</DialogTitle>
         <DialogContent>
           <DialogContentText>{t("Bản đang soạn có thay đổi chưa áp dụng. Mở “{source}” sẽ thay nó và các thay đổi đó sẽ mất.", { source: pending?.label ?? "" })}</DialogContentText>
+          {unkept.length > 0 && (
+            <Alert severity="error" sx={{ mt: 1.5 }}>
+              {t("Chưa lưu được bản nháp.")}
+              {unkept.map((problem) => (
+                <div key={problem}>{problem}</div>
+              ))}
+            </Alert>
+          )}
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setPending(null)}>{t("Hủy")}</Button>
+          <Button disabled={keeping} onClick={dismiss}>
+            {t("Hủy")}
+          </Button>
           <Button
             color="warning"
-            variant="contained"
+            disabled={keeping}
             onClick={() => {
-              if (pending) open(pending.content, pending.label, pending.draft);
-              setPending(null);
+              if (pending) open(pending.content, pending.label, pending.draft, pending.running);
+              dismiss();
             }}
           >
             {t("Thay thế")}
+          </Button>
+          <Button variant="contained" disabled={keeping} onClick={() => void keepThenOpen()}>
+            {t("Lưu bản nháp rồi mở")}
           </Button>
         </DialogActions>
       </Dialog>

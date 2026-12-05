@@ -32,6 +32,7 @@ Nâng cấp từ `2.1.2` giữ nguyên dữ liệu; một migration mới thêm 
 ### Phụ thuộc
 
 - `dompurify` của ứng dụng web và trang tài liệu lên `3.5.1`, sửa CVE-2026-144292 (mức cao).
+- Image nền của `assistant`, `authoring` và ví dụ cửa hàng đồ gia dụng lên `node:24.23.0-alpine` (Alpine 3.25), sửa CVE-2026-140044 của `busybox` cùng CVE-2026-107494 và CVE-2026-124709 của `openssl` (mức cao).
 
 ### Phân quyền
 

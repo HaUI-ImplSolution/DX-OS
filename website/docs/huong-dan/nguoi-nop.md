@@ -16,7 +16,8 @@ Bạn chỉ thấy hồ sơ của chính mình.
 3. Nếu có ô **Đơn vị xử lý**, chọn nơi sẽ xử lý hồ sơ.
 4. Lưu.
 
-Khi hộp việc của bạn trống, trang đó có sẵn nút **Tạo** cho từng loại hồ sơ bạn được tạo; bấm một nút để mở biểu mẫu tương ứng.
+Khi hộp việc của bạn trống, trang đó có sẵn nút **Tạo** cho từng loại hồ sơ có quy trình bạn được tạo; bấm một nút để mở biểu mẫu tương ứng.
+Khi đã gửi hồ sơ, hộp việc có tab **Tôi đã gửi** liệt kê các hồ sơ của bạn, mới thay đổi lên đầu.
 
 Ô chọn một bản ghi khác (ví dụ sản phẩm hay phòng) cho gõ một phần của tên để thu hẹp danh sách, kể cả bản ghi nằm ngoài những mục hiện sẵn; gõ đúng dấu tiếng Việt, và không có bản ghi khớp thì ô báo không có kết quả.
 

@@ -68,8 +68,9 @@ A suggestion can be wrong, so check the content of the record before you confirm
 
 ## Other ways to look {#các-cách-xem-khác}
 
-- **By status:** the list shows as a board, one column per status.
-- **Statistics:** the number of records by status and unit, the average handling time, and the share closed on time when the business has a deadline; Report by field groups records by a field or by month and counts them, or adds up or averages a numeric field.
+- **By status:** the list shows as a board, one column per status; the board has no filters or search box.
+- **Statistics:** open **Statistics** in the menu and pick a record type; clicking a number opens the matching list.
+  The page shows the number of records by status and unit, the average handling time, and the share closed on time when the business has a deadline; Report by field groups records by a field or by month and counts them, or adds up or averages a numeric field.
 - **Export CSV:** exports the list to a file a spreadsheet can read, with exactly the part you may see.
 - **Calendar:** for booking businesses, the bookings by day and by resource.
 

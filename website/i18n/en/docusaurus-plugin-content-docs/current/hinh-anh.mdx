@@ -5,7 +5,7 @@ title: Images and videos
 # Images and videos
 
 The screens below were captured from the running system with sample data; the names of people, records, equipment and rooms are all made up.
-The screenshots are in the English interface; a few (the sign-in page, the monitoring screen, the dark theme, the printout and the phone detail) exist only in the Vietnamese interface, and the videos show the Vietnamese interface.
+The screenshots are in the English interface; a few (the sign-in page, the monitoring screen and the printout) exist only in the Vietnamese interface, and the videos show the Vietnamese interface.
 The text that a model file defines (entity names, field labels, the content of print templates) stays as the file declares it, which is why some labels stay in Vietnamese.
 
 ## Videos
@@ -30,13 +30,13 @@ Every application shares one sign-in page; one sign-in gives access to whatever 
 
 ## For the deployer
 
-The control panel: the running models, the template library, write and apply, the event queue, users, outside applications and the data catalog.
+The control panel: the Model page lists the running models and the ways to start a new one; the menu on the left leads to drafts, the data catalog, integrations, users and projects.
 
 ![Control panel](@site/docs/images/en/console.png)
 
-The template library lets you pick a ready model and keep changing it.
+The Templates page lets you pick a ready model and keep changing it.
 
-![Template library](@site/docs/images/en/templates.png)
+![Templates](@site/docs/images/en/templates.png)
 
 Writing with the form: the tree on the left shows the whole model, clicking a status or an arrow on the workflow diagram goes to the place to edit it; only the parts you change are edited, and the comment lines in the file are kept.
 
@@ -47,9 +47,15 @@ Writing the model file, previewing the plan (the safety level, the entities and 
 ![Write, preview the plan and apply](@site/docs/images/en/plan.png)
 
 Opening a template while the draft has changes that are not applied makes a dialog ask before replacing it.
-Cancel keeps the draft and the current tab; Replace opens the template.
+Cancel keeps the file you are editing; Replace opens the template; Save as draft, then open keeps the file as a draft.
 
 ![Asking before the draft is replaced](@site/docs/images/en/console-replace-draft.png)
+
+The Drafts page lists the drafts waiting for review; the review screen shows the file against the running version, the plan and a summary of the changes.
+
+![Drafts](@site/docs/images/en/drafts.png)
+
+![Reviewing a draft](@site/docs/images/en/draft-review.png)
 
 The event queue: the messages sent to outside systems after each saved change.
 A failed message is retried gradually, with the latest error and a button to retry at once.
@@ -90,7 +96,11 @@ The handler's inbox; the dark theme is switched on with a button in the top bar.
 
 ![Inbox](@site/docs/images/en/inbox.png)
 
-![Inbox, dark theme (Vietnamese interface)](@site/docs/images/vi/inbox-dark.png)
+![Inbox, dark theme](@site/docs/images/en/inbox-dark.png)
+
+The submitter sees the records they sent right in the inbox.
+
+![Inbox, records sent](@site/docs/images/en/inbox-sent.png)
 
 The submitter creates a record with a form; the required fields, the lists of choices and the handling unit come from the model file.
 
@@ -142,6 +152,6 @@ The interface shrinks into cards on a narrow screen.
 
 ![Inbox on a phone](@site/docs/images/en/phone-inbox.png)
 
-![List on a phone (Vietnamese interface)](@site/docs/images/vi/phone-list.png)
+![List on a phone](@site/docs/images/en/phone-list.png)
 
-![Detail on a phone (Vietnamese interface)](@site/docs/images/vi/phone-detail.png)
+![Detail on a phone](@site/docs/images/en/phone-detail.png)

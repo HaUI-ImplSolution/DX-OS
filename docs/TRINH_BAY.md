@@ -214,7 +214,7 @@ Mọi mục "Hướng thiết kế gợi ý" và "Thứ tự hiện gợi ý" ch
 |---|---|
 | (i) Vòng đời dữ liệu | `dxos archive` ghi hồ sơ đã đóng ra Parquet, `dxos archive query` đọc bằng DuckDB |
 | (ii) IT và OT | `examples/itot-simulator`: chỉ số vượt ngưỡng, qua HTTP hoặc qua cầu nối MQTT, thành hồ sơ sự cố |
-| (iii) Phả hệ và chất lượng | Tab Danh mục dữ liệu ở `/console`, `dxos history verify` |
+| (iii) Phả hệ và chất lượng | Trang Danh mục dữ liệu ở `/console`, `dxos history verify` |
 | (iv) Zero-Trust, GitOps | Tệp EICAR bị chặn, `dxos gitops status`, `dxos reconcile` dựng lại container |
 
 - **Hướng thiết kế gợi ý:** Một bảng bốn hàng, nhìn thoáng là biết nguyên lý nào chạy bằng lệnh nào.

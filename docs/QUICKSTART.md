@@ -66,7 +66,7 @@ Không muốn viết từ đầu thì chọn một mẫu có sẵn rồi sửa.
 
 Áp dụng mô hình:
 
-- **Console:** tab **Soạn và áp dụng**, dán nội dung tệp, bấm **Xem kế hoạch**, rồi **Áp dụng**. Tệp sai cú pháp YAML thì trình soạn nêu lỗi bằng một dòng chữ và nút **Xem kế hoạch** chưa bấm được. Tab **Thư viện mẫu** có các mẫu dựng sẵn.
+- **Console:** trang **Mô hình**, bấm **Tự viết** để mở trình soạn, dán nội dung tệp, bấm **Xem kế hoạch**, rồi **Áp dụng**. Tệp sai cú pháp YAML thì trình soạn nêu lỗi bằng một dòng chữ và nút **Xem kế hoạch** chưa bấm được. Nút **Từ mẫu có sẵn** ở trang **Mô hình** mở các mẫu dựng sẵn.
 - **CLI:** chạy trong thư mục chứa `dxos.yaml` (hoặc ghi đường dẫn đầy đủ của tệp).
 
   ```bash
@@ -76,14 +76,14 @@ Không muốn viết từ đầu thì chọn một mẫu có sẵn rồi sửa.
   ```
 
 Chỉ cần áp dụng một lần, bằng Console hoặc CLI, không cần cả hai.
-Kết quả: tab **Mô hình đang chạy** có thẻ **Order approval**, phiên bản 1.
+Kết quả: trang **Mô hình** có thẻ **Order approval**, phiên bản 1.
 
 Sau này sửa tệp thì chạy lại `dxos plan` rồi `dxos apply`.
 Nếu kế hoạch báo thay đổi mức `MIGRATION` hoặc `LOSS` thì thêm `--accept MIGRATION` hoặc `--accept LOSS` vào `dxos apply`.
 
 ### Bước 3. Tạo người dùng và gán vai
 
-Ở tab **Người dùng** của Console, bấm **Tạo người dùng** cho mỗi người thật, điền tên đăng nhập và họ tên.
+Ở trang **Người dùng** của Console, bấm **Tạo người dùng** cho mỗi người thật, điền tên đăng nhập và họ tên.
 Tên đăng nhập không có dấu cách và dài từ 3 đến 255 ký tự; email, nếu điền, phải đúng khuôn; điều gì sai thì hộp thoại nói rõ trường nào và vì sao.
 Hệ thống sinh mật khẩu tạm và chỉ hiện một lần: chép gửi cho người đó, họ phải đổi mật khẩu ở lần đăng nhập đầu.
 Rồi tìm người đó trong danh sách, bấm vào tên và bấm vai cần gán ở mục **Order approval**: `REQUESTER` cho người nộp, `APPROVER` cho người duyệt.
@@ -164,7 +164,7 @@ dxos plan dxos.yaml    # xem sẽ đổi gì, chưa đổi gì cả
 dxos apply dxos.yaml
 ```
 
-Muốn dùng giao diện: mở `http://localhost:9080/console` (từ máy khác thì dùng địa chỉ của `PUBLIC_HOST`), đăng nhập `admin`, tab **Soạn và áp dụng**, dán nội dung tệp rồi **Áp dụng**.
+Muốn dùng giao diện: mở `http://localhost:9080/console` (từ máy khác thì dùng địa chỉ của `PUBLIC_HOST`), đăng nhập `admin`, vào **Mô hình**, bấm **Tự viết**, dán nội dung tệp rồi **Áp dụng**.
 
 ### Bước 3. Nối ứng dụng với DX-OS
 
@@ -189,7 +189,7 @@ Client đã đăng ký mà `.env` không còn secret của nó thì lệnh dừn
 Tệp `.env` này chứa secret, đừng đưa nó vào git.
 Trong WSL2, dự án nằm trên ổ Windows có đường dẫn dạng `/mnt/c/...`, còn thư mục home của WSL là một nơi khác; chạy `pwd` và `ls .env` để chắc đang ở đúng thư mục trước khi chạy lệnh.
 
-Cũng có thể đăng ký từng client bằng `dxos client add <tên> --model M --role R --env <TIỀN_TỐ>`, hoặc ở tab **Ứng dụng ngoài** của Console: bấm **Đăng ký ứng dụng**, nhập tên, chọn mô hình và vai, bấm **Đăng ký**.
+Cũng có thể đăng ký từng client bằng `dxos client add <tên> --model M --role R --env <TIỀN_TỐ>`, hoặc ở **Tích hợp** → **Ứng dụng ngoài** của Console: bấm **Đăng ký ứng dụng**, nhập tên, chọn mô hình và vai, bấm **Đăng ký**.
 Cách đó hiện `clientId` (dạng `dxos-app-<tên>`) và secret một lần duy nhất; chép cả hai vào `.env` bằng tay.
 
 ### Bước 4. Thêm hai dòng vào service của ứng dụng

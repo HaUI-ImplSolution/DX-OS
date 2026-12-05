@@ -18,7 +18,7 @@ Mỗi từ được giải thích trong một hoặc hai dòng, kèm tài liệu
 | `dx-model` | Module đọc và kiểm tra tệp mô hình, báo lỗi theo dòng và cột; không phụ thuộc Spring | [`ARCHITECTURE.md`](../ARCHITECTURE.md#2-module-backend) |
 | `dx-core` | Thư viện dùng chung của backend: bảo mật, audit, lưu trữ, quét tệp, client Keycloak | [`ARCHITECTURE.md`](../ARCHITECTURE.md#2-module-backend) |
 | `dx-monitor` | Dịch vụ giám sát chạy riêng, không phụ thuộc các module còn lại | [`docs/MONITORING.md`](MONITORING.md) |
-| Bảng điều khiển | Trang `/console` của người triển khai (ADMIN): thư viện mẫu, soạn mô hình, xem kế hoạch, áp dụng, người dùng, ứng dụng ngoài, danh mục dữ liệu, dự án | [`TESTING.md`](./TESTING.md) |
+| Bảng điều khiển | Trang `/console` của người triển khai (ADMIN): mô hình, mẫu có sẵn, soạn mô hình, bản nháp, xem kế hoạch, áp dụng, tích hợp, người dùng, ứng dụng ngoài, danh mục dữ liệu, dự án | [`TESTING.md`](./TESTING.md) |
 | Portal | Trang `/portal/` liệt kê các địa chỉ và trạng thái dịch vụ | [`README.md`](../README.md) |
 | Chế độ chỉ lõi | `dxos start --core` chỉ chạy Tầng 1, không có ứng dụng web, portal, giám sát và trợ lý | [`OPERATIONS.md`](OPERATIONS.md#chế-độ-chỉ-lõi) |
 | Điểm mở rộng | Chỗ để người dùng viết thêm dịch vụ, bên nhận webhook, giao diện riêng hay route riêng ở ngoài lõi | [`EXTENSIONS.md`](./EXTENSIONS.md) |

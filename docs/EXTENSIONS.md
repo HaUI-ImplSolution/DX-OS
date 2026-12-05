@@ -38,7 +38,7 @@ Một dịch vụ chỉ gọi API DX-OS không cần thêm route vào APISIX c�
 ### 1. Chọn hợp đồng và quyền
 
 Áp dụng mô hình trước, rồi chọn một vai có đúng quyền mà dịch vụ cần.
-Quản trị viên đăng ký ứng dụng ở tab **Ứng dụng ngoài** của `/console` hoặc bằng lệnh:
+Quản trị viên đăng ký ứng dụng ở **Tích hợp** → **Ứng dụng ngoài** của `/console` hoặc bằng lệnh:
 
 ```bash
 dxos client add equipment-sync --model equipment --role KEEPER
@@ -49,9 +49,9 @@ Lưu secret vào trình quản lý secret hoặc một tệp chỉ tiến trình
 
 Mỗi client giữ đúng một vai của một mô hình.
 API của mô hình khác, API quản trị và API người dùng trả `403`.
-Đổi sang vai khác của cùng mô hình bằng `dxos client role <tên> --role <vai>` hoặc nút **Đổi vai** ở tab **Ứng dụng ngoài**; client id và secret giữ nguyên, còn token đã cấp giữ vai cũ đến khi hết hạn.
+Đổi sang vai khác của cùng mô hình bằng `dxos client role <tên> --role <vai>` hoặc nút **Đổi vai** ở trang **Ứng dụng ngoài**; client id và secret giữ nguyên, còn token đã cấp giữ vai cũ đến khi hết hạn.
 Đổi sang mô hình khác thì xóa client rồi đăng ký lại; hồ sơ client đã tạo vẫn còn.
-Một bản cài dùng chung cho nhiều hệ thống tích hợp thì gom client và mô hình của từng hệ thống thành một dự án, bằng `--project` khi đăng ký hoặc ở tab **Dự án**; xem [phần Dự án của `OPERATIONS.md`](OPERATIONS.md#dự-án).
+Một bản cài dùng chung cho nhiều hệ thống tích hợp thì gom client và mô hình của từng hệ thống thành một dự án, bằng `--project` khi đăng ký hoặc ở trang **Dự án**; xem [phần Dự án của `OPERATIONS.md`](OPERATIONS.md#dự-án).
 
 ### 2. Lấy token và OpenAPI của mô hình
 
@@ -61,7 +61,7 @@ Các giá trị dịch vụ cần và nơi lấy chúng:
 |---|---|
 | Địa chỉ cổng vào (`DXOS_BASE_URL`) | `GATEWAY_PUBLIC_URL` trong `deploy/.env`, mặc định `http://localhost:9080` |
 | Địa chỉ lấy token | `<địa chỉ cổng vào>/realms/dxos/protocol/openid-connect/token` |
-| `clientId` | `dxos client add` in ra, hoặc tab **Ứng dụng ngoài**; có dạng `dxos-app-<tên>` |
+| `clientId` | `dxos client add` in ra, hoặc trang **Ứng dụng ngoài**; có dạng `dxos-app-<tên>` |
 | secret | Hiện một lần khi đăng ký hoặc khi `dxos client rotate <tên>` |
 | Tên mô hình và thực thể | Tệp mô hình, hoặc `GET /api/v1/meta/models` |
 
@@ -223,7 +223,7 @@ Trên Docker Desktop có thể dùng `host.docker.internal`; trên Linux, chạy
 Để kiểm:
 
 - Tạo hoặc sửa một hồ sơ và xác nhận bên nhận lưu đúng một lần.
-- Trả mã lỗi để thấy thông điệp ở tab Hàng đợi sự kiện, sau đó khôi phục bên nhận và bấm **Thử lại**.
+- Trả mã lỗi để thấy thông điệp ở trang Hàng đợi sự kiện, sau đó khôi phục bên nhận và bấm **Thử lại**.
 - Gửi lại cùng payload để chứng minh `eventId` được khử trùng.
 - Sửa một byte của body và xác nhận chữ ký bị từ chối.
 

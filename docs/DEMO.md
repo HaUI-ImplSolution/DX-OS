@@ -97,8 +97,8 @@ Con đường năm bậc: mọi lĩnh vực, ai cũng viết được, dùng l�
 Cho thấy: ứng dụng bán hàng có sẵn nhận quy trình đổi trả bằng một tài khoản máy và hai dòng Compose.
 
 1. Cửa sổ ứng dụng (`nhanvien`, `http://localhost:3000`): trang chi tiết đơn chưa có biểu mẫu Đổi trả.
-2. Console, tab **Mô hình đang chạy**: chỉ vào thẻ `retail`, áp dụng sẵn từ tệp hai dòng `extends: retail_return`, `name: retail`.
-3. Terminal: `dxos connect retail --role CUSTOMER`; Console, tab **Ứng dụng ngoài** thấy tài khoản mới.
+2. Console, trang **Mô hình**: chỉ vào thẻ `retail`, áp dụng sẵn từ tệp hai dòng `extends: retail_return`, `name: retail`.
+3. Terminal: `dxos connect retail --role CUSTOMER`; Console, **Tích hợp** → **Ứng dụng ngoài** thấy tài khoản mới.
 4. Thêm vào service `app` trong `docker-compose.yml`:
    ```yaml
        env_file: .env
@@ -127,7 +127,7 @@ Bỏ phép thử cuối nếu thiếu thời gian.
 **Quay lại cửa sổ ứng dụng:** tải lại trang, phiếu thành "Đã duyệt" mà không ai bấm gì ở ứng dụng.
 
 Về số tiền: mẫu "Đổi trả hàng" ghi quyết định đổi hoặc trả hàng, chưa có trường số tiền hoàn; thêm trường đó là một thay đổi mức `SAFE`.
-Sự cố: nếu trạng thái ở ứng dụng không cập nhật, kiểm `DXOS_BASE_URL` và `extra_hosts`; khi bật webhook thì mở tab Hàng đợi sự kiện ở `/console` để xem thông điệp bị dừng, kiểm địa chỉ trong `deploy/webhooks/targets.yml`, rồi bấm Thử lại.
+Sự cố: nếu trạng thái ở ứng dụng không cập nhật, kiểm `DXOS_BASE_URL` và `extra_hosts`; khi bật webhook thì mở **Tích hợp** → **Hàng đợi sự kiện** ở `/console` để xem thông điệp bị dừng, kiểm địa chỉ trong `deploy/webhooks/targets.yml`, rồi bấm Thử lại.
 Nếu sản phẩm báo chưa có ở DX-OS, nhờ `manager` thêm vào mục Sản phẩm.
 
 Phép thử lách làm trên DX-OS; hai phép thử sau chạy ở terminal trong thư mục `appliance-store`, lệnh đầy đủ ở README ví dụ, mục "Vì sao không tự viết vòng duyệt".
@@ -140,7 +140,7 @@ Nếu được hỏi về việc gọi thẳng API: máy chủ cũng từ chối
 Kết quả: lần đầu `"intact": true`; sau khi sửa `"intact": false`, `firstBreak` nêu dòng và "its content was changed"; sau khi trả giá trị gốc thì `true`.
 Giới hạn: người sửa được cả cơ sở dữ liệu lẫn kho tệp vẫn có thể tính lại cả chuỗi; cách chặn bằng bên nhận giữ hash nằm ở [`examples/history-witness`](../examples/history-witness/README.md).
 
-**Phép thử đổi:** ở Console, tab "Soạn và áp dụng" (hoặc `dxos plan`, `dxos apply`) với mô hình `warranty`:
+**Phép thử đổi:** ở Console, trang soạn "Soạn và áp dụng" (hoặc `dxos plan`, `dxos apply`) với mô hình `warranty`:
 - Thêm một trường (ví dụ `branch: {type: text, label: Chi nhánh}`): kế hoạch báo `SAFE`, áp dụng, không build lại.
 - Bỏ trường đó: kế hoạch báo `LOSS`; `dxos apply` từ chối, chỉ làm khi gõ rõ `--accept LOSS`.
 - Đổi hạn xử lý (`deadline: 2m` thành `8h`) khi còn phiếu bảo hành chưa đóng: bị từ chối với "Cannot change CHANGE_DEADLINE for ticket while 1 records are still open".
@@ -185,7 +185,7 @@ Bảng dưới đây chứng minh từng nguyên lý bằng vài lệnh trên b�
 |---|---|---|---|
 | (i) Tách theo vòng đời dữ liệu | `dxos archive onestop --store`, rồi `dxos archive list` và `dxos archive check --store onestop/<lần chạy>`; đọc một tệp bằng `dxos archive query onestop/<lần chạy> --file <tệp> "SELECT ... FROM archive"` | Hồ sơ đã đóng và lịch sử nằm ở kho đối tượng dạng Parquet kèm manifest có hash; kiểm lại báo khớp; truy vấn chỉ đọc, không cần quyền cơ sở dữ liệu | Phạm vi là kho hồ sơ, tệp Parquet không kèm lớp bảng |
 | (ii) Hội tụ dữ liệu hành chính và vận hành | Áp dụng mẫu "Sự cố thiết bị" ở `/console`, rồi `python3 examples/itot-simulator/simulator.py setup` và `run --devices 3 --interval 5`; `replay` gửi lại lần đo cuối; qua MQTT thì bật `docker-compose.mqtt.yml` ([`INTEGRATIONS.md`](./INTEGRATIONS.md#cầu-nối-mqtt-tùy-chọn)) rồi `run --transport mqtt` | Chỉ số vượt ngưỡng tạo hồ sơ sự cố ở hộp việc của vai kỹ thuật viên, đi cùng quy trình và quyền như hồ sơ hành chính; gửi lại cùng lần đo in `duplicate`, hoặc không tạo hồ sơ mới khi đi qua MQTT | Cầu nối MQTT là tùy chọn, mặc định bộ mô phỏng gọi HTTP; lõi không giữ trạng thái thiết bị |
-| (iii) Quản trị dữ liệu, phả hệ, chất lượng | `/console`, tab Danh mục dữ liệu; mục Chất lượng dữ liệu; `dxos history verify` | Mỗi mô hình có nơi lưu, người được xem, quan hệ giữa các loại hồ sơ, đường đi của từng trường, độ đầy đủ và độ mới; lịch sử hồ sơ báo nguyên vẹn | Không |
+| (iii) Quản trị dữ liệu, phả hệ, chất lượng | `/console`, trang Danh mục dữ liệu; mục Chất lượng dữ liệu; `dxos history verify` | Mỗi mô hình có nơi lưu, người được xem, quan hệ giữa các loại hồ sơ, đường đi của từng trường, độ đầy đủ và độ mới; lịch sử hồ sơ báo nguyên vẹn | Không |
 | (iv) Zero-Trust, GitOps, kiểm dịch mã độc, tự phục hồi | Đính tệp EICAR đổi tên `.pdf` vào một hồ sơ; `dxos doctor`; `dxos gitops status models`; xóa một container bằng `docker rm -f <tên>` (tên ở `dxos status`) rồi `dxos reconcile` và `dxos status` | Tệp EICAR bị từ chối khi quét đang bật; `doctor` có dòng quét mã độc; `gitops` báo mô hình đang khớp kho git; container bị xóa được dựng lại theo khai báo | Một máy chạy Compose; tự phục hồi chạy trên Compose |
 
 Sự cố: tệp EICAR chỉ bị chặn khi quét mã độc đang bật (`dxos av`); lần chạy `dxos archive` đầu cần tải extension DuckDB từ mạng.
@@ -195,7 +195,7 @@ Các lệnh `archive` dùng mô hình `onestop`; trên máy trình diễn chỉ 
 
 | Sự cố | Cách xử lý |
 |---|---|
-| Không đăng nhập được một tài khoản | Tài khoản `manager`, `technician` tạo ở Console: đặt lại mật khẩu ở tab Người dùng; bản công khai: `dxos demo` đặt lại mật khẩu bốn tài khoản `judge_*` |
+| Không đăng nhập được một tài khoản | Tài khoản `manager`, `technician` tạo ở Console: đặt lại mật khẩu ở trang Người dùng; bản công khai: `dxos demo` đặt lại mật khẩu bốn tài khoản `judge_*` |
 | Ứng dụng bán hàng không nối được DX-OS | Kiểm `.env` có đủ năm biến, `docker compose up -d` lại; `DXOS_BASE_URL` phải là `http://host.docker.internal:9080` |
 | Một thành phần ngừng | `dxos status`, `dxos reconcile`; hệ thống tự chạy lại container bị xóa |
 | Mất mạng | Mọi bước chạy ở `localhost`; chỉ `dxos archive` lần đầu cần Internet |

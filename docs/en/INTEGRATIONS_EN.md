@@ -28,7 +28,7 @@ Only the rows created after the model has a target are sent.
 A model that names a target that is not in the file is refused when you preview the plan and apply returns 409.
 The `targets.yml` file is reloaded when it changes, with no need to recreate the backend; a target with a wrong name or address is skipped and written to the log.
 A model that no longer has any target (no `webhook` and an empty `DXOS_WEBHOOK_URL`) has its pending messages dropped, and they are not sent when a target comes back; what was missed is pulled with the event-pull API below.
-A target that is removed from the file after the model has already run still lets the messages of that model enter the queue, shows a configuration error on the Event queue tab, and delivers them when the target is back and you click Retry.
+A target that is removed from the file after the model has already run still lets the messages of that model enter the queue, shows a configuration error under **Integrations** → **Event queue**, and delivers them when the target is back and you click Retry.
 Each row (create, edit, delete, a workflow action, assignment, adding or removing a file, overdue) is written to the outbox in the transaction of the change, so a change that is cancelled sends nothing.
 The backend sends a JSON `POST` with these fields:
 
@@ -50,7 +50,7 @@ A receiver that returns 2xx within 5 seconds is done; any other result makes the
 A message that fails more than `DXOS_OUTBOX_MAX_ATTEMPTS` times (20 by default) stops and is no longer sent by itself; the Retry button gives it one more try.
 The rows of one record are delivered in order: a later row waits while an older row of the same record has not been delivered, even when the older row has stopped and is waiting for Retry.
 Rows of different records do not wait for each other, and a row may arrive twice, so the receiver de-duplicates by `eventId`.
-Messages not yet sent, stopped ones, the latest error and the retry button are on the Event queue tab; a sent message is deleted after 30 days.
+Messages not yet sent, stopped ones, the latest error and the retry button are under **Integrations** → **Event queue**; a sent message is deleted after 30 days.
 If you change `DXOS_WEBHOOK_URL`, `DXOS_WEBHOOK_SECRET` or `DXOS_WEBHOOK_FORMAT`, recreate the backend with `docker compose up -d backend`.
 
 A receiver that missed messages (it was down, or a message stopped) gets them back with `GET /api/v1/events?after=<the eventId you kept>&size=<at most 500>&model=<optional>` with an ADMIN token.

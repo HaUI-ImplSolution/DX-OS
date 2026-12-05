@@ -38,7 +38,7 @@ This is the right extension path when you need computation, synchronization or c
 ### 1. Choose the contract and the permission
 
 Apply the model first, then choose a role that has exactly the permission the service needs.
-An administrator registers the application on the **Outside applications** tab of `/console` or with the command:
+An administrator registers the application under **Integrations** → **Outside applications** of `/console` or with the command:
 
 ```bash
 dxos client add equipment-sync --model equipment --role KEEPER
@@ -49,9 +49,9 @@ Store the secret in a secret manager or in a file that only the service process 
 
 Each client holds exactly one role of one model.
 The API of another model, the administration API and the user API return `403`.
-Switch to another role of the same model with `dxos client role <name> --role <role>` or the **Change role** button on the **Outside applications** tab; the client id and the secret stay the same, and the tokens already issued keep the old role until they expire.
+Switch to another role of the same model with `dxos client role <name> --role <role>` or the **Change role** button on the **Outside applications** page; the client id and the secret stay the same, and the tokens already issued keep the old role until they expire.
 To switch to another model, delete the client and register it again; the records the client already created remain.
-An install shared by several integrated systems groups the clients and models of each system into a project, with `--project` when registering or on the **Project** tab; see [the Projects section of `OPERATIONS.md`](../OPERATIONS.md#dự-án) (Vietnamese).
+An install shared by several integrated systems groups the clients and models of each system into a project, with `--project` when registering or on the **Project** page; see [the Projects section of `OPERATIONS.md`](../OPERATIONS.md#dự-án) (Vietnamese).
 
 ### 2. Get the token and the OpenAPI of the model
 
@@ -61,7 +61,7 @@ The values the service needs and where to get them:
 |---|---|
 | The address of the entry point (`DXOS_BASE_URL`) | `GATEWAY_PUBLIC_URL` in `deploy/.env`, `http://localhost:9080` by default |
 | The address to get a token | `<entry point address>/realms/dxos/protocol/openid-connect/token` |
-| `clientId` | Printed by `dxos client add`, or the **Outside applications** tab; it has the form `dxos-app-<name>` |
+| `clientId` | Printed by `dxos client add`, or the **Outside applications** page; it has the form `dxos-app-<name>` |
 | secret | Shown once at registration or at `dxos client rotate <name>` |
 | The model and entity names | The model file, or `GET /api/v1/meta/models` |
 
@@ -223,7 +223,7 @@ On Docker Desktop you can use `host.docker.internal`; on Linux, run the receiver
 To test:
 
 - Create or edit a record and confirm that the receiver stores it exactly once.
-- Return an error code to see the message on the Event queue tab, then restore the receiver and click **Retry**.
+- Return an error code to see the message on the Event queue page, then restore the receiver and click **Retry**.
 - Send the same payload again to show that `eventId` is de-duplicated.
 - Change one byte of the body and confirm that the signature is refused.
 

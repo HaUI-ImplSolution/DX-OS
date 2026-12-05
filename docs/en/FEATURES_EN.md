@@ -33,6 +33,7 @@ Each feature is matched with its test in the [evidence matrix](https://haui-impl
   An independent reading points out what looks off compared with the request; the warnings are advice only.
 - **AI is optional.**
   Without a configured AI service the platform works in full; with one, the screen says where the text is sent.
+  The administrator sees on the control panel whether the service is on and which model is used, and can test the connection.
 
 ## Permissions and traces
 

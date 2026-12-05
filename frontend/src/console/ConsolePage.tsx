@@ -17,6 +17,7 @@ import {
 } from "./api";
 import { getChatStatus, type ChatStatus } from "./chatApi";
 import AgentsTab from "./AgentsTab";
+import AiServiceTab from "./AiServiceTab";
 import ChatTab from "./ChatTab";
 import DraftReview from "./DraftReview";
 import DraftsTab from "./DraftsTab";
@@ -109,6 +110,7 @@ const INTEGRATIONS = [
   { section: "integrations", label: t("Hàng đợi sự kiện") },
   { section: "integrations/apps", label: t("Ứng dụng ngoài") },
   { section: "integrations/agents", label: t("Agent (MCP)") },
+  { section: "integrations/ai", label: t("Dịch vụ AI") },
 ];
 
 const SECTIONS = ["models", "models/templates", "models/chat", "models/editor", "drafts", "data", "users", "projects", ...INTEGRATIONS.map((item) => item.section)];
@@ -252,7 +254,7 @@ function FullConsole() {
       {section === "data" && <PageHeader title={t("Danh mục dữ liệu")} />}
       {section.startsWith("integrations") && (
         <>
-          <PageHeader title={t("Tích hợp")} subtitle={t("Sự kiện gửi ra, ứng dụng ngoài và Agent nối vào hệ thống.")} />
+          <PageHeader title={t("Tích hợp")} subtitle={t("Sự kiện gửi ra, ứng dụng ngoài, Agent nối vào hệ thống và dịch vụ AI soạn mô hình.")} />
           <Tabs value={section} onChange={(_, next: string) => navigate(`/console/${next}`)} sx={{ mb: 2.5, borderBottom: 1, borderColor: "divider" }}>
             {INTEGRATIONS.map((item) => (
               <Tab key={item.section} value={item.section} label={item.label} />
@@ -272,6 +274,8 @@ function FullConsole() {
       {schema && section === "models" && (
         <QuickStart
           chat={chat?.enabled ?? false}
+          chatOff={chat !== null && !chat.enabled}
+          onAiService={() => navigate("/console/integrations/ai")}
           talking={talking}
           writing={unapplied ? source : null}
           onTemplate={() => navigate(TEMPLATES)}
@@ -301,7 +305,11 @@ function FullConsole() {
           <ChatTab onReview={review} onSaved={() => setRefresh((value) => value + 1)} onHolds={holdChat} />
         </Box>
       )}
-      {section === "models/chat" && chat && !chat.enabled && <Alert severity="info">{t("Chưa cấu hình dịch vụ AI nên chưa soạn bằng lời được.")}</Alert>}
+      {section === "models/chat" && chat && !chat.enabled && (
+        <Alert severity="info" action={<Button color="inherit" size="small" onClick={() => navigate("/console/integrations/ai")}>{t("Xem cách bật")}</Button>}>
+          {t("Chưa cấu hình dịch vụ AI nên chưa soạn bằng lời được.")}
+        </Alert>
+      )}
       {schema && section === "models/editor" && (
         <EditorTab
           text={text}
@@ -328,6 +336,7 @@ function FullConsole() {
       {schema && section === "integrations" && <OutboxTab />}
       {schema && section === "integrations/apps" && <AppsTab />}
       {schema && section === "integrations/agents" && <AgentsTab />}
+      {schema && section === "integrations/ai" && <AiServiceTab />}
       {schema && section === "users" && <UsersTab />}
       {schema && section === "data" && <DataCatalogTab />}
       {schema && section === "projects" && <ProjectsTab />}

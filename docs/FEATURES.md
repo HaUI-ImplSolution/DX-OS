@@ -33,6 +33,7 @@ Mỗi tính năng đối chiếu với bài kiểm của nó ở [ma trận bằ
   Một lượt đọc độc lập nêu chỗ đáng ngờ so với điều đã yêu cầu; cảnh báo chỉ để tham khảo.
 - **AI là tùy chọn.**
   Không cấu hình dịch vụ AI thì nền tảng vẫn chạy đủ; khi cấu hình, màn hình ghi rõ nội dung được gửi tới đâu.
+  Quản trị viên xem được dịch vụ đã bật chưa, đang dùng mô hình nào và thử được kết nối ngay trên bảng điều khiển.
 
 ## Quyền và dấu vết
 

@@ -8,7 +8,7 @@ import type { Core, CoreClient } from '../core/client.js';
 import { ApiError } from '../errors.js';
 import { reviewDraft, type Language, type Reviewed } from '../review/draft.js';
 import type { Tool } from '../tools/authoring.js';
-import { llmClient, type LlmConfig } from './llm.js';
+import { llmClient, type LlmConfig, type LlmProblem, type ToolSpec } from './llm.js';
 import { turnLimit } from './limit.js';
 import { author, type DraftRef, type History } from './loop.js';
 
@@ -20,17 +20,20 @@ const PING_MS = 15000;
 const HISTORY_LENGTH = 100000;
 const MESSAGES = 60;
 const MESSAGE_LENGTH = 20000;
+// A test of the connection offers a tool, so a service that cannot call tools fails it too.
+const TEST_TOOL: ToolSpec = { type: 'function', function: { name: 'ping', description: 'Checks the connection',
+  parameters: { type: 'object', properties: {} } } };
 
 type Body = { messages: History[]; draft?: number };
 
 type Services = {
-  chat: ChatConfig | undefined; verify: ReturnType<typeof identityVerifier>; core: CoreClient; tools: Tool[];
+  chat: ChatConfig | undefined; chatProblem?: LlmProblem | undefined; verify: ReturnType<typeof identityVerifier>; core: CoreClient; tools: Tool[];
   guideFile: string;
 };
 
 // What the console asks of the language model: turns of the chat, and the review of a draft. The answer is lines of
 // JSON: step for every tool of the chat, ping while the model works, then done or error. The service keeps nothing.
-export function chatRoutes(app: FastifyInstance, { chat, verify, core, tools, guideFile }: Services) {
+export function chatRoutes(app: FastifyInstance, { chat, chatProblem, verify, core, tools, guideFile }: Services) {
   const callers = new WeakMap<FastifyRequest, Caller>();
   // Only the web app: an agent brings its own language model and does not use the one of the installation.
   const signedIn = async (request: FastifyRequest) => {
@@ -41,11 +44,16 @@ export function chatRoutes(app: FastifyInstance, { chat, verify, core, tools, gu
 
   app.get('/authoring-api/v1/chat', { preValidation: signedIn, schema: {
     summary: 'Whether a language model is configured, and which service receives the conversation',
+    description: 'keySet tells whether a key is sent, never the key; hourlyLimit is the turns of a person in an hour; '
+      + 'problem is incomplete or address when the settings cannot be used.',
   } }, async () => ({ success: true, message: 'OK', data: chat
-    ? { enabled: true, service: chat.baseUrl.host, model: chat.model }
-    : { enabled: false, service: null, model: null } }));
+    ? { enabled: true, service: chat.baseUrl.host, model: chat.model, keySet: Boolean(chat.apiKey),
+      hourlyLimit: chat.perHour, problem: null }
+    : { enabled: false, service: null, model: null, keySet: false, hourlyLimit: null, problem: chatProblem ?? null } }));
 
   const llm = chat && llmClient(chat);
+  // A test answers at once instead of waiting for a service without capacity.
+  const probe = chat && llmClient({ ...chat, waitsMs: [] });
   const limit = turnLimit(chat?.perHour ?? 1);
   const running = new Set<AbortController>();
   app.addHook('preClose', async () => { for (const turn of running) turn.abort('closed'); });
@@ -120,6 +128,18 @@ export function chatRoutes(app: FastifyInstance, { chat, verify, core, tools, gu
         history: messages, draft, signal, onStep: tool => send({ type: 'step', tool }), onDraft: item => { saved = item; },
       });
     }, () => ({ draft: saved }));
+  });
+
+  app.post('/authoring-api/v1/chat/test', { preValidation: signedIn, schema: {
+    summary: 'A short call that shows whether the language model service answers',
+    description: 'Counts as a turn of the person. Nothing of the installation is sent. The answer is application/x-ndjson '
+      + 'with one event a line: ping, then done or error.',
+  } }, async (request, reply) => {
+    if (!probe) throw new ApiError(503, 'ERR_CHAT_OFF', 'No language model is configured');
+    return streamed(request, reply, async () => async signal => {
+      await probe([{ role: 'user', content: 'Reply with OK.' }], [TEST_TOOL], signal);
+      return {};
+    });
   });
 
   app.post('/authoring-api/v1/drafts/:id/review', { preValidation: signedIn, schema: {

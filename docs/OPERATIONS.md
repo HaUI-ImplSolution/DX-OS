@@ -331,6 +331,9 @@ Ranh giới này không giữ được nếu người dùng đưa cho Agent mậ
 Quản trị viên không có Agent riêng mô tả nhu cầu bằng lời bằng nút **Sinh mô hình từ mô tả** ở trang **Mô hình** của bảng điều khiển.
 AI hỏi lại chỗ thiếu, kiểm tệp, tự sửa theo lỗi rồi lưu bản nháp; người xem lại và áp dụng như mọi bản nháp.
 Nút chỉ hiện khi đã cấu hình một dịch vụ AI; nền tảng không kèm và không bắt buộc dịch vụ hay mô hình nào.
+Trang **Tích hợp** → **Dịch vụ AI** cho biết dịch vụ đã bật chưa, dịch vụ và mô hình nào nhận nội dung, khóa đã đặt hay chưa, và các biến cần đặt.
+Nút **Thử kết nối** trên trang đó gọi một lượt ngắn kèm một công cụ, tính vào số lượt mỗi giờ, và báo riêng khi không gọi được dịch vụ, khóa bị từ chối, không có địa chỉ hoặc mô hình, hay dịch vụ từ chối yêu cầu.
+Trang chỉ đọc: địa chỉ, mô hình và khóa đặt trong `deploy/.env`, và khóa không gửi về trình duyệt.
 Cùng dịch vụ đó rà bản nháp từ cả hai nguồn khi người xem bấm **Nhờ AI rà** trên màn xem lại: một lượt đọc riêng nêu chỗ đáng ngờ, không chặn áp dụng và không sửa nháp.
 Cảnh báo có thể sai hoặc thiếu, nên không thay cho việc xem lại; chưa cấu hình thì màn xem lại ghi là không có rà soát của AI.
 Dịch vụ đó cần phục vụ `chat/completions` kiểu OpenAI-compatible có gọi công cụ (tool calling); đây là giao diện phổ biến trên thực tế, không phải chuẩn của tổ chức tiêu chuẩn.

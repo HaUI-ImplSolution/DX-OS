@@ -10,6 +10,7 @@ import { t } from "../shell/t";
 // The ways to start a model, above the list of models, with the unfinished work first.
 export default function QuickStart({
   chat,
+  chatOff,
   talking,
   writing,
   onTemplate,
@@ -17,8 +18,11 @@ export default function QuickStart({
   onAgent,
   onBlank,
   onResume,
+  onAiService,
 }: {
   chat: boolean;
+  // Known to have no language model, so the way by conversation is named with how to turn it on.
+  chatOff: boolean;
   talking: boolean;
   // What the editor holds that is not applied, if anything.
   writing: string | null;
@@ -27,6 +31,7 @@ export default function QuickStart({
   onAgent: () => void;
   onBlank: () => void;
   onResume: () => void;
+  onAiService: () => void;
 }) {
   const ways = [
     { label: t("Từ mẫu có sẵn"), hint: t("Chọn một mẫu gần với nghiệp vụ rồi sửa."), icon: <AutoAwesomeMosaicOutlinedIcon />, onClick: onTemplate },
@@ -64,6 +69,11 @@ export default function QuickStart({
             </Button>
           </Tooltip>
         ))}
+        {chatOff && (
+          <Button size="small" onClick={onAiService}>
+            {t("Bật sinh mô hình từ mô tả")}
+          </Button>
+        )}
       </Card>
     </>
   );

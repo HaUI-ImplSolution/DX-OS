@@ -57,7 +57,14 @@ def run(command, **kw):
 
 
 def dxos(work, *args):
-    return run([DXOS, *args], cwd=work)
+    # The gateway limits sign-ins per minute and the scripts before this one use part of it. A command refused for
+    # that has done nothing yet, so it is run again in the next minute.
+    for _ in range(5):
+        code, out, err = run([DXOS, *args], cwd=work)
+        if "Too many login attempts" not in out + err:
+            break
+        time.sleep(30)
+    return code, out, err
 
 
 def plan(work, file):

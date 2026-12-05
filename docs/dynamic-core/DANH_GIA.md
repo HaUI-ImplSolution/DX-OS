@@ -18,7 +18,7 @@ Nguồn: [đề thi](https://vfossa.vn/tin-tuc/de-thi-phan-mem-nguon-mo-olp-2026
 | Dữ liệu có cấu trúc | PostgreSQL; lược đồ, ràng buộc và API có quyền theo dòng sinh từ mô hình | Đạt |
 | Dữ liệu phi cấu trúc | SeaweedFS, tệp đính kèm theo quyền của hồ sơ, ClamAV; quét mã độc bật mặc định, tệp EICAR bị chặn trong CI | Đạt |
 | Động cơ luồng công việc | Flowable nhúng, BPMN sinh từ mô hình, ba họ mẫu | Đạt |
-| Ít nhất một ứng dụng Tầng 2 trong H-P-D-I | Ứng dụng web dựng từ metadata và bảng điều khiển, chạm H, P và D; chữ I có một thành phần là trợ lý đề xuất giá trị trường bằng bộ phân loại tiếng Việt do đội tự huấn luyện (mã, trọng số và dữ liệu mở), chạy trên CPU, kèm cụm chữ của hồ sơ làm căn cứ và rà hồ sơ ở Hộp việc, người dùng xác nhận trước khi lưu; thiếu tìm kiếm toàn văn và theo ngữ nghĩa, quản trị tác tử AI, OCR và hỏi đáp trên tri thức nội bộ (đề không nêu số thành phần phải làm); `README.md` có mục đối chiếu với đề | Đạt một phần |
+| Ít nhất một ứng dụng Tầng 2 trong H-P-D-I | Ứng dụng web dựng từ metadata và bảng điều khiển, chạm H, P và D; chữ I có một thành phần là trợ lý đề xuất giá trị trường bằng bộ phân loại tiếng Việt do đội tự huấn luyện (mã, trọng số và dữ liệu mở), chạy trên CPU, kèm cụm chữ của hồ sơ làm căn cứ và rà hồ sơ ở Hộp việc, người dùng xác nhận trước khi lưu; AI soạn tệp mô hình thành bản nháp là phần tùy chọn, người xem lại rồi áp dụng; thiếu tìm kiếm toàn văn và theo ngữ nghĩa, quản trị tác tử AI, OCR và hỏi đáp trên tri thức nội bộ (đề không nêu số thành phần phải làm); `README.md` có mục đối chiếu với đề | Đạt một phần |
 | Giấy phép OSI, mã công khai, có bản phát hành trước khi nộp | Apache-2.0; mười hai bản `v1.0.0` đến `v2.1.2` | Đạt |
 
 Các giao diện đi kèm được tính như sau.

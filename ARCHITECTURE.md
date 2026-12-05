@@ -34,6 +34,8 @@ Keycloak giữ tài khoản, mật khẩu và vai; realm `dxos` được nhập 
 | `dxos-cli` | Lệnh `dxos plan`, `dxos apply` và `dxos gitops`; tài khoản dịch vụ giữ vai `ADMIN` |
 | `dxos-backend-admin` | Tài khoản dịch vụ của backend gọi Admin API: tạo client, vai, nhóm và quản trị người dùng |
 | `dxos-assistant` | Trợ lý nghiệp vụ liên kết với tài khoản của từng người bằng PKCE; trợ lý gọi Core bằng phiên của chính người đó, không có tài khoản dịch vụ riêng |
+| `dxos-authoring` | Dịch vụ soạn mô hình đổi token của quản trị viên để gọi các API soạn của lõi |
+| `dxos-agent` | Agent của quản trị viên đăng nhập bằng PKCE; token chỉ gọi được dịch vụ soạn |
 | `dxos-m-<mô hình>` | Chỉ để chứa vai của mô hình, không cho ai đăng nhập |
 | `dxos-app-<tên>` | Một ứng dụng ngoài gọi API bằng token máy; tài khoản dịch vụ giữ đúng một vai của một mô hình |
 
@@ -210,7 +212,7 @@ Flowable đặt `search_path` của kết nối nó dùng về `engine` và khô
 
 ## 12. Triển khai
 
-- Compose chạy lõi (`postgres`, `keycloak`, `seaweedfs`, `backend`, `apisix`) và Tầng 2 (`frontend`, `portal`, `monitor`, `assistant-control`); `clamav` chạy với profile `av`, có sẵn trong cấu hình mặc định.
+- Compose chạy lõi (`postgres`, `keycloak`, `seaweedfs`, `backend`, `apisix`), dịch vụ soạn mô hình `authoring` và Tầng 2 (`frontend`, `portal`, `monitor`, `assistant-control`); `clamav` chạy với profile `av`, có sẵn trong cấu hình mặc định.
 - `dxos start --core` chỉ chạy lõi: không có Tầng 2, kể cả trợ lý, và gateway không có route của nó.
   Keycloak Admin Console mặc định không mở ra gateway.
 - Gateway kiểm token cho mọi route API; các route không kiểm token nằm trong danh sách công khai kiểm bởi `e2e/api/check_routes.py`.
@@ -220,7 +222,30 @@ Flowable đặt `search_path` của kết nối nó dùng về `engine` và khô
   Nó có SQLite riêng và không truy cập cơ sở dữ liệu nghiệp vụ.
   Nó chạy trên network nội bộ không có đường ra Internet.
   Core kiểm quyền cùng `modelVersion` và `version` trong giao dịch ghi.
+- Dịch vụ [`authoring/`](./authoring/README.md) soạn tệp mô hình bằng AI, qua MCP cho Agent của người dùng hoặc qua ô hội thoại của Console: đổi token của quản trị viên rồi gọi các API soạn của lõi, không giữ dữ liệu và không áp dụng được.
+- Dịch vụ AI của ô hội thoại và của lượt rà bản nháp do người triển khai cấu hình; chỉ dịch vụ soạn gọi ra đó, lõi không gọi mô hình nào mà chỉ lưu cảnh báo kèm hash của nội dung đã rà.
+- Agent của quản trị viên nối vào dịch vụ này qua MCP ở `/mcp` và đăng nhập tại Keycloak; token của Agent chỉ gọi được dịch vụ soạn.
+  Phiên của Agent do Keycloak giữ; quản trị viên xem và thu hồi qua API của lõi, và dịch vụ soạn từ chối phiên đã thu hồi ngay ở yêu cầu kế tiếp.
+  Nó ở network riêng, tới được lõi, Keycloak và cổng vào, và có đường ra ngoài stack.
 - Chi tiết vận hành ở [`docs/OPERATIONS.md`](./docs/OPERATIONS.md), log và audit ở [`docs/MONITORING.md`](./docs/MONITORING.md), webhook và lịch sử chống sửa ở [`docs/INTEGRATIONS.md`](./docs/INTEGRATIONS.md).
+
+Đường đi của một bản nháp mô hình soạn bằng AI:
+
+```mermaid
+sequenceDiagram
+  participant U as Quản trị viên
+  participant A as Agent của quản trị viên
+  participant S as authoring
+  participant K as Keycloak
+  participant D as dx-engine
+  participant L as Dịch vụ AI (tùy chọn)
+  A->>S: gọi công cụ qua MCP (/mcp)
+  U->>S: trò chuyện trên Console
+  S->>L: lời người soạn, tệp mô hình
+  S->>K: đổi token của người gọi
+  S->>D: đọc, kiểm tệp, lưu bản nháp
+  U->>D: xem lại bản nháp rồi áp dụng
+```
 
 ## 13. Đối chiếu với yêu cầu của đề
 
@@ -312,3 +337,13 @@ Lý do chọn từng công cụ ở [trang thành phần](https://haui-implsolut
   Một nghiệp vụ mới cần nhãn, dữ liệu và kiểm định riêng.
   Các đề xuất yếu bị từ chối theo ngưỡng và quyết định lưu thuộc người có thẩm quyền.
   [Thiết kế và kết quả đo](./docs/AI.md)
+
+### QĐ-10: Soạn mô hình bằng AI qua bản nháp do người áp dụng
+
+- **Bối cảnh:** người dùng thường không muốn viết YAML, và người không viết được thì cũng khó đọc YAML để kiểm.
+- **Phương án:** gộp vào trợ lý; để AI áp dụng thẳng; dịch vụ soạn riêng chỉ lưu bản nháp.
+- **Quyết định:** dịch vụ `authoring` riêng phục vụ MCP và ô hội thoại, chỉ được đọc, kiểm tệp và lưu nháp; lõi từ chối mọi API khác từ client của nó, không gọi mô hình ngôn ngữ, và người xem lại rồi áp dụng.
+- **Hệ quả:** tắt dịch vụ thì nền tảng chạy như cũ.
+  Dịch vụ AI do người triển khai chọn và không đi kèm sản phẩm.
+  Ai đưa terminal hoặc mật khẩu quản trị cho Agent thì Agent đi vòng được ranh giới này.
+  [Dịch vụ soạn mô hình](./authoring/README.md)

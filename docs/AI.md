@@ -4,6 +4,10 @@ Trợ lý gợi ý loại hồ sơ từ nội dung tiếng Việt để cán b�
 Ví dụ, khi nội dung nói «xin xem lại bài thi môn CSDL», trợ lý có thể đề xuất giá trị **Phúc khảo** cho trường **Loại hồ sơ** và chỉ ra cụm từ làm căn cứ.
 Cán bộ xem đề xuất rồi quyết định xác nhận hoặc tiếp tục xử lý thủ công.
 
+AI cũng giúp quản trị viên soạn tệp mô hình, qua ô hội thoại của bảng điều khiển với dịch vụ AI do người triển khai cấu hình, hoặc qua Agent của quản trị viên.
+Phần này là tùy chọn, AI chỉ lưu bản nháp và người xem lại rồi tự áp dụng; xem [Dịch vụ soạn mô hình](../authoring/README.md).
+Các mục dưới đây nói về trợ lý trên hồ sơ.
+
 ## Vì sao dùng bộ phân loại
 
 Bài toán có tập nhãn hữu hạn do tệp mô hình nghiệp vụ khai báo.

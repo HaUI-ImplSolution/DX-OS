@@ -34,6 +34,8 @@ Keycloak keeps the accounts, the passwords and the roles; the realm `dxos` is im
 | `dxos-cli` | The commands `dxos plan`, `dxos apply` and `dxos gitops`; the service account holds the role `ADMIN` |
 | `dxos-backend-admin` | The service account of the backend that calls the Admin API: creating clients, roles, groups and managing users |
 | `dxos-assistant` | The business assistant links with the account of each person through PKCE; the assistant calls the Core with the session of that very person and has no service account of its own |
+| `dxos-authoring` | The authoring service exchanges the token of an administrator to call the authoring APIs of the core |
+| `dxos-agent` | The agent of an administrator signs in with PKCE; its token reaches only the authoring service |
 | `dxos-m-<model>` | Only to hold the roles of a model; nobody signs in with it |
 | `dxos-app-<name>` | An outside application that calls the API with a machine token; its service account holds exactly one role of one model |
 
@@ -210,7 +212,7 @@ Flowable sets the `search_path` of the connection it uses to `engine` and does n
 
 ## 12. Deployment
 
-- Compose runs the core (`postgres`, `keycloak`, `seaweedfs`, `backend`, `apisix`) and Tier 2 (`frontend`, `portal`, `monitor`, `assistant-control`); `clamav` runs with the profile `av`, which is in the default configuration.
+- Compose runs the core (`postgres`, `keycloak`, `seaweedfs`, `backend`, `apisix`), the model authoring service `authoring` and Tier 2 (`frontend`, `portal`, `monitor`, `assistant-control`); `clamav` runs with the profile `av`, which is in the default configuration.
 - `dxos start --core` runs only the core: no Tier 2, the assistant included, and the gateway has no route for it.
   The Keycloak Admin Console is not opened to the gateway by default.
 - The gateway checks the token for every API route; the routes that do not check a token are in a public list checked by `e2e/api/check_routes.py`.
@@ -220,7 +222,30 @@ Flowable sets the `search_path` of the connection it uses to `engine` and does n
   It has its own SQLite and does not access the business database.
   It runs on an internal network with no route to the Internet.
   The Core checks the permissions together with `modelVersion` and `version` in the write transaction.
+- The [`authoring/`](../../authoring/README.md) service authors model files with an AI, over MCP for the agent of a user or through the chat of the console: it exchanges the token of an administrator and calls the authoring APIs of the core, keeps no data and cannot apply.
+- The deployer configures the AI service of the chat and of the review of drafts; only the authoring service calls out to it, and the core calls no model but keeps the warnings with a hash of what was reviewed.
+- The agent of an administrator connects to this service over MCP at `/mcp` and signs in at Keycloak; the token of the agent reaches only the authoring service.
+  Keycloak holds the sessions of agents; an administrator lists and ends them through the API of the core, and the authoring service refuses an ended session at the next request.
+  It sits on its own network, reaches the core, Keycloak and the gateway, and has a way out of the stack.
 - Operation details are in [`docs/OPERATIONS.md`](../OPERATIONS.md), logs and audit in [`docs/MONITORING.md`](./MONITORING_EN.md), webhooks and tamper-evident history in [`docs/INTEGRATIONS.md`](./INTEGRATIONS_EN.md).
+
+The path of a model draft authored with AI:
+
+```mermaid
+sequenceDiagram
+  participant U as Administrator
+  participant A as Agent of the administrator
+  participant S as authoring
+  participant K as Keycloak
+  participant D as dx-engine
+  participant L as AI service (optional)
+  A->>S: call tools over MCP (/mcp)
+  U->>S: chat in the console
+  S->>L: words of the author, model files
+  S->>K: exchange the token of the caller
+  S->>D: read, check files, save a draft
+  U->>D: review the draft, then apply
+```
 
 ## 13. Match with the requirements of the brief
 
@@ -312,3 +337,13 @@ The reasons for choosing each tool are on the [components page](https://haui-imp
   A new business needs its own labels, data and validation.
   Weak suggestions are refused by a threshold, and the decision to save belongs to the person with authority.
   [The design and the measured results](../AI.md) (Vietnamese)
+
+### QĐ-10: Authoring models with AI through drafts a person applies
+
+- **Context:** users often do not want to write YAML, and whoever cannot write it also has trouble reading it to check it.
+- **Options:** fold it into the assistant; let the AI apply directly; a separate authoring service that only saves drafts.
+- **Decision:** a separate `authoring` service serves MCP and the chat and may only read, check files and save drafts; the core refuses every other API to its client, calls no language model, and a person reviews and applies.
+- **Consequences:** with the service off the platform runs as before.
+  The AI service is chosen by whoever runs the install and is not part of the product.
+  Whoever hands a terminal or an administrator password to an agent lets it go around this boundary.
+  [The authoring service](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/authoring/README.md) (Vietnamese)

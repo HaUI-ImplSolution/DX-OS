@@ -1,0 +1,106 @@
+# Dịch vụ soạn mô hình
+
+Dịch vụ Node.js soạn tệp mô hình bằng AI thay cho một quản trị viên.
+Nó không giữ dữ liệu: bản nháp nằm ở lõi, người áp dụng bản nháp trên bảng điều khiển hoặc bằng lệnh `dxos`.
+Nó chạy ở cả chế độ full và core, và lỗi của nó chỉ cảnh báo, không giữ nền tảng.
+Nền tảng không kèm và không bắt buộc một mô hình ngôn ngữ hay dịch vụ LLM nào.
+
+## Đường đi của một lời gọi
+
+1. Dịch vụ nhận token có audience là client của nó (`dxos-authoring`), cấp cho ứng dụng web (`dxos-web`) hoặc client Agent (`dxos-agent`), của tài khoản có vai `ADMIN`.
+2. Mỗi lời gọi tới lõi, nó đổi token đó lấy token `dxos-api` (token exchange, RFC 8693), dùng một lần và không giữ lại.
+   Ở `/mcp`, nó đổi thử ngay khi nhận yêu cầu, nên phiên đã thu hồi bị từ chối dù token chưa hết hạn.
+3. Lõi giới hạn token có `azp` là `dxos-authoring` vào danh sách API soạn: không áp dụng, không bỏ nháp, không đọc hồ sơ hay tài khoản.
+
+`authoring-sso` đăng ký hai client vào Keycloak lúc khởi động bằng [`deploy/lib/authoring-sso.sh`](../deploy/lib/authoring-sso.sh):
+
+| Client | Loại | Quyền |
+|---|---|---|
+| `dxos-authoring` | Bí mật, chỉ đổi token | Audience `dxos-api`, chỉ mang vai realm `ADMIN` |
+| `dxos-agent` | Công khai, Authorization Code + PKCE, hỏi người dùng đồng ý, callback localhost cổng cố định, phiên offline | Audience chỉ là `dxos-authoring`, chỉ mang vai realm `ADMIN` |
+
+Nó cũng thêm audience `dxos-authoring` vào client `dxos-web`, để bảng điều khiển gọi được dịch vụ.
+
+Client đã có mà không do DX-OS quản lý thì không bị sửa.
+Khi Keycloak chưa nhận client, dịch vụ vẫn healthy; lời gọi cần tới lõi bị từ chối.
+
+## MCP
+
+`/mcp` phục vụ [Model Context Protocol](https://modelcontextprotocol.io) qua streamable HTTP, không giữ phiên: mỗi yêu cầu mang token riêng.
+Yêu cầu thiếu token hoặc thuộc phiên đã thu hồi nhận 401 kèm đường dẫn metadata (RFC 9728), từ đó Agent tìm tới Keycloak (RFC 8414).
+Yêu cầu từ trang web khác nguồn bị từ chối.
+Cách nối Agent ở [`docs/OPERATIONS.md`](../docs/OPERATIONS.md#kết-nối-agent-soạn-mô-hình).
+
+## Hội thoại
+
+`src/chat/` chạy vòng soạn của ô hội thoại trong bảng điều khiển trên cùng lớp công cụ, trừ `read_spec` vì hướng dẫn định dạng đã nằm trong lời dẫn.
+
+- Dịch vụ AI là một địa chỉ OpenAI-compatible, gọi bằng `fetch`, không thêm thư viện.
+- Mô hình đang chạy chỉ được sửa sau khi AI đã đọc tệp của nó trong lượt đó.
+- AI chỉ sửa bản nháp của chính cuộc hội thoại, hoặc bản nháp người dùng nêu số dạng `#12`; bản nháp của cuộc hội thoại được sửa tiếp thay vì lưu thêm.
+- Một lượt có tối đa 16 lần gọi mô hình và 5 lần sửa tệp lỗi, và kết thúc trước khi token của người gọi hết hạn.
+- Dịch vụ AI trả 429 hoặc 503 thì lượt chờ rồi gọi lại, tối đa ba lần; bị đòi chờ quá một phút thì báo hết sức chứa.
+- Chỉ token của ứng dụng web dùng được; Agent mang mô hình của nó.
+- Dịch vụ không lưu hội thoại: bảng điều khiển gửi lại cả cuộc mỗi lượt.
+
+Cấu hình ở [`docs/OPERATIONS.md`](../docs/OPERATIONS.md#soạn-bằng-hội-thoại-trong-console).
+Bộ đề mẫu ở `eval/cases.json`; `python3 e2e/api/eval_authoring.py` đo chúng trên một stack đã cấu hình dịch vụ AI.
+
+## Rà bản nháp
+
+`src/review/` cho mô hình AI đọc một bản nháp đang mở trong ngữ cảnh mới, khi người xem bấm nút trên màn xem lại.
+
+- Mô hình nhận lời yêu cầu, tệp đang chạy, tệp của nháp, các mục bị bỏ và thay đổi do lõi tính, cùng hướng dẫn định dạng; nó không thấy cuộc hội thoại đã soạn ra nháp.
+- Nó trả cảnh báo qua một công cụ duy nhất; dịch vụ lưu chúng ở lõi cùng bản nháp.
+- Cảnh báo không chặn áp dụng và không sửa nháp; nội dung đã đổi thì lõi báo cảnh báo đã cũ.
+- Chỉ token của ứng dụng web yêu cầu được lượt rà; lượt rà tính chung hạn mức với hội thoại.
+
+## Công cụ soạn
+
+`src/tools/authoring.ts` giữ một danh sách công cụ, mỗi công cụ có tên, mô tả và JSON Schema của tham số.
+Qua MCP, kết quả về bản nháp có thêm `reviewUrl`, đường dẫn màn xem lại trên bảng điều khiển.
+Ở chế độ lõi (`AUTHORING_WEB_MODE=core`) thay bằng `reviewCommand`, lệnh `dxos` xem bản nháp.
+
+| Công cụ | Làm gì |
+|---|---|
+| `read_spec` | JSON Schema của tệp mô hình và [`docs/MODEL.md`](../docs/MODEL.md) đóng trong image |
+| `list_models`, `read_model` | Mô hình đang chạy và tệp của một phiên bản |
+| `list_families`, `list_templates`, `read_template` | Họ quy trình và mẫu có sẵn |
+| `check_model`, `show_process` | Kiểm tệp, xem kế hoạch áp dụng và quy trình; không đổi gì |
+| `list_drafts`, `read_draft` | Bản nháp đã lưu |
+| `save_draft`, `update_draft` | Lưu và sửa bản nháp; nguồn `console` hay `agent` lấy theo token, không theo tham số |
+
+## API
+
+| Đường dẫn | Xác thực | Trả về |
+|---|---|---|
+| `GET /authoring-api/v1/features` | Không | `enabled`; `ready` đúng khi đã có secret của client; `agent` gồm địa chỉ MCP, mã client và cổng callback để nối Agent |
+| `GET /authoring-api/v1/me` | Bearer | Người gọi, nguồn và số mô hình đọc được từ lõi bằng token đã đổi |
+| `GET /authoring-api/v1/openapi.json` | Bearer | OpenAPI của dịch vụ |
+| `GET /authoring-api/v1/chat` | Bearer của ứng dụng web | `enabled`, địa chỉ và tên mô hình nhận nội dung |
+| `POST /authoring-api/v1/chat` | Bearer của ứng dụng web | Một lượt: `messages` là cả cuộc hội thoại, `draft` là bản nháp đang soạn; trả NDJSON gồm `step`, `ping`, rồi `done` hoặc `error` |
+| `POST /authoring-api/v1/drafts/{id}/review` | Bearer của ứng dụng web | Rà một bản nháp đang mở, `language` là `vi` hoặc `en`; trả NDJSON gồm `ping`, rồi `done` kèm `review` hoặc `error` |
+| `POST /mcp` | Bearer | Máy chủ MCP với các công cụ soạn |
+| `GET /.well-known/oauth-protected-resource[/mcp]` | Không | Nơi Agent đăng nhập |
+
+## Cấu hình
+
+Compose đặt sẵn mọi biến; biến một bản cài có thể đổi ghi ở [`docs/OPERATIONS.md`](../docs/OPERATIONS.md#kết-nối-agent-soạn-mô-hình) và mục hội thoại cạnh đó.
+Secret của client do `authoring-init` sinh một lần ở `deploy/data/authoring/private/client.secret`; mô tả hai client nằm ở `deploy/data/authoring/sso/`.
+
+## Phát triển
+
+```bash
+cd authoring
+npm ci --ignore-scripts
+npm test
+```
+
+`npm test` build, đối chiếu danh sách mã nhúng với gói đã cài (`scripts/bundled.mjs check`) rồi chạy test với một dịch vụ định danh và một lõi giả, gồm client MCP mã mở, và hội thoại cùng lượt rà với một mô hình giả.
+`python3 e2e/api/check_agent.py` kiểm đăng nhập và MCP, `check_chat.py` kiểm đường của ô hội thoại trên stack đang chạy.
+
+## Giấy phép
+
+Mã theo Apache-2.0.
+Gói máy chủ MCP mang sẵn mã của một số thư viện trong tệp của nó: danh sách ở `licenses/bundled.json`, văn bản giấy phép ở `licenses/THIRD-PARTY-ASSETS.txt`.
+Nâng gói MCP mà mã nhúng đổi thì `npm test` và bước build image báo lỗi cho tới khi cập nhật hai tệp đó và `sbom/authoring.cdx.json`.

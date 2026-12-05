@@ -94,6 +94,7 @@ Each record has the actor (the `sub`, name, roles and client of the token), `ip`
 | `ADMIN_ACTION_FAILED` | A changing operation (POST, PUT, PATCH, DELETE) by an ADMIN is refused for a business reason (`409`, `422`); `outcome` is `FAILED` |
 | `MODEL_*` (`MODEL_APPLIED`, `MODEL_ROLLED_BACK`, `MODEL_RESUMED`, `MODEL_ABANDONED`) | A successful apply, rollback, resume or abandon of a model, including the bootstrap run (actor `Bootstrap`); `target_type` is `MODEL`, `target_id` is the model name, and `metadata` has `version`, `status`, `runId` and `actorName`; an `unchanged` run or a refused one is not recorded |
 | `USER_*` (create, lock, unlock, reset password, assign and remove a role, add and remove a unit) | An ADMIN changes an account on the Users tab; `target_id` is the user id and `metadata` has the username and the model, role or unit; no password |
+| `AGENT_SESSION_REVOKED`, `AGENT_DISCONNECTED` | One agent session ended, or every agent of a user disconnected; `target_id` is the id of that user, `metadata` holds the session id and whether a browser was signed out, or the number of sessions |
 
 A change to an account made directly in the Keycloak Admin Console does not enter `audit_log`; look it up in the Keycloak admin events (Events, Admin events; kept 90 days), which carry the account of the actor.
 

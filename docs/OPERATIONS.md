@@ -67,6 +67,7 @@ Gateway ở cổng `APISIX_HOST_PORT` (mặc định 9080); từ trình duyệt 
 | `dxos lint <tệp>...` | Kiểm tệp mô hình bằng bộ đọc của backend, không cần hệ thống đang chạy ([Kiểm tệp mô hình](#kiểm-tệp-mô-hình-và-rào-chắn-của-lõi)) |
 | `dxos conformance <mô hình> [--allow-test-users]` | Kiểm các rào chắn của lõi cho một mô hình đã áp dụng ([Kiểm tệp mô hình](#kiểm-tệp-mô-hình-và-rào-chắn-của-lõi)) |
 | `dxos model upgrade [--write] <tệp>` | Xem diff nâng tuần tự tệp lên format hiện hành; `--write` thay tệp nguyên tử sau khi in diff ([Nâng format](#nâng-format-tệp-mô-hình)) |
+| `dxos model draft list`, `show <số>`, `apply <số> --revision N [--accept MỨC]` | Liệt kê, đọc kèm kế hoạch và áp dụng bản nháp mô hình ([Bản nháp mô hình](#bản-nháp-mô-hình)) |
 | `dxos model merge <tệp>` | In tệp mô hình đầy đủ của một tệp có `extends` (xem [`MODEL.md`](./MODEL.md#mở-rộng-từ-mẫu)) |
 | `dxos gitops sync [models\|infra]`, `status [models\|infra]`, `approve [infra] <commit> [--accept MỨC]`, `install`, `uninstall` | Kéo hạ tầng và tệp mô hình từ git, so với bản cài và mô hình đang chạy; `install` chạy mỗi 5 phút bằng systemd user timer ([Kéo từ git](#kéo-từ-git-gitops)) |
 
@@ -93,6 +94,7 @@ Gateway ở cổng `APISIX_HOST_PORT` (mặc định 9080); từ trình duyệt 
 Prometheus là thành phần tùy chọn nằm ngoài stack mặc định; cách bật ở [`MONITORING.md`](./MONITORING.md#prometheus-kèm-theo-tùy-chọn).
 Cầu nối MQTT là thành phần tùy chọn nằm ngoài stack mặc định; cách bật, cấu hình tuyến và giới hạn ở [`INTEGRATIONS.md`](./INTEGRATIONS.md#cầu-nối-mqtt-tùy-chọn).
 Trợ lý nghiệp vụ chạy cùng stack ở chế độ full; cấu hình, thay khóa và gỡ ở [`assistant/README.md`](../assistant/README.md).
+Dịch vụ soạn mô hình (`authoring`) chạy cùng stack ở cả hai chế độ, không tới được cơ sở dữ liệu và kho tệp; xem [`authoring/README.md`](../authoring/README.md).
 File route riêng `deploy/apisix/local.yaml` được giữ khi cập nhật và ghép với cấu hình lõi mới sau khi kiểm; cấu hình xung đột làm cập nhật dừng trước khi thay container.
 Cách khai báo và nạp lại ở [Route riêng trong APISIX](EXTENSIONS.md#route-riêng-trong-apisix).
 
@@ -202,6 +204,7 @@ Trong `.env` các biến này nằm dưới dạng dòng chú thích (`# TÊN=gi
 ### Chế độ chỉ lõi
 
 `dxos start --core` chỉ chạy Tầng 1: cổng vào APISIX, Keycloak, dịch vụ lõi, PostgreSQL và kho tệp SeaweedFS, thêm ClamAV khi bật quét mã độc.
+Dịch vụ soạn mô hình cũng chạy trong chế độ này.
 Ứng dụng web, portal, dịch vụ giám sát và trợ lý không chạy, và gateway không có route của chúng: `/`, `/portal/`, `/monitor/`, `/console` và `/assistant-api/` trả 404.
 Hồ sơ và thông điệp webhook không có trường `webUrl`.
 Gateway cũng không gửi nhật ký truy cập tới dịch vụ giám sát.
@@ -267,6 +270,103 @@ Việc kiểm lệch chỉ chạy khi xem kế hoạch hoặc áp dụng, không
 Lệnh đăng nhập bằng client `dxos-cli` của realm, dùng `DXOS_CLI_SECRET` trong `.env`; tài khoản dịch vụ của client giữ vai `ADMIN`, và lịch sử áp dụng ghi tên nó (`service-account-dxos-cli`).
 Bí mật nằm trong `.env` của máy chủ, nên chạy được trong pipeline GitOps trên chính máy đó.
 Realm đã import từ trước chưa có client này: thêm client `dxos-cli` ở Keycloak Admin Console (mở theo [Keycloak Admin Console](#keycloak-admin-console)) hoặc dựng lại realm.
+
+### Bản nháp mô hình
+
+Bản nháp là tệp mô hình đã lưu trên hệ thống để một quản trị viên xem rồi mới áp dụng ([`API.md`](./API.md)).
+`dxos model draft list` liệt kê các nháp đang mở, `--all` thêm nháp đã áp dụng và đã bỏ.
+`dxos model draft show <số>` in nguồn, người lưu, lời yêu cầu, nội dung và kế hoạch của nháp so với mô hình đang chạy, kèm lệnh áp dụng.
+`dxos model draft apply <số> --revision N [--accept MỨC]` áp dụng đúng lần sửa `N` đã đọc; nháp đã sửa sau đó thì bị từ chối và cần đọc lại.
+Mô hình đã đổi phiên bản kể từ khi nháp được viết thì nháp ghi là cũ và không áp dụng được.
+Chế độ chỉ lõi áp dụng nháp bằng các lệnh này.
+Ở bảng điều khiển, tab **Bản nháp** mở màn xem lại của từng nháp: mục bị bỏ, kế hoạch, tệp mô hình so với bản trước và tóm tắt bằng câu chữ.
+Tóm tắt đánh dấu từng dòng về vai, quyền, trường và quy trình là mới, đổi (kèm cũ và mới) hay bỏ, và mặc định chỉ hiện phần thay đổi.
+Áp dụng, bỏ hoặc mở trong trình soạn ngay tại đó; kế hoạch cao hơn `SAFE` đòi xác nhận mức rủi ro.
+Sửa trong trình soạn thì lưu lại vào nháp rồi áp dụng ở màn xem lại.
+Địa chỉ `/console?draft=<số>` mở thẳng một nháp.
+
+### Kết nối Agent soạn mô hình
+
+Quản trị viên nối Agent của mình vào địa chỉ MCP `<GATEWAY_PUBLIC_URL>/mcp` để soạn mô hình.
+Agent đọc đặc tả, mô hình và mẫu, kiểm tệp rồi lưu bản nháp; áp dụng và bỏ bản nháp do người làm.
+Bản nháp lưu qua Agent kèm đường dẫn màn xem lại trên bảng điều khiển; ở chế độ lõi, kèm lệnh `dxos model draft show <số>`.
+Tab **Kết nối Agent** của bảng điều khiển ghi sẵn lệnh cho bản cài đang chạy.
+Với Claude Code:
+
+```bash
+claude mcp add --transport http --client-id dxos-agent --callback-port 18792 dxos http://localhost:9080/mcp
+claude mcp login dxos
+```
+
+Lệnh thứ hai mở trang đăng nhập của DX-OS trên trình duyệt.
+Sau khi đăng nhập, DX-OS hỏi bạn có cấp quyền cho `DX-OS agent` không; chỉ đồng ý khi chính bạn vừa chạy lệnh nối.
+Máy không mở được trình duyệt thì thêm `--no-browser`, mở đường dẫn được in ra rồi dán lại địa chỉ trình duyệt được chuyển tới.
+Agent khác cần hỗ trợ MCP qua streamable HTTP và đăng nhập OAuth bằng client khai sẵn `dxos-agent`, callback `http://localhost:18792/callback`.
+
+Cùng tab đó liệt kê phiên Agent để quản trị viên cắt, của mình hoặc của người khác:
+
+- **Thu hồi** cắt một phiên.
+  Phiên là một lần đăng nhập của trình duyệt đã nối Agent, và các Agent nối trong cùng lần đăng nhập đó chung phiên.
+  Trình duyệt đó còn đăng nhập trên phiên thì cũng bị đăng xuất, và hộp xác nhận nói trước.
+- **Ngắt mọi Agent** cắt mọi phiên Agent của một người mà không đăng xuất trình duyệt nào; lần nối sau DX-OS hỏi cấp quyền lại.
+- Agent bị cắt bị từ chối ngay ở yêu cầu kế tiếp và phải đăng nhập lại.
+- Đăng xuất bảng điều khiển không cắt Agent.
+
+Ở chế độ lõi, xem và thu hồi bằng `/api/v1/agent-sessions` ([`docs/API.md`](./API.md)).
+
+| Biến trong `deploy/.env` | Ý nghĩa |
+|---|---|
+| `AUTHORING_AGENT_CALLBACK_PORT` | Cổng trên máy người dùng mà trình duyệt trả về sau đăng nhập, mặc định 18792 |
+| `AUTHORING_AGENT_IDLE_DAYS` | Số ngày không dùng thì phiên của Agent hết hạn, mặc định 7; tối đa theo offline session của realm (mặc định 30 ngày) |
+| `AUTHORING_CLIENT_ID` | Tên client Keycloak của dịch vụ soạn, mặc định `dxos-authoring` |
+
+Đổi biến thì chạy lại `docker compose up -d`; `authoring-sso` cập nhật hai client lúc khởi động và không đổi client, người dùng hay vai khác.
+Nếu mật khẩu quản trị Keycloak trong `deploy/.env` không còn đúng, `authoring-sso` chỉ ghi cảnh báo; xem `docker compose logs authoring-sso`.
+Token của Agent chỉ gọi được dịch vụ soạn, không gọi thẳng lõi.
+Ranh giới này không giữ được nếu người dùng đưa cho Agent mật khẩu quản trị hoặc terminal của máy chủ.
+
+### Soạn bằng hội thoại trong Console
+
+Quản trị viên không có Agent riêng mô tả nhu cầu bằng lời ở tab **Soạn bằng lời** của bảng điều khiển.
+AI hỏi lại chỗ thiếu, kiểm tệp, tự sửa theo lỗi rồi lưu bản nháp; người xem lại và áp dụng như mọi bản nháp.
+Tab chỉ hiện khi đã cấu hình một dịch vụ AI; nền tảng không kèm và không bắt buộc dịch vụ hay mô hình nào.
+Cùng dịch vụ đó rà bản nháp từ cả hai nguồn khi người xem bấm **Nhờ AI rà** trên màn xem lại: một lượt đọc riêng nêu chỗ đáng ngờ, không chặn áp dụng và không sửa nháp.
+Cảnh báo có thể sai hoặc thiếu, nên không thay cho việc xem lại; chưa cấu hình thì màn xem lại ghi là không có rà soát của AI.
+Dịch vụ đó cần phục vụ `chat/completions` kiểu OpenAI-compatible có gọi công cụ (tool calling); đây là giao diện phổ biến trên thực tế, không phải chuẩn của tổ chức tiêu chuẩn.
+
+```bash
+# deploy/.env
+AUTHORING_LLM_BASE_URL=http://host.docker.internal:8080/v1
+AUTHORING_LLM_MODEL=<tên mô hình của dịch vụ>
+AUTHORING_LLM_API_KEY=
+```
+
+Ví dụ trên trỏ tới một máy chủ suy luận chạy ngay trên máy cài; máy chủ đó phải nghe ở địa chỉ mà container gọi tới được.
+Với `llama-server` của llama.cpp, thêm `--jinja` để gọi được công cụ.
+Mô hình có chế độ suy nghĩ thì tắt chế độ đó trong template, ví dụ `--chat-template-kwargs '{"enable_thinking":false}'`; cắt phần suy nghĩ bằng `--reasoning-budget 0` có thể làm mô hình trả lời bằng chữ thay vì gọi công cụ.
+Mỗi lượt gửi kèm hướng dẫn định dạng tệp mô hình, nên mô hình cần cửa sổ ngữ cảnh từ khoảng 32 nghìn token.
+Trên máy chỉ có CPU, lần gọi đầu sau khi bật máy chủ suy luận đọc cả hướng dẫn nên có thể quá thời hạn của lượt; các lượt sau dùng lại phần đã đọc và nhanh hơn nhiều.
+Mô hình nhỏ đủ chạy trên CPU thường gọi được công cụ nhưng ít khi viết đúng tệp, nên đo bằng bộ đề dưới đây trước khi dùng.
+
+| Biến trong `deploy/.env` | Ý nghĩa |
+|---|---|
+| `AUTHORING_LLM_BASE_URL` | Địa chỉ của dịch vụ, thường kết thúc bằng `/v1` |
+| `AUTHORING_LLM_MODEL` | Tên mô hình; thiếu địa chỉ hoặc tên thì hội thoại tắt |
+| `AUTHORING_LLM_API_KEY` | Khóa của dịch vụ, để trống nếu máy chủ không đòi; chỉ dịch vụ soạn giữ |
+| `AUTHORING_LLM_HOURLY_LIMIT` | Số lượt hội thoại và rà bản nháp của mỗi người trong một giờ, mặc định 60 |
+
+Đổi biến thì chạy lại `docker compose up -d`.
+Lời người soạn, tệp mô hình, mẫu và bản nháp mà AI đọc được gửi tới địa chỉ đã cấu hình; ô hội thoại và màn xem lại ghi rõ địa chỉ đó, và hồ sơ cùng tài khoản không được gửi đi.
+Dịch vụ soạn không lưu hội thoại: rời trang là mất, bản nháp thì còn.
+Mỗi người chạy một lượt một lúc, và một lượt phải xong trong thời hạn phiên đăng nhập (khoảng 5 phút).
+Một lượt soạn thường gọi mô hình vài lần đến hơn mười lần, nên hạn mức theo phút và theo ngày của dịch vụ cần đủ cho mức đó; gói miễn phí thường rất thấp.
+Dịch vụ ngoài có điều khoản riêng về việc giữ và dùng nội dung gửi tới; đọc điều khoản trước khi đưa mô hình thật vào.
+
+Đo chất lượng soạn của mô hình đã cấu hình bằng bộ đề ở `authoring/eval/cases.json`, trên stack phát triển vì lệnh dùng tài khoản thử:
+
+```bash
+python3 e2e/api/eval_authoring.py
+```
 
 ### Kiểm tệp mô hình và rào chắn của lõi
 
@@ -710,7 +810,7 @@ Số đo trên máy 12 CPU, 31 GB RAM, với stack tám service (không bật `c
 | `seaweedfs` | 75 |
 | `frontend`, `portal` | 11 mỗi service |
 
-Cả stack dùng khoảng 1,8 GiB RAM, CPU gần 0 lúc rảnh; số này chưa gồm `clamav` (khoảng 1 GB RAM, bật sẵn, `dxos av off` để bỏ) và `assistant-control` (giới hạn 256 MB RAM và 0,5 CPU trong `docker-compose.yml`).
+Cả stack dùng khoảng 1,8 GiB RAM, CPU gần 0 lúc rảnh; số này chưa gồm `clamav` (khoảng 1 GB RAM, bật sẵn, `dxos av off` để bỏ) `assistant-control` và `authoring` (mỗi dịch vụ giới hạn 256 MB RAM và 0,5 CPU trong `docker-compose.yml`).
 Số nhân và RAM cần cho một số người dùng đồng thời nhất định, và cách đo lại trên máy của bạn, ở [`docs/SIZING.md`](SIZING.md).
 Image chiếm khoảng 3,5 GiB đĩa (kích thước `docker images` của tám service); cơ sở dữ liệu 12 MB.
 

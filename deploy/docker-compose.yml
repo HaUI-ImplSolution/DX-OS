@@ -83,8 +83,8 @@ services:
     logging: *default-logging
     image: ${DXOS_IMAGE_PREFIX:-dxos}-backend:${DXOS_IMAGE_TAG:-local}
     restart: unless-stopped
-    # The assistant network lets the assistant reach this service; it has no way out of the stack.
-    networks: [default, assistant]
+    # The assistant and authoring networks let those two services reach this one; neither network reaches the data stores.
+    networks: [default, assistant, authoring]
     build:
       context: ../backend
       dockerfile: Dockerfile
@@ -141,6 +141,8 @@ services:
       # Virus scan of uploads: the host of clamd (service clamav, profile av); empty turns it off
       STORAGE_SCAN_HOST: ${STORAGE_SCAN_HOST:-}
       RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}
+      # Keycloak client of the model authoring service: its tokens may call only the authoring APIs
+      AUTHORING_CLIENT_ID: ${AUTHORING_CLIENT_ID:-dxos-authoring}
       # Password of the user "metrics" that scrapes /actuator/prometheus on the internal network only; empty closes it
       METRICS_PASSWORD: ${METRICS_PASSWORD:-}
       # Milliseconds between two counts of the numbers /actuator/prometheus serves
@@ -249,8 +251,8 @@ services:
       postgres:
         condition: service_healthy
     restart: unless-stopped
-    # The assistant network lets the assistant reach this service; it has no way out of the stack.
-    networks: [default, assistant]
+    # The assistant and authoring networks let those two services reach this one; neither network reaches the data stores.
+    networks: [default, assistant, authoring]
     environment:
       KEYCLOAK_HOSTNAME: ${KEYCLOAK_HOSTNAME:-}
       KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USERNAME:?}
@@ -429,6 +431,7 @@ services:
       ASSISTANT_OIDC_ISSUER: ${GATEWAY_PUBLIC_URL:?}/realms/dxos
       ASSISTANT_OIDC_AUDIENCE: dxos-api
       ASSISTANT_CORE_AUDIENCE: dxos-api
+      ASSISTANT_REFUSED_CLIENT: ${AUTHORING_CLIENT_ID:-dxos-authoring}
       ASSISTANT_OIDC_JWKS_URL: http://keycloak:8080/realms/dxos/protocol/openid-connect/certs
       ASSISTANT_OIDC_TOKEN_URL: http://keycloak:8080/realms/dxos/protocol/openid-connect/token
       ASSISTANT_OIDC_CLIENT_ID: dxos-assistant
@@ -440,6 +443,98 @@ services:
     tmpfs: ["/tmp:rw,nosuid,nodev,noexec,size=64m"]
     healthcheck:
       test: [CMD, node, -e, "fetch('http://127.0.0.1:18790/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+
+  # ---------------------------------------------------------------------------
+  # Model authoring (both modes)
+  # ---------------------------------------------------------------------------
+  # Authors model files with an AI on behalf of an administrator and keeps no data. It reaches Core, the identity
+  # service and the gateway, not the data stores. It never holds the start of the platform.
+  # Prepares the secret of its client in the identity service.
+  authoring-init:
+    <<: *hardened
+    logging: *default-logging
+    image: ${DXOS_IMAGE_PREFIX:-dxos}-authoring:${DXOS_IMAGE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: authoring/Dockerfile
+    user: "0:0"
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
+    network_mode: none
+    read_only: true
+    command: [dist/setup.js, prepare, /bootstrap]
+    environment:
+      AUTHORING_CLIENT_ID: ${AUTHORING_CLIENT_ID:-dxos-authoring}
+      AUTHORING_AGENT_CALLBACK_PORT: ${AUTHORING_AGENT_CALLBACK_PORT:-18792}
+      AUTHORING_AGENT_IDLE_DAYS: ${AUTHORING_AGENT_IDLE_DAYS:-7}
+    volumes:
+      - ./data/authoring:/bootstrap
+
+  # Registers the clients of model authoring and of agents; a failure is only a warning, Core is not affected.
+  authoring-sso:
+    <<: *hardened
+    logging: *default-logging
+    image: ${DXOS_IMAGE_PREFIX:-dxos}-sso:${DXOS_IMAGE_TAG:-local}
+    read_only: true
+    depends_on:
+      authoring-init:
+        condition: service_completed_successfully
+      keycloak:
+        condition: service_healthy
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USERNAME:?}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?}
+    volumes:
+      - ./lib/authoring-sso.sh:/authoring-sso.sh:ro
+      - ./data/authoring/sso:/bootstrap:ro
+    entrypoint: [bash, -c, "bash /authoring-sso.sh || echo 'WARNING: the clients of model authoring were not set up; Core is not affected.' >&2"]
+    tmpfs: ["/tmp:rw,nosuid,nodev,noexec,size=64m,mode=1777"]
+
+  authoring:
+    <<: *hardened
+    logging: *default-logging
+    image: ${DXOS_IMAGE_PREFIX:-dxos}-authoring:${DXOS_IMAGE_TAG:-local}
+    user: "1000:1000"
+    restart: unless-stopped
+    read_only: true
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 128
+    networks: [authoring]
+    depends_on:
+      authoring-init:
+        condition: service_completed_successfully
+    environment:
+      AUTHORING_HOST: 0.0.0.0
+      AUTHORING_PORT: 18791
+      AUTHORING_CORE_URL: http://backend:8081
+      AUTHORING_OIDC_ISSUER: ${GATEWAY_PUBLIC_URL:?}/realms/dxos
+      AUTHORING_OIDC_JWKS_URL: http://keycloak:8080/realms/dxos/protocol/openid-connect/certs
+      AUTHORING_OIDC_TOKEN_URL: http://keycloak:8080/realms/dxos/protocol/openid-connect/token
+      AUTHORING_CLIENT_ID: ${AUTHORING_CLIENT_ID:-dxos-authoring}
+      AUTHORING_CLIENT_SECRET_FILE: /run/secrets/client.secret
+      AUTHORING_CONSOLE_CLIENT: dxos-web
+      AUTHORING_AGENT_CLIENT: dxos-agent
+      AUTHORING_AGENT_CALLBACK_PORT: ${AUTHORING_AGENT_CALLBACK_PORT:-18792}
+      AUTHORING_CORE_AUDIENCE: dxos-api
+      AUTHORING_PUBLIC_URL: ${GATEWAY_PUBLIC_URL:?}
+      # Core mode has no console, so a draft is reviewed with the dxos command
+      AUTHORING_WEB_MODE: ${DXOS_MODE:-full}
+      # The chat and the review of drafts are off until the address and the name of a language model are set
+      AUTHORING_LLM_BASE_URL: ${AUTHORING_LLM_BASE_URL:-}
+      AUTHORING_LLM_API_KEY: ${AUTHORING_LLM_API_KEY:-}
+      AUTHORING_LLM_MODEL: ${AUTHORING_LLM_MODEL:-}
+      AUTHORING_LLM_HOURLY_LIMIT: ${AUTHORING_LLM_HOURLY_LIMIT:-60}
+    # A language model server of the host is reached as host.docker.internal
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data/authoring/private:/run/secrets:ro
+    tmpfs: ["/tmp:rw,nosuid,nodev,noexec,size=64m"]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:18791/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 15s
       timeout: 5s
       retries: 4
@@ -475,8 +570,8 @@ services:
     entrypoint: ["/bin/sh", "/dxos-apisix-entrypoint.sh"]
     command: ["docker-start"]
     restart: unless-stopped
-    # The assistant network lets the assistant reach this service; it has no way out of the stack.
-    networks: [default, assistant]
+    # The assistant and authoring networks let those two services reach this one; neither network reaches the data stores.
+    networks: [default, assistant, authoring]
     depends_on:
       apisix-config:
         condition: service_completed_successfully
@@ -515,6 +610,8 @@ services:
 networks:
   assistant:
     internal: true
+  # Not internal: model authoring may call a language model outside the stack.
+  authoring:
 
 volumes:
   clamav_data:

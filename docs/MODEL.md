@@ -2,6 +2,7 @@
 
 Một tệp YAML khai báo thực thể, trường, vai, quyền và quy trình của một nghiệp vụ.
 Lõi dựng bảng dữ liệu, vai Keycloak, API và giao diện từ tệp này, nên đổi nghiệp vụ là đổi tệp, không đổi mã.
+Quản trị viên cũng có thể để AI soạn tệp thành bản nháp rồi xem lại và áp dụng, xem [`authoring/README.md`](../authoring/README.md) và mục "Kết nối Agent soạn mô hình" của [`OPERATIONS.md`](./OPERATIONS.md#kết-nối-agent-soạn-mô-hình).
 Đặc tả hiện hành cho trình soạn thảo ở [`model-v1.schema.json`](../backend/dx-model/src/main/resources/schema/model-v1.schema.json), và tệp sai mẫu dùng cho kiểm tự động ở [`e2e/fixtures/invalid-models/`](../e2e/fixtures/invalid-models).
 
 ## Ví dụ

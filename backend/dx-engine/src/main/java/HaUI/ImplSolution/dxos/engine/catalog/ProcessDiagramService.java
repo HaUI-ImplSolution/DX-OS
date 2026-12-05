@@ -55,13 +55,18 @@ public class ProcessDiagramService {
     } catch (ModelException e) {
       return new Diagram(false, e.problems(), List.of());
     }
+    return new Diagram(true, List.of(), processes(model));
+  }
+
+  // The process of every entity of a parsed model that has one.
+  public List<ProcessView> processes(Model model) {
     List<ProcessView> processes = new ArrayList<>();
     for (Entity entity : model.entities().values()) {
       if (entity.process() != null) {
         processes.add(view(entity));
       }
     }
-    return new Diagram(true, List.of(), processes);
+    return processes;
   }
 
   private static ProcessView view(Entity entity) {

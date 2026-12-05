@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       services:
-        description: "Images to build: all, or a comma list of backend,monitor,frontend,portal,sso,clamav,assistant"
+        description: "Images to build: all, or a comma list of backend,monitor,frontend,portal,sso,clamav,assistant,authoring"
         required: true
         default: all
 
@@ -31,7 +31,7 @@ jobs:
         env:
           REQUESTED: ${{ inputs.services }}
         run: |
-          ALL="backend monitor frontend portal sso clamav assistant"
+          ALL="backend monitor frontend portal sso clamav assistant authoring"
           if [[ "$REQUESTED" == "all" ]]; then
             PICKED="$ALL"
           else
@@ -81,7 +81,7 @@ jobs:
             { echo "context=backend"; echo "dockerfile=backend/Dockerfile"; echo "target=monitor"; } >> "$GITHUB_OUTPUT"
           else
             context="${{ matrix.name }}"
-            if [[ "$context" == "assistant" ]]; then context="."; fi
+            if [[ "$context" == "assistant" || "$context" == "authoring" ]]; then context="."; fi
             { echo "context=$context"; echo "dockerfile=${{ matrix.name }}/Dockerfile"; echo "target="; } >> "$GITHUB_OUTPUT"
           fi
           {

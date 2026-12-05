@@ -33,6 +33,7 @@ Mở `http://localhost:9080/console`, đăng nhập bằng `admin` và đổi m�
 ### Bước 2. Tạo và áp dụng mô hình
 
 Mô hình là một tệp YAML mô tả hồ sơ có những trường nào, ai được làm gì và quy trình duyệt ra sao.
+Không muốn viết tệp thì để AI soạn thành bản nháp rồi xem lại và áp dụng, xem [Kết nối Agent soạn mô hình](./OPERATIONS.md#kết-nối-agent-soạn-mô-hình).
 Tạo một thư mục làm việc bất kỳ (ví dụ `mkdir ~/dxos-model && cd ~/dxos-model`) và lưu đoạn sau thành `dxos.yaml` ở đó.
 Tệp nằm ngoài thư mục cài `~/.dxos`, nên cập nhật DX-OS không đụng tới nó; nên giữ nó trong git của bạn.
 Dùng Console thì không cần lưu tệp, chỉ cần dán nội dung.

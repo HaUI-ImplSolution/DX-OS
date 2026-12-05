@@ -69,7 +69,10 @@ interface Props {
   plan: Plan;
   busy: boolean;
   applyLabel?: string;
-  onApply: (accept?: string) => void;
+  // Without onApply the plan is only read.
+  onApply?: (accept?: string) => void;
+  // Puts the confirmation and the button above the list of changes.
+  actionFirst?: boolean;
 }
 
 // What applying a model would do, and the button that does it once the risk is accepted.
@@ -92,7 +95,7 @@ export function flowDetail(text: string): string {
     .join("; ");
 }
 
-export default function PlanPanel({ plan, busy, applyLabel = t("Áp dụng"), onApply }: Props) {
+export default function PlanPanel({ plan, busy, applyLabel = t("Áp dụng"), onApply, actionFirst }: Props) {
   const [accepted, setAccepted] = useState(false);
   const confirmed = plan.changes.filter((change) => change.level === "MIGRATION");
   const regrants = confirmed.some((change) => change.kind === "ADD_ROLE");
@@ -113,6 +116,29 @@ export default function PlanPanel({ plan, busy, applyLabel = t("Áp dụng"), on
   const blocked = plan.action === "rejected";
   const needsConfirm = !unchanged && !blocked && plan.level !== "SAFE";
   const open = Object.entries(plan.openRecords);
+  const action = (
+    <>
+      {onApply && needsConfirm && (
+        <FormControlLabel
+          sx={{ mt: 1 }}
+          control={<Checkbox checked={accepted} onChange={(event) => setAccepted(event.target.checked)} />}
+          label={confirmLabel(plan.level, moves, regrants, widens, repairs)}
+        />
+      )}
+      {onApply && !unchanged && !blocked && (
+        <Box sx={{ mt: 1.5 }}>
+          <Button
+            variant="contained"
+            color={plan.level === "LOSS" ? "error" : "primary"}
+            disabled={busy || (needsConfirm && !accepted)}
+            onClick={() => onApply(needsConfirm ? plan.level : undefined)}
+          >
+            {plan.action === "repair" ? t("Sửa phần lệch") : applyLabel}
+          </Button>
+        </Box>
+      )}
+    </>
+  );
 
   return (
     <Box>
@@ -171,6 +197,7 @@ export default function PlanPanel({ plan, busy, applyLabel = t("Áp dụng"), on
           })}
         </Alert>
       ))}
+      {actionFirst && action}
       {plan.changes.length > 0 && (
         <Table size="small" sx={{ mt: 1.5 }}>
           <TableHead>
@@ -218,25 +245,7 @@ export default function PlanPanel({ plan, busy, applyLabel = t("Áp dụng"), on
           <pre style={{ overflow: "auto", maxHeight: 220, fontSize: 12 }}>{plan.statements.join(";\n")}</pre>
         </details>
       )}
-      {needsConfirm && (
-        <FormControlLabel
-          sx={{ mt: 1 }}
-          control={<Checkbox checked={accepted} onChange={(event) => setAccepted(event.target.checked)} />}
-          label={confirmLabel(plan.level, moves, regrants, widens, repairs)}
-        />
-      )}
-      {!unchanged && !blocked && (
-        <Box sx={{ mt: 1.5 }}>
-          <Button
-            variant="contained"
-            color={plan.level === "LOSS" ? "error" : "primary"}
-            disabled={busy || (needsConfirm && !accepted)}
-            onClick={() => onApply(needsConfirm ? plan.level : undefined)}
-          >
-            {plan.action === "repair" ? t("Sửa phần lệch") : applyLabel}
-          </Button>
-        </Box>
-      )}
+      {!actionFirst && action}
     </Box>
   );
 }

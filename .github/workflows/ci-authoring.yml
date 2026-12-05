@@ -1,0 +1,100 @@
+# SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
+# SPDX-License-Identifier: Apache-2.0
+name: Authoring
+
+# Checks of model authoring: its service, its SBOM, the libraries its packages carry and its image.
+on:
+  push:
+    branches:
+      - main
+      - Khuong/main
+    paths:
+      - 'authoring/**'
+      - 'docs/MODEL.md'
+      - 'deploy/docker-compose.yml'
+      - 'deploy/lib/authoring-sso.sh'
+      - 'sbom/authoring.cdx.json'
+      - '.github/workflows/ci-authoring.yml'
+  pull_request:
+    types:
+      - opened
+      - synchronize
+    branches:
+      - main
+      - Khuong/main
+    paths:
+      - 'authoring/**'
+      - 'docs/MODEL.md'
+      - 'deploy/docker-compose.yml'
+      - 'deploy/lib/authoring-sso.sh'
+      - 'sbom/authoring.cdx.json'
+      - '.github/workflows/ci-authoring.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  service:
+    name: Test model authoring
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.22.3'
+          cache: 'npm'
+          cache-dependency-path: authoring/package-lock.json
+
+      - name: Build and test, with the carried libraries matching their list
+        working-directory: authoring
+        run: |
+          npm ci --no-audit --no-fund --ignore-scripts
+          npm test
+
+      - name: The SBOM matches the lockfile and every license in it is allowed
+        run: |
+          (cd authoring && npx --yes @cyclonedx/cyclonedx-npm@6.0.1 --omit dev --output-format JSON --output-file "$RUNNER_TEMP/authoring.cdx.json")
+          node authoring/scripts/bundled.mjs sbom "$RUNNER_TEMP/authoring.cdx.json"
+          python3 .github/scripts/check_sbom_fresh.py sbom sbom/authoring.cdx.json "$RUNNER_TEMP/authoring.cdx.json"
+          python3 .github/scripts/check_licenses.py sbom "$RUNNER_TEMP/authoring.cdx.json"
+
+  container:
+    name: Check the authoring image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Fill every blank variable of .env.example with a placeholder
+        run: sed -E 's/^([A-Z0-9_]+)=$/\1=ci-placeholder/' deploy/.env.example > deploy/.env
+
+      - name: Build the image
+        run: .github/scripts/retry_transient.sh docker compose -f deploy/docker-compose.yml build authoring-init
+
+      - name: The image carries its notices and none of the documentation of the MCP packages
+        run: |
+          docker compose -f deploy/docker-compose.yml run --rm --no-deps --entrypoint node authoring-init -e '
+            const fs = require("fs");
+            for (const file of ["LICENSE", "NOTICE", "SOURCES.txt", "THIRD-PARTY-LICENSES.txt"]) fs.accessSync("/licenses/" + file);
+            if (!fs.readFileSync("/licenses/THIRD-PARTY-LICENSES.txt", "utf8").includes("fast-uri@")) throw new Error("no notices of the carried libraries");
+            for (const name of fs.readdirSync("node_modules/@modelcontextprotocol"))
+              if (fs.readdirSync("node_modules/@modelcontextprotocol/" + name).some((file) => file.endsWith(".md"))) throw new Error(name + " carries documentation");
+          '
+
+      - name: The service starts healthy before the identity service knows its client
+        run: |
+          docker compose -f deploy/docker-compose.yml run --rm authoring-init
+          docker compose -f deploy/docker-compose.yml up -d --wait --no-deps authoring
+
+      - name: Show the log of the service
+        if: failure()
+        run: docker compose -f deploy/docker-compose.yml logs authoring-init authoring

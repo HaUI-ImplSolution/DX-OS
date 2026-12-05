@@ -53,6 +53,7 @@ Toàn bộ hệ thống lắp từ phần mềm nguồn mở có giấy phép đ
 ## Điểm nổi bật
 
 - **Một tệp dựng cả hệ thống:** bảng dữ liệu, tài khoản, vai, quy trình, màn hình và tài liệu API đều sinh từ tệp mô hình.
+- **Không cần tự viết tệp:** quản trị viên mô tả nhu cầu bằng lời hoặc nhờ trợ lý AI trên máy mình soạn, xem lại bằng sơ đồ và lời tóm tắt rồi tự bấm áp dụng; dịch vụ AI là tùy chọn do người triển khai chọn.
 - **Đổi nghiệp vụ khi đang chạy:** xem trước tác động và mức rủi ro, giữ nguyên dữ liệu cũ, quay về được phiên bản trước.
 - **Quy trình duyệt không lách được:** trạng thái chỉ đổi qua quy trình, từ chối phải có lý do, không ai tự duyệt hồ sơ của mình, quá hạn thì tự báo và leo thang.
 - **Phân quyền đến từng dòng:** mỗi người chỉ thấy phần việc của mình, của đơn vị mình hoặc được giao cho mình.
@@ -149,7 +150,8 @@ Bốn nguyên lý kỹ thuật của đề (tách theo vòng đời dữ liệu,
 
 **Sản phẩm**
 
-- Phần AI là một trợ lý đề xuất giá trị một trường, người dùng xác nhận trước khi lưu; trợ lý mới dùng được cho vài mẫu có sẵn, nghiệp vụ mới cần dữ liệu và huấn luyện riêng; chưa có hỏi đáp trên tri thức nội bộ.
+- AI trong hồ sơ là một trợ lý đề xuất giá trị một trường, người dùng xác nhận trước khi lưu; trợ lý mới dùng được cho vài mẫu có sẵn, nghiệp vụ mới cần dữ liệu và huấn luyện riêng; chưa có hỏi đáp trên tri thức nội bộ.
+- AI soạn mô hình cần một dịch vụ AI hoặc trợ lý của người dùng, nền tảng không kèm sẵn; bản nháp có thể sai ý nên người áp dụng phải đọc lại, và chưa chạy thử được trước khi áp dụng.
 - Độ chính xác của trợ lý được đo trên câu do đội viết, chưa đo trên hồ sơ thật; trợ lý có thể từ chối câu hợp lệ hoặc gợi ý sai với cách nói chưa gặp.
 - Một bản cài chạy trên một máy bằng Docker Compose; chưa chạy nhiều bản sao của lõi.
 - Số đo của thiết bị vào lõi qua API chung; lõi không giữ trạng thái thiết bị.

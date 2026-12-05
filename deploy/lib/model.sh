@@ -4,11 +4,11 @@
 # The model commands of dxos: plan, apply, lint, conformance and model.
 # Sourced by dxos, which provides DEPLOY_DIR, die, env_value, compose, from_caller, api, pretty, json_field and set_project.
 
-# Prints the plan in an API answer as text, with the file name for the apply hint. Fails, printing nothing, when
-# jq is missing or the answer is no plan.
+# Prints the plan in an API answer as text. The apply hint names the file, or runs the command given as the third
+# argument. Fails, printing nothing, when jq is missing or the answer is no plan.
 plan_text() {
   command -v jq >/dev/null 2>&1 || return 1
-  jq -er --arg file "$2" '
+  jq -er --arg apply "${3:-dxos apply $2}" '
     def kinds: {
       ADD_ROLE: "Add role", ADD_UNIT: "Add unit", ADD_ENTITY: "Add entity", DROP_ENTITY: "Drop entity",
       ADD_FIELD: "Add field", DROP_FIELD: "Drop field", RENAME_FIELD: "Rename field",
@@ -64,7 +64,7 @@ plan_text() {
       (if ($p.questions | length) > 0 then "", "To confirm:", ($p.questions[] | "  " + .) else empty end),
       (if ($p.statements | length) > 0 then "", "SQL statements: \($p.statements | length) (dxos plan --json lists them)" else empty end),
       (if $p.action != "rejected" and $p.action != "unchanged" and $p.level != "SAFE"
-         then "", "To apply: dxos apply \($file) --accept \($p.level)" else empty end)
+         then "", "To apply: \($apply) --accept \($p.level)" else empty end)
     end
   ' <<<"$1" 2>/dev/null
 }
@@ -296,8 +296,135 @@ cmd_model_merge() {
   fi
 }
 
+# The drafts of the answer of the list, one line each; control characters of free text are blanked.
+drafts_text() {
+  command -v jq >/dev/null 2>&1 || return 1
+  jq -er '
+    def plain: tostring | gsub("[[:cntrl:]]"; " ");
+    .data | select(.items != null)
+    | if (.items | length) == 0 then "No draft."
+      else (.items[] | "\(.id)  \(.model)  \(.status)\(if .stale then ", out of date" else "" end)  revision \(.revision)  from \(.source), \(.updatedByName // "-" | plain)"),
+        (if .totalElements > (.items | length) then "\(.totalElements - (.items | length)) older drafts are not listed" else empty end)
+      end
+  ' <<<"$1" 2>/dev/null
+}
+
+# What a draft is, from the answer that reads it.
+draft_text() {
+  jq -er '
+    def plain: tostring | gsub("[[:cntrl:]]"; " ");
+    .data | select(.content != null)
+    | "Draft \(.id) of model \(.model): \(.status), revision \(.revision), from \(.source), saved by \(.updatedByName // "-" | plain)",
+      (if .request != null then "Asked for: \(.request | plain)" else empty end),
+      "Written on version \(.baseVersion); the model runs version \(.currentVersion)\(if .stale then ": the draft is out of date and cannot be applied" else "" end)",
+      "", .content
+  ' <<<"$1" 2>/dev/null
+}
+
+cmd_model_draft_list() {
+  local query="status=open&size=100" form=text text
+  while (( $# )); do
+    case "$1" in
+      --all) query="size=100"; shift ;;
+      --json) form=json; shift ;;
+      *) die "usage: dxos model draft list [--all] [--json]" ;;
+    esac
+  done
+  api GET "/model-drafts?$query"
+  if [[ "$API_STATUS" == 200 && "$form" != json ]] && text="$(drafts_text "$API_BODY")"; then
+    printf '%s\n' "$text"
+  else
+    pretty "$API_BODY"
+  fi
+  [[ "$API_STATUS" == 200 ]]
+}
+
+# Prints a draft and, while it is open, the plan of its content against the running model.
+cmd_model_draft_show() (
+  local id="" form=text draft text work revision command
+  while (( $# )); do
+    case "$1" in
+      --json) form=json; shift ;;
+      -*) die "unknown option: $1" ;;
+      *) [[ -z "$id" ]] || die "usage: dxos model draft show <id> [--json]"; id="$1"; shift ;;
+    esac
+  done
+  [[ "$id" =~ ^[0-9]+$ ]] || die "usage: dxos model draft show <id> [--json]"
+  api GET "/model-drafts/$id"
+  draft="$API_BODY"
+  if [[ "$API_STATUS" != 200 || "$form" == json ]] || ! text="$(draft_text "$draft")"; then
+    pretty "$draft"
+    [[ "$API_STATUS" == 200 ]]
+    return
+  fi
+  printf '%s\n' "$text"
+  [[ "$(jq -r '.data.status' <<<"$draft")" == open ]] || return 0
+  work="$(mktemp -d)"
+  trap 'rm -rf "$work"' EXIT
+  jq -ej '.data.content' <<<"$draft" >"$work/draft.yaml"
+  api POST /models/plan "$work/draft.yaml"
+  revision="$(jq -r '.data.revision' <<<"$draft")"
+  command="dxos model draft apply $id --revision $revision"
+  echo
+  if ! text="$(plan_text "$API_BODY" draft "$command")"; then
+    pretty "$API_BODY"
+    return 1
+  fi
+  printf '%s\n' "$text"
+  if [[ "$API_STATUS" == 200 && "$(jq -r '.data.stale' <<<"$draft")" == false \
+      && "$(json_field action "$API_BODY")" != rejected \
+      && ("$(json_field level "$API_BODY")" == SAFE || "$(json_field action "$API_BODY")" == unchanged) ]]; then
+    printf '\nTo apply: %s\n' "$command"
+  fi
+)
+
+# Applies the revision of a draft that was read; the level is never raised on its own.
+cmd_model_draft_apply() {
+  local id="" revision="" accept="" form=text query text usage
+  usage="usage: dxos model draft apply <id> --revision N [--accept SAFE|MIGRATION|LOSS] [--json]"
+  while (( $# )); do
+    case "$1" in
+      --revision) revision="${2:?--revision needs the revision that show printed}"; shift 2 ;;
+      --revision=*) revision="${1#--revision=}"; shift ;;
+      --accept) accept="${2:?--accept needs SAFE, MIGRATION or LOSS}"; shift 2 ;;
+      --accept=*) accept="${1#--accept=}"; shift ;;
+      --json) form=json; shift ;;
+      -*) die "unknown option: $1" ;;
+      *) [[ -z "$id" ]] || die "$usage"; id="$1"; shift ;;
+    esac
+  done
+  [[ "$id" =~ ^[0-9]+$ && "$revision" =~ ^[0-9]+$ ]] || die "$usage"
+  [[ -z "$accept" || "$accept" =~ ^(SAFE|MIGRATION|LOSS)$ ]] || die "--accept takes SAFE, MIGRATION or LOSS"
+  query="revision=$revision"
+  [[ -n "$accept" ]] && query="$query&accept=$accept"
+  api POST "/model-drafts/$id/apply?$query"
+  if [[ "$API_STATUS" != 200 ]]; then
+    if [[ "$form" != json ]] && text="$(apply_error_text "$API_BODY")"; then
+      printf '%s\n' "$text" >&2
+    else
+      pretty "$API_BODY"
+    fi
+    return 1
+  fi
+  if [[ "$form" != json ]] && text="$(applied_text "$API_BODY")"; then
+    printf '%s\n' "$text"
+  else
+    pretty "$API_BODY"
+  fi
+}
+
+cmd_model_draft() {
+  case "${1:-}" in
+    list) shift; cmd_model_draft_list "$@" ;;
+    show) shift; cmd_model_draft_show "$@" ;;
+    apply) shift; cmd_model_draft_apply "$@" ;;
+    *) die "usage: dxos model draft list | show <id> | apply <id> --revision N" ;;
+  esac
+}
+
 cmd_model() {
   case "${1:-}" in
+    draft) shift; cmd_model_draft "$@" ;;
     upgrade) shift; cmd_model_upgrade "$@" ;;
     merge) shift; cmd_model_merge "$@" ;;
     project)
@@ -305,6 +432,6 @@ cmd_model() {
       [[ "$2" =~ ^[a-z][a-z0-9_]*$ ]] || die "not a model name: $2"
       set_project "/models/$2/project" "$3"
       project_text "$3" "the model $2" ;;
-    *) die "usage: dxos model upgrade [--write] <model-file> | dxos model merge <model-file> | dxos model project <model> <project|->" ;;
+    *) die "usage: dxos model upgrade [--write] <model-file> | dxos model merge <model-file> | dxos model draft list|show|apply | dxos model project <model> <project|->" ;;
   esac
 }

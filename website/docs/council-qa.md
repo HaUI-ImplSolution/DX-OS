@@ -434,7 +434,8 @@ Hôm nay Agent là một tài khoản máy với vai hẹp; vòng AI tự cải 
 
 - Một Agent là tài khoản máy (OIDC) với vai hẹp, làm việc qua API chung nên quyền, quy tắc và quy trình vẫn áp dụng.
 - Lõi có chỗ để Agent đọc việc mới: hàng đợi sự kiện, webhook có chữ ký, `GET /api/v1/events`; gửi lại cùng việc dùng `Idempotency-Key` thì không bị làm hai lần.
-- Chưa có: nhãn "hành động của Agent", bằng chứng đính kèm mỗi quyết định, Agent tự soạn mô hình.
+- Agent của quản trị viên soạn được mô hình thành bản nháp qua MCP; Agent không áp dụng được, người xem lại rồi áp dụng.
+- Chưa có: nhãn "hành động của Agent", bằng chứng đính kèm mỗi quyết định.
 - Vòng tự cải tiến có kiểm soát (AI chỉ ra chỗ nghẽn và đề xuất, kế hoạch báo rủi ro, người duyệt, đo lại) là kế hoạch, chưa chạy; dữ liệu đầu vào đã có (thời gian xử lý, tỷ lệ đúng hạn).
 - Theo thiết kế, thay đổi mức `LOSS` bị từ chối nếu người duyệt chưa xác nhận rõ và thay đổi làm hồ sơ cũ vi phạm bị từ chối hẳn; AI không có đường tắt riêng.
 - **Bằng chứng:** câu 6 và 15; `docs/API.md`; `docs/EXTENSIONS.md`; slide 6 và 7 của `docs/TRINH_BAY.md`.

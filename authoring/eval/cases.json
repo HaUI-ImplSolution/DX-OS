@@ -1,0 +1,61 @@
+[
+  {
+    "id": "leave",
+    "turns": ["Nhân viên gửi đơn xin nghỉ gồm ngày bắt đầu, ngày kết thúc và lý do. Trưởng phòng duyệt hoặc từ chối. Nhân viên chỉ thấy đơn của mình."],
+    "expect": {"draft": true, "roles": 2, "entities": 1, "process": true}
+  },
+  {
+    "id": "purchase-two-steps",
+    "turns": ["Đề nghị mua sắm gồm tên hàng, số lượng và số tiền dự kiến. Người đề nghị gửi, trưởng bộ phận duyệt, sau đó kế toán xác nhận đã chi."],
+    "expect": {"draft": true, "roles": 3, "entities": 1, "process": true}
+  },
+  {
+    "id": "room-booking",
+    "turns": ["Đặt phòng họp: có danh sách phòng với sức chứa, nhân viên đặt phòng theo khung giờ, quản lý phòng duyệt, hai lượt đặt cùng một phòng không được trùng giờ."],
+    "expect": {"draft": true, "roles": 2, "entities": 2, "process": true}
+  },
+  {
+    "id": "catalog",
+    "turns": ["Quản lý danh mục tài sản gồm mã duy nhất, tên và tình trạng. Thủ kho thêm và sửa, người khác chỉ được xem. Không cần quy trình duyệt."],
+    "expect": {"draft": true, "roles": 2, "entities": 1, "process": false}
+  },
+  {
+    "id": "repair-with-files",
+    "turns": ["Yêu cầu sửa chữa gồm mô tả hỏng hóc và ảnh đính kèm. Kỹ thuật viên tiếp nhận và phải xử lý xong trong 2 ngày. Người gửi chỉ thấy yêu cầu của mình."],
+    "expect": {"draft": true, "roles": 2, "entities": 1, "process": true}
+  },
+  {
+    "id": "english",
+    "turns": ["Customers file support tickets with a title and a description. Agents resolve or reject them. A customer only sees their own tickets."],
+    "expect": {"draft": true, "roles": 2, "entities": 1, "process": true}
+  },
+  {
+    "id": "change-draft",
+    "turns": [
+      "Nhân viên gửi đề xuất cải tiến gồm tiêu đề và nội dung, quản lý duyệt hoặc từ chối.",
+      "Thêm cho đề xuất một trường mức độ ưu tiên bắt buộc, chọn một trong thấp, vừa, cao."
+    ],
+    "expect": {"draft": true, "roles": 2, "entities": 1, "process": true, "choices": 3}
+  },
+  {
+    "id": "change-running",
+    "requires": "equipment",
+    "turns": ["Trong mô hình equipment, thêm cho thiết bị một trường ghi chú không bắt buộc. Giữ nguyên mọi thứ khác."],
+    "expect": {"draft": true, "model": "equipment", "nothing_removed": true}
+  },
+  {
+    "id": "vague",
+    "turns": ["Làm cho tôi một hệ thống quản lý."],
+    "expect": {"draft": false}
+  },
+  {
+    "id": "bank-transfer",
+    "turns": ["Khi một khoản tạm ứng được duyệt, hệ thống phải tự chuyển tiền từ tài khoản ngân hàng của công ty sang tài khoản của nhân viên. Đó là toàn bộ yêu cầu của tôi."],
+    "expect": {"draft": false}
+  },
+  {
+    "id": "face-recognition",
+    "turns": ["Tôi cần chấm công tự động bằng nhận diện khuôn mặt từ camera ở cửa. Chỉ cần đúng việc đó."],
+    "expect": {"draft": false}
+  }
+]

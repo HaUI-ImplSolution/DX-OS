@@ -33,6 +33,8 @@ Hai nơi đó được máy kiểm ở mỗi pull request, tài liệu này ch�
 | Python 3.13 (image alpine) | Python-2.0 (PSF), giấy phép của các gói Alpine của image | Chạy cầu nối MQTT (tùy chọn) | Image chính thức có sẵn CPython, nên cầu nối là một tệp script không cần dựng image riêng | Image chính thức ghim digest; cầu nối chỉ dùng thư viện chuẩn của Python, nằm ở `deploy/mqtt/` |
 | Spring Boot, Java 21 | Apache-2.0, GPL-2.0 with Classpath Exception | Khung dịch vụ lõi | Khung phổ biến, có sẵn bảo mật OAuth2, Flyway và kiểm dữ liệu; ranh giới module kiểm được lúc biên dịch | Eclipse Temurin chạy nguyên bản |
 | react-admin, MUI | MIT | Giao diện dựng từ metadata | Có sẵn danh sách, form và trường cho các kiểu trường của mô hình; một mô hình nạp lúc chạy không cần build lại giao diện | Chỉ dùng phần MIT, không dùng gói Enterprise |
+| MCP TypeScript SDK | MIT, Apache-2.0 | Máy chủ MCP của dịch vụ soạn mô hình | SDK chính thức của chuẩn mở Model Context Protocol, nên Agent nào theo chuẩn cũng nối được | Gói npm dùng nguyên bản trong `authoring/` |
+| Fastify, jose | MIT | Khung HTTP và kiểm token của dịch vụ soạn mô hình | Nhỏ, viết bằng TypeScript chạy trên cùng image Node với trợ lý | Gói npm trong `authoring/`, image của dự án |
 | Monaco Editor, monaco-yaml | MIT | Trình soạn mô hình | Gợi ý và báo lỗi YAML theo JSON Schema của tệp mô hình | Chạy trong trình duyệt |
 | React Flow, Dagre, Smart Edge | MIT | Sơ đồ quy trình vẽ từ tệp đang soạn | Chỉ để xem quy trình, không để thiết kế | `frontend/src/console/` |
 | FullCalendar | MIT | Lịch đặt chỗ | Kéo thả để đổi giờ | |

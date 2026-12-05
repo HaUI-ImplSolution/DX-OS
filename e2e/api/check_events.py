@@ -55,9 +55,11 @@ def start_backend(extra_env=None):
 
 
 def gateway():
-    # The address of this machine as the backend container sees it.
+    # The address of this machine as the backend container sees it, on the default network of the stack: the backend
+    # is on other networks too.
     container = rt.sh(rt.COMPOSE + ["ps", "-q", "backend"]).stdout.strip()
-    return rt.sh(["docker", "inspect", "-f", "{{range .NetworkSettings.Networks}}{{.Gateway}}{{end}}", container]).stdout.strip()
+    networks = json.loads(rt.sh(["docker", "inspect", "-f", "{{json .NetworkSettings.Networks}}", container]).stdout)
+    return next(network["Gateway"] for name, network in networks.items() if name.endswith("_default"))
 
 
 def delivered(event_id=None, code=200):

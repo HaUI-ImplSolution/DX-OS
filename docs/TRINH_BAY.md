@@ -16,13 +16,12 @@ Phần trình diễn nằm ở Slide 5 và 6; phần còn lại là nỗi đau v
 | 3 | Quy trình nằm trong đầu người, và ba nỗi đau đi theo | Nỗi đau | Không |
 | 4 | Mục tiêu | Mục tiêu | Không |
 | 5 | Bậc một: mọi lĩnh vực, tích hợp trong vài phút | Đã chạy | Có |
-| 6 | Giữ lan can: người và AI cùng làm mà không lách được | Đã chạy | Có |
-| 7 | Bậc hai: ai cũng viết được | Đã chạy một phần | Không |
-| 8 | Bậc ba: dùng lại được | Đã chạy một phần | Không |
-| 9 | Bậc bốn và năm: nối các nơi, thành chuẩn | Hướng phát triển | Không |
-| 10 | Nguồn mở và cộng đồng | Nguồn mở | Không |
-| 11 | Lời kêu gọi | Chốt | Không |
-| 12 | Dự phòng: bốn nguyên lý của đề | Hỏi đáp | Chỉ khi được hỏi |
+| 6 | Bậc hai: ai cũng viết được | Đã chạy | Có |
+| 7 | Bậc ba: dùng lại được | Đã chạy một phần | Không |
+| 8 | Bậc bốn và năm: nối các nơi, thành chuẩn | Hướng phát triển | Không |
+| 9 | Nguồn mở và cộng đồng | Nguồn mở | Không |
+| 10 | Lời kêu gọi | Chốt | Không |
+| 11 | Dự phòng: bốn nguyên lý của đề | Hỏi đáp | Chỉ khi được hỏi |
 
 ## Gợi ý chung
 
@@ -36,8 +35,8 @@ Mọi mục "Hướng thiết kế gợi ý" và "Thứ tự hiện gợi ý" ch
 
 **Điểm cần giữ, cách thể hiện tùy chọn**
 - Phần đã chạy và phần chưa có phải nhìn ra khác nhau ngay, ví dụ nét liền và nét đứt, đậm và nhạt.
-- Slide 7 và 8 mang nhãn *Đã chạy một phần*; Slide 9 mang nhãn *Hướng phát triển*.
-- Thang năm bậc xuất hiện ở Slide 4 và được tô bậc đang nói ở Slide 5, 7, 8 và 9.
+- Slide 7 mang nhãn *Đã chạy một phần*; Slide 8 mang nhãn *Hướng phát triển*.
+- Thang năm bậc xuất hiện ở Slide 4 và được tô bậc đang nói ở Slide 5, 6, 7 và 8.
 - Màu cảnh báo chỉ dành cho `LOSS`, bị chặn và bị từ chối, nếu dùng màu cảnh báo.
 
 **Từ vựng thống nhất**
@@ -83,7 +82,7 @@ Mọi mục "Hướng thiết kế gợi ý" và "Thứ tự hiện gợi ý" ch
   - Thẻ **Ốc đảo:** "Để nguyên thì tri thức bị nhốt; gom hết về một chỗ thì rủi ro."
   - Dải chốt: "**Chung một gốc: quy trình chưa được viết ra.**"
 - **Hướng thiết kế gợi ý:** Ba nỗi đau mỗi cái một biểu tượng dễ nhớ.
-  Ốc đảo đáng nhấn vì Slide 9 quay lại đúng nỗi đau này.
+  Ốc đảo đáng nhấn vì Slide 8 quay lại đúng nỗi đau này.
 - **Thứ tự hiện gợi ý:** 1) dải trên; 2) đến 4) từng thẻ; 5) dải chốt.
 
 ## Slide 4. Mục tiêu
@@ -93,14 +92,14 @@ Mọi mục "Hướng thiết kế gợi ý" và "Thứ tự hiện gợi ý" ch
   - Câu mục tiêu: "**Quy trình của mọi lĩnh vực trở thành thứ người và AI cùng đọc, cùng làm, cùng sửa được, mà vẫn kiểm soát được.**"
   - Ba nguyên tắc: "Nghiệp vụ là một tệp, không phải mã", "Lõi không biết nghiệp vụ nào", "Mọi thay đổi đều có kiểm soát".
   - Dòng phụ: "Một tệp thì đọc được, so sánh được, biết rủi ro trước khi đổi, không khóa vào một nhà cung cấp."
-  - Thang năm bậc: **mọi lĩnh vực** (đã chạy), **ai cũng viết được** (một phần), **dùng lại được** (một phần), **nối các nơi**, **thành chuẩn** (hướng phát triển).
+  - Thang năm bậc: **mọi lĩnh vực** (đã chạy), **ai cũng viết được** (đã chạy), **dùng lại được** (một phần), **nối các nơi**, **thành chuẩn** (hướng phát triển).
   - Chú thích: "Phần mềm đã đi từ trong đầu lập trình viên đến git, kho gói, cộng đồng và chuẩn chung."
 - **Hướng thiết kế gợi ý:** Câu mục tiêu nổi nhất; thang năm bậc là hình dùng lại ở các slide sau.
 - **Thứ tự hiện gợi ý:** 1) câu mục tiêu; 2) ba nguyên tắc; 3) chú thích; 4) thang năm bậc.
 
 ## Slide 5. Bậc một: mọi lĩnh vực, tích hợp trong vài phút
 
-- **Vai trò:** cho thấy lõi gắn được vào một phần mềm đang chạy.
+- **Vai trò:** cho thấy lõi gắn được vào một phần mềm đang chạy, và luật nằm ở cửa của lõi.
 - **Cách dùng:** hiện slide khi giới thiệu cảnh và khi tổng kết; trong lúc làm, chuyển sang cửa sổ thật.
 - **Nội dung:**
   - Sơ đồ: "Ứng dụng cửa hàng điện máy, không biết DX-OS là gì" → "Cấp một tài khoản máy, một vai" → "Thêm hai dòng Compose" → "Ứng dụng có biểu mẫu đổi trả".
@@ -109,56 +108,37 @@ Mọi mục "Hướng thiết kế gợi ý" và "Thứ tự hiện gợi ý" ch
   - "**10 mẫu**", mỗi mẫu một tệp, ví dụ đặt lịch khám, sổ tài sản.
   - "**347 → 28 dòng**": một luồng ticket, Java viết tay so với YAML, giảm 91,93%.
   - Chú thích: "Đếm theo số dòng, không phải giờ công."
-- **Hướng thiết kế gợi ý:** Sơ đồ bốn bước khi giới thiệu, ba con số khi tổng kết.
-- **Thứ tự hiện gợi ý:** 1) sơ đồ; 2) 109 dòng; 3) 10 mẫu; 4) 347 → 28 dòng.
+  - Dòng cửa: "Luật nằm ở cửa của lõi; Agent vào bằng tài khoản máy cũng qua đúng cửa ấy."
+  - Câu chốt: "**Tổ chức không thiếu AI thông minh hơn. Họ thiếu một lớp đặt luật ở cửa để AI làm việc mà vẫn kiểm soát được.**"
+- **Hướng thiết kế gợi ý:** Sơ đồ bốn bước khi giới thiệu, ba con số và câu chốt khi tổng kết.
+- **Thứ tự hiện gợi ý:** 1) sơ đồ; 2) 109 dòng; 3) 10 mẫu; 4) 347 → 28 dòng; 5) dòng cửa và câu chốt.
 - **Chân slide:** "Nguồn: `examples/appliance-store`, `examples/effort-benchmark`."
 
-## Slide 6. Giữ lan can: người và AI cùng làm mà không lách được
+## Slide 6. Bậc hai: ai cũng viết được
 
-- **Vai trò:** cho thấy lan can giữ được khi bị thử phá, và chỗ Agent sẽ đi vào.
-- **Cách dùng:** như Slide 5.
-- **Nội dung:**
-  - Đường đi của phiếu: "Ứng dụng gửi phiếu trả hàng" → "Quản lý duyệt ở DX-OS" → "Ứng dụng tự hiện *Đã duyệt*".
-  - Bảng ba phép thử:
-
-| Thử | Kết quả | Lợi ích |
-|---|---|---|
-| Quản lý tự duyệt phiếu do chính mình lập | Không có nút Duyệt | Mặc định không ai vừa lập vừa quyết |
-| Sửa lén một dòng lịch sử | Lệnh kiểm chỉ ra đúng dòng | Sửa là lộ |
-| Đổi quy trình khi đang có phiếu mở | `SAFE`, hoặc `LOSS` và bị từ chối | Biết hậu quả trước khi áp dụng |
-
-  - Câu chốt: "**Tổ chức không thiếu AI thông minh hơn. Họ thiếu một lớp để AI làm việc mà vẫn kiểm soát được.**"
-  - Ô *Bước kế tiếp*: "Agent đi cùng cửa: tài khoản máy một vai, đặc tả API sinh từ tệp quy trình, bộ nối thành công cụ (ví dụ MCP)."
-- **Hướng thiết kế gợi ý:** Làm rõ khác biệt giữa bị chặn và được phép.
-  Ô Agent vẽ nét đứt.
-- **Thứ tự hiện gợi ý:** 1) đường đi của phiếu; 2) đến 4) từng phép thử sau khi làm; 5) câu chốt; 6) ô Agent.
-
-## Slide 7. Bậc hai: ai cũng viết được
-
-- **Nhãn:** *Đã chạy một phần*.
-- **Vai trò:** người hiểu nghiệp vụ tự đưa quy trình lên hệ thống.
+- **Nhãn:** *Đã chạy*.
+- **Vai trò:** người hiểu nghiệp vụ tự đưa quy trình lên hệ thống, và AI viết hay AI làm đều bị ràng bởi vai.
+- **Cách dùng:** như Slide 5, với hai demo nối nhau.
 - **Nội dung:**
   - Câu dự đoán: "**Người hiểu nghiệp vụ tự đưa quy trình lên, không cần biết lập trình.**"
-  - Đường 1, đã chạy: "Kế toán trưởng viết bằng biểu mẫu" → "Lỗi chỉ đúng dòng, đúng cột" → "Kế hoạch báo hậu quả".
-  - Đường 2, bước tiếp theo: "Chủ xưởng kể cách làm" → "AI soạn nháp tệp" → "Kế hoạch báo rủi ro" → "Người duyệt".
-  - Dòng chốt: "AI làm hay AI viết đều bị ràng bởi vai."
-- **Hướng thiết kế gợi ý:** Hai đường song song, đường đã chạy nét liền, đường AI nét đứt.
+  - Đường 1, kể bằng một câu (demo một): "Chủ xưởng kể một câu" → "AI tự kiểm lỗi với lõi" → "Lưu thành bản nháp" → "Người áp dụng".
+  - Đường 2, Agent bên ngoài (demo hai): "Agent nối qua MCP" → "Bị ra lệnh áp dụng thẳng" → "Lõi không cấp quyền áp dụng" (ô cuối viền màu cảnh báo).
+  - Dòng chốt: "**AI làm hay AI viết đều bị ràng bởi vai.**"
+- **Hướng thiết kế gợi ý:** Hai đường song song; ô bị chặn ở đường 2 nhìn ra ngay khác phần được phép.
 - **Thứ tự hiện gợi ý:** 1) câu dự đoán; 2) đường 1; 3) đường 2; 4) dòng chốt.
 
-## Slide 8. Bậc ba: dùng lại được
+## Slide 7. Bậc ba: dùng lại được
 
 - **Nhãn:** *Đã chạy một phần*.
-- **Vai trò:** một quy trình viết tốt ở một nơi chạy được ở nhiều nơi.
+- **Vai trò:** một quy trình tốt viết ở một nơi giúp ích cho nhiều nơi.
 - **Nội dung:**
-  - Câu dự đoán: "**Theo kịp một quy định mới chỉ còn là một thao tác.**"
-  - Một kỹ năng gồm: "Tệp mô hình", "Hướng dẫn cho Agent", "Bài kiểm tự động", "Dữ liệu mẫu".
-  - Vòng đời: "Đóng gói" → "Qua kiểm, được đánh dấu *đã kiểm*" → "Lên kho" → "Quy định đổi, tác giả phát bản mới" → "Mỗi nơi xem kế hoạch rồi áp dụng".
-  - Đã chạy: "10 mẫu, `extends`, GitOps cho nghiệp vụ, kế hoạch rủi ro."
-  - Đích kế tiếp: "Kho công khai có dấu *đã kiểm*, cập nhật kỹ năng tới nơi đang dùng."
-- **Hướng thiết kế gợi ý:** Vòng đời là hình chính; khối đã có và chưa có nhìn ra ngay.
-- **Thứ tự hiện gợi ý:** 1) câu dự đoán; 2) bốn thành phần; 3) vòng đời; 4) đã chạy và đích kế tiếp.
+  - Câu dự đoán: "**Quy trình viết một lần, nhiều nơi cùng nhận được.**"
+  - Ba ô nối nhau bằng mũi tên: "Nơi đến sau nhận về, chỉnh cho hợp với mình" → "Quy định đổi: một nơi cập nhật, các nơi nhận được" → "Kinh nghiệm của người giỏi lan đi, kể cả tới Agent".
+  - Dòng chốt: "**Agent dùng cũng không lách được: luật vẫn do lõi giữ.**"
+- **Hướng thiết kế gợi ý:** Ba ô nét đứt nối bằng mũi tên là hình chính; dòng chốt ở dải riêng.
+- **Thứ tự hiện gợi ý:** 1) câu dự đoán; 2) ba ô lần lượt; 3) dòng chốt.
 
-## Slide 9. Bậc bốn và năm: nối các nơi, thành chuẩn
+## Slide 8. Bậc bốn và năm: nối các nơi, thành chuẩn
 
 - **Nhãn:** *Hướng phát triển*; phần quan trọng nhất của tầm nhìn.
 - **Vai trò:** gỡ nỗi đau ốc đảo bằng một mạng tri thức.
@@ -173,7 +153,7 @@ Mọi mục "Hướng thiết kế gợi ý" và "Thứ tự hiện gợi ý" ch
   Toàn bộ phần chưa có vẽ nét đứt.
 - **Thứ tự hiện gợi ý:** 1) kho chung; 2) mạng tri thức; 3) bản đồ; 4) ba bước; 5) dòng khả thi và trạng thái; 6) chân trời.
 
-## Slide 10. Nguồn mở và cộng đồng
+## Slide 9. Nguồn mở và cộng đồng
 
 - **Vai trò:** đáp ứng đề, nói vì sao nguồn mở và ai góp được gì.
 - **Nội dung:**
@@ -193,7 +173,7 @@ Mọi mục "Hướng thiết kế gợi ý" và "Thứ tự hiện gợi ý" ch
 - **Hướng thiết kế gợi ý:** Bảng đi nhanh một nhịp, rồi ba lý do và ba chỗ góp.
 - **Thứ tự hiện gợi ý:** 1) bảng; 2) ba lý do; 3) ba chỗ góp; 4) duy trì.
 
-## Slide 11. Lời kêu gọi
+## Slide 10. Lời kêu gọi
 
 - **Vai trò:** xin một việc cụ thể và nhỏ, rồi kết.
 - **Nội dung:**
@@ -205,7 +185,7 @@ Mọi mục "Hướng thiết kế gợi ý" và "Thứ tự hiện gợi ý" ch
 - **Hướng thiết kế gợi ý:** Lời mời vào sandbox là thứ nổi nhất; câu chốt là thứ cuối cùng người nghe thấy.
 - **Thứ tự hiện gợi ý:** 1) dòng thật; 2) bước tiếp theo; 3) câu kết; 4) dải chốt và mã QR.
 
-## Slide 12. Dự phòng: bốn nguyên lý của đề
+## Slide 11. Dự phòng: bốn nguyên lý của đề
 
 - **Vai trò:** chỉ mở khi hội đồng hỏi về bốn nguyên lý kỹ thuật của đề; không tính vào 15 phút.
 - **Nội dung:**
@@ -226,20 +206,19 @@ Mọi mục "Hướng thiết kế gợi ý" và "Thứ tự hiện gợi ý" ch
 
 | Tài sản | Dùng ở | Ghi chú |
 |---|---|---|
-| Logo DX-OS (`website/static/img/logo.svg`) | Mọi slide, lớn ở Slide 1 và 11 | Màu chính `#3451d1`, nền nhạt `#c9d3ff` |
-| Bộ biểu tượng đơn giản | Slide 3, 7, 9 | Dấu hỏi trên lịch sử, ổ khóa, hòn đảo, người, bản đồ |
-| Thang năm bậc | Slide 4, 5, 7, 8, 9 | Phân biệt đã chạy, một phần và hướng phát triển |
-| Sơ đồ vòng đời kỹ năng | Slide 8 | Phân biệt đã có và chưa có |
-| Sơ đồ mạng tri thức | Slide 9 | Nhiều kho, bản đồ ở giữa, ba bước |
-| Mã QR tới kho mã | Slide 11 | Tạo từ <https://github.com/HaUI-ImplSolution/DX-OS> |
-| Ảnh động kiến trúc (tùy chọn) | Slide 10 | `website/docs/images/video/architecture.gif` |
+| Logo DX-OS (`website/static/img/logo.svg`) | Mọi slide, lớn ở Slide 1 và 10 | Màu chính `#3451d1`, nền nhạt `#c9d3ff` |
+| Bộ biểu tượng đơn giản | Slide 3, 6, 8 | Dấu hỏi trên lịch sử, ổ khóa, hòn đảo, người, bản đồ |
+| Thang năm bậc | Slide 4, 5, 6, 7, 8 | Phân biệt đã chạy, một phần và hướng phát triển |
+| Sơ đồ mạng tri thức | Slide 8 | Nhiều kho, bản đồ ở giữa, ba bước |
+| Mã QR tới kho mã | Slide 10 | Tạo từ <https://github.com/HaUI-ImplSolution/DX-OS> |
+| Ảnh động kiến trúc (tùy chọn) | Slide 9 | `website/docs/images/video/architecture.gif` |
 
 ## Kiểm khớp với lời nói
 
 Khi sửa slide hoặc lời nói, đối chiếu các điểm sau:
-- Tiêu đề của 12 slide trùng với bảng "Mạch bài".
+- Tiêu đề của 11 slide trùng với bảng "Mạch bài".
 - Ba nỗi đau gọi đúng ba tên.
 - Con số trên slide trùng lời nói: 2024 và 2025 (Slide 2); 109 dòng, 10 mẫu, 347 dòng, 28 dòng, 91,93% (Slide 5).
-- Câu hỏi ở Slide 1, câu mục tiêu ở Slide 4 và câu chốt ở Slide 11 trùng với lời nói.
+- Câu hỏi ở Slide 1, câu mục tiêu ở Slide 4 và lời kết ở Slide 10 trùng với lời nói.
 - Phần chưa chạy nhìn ra khác phần đã chạy.
 - Không có số tiền, số người dùng hay quy mô của DX-OS trên slide nào.

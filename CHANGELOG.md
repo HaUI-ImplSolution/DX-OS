@@ -49,6 +49,7 @@ Nâng cấp từ `2.1.2` giữ nguyên dữ liệu; một migration mới thêm 
 - Tài liệu kiến trúc, vận hành và kiểm thử, cùng README của các module, nêu phần soạn mô hình.
 - Bộ trả lời câu hỏi hội đồng, ma trận bằng chứng và bản đánh giá theo đề theo bản này.
 - Bài trình bày chung kết và kịch bản trình diễn gồm 11 slide; Slide 6 có hai demo: soạn mô hình bằng một câu và Agent qua MCP bị ép áp dụng thẳng.
+- Sơ đồ kiến trúc có thêm Agent qua MCP, dịch vụ soạn mô hình bằng AI, trợ lý nghiệp vụ và dịch vụ AI tùy chọn; phần Giới thiệu và Điểm nổi bật của README viết gọn, nói rõ AI chỉ lưu bản nháp.
 - `DEPENDENCIES.txt`, `docs/DEPENDENCY_INVENTORY.md` và SBOM theo các phiên bản dưới đây.
 
 ### Phụ thuộc

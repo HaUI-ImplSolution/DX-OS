@@ -46,7 +46,7 @@ Mười câu định hướng ở mục 13 của [đề thi](https://vfossa.vn/t
 
 ## 1. Open-Core nằm ở đâu, và bốn dịch vụ bắt buộc được cung cấp thế nào?
 
-**Hay bị hỏi ở:** Slide 4 và 10.
+**Hay bị hỏi ở:** Slide 4 và 9.
 
 Lõi là các dịch vụ không có trang cho người dùng cuối; mọi thứ qua API.
 
@@ -68,7 +68,7 @@ Lõi là các dịch vụ không có trang cho người dùng cuối; mọi th�
 
 ## 2. Vì sao chọn kiến trúc và stack này?
 
-**Hay bị hỏi ở:** Slide 10.
+**Hay bị hỏi ở:** Slide 9.
 
 Mỗi việc dùng một phần mềm nguồn mở trưởng thành; đội tự viết phần nối chúng theo một tệp mô hình.
 
@@ -91,7 +91,7 @@ Không đổi lõi: nghiệp vụ nằm hoàn toàn trong tệp mô hình.
 
 ## 4. Điểm nào thể hiện H-P-D-I thay vì một dashboard CRUD?
 
-**Hay bị hỏi ở:** Slide 6 và 10.
+**Hay bị hỏi ở:** Slide 6 và 9.
 
 Quy tắc nằm ở máy chủ và ở quy trình, không ở giao diện.
 
@@ -141,7 +141,7 @@ Phát hiện được, không ngăn được; ngăn thì cần bên nhận giữ
 
 ## 8. Dựng lại từ mã nguồn trên máy mới được không, mất mạng thì sao?
 
-**Hay bị hỏi ở:** Slide 5 và 10.
+**Hay bị hỏi ở:** Slide 5 và 9.
 
 Được, hai đường, và chạy được khi không có mạng sau khi đã cài.
 
@@ -154,7 +154,7 @@ Phát hiện được, không ngăn được; ngăn thì cần bên nhận giữ
 
 ## 9. Một thành phần ngừng thì sao, từ 100 lên 100.000 người dùng thì sao?
 
-**Hay bị hỏi ở:** Slide 10.
+**Hay bị hỏi ở:** Slide 9.
 
 Lỗi được xử lý ở từng bước; về quy mô, chưa đo ở mức 100.000.
 
@@ -191,7 +191,7 @@ Chạy thật, qua API, trên hai hệ thống riêng; dữ liệu là dữ li�
 
 ## 12. Kiểm thử và CI bao phủ đến đâu?
 
-**Hay bị hỏi ở:** Slide 10.
+**Hay bị hỏi ở:** Slide 9.
 
 Mọi thay đổi đi qua cùng một bộ kiểm trên stack thật; không có đường tắt.
 
@@ -203,7 +203,7 @@ Mọi thay đổi đi qua cùng một bộ kiểm trên stack thật; không có
 
 ## 13. Bốn nguyên lý kỹ thuật của đề được đáp ứng ra sao?
 
-**Hay bị hỏi ở:** Slide 10 và 12.
+**Hay bị hỏi ở:** Slide 9 và 11.
 
 Cả bốn đáp ứng ở mức một máy chạy Compose; phần còn thiếu nêu rõ trong bảng.
 
@@ -214,11 +214,11 @@ Cả bốn đáp ứng ở mức một máy chạy Compose; phần còn thiếu 
 | (iii) Quản trị dữ liệu, phả hệ, chất lượng | Trang Danh mục dữ liệu ở `/console`, chất lượng dữ liệu (độ đầy đủ, độ mới), `dxos history verify` | Phả hệ dừng ở mô hình, chưa đến từng trường |
 | (iv) Zero-Trust, GitOps, kiểm dịch mã độc, tự phục hồi | Token kiểm ở gateway và backend, tệp EICAR bị chặn, `dxos gitops status`, `dxos reconcile` dựng lại container bị xóa | Một máy chạy Compose |
 
-- **Bằng chứng:** `docs/DEMO.md`, Slide 12; [`DANH_GIA.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/DANH_GIA.md); câu 5 và 14.
+- **Bằng chứng:** `docs/DEMO.md`, Slide 11; [`DANH_GIA.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/DANH_GIA.md); câu 5 và 14.
 
 ## 14. Còn gì chưa làm, và đề nêu bảy cụm Tầng 1 thì còn thiếu cụm nào?
 
-**Hay bị hỏi ở:** Slide 11.
+**Hay bị hỏi ở:** Slide 10.
 
 Chưa có người dùng thật; phần AI còn hẹp; bốn dịch vụ bắt buộc đủ, ba cụm còn lại một phần hoặc chưa có.
 
@@ -235,7 +235,7 @@ Chưa có người dùng thật; phần AI còn hẹp; bốn dịch vụ bắt b
 
 ## 15. AI nằm ở đâu, giới hạn là gì?
 
-**Hay bị hỏi ở:** Slide 6 và 7.
+**Hay bị hỏi ở:** Slide 6.
 
 Trợ lý đề xuất giá trị một trường, và phần tùy chọn để AI soạn tệp mô hình; cả hai đều do người xác nhận.
 
@@ -262,7 +262,7 @@ Trợ lý đề xuất giá trị một trường, và phần tùy chọn để 
 
 ## 16. Giấy phép của dự án và các thành phần tuân thủ thế nào?
 
-**Hay bị hỏi ở:** Slide 10.
+**Hay bị hỏi ở:** Slide 9.
 
 Mã của đội Apache-2.0, thành phần bên thứ ba đều theo giấy phép OSI; ngoại lệ nêu tên kèm lý do.
 
@@ -276,7 +276,7 @@ Mã của đội Apache-2.0, thành phần bên thứ ba đều theo giấy phé
 
 ## 17. ClamAV là GPL-2.0, chạy cạnh mã Apache-2.0 có lây giấy phép không?
 
-**Hay bị hỏi ở:** Slide 10.
+**Hay bị hỏi ở:** Slide 9.
 
 Không lây: ClamAV chạy là một container riêng, mã của đội không liên kết với nó.
 
@@ -289,7 +289,7 @@ Không lây: ClamAV chạy là một container riêng, mã của đội không l
 
 ## 18. Thượng nguồn đổi giấy phép thì sao?
 
-**Hay bị hỏi ở:** Slide 10.
+**Hay bị hỏi ở:** Slide 9.
 
 Bản đã ghim giữ giấy phép của nó; CI kiểm giấy phép của đúng phiên bản đang dùng mỗi khi đổi phiên bản và hàng tuần.
 
@@ -302,7 +302,7 @@ Bản đã ghim giữ giấy phép của nó; CI kiểm giấy phép của đún
 
 ## 19. Bộ phân loại AI dùng mô hình và dữ liệu giấy phép gì?
 
-**Hay bị hỏi ở:** Slide 7.
+**Hay bị hỏi ở:** Slide 6.
 
 Mô hình đội tự huấn luyện, không dùng mô hình ngoài; dữ liệu theo CC-BY-4.0 trong phạm vi đội có quyền.
 
@@ -315,7 +315,7 @@ Mô hình đội tự huấn luyện, không dùng mô hình ngoài; dữ liệu
 
 ## 20. Mã có phần do công cụ AI viết, đưa vào Apache-2.0 được không?
 
-**Hay bị hỏi ở:** Slide 10.
+**Hay bị hỏi ở:** Slide 9.
 
 Đội công khai việc dùng công cụ, người gửi chịu trách nhiệm về từng thay đổi và về giấy phép của nó.
 
@@ -328,7 +328,7 @@ Mô hình đội tự huấn luyện, không dùng mô hình ngoài; dữ liệu
 
 ## 21. Ai giữ bản quyền, đóng góp được nhận theo cơ chế nào?
 
-**Hay bị hỏi ở:** Slide 10.
+**Hay bị hỏi ở:** Slide 9.
 
 Tên ghi ở `NOTICE` và header là HaUI-ImplSolution; đóng góp vào theo chính Apache-2.0, chưa có CLA hay DCO.
 
@@ -380,7 +380,7 @@ Một lớp giữ lan can cho người và AI cùng làm việc trong tổ chứ
 
 ## 24. Đã có người dùng thật chưa, ba nỗi đau lấy từ đâu?
 
-**Hay bị hỏi ở:** Slide 3 và 11.
+**Hay bị hỏi ở:** Slide 3 và 10.
 
 Chưa; ba nỗi đau là giả thuyết của đội.
 
@@ -430,7 +430,7 @@ Nếu hệ thống đó đã giữ trách nhiệm đầy đủ thì không cần
 
 ## 28. Hôm nay Agent làm được gì, để AI sửa quy trình có nguy hiểm không?
 
-**Hay bị hỏi ở:** Slide 6 và 7.
+**Hay bị hỏi ở:** Slide 6.
 
 Hôm nay Agent là một tài khoản máy với vai hẹp; vòng AI tự cải tiến là kế hoạch và không có đường tắt.
 
@@ -444,7 +444,7 @@ Hôm nay Agent là một tài khoản máy với vai hẹp; vòng AI tự cải 
 
 ## 29. Kho kỹ năng khác kho prompt ở đâu, ai bảo đảm một kỹ năng an toàn?
 
-**Hay bị hỏi ở:** Slide 8.
+**Hay bị hỏi ở:** Slide 7.
 
 Một kỹ năng là tệp mô hình mà lõi ép thực thi, không phải lời hướng dẫn; tổ chức áp dụng vẫn chịu trách nhiệm về quy trình mình lấy về.
 
@@ -456,7 +456,7 @@ Một kỹ năng là tệp mô hình mà lõi ép thực thi, không phải lờ
 
 ## 30. Mạng tri thức là gì, sao các bên chịu tham gia, bên kia có làm hại mình không?
 
-**Hay bị hỏi ở:** Slide 9.
+**Hay bị hỏi ở:** Slide 8.
 
 Mỗi Agent có kho tri thức riêng và biết phải hỏi ở đâu, thay vì gom dữ liệu về một chỗ; đây là hướng phát triển, nền móng mới có một phần.
 
@@ -470,7 +470,7 @@ Mỗi Agent có kho tri thức riêng và biết phải hỏi ở đâu, thay v�
 
 ## 31. Đã có chuẩn mở nào cho việc này chưa, DX-OS định đi đến đâu?
 
-**Hay bị hỏi ở:** Slide 9.
+**Hay bị hỏi ở:** Slide 8.
 
 Có chuẩn cho từng phần; đội chưa khảo sát đủ sâu để nói chuẩn nào dùng lại được, và chưa có đặc tả riêng.
 
@@ -482,7 +482,7 @@ Có chuẩn cho từng phần; đội chưa khảo sát đủ sâu để nói ch
 
 ## 32. Tầm nhìn rộng hơn nhiều so với bản chạy, sao không làm sâu một thứ?
 
-**Hay bị hỏi ở:** Slide 4 và 9.
+**Hay bị hỏi ở:** Slide 4 và 8.
 
 Đúng là rộng hơn nhiều, và thang năm bậc ở Slide 4 tách rõ; mọi hướng đứng trên cùng một lõi đã chạy.
 
@@ -492,7 +492,7 @@ Có chuẩn cho từng phần; đội chưa khảo sát đủ sâu để nói ch
 
 ## 33. Luật bảo vệ dữ liệu cá nhân: DX-OS giúp được gì?
 
-**Hay bị hỏi ở:** Slide 9 và 10.
+**Hay bị hỏi ở:** Slide 8 và 9.
 
 DX-OS giữ dữ liệu ở máy của đơn vị; đội không tuyên bố đạt chuẩn tuân thủ.
 
@@ -504,7 +504,7 @@ DX-OS giữ dữ liệu ở máy của đơn vị; đội không tuyên bố đ�
 
 ## 34. Nguồn mở thì dự án duy trì thế nào, cộng đồng đóng góp ra sao?
 
-**Hay bị hỏi ở:** Slide 10 và 11.
+**Hay bị hỏi ở:** Slide 9 và 10.
 
 Lõi vẫn mở và duy trì nhờ cộng đồng đóng góp; đội không nêu số tiền hay quy mô vì chưa có số liệu thật.
 

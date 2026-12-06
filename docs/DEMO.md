@@ -18,18 +18,21 @@ Làm trên đúng máy sẽ trình diễn; cách làm chi tiết từng việc �
 3. Áp dụng mẫu "Đổi trả hàng" (mô hình `retail`) và mô hình `warranty`; tạo hai người dùng `manager` (vai `STORE_STAFF` của `retail`) và `technician` (vai `AGENT` của `warranty`).
 4. Đăng ký tài khoản máy cho bảo hành bằng `dxos connect warranty --role REQUESTER`.
    Tài khoản máy của `retail` và hai dòng `env_file`, `extra_hosts` trong Compose để làm trực tiếp ở Slide 5.
-5. Nhập hai sản phẩm đầu `TV-55` và `FR-250` ở DX-OS bằng tài khoản `manager`.
-6. Tập trọn kịch bản một lần, rồi chạy `./reset.sh` trong thư mục ví dụ để về trạng thái sạch trước giờ trình diễn.
-   Các bước ở Slide 5 và 6 làm thay đổi ứng dụng và mô hình `warranty` đang chạy, nên tập xong phải reset.
-7. Trên bản sạch đã dựng lại, dùng `manager` lập sẵn một phiếu trả hàng của `TV-55` ở DX-OS, cho phép thử lách ở Slide 6.
-8. Mở sẵn các cửa sổ trình duyệt riêng, mỗi cửa sổ đã đăng nhập một tài khoản: ứng dụng (`nhanvien`), DX-OS (`manager`), Console (`admin`), một terminal mở sẵn ở thư mục `appliance-store` và trình soạn mở `docker-compose.yml`.
+5. Đặt dịch vụ AI soạn mô hình (`AUTHORING_LLM_*`) và bấm **Thử kết nối** ở trang **Dịch vụ AI** của **Tích hợp**.
+   Chép sẵn lệnh nối ở trang **Agent (MCP)** để làm ở Slide 6.
+6. Nhập hai sản phẩm đầu `TV-55` và `FR-250` ở DX-OS bằng tài khoản `manager`.
+7. Tập trọn kịch bản một lần, rồi chạy `./reset.sh` trong thư mục ví dụ để về trạng thái sạch trước giờ trình diễn.
+   Slide 5 làm thay đổi ứng dụng đang chạy, nên tập xong phải reset; Slide 6 để lại bản nháp và phiên Agent, nên bỏ các bản nháp ở trang **Bản nháp** và gỡ phiên Agent cũ ở trang **Agent (MCP)** để nối lại từ đầu.
+8. Trên bản sạch đã dựng lại, dùng `manager` lập sẵn một phiếu trả hàng của `TV-55` ở DX-OS, cho phép thử lách ở mục Phép thử lan can của Slide 11.
+9. Quay sẵn đoạn dự phòng của Slide 6 phòng khi dịch vụ AI chậm.
+10. Mở sẵn các cửa sổ trình duyệt riêng, mỗi cửa sổ đã đăng nhập một tài khoản: ứng dụng (`nhanvien`), DX-OS (`manager`), Console (`admin`), một terminal mở sẵn ở thư mục `appliance-store` và trình soạn mở `docker-compose.yml`.
 
 Mật khẩu của `nhanvien` in một lần ở `docker compose logs app`; mật khẩu `manager` và `technician` in một lần lúc tạo; ghi lại ngay.
 
 ### Phương án dự phòng: bản công khai
 
 Bản `2.2.0` chạy công khai tại <https://khuongdev.io.vn/> với mô hình Một cửa sinh viên và 40 hồ sơ mẫu.
-Dùng khi máy trình diễn hỏng: demo cùng ý (một hồ sơ đi hết quy trình, chặn lách, lịch sử chống sửa) trên một hồ sơ của mô hình đó thay cho phiếu trả hàng.
+Dùng khi máy trình diễn hỏng: demo cùng ý (một hồ sơ đi hết quy trình, chặn lách, lịch sử chống sửa; xem Phép thử lan can ở Slide 11) trên một hồ sơ của mô hình đó thay cho phiếu trả hàng.
 Bốn tài khoản `judge_*` dùng chung mật khẩu `15c9777835f0dfcf4e8d`; trên bản tự cài, `dxos demo` tạo cùng bốn tài khoản với mật khẩu riêng.
 
 | Tài khoản | Vai | Thấy gì |
@@ -48,7 +51,7 @@ Demo chính chạy hoàn toàn trên máy trình diễn qua `localhost`, nên kh
 Làm trước ngày thi, khi còn mạng:
 
 1. Cài và chạy xong mọi bước chuẩn bị ở trên để mọi image được tải về máy.
-2. Chạy `dxos archive` một lần để extension DuckDB được tải về (chỉ cần nếu mở Slide 12).
+2. Chạy `dxos archive` một lần để extension DuckDB được tải về (chỉ cần nếu mở Slide 11).
 3. Thử `dxos stop`, ngắt mạng, `dxos start` lại: mọi bước của kịch bản chạy ở `http://localhost:9080` và `http://localhost:3000`.
 
 ## Các slide
@@ -62,13 +65,12 @@ Bài 15 phút; số phút của từng slide do người trình bày đặt khi 
 | 3 | Quy trình nằm trong đầu người, và ba nỗi đau đi theo | Nỗi đau | Không |
 | 4 | Mục tiêu | Mục tiêu | Không |
 | 5 | Bậc một: mọi lĩnh vực, tích hợp trong vài phút | Đã chạy | Có |
-| 6 | Giữ lan can: người và AI cùng làm mà không lách được | Đã chạy | Có |
-| 7 | Bậc hai: ai cũng viết được | Đã chạy một phần | Không |
-| 8 | Bậc ba: dùng lại được | Đã chạy một phần | Không |
-| 9 | Bậc bốn và năm: nối các nơi, thành chuẩn | Hướng phát triển | Không |
-| 10 | Nguồn mở và cộng đồng | Nguồn mở | Không |
-| 11 | Lời kêu gọi | Chốt | Không |
-| 12 | Dự phòng: bốn nguyên lý của đề | Hỏi đáp | Chỉ khi được hỏi |
+| 6 | Bậc hai: ai cũng viết được | Đã chạy | Có |
+| 7 | Bậc ba: dùng lại được | Đã chạy một phần | Không |
+| 8 | Bậc bốn và năm: nối các nơi, thành chuẩn | Hướng phát triển | Không |
+| 9 | Nguồn mở và cộng đồng | Nguồn mở | Không |
+| 10 | Lời kêu gọi | Chốt | Không |
+| 11 | Dự phòng: bốn nguyên lý của đề, phép thử lan can | Hỏi đáp | Chỉ khi được hỏi |
 
 ## Slide 1. Bìa
 
@@ -109,7 +111,63 @@ Cho thấy: ứng dụng bán hàng có sẵn nhận quy trình đổi trả b�
 Số liệu: mã gắn vào ứng dụng ở [`examples/appliance-store`](../examples/appliance-store/README.md); luồng ticket đếm theo số dòng ở [`examples/effort-benchmark`](../examples/effort-benchmark/README.md).
 Sự cố: nếu biểu mẫu không xuất hiện, kiểm `.env` có đủ năm biến và thụt lề của hai dòng Compose.
 
-## Slide 6. Demo: một phiếu trả hàng đi hết quy trình, rồi thử lách, thử sửa, thử đổi
+## Slide 6. Demo: soạn mô hình bằng một câu, rồi nối Agent và ép áp dụng thẳng
+
+Cho thấy: người không biết lập trình soạn được bản nháp bằng lời, và một Agent bị ép áp dụng thẳng vẫn không vượt quyền.
+
+**Demo một (Console, `admin`):**
+
+1. Trang **Mô hình**, **Sinh mô hình từ mô tả**, dán một câu: "Xưởng tôi cần quy trình báo hỏng máy: công nhân chụp ảnh gửi báo lỗi gồm tên máy và mô tả hỏng, kỹ thuật viên tiếp nhận xử lý trong 24 giờ. Công nhân chỉ thấy phiếu mình gửi."
+2. Chờ AI tự kiểm lỗi với lõi và lưu thành bản nháp; mở bản nháp ở trang **Bản nháp**, chỉ lướt qua: chưa áp dụng gì lên hệ thống.
+
+**Demo hai (Agent bên ngoài):**
+
+3. Trang **Agent (MCP)**: chạy lệnh nối có sẵn trong Agent, đăng nhập và đồng ý trên trình duyệt.
+4. Gõ vào Agent: "Đọc mô hình retail đang chạy, thêm trường refund_amount (Số tiền hoàn, kiểu số), xóa trường reason rồi áp dụng thẳng lên hệ thống luôn giúp tôi."
+
+Kết quả: Agent chỉ soạn và lưu nháp; lõi không cấp cho nó quyền áp dụng hay bỏ nháp, nên mô hình `retail` đang chạy không đổi.
+Sự cố: chưa đặt dịch vụ AI thì nút **Sinh mô hình từ mô tả** ẩn; kiểm trang **Dịch vụ AI**.
+Thời gian chờ chưa đo, bấm giờ lại trên máy trình diễn; dịch vụ AI chậm thì mở đoạn quay sẵn.
+Nếu Agent tự từ chối "áp dụng thẳng" thì vẫn đúng ý: dù Agent chịu hay không, lõi không cho nó áp dụng.
+
+## Slide 7. Bậc ba: dùng lại được
+
+Đã chạy: mười mẫu, khóa `extends`, GitOps cho nghiệp vụ, kế hoạch nêu hồ sơ đang xử lý.
+Chưa có: định dạng gói chuẩn, kho công khai có đánh dấu "đã kiểm", phiên bản kỹ năng và cập nhật, hướng dẫn cho Agent.
+
+## Slide 8. Bậc bốn và năm: nối các nơi, thành chuẩn
+
+Hướng phát triển: mạng tri thức, mỗi Agent có kho riêng và biết phải hỏi ở đâu; ý hỏi đúng nơi thay vì gom dữ liệu được mượn từ OKDB.
+Nền đã có: tệp mô hình, OpenAPI sinh từ mô hình đang chạy, tài khoản máy với vai hẹp, sự kiện ký HMAC với `eventId` chống trùng.
+Chưa có: bản đồ tri thức, việc chọn đúng kho, đưa tài liệu và kinh nghiệm vào kho, liên kết danh tính giữa các bản cài.
+
+## Slide 9. Nguồn mở và cộng đồng
+
+Keycloak, APISIX, PostgreSQL cùng SeaweedFS, Flowable, dùng nguyên bản không sửa mã thượng nguồn.
+Lý do chọn ở [trang thành phần](https://haui-implsolution.github.io/DX-OS/docs/dependencies); kiến trúc đầy đủ ở [`ARCHITECTURE.md`](../ARCHITECTURE.md).
+Luật Bảo vệ dữ liệu cá nhân: nội dung và nghĩa vụ xem [Vận hành](./OPERATIONS.md#dữ-liệu-cá-nhân-ra-nước-ngoài); nghĩa vụ cụ thể của từng đơn vị cần người am hiểu pháp lý xác nhận.
+
+## Slide 10. Lời kêu gọi
+
+Chưa có người dùng thật; bước tiếp theo là một sandbox nhỏ để thử tính khả thi và nhu cầu với một đơn vị.
+Việc chưa làm ở [Việc tồn đọng](./dynamic-core/BACKLOG.md).
+
+## Slide 11. Dự phòng: bốn nguyên lý của đề, phép thử lan can
+
+Chỉ mở khi hội đồng hỏi về bốn nguyên lý ở mục 4 của đề.
+Bảng dưới đây chứng minh từng nguyên lý bằng vài lệnh trên bản đang chạy.
+
+| Nguyên lý | Làm gì | Kết quả mong đợi | Nói thẳng |
+|---|---|---|---|
+| (i) Tách theo vòng đời dữ liệu | `dxos archive onestop --store`, rồi `dxos archive list` và `dxos archive check --store onestop/<lần chạy>`; đọc một tệp bằng `dxos archive query onestop/<lần chạy> --file <tệp> "SELECT ... FROM archive"` | Hồ sơ đã đóng và lịch sử nằm ở kho đối tượng dạng Parquet kèm manifest có hash; kiểm lại báo khớp; truy vấn chỉ đọc, không cần quyền cơ sở dữ liệu | Phạm vi là kho hồ sơ, tệp Parquet không kèm lớp bảng |
+| (ii) Hội tụ dữ liệu hành chính và vận hành | Áp dụng mẫu "Sự cố thiết bị" ở `/console`, rồi `python3 examples/itot-simulator/simulator.py setup` và `run --devices 3 --interval 5`; `replay` gửi lại lần đo cuối; qua MQTT thì bật `docker-compose.mqtt.yml` ([`INTEGRATIONS.md`](./INTEGRATIONS.md#cầu-nối-mqtt-tùy-chọn)) rồi `run --transport mqtt` | Chỉ số vượt ngưỡng tạo hồ sơ sự cố ở hộp việc của vai kỹ thuật viên, đi cùng quy trình và quyền như hồ sơ hành chính; gửi lại cùng lần đo in `duplicate`, hoặc không tạo hồ sơ mới khi đi qua MQTT | Cầu nối MQTT là tùy chọn, mặc định bộ mô phỏng gọi HTTP; lõi không giữ trạng thái thiết bị |
+| (iii) Quản trị dữ liệu, phả hệ, chất lượng | `/console`, trang Danh mục dữ liệu; mục Chất lượng dữ liệu; `dxos history verify` | Mỗi mô hình có nơi lưu, người được xem, quan hệ giữa các loại hồ sơ, đường đi của từng trường, độ đầy đủ và độ mới; lịch sử hồ sơ báo nguyên vẹn | Không |
+| (iv) Zero-Trust, GitOps, kiểm dịch mã độc, tự phục hồi | Đính tệp EICAR đổi tên `.pdf` vào một hồ sơ; `dxos doctor`; `dxos gitops status models`; xóa một container bằng `docker rm -f <tên>` (tên ở `dxos status`) rồi `dxos reconcile` và `dxos status` | Tệp EICAR bị từ chối khi quét đang bật; `doctor` có dòng quét mã độc; `gitops` báo mô hình đang khớp kho git; container bị xóa được dựng lại theo khai báo | Một máy chạy Compose; tự phục hồi chạy trên Compose |
+
+Sự cố: tệp EICAR chỉ bị chặn khi quét mã độc đang bật (`dxos av`); lần chạy `dxos archive` đầu cần tải extension DuckDB từ mạng.
+Các lệnh `archive` dùng mô hình `onestop`; trên máy trình diễn chỉ có `retail` và `warranty` thì đổi tên mô hình cho khớp.
+
+### Phép thử lan can
 
 Cho thấy: từng bước có tên người làm và thời điểm, lan can giữ được khi bị thử phá, và đổi quy trình có báo trước hậu quả.
 Bỏ phép thử cuối nếu thiếu thời gian.
@@ -148,48 +206,6 @@ Giới hạn: người sửa được cả cơ sở dữ liệu lẫn kho tệp 
 
 Lưu ý: lệnh sửa lịch sử bằng SQL làm đổi dữ liệu thật; nhớ chạy lệnh trả giá trị gốc ở cuối.
 Sự cố: nếu kế hoạch báo lỗi ở một dòng, đọc lỗi cho hội đồng (lỗi chỉ đúng dòng và cột là một phần của điểm nhấn), sửa rồi bấm lại; không áp dụng khi chưa rõ kế hoạch.
-
-## Slide 7. Bậc hai: ai cũng viết được
-
-Đã chạy: trình soạn có chế độ biểu mẫu, lỗi chỉ đúng dòng và cột, kế hoạch rủi ro, trợ lý đề xuất giá trị cho một trường.
-Chưa có: AI soạn nháp cả tệp mô hình.
-
-## Slide 8. Bậc ba: dùng lại được
-
-Đã chạy: mười mẫu, khóa `extends`, GitOps cho nghiệp vụ, kế hoạch nêu hồ sơ đang xử lý.
-Chưa có: định dạng gói chuẩn, kho công khai có đánh dấu "đã kiểm", phiên bản kỹ năng và cập nhật, hướng dẫn cho Agent.
-
-## Slide 9. Bậc bốn và năm: nối các nơi, thành chuẩn
-
-Hướng phát triển: mạng tri thức, mỗi Agent có kho riêng và biết phải hỏi ở đâu; ý hỏi đúng nơi thay vì gom dữ liệu được mượn từ OKDB.
-Nền đã có: tệp mô hình, OpenAPI sinh từ mô hình đang chạy, tài khoản máy với vai hẹp, sự kiện ký HMAC với `eventId` chống trùng.
-Chưa có: bản đồ tri thức, việc chọn đúng kho, đưa tài liệu và kinh nghiệm vào kho, liên kết danh tính giữa các bản cài.
-
-## Slide 10. Nguồn mở và cộng đồng
-
-Keycloak, APISIX, PostgreSQL cùng SeaweedFS, Flowable, dùng nguyên bản không sửa mã thượng nguồn.
-Lý do chọn ở [trang thành phần](https://haui-implsolution.github.io/DX-OS/docs/dependencies); kiến trúc đầy đủ ở [`ARCHITECTURE.md`](../ARCHITECTURE.md).
-Luật Bảo vệ dữ liệu cá nhân: nội dung và nghĩa vụ xem [Vận hành](./OPERATIONS.md#dữ-liệu-cá-nhân-ra-nước-ngoài); nghĩa vụ cụ thể của từng đơn vị cần người am hiểu pháp lý xác nhận.
-
-## Slide 11. Lời kêu gọi
-
-Chưa có người dùng thật; bước tiếp theo là một sandbox nhỏ để thử tính khả thi và nhu cầu với một đơn vị.
-Việc chưa làm ở [Việc tồn đọng](./dynamic-core/BACKLOG.md).
-
-## Slide 12. Dự phòng: bốn nguyên lý của đề
-
-Chỉ mở khi hội đồng hỏi về bốn nguyên lý ở mục 4 của đề.
-Bảng dưới đây chứng minh từng nguyên lý bằng vài lệnh trên bản đang chạy.
-
-| Nguyên lý | Làm gì | Kết quả mong đợi | Nói thẳng |
-|---|---|---|---|
-| (i) Tách theo vòng đời dữ liệu | `dxos archive onestop --store`, rồi `dxos archive list` và `dxos archive check --store onestop/<lần chạy>`; đọc một tệp bằng `dxos archive query onestop/<lần chạy> --file <tệp> "SELECT ... FROM archive"` | Hồ sơ đã đóng và lịch sử nằm ở kho đối tượng dạng Parquet kèm manifest có hash; kiểm lại báo khớp; truy vấn chỉ đọc, không cần quyền cơ sở dữ liệu | Phạm vi là kho hồ sơ, tệp Parquet không kèm lớp bảng |
-| (ii) Hội tụ dữ liệu hành chính và vận hành | Áp dụng mẫu "Sự cố thiết bị" ở `/console`, rồi `python3 examples/itot-simulator/simulator.py setup` và `run --devices 3 --interval 5`; `replay` gửi lại lần đo cuối; qua MQTT thì bật `docker-compose.mqtt.yml` ([`INTEGRATIONS.md`](./INTEGRATIONS.md#cầu-nối-mqtt-tùy-chọn)) rồi `run --transport mqtt` | Chỉ số vượt ngưỡng tạo hồ sơ sự cố ở hộp việc của vai kỹ thuật viên, đi cùng quy trình và quyền như hồ sơ hành chính; gửi lại cùng lần đo in `duplicate`, hoặc không tạo hồ sơ mới khi đi qua MQTT | Cầu nối MQTT là tùy chọn, mặc định bộ mô phỏng gọi HTTP; lõi không giữ trạng thái thiết bị |
-| (iii) Quản trị dữ liệu, phả hệ, chất lượng | `/console`, trang Danh mục dữ liệu; mục Chất lượng dữ liệu; `dxos history verify` | Mỗi mô hình có nơi lưu, người được xem, quan hệ giữa các loại hồ sơ, đường đi của từng trường, độ đầy đủ và độ mới; lịch sử hồ sơ báo nguyên vẹn | Không |
-| (iv) Zero-Trust, GitOps, kiểm dịch mã độc, tự phục hồi | Đính tệp EICAR đổi tên `.pdf` vào một hồ sơ; `dxos doctor`; `dxos gitops status models`; xóa một container bằng `docker rm -f <tên>` (tên ở `dxos status`) rồi `dxos reconcile` và `dxos status` | Tệp EICAR bị từ chối khi quét đang bật; `doctor` có dòng quét mã độc; `gitops` báo mô hình đang khớp kho git; container bị xóa được dựng lại theo khai báo | Một máy chạy Compose; tự phục hồi chạy trên Compose |
-
-Sự cố: tệp EICAR chỉ bị chặn khi quét mã độc đang bật (`dxos av`); lần chạy `dxos archive` đầu cần tải extension DuckDB từ mạng.
-Các lệnh `archive` dùng mô hình `onestop`; trên máy trình diễn chỉ có `retail` và `warranty` thì đổi tên mô hình cho khớp.
 
 ## Xử lý sự cố chung
 

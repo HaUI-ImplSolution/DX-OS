@@ -48,6 +48,7 @@ Nâng cấp từ `2.1.2` giữ nguyên dữ liệu; một migration mới thêm 
 - Hướng dẫn người dùng, README, ảnh chụp và video theo bố cục và cách gọi mới của ứng dụng web.
 - Tài liệu kiến trúc, vận hành và kiểm thử, cùng README của các module, nêu phần soạn mô hình.
 - Bộ trả lời câu hỏi hội đồng, ma trận bằng chứng và bản đánh giá theo đề theo bản này.
+- Bài trình bày chung kết và kịch bản trình diễn gồm 11 slide; Slide 6 có hai demo: soạn mô hình bằng một câu và Agent qua MCP bị ép áp dụng thẳng.
 - `DEPENDENCIES.txt`, `docs/DEPENDENCY_INVENTORY.md` và SBOM theo các phiên bản dưới đây.
 
 ### Phụ thuộc

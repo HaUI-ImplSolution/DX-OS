@@ -376,7 +376,7 @@ Một lớp giữ lan can cho người và AI cùng làm việc trong tổ chứ
 - Hôm nay là một lõi nguồn mở dựng hệ thống hồ sơ có quy trình từ một tệp mô hình; nó gỡ hai nỗi đau: không chứng minh được và không dám đổi quy trình.
 - Giá trị của phần nhỏ này: kiểm được (tám mục kiểm tự động của kịch bản, mười ba bản phát hành từ `v1.0.0` đến `v2.2.0`, dựng hệ thống từ một tệp trong 71 giây) và là nền: sự kiện có chữ ký, chuỗi bằng chứng, tài khoản máy với vai hẹp và kế hoạch rủi ro đều đã chạy.
 - Ốc đảo và việc mỗi nơi dựng lại cùng một quy trình là hướng phát triển (kho kỹ năng, mạng tri thức), chưa chạy; thang năm bậc ở Slide 4 phân biệt phần đã chạy.
-- **Bằng chứng:** `python3 e2e/api/check_demo.py`; [Ma trận bằng chứng](./evidence-matrix.md); [`docs/TRINH_BAY.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/TRINH_BAY.md) slide 4, 5 và 6; `ROADMAP.md`.
+- **Bằng chứng:** `python3 e2e/api/check_demo.py`; [Ma trận bằng chứng](./evidence-matrix.md); [`docs/TRINH_BAY.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/TRINH_BAY.md) slide 4, 5, 6 và 11; `ROADMAP.md`.
 
 ## 24. Đã có người dùng thật chưa, ba nỗi đau lấy từ đâu?
 
@@ -388,7 +388,7 @@ Chưa; ba nỗi đau là giả thuyết của đội.
 - Ba nỗi đau (không chứng minh được, không dám đổi quy trình, ốc đảo) chưa qua phỏng vấn.
 - Hai vụ Air Canada và Replit là chuyện có thật nhưng đội đọc qua báo chí, chưa đọc hồ sơ gốc, và không dùng chúng như số liệu khảo sát.
 - Bước tiếp theo là một sandbox nhỏ để thử tính khả thi và nhu cầu: chạy thử một quy trình thật ở một đơn vị (duyệt hoàn tiền hoặc duyệt chi) để biết nỗi đau nào là thật; có thể ba nỗi đau không đúng như đội nghĩ, và đó chính là điều cần kiểm.
-- **Bằng chứng:** câu 14; slide 3 và 11 của `docs/TRINH_BAY.md`.
+- **Bằng chứng:** câu 14; slide 3 và 10 của `docs/TRINH_BAY.md`.
 
 ## 25. Hai vụ Air Canada và Replit, DX-OS có chặn được không, AI làm sai thì ai chịu trách nhiệm?
 
@@ -426,7 +426,7 @@ Nếu hệ thống đó đã giữ trách nhiệm đầy đủ thì không cần
 - Giá trị nằm ở việc người giữ quy trình đổi được quy trình bằng một tệp, biết trước hậu quả, và lịch sử khó sửa lén, mà không chờ nhà cung cấp.
 - Một hãng lớn có thể làm lớp tương tự; điều đội dựa vào là nguồn mở, chạy tại máy của người dùng, và quy trình là tệp mang đi được, không khóa vào một nhà cung cấp (xem câu 34).
 - Chưa có người dùng thật nên đội chưa biết chỗ nào thật sự đang thiếu; đội không có so sánh chi tiết với sản phẩm cụ thể.
-- **Bằng chứng:** `examples/appliance-store/README.md`; câu 24 và 26; slide 5 và 10 của `docs/TRINH_BAY.md`.
+- **Bằng chứng:** `examples/appliance-store/README.md`; câu 24 và 26; slide 5 và 9 của `docs/TRINH_BAY.md`.
 
 ## 28. Hôm nay Agent làm được gì, để AI sửa quy trình có nguy hiểm không?
 
@@ -440,7 +440,7 @@ Hôm nay Agent là một tài khoản máy với vai hẹp; vòng AI tự cải 
 - Chưa có: nhãn "hành động của Agent", bằng chứng đính kèm mỗi quyết định.
 - Vòng tự cải tiến có kiểm soát (AI chỉ ra chỗ nghẽn và đề xuất, kế hoạch báo rủi ro, người duyệt, đo lại) là kế hoạch, chưa chạy; dữ liệu đầu vào đã có (thời gian xử lý, tỷ lệ đúng hạn).
 - Theo thiết kế, thay đổi mức `LOSS` bị từ chối nếu người duyệt chưa xác nhận rõ và thay đổi làm hồ sơ cũ vi phạm bị từ chối hẳn; AI không có đường tắt riêng.
-- **Bằng chứng:** câu 6 và 15; `docs/API.md`; `docs/EXTENSIONS.md`; slide 6 và 7 của `docs/TRINH_BAY.md`.
+- **Bằng chứng:** câu 6 và 15; `docs/API.md`; `docs/EXTENSIONS.md`; slide 6 của `docs/TRINH_BAY.md`.
 
 ## 29. Kho kỹ năng khác kho prompt ở đâu, ai bảo đảm một kỹ năng an toàn?
 
@@ -452,7 +452,7 @@ Một kỹ năng là tệp mô hình mà lõi ép thực thi, không phải lờ
 - Mô hình ở mức 1 và 2 không chứa dòng mã nào (mười mẫu có 285 dòng khai báo, 0 dòng mã), nên tệp kỹ năng không chạy mã tùy ý.
 - Nếu một kỹ năng viết sai (kế toán trưởng viết nhầm một điều kiện): `dxos lint` kiểm tệp, `dxos plan` báo hồ sơ đang mở nào bị ảnh hưởng, người duyệt rồi mới áp dụng; trách nhiệm với quy trình đã lấy về thuộc tổ chức áp dụng, giống một thư viện nguồn mở.
 - Chưa có: định dạng gói chuẩn, kho công khai, dấu "đã kiểm", phiên bản và cập nhật kỹ năng, hướng dẫn cho Agent; dấu "đã kiểm" khi có sẽ nghĩa là qua kiểm tự động, không phải bảo đảm đúng nghiệp vụ hay pháp luật.
-- **Bằng chứng:** `docs/MODEL.md`; câu 3 và 26; slide 8 của `docs/TRINH_BAY.md`.
+- **Bằng chứng:** `docs/MODEL.md`; câu 3 và 26; slide 7 của `docs/TRINH_BAY.md`.
 
 ## 30. Mạng tri thức là gì, sao các bên chịu tham gia, bên kia có làm hại mình không?
 
@@ -466,7 +466,7 @@ Mỗi Agent có kho tri thức riêng và biết phải hỏi ở đâu, thay v�
 - Sao các bên chịu tham gia: không ai phải giao dữ liệu; mạng cần đủ nhiều bên mới có giá trị, nên trước hết nó hữu ích bên trong một tổ chức, giữa các bộ phận.
 - Bên kia có làm hại mình không: yêu cầu từ ngoài đi qua quy trình và quyền của bên nhận, qua tài khoản máy với vai hẹp.
 - Chưa có: bản đồ tri thức, việc chọn đúng kho, đưa tài liệu và kinh nghiệm vào kho, liên kết danh tính giữa các bản cài; chọn sai kho hay kho trả lời sai thì ai chịu là câu hỏi chưa giải.
-- **Bằng chứng:** `examples/appliance-store/README.md`; `docs/EXTENSIONS.md`; câu 5, 7 và 28; slide 9 của `docs/TRINH_BAY.md`.
+- **Bằng chứng:** `examples/appliance-store/README.md`; `docs/EXTENSIONS.md`; câu 5, 7 và 28; slide 8 của `docs/TRINH_BAY.md`.
 
 ## 31. Đã có chuẩn mở nào cho việc này chưa, DX-OS định đi đến đâu?
 
@@ -478,7 +478,7 @@ Có chuẩn cho từng phần; đội chưa khảo sát đủ sâu để nói ch
 - Theo hiểu biết của đội, đã có chuẩn cho trao đổi dữ liệu giữa tổ chức (như EDI, X-Road) và giao thức cho Agent dùng công cụ hoặc gọi nhau (như MCP, A2A); đội chưa đánh giá chúng đủ sâu.
 - Nguyên tắc của đội: dùng lại chuẩn nào phủ được, và chỉ làm riêng phần chưa chuẩn nào có.
 - Hôm nay phần gần nhất là định dạng tệp mô hình có đánh phiên bản và API sinh riêng cho mỗi mô hình.
-- **Bằng chứng:** `docs/MODEL.md`; câu 30; slide 9 của `docs/TRINH_BAY.md`.
+- **Bằng chứng:** `docs/MODEL.md`; câu 30; slide 8 của `docs/TRINH_BAY.md`.
 
 ## 32. Tầm nhìn rộng hơn nhiều so với bản chạy, sao không làm sâu một thứ?
 
@@ -486,9 +486,9 @@ Có chuẩn cho từng phần; đội chưa khảo sát đủ sâu để nói ch
 
 Đúng là rộng hơn nhiều, và thang năm bậc ở Slide 4 tách rõ; mọi hướng đứng trên cùng một lõi đã chạy.
 
-- Đã chạy bậc "mọi lĩnh vực" và một phần "ai cũng viết được", "dùng lại được"; "nối các nơi" và "thành chuẩn" là hướng.
+- Đã chạy hai bậc "mọi lĩnh vực" và "ai cũng viết được", và một phần "dùng lại được"; "nối các nơi" và "thành chuẩn" là hướng.
 - Đội không nói các hướng đã chạy; thứ tự xây nằm ở `ROADMAP.md`, và bước đầu là thử với một đơn vị thật để biết hướng nào đáng làm sâu trước.
-- **Bằng chứng:** `ROADMAP.md`; câu 14 và 24; slide 4 và 9 của `docs/TRINH_BAY.md`.
+- **Bằng chứng:** `ROADMAP.md`; câu 14 và 24; slide 4 và 8 của `docs/TRINH_BAY.md`.
 
 ## 33. Luật bảo vệ dữ liệu cá nhân: DX-OS giúp được gì?
 
@@ -513,4 +513,4 @@ Lõi vẫn mở và duy trì nhờ cộng đồng đóng góp; đội không nê
 - Thêm một nghiệp vụ là thêm một tệp mô hình: đặt vào `backend/dx-engine/src/main/resources/templates/` và khai trong `index.json`; kiểm bằng `POST /api/v1/models/plan` hoặc `dxos plan`; tệp sai mẫu ở `e2e/fixtures/invalid-models/`.
 - Thêm họ mẫu quy trình mới là thêm một `ProcessFamily` và tệp BPMN cùng tên trong `dx-engine`.
 - `CONTRIBUTING.md` nêu quy trình nhánh, pull request và kiểm trước khi gửi; có mẫu issue và pull request ở `.github/`; CI chạy riêng cho backend, web, nền tảng, phụ thuộc và tuân thủ.
-- **Bằng chứng:** `CONTRIBUTING.md`; `.github/ISSUE_TEMPLATE/`; `.github/workflows/`; câu 16 và 21; slide 10 của `docs/TRINH_BAY.md`.
+- **Bằng chứng:** `CONTRIBUTING.md`; `.github/ISSUE_TEMPLATE/`; `.github/workflows/`; câu 16 và 21; slide 9 của `docs/TRINH_BAY.md`.

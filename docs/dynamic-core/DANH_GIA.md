@@ -74,7 +74,7 @@ Phần này do Ban giám khảo chấm ở buổi chung kết; bảng ghi điể
 | Mức hoàn thiện | Mười mẫu mô hình trên ba họ quy trình; 22 kiểm tra của CI đạt ở pull request, kể cả kiểm trên stack thật và trình duyệt; bộ kiểm chung cho mô hình mới; 494 test của backend phủ 64,8% số dòng và 235 test của web phủ 26,5% số dòng của mã web (phần logic thuần, giao diện do Playwright kiểm), CI in độ phủ | Phần AI còn hẹp: trợ lý đề xuất giá trị trường và phần tùy chọn soạn bản nháp mô hình; trợ lý phục vụ nhiều người nhưng chỉ đề xuất, không tự hành động |
 | Thân thiện | Cài một lệnh, bảng điều khiển, thư viện mẫu, tài khoản và hồ sơ thử, mã hồ sơ đọc được, giao diện điện thoại, tiếng Việt và tiếng Anh | Giao diện sinh từ metadata dễ trông chung chung; chữ do mô hình định nghĩa không được dịch (`BACKLOG.md`, mục 4) |
 | Phát triển bền vững | Tài liệu kiến trúc, tệp mô hình, API và vận hành; mục ứng phó sự cố; lệnh `dxos`; bộ kiểm chung cho mô hình; SBOM; ứng dụng mẫu của bên ngoài ở `examples/appliance-store` | Đóng góp tập trung vào một người |
-| Trình diễn, thu hút cộng đồng | Kịch bản 15 phút ở `docs/DEMO.md`, hai video và ảnh động kiến trúc | Bài trình bày chung kết ở `docs/TRINH_BAY.md` (đặc tả từng slide; bộ slide chưa dựng); buổi thi kéo DX-OS vào một web đã được deploy sẵn |
+| Trình diễn, thu hút cộng đồng | Kịch bản 15 phút ở `docs/DEMO.md`, hai video và ảnh động kiến trúc | Bài trình bày chung kết ở `docs/TRINH_BAY.md` (đặc tả từng slide của bộ slide đã dựng); buổi thi kéo DX-OS vào một web đã được deploy sẵn |
 
 ## 6. Đề xuất mở rộng lõi
 

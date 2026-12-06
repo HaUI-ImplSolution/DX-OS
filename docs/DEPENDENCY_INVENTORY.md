@@ -1762,7 +1762,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `@modelcontextprotocol/node` | 2.1.2 | MIT AND Apache-2.0 | prod |  |
 | `@modelcontextprotocol/server` | 2.4.0 | MIT AND Apache-2.0 | prod |  |
 | `@pinojs/redact` | 0.4.0 | MIT | prod |  |
-| `@types/node` | 24.19.2 | MIT | dev |  |
+| `@types/node` | 24.19.4 | MIT | dev |  |
 | `@typescript/typescript-aix-ppc64` | 7.0.2 | Apache-2.0 | dev |  |
 | `@typescript/typescript-darwin-arm64` | 7.0.2 | Apache-2.0 | dev |  |
 | `@typescript/typescript-darwin-x64` | 7.0.2 | Apache-2.0 | dev |  |

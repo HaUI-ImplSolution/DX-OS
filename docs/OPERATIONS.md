@@ -305,14 +305,19 @@ Máy không mở được trình duyệt thì thêm `--no-browser`, mở đườ
 Agent khác cần hỗ trợ MCP qua streamable HTTP và đăng nhập OAuth bằng client khai sẵn `dxos-agent`, callback `http://localhost:18792/callback`, hoặc `http://localhost:18792/callback/` kèm một mã riêng của Agent.
 DX-OS không hỗ trợ Dynamic Client Registration, nên cấu hình của Agent phải khai mã client này.
 
-Với Codex, đăng ký máy chủ rồi đăng nhập với cổng callback cố định; Codex tự thêm mã riêng vào sau `/callback/`, và `dxos-agent` nhận mọi mã đó:
+Với Codex, chạy một lệnh kèm cổng callback cố định; Codex tự lưu cấu hình, mở trình duyệt đăng nhập và thêm mã riêng vào sau `/callback/`, mà `dxos-agent` đã nhận sẵn:
 
 ```bash
-codex mcp add dxos --url http://localhost:9080/mcp --oauth-client-id dxos-agent
+codex mcp add -c mcp_oauth_callback_port=18792 dxos --url http://localhost:9080/mcp --oauth-client-id dxos-agent
+```
+
+Nếu sau này phiên bị thu hồi và cần đăng nhập lại, chạy:
+
+```bash
 codex mcp login -c mcp_oauth_callback_port=18792 dxos --scopes openid,offline_access
 ```
 
-Không đặt cổng thì Codex chọn cổng ngẫu nhiên và Keycloak từ chối địa chỉ callback.
+Không đặt `-c mcp_oauth_callback_port=18792` thì Codex chọn cổng ngẫu nhiên và Keycloak từ chối địa chỉ callback (có thể đặt sẵn `mcp_oauth_callback_port = 18792` ở đầu `~/.codex/config.toml`).
 Lệnh `claude mcp add` không dùng được cho Codex.
 
 Agent dùng callback riêng thì khai địa chỉ đó vào `AUTHORING_AGENT_REDIRECT_URIS` rồi chạy `dxos start` (chạy từ mã nguồn: `docker compose up -d` trong `deploy/`).

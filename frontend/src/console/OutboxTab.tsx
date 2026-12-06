@@ -113,9 +113,9 @@ export default function OutboxTab() {
                 <TableCell>{item.id}</TableCell>
                 <TableCell>{TOPIC_LABEL[item.topic] ?? item.topic}</TableCell>
                 <TableCell>
-                  {item.model
+                  {item.model && item.entity
                     ? `${item.model}.${item.entity}${item.record_id === null ? "" : ` #${item.record_id}`}`
-                    : ""}
+                    : (item.model ?? "")}
                 </TableCell>
                 <TableCell>{item.attempts}</TableCell>
                 <TableCell>

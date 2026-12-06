@@ -7,7 +7,8 @@
 #                              start the stack, wait until it is ready, create the first ADMIN account;
 #                              with a model file, the backend applies it on start when it is new;
 #                              --core runs only tier 1 (API, Keycloak, core service, PostgreSQL, file store),
-#                              --full also runs the web app, the portal, the monitor and the assistant; the mode is kept
+#                              --full also runs the web app, the portal, the monitor and the assistant; the mode is kept;
+#                              model authoring runs in both modes
 #   dxos stop                  stop the stack, keeping the data
 #   dxos status                state of every service and the addresses to open
 #   dxos logs [service]        follow the logs
@@ -35,6 +36,9 @@
 #                              --write replaces the file atomically after printing the diff
 #   dxos model merge <model-file>
 #                              print the complete model of a file that extends a template, as plan and apply use it
+#   dxos model draft list [--all] | show <id> | apply <id> --revision N [--accept SAFE|MIGRATION|LOSS]
+#                              the saved model drafts: list them (--all with the applied and discarded ones), read one
+#                              with its plan, apply the revision that was read
 #   dxos model project <model> <project|->
 #                              put an applied model in a project, - takes it out
 #   dxos history verify|anchor check that the history of records was not changed, or anchor it now
@@ -151,16 +155,40 @@ recreate_backend() {
   compose restart apisix
 }
 
-# Starts the platform first and the assistant after it, so a failure of the assistant is a warning and never holds the platform.
+# Starts the platform first, then the assistant and model authoring, so a failure of either is a warning and never holds
+# the platform.
+# Waits until authoring-sso, which tells Keycloak the sign-in addresses of agents, has finished, so that an agent
+# that signs in right after the command is not turned away.
+wait_authoring_sso() {
+  local id state i
+  id="$(compose ps -a -q authoring-sso 2>/dev/null)" || return 0
+  [[ -n "$id" ]] || return 0
+  for i in $(seq 90); do
+    state="$(docker inspect -f '{{.State.Status}}' "$id" 2>/dev/null)" || return 0
+    [[ "$state" == running || "$state" == created || "$state" == restarting ]] || return 0
+    sleep 1
+  done
+  echo "WARNING: authoring-sso is still running; an agent may be turned away for a few more seconds." >&2
+}
+
 up_stack() {
-  local platform=() assistant=() service
+  local platform=() assistant=() authoring=() service
   while read -r service; do
-    if [[ "$service" == assistant-* ]]; then assistant+=("$service"); else platform+=("$service"); fi
+    case "$service" in
+      assistant-*) assistant+=("$service") ;;
+      authoring | authoring-*) authoring+=("$service") ;;
+      *) platform+=("$service") ;;
+    esac
   done < <(compose config --services)
   compose up -d --no-build --pull missing "${platform[@]}" || return
   if ((${#assistant[@]} > 0)); then
     compose up -d --no-build --pull missing "${assistant[@]}" \
       || echo "WARNING: the assistant did not start; the platform is not affected (see: docker compose logs assistant-init assistant-sso assistant-control)." >&2
+  fi
+  if ((${#authoring[@]} > 0)); then
+    compose up -d --no-build --pull missing "${authoring[@]}" \
+      || echo "WARNING: model authoring did not start; the platform is not affected (see: docker compose logs authoring-init authoring)." >&2
+    wait_authoring_sso
   fi
 }
 
@@ -236,8 +264,8 @@ pending_services() {
     [[ -n "$id" ]] || continue
     read -r service name status health exit_code <<<"$(docker inspect -f \
       '{{index .Config.Labels "com.docker.compose.service"}} {{.Name}} {{.State.Status}} {{if .State.Health}}{{.State.Health.Status}}{{else}}-{{end}} {{.State.ExitCode}}' "$id")"
-    # The assistant never holds the start of the platform.
-    [[ "$service" == assistant-* ]] && continue
+    # The assistant and model authoring never hold the start of the platform.
+    [[ "$service" == assistant-* || "$service" == authoring* ]] && continue
     case "$status:$health:$exit_code" in
       running:healthy:*|running:-:*|exited:*:0) ;;
       *) pending+=("${name#/}($status/$health)") ;;

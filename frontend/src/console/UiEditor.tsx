@@ -110,7 +110,7 @@ export default function UiEditor({ entity, icons, setEntity }: { entity: Rec; ic
             fullWidth
             label={t("Nhóm trong menu")}
             value={text(menu.group)}
-            helperText={t("Các thực thể cùng nhóm đứng chung một mục")}
+            helperText={t("Các loại hồ sơ cùng nhóm đứng chung một mục")}
             sx={DENSE}
             slotProps={{ htmlInput: { maxLength: 40 } }}
             onChange={(event) => write({ menu: { ...menu, group: event.target.value } })}
@@ -130,7 +130,7 @@ export default function UiEditor({ entity, icons, setEntity }: { entity: Rec; ic
         </FormGrid>
       </Group>
 
-      <Group title={t("Danh sách hồ sơ")} hint={t("Không chọn gì thì danh sách mở theo mã giảm dần, hoặc theo ngày cập nhật khi thực thể có quy trình.")}>
+      <Group title={t("Danh sách hồ sơ")} hint={t("Không chọn gì thì danh sách mở theo mã giảm dần, hoặc theo ngày cập nhật khi loại hồ sơ có quy trình.")}>
         <Box sx={{ display: "grid", gap: 1.5, py: 1 }}>
           <Autocomplete
             multiple

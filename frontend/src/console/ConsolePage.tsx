@@ -1,30 +1,41 @@
 // SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 // SPDX-License-Identifier: Apache-2.0
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, MenuItem, Skeleton, Snackbar, Tab, Tabs, TextField } from "@mui/material";
-import AccountTreeOutlinedIcon from "@mui/icons-material/AccountTreeOutlined";
-import AutoAwesomeMosaicOutlinedIcon from "@mui/icons-material/AutoAwesomeMosaicOutlined";
-import EditNoteOutlinedIcon from "@mui/icons-material/EditNoteOutlined";
-import FolderOutlinedIcon from "@mui/icons-material/FolderOutlined";
-import LayersOutlinedIcon from "@mui/icons-material/LayersOutlined";
-import ApiOutlinedIcon from "@mui/icons-material/ApiOutlined";
-import PeopleOutlineIcon from "@mui/icons-material/PeopleOutline";
-import SyncAltIcon from "@mui/icons-material/SyncAlt";
-import { Title } from "react-admin";
 import PageHeader from "../shell/PageHeader";
-import { getProjectScope, getSchema, listTemplates, type ProjectScope, type Template } from "./api";
+import {
+  DRAFTS_CHANGED,
+  getProjectScope,
+  getSchema,
+  listTemplates,
+  type Draft,
+  type ProjectScope,
+  type Template,
+  createDraft,
+  saveDraft,
+} from "./api";
+import { getChatStatus, type ChatStatus } from "./chatApi";
+import AgentsTab from "./AgentsTab";
+import AiServiceTab from "./AiServiceTab";
+import ChatTab from "./ChatTab";
+import DraftReview from "./DraftReview";
+import DraftsTab from "./DraftsTab";
 import { describeSchema } from "./formGuide";
-import EditorTab from "./EditorTab";
+import EditorTab, { writtenOn, type EditedDraft } from "./EditorTab";
 import ModelsTab from "./ModelsTab";
+import QuickStart from "./QuickStart";
+import TemplatesTab from "./TemplatesTab";
 import { registerModelSchema } from "./monacoSetup";
 import OutboxTab from "./OutboxTab";
 import ProjectMembersPanel from "./ProjectMembersPanel";
 import ProjectsTab from "./ProjectsTab";
-import TemplatesTab from "./TemplatesTab";
 import AppsTab from "./AppsTab";
 import DataCatalogTab from "./DataCatalogTab";
 import UsersTab from "./UsersTab";
+import { useBack, useLeave } from "../shell/back";
 import { guardUnsavedWork } from "../shell/locale";
+import { ApiError } from "../shell/api";
 import { t } from "../shell/t";
 
 const BLANK = `# SPDX-License-Identifier: Apache-2.0
@@ -57,20 +68,22 @@ export default function ConsolePage() {
   return <ScopedConsole projects={administered} />;
 }
 
+// The part of the address under /console.
+const useSection = () => useLocation().pathname.replace(/^\/console\/?/, "").replace(/\/$/, "");
+
 // What an administrator of projects does: gives the roles of their models and keeps the members.
 function ScopedConsole({ projects }: { projects: ProjectScope["projects"] }) {
-  const [tab, setTab] = useState(0);
+  const section = useSection();
   const [project, setProject] = useState(projects[0].name);
+  if (section !== "users" && section !== "members") return <Navigate to="/console/users" replace />;
   return (
     <Box sx={{ contain: "inline-size" }}>
-      <Title title={t("Bảng điều khiển")} />
-      <PageHeader title={t("Bảng điều khiển")} subtitle={t("Quản lý người dùng của các dự án bạn quản trị.")} />
-      <Tabs value={tab} onChange={(_, next) => setTab(next)} sx={{ mb: 2.5, borderBottom: 1, borderColor: "divider" }}>
-        <Tab icon={<PeopleOutlineIcon fontSize="small" />} iconPosition="start" label={t("Người dùng")} />
-        <Tab icon={<FolderOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Thành viên dự án")} />
-      </Tabs>
-      {tab === 0 && <UsersTab limited />}
-      {tab === 1 && (
+      <PageHeader
+        title={section === "users" ? t("Người dùng") : t("Thành viên dự án")}
+        subtitle={t("Quản lý người dùng của các dự án bạn quản trị.")}
+      />
+      {section === "users" && <UsersTab limited />}
+      {section === "members" && (
         <Box>
           {projects.length > 1 && (
             <TextField select size="small" label={t("Dự án")} value={project} onChange={(event) => setProject(event.target.value)} sx={{ width: 260, maxWidth: "100%", mb: 2 }}>
@@ -88,11 +101,35 @@ function ScopedConsole({ projects }: { projects: ProjectScope["projects"] }) {
   );
 }
 
-// The control panel of the implementer: pick a template, write the model, see the plan, apply.
+const MODELS = "/console/models";
+const TEMPLATES = "/console/models/templates";
+const CHAT = "/console/models/chat";
+const EDITOR = "/console/models/editor";
+
+const INTEGRATIONS = [
+  { section: "integrations", label: t("Hàng đợi sự kiện") },
+  { section: "integrations/apps", label: t("Ứng dụng ngoài") },
+  { section: "integrations/agents", label: t("Agent (MCP)") },
+  { section: "integrations/ai", label: t("Dịch vụ AI") },
+];
+
+const SECTIONS = ["models", "models/templates", "models/chat", "models/editor", "drafts", "data", "users", "projects", ...INTEGRATIONS.map((item) => item.section)];
+
+// The control panel of the implementer: see the models, start a new one, write it, see the plan, apply, and
+// review the saved drafts. ?draft=<id> opens the review of that draft.
 function FullConsole() {
-  const [tab, setTab] = useState(0);
+  const section = useSection();
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const asked = Number(params.get("draft"));
+  const reviewed = Number.isInteger(asked) && asked > 0 ? asked : null;
+  // The draft whose file is in the editor, if it came from one.
+  const [draft, setDraft] = useState<EditedDraft | null>(null);
   const [schema, setSchema] = useState<Record<string, unknown> | null>(null);
   const [templates, setTemplates] = useState<Template[]>([]);
+  // Offered only when a language model is configured.
+  const [chat, setChat] = useState<ChatStatus | null>(null);
+  const [talking, setTalking] = useState(false);
   const [text, setText] = useState(BLANK);
   const [source, setSource] = useState(t("Tệp mới"));
   const [refresh, setRefresh] = useState(0);
@@ -103,7 +140,12 @@ function FullConsole() {
   const baselineRef = useRef(text);
   textRef.current = text;
 
-  useEffect(() => guardUnsavedWork(() => textRef.current !== baselineRef.current), []);
+  const chatHeld = useRef(false);
+  const holdChat = useCallback((holds: boolean) => {
+    chatHeld.current = holds;
+    setTalking(holds);
+  }, []);
+  useEffect(() => guardUnsavedWork(() => textRef.current !== baselineRef.current || chatHeld.current), []);
 
   useEffect(() => {
     Promise.all([getSchema(), listTemplates()]).then(
@@ -117,48 +159,111 @@ function FullConsole() {
     );
   }, []);
 
-  // What waits for an answer while the editor holds changes that are not applied.
-  const [pending, setPending] = useState<{ content: string; label: string } | null>(null);
+  useEffect(() => {
+    void getChatStatus().then(setChat);
+  }, []);
 
-  const open = (content: string, label: string) => {
+  useEffect(() => {
+    window.dispatchEvent(new Event(DRAFTS_CHANGED));
+  }, [refresh]);
+
+  // What waits for an answer while the editor holds changes that are not applied.
+  const [pending, setPending] = useState<{ content: string; label: string; draft: EditedDraft | null; running: { model: string; version: number } | null } | null>(null);
+
+  // The running version the file in the editor was opened from.
+  const [base, setBase] = useState<{ model: string; version: number } | null>(null);
+
+  const open = (content: string, label: string, from: EditedDraft | null, running: { model: string; version: number } | null = null) => {
+    setBase(running);
+    setDraft(from);
     baselineRef.current = content;
     setText(content);
     setSource(label);
-    setTab(2);
+    navigate(EDITOR);
   };
 
   // Opening a model or a template replaces the text; the editor asks first when that would lose changes.
-  const edit = (content: string, label: string) => {
-    if (textRef.current === baselineRef.current) open(content, label);
-    else setPending({ content, label });
+  const edit = (content: string, label: string, from: EditedDraft | null = null, running: { model: string; version: number } | null = null) => {
+    if (textRef.current === baselineRef.current) open(content, label, from, running);
+    else setPending({ content, label, draft: from, running });
+  };
+
+  const [keeping, setKeeping] = useState(false);
+  const [unkept, setUnkept] = useState<string[]>([]);
+  const dismiss = () => {
+    setPending(null);
+    setUnkept([]);
+  };
+  // Saves the work in the editor as a draft, then opens what was asked for.
+  const keepThenOpen = async () => {
+    if (!pending) return;
+    setKeeping(true);
+    setUnkept([]);
+    try {
+      const kept = draft ? await saveDraft(draft.id, textRef.current, draft.revision) : await createDraft(textRef.current, writtenOn(textRef.current, base));
+      setNote(t("Đã lưu bản nháp #{id}", { id: kept.id }));
+      setRefresh((value) => value + 1);
+      open(pending.content, pending.label, pending.draft, pending.running);
+      setPending(null);
+    } catch (e) {
+      setUnkept(e instanceof ApiError && Array.isArray(e.data) ? (e.data as string[]) : [e instanceof Error ? e.message : t("Không xử lý được")]);
+    } finally {
+      setKeeping(false);
+    }
+  };
+
+  const leave = useLeave();
+  const backToList = useBack("/console/drafts");
+  const review = (id: number) => navigate(`/console/drafts?draft=${id}`);
+  const editDraft = (item: Draft) =>
+    edit(item.content ?? "", t("Bản nháp #{id}: {model}", { id: item.id, model: item.model }), {
+      id: item.id,
+      revision: item.revision,
+      baseVersion: item.baseVersion,
+      currentVersion: item.currentVersion,
+      stale: item.stale,
+    });
+  // A draft that is applied or discarded no longer takes what the editor holds.
+  const closed = (id: number, text: string) => {
+    if (draft?.id === id) setDraft(null);
+    setNote(text);
+    setRefresh((value) => value + 1);
   };
 
   if (error) return <Alert severity="error">{error}</Alert>;
+  // An address of the console without a section, such as the review link an agent is given.
+  if (!SECTIONS.includes(section)) return <Navigate to={reviewed === null ? MODELS : `/console/drafts?draft=${reviewed}`} replace />;
+
+  const unapplied = text !== baselineRef.current;
 
   // The layout grows to the narrowest width of its content, so the page stays as wide as the screen.
   return (
     <Box sx={{ contain: "inline-size" }}>
-      <Title title={t("Bảng điều khiển")} />
-      <PageHeader
-        title={t("Bảng điều khiển")}
-        subtitle={t("Dựng, thay đổi và theo dõi các mô hình nghiệp vụ. Sửa tệp mô hình là đổi nghiệp vụ, không đổi mã.")}
-      />
-      <Tabs
-        value={tab}
-        onChange={(_, next) => setTab(next)}
-        variant="scrollable"
-        scrollButtons="auto"
-        sx={{ mb: 2.5, borderBottom: 1, borderColor: "divider" }}
-      >
-        <Tab icon={<LayersOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Mô hình đang chạy")} />
-        <Tab icon={<AutoAwesomeMosaicOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Thư viện mẫu")} />
-        <Tab icon={<EditNoteOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Soạn và áp dụng")} />
-        <Tab icon={<SyncAltIcon fontSize="small" />} iconPosition="start" label={t("Hàng đợi sự kiện")} />
-        <Tab icon={<PeopleOutlineIcon fontSize="small" />} iconPosition="start" label={t("Người dùng")} />
-        <Tab icon={<ApiOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Ứng dụng ngoài")} />
-        <Tab icon={<AccountTreeOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Danh mục dữ liệu")} />
-        <Tab icon={<FolderOutlinedIcon fontSize="small" />} iconPosition="start" label={t("Dự án")} />
-      </Tabs>
+      {section === "models" && (
+        <PageHeader
+          title={t("Mô hình")}
+          subtitle={t("Dựng, thay đổi và theo dõi các mô hình nghiệp vụ. Sửa tệp mô hình là đổi nghiệp vụ, không đổi mã.")}
+        />
+      )}
+      {section === "models/templates" && <PageHeader title={t("Mẫu có sẵn")} back={MODELS} />}
+      {section === "models/chat" && <PageHeader title={t("Sinh mô hình từ mô tả")} back={MODELS} />}
+      {section === "models/editor" && <PageHeader title={t("Soạn và áp dụng: {source}", { source })} back={draft ? `/console/drafts?draft=${draft.id}` : MODELS} />}
+      {section === "drafts" && reviewed === null && (
+        <PageHeader title={t("Bản nháp")} subtitle={t("Bản nháp mô hình chờ người xem lại rồi áp dụng.")} />
+      )}
+      {section === "data" && <PageHeader title={t("Danh mục dữ liệu")} />}
+      {section.startsWith("integrations") && (
+        <>
+          <PageHeader title={t("Tích hợp")} subtitle={t("Sự kiện gửi ra, ứng dụng ngoài, Agent kết nối vào hệ thống và dịch vụ AI soạn mô hình.")} />
+          <Tabs value={section} onChange={(_, next: string) => navigate(`/console/${next}`)} sx={{ mb: 2.5, borderBottom: 1, borderColor: "divider" }}>
+            {INTEGRATIONS.map((item) => (
+              <Tab key={item.section} value={item.section} label={item.label} />
+            ))}
+          </Tabs>
+        </>
+      )}
+      {section === "users" && <PageHeader title={t("Người dùng")} />}
+      {section === "projects" && <PageHeader title={t("Dự án")} />}
       {!schema && (
         <Box>
           <Skeleton height={48} />
@@ -166,56 +271,123 @@ function FullConsole() {
           <Skeleton height={48} />
         </Box>
       )}
-      {schema && tab === 0 && (
+      {schema && section === "models" && (
+        <QuickStart
+          chat={chat?.enabled ?? false}
+          chatOff={chat !== null && !chat.enabled}
+          onAiService={() => navigate("/console/integrations/ai")}
+          talking={talking}
+          writing={unapplied ? source : null}
+          onTemplate={() => navigate(TEMPLATES)}
+          onChat={() => navigate(CHAT)}
+          onAgent={() => navigate("/console/integrations/agents")}
+          onBlank={() => edit(BLANK, t("Tệp mới"))}
+          onResume={() => navigate(EDITOR)}
+        />
+      )}
+      {schema && section === "models" && (
         <ModelsTab
           refresh={refresh}
-          onBrowse={() => setTab(1)}
-          onOpen={(model, content, version) => edit(content, t("{model}, phiên bản {version}", { model, version }))}
+          onBrowse={() => navigate(TEMPLATES)}
+          onOpen={(model, content, version) => edit(content, t("{model}, phiên bản {version}", { model, version }), null, { model, version })}
           onChanged={(message) => {
             setNote(message);
             setRefresh((value) => value + 1);
           }}
         />
       )}
-      {schema && tab === 1 && (
+      {schema && section === "models/templates" && (
         <TemplatesTab templates={templates} onUse={(template) => edit(template.content, t("Mẫu {name}", { name: template.name }))} />
       )}
-      {schema && tab === 2 && (
+      {/* Kept while another page of the console shows, so the conversation is still there after a review. */}
+      {schema && chat?.enabled && (
+        <Box sx={{ display: section === "models/chat" ? "block" : "none" }}>
+          <ChatTab onReview={review} onSaved={() => setRefresh((value) => value + 1)} onHolds={holdChat} />
+        </Box>
+      )}
+      {section === "models/chat" && chat && !chat.enabled && (
+        <Alert severity="info" action={<Button color="inherit" size="small" onClick={() => navigate("/console/integrations/ai")}>{t("Xem cách bật")}</Button>}>
+          {t("Chưa cấu hình dịch vụ AI nên chưa soạn bằng lời được.")}
+        </Alert>
+      )}
+      {schema && section === "models/editor" && (
         <EditorTab
           text={text}
-          source={source}
-          changed={text !== baselineRef.current}
+          changed={unapplied}
           schema={schema}
+          draft={draft}
+          onDraftSaved={(id) => {
+            baselineRef.current = textRef.current;
+            setDraft(null);
+            setNote(t("Đã lưu bản nháp #{id}", { id }));
+            setRefresh((value) => value + 1);
+            leave(`/console/drafts?draft=${id}`);
+          }}
+          base={base}
           onText={setText}
           onApplied={(message) => {
             baselineRef.current = textRef.current;
             setNote(message);
             setRefresh((value) => value + 1);
-            setTab(0);
+            leave(MODELS);
           }}
         />
       )}
-      {schema && tab === 3 && <OutboxTab />}
-      {schema && tab === 4 && <UsersTab />}
-      {schema && tab === 5 && <AppsTab />}
-      {schema && tab === 6 && <DataCatalogTab />}
-      {schema && tab === 7 && <ProjectsTab />}
-      <Dialog open={pending !== null} onClose={() => setPending(null)} maxWidth="xs" fullWidth>
+      {schema && section === "integrations" && <OutboxTab />}
+      {schema && section === "integrations/apps" && <AppsTab />}
+      {schema && section === "integrations/agents" && <AgentsTab />}
+      {schema && section === "integrations/ai" && <AiServiceTab />}
+      {schema && section === "users" && <UsersTab />}
+      {schema && section === "data" && <DataCatalogTab />}
+      {schema && section === "projects" && <ProjectsTab />}
+      {schema && section === "drafts" && reviewed === null && <DraftsTab refresh={refresh} onReview={review} />}
+      {schema && section === "drafts" && reviewed !== null && (
+        <DraftReview
+          key={reviewed}
+          id={reviewed}
+          onBack={backToList}
+          onEdit={editDraft}
+          onApplied={(id, text) => {
+            // The editor held the file that now runs, so nothing in it waits to be applied.
+            if (draft?.id === id) baselineRef.current = textRef.current;
+            closed(id, text);
+            leave(MODELS);
+          }}
+          onDiscarded={(id, text) => {
+            closed(id, text);
+            leave("/console/drafts");
+          }}
+        />
+      )}
+      <Dialog open={pending !== null} onClose={() => !keeping && dismiss()} maxWidth="sm" fullWidth>
         <DialogTitle>{t("Thay bản đang soạn?")}</DialogTitle>
         <DialogContent>
           <DialogContentText>{t("Bản đang soạn có thay đổi chưa áp dụng. Mở “{source}” sẽ thay nó và các thay đổi đó sẽ mất.", { source: pending?.label ?? "" })}</DialogContentText>
+          {unkept.length > 0 && (
+            <Alert severity="error" sx={{ mt: 1.5 }}>
+              {t("Chưa lưu được bản nháp.")}
+              {unkept.map((problem) => (
+                <div key={problem}>{problem}</div>
+              ))}
+            </Alert>
+          )}
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setPending(null)}>{t("Hủy")}</Button>
+          <Button disabled={keeping} onClick={dismiss}>
+            {t("Hủy")}
+          </Button>
           <Button
             color="warning"
-            variant="contained"
+            disabled={keeping}
             onClick={() => {
-              if (pending) open(pending.content, pending.label);
-              setPending(null);
+              if (pending) open(pending.content, pending.label, pending.draft, pending.running);
+              dismiss();
             }}
           >
             {t("Thay thế")}
+          </Button>
+          <Button variant="contained" disabled={keeping} onClick={() => void keepThenOpen()}>
+            {t("Lưu bản nháp rồi mở")}
           </Button>
         </DialogActions>
       </Dialog>

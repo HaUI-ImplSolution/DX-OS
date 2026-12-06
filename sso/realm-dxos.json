@@ -2,6 +2,9 @@
   "realm": "dxos",
   "enabled": true,
   "sslRequired": "none",
+  "internationalizationEnabled": true,
+  "supportedLocales": ["vi", "en"],
+  "defaultLocale": "vi",
   "passwordPolicy": "length(8) and notUsername",
   "browserFlow": "dxos browser",
   "authenticationFlows": [

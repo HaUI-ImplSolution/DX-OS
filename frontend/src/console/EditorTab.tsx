@@ -6,10 +6,12 @@ import {
   Box,
   Button,
   Card,
+  Checkbox,
   Chip,
   Dialog,
   DialogContent,
   DialogTitle,
+  FormControlLabel,
   IconButton,
   MenuItem,
   Step,
@@ -26,7 +28,7 @@ import OpenInFullIcon from "@mui/icons-material/OpenInFull";
 import ViewSidebarOutlinedIcon from "@mui/icons-material/ViewSidebarOutlined";
 import YAML, { isMap, isSeq, type Document } from "yaml";
 import { ApiError } from "../shell/api";
-import { applyModel, planModel, type Plan } from "./api";
+import { applyModel, createDraft, planModel, saveDraft, type Plan } from "./api";
 import { DiagramStatus, useDiagrams } from "./diagramState";
 import ModelForm from "./ModelForm";
 import { placeProblems, type NavTarget } from "./navModel";
@@ -37,9 +39,22 @@ import SyntaxGuide, { focusOf } from "./SyntaxGuide";
 import YamlEditor from "./YamlEditor";
 import { t } from "../shell/t";
 
+// The draft whose file the editor holds.
+export interface EditedDraft {
+  id: number;
+  revision: number;
+  baseVersion: number;
+  currentVersion: number;
+  stale: boolean;
+}
+
 interface Props {
+  // Set while the text is a draft: it is saved back and applied from its review.
+  draft: EditedDraft | null;
+  onDraftSaved: (id: number) => void;
+  // The running version the file was opened from, none for a new file or a template.
+  base: { model: string; version: number } | null;
   text: string;
-  source: string;
   // The text differs from the one opened or last applied.
   changed: boolean;
   schema: Record<string, unknown>;
@@ -132,8 +147,17 @@ export function patch(doc: Document, path: Path, before: unknown, after: unknown
 
 const message = (error: unknown) => (error instanceof Error ? error.message : t("Không xử lý được"));
 
+// The version a new draft of this file was written on: none once it names another model than the one opened.
+export function writtenOn(text: string, base: { model: string; version: number } | null) {
+  try {
+    return base && (YAML.parse(text) as { name?: unknown } | null)?.name === base.model ? base.version : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 // Writes a model with the form or in YAML, shows what applying it would do, and applies it.
-export default function EditorTab({ text, source, changed, schema, onText, onApplied }: Props) {
+export default function EditorTab({ draft, base, onDraftSaved, text, changed, schema, onText, onApplied }: Props) {
   const [mode, setMode] = useState<"form" | "yaml">("yaml");
   const [plan, setPlan] = useState<Plan | null>(null);
   const [problems, setProblems] = useState<string[]>([]);
@@ -143,6 +167,8 @@ export default function EditorTab({ text, source, changed, schema, onText, onApp
   // The place of the form being edited and whether the side panel shows; both survive a switch to YAML and back.
   const [nav, setNav] = useState<NavTarget>({ kind: "general" });
   const [side, setSide] = useState(true);
+  // The writer says the file was checked against the version that runs now.
+  const [rebased, setRebased] = useState(false);
 
   useEffect(() => {
     setPlan(null);
@@ -200,6 +226,17 @@ export default function EditorTab({ text, source, changed, schema, onText, onApp
       onApplied(t("Đã áp dụng {model} phiên bản {version}", { model: done.model, version: done.version }));
     });
 
+  const save = () =>
+    run(async () => {
+      if (draft) {
+        await saveDraft(draft.id, text, draft.revision, draft.stale && rebased ? draft.currentVersion : undefined);
+        onDraftSaved(draft.id);
+        return;
+      }
+      const created = await createDraft(text, writtenOn(text, base));
+      onDraftSaved(created.id);
+    });
+
   const step = plan ? 2 : 1;
   // The form takes most of the width; the plan, the diagram and the syntax guide make room for it.
   const columns = !form ? "minmax(0, 3fr) minmax(0, 2fr)" : side ? "minmax(0, 1fr) minmax(320px, 400px)" : "minmax(0, 1fr)";
@@ -212,7 +249,6 @@ export default function EditorTab({ text, source, changed, schema, onText, onApp
             <ToggleButton value="yaml">{t("Soạn YAML")}</ToggleButton>
             <ToggleButton value="form">{t("Điền form")}</ToggleButton>
           </ToggleButtonGroup>
-          <Chip size="small" variant="outlined" label={source} />
           {changed ? (
             <Tooltip title={t("Thay đổi chỉ có hiệu lực sau khi xem kế hoạch và áp dụng")}>
               <Chip size="small" color="warning" label={t("Có thay đổi chưa áp dụng")} />
@@ -228,10 +264,30 @@ export default function EditorTab({ text, source, changed, schema, onText, onApp
               </ToggleButton>
             </Tooltip>
           )}
-          <Button variant="contained" disabled={busy || parsed.error !== null} onClick={showPlan}>
-            {t("Xem kế hoạch")}
-          </Button>
+          <Box sx={{ display: "flex", gap: 1, ml: "auto" }}>
+            <Button variant={draft ? "outlined" : "contained"} disabled={busy || parsed.error !== null} onClick={showPlan}>
+              {t("Xem kế hoạch")}
+            </Button>
+            <Button variant={draft ? "contained" : "outlined"} disabled={busy || parsed.error !== null} onClick={save}>
+              {draft ? t("Lưu vào bản nháp") : t("Lưu bản nháp")}
+            </Button>
+          </Box>
         </Box>
+        {draft && (
+          <Alert severity={draft.stale ? "warning" : "info"} sx={{ mb: 1.5 }}>
+            {t("Đang sửa bản nháp #{id}. Lưu vào bản nháp rồi áp dụng ở màn xem lại.", { id: draft.id })}
+            {draft.stale && (
+              <FormControlLabel
+                sx={{ display: "flex", mt: 0.5 }}
+                control={<Checkbox size="small" checked={rebased} onChange={(event) => setRebased(event.target.checked)} />}
+                label={t("Tôi đã đối chiếu với phiên bản {current} đang chạy; lưu bản nháp trên phiên bản đó (bản nháp viết trên phiên bản {base})", {
+                  current: draft.currentVersion,
+                  base: draft.baseVersion,
+                })}
+              />
+            )}
+          </Alert>
+        )}
         {problems.length > 0 && (
           <Alert severity="error" sx={{ mb: 1.5 }}>
             {problems.map((problem) => (
@@ -277,7 +333,7 @@ export default function EditorTab({ text, source, changed, schema, onText, onApp
               {t("Soạn xong thì bấm 'Xem kế hoạch': hệ thống so tệp với mô hình đang chạy, cho biết sẽ đổi gì, mức rủi ro và những dòng dữ liệu vi phạm quy tắc mới, mà chưa thay đổi gì.")}
             </Typography>
           )}
-          {plan && <PlanPanel plan={plan} busy={busy} onApply={apply} />}
+          {plan && <PlanPanel plan={plan} busy={busy} onApply={draft ? undefined : apply} />}
         </Card>
         {!form && (processes.length > 0 || diagramProblems.length > 0) && (
           <Card sx={{ p: 2.5 }}>

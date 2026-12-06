@@ -21,6 +21,20 @@ Each feature is matched with its test in the [evidence matrix](https://haui-impl
 - **Change a business that already has data.**
   Preview the impact, a risk warning, keeping the data when a field is renamed, and going back to the previous version.
 
+## Authoring a model without writing the file
+
+- **Describe it in words in the control panel.**
+  An administrator says what is needed; the AI asks for what is missing, checks the file itself and saves it as a draft, for a new model or a running one.
+- **Use your own AI agent.**
+  An administrator connects the agent on their machine to the install, and sees or ends the connection in the control panel.
+- **Review before applying.**
+  The review screen sums the draft up in words, points out what is dropped, draws the workflow, the permission table and the effect on data; applying is always done by an administrator.
+- **Ask the AI to review a draft.**
+  An independent reading points out what looks off compared with the request; the warnings are advice only.
+- **AI is optional.**
+  Without a configured AI service the platform works in full; with one, the screen says where the text is sent.
+  The administrator sees on the control panel whether the service is on and which model is used, and can test the connection.
+
 ## Permissions and traces
 
 - **Permissions down to the row.**
@@ -30,7 +44,7 @@ Each feature is matched with its test in the [evidence matrix](https://haui-impl
   Whoever edits, deletes or inserts a row, one command points to that exact row.
 - **Data catalog.**
   One page tells where the data of each model lives, who may see it, and how the kinds of record relate to each other.
-  The page also shows where data comes in and goes out down to each field, and how complete and fresh the data is.
+  The page also shows where data comes in and goes out, what each field is used for, and how complete and fresh the data is.
 - **Archiving old records.**
   Records closed long ago are written to an archive on a daily schedule.
   The data in use stays as it is, the archive can be checked again and queried directly with DuckDB.
@@ -45,7 +59,7 @@ Each feature is matched with its test in the [evidence matrix](https://haui-impl
   An outside service registers with exactly one role and a secret of its own.
   An interface on another domain signs users in by the OIDC standard (the Authorization Code flow with PKCE).
 - **A control panel for the deployer.**
-  A template library, a model editor, plan preview, apply, history, user management and record statistics.
+  Ready-made templates, a model editor, drafts, plan preview, apply, history, user management and record statistics.
   The editor lets you write the file directly or build it with a form that has a tree, a permission table and a workflow diagram you click to edit.
   It has a guide that says what you can write and extend, and a workflow diagram drawn from the file being edited.
 - **Import records from a spreadsheet.**
@@ -81,6 +95,7 @@ Each feature is matched with its test in the [evidence matrix](https://haui-impl
   Only the records the viewer may see are shown.
 - **An inbox that refreshes by itself.**
   When a record changes, the inbox, the list and the detail page that are open refresh by themselves, with no page reload.
+  A submitter sees the records they sent right in the inbox.
 - **Try it at once.**
   One command creates a trial account for each role together with sample records in several states, so that whoever signs in sees a system with work in progress.
 - **Simple to install and operate.**

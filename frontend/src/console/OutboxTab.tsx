@@ -32,8 +32,9 @@ const STATUSES: OutboxStatus[] = ["failed", "stopped", "pending", "delivered"];
 
 const TOPIC_LABEL: Record<string, string> = {
   completion: t("Hành động hoàn tất"),
-  "record.event": t("Sự kiện hồ sơ gửi webhook"),
+  "record.event": t("Thay đổi hồ sơ gửi sang hệ thống khác"),
   "file.delete": t("Xóa tệp trong kho"),
+  "admin.event": t("Thay đổi quản trị gửi sang hệ thống khác"),
 };
 
 const message = (error: unknown) => (error instanceof Error ? error.message : t("Không xử lý được"));
@@ -112,9 +113,9 @@ export default function OutboxTab() {
                 <TableCell>{item.id}</TableCell>
                 <TableCell>{TOPIC_LABEL[item.topic] ?? item.topic}</TableCell>
                 <TableCell>
-                  {item.model
+                  {item.model && item.entity
                     ? `${item.model}.${item.entity}${item.record_id === null ? "" : ` #${item.record_id}`}`
-                    : ""}
+                    : (item.model ?? "")}
                 </TableCell>
                 <TableCell>{item.attempts}</TableCell>
                 <TableCell>

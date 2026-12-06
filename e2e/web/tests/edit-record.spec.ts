@@ -20,11 +20,11 @@ async function signIn(page: Page, address: string) {
 // send it back.
 test("an edited record is saved without the keys the API adds to it", async ({ page }) => {
   await signIn(page, "/console");
-  await page.getByRole("tab", { name: "Thư viện mẫu" }).click();
+  await page.getByRole("button", { name: "Từ mẫu có sẵn" }).click();
   await page.getByRole("heading", { name: "Ghi chú", exact: true }).locator("xpath=ancestor::*[.//button][1]").getByRole("button", { name: "Dùng mẫu này" }).click();
   await page.getByRole("button", { name: "Xem kế hoạch" }).click();
   await page.getByRole("button", { name: "Áp dụng", exact: true }).click();
-  await expect(page.getByRole("tab", { name: "Mô hình đang chạy", selected: true })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Mô hình", exact: true })).toBeVisible();
 
   // The role of a model exists once the model is applied; the token carries it after the next sign-in.
   execFileSync("python3", ["-c", `import sys; sys.path.insert(0, "e2e/api"); import kc; kc.ensure_user("${USER}", ["ADMIN", "notes/EDITOR"])`], { cwd: REPO });

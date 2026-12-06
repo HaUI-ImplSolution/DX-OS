@@ -2,7 +2,7 @@
   "name": "dx-os-frontend",
   "private": true,
   "license": "Apache-2.0",
-  "version": "2.1.2",
+  "version": "2.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -47,6 +47,6 @@
     "vitest": "^5.1.1"
   },
   "overrides": {
-    "dompurify": "^3.4.17"
+    "dompurify": "^3.5.1"
   }
 }

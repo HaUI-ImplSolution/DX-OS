@@ -1,47 +1,47 @@
 {
   "ARCHITECTURE.md": {
-    "vi": "bfc43ffadb02aac1",
-    "en": "54f24b175db7af03"
+    "vi": "7d9b7b27c9a639fd",
+    "en": "b36130257cf2f0e9"
   },
   "README.md": {
-    "vi": "8d7b74a8a2552edb",
-    "en": "15b15afca556d127"
+    "vi": "45e8092906dbb43a",
+    "en": "ad6aae93dce7fad7"
   },
   "docs/API.md": {
-    "vi": "dcd7f11d1a742ffa",
-    "en": "97ccf2d03c3f888a"
+    "vi": "99009b625836dc05",
+    "en": "76038a3f335f570e"
   },
   "docs/COMPATIBILITY.md": {
     "vi": "12585421d6d7b67d",
     "en": "3c4a38485c602c5e"
   },
   "docs/EXTENSIONS.md": {
-    "vi": "82b81e3b24eb7608",
-    "en": "0929bb7384d3ab77"
+    "vi": "5b867046cb02f7e4",
+    "en": "d3000ed1821c78ee"
   },
   "docs/FEATURES.md": {
-    "vi": "f4729ebdfe7edd23",
-    "en": "c742e2c9bf59515a"
+    "vi": "7bfa96fde094f921",
+    "en": "4faba84bc116098c"
   },
   "docs/GLOSSARY.md": {
-    "vi": "cafde08072b0080a",
-    "en": "aa69280dba137ecd"
+    "vi": "8b03629484c40ef2",
+    "en": "3061e5d687f797a8"
   },
   "docs/INTEGRATIONS.md": {
-    "vi": "74685dbe6f81db0a",
-    "en": "89da05783507162e"
+    "vi": "bd32d225d688735c",
+    "en": "50e00d7f4e8f0f19"
   },
   "docs/MODEL.md": {
-    "vi": "8d4bcb3bcb29fc5b",
-    "en": "b6c18da9e7f9c5c6"
+    "vi": "28edf2b12eea1c7a",
+    "en": "a92923770431e7d2"
   },
   "docs/MONITORING.md": {
-    "vi": "e71f778cd9e2d9da",
-    "en": "cf055997a9c6ddc5"
+    "vi": "05a789ca17197f6f",
+    "en": "8abb68db18b0278a"
   },
   "docs/QUICKSTART.md": {
-    "vi": "f07d7f4c5c8f84eb",
-    "en": "b08ac47a9debe94e"
+    "vi": "e84398636b5f9b50",
+    "en": "69a32c0ffb19b0bc"
   },
   "docs/REPORTING.md": {
     "vi": "eb8ce4a635b12dc4",
@@ -60,20 +60,20 @@
     "en": "d25bcd1e355076de"
   },
   "website/docs/hinh-anh.mdx": {
-    "vi": "9b49dc067cd5164e",
-    "en": "5c8a0548e813c2e8"
+    "vi": "41edc8a897e53b20",
+    "en": "ca5d62179111baa6"
   },
   "website/docs/huong-dan/nguoi-nop.md": {
-    "vi": "0cb4157e47e71c37",
-    "en": "aab5821e9ed0adc5"
+    "vi": "52f657f260857224",
+    "en": "62956b4b216a149b"
   },
   "website/docs/huong-dan/nguoi-trien-khai.md": {
-    "vi": "8a29ed0d1ace2010",
-    "en": "0ec47405100306d7"
+    "vi": "d240edc29905aae9",
+    "en": "74c92a0cbcb45368"
   },
   "website/docs/huong-dan/nguoi-xu-ly.md": {
-    "vi": "02367d8137ed1aa3",
-    "en": "c331151c71a5a3e4"
+    "vi": "0a22e5f7cfb938ac",
+    "en": "b8a0a64f8cbe403a"
   },
   "website/docs/intro.md": {
     "vi": "511f88001e6e0817",

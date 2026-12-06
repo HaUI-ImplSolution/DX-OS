@@ -5,7 +5,8 @@
     python3 .github/scripts/check_license_inventory.py generate [--maven]
     python3 .github/scripts/check_license_inventory.py check [--maven]
 
-The rows come from the lockfiles of the npm projects (development packages too), the Maven build
+The rows come from the lockfiles of the npm projects (development packages too), the libraries that
+authoring/licenses/bundled.json says some of those packages carry inside their files, the Maven build
 (every scope, the plugins and their libraries), the pinned GitHub Actions, the images of
 .github/licenses/component-catalog.json and .github/licenses/license-inventory.json (tools, fonts, models).
 `generate` writes them as tables; `check` fails when the file is not what
@@ -25,7 +26,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DEPENDENCIES = ROOT / "DEPENDENCIES.txt"
 INVENTORY = ROOT / "docs/DEPENDENCY_INVENTORY.md"
-NPM_PROJECTS = ["frontend", "website", "assistant", "e2e/web"]
+NPM_PROJECTS = ["frontend", "website", "assistant", "authoring", "e2e/web"]
+# Packages whose lockfile entry does not tell their license in full, and the libraries they carry inside their own files.
+BUNDLED = "authoring/licenses/bundled.json"
 OWN_GROUP = "HaUI.ImplSolution"
 SCOPE_ORDER = ["compile", "runtime", "provided", "test", "bom", "plugin"]
 
@@ -89,6 +92,7 @@ def exception_for(name: str, version: str) -> str | None:
 
 def npm_rows(project: str) -> list[Row]:
     packages = load(f"{project}/package-lock.json").get("packages", {})
+    full = load(BUNDLED)["packages"] if project == "authoring" else {}
     rows = set()
     for path, meta in packages.items():
         if not path or meta.get("link"):
@@ -97,9 +101,19 @@ def npm_rows(project: str) -> list[Row]:
         license_ = meta.get("license")
         if isinstance(license_, dict):
             license_ = license_.get("type")
-        license_ = spdx_name(license_) if isinstance(license_, str) else "(not declared)"
+        license_ = full.get(name, spdx_name(license_) if isinstance(license_, str) else "(not declared)")
         scope = "dev" if meta.get("dev") or meta.get("devOptional") else "prod"
         rows.add((name, meta.get("version", ""), license_, scope))
+    return sorted(rows)
+
+
+def bundled_rows() -> list[Row]:
+    """The libraries that packages of authoring carry inside their files, which no lockfile lists."""
+    packages = load("authoring/package-lock.json")["packages"]
+    rows = []
+    for item in load(BUNDLED)["bundled"]:
+        shipped = any(not packages.get(f"node_modules/{holder}", {}).get("dev") for holder in item["in"])
+        rows.append((item["name"], item["version"], item["license"], "prod" if shipped else "dev"))
     return sorted(rows)
 
 
@@ -260,6 +274,7 @@ def extra_rows(kind: str) -> list[Row]:
 
 def sections(maven: bool, existing: dict[str, list[Row]]) -> dict[str, list[Row]]:
     found = {f"npm: {project}": npm_rows(project) for project in NPM_PROJECTS}
+    found["Mã nhúng trong gói npm của authoring"] = bundled_rows()
     found["Maven: backend"] = maven_rows() if maven else existing.get("Maven: backend", [])
     found["GitHub Actions"] = action_rows()
     found["Go: pgschema trong image backend"] = pgschema_rows()
@@ -282,7 +297,7 @@ INTRO = """# Danh mục đầy đủ từng gói
 Tệp này do `.github/scripts/check_license_inventory.py generate` sinh, không sửa tay.
 Nó liệt kê mọi gói dự án dùng ở bất kỳ bước nào: chạy thật, dựng, kiểm thử, CI, kể cả gói dev, gói test, plugin Maven và gói kéo theo.
 Mỗi dòng có tên, phiên bản chính xác đang khóa, giấy phép SPDX của đúng phiên bản đó và phạm vi (`prod`, `dev`, `compile`, `runtime`, `test`, `plugin`, `bom`, `ci`, `build`, `image`...).
-Giấy phép đọc từ lockfile của npm và từ POM của Maven; gói cho chọn nhiều giấy phép ghi bằng `OR` và chỉ cần một phương án được OSI công nhận.
+Giấy phép đọc từ lockfile của npm và từ POM của Maven; mã mà một gói mang sẵn trong tệp của nó, cùng giấy phép đầy đủ của gói đó, khai ở `authoring/licenses/bundled.json`; gói cho chọn nhiều giấy phép ghi bằng `OR` và chỉ cần một phương án được OSI công nhận.
 Danh sách OSI nằm ở `.github/licenses/osi-approved.json`, đối chiếu với danh sách SPDX và opensource.org.
 Cột Ngoại lệ nêu lý do khi giấy phép chưa nằm trong danh sách OSI, lấy từ `.github/licenses/dependency-exceptions.json`.
 Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](../DEPENDENCIES.txt); ngoại lệ gộp theo nhóm ở phần "Giấy phép ngoài danh sách OSI" của tệp đó.

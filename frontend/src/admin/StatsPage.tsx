@@ -1,20 +1,20 @@
 // SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 // SPDX-License-Identifier: Apache-2.0
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import { Alert, Box, ButtonBase, Card, Skeleton, Typography } from "@mui/material";
+import { Navigate, useNavigate, useParams } from "react-router-dom";
+import { Alert, Box, ButtonBase, Card, MenuItem, Skeleton, TextField, Typography } from "@mui/material";
 import AssignmentOutlinedIcon from "@mui/icons-material/AssignmentOutlined";
 import HourglassBottomOutlinedIcon from "@mui/icons-material/HourglassBottomOutlined";
 import ReportProblemOutlinedIcon from "@mui/icons-material/ReportProblemOutlined";
 import TaskAltOutlinedIcon from "@mui/icons-material/TaskAltOutlined";
 import TimerOutlinedIcon from "@mui/icons-material/TimerOutlined";
-import { Title } from "react-admin";
+import { Title, useStore } from "react-admin";
 import PageHeader from "../shell/PageHeader";
 import { formatDateTime, formatDuration } from "../shell/format";
 import { getStats, type EntityStats } from "./api";
 import ReportPanel from "./ReportPanel";
 import { TONES } from "./StatusChip";
-import { splitResource, type ModelMeta } from "./types";
+import { modelTitle, resourceName, splitResource, statsTargets, type ModelMeta } from "./types";
 import { t } from "../shell/t";
 
 type Filter = Record<string, string>;
@@ -61,9 +61,7 @@ type BreakdownRow = {
 };
 
 // Each row shows a value and a bar proportional to the supplied scale.
-function Breakdown({ title, note, rows, scale }: { title: string; note?: string; rows: BreakdownRow[]; scale: number }) {
-  const navigate = useNavigate();
-  const { resource = "" } = useParams();
+function Breakdown({ title, note, rows, scale, onOpen }: { title: string; note?: string; rows: BreakdownRow[]; scale: number; onOpen: (filter: Filter) => void }) {
   return (
     <Card sx={{ p: 2, flex: "1 1 320px" }}>
       <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: note ? 0 : 1 }}>
@@ -82,7 +80,7 @@ function Breakdown({ title, note, rows, scale }: { title: string; note?: string;
       {rows.map((row) => (
         <ButtonBase
           key={row.key}
-          onClick={() => navigate(listPath(resource, row.filter))}
+          onClick={() => onOpen(row.filter)}
           sx={{ width: "100%", display: "grid", gridTemplateColumns: "minmax(90px, 160px) 1fr auto", alignItems: "center", columnGap: 1.5, rowGap: 0.25, py: 0.75, textAlign: "left", borderRadius: 1 }}
         >
           <Box sx={{ minWidth: 0 }}>
@@ -124,6 +122,18 @@ export default function StatsPage({ models }: { models: ModelMeta[] }) {
   const entity = model?.entities.find((candidate) => candidate.name === entityName);
   const [stats, setStats] = useState<EntityStats | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const targets = statsTargets(models);
+  const [last, setLast] = useStore<string>("dxos.stats.resource", "");
+  const [, setView] = useStore(`dxos.view.${resource}`, "list");
+  // A number opens the records behind it, which only the table can filter.
+  const openList = (filter: Filter) => {
+    setView("list");
+    navigate(listPath(resource, filter));
+  };
+
+  useEffect(() => {
+    if (entity?.hasProcess) setLast(resource);
+  }, [resource, entity?.hasProcess, setLast]);
 
   useEffect(() => {
     if (!entity?.hasProcess) return;
@@ -137,7 +147,9 @@ export default function StatsPage({ models }: { models: ModelMeta[] }) {
     );
   }, [modelName, entityName, entity?.hasProcess]);
 
-  if (!model || !entity?.hasProcess) return <Typography sx={{ p: 2 }}>{t("Thực thể này không có thống kê.")}</Typography>;
+  const names = targets.map((target) => resourceName(target.model, target.entity.name));
+  if (!resource && names.length > 0) return <Navigate to={`/stats/${names.includes(last) ? last : names[0]}`} replace />;
+  if (!model || !entity?.hasProcess) return <Typography sx={{ p: 2 }}>{t("Loại hồ sơ này không có thống kê.")}</Typography>;
 
   const what = entity.label.charAt(0).toLowerCase() + entity.label.slice(1);
   const stateLabel = (status: string) => t(entity.process?.states.find((state) => state.name === status)?.label ?? status);
@@ -158,20 +170,31 @@ export default function StatsPage({ models }: { models: ModelMeta[] }) {
             ? t("Tính trên các hồ sơ bạn được xem, lúc {time}. Bấm vào một số để mở danh sách tương ứng.", { time: formatDateTime(stats.computedAt) })
             : t("Tính trên các hồ sơ bạn được xem.")
         }
+        actions={
+          names.length > 1 && (
+            <TextField select size="small" margin="none" label={t("Loại hồ sơ")} value={resource} sx={{ width: 280, maxWidth: "100%" }} onChange={(event) => navigate(`/stats/${event.target.value}`, { replace: true })}>
+              {targets.map((target) => (
+                <MenuItem key={resourceName(target.model, target.entity.name)} value={resourceName(target.model, target.entity.name)}>
+                  {target.entity.label} · {modelTitle(target.model)}
+                </MenuItem>
+              ))}
+            </TextField>
+          )
+        }
       />
       {error && <Alert severity="error">{error}</Alert>}
       {!stats && !error && <Skeleton variant="rounded" height={160} />}
       {stats && (
         <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
           <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
-            <Tile icon={<AssignmentOutlinedIcon />} label={t("Tổng số hồ sơ")} value={stats.total} tone="primary" onClick={() => navigate(listPath(resource, {}))} />
+            <Tile icon={<AssignmentOutlinedIcon />} label={t("Tổng số hồ sơ")} value={stats.total} tone="primary" onClick={() => openList({})} />
             {entity.process?.deadlineSeconds != null && (
               <Tile
                 icon={<ReportProblemOutlinedIcon />}
                 label={t("Quá hạn")}
                 value={stats.overdue}
                 tone="error"
-                onClick={() => navigate(listPath(resource, { "handle_by.lt": stats.computedAt }))}
+                onClick={() => openList({ "handle_by.lt": stats.computedAt })}
               />
             )}
             {stats.closedOnTime != null && stats.closedLate != null && stats.closedOnTime + stats.closedLate > 0 && (
@@ -194,6 +217,7 @@ export default function StatsPage({ models }: { models: ModelMeta[] }) {
           </Box>
           <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
             <Breakdown
+              onOpen={openList}
               title={t("Theo trạng thái")}
               scale={stats.total}
               rows={stats.byStatus.map((row) => ({
@@ -206,6 +230,7 @@ export default function StatsPage({ models }: { models: ModelMeta[] }) {
             />
             {entity.unitField && stats.byUnit && (
               <Breakdown
+              onOpen={openList}
                 title={t("Theo đơn vị")}
                 scale={stats.total}
                 rows={stats.byUnit.map((row) => ({
@@ -219,6 +244,7 @@ export default function StatsPage({ models }: { models: ModelMeta[] }) {
             )}
             {timeInStatus.length > 0 && (
               <Breakdown
+              onOpen={openList}
                 title={t("Thời gian trung bình ở từng trạng thái")}
                 note={t("Tính từ lúc hồ sơ vào trạng thái đến lúc rời đi; không tính trạng thái cuối.")}
                 scale={timeInStatus[0].avgSeconds}

@@ -19,7 +19,7 @@ export async function createServer(store: Store, verify: ReturnType<typeof ident
   options?: { session: CoreSession; publicUrl: URL; core?: CoreClient; fields?: FieldProposals; records?: Records }) {
   const app = Fastify({ bodyLimit: 32768, requestTimeout: 60000, logger: false });
   await app.register(swagger, { openapi: {
-    info: { title: 'DX-OS Assistant API', version: '2.1.2',
+    info: { title: 'DX-OS Assistant API', version: '2.2.0',
       description: 'Tasks run on classifier weights loaded by the service. ASSISTANT_CLASSIFIERS_DIR selects the weights directory at startup (default: /app/classifiers in the assistant image).',
     },
     components: { securitySchemes: { bearerAuth: { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' } } },
@@ -121,7 +121,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   key.fill(0);
   const jwks = new URL(required('ASSISTANT_OIDC_JWKS_URL'));
   const issuer = required('ASSISTANT_OIDC_ISSUER');
-  const verify = identityVerifier(issuer, required('ASSISTANT_OIDC_AUDIENCE'), jwks);
+  const verify = identityVerifier(issuer, required('ASSISTANT_OIDC_AUDIENCE'), jwks,
+    process.env.ASSISTANT_REFUSED_CLIENT || 'dxos-authoring');
   const publicUrl = new URL(required('ASSISTANT_PUBLIC_URL'));
   const session = new CoreSession(store, { authorizationUrl: `${issuer}/protocol/openid-connect/auth`,
     tokenUrl: required('ASSISTANT_OIDC_TOKEN_URL'),

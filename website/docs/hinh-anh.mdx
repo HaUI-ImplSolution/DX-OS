@@ -29,13 +29,13 @@ Mọi ứng dụng dùng chung một trang đăng nhập; đăng nhập một l�
 
 ## Người triển khai
 
-Bảng điều khiển: các mô hình đang chạy, thư viện mẫu, soạn và áp dụng, hàng đợi sự kiện, người dùng, ứng dụng ngoài và danh mục dữ liệu.
+Bảng điều khiển: trang Mô hình liệt kê các mô hình đang chạy và các cách tạo mô hình mới; menu bên trái dẫn tới bản nháp, danh mục dữ liệu, tích hợp, người dùng và dự án.
 
 ![Bảng điều khiển](./images/vi/console.png)
 
-Thư viện mẫu cho chọn một mô hình có sẵn và đổi tiếp.
+Trang Mẫu có sẵn cho chọn một mô hình dựng sẵn và đổi tiếp.
 
-![Thư viện mẫu](./images/vi/templates.png)
+![Mẫu có sẵn](./images/vi/templates.png)
 
 Soạn bằng form: cây bên trái cho thấy cả mô hình, bấm một trạng thái hay mũi tên trên sơ đồ quy trình là tới chỗ sửa nó; chỉ sửa những chỗ được đổi, các dòng chú thích trong tệp được giữ.
 
@@ -46,9 +46,15 @@ Soạn tệp mô hình, xem kế hoạch (mức an toàn, thực thể và trư�
 ![Soạn, xem kế hoạch và áp dụng](./images/vi/plan.png)
 
 Mở một mẫu khi bản đang soạn còn thay đổi chưa áp dụng thì hộp thoại hỏi trước khi thay.
-Hủy giữ nguyên bản nháp và tab hiện tại; Thay thế mở mẫu.
+Hủy giữ nguyên bản đang soạn; Thay thế mở mẫu; Lưu bản nháp rồi mở giữ bản đang soạn thành bản nháp.
 
 ![Hỏi trước khi thay bản đang soạn](./images/vi/console-replace-draft.png)
+
+Trang Bản nháp liệt kê các bản nháp chờ xem lại; màn xem lại nêu tệp so với bản đang chạy, kế hoạch và tóm tắt thay đổi.
+
+![Bản nháp](./images/vi/drafts.png)
+
+![Xem lại một bản nháp](./images/vi/draft-review.png)
 
 Hàng đợi sự kiện: thông điệp gửi tới hệ thống ngoài sau mỗi thay đổi đã lưu.
 Thông điệp lỗi được thử lại dần, kèm lỗi gần nhất và nút thử lại ngay.
@@ -67,13 +73,13 @@ Người dùng: tìm, tạo và quản lý tài khoản, vai và đơn vị.
 
 ![Đăng ký ứng dụng ngoài](./images/vi/apps-dialog.png)
 
-Danh mục dữ liệu: dữ liệu của mỗi mô hình nằm ở đâu, ai được xem, trường nào sinh tự động và dữ liệu đi vào từ đâu.
+Danh mục dữ liệu: chỗ đang có vấn đề chất lượng, dữ liệu của mỗi mô hình đi vào và đi ra đâu, và ai được xem.
 
 ![Danh mục dữ liệu](./images/vi/data-catalog.png)
 
-Nguồn gốc của từng trường: giá trị đi vào từ đâu, quy tắc nào đọc nó và nó đi ra đâu.
+Từng trường: giá trị đến từ đâu và được dùng vào việc gì.
 
-![Nguồn gốc của từng trường](./images/vi/catalog-lineage.png)
+![Từng trường của một loại hồ sơ](./images/vi/catalog-lineage.png)
 
 Chất lượng dữ liệu: độ điền theo trường và độ mới của hồ sơ.
 
@@ -90,6 +96,10 @@ Hộp việc của người xử lý; giao diện tối bật bằng nút ở th
 ![Hộp việc](./images/vi/inbox.png)
 
 ![Hộp việc, giao diện tối](./images/vi/inbox-dark.png)
+
+Người nộp xem các hồ sơ mình đã gửi ngay ở hộp việc.
+
+![Hộp việc, hồ sơ đã gửi](./images/vi/inbox-sent.png)
 
 Người nộp tạo hồ sơ bằng form; trường bắt buộc, danh sách lựa chọn và đơn vị xử lý lấy từ tệp mô hình.
 
@@ -153,11 +163,15 @@ Chữ của giao diện đổi theo nút chọn ngôn ngữ; chữ do tệp mô 
 
 ![Màn hình kế hoạch, tiếng Anh](./images/en/plan.png)
 
-![Thư viện mẫu, tiếng Anh](./images/en/templates.png)
+![Mẫu có sẵn, tiếng Anh](./images/en/templates.png)
 
 ![Soạn bằng form, tiếng Anh](./images/en/editor-form.png)
 
 ![Hỏi trước khi thay bản đang soạn, tiếng Anh](./images/en/console-replace-draft.png)
+
+![Bản nháp, tiếng Anh](./images/en/drafts.png)
+
+![Xem lại một bản nháp, tiếng Anh](./images/en/draft-review.png)
 
 ![Hàng đợi sự kiện, thông điệp lỗi, tiếng Anh](./images/en/outbox-error.png)
 
@@ -171,7 +185,7 @@ Chữ của giao diện đổi theo nút chọn ngôn ngữ; chữ do tệp mô 
 
 ![Danh mục dữ liệu, tiếng Anh](./images/en/data-catalog.png)
 
-![Nguồn gốc của từng trường, tiếng Anh](./images/en/catalog-lineage.png)
+![Từng trường của một loại hồ sơ, tiếng Anh](./images/en/catalog-lineage.png)
 
 ![Chất lượng dữ liệu, tiếng Anh](./images/en/catalog-quality.png)
 
@@ -187,6 +201,10 @@ Chữ của giao diện đổi theo nút chọn ngôn ngữ; chữ do tệp mô 
 
 ![Hộp việc, tiếng Anh](./images/en/inbox.png)
 
+![Hộp việc, giao diện tối, tiếng Anh](./images/en/inbox-dark.png)
+
+![Hộp việc, hồ sơ đã gửi, tiếng Anh](./images/en/inbox-sent.png)
+
 ![Hộp việc sau khi rà loại hồ sơ, tiếng Anh](./images/en/assistant-inbox.png)
 
 ![Trang Trợ lý nghiệp vụ, tiếng Anh](./images/en/assistant.png)
@@ -200,3 +218,7 @@ Chữ của giao diện đổi theo nút chọn ngôn ngữ; chữ do tệp mô 
 ![Báo cáo theo trường, tiếng Anh](./images/en/report.png)
 
 ![Hộp việc trên điện thoại, tiếng Anh](./images/en/phone-inbox.png)
+
+![Danh sách trên điện thoại, tiếng Anh](./images/en/phone-list.png)
+
+![Chi tiết trên điện thoại, tiếng Anh](./images/en/phone-detail.png)

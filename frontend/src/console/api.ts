@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 // SPDX-License-Identifier: Apache-2.0
 import { translateBackend } from "../shell/backendMessages";
-import { json, queryString, request } from "../shell/api";
+import { API_BASE, json, queryString, request } from "../shell/api";
 import type { ProcessCondition } from "../admin/types";
 
 export interface Change {
@@ -454,3 +454,165 @@ export const setProjectMember = (project: string, userId: string, level: "MEMBER
   request<ProjectMember>(`/projects/${project}/members/${userId}`, json("PUT", { level }));
 export const removeProjectMember = (project: string, userId: string) =>
   request<null>(`/projects/${project}/members/${userId}`, { method: "DELETE" });
+
+export type DraftStatus = "open" | "applied" | "discarded";
+
+// A model file saved to be looked at before it is applied. content is left out of lists.
+export interface Draft {
+  id: number;
+  model: string;
+  status: DraftStatus;
+  baseVersion: number;
+  // The version the model runs, 0 when it does not.
+  currentVersion: number;
+  // An open draft written on another version than the one that runs.
+  stale: boolean;
+  revision: number;
+  source: "console" | "agent";
+  request: string | null;
+  createdByName: string | null;
+  createdAt: string;
+  updatedByName: string | null;
+  updatedAt: string;
+  closedByName: string | null;
+  closedAt: string | null;
+  appliedVersion: number | null;
+  content: string | null;
+}
+
+export interface DraftPage {
+  items: Draft[];
+  page: number;
+  size: number;
+  totalElements: number;
+  totalPages: number;
+}
+
+export interface FieldFacts {
+  name: string;
+  label: string;
+  type: string;
+  required: boolean;
+  requiredWhen: string | null;
+  unique: boolean;
+  multiple: boolean;
+  options: string[] | null;
+  to: string | null;
+  // The name the field takes its values over from.
+  renamedFrom: string | null;
+  defaultValue: string | null;
+  min: string | null;
+  max: string | null;
+  pattern: string | null;
+  format: string | null;
+}
+
+export interface EntityFacts {
+  name: string;
+  label: string;
+  fields: FieldFacts[];
+  // The scope of every role that reaches the entity.
+  access: Record<string, string>;
+  ownerVia: string | null;
+  // The working calendar of the deadline, null for round the clock.
+  calendar: string | null;
+  workingDays: boolean;
+}
+
+export interface ModelFacts {
+  roles: { name: string; description: string | null; staff: boolean }[];
+  units: { name: string; label: string }[];
+  entities: EntityFacts[];
+}
+
+// Something the running version declares and the draft no longer does.
+export interface Removal {
+  kind: string;
+  entity: string | null;
+  name: string;
+  label: string | null;
+  losesData: boolean;
+}
+
+// The warnings a language model gave on a draft; current is false once what it read has changed.
+export interface AiReview {
+  findings: { kind: "removed" | "access" | "process" | "request" | "other"; entity: string | null; message: string }[];
+  reviewer: string;
+  requestedByName: string | null;
+  reviewedAt: string;
+  current: boolean;
+}
+
+export interface DraftReview {
+  draft: Draft;
+  // The file with its template merged in.
+  content: string;
+  facts: ModelFacts | null;
+  processes: ProcessView[];
+  plan: Plan | null;
+  // The version compared with: the running one for an open draft, the one a closed draft was written on.
+  previous: { version: number; content: string; facts: ModelFacts; processes: ProcessView[] } | null;
+  removed: Removal[];
+  problems: string[];
+  aiReview: AiReview | null;
+}
+
+// Sent on the window when a draft is saved, applied or discarded here.
+export const DRAFTS_CHANGED = "dxos:drafts-changed";
+
+export const listDrafts = (status: DraftStatus | undefined, page: number, size: number, search?: string) =>
+  request<DraftPage>(`/model-drafts${query({ status, search: search || undefined, page, size })}`);
+export const reviewDraft = async (id: number) => {
+  const review = await request<DraftReview>(`/model-drafts/${id}/review`);
+  return {
+    ...review,
+    plan: review.plan ? readable(review.plan) : null,
+    problems: review.problems.map((text) => translateBackend(text)),
+  };
+};
+// base is the version of the model the file was written on; left out, the one that runs now.
+export const createDraft = (content: string, base?: number) =>
+  request<Draft>("/model-drafts", json("POST", { content, source: "console", base }));
+// base left out keeps the version the draft was written on.
+export const saveDraft = (id: number, content: string, revision: number, base?: number) =>
+  request<Draft>(`/model-drafts/${id}`, json("PUT", { content, revision, base }));
+export const discardDraft = (id: number) => request<Draft>(`/model-drafts/${id}`, { method: "DELETE" });
+export const applyDraft = (id: number, revision: number, accept?: string) =>
+  request<Applied>(`/model-drafts/${id}/apply${query({ revision, accept })}`, { method: "POST" });
+
+// A session an agent keeps to author models for a person. sharesBrowser: ending it also signs out the
+// browser that connected the agent; current: that browser is this one.
+export interface AgentSession {
+  id: string;
+  userId: string;
+  username: string;
+  connectedAt: string;
+  lastUsedAt: string;
+  sharesBrowser: boolean;
+  current: boolean;
+}
+
+// What an agent needs to connect, as model authoring tells it; null while it cannot take agents.
+export interface AgentConnection {
+  url: string;
+  clientId: string;
+  callbackPort: number;
+}
+
+export async function getAgentConnection(): Promise<AgentConnection | null> {
+  try {
+    const response = await fetch(`${API_BASE}/authoring-api/v1/features`, { signal: AbortSignal.timeout(5000) });
+    if (!response.ok) return null;
+    const features = (await response.json()) as { ready?: boolean; agent?: AgentConnection };
+    return features.ready && features.agent ? features.agent : null;
+  } catch {
+    return null;
+  }
+}
+
+export const listAgentSessions = () => request<{ items: AgentSession[]; more: boolean }>("/agent-sessions?all=true");
+
+export const endAgentSession = (session: AgentSession) =>
+  request<void>(`/agent-sessions/${encodeURIComponent(session.id)}?user=${encodeURIComponent(session.userId)}`, { method: "DELETE" });
+
+export const disconnectAgents = (userId: string) => request<void>(`/agent-sessions?user=${encodeURIComponent(userId)}`, { method: "DELETE" });

@@ -18,7 +18,7 @@ Mỗi từ được giải thích trong một hoặc hai dòng, kèm tài liệu
 | `dx-model` | Module đọc và kiểm tra tệp mô hình, báo lỗi theo dòng và cột; không phụ thuộc Spring | [`ARCHITECTURE.md`](../ARCHITECTURE.md#2-module-backend) |
 | `dx-core` | Thư viện dùng chung của backend: bảo mật, audit, lưu trữ, quét tệp, client Keycloak | [`ARCHITECTURE.md`](../ARCHITECTURE.md#2-module-backend) |
 | `dx-monitor` | Dịch vụ giám sát chạy riêng, không phụ thuộc các module còn lại | [`docs/MONITORING.md`](MONITORING.md) |
-| Bảng điều khiển | Trang `/console` của người triển khai (ADMIN): thư viện mẫu, soạn mô hình, xem kế hoạch, áp dụng, người dùng, ứng dụng ngoài, danh mục dữ liệu, dự án | [`TESTING.md`](./TESTING.md) |
+| Bảng điều khiển | Trang `/console` của người triển khai (ADMIN): mô hình, mẫu có sẵn, soạn mô hình, bản nháp, xem kế hoạch, áp dụng, tích hợp, người dùng, ứng dụng ngoài, danh mục dữ liệu, dự án | [`TESTING.md`](./TESTING.md) |
 | Portal | Trang `/portal/` liệt kê các địa chỉ và trạng thái dịch vụ | [`README.md`](../README.md) |
 | Chế độ chỉ lõi | `dxos start --core` chỉ chạy Tầng 1, không có ứng dụng web, portal, giám sát và trợ lý | [`OPERATIONS.md`](OPERATIONS.md#chế-độ-chỉ-lõi) |
 | Điểm mở rộng | Chỗ để người dùng viết thêm dịch vụ, bên nhận webhook, giao diện riêng hay route riêng ở ngoài lõi | [`EXTENSIONS.md`](./EXTENSIONS.md) |
@@ -28,9 +28,11 @@ Mỗi từ được giải thích trong một hoặc hai dòng, kèm tài liệu
 | Thuật ngữ | Nghĩa | Xem thêm |
 |---|---|---|
 | Tệp mô hình | Một tệp YAML khai báo thực thể, trường, vai, quyền và quy trình của một nghiệp vụ | [`MODEL.md`](./MODEL.md) |
+| Bản nháp mô hình | Tệp mô hình đã lưu để người xem lại rồi mới áp dụng | [`API.md`](./API.md) |
+| Agent soạn mô hình | Trợ lý AI trên máy của quản trị viên, nối qua chuẩn MCP để soạn và lưu bản nháp | [`OPERATIONS.md`](OPERATIONS.md#kết-nối-agent-soạn-mô-hình) |
 | Định dạng (`format`) | Số phiên bản của cú pháp tệp mô hình; lõi tự nâng tệp cũ trong bộ nhớ, và `dxos model upgrade` ghi ra tệp mới | [`MODEL.md`](./MODEL.md#nâng-định-dạng) |
-| Thực thể | Một loại bản ghi của nghiệp vụ, như hồ sơ hay thiết bị; mỗi thực thể thành một bảng dữ liệu | [`MODEL.md`](./MODEL.md#trường-và-đơn-vị) |
-| Trường | Một cột của thực thể, có kiểu (`text`, `number`, `date`, `choice`, `reference`, `file`...) và các ràng buộc | [`MODEL.md`](./MODEL.md#trường-và-đơn-vị) |
+| Loại hồ sơ (thực thể, khóa `entities`) | Một thứ nghiệp vụ cần lưu, như đề xuất mua sắm hay thiết bị; mỗi loại hồ sơ thành một bảng dữ liệu | [`MODEL.md`](./MODEL.md#trường-và-đơn-vị) |
+| Trường | Một cột của loại hồ sơ, có kiểu (`text`, `number`, `date`, `choice`, `reference`, `file`...) và các ràng buộc | [`MODEL.md`](./MODEL.md#trường-và-đơn-vị) |
 | Vai | Nhóm quyền của một người dùng trong một mô hình; vai của mô hình nằm ở client `dxos-m-<mô hình>` trong Keycloak | [`ARCHITECTURE.md`](../ARCHITECTURE.md#3-định-danh-và-token) |
 | `ADMIN` | Vai của nền tảng, không thuộc mô hình nào: dùng bảng điều khiển và quản trị người dùng | [`OPERATIONS.md`](OPERATIONS.md) |
 | Đơn vị | Cơ cấu tổ chức, là một nhóm Keycloak dùng chung cho mọi mô hình; chỉ quyết định phạm vi dòng, không quyết định quyền làm gì | [`MODEL.md`](./MODEL.md#trường-và-đơn-vị) |

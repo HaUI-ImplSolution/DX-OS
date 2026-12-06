@@ -33,7 +33,7 @@ export default function CalendarPage({ byResource }: { byResource: Record<string
   const loads = useRef(0);
   const entity = byResource[resource];
   const booking = entity?.process?.booking;
-  if (!entity || !booking) return <Typography sx={{ p: 2 }}>{t("Thực thể này không có lịch.")}</Typography>;
+  if (!entity || !booking) return <Typography sx={{ p: 2 }}>{t("Loại hồ sơ này không có lịch.")}</Typography>;
   const { model, entity: name } = splitResource(resource);
   const states = entity.process?.states ?? [];
   const label = (status: string) => t(states.find((state) => state.name === status)?.label ?? status);

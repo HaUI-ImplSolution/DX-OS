@@ -22,7 +22,7 @@ The main addresses: `/` is the interface of the users, `/console` is your contro
 
 Open `/console` with an `ADMIN` account.
 
-- **Template library:** pick one of the ready templates (student one-stop service, technical support, room booking, equipment loan and others) and apply it.
+- **Templates:** pick one of the ready templates (student one-stop service, technical support, room booking, equipment loan and others) and apply it.
 - **Write and apply:** write a model file, or build it with the form: the tree on the left shows the whole model, clicking a status or an arrow on the workflow diagram goes to the place to edit it, and an error points at exactly the section to fix.
   Each part has a guide that says what you can write.
   Opening another template or model while the draft has changes that are not applied makes the control panel ask first; choose Cancel to keep the draft.
@@ -31,34 +31,42 @@ Adding a new business means adding a model file; how to write it is in [Writing 
 
 ## Change a business that already has data {#đổi-nghiệp-vụ-khi-đã-có-dữ-liệu}
 
-1. Open the running version on the **Write and apply** tab and edit it.
+1. Open the running version in the editor (the **Edit the model** button on the **Model** page) and edit it.
 2. Click **Show the plan**: the plan states the safety level, which changes can carry the data over, and which changes are refused and why.
    An error in the file is pointed at by line and column.
    When an action of the workflow changes, the plan says which action changes what; if that action now requires one more field, the plan says how many waiting records still lack that field and will be refused until it is filled in.
 3. Click **Apply** when the plan is what you want; the running system is not stopped.
-4. To go back, on the **Running models** tab click **History** of the model and then **Go back to the previous version**; going back also has a plan to preview.
+4. To go back, on the **Model** page click **History** of the model and then **Go back to the previous version**; going back also has a plan to preview.
 
 A refused plan changes nothing; the system keeps running the old version.
 From the command line use `dxos plan <file>` and `dxos apply <file>`.
 To keep the model files in git and have them compared with the running system automatically, use `dxos gitops`.
 
+## Letting AI write the model {#để-ai-soạn-mô-hình}
+
+- **In words:** set the address and model name of an OpenAI-compatible AI service in `deploy/.env` and the **Model** page gets the **Generate a model from a description** button; the conversation and the model files are sent to that service.
+- **With your own agent:** the **Integrations** → **Agent (MCP)** page shows the commands that connect it, and is where a connection is ended.
+- **Applying:** every draft is on the **Drafts** page; read its review screen before applying.
+
+Settings are in [`docs/OPERATIONS.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/OPERATIONS.md#kết-nối-agent-soạn-mô-hình) (Vietnamese).
+
 ## Users and roles {#người-dùng-và-vai}
 
-The **Users** tab of `/console` lets you find users, create users, assign and remove roles and units, lock and unlock accounts, and reset passwords.
+The **Users** page of `/console` lets you find users, create users, assign and remove roles and units, lock and unlock accounts, and reset passwords.
 A temporary password is shown once and the user must change it at the first sign-in.
-The platform role `ADMIN` is not granted on this tab but in the Keycloak Admin Console.
+The platform role `ADMIN` is not granted on this page but in the Keycloak Admin Console.
 
 ## Connect other systems {#nối-hệ-thống-khác}
 
 - **Webhooks:** every change of a record is reported to a web address or a chat channel, signed so the receiver can verify it; details are in [Integrating with outside systems](/docs/tai-lieu/tich-hop).
-- **Outside applications:** the **Outside applications** tab, `dxos client add` or `dxos connect` (one command for every role, which also writes the `.env` of the application) registers an application that calls the API with exactly one role of one model.
-- **Projects:** the **Project** tab or `dxos project add` groups the models and outside applications of one integrated system so you can filter and see the reach of a change; a project grants no permission and splits no data, and a project administrator (`dxos project member add --admin`) assigns the roles of the models in the project to their own members; details are in the Projects section of [`docs/OPERATIONS.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/OPERATIONS.md#dự-án) (Vietnamese).
-- **Event queue:** the tab of the same name shows the work waiting to be sent and retries it on error.
+- **Outside applications:** **Integrations** → **Outside applications**, `dxos client add` or `dxos connect` (one command for every role, which also writes the `.env` of the application) registers an application that calls the API with exactly one role of one model.
+- **Projects:** the **Project** page or `dxos project add` groups the models and outside applications of one integrated system so you can filter and see the reach of a change; a project grants no permission and splits no data, and a project administrator (`dxos project member add --admin`) assigns the roles of the models in the project to their own members; details are in the Projects section of [`docs/OPERATIONS.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/OPERATIONS.md#dự-án) (Vietnamese).
+- **Event queue:** under **Integrations**, it shows the work waiting to be sent and retries it on error.
 - **Reporting tools:** connect through the read-only role `report_ro`; see [Connecting a reporting tool](/docs/tai-lieu/bao-cao).
 
 ## Data and safety {#dữ-liệu-và-an-toàn}
 
-- **Data catalog:** the tab of the same name shows where the data of each model lives, who may see it, and where it comes from and goes to, down to each field.
+- **Data catalog:** the page of the same name shows where the data of each model lives, who may see it, and where it comes from and goes to, down to each field.
 - **Backup:** `dxos backup` takes an encrypted copy of the database and the files; keep the backup password somewhere other than the server.
 - **Tamper-evident history:** `dxos history verify` checks that the history chain of the records has not been edited.
 - **Long-term archive:** `dxos archive` writes closed records to files for storage and checking.

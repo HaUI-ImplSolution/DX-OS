@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
+# SPDX-License-Identifier: Apache-2.0
+*
+!authoring/
+!authoring/package.json
+!authoring/package-lock.json
+!authoring/tsconfig.json
+!authoring/src/
+!authoring/src/**
+!authoring/scripts/
+!authoring/scripts/**
+!authoring/licenses/
+!authoring/licenses/**
+!docs/
+!docs/MODEL.md

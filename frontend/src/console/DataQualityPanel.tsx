@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Alert, Box, Chip, CircularProgress, MenuItem, Table, TableBody, TableCell, TableHead, TableRow, TextField, Typography } from "@mui/material";
 import { getDataQuality, type DataQuality } from "./api";
+import { RULE, label } from "./labels";
 import { ApiError } from "../shell/api";
 import { formatDateTime } from "../shell/format";
 import { t } from "../shell/t";
@@ -25,7 +26,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 // The quality figures of one entity, measured on the records the caller's role may see.
-export default function DataQualityPanel({ model, entity }: { model: string; entity: string }) {
+export default function DataQualityPanel({ model, entity, fieldName }: { model: string; entity: string; fieldName: (code: string) => string }) {
   const [quality, setQuality] = useState<DataQuality | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [denied, setDenied] = useState(false);
@@ -40,7 +41,7 @@ export default function DataQualityPanel({ model, entity }: { model: string; ent
     });
   }, [model, entity, staleDays]);
 
-  if (denied) return <Alert severity="info">{t("Vai của bạn không xem được chất lượng dữ liệu của thực thể này")}</Alert>;
+  if (denied) return <Alert severity="info">{t("Vai của bạn không xem được chất lượng dữ liệu của loại hồ sơ này")}</Alert>;
   if (error) return <Alert severity="error">{error}</Alert>;
   if (!quality) return <CircularProgress size={20} />;
 
@@ -68,7 +69,7 @@ export default function DataQualityPanel({ model, entity }: { model: string; ent
             <TableBody>
               {completeness.fields.map((row) => (
                 <TableRow key={row.field}>
-                  <TableCell>{row.required ? `${row.field} (${t("bắt buộc")})` : row.field}</TableCell>
+                  <TableCell>{row.required ? `${fieldName(row.field)} (${t("bắt buộc")})` : fieldName(row.field)}</TableCell>
                   <TableCell>{row.filled}</TableCell>
                   <TableCell sx={row.missing > 0 ? WARN : undefined}>{row.missing}</TableCell>
                   <TableCell>{percent(row.rate)}</TableCell>
@@ -92,7 +93,7 @@ export default function DataQualityPanel({ model, entity }: { model: string; ent
             <TableBody>
               {requiredWhenRows.map((row) => (
                 <TableRow key={`${row.field}-${row.when}`}>
-                  <TableCell>{row.field}</TableCell>
+                  <TableCell>{fieldName(row.field)}</TableCell>
                   <TableCell>{row.when}</TableCell>
                   <TableCell>{row.applicable}</TableCell>
                   <TableCell sx={WARN}>{row.missing}</TableCell>
@@ -115,8 +116,8 @@ export default function DataQualityPanel({ model, entity }: { model: string; ent
             <TableBody>
               {constraintRows.map((row) => (
                 <TableRow key={row.field}>
-                  <TableCell>{row.field}</TableCell>
-                  <TableCell>{row.rules.join(", ")}</TableCell>
+                  <TableCell>{fieldName(row.field)}</TableCell>
+                  <TableCell>{row.rules.map((rule) => label(RULE, rule.toUpperCase())).join(", ")}</TableCell>
                   <TableCell sx={WARN}>{row.violating}</TableCell>
                 </TableRow>
               ))}

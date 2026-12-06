@@ -27,7 +27,7 @@ registerErrorMessages({
   ERR_PROPOSAL_RETIRED: t("Đề xuất của phiên bản cũ chỉ dùng để xem lịch sử."),
   ERR_PROPOSAL_CLOSED: t("Đề xuất đã hết hạn hoặc đã được xử lý. Hãy tải lại."),
   ERR_EXECUTION_UNCERTAIN: t("Chưa rõ kết quả. Kiểm tra lịch sử hồ sơ trước khi thử lại."),
-  ERR_CONDITIONAL_API_REQUIRED: t("Backend cần hỗ trợ điều kiện phiên bản trước khi trợ lý được ghi dữ liệu."),
+  ERR_CONDITIONAL_API_REQUIRED: t("Máy chủ chưa kiểm tra được phiên bản hồ sơ nên trợ lý chưa được ghi dữ liệu."),
   ERR_PROPOSAL_VERSION_REQUIRED: t("Đề xuất cũ thiếu phiên bản. Hãy tạo lại đề xuất trước khi xác nhận."),
 });
 

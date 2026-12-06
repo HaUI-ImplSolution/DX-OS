@@ -7,6 +7,63 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-06
+
+Soạn mô hình không cần viết YAML: mô tả bằng lời trên bảng điều khiển hoặc dùng Agent của mình, xem lại bản nháp rồi tự áp dụng.
+Ứng dụng web sắp xếp lại menu và khung trang, dùng lời thường thay từ kỹ thuật, và hộp việc có thêm hồ sơ đã gửi.
+Nâng cấp từ `2.1.2` giữ nguyên dữ liệu; một migration mới thêm bảng bản nháp mô hình.
+
+### Soạn mô hình
+
+- Bản nháp mô hình: `/api/v1/model-drafts` lưu, liệt kê, xem lại, áp dụng và bỏ bản nháp; bản nháp soạn trên phiên bản cũ của mô hình bị từ chối khi áp dụng; `dxos model draft list|show|apply`.
+- Màn xem lại bản nháp ở trang **Bản nháp**: tóm tắt bằng lời dựng từ dữ kiện của lõi, mục bị bỏ, phần thay đổi, sơ đồ quy trình, ma trận quyền và kế hoạch áp dụng.
+- Dịch vụ `authoring` chạy ở cả chế độ full và core, có MCP ở `/mcp` cho Agent của quản trị viên; đăng nhập tại Keycloak, Agent chỉ soạn và lưu nháp.
+- **Sinh mô hình từ mô tả**: hội thoại với một dịch vụ AI tương thích OpenAI do người triển khai đặt bằng `AUTHORING_LLM_*`; chưa đặt thì nút ẩn.
+- **Nhờ AI rà**: một lượt AI đọc bản nháp so với lời yêu cầu và bản đang chạy; cảnh báo không chặn áp dụng.
+- Trang **Dịch vụ AI** ở mục **Tích hợp**: trạng thái, dịch vụ và mô hình đang dùng, các biến cần đặt và nút **Thử kết nối**.
+- Trang **Agent (MCP)** và `/api/v1/agent-sessions`: lệnh nối điền sẵn, xem và thu hồi phiên Agent.
+- Client `dxos-agent` nhận cả callback `/callback/<mã>` mà Codex gửi; trang **Agent (MCP)** và tài liệu có một lệnh nối Codex kèm cổng callback và cấu hình `mcp_config.json` để sao chép cho Antigravity.
+- `dxos start` và `dxos update` chờ `authoring-sso` xong, nên Agent đăng nhập ngay sau khi đổi `AUTHORING_AGENT_REDIRECT_URIS` không bị từ chối.
+- `AUTHORING_AGENT_REDIRECT_URIS` khai thêm callback cho Agent không dùng cổng cố định; tài liệu có cấu hình mẫu cho Antigravity.
+- Cổng phục vụ `/.well-known/openid-configuration/realms/dxos` và trả `404` cho đường dẫn `/.well-known/*` không có.
+
+### Giao diện web
+
+- Menu bên trái chia mục quản trị thành **Mô hình**, **Bản nháp**, **Danh mục dữ liệu**, **Tích hợp**, **Người dùng** và **Dự án**; mỗi trang có tiêu đề và nút **Quay lại** về đúng trang vừa đứng.
+- Trang **Mô hình** có tìm kiếm, sắp xếp, lọc theo dự án và các nút tạo mô hình mới; trang **Bản nháp** tìm theo mã.
+- Trình soạn lưu được tệp đang soạn thành bản nháp.
+- Hộp việc nêu người xử lý, lúc tạo và lúc cập nhật; người nộp xem hồ sơ đã gửi ở tab **Tôi đã gửi** (`GET /api/v1/inbox/mine`).
+- **Thống kê** có mục riêng trên menu; bảng theo trạng thái bỏ bộ lọc và ô tìm.
+- Cửa sổ hẹp hơn 1024 px tự thu gọn menu; màn xem lại bản nháp đưa kế hoạch lên trước tệp mô hình.
+- Hộp việc ở cửa sổ hẹp hơn 900 px hiện danh sách thẻ.
+- Quản trị viên chưa có vai nghiệp vụ được gợi ý gán vai ngay ở Hộp việc.
+- Trang đăng nhập có tiếng Việt và tiếng Anh.
+- `/portal/` báo "ngừng" khi dịch vụ trả lỗi hoặc không trả lời.
+- Ô nhập và ô chọn dùng chung một kiểu viền.
+- Hàng đợi sự kiện không còn hiện số hồ sơ `#0` ở dòng thay đổi quản trị.
+- Trang **Bản nháp** mặc định hiện mọi trạng thái.
+- Trang **Danh mục dữ liệu** đưa cảnh báo chất lượng lên đầu, giải thích từng đích dữ liệu, và bảng trường cho biết mỗi trường được dùng vào việc gì.
+- Giao diện gọi thực thể là "loại hồ sơ", nói bằng lời thường thay cho tên công cụ bên trong, và bước xóa trong lần áp dụng nêu rõ dữ liệu bị mất.
+
+### Tài liệu
+
+- Hướng dẫn người dùng, README, ảnh chụp và video theo bố cục và cách gọi mới của ứng dụng web.
+- Tài liệu kiến trúc, vận hành và kiểm thử, cùng README của các module, nêu phần soạn mô hình.
+- Bộ trả lời câu hỏi hội đồng, ma trận bằng chứng và bản đánh giá theo đề theo bản này.
+- Bài trình bày chung kết và kịch bản trình diễn gồm 11 slide; Slide 6 có hai demo: soạn mô hình bằng một câu và Agent qua MCP bị ép áp dụng thẳng.
+- Sơ đồ kiến trúc có thêm Agent qua MCP, dịch vụ soạn mô hình bằng AI, trợ lý nghiệp vụ và dịch vụ AI tùy chọn; phần Giới thiệu và Điểm nổi bật của README viết gọn, nói rõ AI chỉ lưu bản nháp.
+- `DEPENDENCIES.txt`, `docs/DEPENDENCY_INVENTORY.md` và SBOM theo các phiên bản dưới đây.
+
+### Phụ thuộc
+
+- `dompurify` của ứng dụng web và trang tài liệu lên `3.5.1`, sửa CVE-2026-144292 (mức cao).
+- Image nền của `assistant`, `authoring` và ví dụ cửa hàng đồ gia dụng lên `node:24.23.0-alpine` (Alpine 3.25), sửa CVE-2026-140044 của `busybox` cùng CVE-2026-107494 và CVE-2026-124709 của `openssl` (mức cao).
+
+### Phân quyền
+
+- Lõi giới hạn token của dịch vụ soạn vào các API soạn, mặc định từ chối mọi API khác.
+- `authoring-sso` đăng ký client `dxos-authoring`, `dxos-agent` và thêm audience của dịch vụ soạn vào client web lúc khởi động, kể cả với realm đã có.
+
 ## [2.1.2] - 2026-12-03
 
 Sửa và bổ sung sau bản `2.1.1`: giám sát không còn báo kết nối Hộp việc là phản hồi chậm và cảnh báo khi proxy che địa chỉ client, bài trình bày chung kết cùng bộ trả lời câu hỏi hội đồng được viết lại, và các phụ thuộc được cập nhật.
@@ -643,7 +700,8 @@ Bản phát hành đầu tiên của DX-OS.
 - Backend, Keycloak và frontend không publish cổng, mọi truy cập đi qua gateway; `deploy/demo/seed_demo.py` tạo tài khoản và dữ liệu demo.
 - Tài liệu và nguồn mở: `LICENSE`, `LICENSES.md`, SBOM CycloneDX, `CONTRIBUTING.md`, mẫu issue và pull request.
 
-[Unreleased]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.1.2...main
+[Unreleased]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.2.0...main
+[2.2.0]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.1.2...v2.2.0
 [2.1.2]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.0.2...v2.1.0

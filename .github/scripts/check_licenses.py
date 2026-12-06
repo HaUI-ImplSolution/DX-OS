@@ -342,7 +342,7 @@ def check_bundled() -> list[str]:
 def check_declared_licenses() -> list[str]:
     """The project is Apache-2.0 everywhere it declares a license: package.json, the POM, CITATION.cff and the footer of the docs site."""
     problems = []
-    for project in ("frontend", "website", "assistant", "e2e/web"):
+    for project in ("frontend", "website", "assistant", "authoring", "e2e/web"):
         declared = json.loads((ROOT / project / "package.json").read_text(encoding="utf-8")).get("license")
         if declared != "Apache-2.0":
             problems.append(f"{project}/package.json declares license {declared}, expected Apache-2.0")
@@ -357,17 +357,20 @@ def check_declared_licenses() -> list[str]:
 
 # The folders the Dockerfiles copy from: each image carries the LICENSE and NOTICE of the project, and the Node image the
 # script that writes its third-party notices, as the build context holds nothing outside its folder.
-LEGAL_CONTEXTS = ["backend", "frontend", "portal", "sso", "assistant", "clamav"]
+LEGAL_CONTEXTS = ["backend", "frontend", "portal", "sso", "assistant", "authoring", "clamav"]
 # The base image that each image ships, which the SOURCES.txt of its licenses folder names with the way to get the source of its packages.
 SHIPPED_BASES = {
     "backend": "eclipse-temurin:21-jre-alpine",
     "frontend": "nginx:1.30-alpine-slim",
     "portal": "nginx:1.30-alpine-slim",
     "sso": "eclipse-temurin:21-jre-jammy",
-    "assistant": "node:24.22.3-alpine",
+    "assistant": "node:24.23.0-alpine",
+    "authoring": "node:24.23.0-alpine",
     "clamav": "clamav/clamav:1.5.4",
 }
-COPIED_SCRIPTS = [("frontend/scripts/third-party-licenses.mjs", "assistant/scripts/third-party-licenses.mjs")]
+COPIED_SCRIPTS = [
+    ("frontend/scripts/third-party-licenses.mjs", f"{project}/scripts/third-party-licenses.mjs") for project in ("assistant", "authoring")
+]
 
 
 def check_legal_copies() -> list[str]:

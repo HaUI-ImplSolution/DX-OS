@@ -18,12 +18,12 @@ Gỡ hẳn khỏi mã nguồn thì làm theo ba nhóm sau.
 - `deploy/.env.example`: hai biến `ASSISTANT_*` ở mục 8.
 - `.github/workflows/release-images.yml`: chữ `assistant` ở phần mô tả, ở `ALL` và nhánh đặt build context gốc repo cho `assistant`.
 - `.github/workflows/ci-platform.yml`: `assistant/**` và `tools/classifier/model/**` trong khóa cache của job `images`.
-- `deploy/docker-compose.yml`: các dịch vụ `assistant-init`, `assistant-sso`, `assistant-control`, mạng `assistant` và dòng `networks` của `backend`, `keycloak`, `apisix`.
+- `deploy/docker-compose.yml`: các dịch vụ `assistant-init`, `assistant-sso`, `assistant-control`, mạng `assistant` và tên mạng đó ở dòng `networks` của `backend`, `keycloak`, `apisix`.
 - `deploy/apisix/common.yaml`: khối giữa `# assistant:begin` và `# assistant:end`.
 - `deploy/apisix/render.lua`: mục `assistant-api` trong `public` và mục `assistant` trong `excluded`.
-- `deploy/dxos`: hàm `up_stack`, đoạn bỏ qua `assistant-*` trong `pending_services` và các tên `assistant-*` trong `switch_mode`.
-- `deploy/update.sh`: `assistant-control` trong `SERVICES`, và phần tách `PLATFORM`/`ASSISTANT` khi khởi động lại.
-- `deploy/reset.sh`: phần tách `PLATFORM`/`ASSISTANT` khi khởi động và đoạn bỏ qua `assistant-*` ở `pending_services`.
+- `deploy/dxos`: phần `assistant-*` trong hàm `up_stack` và trong `pending_services`, và các tên `assistant-*` trong `switch_mode`.
+- `deploy/update.sh`: `assistant-control` trong `SERVICES` và nhánh kéo image của nó, và phần `ASSISTANT` khi khởi động lại.
+- `deploy/reset.sh`: phần `ASSISTANT` khi khởi động và đoạn bỏ qua `assistant-*` ở `pending_services`.
 - `frontend/src/admin/AdminApp.tsx`: import, `useAssistantEnabled`, mục menu, route và `lazy`.
 - `frontend/src/admin/resources.tsx`: `RecordAssistant`.
 - `frontend/src/admin/InboxPage.tsx`: nút "Rà loại hồ sơ" và phần làm nổi hồ sơ cần rà.

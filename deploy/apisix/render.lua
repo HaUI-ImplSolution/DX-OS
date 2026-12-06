@@ -11,6 +11,11 @@ local lfs = require("lfs")
 
 local public = {
     ["assistant-api"] = "feature probe and SSO callback; assistant verifies JWT on account routes",
+    ["authoring-api"] = "feature probe; model authoring verifies JWT on every other route",
+    ["authoring-mcp"] = "metadata is public; model authoring verifies JWT on /mcp",
+    ["oauth-server-metadata"] = "public metadata of the identity service",
+    ["openid-metadata"] = "public metadata of the identity service",
+    ["well-known-unknown"] = "answers 404 to unknown discovery paths",
     ["api-system-status"] = "status before sign-in",
     ["api-preflight"] = "CORS preflight carries no token",
     ["api-docs"] = "OpenAPI and Swagger UI",

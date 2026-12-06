@@ -57,7 +57,7 @@ function SecretDialog({ secret, onClose }: { secret: AppSecret; onClose: () => v
       <DialogTitle>{secret.clientId}</DialogTitle>
       <DialogContent>
         <DialogContentText sx={{ mb: 1.5 }}>
-          {t("Mã bí mật này chỉ hiện một lần và hệ thống không giữ lại. Ứng dụng dùng nó cùng mã ứng dụng để lấy token.")}
+          {t("Mã bí mật này chỉ hiện một lần và hệ thống không giữ lại. Ứng dụng dùng nó cùng mã ứng dụng để đăng nhập.")}
         </DialogContentText>
         <Typography component="code" sx={{ fontSize: 16, wordBreak: "break-all", userSelect: "all" }}>
           {secret.secret}
@@ -121,7 +121,7 @@ export default function AppsTab() {
   return (
     <Box>
       <Alert severity="info" sx={{ mb: 2 }}>
-        {t("Một ứng dụng ngoài lấy token bằng mã ứng dụng và mã bí mật, và chỉ có đúng một vai của một mô hình. Nó không gọi được bảng điều khiển hay quản trị người dùng.")}
+        {t("Một ứng dụng ngoài đăng nhập bằng mã ứng dụng và mã bí mật, và chỉ có đúng một vai của một mô hình. Nó không dùng được bảng điều khiển hay quản trị người dùng.")}
       </Alert>
       {error && (
         <Alert severity="error" sx={{ mb: 2 }}>
@@ -267,7 +267,7 @@ export default function AppsTab() {
       <Dialog open={changing !== null} onClose={() => !busy && setChanging(null)} maxWidth="xs" fullWidth>
         <DialogTitle>{changing?.clientId}</DialogTitle>
         <DialogContent sx={{ display: "grid", gap: 2, pt: "8px !important" }}>
-          <DialogContentText>{t("Mã ứng dụng và mã bí mật giữ nguyên; token đã cấp giữ vai cũ đến khi hết hạn.")}</DialogContentText>
+          <DialogContentText>{t("Mã ứng dụng và mã bí mật giữ nguyên; phiên đăng nhập đang mở giữ vai cũ đến khi hết hạn.")}</DialogContentText>
           <TextField select label={t("Vai được cấp")} size="small" value={newRole} onChange={(event) => setNewRole(event.target.value)}>
             {(options?.models.find((item) => item.model === changing?.model)?.roles ?? []).map((item) => (
               <MenuItem key={item.name} value={item.name}>
@@ -297,7 +297,7 @@ export default function AppsTab() {
       <Dialog open={removing !== null} onClose={() => setRemoving(null)}>
         <DialogTitle>{removing?.clientId}</DialogTitle>
         <DialogContent>
-          <DialogContentText>{t("Ứng dụng này không lấy được token nữa; các hồ sơ nó đã tạo vẫn còn.")}</DialogContentText>
+          <DialogContentText>{t("Ứng dụng này không đăng nhập được nữa; các hồ sơ nó đã tạo vẫn còn.")}</DialogContentText>
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setRemoving(null)}>{t("Hủy")}</Button>

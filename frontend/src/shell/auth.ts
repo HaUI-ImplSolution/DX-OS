@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { UserManager, WebStorageStateStore, type User as OidcUser } from "oidc-client-ts";
 import { clearInboxReviews } from "../assistant/inboxReview";
+import { getLocale } from "./locale";
 
 // Empty in the packaged build: Keycloak is served by the gateway on the same origin as the app.
 const KEYCLOAK_URL =
@@ -27,6 +28,8 @@ const userManager = new UserManager({
   post_logout_redirect_uri: window.location.origin,
   response_type: "code",
   scope: "openid profile",
+  // The sign-in pages follow the language of the interface.
+  ui_locales: getLocale(),
   userStore: new WebStorageStateStore({ store: window.sessionStorage }),
   // Tự phát hiện khi phiên Keycloak kết thúc ở nơi khác (app khác, Keycloak Account Console) để
   // đăng xuất theo - single logout, xem sso/README.md.
@@ -70,6 +73,13 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
 
 export async function getToken(): Promise<string | null> {
   const oidcUser = await userManager.getUser();
+  return oidcUser && !oidcUser.expired ? oidcUser.access_token : null;
+}
+
+// A token that lasts at least the given seconds, renewed first when it does not: a long call is bounded by it.
+export async function getTokenLasting(seconds: number): Promise<string | null> {
+  let oidcUser = await userManager.getUser();
+  if (oidcUser && (oidcUser.expires_in ?? 0) < seconds) oidcUser = await userManager.signinSilent().catch(() => oidcUser);
   return oidcUser && !oidcUser.expired ? oidcUser.access_token : null;
 }
 
@@ -124,11 +134,11 @@ export function callbackError(): string | null {
 }
 
 export function clearCallbackParams() {
-  window.history.replaceState({}, document.title, window.location.pathname);
+  window.history.replaceState(window.history.state, document.title, window.location.pathname);
 }
 
 export async function handleCallback(): Promise<CurrentUser | null> {
   const oidcUser = await userManager.signinRedirectCallback();
-  window.history.replaceState({}, document.title, window.location.pathname);
+  window.history.replaceState(window.history.state, document.title, window.location.pathname);
   return refreshCachedUser(oidcUser);
 }

@@ -43,10 +43,11 @@ if command -v flock >/dev/null 2>&1 && ! flock -w 300 9; then
 fi
 
 # In core mode the web app, the portal, the monitor and the assistant are not part of the stack, so they are neither pulled nor checked.
+# Model authoring runs in both modes.
 if [[ "$(env_value DXOS_MODE)" == core ]]; then
-  SERVICES=(backend keycloak)
+  SERVICES=(backend keycloak authoring)
 else
-  SERVICES=(backend monitor frontend portal assistant-control keycloak)
+  SERVICES=(backend monitor frontend portal assistant-control keycloak authoring)
 fi
 PROJECT_SERVICES="$(docker compose config --services)"
 BEHIND_GATEWAY=("${SERVICES[@]}")
@@ -65,22 +66,48 @@ echo "==> Pulling images"
 for service in "${PULLED[@]}"; do
   if [[ "$service" == assistant-control ]]; then
     docker compose pull "$service" || echo "WARNING: the assistant image was not pulled; the platform is updated without it." >&2
+  elif [[ "$service" == authoring ]]; then
+    docker compose pull "$service" || echo "WARNING: the model authoring image was not pulled; the platform is updated without it." >&2
   else
     docker compose pull "$service"
   fi
 done
 
-# The assistant is started after the platform, so a failure of the assistant never holds the update.
+# Waits until authoring-sso, which tells Keycloak the sign-in addresses of agents, has finished, so that an agent
+# that signs in right after the update is not turned away.
+wait_authoring_sso() {
+  local id state i
+  id="$(docker compose ps -a -q authoring-sso 2>/dev/null)" || return 0
+  [[ -n "$id" ]] || return 0
+  for i in $(seq 90); do
+    state="$(docker inspect -f '{{.State.Status}}' "$id" 2>/dev/null)" || return 0
+    [[ "$state" == running || "$state" == created || "$state" == restarting ]] || return 0
+    sleep 1
+  done
+  echo "WARNING: authoring-sso is still running; an agent may be turned away for a few more seconds." >&2
+}
+
+# The assistant and model authoring are started after the platform, so a failure of either never holds the update.
 echo "==> Recreating the services whose image changed"
 PLATFORM=()
 ASSISTANT=()
+AUTHORING=()
 while read -r service; do
-  if [[ "$service" == assistant-* ]]; then ASSISTANT+=("$service"); else PLATFORM+=("$service"); fi
+  case "$service" in
+    assistant-*) ASSISTANT+=("$service") ;;
+    authoring | authoring-*) AUTHORING+=("$service") ;;
+    *) PLATFORM+=("$service") ;;
+  esac
 done < <(docker compose config --services)
 docker compose up -d --no-build "${PLATFORM[@]}"
 if ((${#ASSISTANT[@]} > 0)); then
   docker compose up -d --no-build "${ASSISTANT[@]}" \
     || echo "WARNING: the assistant did not start; the platform is updated and running." >&2
+fi
+if ((${#AUTHORING[@]} > 0)); then
+  docker compose up -d --no-build "${AUTHORING[@]}" \
+    || echo "WARNING: model authoring did not start; the platform is updated and running." >&2
+  wait_authoring_sso
 fi
 
 REPLACED=false
@@ -95,6 +122,9 @@ fi
 # Keycloak 26.8 refuses Admin API calls from a client that lacks this scope; a realm imported earlier does not have it.
 echo "==> Checking the Keycloak admin client"
 lib/keycloak-admin-scope.sh || echo "WARNING: model apply stays refused until this works; run lib/keycloak-admin-scope.sh once Keycloak is up." >&2
+
+echo "==> Checking the languages of the sign-in pages"
+lib/keycloak-locale.sh || echo "WARNING: the sign-in pages stay in English; run lib/keycloak-locale.sh once Keycloak is up." >&2
 
 docker image prune -f >/dev/null
 echo "==> Up to date. Check: docker compose ps"

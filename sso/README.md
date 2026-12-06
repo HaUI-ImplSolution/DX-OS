@@ -11,17 +11,20 @@ Cơ sở dữ liệu `keycloak` và vai `keycloak_app` do [`deploy/postgres/init
 
 | Thành phần | Cách dùng |
 |---|---|
-| Dịch vụ lõi | OAuth2 Resource Server, xác thực token bằng `jwk-set-uri`; tạo client và vai của mô hình, và quản lý người dùng, qua Admin API bằng client `dxos-backend-admin` |
+| Dịch vụ lõi | OAuth2 Resource Server, xác thực token bằng `jwk-set-uri`; tạo client và vai của mô hình, quản lý người dùng, và xem, thu hồi phiên Agent, qua Admin API bằng client `dxos-backend-admin` |
 | Web | Client `dxos-web`, Authorization Code + PKCE, tự chuyển sang Keycloak khi chưa có phiên |
 | Giao diện ngoài | Public client `dxos-browser-<tên>` do `dxos client browser add` tạo, Authorization Code + PKCE S256, redirect URI và web origin chính xác |
 | Màn hình giám sát | Client `dxos-monitor`, chỉ cho vai `ADMIN` |
 | Dòng lệnh `dxos` | Client bí mật `dxos-cli`, client credentials; tài khoản dịch vụ giữ vai `ADMIN`; `dxos plan`, `dxos apply` và `dxos gitops` lấy token bằng `DXOS_CLI_SECRET` trong `deploy/.env`, và lịch sử áp dụng ghi tài khoản dịch vụ này |
+| Dịch vụ soạn mô hình và Agent | Client `dxos-authoring` và `dxos-agent` do `authoring-sso` đăng ký lúc khởi động, kể cả với realm đã import ([`authoring/README.md`](../authoring/README.md)) |
 
 ## Realm `dxos`
 
 - Realm import chỉ có vai `ADMIN` và các client trên (realm đã import từ trước chưa có `dxos-cli`: thêm ở Admin Console với tài khoản dịch vụ giữ vai `ADMIN`, hoặc dựng lại bằng `deploy/reset.sh`); client `dxos-m-<mô hình>` và vai của một mô hình do dịch vụ lõi tạo khi áp dụng mô hình.
 - Tài khoản dịch vụ `dxos-backend-admin` có ở `realm-management` các quyền `manage-users`, `view-users`, `view-realm`, `manage-realm`, `manage-clients`, `view-clients` và `query-clients`.
   Realm đã import từ trước chưa có ba quyền client: cấp tay ở Admin Console (Clients, `dxos-backend-admin`, Service accounts roles, Assign role, lọc theo client `realm-management`), nếu không áp dụng mô hình báo lỗi 403 ở bước `ENSURE_CLIENT`.
+- Trang đăng nhập có tiếng Việt (mặc định) và tiếng Anh, theo ngôn ngữ đang chọn của ứng dụng web.
+  Realm đã import từ trước chạy `deploy/lib/keycloak-locale.sh` (`deploy/update.sh` gọi nó; realm đã đặt ngôn ngữ thì giữ nguyên).
 - Realm chỉ import lần đầu; Keycloak đã có dữ liệu thì thêm client hoặc vai qua Admin Console (cấu hình như `realm-dxos.json`, secret của `dxos-monitor` là `MONITOR_OIDC_CLIENT_SECRET`) hoặc dựng lại bằng `deploy/reset.sh`.
 - Realm import lấy `GATEWAY_PUBLIC_URL` làm redirect URI của `dxos-web` (cùng `localhost` cho dev), nên đổi `PUBLIC_HOST` trước lần khởi động đầu tiên của Keycloak.
 - Hồ sơ người dùng của realm không bắt buộc `lastName`, nên người dùng có tên một từ không bị hỏi thêm hồ sơ ở lần đăng nhập đầu.
@@ -42,8 +45,9 @@ Cơ sở dữ liệu `keycloak` và vai `keycloak_app` do [`deploy/postgres/init
 
 - Mật khẩu chỉ nằm ở Keycloak, lưu dạng băm Argon2id (mặc định của Keycloak 26).
 - `dxos-web` có mapper `dxos-api-audience` thêm `dxos-api` vào `aud`; dịch vụ lõi (`security.jwt.audience`) trả `401` cho token thiếu audience.
+- `authoring-sso` thêm cho `dxos-web` mapper `dxos-authoring-audience`, kể cả với realm đã import, để token của web gọi được hội thoại soạn mô hình.
 - `dxos-web` có mapper `groups` đưa tên nhóm vào token; quyền `unit` của mô hình dựa trên claim này, nên đổi nhóm chỉ có hiệu lực khi người dùng lấy token mới.
-- Client `dxos-browser-<tên>` có cùng mapper audience, nhóm và scope vai như `dxos-web`, nhưng chỉ nhận các redirect URI đã đưa cho lệnh đăng ký và không có secret, password grant hay service account.
+- Client `dxos-browser-<tên>` có cùng mapper `dxos-api-audience`, nhóm và scope vai như `dxos-web`, nhưng chỉ nhận các redirect URI đã đưa cho lệnh đăng ký và không có secret, password grant hay service account.
 - Áp dụng mô hình tạo client, vai và nhóm bằng tài khoản dịch vụ `dxos-backend-admin`, và không xóa chúng khi mô hình bỏ đi; Hủy bỏ lần áp dụng đầu của một mô hình xóa client `dxos-m-<mô hình>` (nhóm đơn vị được giữ vì các mô hình dùng chung).
 - Vai của mô hình nằm ở client riêng `dxos-m-<mô hình>` (không cho ai đăng nhập), nên hai mô hình dùng được cùng tên vai mà người giữ không chung.
 - `dxos-web` giữ `fullScopeAllowed` mặc định (bật) và scope mặc định `roles`, nên token mang vai client ở `resource_access`; tắt một trong hai thì người dùng mất quyền vào mọi mô hình.

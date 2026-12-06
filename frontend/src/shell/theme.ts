@@ -61,8 +61,26 @@ function build(mode: "light" | "dark"): Theme {
       MuiTableCell: {
         styleOverrides: { root: { borderBottomColor: line } },
       },
+      // Every input and choice is a framed box on the surface colour, shaped like the buttons.
+      MuiTextField: {
+        ...defaultTheme.components?.MuiTextField,
+        defaultProps: { variant: "outlined", margin: "dense", size: "small", fullWidth: true },
+      },
+      MuiFormControl: {
+        defaultProps: { variant: "outlined", margin: "dense", size: "small", fullWidth: true },
+      },
       MuiOutlinedInput: {
-        styleOverrides: { root: { borderRadius: 8 } },
+        styleOverrides: {
+          root: {
+            borderRadius: 8,
+            backgroundColor: paper,
+            "& .MuiOutlinedInput-notchedOutline": { borderColor: line },
+            "&:hover:not(.Mui-focused):not(.Mui-error):not(.Mui-disabled) .MuiOutlinedInput-notchedOutline": { borderColor: muted },
+          },
+        },
+      },
+      MuiMenu: {
+        styleOverrides: { paper: { border: `1px solid ${line}`, borderRadius: 8, boxShadow: "0 8px 24px rgba(15, 23, 42, 0.12)" } },
       },
       RaLayout: {
         styleOverrides: {
@@ -92,6 +110,15 @@ function build(mode: "light" | "dark"): Theme {
               fontWeight: 700,
             },
             "&:hover": { backgroundColor: alpha(primary, light ? 0.06 : 0.12) },
+          },
+        },
+      },
+      // The narrow sidebar shows whole icons in its middle, and a line where a heading was.
+      RaMenu: {
+        styleOverrides: {
+          root: {
+            "&.RaMenu-closed .RaMenuItemLink-root": { margin: "2px 4px", padding: "8px 9px", overflow: "hidden" },
+            "&.RaMenu-closed .MuiListSubheader-root": { height: 1, minHeight: 0, overflow: "hidden", margin: "8px 10px", padding: 0, fontSize: 0, backgroundColor: line },
           },
         },
       },

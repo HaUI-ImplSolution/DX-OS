@@ -225,7 +225,7 @@ jobs:
 
       - name: Name the images by the files they are built from
         id: key
-        run: echo "key=dxos-images-${{ hashFiles('backend/**', '!backend/**/src/test/**', '!backend/**/target/**', 'frontend/**', 'portal/**', 'sso/**', 'assistant/**', 'tools/classifier/model/**', 'deploy/docker-compose.yml') }}" >> "$GITHUB_OUTPUT"
+        run: echo "key=dxos-images-${{ hashFiles('backend/**', '!backend/**/src/test/**', '!backend/**/target/**', 'frontend/**', 'portal/**', 'sso/**', 'assistant/**', 'authoring/**', 'tools/classifier/model/**', 'docs/MODEL.md', 'deploy/docker-compose.yml') }}" >> "$GITHUB_OUTPUT"
 
       - name: Look for the images of these files in the cache
         id: cache
@@ -269,13 +269,13 @@ jobs:
         include:
           # Each group runs on its own empty stack; the scripts of a group depend only on the ones before them in it.
           - group: model and process
-            checks: api recovery case change process booking documents codes demo guards users docs conformance cli browser
+            checks: api recovery case change process booking documents codes demo guards users authoring drafts agent chat docs conformance cli browser
           - group: events and bootstrap
             checks: events bootstrap
           # Core mode runs tier 1 only: no web app, portal or monitor.
           - group: core mode
             mode: core
-            checks: api recovery case change process booking documents codes demo guards users docs conformance cli browser
+            checks: api recovery case change process booking documents codes demo guards users authoring drafts agent chat docs conformance cli browser
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

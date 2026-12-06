@@ -21,6 +21,20 @@ Mỗi tính năng đối chiếu với bài kiểm của nó ở [ma trận bằ
 - **Đổi nghiệp vụ khi đã có dữ liệu.**
   Xem trước tác động, cảnh báo rủi ro, giữ nguyên dữ liệu khi đổi tên, và quay về được phiên bản trước.
 
+## Soạn mô hình không cần viết tệp
+
+- **Mô tả bằng lời trên bảng điều khiển.**
+  Quản trị viên nói cần gì, AI hỏi lại chỗ thiếu, tự kiểm tệp và lưu thành bản nháp; có thể tạo mô hình mới hoặc sửa mô hình đang chạy.
+- **Dùng trợ lý AI của chính mình.**
+  Quản trị viên nối trợ lý trên máy mình vào bản cài để soạn, và xem hay cắt kết nối ngay trên bảng điều khiển.
+- **Xem lại rồi mới áp dụng.**
+  Màn xem lại tóm tắt bằng lời, chỉ ra phần bị bỏ, vẽ quy trình, bảng quyền và tác động lên dữ liệu; người bấm áp dụng luôn là quản trị viên.
+- **Nhờ AI rà bản nháp.**
+  Một lượt đọc độc lập nêu chỗ đáng ngờ so với điều đã yêu cầu; cảnh báo chỉ để tham khảo.
+- **AI là tùy chọn.**
+  Không cấu hình dịch vụ AI thì nền tảng vẫn chạy đủ; khi cấu hình, màn hình ghi rõ nội dung được gửi tới đâu.
+  Quản trị viên xem được dịch vụ đã bật chưa, đang dùng mô hình nào và thử được kết nối ngay trên bảng điều khiển.
+
 ## Quyền và dấu vết
 
 - **Phân quyền đến từng dòng.**
@@ -30,7 +44,7 @@ Mỗi tính năng đối chiếu với bài kiểm của nó ở [ma trận bằ
   Ai sửa, xóa hoặc chèn một dòng thì một lệnh chỉ ra đúng dòng đó.
 - **Danh mục dữ liệu.**
   Một trang cho biết dữ liệu của mỗi mô hình nằm ở đâu, ai được xem và các loại hồ sơ liên quan nhau thế nào.
-  Trang cũng chỉ ra dữ liệu đi vào và đi ra đâu đến từng trường, và dữ liệu hiện có đầy đủ và còn mới đến đâu.
+  Trang cũng chỉ ra dữ liệu đi vào và đi ra đâu, mỗi trường được dùng vào việc gì, và dữ liệu hiện có đầy đủ và còn mới đến đâu.
 - **Lưu trữ hồ sơ cũ.**
   Hồ sơ đã đóng lâu được ghi sang kho lưu trữ theo lịch mỗi ngày.
   Dữ liệu đang dùng vẫn giữ nguyên, bản lưu kiểm lại được và truy vấn trực tiếp bằng DuckDB.
@@ -45,7 +59,7 @@ Mỗi tính năng đối chiếu với bài kiểm của nó ở [ma trận bằ
   Dịch vụ ngoài đăng ký với đúng một vai và mã bí mật riêng.
   Giao diện ở tên miền khác đăng nhập người dùng theo chuẩn OIDC (luồng Authorization Code với PKCE).
 - **Bảng điều khiển cho người triển khai.**
-  Thư viện mẫu, trình soạn mô hình, xem kế hoạch, áp dụng, lịch sử, quản lý người dùng và thống kê hồ sơ.
+  Mẫu có sẵn, trình soạn mô hình, bản nháp, xem kế hoạch, áp dụng, lịch sử, quản lý người dùng và thống kê hồ sơ.
   Trình soạn cho viết tệp trực tiếp hoặc dựng bằng form có cây cấu trúc, bảng quyền và sơ đồ quy trình bấm vào để sửa.
   Có hướng dẫn nói rõ viết được và mở rộng được gì, và sơ đồ quy trình vẽ theo tệp đang soạn.
 - **Nhập hồ sơ từ bảng tính.**
@@ -81,6 +95,7 @@ Mỗi tính năng đối chiếu với bài kiểm của nó ở [ma trận bằ
   Chỉ hiện hồ sơ mà người xem được quyền thấy.
 - **Hộp việc tự cập nhật.**
   Khi hồ sơ đổi, hộp việc, danh sách và trang chi tiết đang mở tự làm mới, không cần tải lại trang.
+  Người nộp xem các hồ sơ mình đã gửi ngay ở hộp việc.
 - **Dùng thử ngay.**
   Một lệnh tạo tài khoản thử cho từng vai cùng hồ sơ mẫu ở nhiều trạng thái, để người xem đăng nhập là thấy hệ thống có việc đang chạy.
 - **Cài và vận hành đơn giản.**

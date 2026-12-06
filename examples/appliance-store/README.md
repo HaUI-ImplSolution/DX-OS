@@ -71,17 +71,17 @@ Một quy trình có thể dùng nguyên mẫu, hoặc bắt đầu từ một m
 
 Mẫu "Đổi trả hàng" đã có sẵn phiếu đổi trả, vai khách hàng (`CUSTOMER`), vai quản lý (`STORE_STAFF`) và vòng duyệt, nên không cần sửa gì.
 
-1. Ở Console, tab **Thư viện mẫu**, bấm **Dùng mẫu này** ở thẻ **Đổi trả hàng**.
-2. Ở tab **Soạn và áp dụng**, bấm **Xem kế hoạch**.
+1. Ở Console, trang **Mô hình**, bấm **Từ mẫu có sẵn**, rồi bấm **Dùng mẫu này** ở thẻ **Đổi trả hàng**.
+2. Ở trình soạn vừa mở, bấm **Xem kế hoạch**.
    Kế hoạch cho biết sẽ đổi gì và mức rủi ro (`Safe` là an toàn); chưa đổi gì cả.
 3. Bấm **Áp dụng**.
-   Tab **Mô hình đang chạy** có thêm thẻ **retail**.
+   Trang **Mô hình** có thêm thẻ **retail**.
 
 ### Bảo hành: mở rộng một mẫu
 
 Mẫu "Hỗ trợ kỹ thuật" gần với bảo hành nhưng thiếu số seri, ngày mua và tên khách.
 Bạn dùng nó làm gốc và ghi thêm phần khác.
-Ở tab **Soạn và áp dụng**, xóa nội dung đang có, dán đoạn sau, bấm **Xem kế hoạch** rồi **Áp dụng**:
+Ở trang **Mô hình**, bấm **Tự viết**, xóa nội dung đang có, dán đoạn sau, bấm **Xem kế hoạch** rồi **Áp dụng**:
 
 ```yaml
 extends: support_desk
@@ -126,7 +126,7 @@ Mẫu đổi trả cũng có thể áp dụng bằng một tệp hai dòng, `ext
 ## Bước 4. Tạo quản lý và kỹ thuật viên
 
 Quản lý và kỹ thuật viên là người thật, nên họ có tài khoản ở DX-OS.
-Ở Console, tab **Người dùng**:
+Ở Console, trang **Người dùng**:
 
 1. Bấm **Tạo người dùng** cho quản lý (ví dụ `manager`) và cho kỹ thuật viên (ví dụ `technician`).
    DX-OS sinh mật khẩu tạm và chỉ hiện một lần; chép gửi cho từng người, họ đổi mật khẩu ở lần đăng nhập đầu.
@@ -138,7 +138,7 @@ Chi tiết ở [`docs/QUICKSTART.md`](../../docs/QUICKSTART.md), đường 1, b�
 
 Ứng dụng cần một tài khoản máy cho mỗi mô hình để gọi API của DX-OS; mỗi tài khoản giữ đúng một vai.
 
-1. Ở Console, tab **Ứng dụng ngoài**, đăng ký hai tài khoản:
+1. Ở Console, **Tích hợp** → **Ứng dụng ngoài**, đăng ký hai tài khoản:
    - tên `retail-customer`, mô hình `retail`, vai `CUSTOMER`;
    - tên `warranty-requester`, mô hình `warranty`, vai `REQUESTER`.
 2. Mỗi lần đăng ký, DX-OS hiện mã tài khoản (dạng `dxos-app-<tên>`) và mã bí mật một lần duy nhất; bấm **Sao chép**.
@@ -251,7 +251,7 @@ Người sửa được cả cơ sở dữ liệu lẫn kho tệp vẫn có th�
 ### 3. Đổi quy trình có kế hoạch và mức rủi ro
 
 Sửa quy trình khi hệ thống đang có phiếu là việc dễ làm hỏng dữ liệu.
-DX-OS không áp dụng thẳng mà cho xem kế hoạch với mức rủi ro trước; Console ở tab **Soạn và áp dụng** cho kết quả giống nhau.
+DX-OS không áp dụng thẳng mà cho xem kế hoạch với mức rủi ro trước; Trình soạn ở Console cho kết quả giống nhau.
 Lưu mô hình bảo hành thành `warranty.yaml` và thử ba thay đổi:
 
 - **Thêm một trường** (ví dụ dòng `branch: {type: text, label: Chi nhánh}` sau dòng `customer`): `dxos plan warranty.yaml` báo `SAFE`, `dxos apply warranty.yaml` áp dụng.
@@ -299,7 +299,7 @@ Cấu hình webhook nằm ở tệp trên máy chủ, không có trên giao di�
 
    Đổi `APP_HOST_PORT` ở bước 1 thì đổi cả cổng trong `url`.
    Tệp đã có mục `targets:` thì thêm `store:` vào mục đó.
-2. Cho cả hai mô hình biết nơi nhận bằng dòng `webhook: store` ở đầu tệp mô hình: ở Console, tab **Mô hình đang chạy**, bấm **Sửa mô hình** của từng mô hình, thêm dòng đó, **Xem kế hoạch** rồi **Áp dụng** (mức `Safe`).
+2. Cho cả hai mô hình biết nơi nhận bằng dòng `webhook: store` ở đầu tệp mô hình: ở Console, trang **Mô hình**, bấm **Sửa mô hình** của từng mô hình, thêm dòng đó, **Xem kế hoạch** rồi **Áp dụng** (mức `Safe`).
 3. Chạy lại ứng dụng để nó đọc bí mật: `docker compose up -d`.
 
 ### Việc khác

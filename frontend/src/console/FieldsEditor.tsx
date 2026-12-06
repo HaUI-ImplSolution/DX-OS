@@ -266,7 +266,7 @@ function FieldDetail({
       )}
       <FormGrid>
         <TextField variant="outlined" size="small" fullWidth label={t("Tên hiển thị")} value={text(field.label)} sx={DENSE} onChange={(event) => onChange({ label: event.target.value })} />
-        <NameInput label={t("Định danh")} value={name} pattern={NAME} taken={fieldKeys} onCommit={onRename} help={t("Tên cột trong cơ sở dữ liệu và khóa trong API")} />
+        <NameInput label={t("Định danh")} value={name} pattern={NAME} taken={fieldKeys} onCommit={onRename} help={t("Mã lâu dài: chữ thường, số, gạch dưới. Đổi mã khi đã có dữ liệu thì điền \"Tên cũ của trường\" để giữ dữ liệu")} />
         <TextField variant="outlined" select required size="small" fullWidth label={t("Kiểu dữ liệu")} value={type} sx={DENSE} onChange={(event) => onChange({ type: event.target.value })}>
           {fieldTypes.map((item) => (
             <MenuItem key={item} value={item}>
@@ -275,7 +275,7 @@ function FieldDetail({
           ))}
         </TextField>
         {type === "reference" && (
-          <TextField variant="outlined" select required size="small" fullWidth label={t("Tham chiếu tới thực thể")} value={text(field.to)} sx={DENSE} onChange={(event) => onChange({ to: event.target.value })}>
+          <TextField variant="outlined" select required size="small" fullWidth label={t("Tham chiếu tới loại hồ sơ")} value={text(field.to)} sx={DENSE} onChange={(event) => onChange({ to: event.target.value })}>
             {Object.keys(entities).map((item) => (
               <MenuItem key={item} value={item}>
                 {text(rec(entities[item]).label) || item} ({item})

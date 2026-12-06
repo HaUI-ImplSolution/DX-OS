@@ -5,7 +5,7 @@
     python3 .github/scripts/check_license_texts.py
 
 The other license checks read what a package declares; this one reads the text it ships. The packages are the npm
-production packages of frontend and assistant (package-lock.json) and the Maven compile and runtime libraries of the
+production packages of frontend, assistant and authoring (package-lock.json) and the Maven compile and runtime libraries of the
 backend (docs/DEPENDENCY_INVENTORY.md), each downloaded at its locked version, or read from the local Maven repository.
 A package fails when a license file restricts use (terms of use, non-commercial, source-available licenses), or when
 none of its license files holds the text of an open license. A package without a license file passes: its declared
@@ -28,7 +28,7 @@ from pathlib import Path
 import check_license_inventory as inventory
 
 ROOT = inventory.ROOT
-NPM_PROJECTS = ["frontend", "assistant"]
+NPM_PROJECTS = ["frontend", "assistant", "authoring"]
 MAVEN_SCOPES = {"compile", "runtime"}
 MAVEN_CENTRAL = "https://repo1.maven.org/maven2"
 M2 = Path.home() / ".m2/repository"

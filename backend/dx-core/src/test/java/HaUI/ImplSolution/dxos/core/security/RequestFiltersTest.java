@@ -5,6 +5,8 @@ package HaUI.ImplSolution.dxos.core.security;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 
+import HaUI.ImplSolution.dxos.core.api.security.AllowedRequest;
+import HaUI.ImplSolution.dxos.core.api.security.ClientAllowListPolicy;
 import HaUI.ImplSolution.dxos.core.api.security.ClientRestrictionPolicy;
 import HaUI.ImplSolution.dxos.core.api.security.RateLimitRule;
 import HaUI.ImplSolution.dxos.core.audit.AuditDenialLimiter;
@@ -80,6 +82,31 @@ class RequestFiltersTest {
     assertThat(refused("device", "MACHINE")).isFalse();
     assertThat(refused("web", "MACHINE", "ADMIN")).isFalse();
     assertThat(refused("web", "BUYER")).isFalse();
+  }
+
+  private static boolean outsideTheList(String client, String method, String path)
+      throws Exception {
+    signIn(client, "ADMIN");
+    List<AccessDeniedException> denied = new ArrayList<>();
+    AccessDeniedHandler handler = (request, response, reason) -> denied.add(reason);
+    ClientAllowListPolicy policy = mock(ClientAllowListPolicy.class);
+    org.mockito.Mockito.when(policy.clientId()).thenReturn("helper");
+    org.mockito.Mockito.when(policy.allowedRequests())
+        .thenReturn(List.of(AllowedRequest.get("/api/v1/books/{book}")));
+    MockFilterChain chain = new MockFilterChain();
+    new ClientAllowListFilter(List.of(policy), handler)
+        .doFilter(request(method, path), new MockHttpServletResponse(), chain);
+    return !denied.isEmpty() && chain.getRequest() == null;
+  }
+
+  @Test
+  void aClientWithAnAllowListMakesOnlyThoseRequestsWhateverTheRole() throws Exception {
+    assertThat(outsideTheList("helper", "GET", "/api/v1/books/a")).isFalse();
+    assertThat(outsideTheList("helper", "DELETE", "/api/v1/books/a")).isTrue();
+    assertThat(outsideTheList("helper", "GET", "/api/v1/books")).isTrue();
+    assertThat(outsideTheList("helper", "GET", "/api/v1/books/a/pages")).isTrue();
+    assertThat(outsideTheList("helper", "GET", "/api/v1/books/a%2Fpages/x")).isTrue();
+    assertThat(outsideTheList("web", "DELETE", "/api/v1/books/a")).isFalse();
   }
 
   @Test

@@ -114,6 +114,82 @@ routes:
         key: remote_addr
         rejected_code: 429
   # assistant:end
+  - id: authoring-api
+    vars: [["server_port", "==", "9080"]]
+    priority: 20
+    uri: /authoring-api/*
+    upstream:
+      type: roundrobin
+      nodes:
+        "authoring:18791": 1
+      timeout:
+        connect: 5
+        send: 60
+        read: 60
+    plugins:
+      limit-count:
+        count: 120
+        time_window: 60
+        key_type: var
+        key: remote_addr
+        rejected_code: 429
+  # MCP server of model authoring and the metadata an agent signs in by; authoring verifies the token.
+  - id: authoring-mcp
+    vars: [["server_port", "==", "9080"]]
+    priority: 20
+    uris: ["/mcp", "/.well-known/oauth-protected-resource", "/.well-known/oauth-protected-resource/mcp"]
+    upstream:
+      type: roundrobin
+      nodes:
+        "authoring:18791": 1
+      timeout:
+        connect: 5
+        send: 60
+        read: 60
+    plugins:
+      limit-count:
+        count: 240
+        time_window: 60
+        key_type: var
+        key: remote_addr
+        rejected_code: 429
+  # Clients that look for the metadata of the identity service where RFC 8414 puts it get that of Keycloak.
+  - id: oauth-server-metadata
+    vars: [["server_port", "==", "9080"]]
+    priority: 20
+    uri: /.well-known/oauth-authorization-server/realms/dxos
+    methods: ["GET"]
+    upstream_id: keycloak
+    plugins:
+      proxy-rewrite:
+        uri: /realms/dxos/.well-known/oauth-authorization-server
+        headers:
+          set:
+            X-Forwarded-For: "$remote_addr"
+  - id: openid-metadata
+    vars: [["server_port", "==", "9080"]]
+    priority: 20
+    uri: /.well-known/openid-configuration/realms/dxos
+    methods: ["GET"]
+    upstream_id: keycloak
+    plugins:
+      proxy-rewrite:
+        uri: /realms/dxos/.well-known/openid-configuration
+        headers:
+          set:
+            X-Forwarded-For: "$remote_addr"
+  # A client that tries the discovery paths one by one needs a 404 here, not the page of the web app.
+  - id: well-known-unknown
+    vars: [["server_port", "==", "9080"]]
+    priority: 1
+    uri: /.well-known/*
+    plugins:
+      fault-injection:
+        abort:
+          http_status: 404
+          headers:
+            Content-Type: application/json
+          body: '{"success":false,"message":"Not found","errorCode":"ERR_NOT_FOUND"}'
   # Service status for the portal: public, limited per client address.
   - id: api-system-status
     vars: [["server_port", "==", "9080"]]

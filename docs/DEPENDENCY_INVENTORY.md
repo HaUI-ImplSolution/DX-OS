@@ -1673,7 +1673,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `@fastify/proxy-addr` | 5.1.2 | MIT | prod |  |
 | `@fastify/swagger` | 9.9.5 | MIT | prod |  |
 | `@pinojs/redact` | 0.4.0 | MIT | prod |  |
-| `@types/node` | 24.19.2 | MIT | dev |  |
+| `@types/node` | 24.19.4 | MIT | dev |  |
 | `@typescript/typescript-aix-ppc64` | 7.0.2 | Apache-2.0 | dev |  |
 | `@typescript/typescript-darwin-arm64` | 7.0.2 | Apache-2.0 | dev |  |
 | `@typescript/typescript-darwin-x64` | 7.0.2 | Apache-2.0 | dev |  |

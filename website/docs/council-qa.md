@@ -319,7 +319,7 @@ Mô hình đội tự huấn luyện, không dùng mô hình ngoài; dữ liệu
 
 Đội công khai việc dùng công cụ, người gửi chịu trách nhiệm về từng thay đổi và về giấy phép của nó.
 
-- Đội dùng Claude (Anthropic) và Codex (OpenAI) để viết nháp mã và tài liệu; 441 trong 1404 commit trên `Khuong/main` (hết ngày 06/12/2026) mang dòng `Co-Authored-By` của công cụ, và GitHub hiện chúng ở trang người đóng góp; không phải commit nào dùng công cụ cũng mang dòng đó.
+- Đội dùng Claude (Anthropic) và Codex (OpenAI) để viết nháp mã và tài liệu; 443 trong 1406 commit trên `Khuong/main` (hết ngày 06/12/2026) mang dòng `Co-Authored-By` của công cụ, và GitHub hiện chúng ở trang người đóng góp; không phải commit nào dùng công cụ cũng mang dòng đó.
 - Người gửi pull request đọc, chạy và chịu trách nhiệm về từng thay đổi; công cụ không tự gộp vào nhánh nào.
 - Mọi thay đổi đi qua cùng kiểm tra của CI: biên dịch, định dạng, kiểm đầu-cuối, kiểm giấy phép, quét bí mật.
 - Giấy phép của phần đóng góp do người gửi bảo đảm; thư viện mới qua kiểm OSI trước khi thêm, nên mã sinh ra không kéo theo thành phần ngoài danh sách.

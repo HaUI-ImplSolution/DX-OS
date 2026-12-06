@@ -302,8 +302,18 @@ claude mcp login dxos
 Lệnh thứ hai mở trang đăng nhập của DX-OS trên trình duyệt.
 Sau khi đăng nhập, DX-OS hỏi bạn có cấp quyền cho `DX-OS agent` không; chỉ đồng ý khi chính bạn vừa chạy lệnh nối.
 Máy không mở được trình duyệt thì thêm `--no-browser`, mở đường dẫn được in ra rồi dán lại địa chỉ trình duyệt được chuyển tới.
-Agent khác cần hỗ trợ MCP qua streamable HTTP và đăng nhập OAuth bằng client khai sẵn `dxos-agent`, callback `http://localhost:18792/callback`.
+Agent khác cần hỗ trợ MCP qua streamable HTTP và đăng nhập OAuth bằng client khai sẵn `dxos-agent`, callback `http://localhost:18792/callback`, hoặc `http://localhost:18792/callback/` kèm một mã riêng của Agent.
 DX-OS không hỗ trợ Dynamic Client Registration, nên cấu hình của Agent phải khai mã client này.
+
+Với Codex, đăng ký máy chủ rồi đăng nhập với cổng callback cố định; Codex tự thêm mã riêng vào sau `/callback/`, và `dxos-agent` nhận mọi mã đó:
+
+```bash
+codex mcp add dxos --url http://localhost:9080/mcp --oauth-client-id dxos-agent
+codex mcp login -c mcp_oauth_callback_port=18792 dxos --scopes openid,offline_access
+```
+
+Không đặt cổng thì Codex chọn cổng ngẫu nhiên và Keycloak từ chối địa chỉ callback.
+Lệnh `claude mcp add` không dùng được cho Codex.
 
 Agent dùng callback riêng thì khai địa chỉ đó vào `AUTHORING_AGENT_REDIRECT_URIS` rồi chạy `dxos start` (chạy từ mã nguồn: `docker compose up -d` trong `deploy/`).
 Ví dụ với Antigravity, đặt trong `deploy/.env`:
@@ -345,7 +355,8 @@ Cùng trang đó liệt kê phiên Agent để quản trị viên cắt, của m
 | `AUTHORING_AGENT_IDLE_DAYS` | Số ngày không dùng thì phiên của Agent hết hạn, mặc định 7; tối đa theo offline session của realm (mặc định 30 ngày) |
 | `AUTHORING_CLIENT_ID` | Tên client Keycloak của dịch vụ soạn, mặc định `dxos-authoring` |
 
-Đổi biến thì chạy lại `docker compose up -d`; `authoring-sso` cập nhật hai client lúc khởi động và không đổi client, người dùng hay vai khác.
+Đổi biến thì chạy lại `dxos start` hoặc `docker compose up -d`; `authoring-sso` cập nhật hai client lúc khởi động và không đổi client, người dùng hay vai khác.
+`dxos start` và `dxos update` chờ `authoring-sso` xong; chạy `docker compose up -d` thì chờ vài giây trước khi đăng nhập Agent.
 Nếu mật khẩu quản trị Keycloak trong `deploy/.env` không còn đúng, `authoring-sso` chỉ ghi cảnh báo; xem `docker compose logs authoring-sso`.
 Token của Agent chỉ gọi được dịch vụ soạn, không gọi thẳng lõi.
 Ranh giới này không giữ được nếu người dùng đưa cho Agent mật khẩu quản trị hoặc terminal của máy chủ.

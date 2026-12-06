@@ -33,7 +33,8 @@ type Pending = { session: AgentSession } | { everyAgentOf: AgentSession };
 // The commands and the values an agent is connected with, filled in for this installation.
 function Connection({ connection }: { connection: AgentConnection }) {
   const [copied, setCopied] = useState("");
-  const commands = `claude mcp add --transport http --client-id ${connection.clientId} --callback-port ${connection.callbackPort} dxos ${connection.url}\nclaude mcp login dxos`;
+  const claude = `claude mcp add --transport http --client-id ${connection.clientId} --callback-port ${connection.callbackPort} dxos ${connection.url}\nclaude mcp login dxos`;
+  const codex = `codex mcp add dxos --url ${connection.url} --oauth-client-id ${connection.clientId}\ncodex mcp login -c mcp_oauth_callback_port=${connection.callbackPort} dxos --scopes openid,offline_access`;
   const values = [
     { label: t("Địa chỉ MCP"), value: connection.url },
     { label: t("Mã ứng dụng"), value: connection.clientId },
@@ -47,20 +48,26 @@ function Connection({ connection }: { connection: AgentConnection }) {
       setCopied("");
     }
   };
-  return (
+  const commands = (title: string, text: string) => (
     <>
-      <Typography variant="body2">{t("Chạy hai lệnh này trên máy của bạn:")}</Typography>
+      <Typography variant="body2">{title}</Typography>
       <Box
         component="pre"
         sx={{ m: 0, p: 1.5, bgcolor: "action.hover", borderRadius: 1, fontSize: 13, whiteSpace: "pre", overflowX: "auto" }}
       >
-        {commands}
+        {text}
       </Box>
       <Box>
-        <Button variant="outlined" size="small" onClick={() => void copy(commands)}>
-          {copied === commands ? t("Đã sao chép") : t("Sao chép lệnh")}
+        <Button variant="outlined" size="small" onClick={() => void copy(text)}>
+          {copied === text ? t("Đã sao chép") : t("Sao chép lệnh")}
         </Button>
       </Box>
+    </>
+  );
+  return (
+    <>
+      {commands(t("Claude Code: chạy hai lệnh này trên máy của bạn:"), claude)}
+      {commands(t("Codex: chạy hai lệnh này, không dùng lệnh của Claude Code:"), codex)}
       <Typography variant="body2">{t("Hoặc thêm một máy chủ MCP vào Agent khác, kiểu streamable HTTP, đăng nhập OAuth, với ba giá trị sau:")}</Typography>
       {values.map((item) => (
         <Box key={item.label} sx={{ display: "flex", gap: 1, alignItems: "center" }}>
@@ -70,6 +77,9 @@ function Connection({ connection }: { connection: AgentConnection }) {
           </Button>
         </Box>
       ))}
+      <Typography variant="body2" color="text.secondary">
+        {t("Antigravity dùng địa chỉ callback riêng: người cài đặt khai https://antigravity.google/oauth-callback ở AUTHORING_AGENT_REDIRECT_URIS trong deploy/.env, chạy lại docker compose up -d hoặc dxos start, rồi điền mã ứng dụng ở trên vào mcp_config.json. Chi tiết ở tài liệu Vận hành.")}
+      </Typography>
       <Typography variant="body2" color="text.secondary">
         {t("Khi kết nối, Agent mở trang đăng nhập trên trình duyệt. Chỉ đồng ý cấp quyền cho DX-OS agent khi chính bạn vừa kết nối.")}
       </Typography>

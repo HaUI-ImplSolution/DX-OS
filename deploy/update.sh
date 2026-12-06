@@ -73,6 +73,20 @@ for service in "${PULLED[@]}"; do
   fi
 done
 
+# Waits until authoring-sso, which tells Keycloak the sign-in addresses of agents, has finished, so that an agent
+# that signs in right after the update is not turned away.
+wait_authoring_sso() {
+  local id state i
+  id="$(docker compose ps -a -q authoring-sso 2>/dev/null)" || return 0
+  [[ -n "$id" ]] || return 0
+  for i in $(seq 90); do
+    state="$(docker inspect -f '{{.State.Status}}' "$id" 2>/dev/null)" || return 0
+    [[ "$state" == running || "$state" == created || "$state" == restarting ]] || return 0
+    sleep 1
+  done
+  echo "WARNING: authoring-sso is still running; an agent may be turned away for a few more seconds." >&2
+}
+
 # The assistant and model authoring are started after the platform, so a failure of either never holds the update.
 echo "==> Recreating the services whose image changed"
 PLATFORM=()
@@ -93,6 +107,7 @@ fi
 if ((${#AUTHORING[@]} > 0)); then
   docker compose up -d --no-build "${AUTHORING[@]}" \
     || echo "WARNING: model authoring did not start; the platform is updated and running." >&2
+  wait_authoring_sso
 fi
 
 REPLACED=false

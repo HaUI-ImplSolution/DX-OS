@@ -17,8 +17,8 @@ export const CHANGE_KIND: Record<string, string> = {
   ADD_UNIT: t("Thêm đơn vị"),
   SHARE_UNIT: t("Dùng chung đơn vị đã có ở mô hình khác"),
   UNIT_LABEL_KEPT: t("Giữ nhãn đơn vị đã có"),
-  ADD_ENTITY: t("Thêm thực thể"),
-  DROP_ENTITY: t("Xóa thực thể"),
+  ADD_ENTITY: t("Thêm loại hồ sơ"),
+  DROP_ENTITY: t("Xóa loại hồ sơ"),
   ADD_FIELD: t("Thêm trường"),
   DROP_FIELD: t("Xóa trường"),
   RENAME_FIELD: t("Đổi tên trường"),
@@ -35,7 +35,7 @@ export const CHANGE_KIND: Record<string, string> = {
   DROP_PATTERN: t("Bỏ mẫu chuỗi"),
   CHANGE_REQUIRED_WHEN: t("Đổi điều kiện bắt buộc nhập"),
   DROP_REQUIRED_WHEN: t("Bỏ điều kiện bắt buộc nhập"),
-  CHANGE_UI: t("Đổi cách hiển thị của thực thể"),
+  CHANGE_UI: t("Đổi cách hiển thị của loại hồ sơ"),
   CHANGE_DOCUMENTS: t("Đổi tài liệu in"),
   GRANT_ACCESS: t("Cấp quyền truy cập cho vai"),
   REVOKE_ACCESS: t("Thu hồi quyền truy cập của vai"),
@@ -55,10 +55,10 @@ export const CHANGE_KIND: Record<string, string> = {
   CHANGE_CALENDAR: t("Đổi lịch làm việc của quy trình"),
   CHANGE_ESCALATION: t("Đổi các cấp báo leo thang khi quá hạn"),
   CHANGE_AUTO_CLOSE: t("Đổi thời gian tự đóng hồ sơ"),
-  REPAIR_SCHEMA: t("Sửa cấu trúc bảng"),
-  REPAIR_CLIENT: t("Tạo lại client của mô hình trong Keycloak"),
-  REPAIR_ROLE: t("Tạo lại vai trong Keycloak"),
-  REPAIR_UNIT: t("Tạo lại nhóm đơn vị trong Keycloak"),
+  REPAIR_SCHEMA: t("Sửa lại nơi lưu dữ liệu cho khớp tệp"),
+  REPAIR_CLIENT: t("Khôi phục phần đăng nhập của mô hình"),
+  REPAIR_ROLE: t("Tạo lại vai còn thiếu"),
+  REPAIR_UNIT: t("Tạo lại nhóm đơn vị còn thiếu"),
 };
 
 export const RULE: Record<string, string> = {
@@ -74,17 +74,17 @@ export const RULE: Record<string, string> = {
 };
 
 export const STEP_KIND: Record<string, string> = {
-  CHANGE_SCHEMA: t("Đổi cấu trúc bảng"),
-  ENSURE_CLIENT: t("Tạo client của mô hình trong Keycloak"),
-  ENSURE_ROLE: t("Tạo vai của mô hình trong Keycloak"),
-  DROP_FILES: t("Xóa tệp đính kèm của thực thể"),
-  ENSURE_UNIT: t("Tạo nhóm đơn vị trong Keycloak"),
+  CHANGE_SCHEMA: t("Đổi cấu trúc lưu dữ liệu"),
+  ENSURE_CLIENT: t("Chuẩn bị phần đăng nhập cho mô hình"),
+  ENSURE_ROLE: t("Tạo vai của mô hình"),
+  DROP_FILES: t("Xóa tệp đính kèm của loại hồ sơ"),
+  ENSURE_UNIT: t("Tạo nhóm đơn vị"),
   DEPLOY_PROCESS: t("Nạp quy trình riêng của mô hình"),
   UNDEPLOY_PROCESS: t("Gỡ quy trình riêng của mô hình"),
   SAVE_VERSION: t("Lưu phiên bản mô hình"),
-  RENAME_FIELD: t("Đổi tên cột giữ dữ liệu"),
-  DROP_SCHEMA: t("Xóa schema của mô hình"),
-  DROP_CLIENT: t("Xóa client và vai của mô hình trong Keycloak"),
+  RENAME_FIELD: t("Đổi tên trường, giữ nguyên dữ liệu"),
+  DROP_SCHEMA: t("Xóa vĩnh viễn toàn bộ dữ liệu của mô hình"),
+  DROP_CLIENT: t("Xóa các vai của mô hình, người đang giữ vai mất quyền"),
 };
 
 export const RUN_STATUS: Record<string, string> = {

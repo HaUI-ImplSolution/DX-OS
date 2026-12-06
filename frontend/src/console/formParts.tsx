@@ -245,7 +245,7 @@ export function GuideBox({ section }: { section: Section }) {
         <Typography variant="body2" sx={{ flexGrow: 1 }}>
           {guide.summary}
         </Typography>
-        <Button size="small" onClick={() => setOpen(!open)} sx={{ whiteSpace: "nowrap" }}>
+        <Button size="small" onClick={() => setOpen(!open)} sx={{ whiteSpace: "nowrap", flexShrink: 0 }}>
           {open ? t("Thu gọn") : t("Phạm vi có thể làm")}
         </Button>
       </Box>

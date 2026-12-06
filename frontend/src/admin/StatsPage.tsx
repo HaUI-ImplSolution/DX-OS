@@ -149,7 +149,7 @@ export default function StatsPage({ models }: { models: ModelMeta[] }) {
 
   const names = targets.map((target) => resourceName(target.model, target.entity.name));
   if (!resource && names.length > 0) return <Navigate to={`/stats/${names.includes(last) ? last : names[0]}`} replace />;
-  if (!model || !entity?.hasProcess) return <Typography sx={{ p: 2 }}>{t("Thực thể này không có thống kê.")}</Typography>;
+  if (!model || !entity?.hasProcess) return <Typography sx={{ p: 2 }}>{t("Loại hồ sơ này không có thống kê.")}</Typography>;
 
   const what = entity.label.charAt(0).toLowerCase() + entity.label.slice(1);
   const stateLabel = (status: string) => t(entity.process?.states.find((state) => state.name === status)?.label ?? status);

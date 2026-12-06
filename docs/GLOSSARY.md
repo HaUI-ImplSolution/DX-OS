@@ -31,8 +31,8 @@ Mỗi từ được giải thích trong một hoặc hai dòng, kèm tài liệu
 | Bản nháp mô hình | Tệp mô hình đã lưu để người xem lại rồi mới áp dụng | [`API.md`](./API.md) |
 | Agent soạn mô hình | Trợ lý AI trên máy của quản trị viên, nối qua chuẩn MCP để soạn và lưu bản nháp | [`OPERATIONS.md`](OPERATIONS.md#kết-nối-agent-soạn-mô-hình) |
 | Định dạng (`format`) | Số phiên bản của cú pháp tệp mô hình; lõi tự nâng tệp cũ trong bộ nhớ, và `dxos model upgrade` ghi ra tệp mới | [`MODEL.md`](./MODEL.md#nâng-định-dạng) |
-| Thực thể | Một loại bản ghi của nghiệp vụ, như hồ sơ hay thiết bị; mỗi thực thể thành một bảng dữ liệu | [`MODEL.md`](./MODEL.md#trường-và-đơn-vị) |
-| Trường | Một cột của thực thể, có kiểu (`text`, `number`, `date`, `choice`, `reference`, `file`...) và các ràng buộc | [`MODEL.md`](./MODEL.md#trường-và-đơn-vị) |
+| Loại hồ sơ (thực thể, khóa `entities`) | Một thứ nghiệp vụ cần lưu, như đề xuất mua sắm hay thiết bị; mỗi loại hồ sơ thành một bảng dữ liệu | [`MODEL.md`](./MODEL.md#trường-và-đơn-vị) |
+| Trường | Một cột của loại hồ sơ, có kiểu (`text`, `number`, `date`, `choice`, `reference`, `file`...) và các ràng buộc | [`MODEL.md`](./MODEL.md#trường-và-đơn-vị) |
 | Vai | Nhóm quyền của một người dùng trong một mô hình; vai của mô hình nằm ở client `dxos-m-<mô hình>` trong Keycloak | [`ARCHITECTURE.md`](../ARCHITECTURE.md#3-định-danh-và-token) |
 | `ADMIN` | Vai của nền tảng, không thuộc mô hình nào: dùng bảng điều khiển và quản trị người dùng | [`OPERATIONS.md`](OPERATIONS.md) |
 | Đơn vị | Cơ cấu tổ chức, là một nhóm Keycloak dùng chung cho mọi mô hình; chỉ quyết định phạm vi dòng, không quyết định quyền làm gì | [`MODEL.md`](./MODEL.md#trường-và-đơn-vị) |

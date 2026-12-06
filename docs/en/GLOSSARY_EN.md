@@ -32,7 +32,7 @@ Where a term appears in the Vietnamese documents or interface, the Vietnamese wo
 | Model draft (bản nháp mô hình) | A model file saved for a person to review before applying it | [API](./API_EN.md) |
 | Authoring agent (Agent soạn mô hình) | An AI agent on the machine of an administrator, connected over the MCP standard to write and save drafts | [Install and operations](../OPERATIONS.md#kết-nối-agent-soạn-mô-hình) (Vietnamese) |
 | Format (`format`) | The version number of the syntax of the model file; the core upgrades an old file in memory, and `dxos model upgrade` writes a new file | [Writing a model file](./MODEL_EN.md#upgrading-the-format) |
-| Entity (thực thể) | A kind of record of the business, such as a request or a device; each entity becomes a data table | [Writing a model file](./MODEL_EN.md#fields-and-units) |
+| Entity, record type in the interface | A kind of record of the business, such as a request or a device; each entity becomes a data table | [Writing a model file](./MODEL_EN.md#fields-and-units) |
 | Field (trường) | A column of the entity, with a type (`text`, `number`, `date`, `choice`, `reference`, `file`...) and constraints | [Writing a model file](./MODEL_EN.md#fields-and-units) |
 | Role (vai) | The group of permissions of a user in a model; the roles of a model live in the client `dxos-m-<model>` in Keycloak | [Architecture](./ARCHITECTURE_EN.md#3-identity-and-tokens) |
 | `ADMIN` | A role of the platform that belongs to no model: it uses the control panel and manages users | [Install and operations](../OPERATIONS.md) (Vietnamese) |

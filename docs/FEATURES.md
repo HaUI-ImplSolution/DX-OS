@@ -44,7 +44,7 @@ Mỗi tính năng đối chiếu với bài kiểm của nó ở [ma trận bằ
   Ai sửa, xóa hoặc chèn một dòng thì một lệnh chỉ ra đúng dòng đó.
 - **Danh mục dữ liệu.**
   Một trang cho biết dữ liệu của mỗi mô hình nằm ở đâu, ai được xem và các loại hồ sơ liên quan nhau thế nào.
-  Trang cũng chỉ ra dữ liệu đi vào và đi ra đâu đến từng trường, và dữ liệu hiện có đầy đủ và còn mới đến đâu.
+  Trang cũng chỉ ra dữ liệu đi vào và đi ra đâu, mỗi trường được dùng vào việc gì, và dữ liệu hiện có đầy đủ và còn mới đến đâu.
 - **Lưu trữ hồ sơ cũ.**
   Hồ sơ đã đóng lâu được ghi sang kho lưu trữ theo lịch mỗi ngày.
   Dữ liệu đang dùng vẫn giữ nguyên, bản lưu kiểm lại được và truy vấn trực tiếp bằng DuckDB.

@@ -14,7 +14,7 @@ const PART_TITLE: Record<Section, string> = {
   general: t("Tên mô hình và kết nối gửi sự kiện"),
   roles: t("Vai trò"),
   units: t("Đơn vị"),
-  entities: t("Thực thể"),
+  entities: t("Loại hồ sơ"),
   fields: t("Trường dữ liệu"),
   access: t("Quyền truy cập theo vai trò"),
   process: t("Quy trình"),

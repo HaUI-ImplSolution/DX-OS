@@ -36,7 +36,7 @@ function Connection({ connection }: { connection: AgentConnection }) {
   const commands = `claude mcp add --transport http --client-id ${connection.clientId} --callback-port ${connection.callbackPort} dxos ${connection.url}\nclaude mcp login dxos`;
   const values = [
     { label: t("Địa chỉ MCP"), value: connection.url },
-    { label: t("Mã client"), value: connection.clientId },
+    { label: t("Mã ứng dụng"), value: connection.clientId },
     { label: t("Địa chỉ callback"), value: `http://localhost:${connection.callbackPort}/callback` },
   ];
   const copy = async (value: string) => {

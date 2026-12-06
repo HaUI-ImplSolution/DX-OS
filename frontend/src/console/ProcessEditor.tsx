@@ -200,9 +200,9 @@ export default function ProcessEditor({
               }}
             />
           }
-          label={t("Hồ sơ của thực thể này đi qua một quy trình")}
+          label={t("Loại hồ sơ này đi qua một quy trình")}
         />
-        {!hasProcess && <Empty>{t("Không có quy trình thì thực thể chỉ là danh mục để nhập và xem.")}</Empty>}
+        {!hasProcess && <Empty>{t("Không có quy trình thì loại hồ sơ chỉ là danh mục để nhập và xem.")}</Empty>}
         {hasProcess && (
           <>
             <Group title={t("Mẫu quy trình và người xử lý")}>
@@ -286,7 +286,7 @@ export default function ProcessEditor({
               )}
               {handlers.filter((name) => roleNames.includes(name)).some((name) => !VIEWING.includes(text(access[name]))) && (
                 <Alert severity="warning" sx={{ mt: 1 }}>
-                  {t("Vai trò xử lý cần quyền Tất cả, Chỉ đọc, Của đơn vị hoặc Được giao ở mục Quyền truy cập của thực thể này: {roles}", {
+                  {t("Vai trò xử lý cần quyền Tất cả, Chỉ đọc, Của đơn vị hoặc Được giao ở mục Quyền truy cập của loại hồ sơ này: {roles}", {
                     roles: handlers.filter((name) => roleNames.includes(name) && !VIEWING.includes(text(access[name]))).join(", "),
                   })}
                 </Alert>
@@ -601,7 +601,7 @@ export default function ProcessEditor({
                         {groupFields.map(fieldOption)}
                       </TextField>
                     ) : (
-                      <TextField variant="outlined" size="small" fullWidth label={t("Nhóm người dùng (Keycloak)")} value={text(item.group)} sx={DENSE} onChange={(event) => update(index, { group: event.target.value })} />
+                      <TextField variant="outlined" size="small" fullWidth label={t("Mã nhóm người dùng")} value={text(item.group)} sx={DENSE} onChange={(event) => update(index, { group: event.target.value })} />
                     )}
                   </FormGrid>
                   <Tooltip title={t("Xóa hành động")}>

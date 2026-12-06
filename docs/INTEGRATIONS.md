@@ -67,8 +67,8 @@ Dòng `escalated` không đổi trạng thái hồ sơ, và các trường còn 
 ### Câu cho Mattermost và Slack
 
 Đích có `format: chat` nhận `{"text": "<một câu>"}` thay cho thông điệp nguyên văn; Mattermost và Slack đều nhận dạng này ở địa chỉ webhook đến của họ.
-Câu có tên mô hình, thực thể, số hồ sơ và trạng thái, không có nội dung hồ sơ.
-Hồ sơ của thực thể có quy trình vừa được tạo hoặc nộp lại đọc là "Việc mới", dòng `due_soon` là "Sắp đến hạn xử lý", dòng `overdue` là "Quá hạn xử lý", dòng `escalated` là "Leo thang mức" kèm các vai nhận, dòng giao việc là "Được giao"; các dòng khác ghi hành động và trạng thái trước, sau.
+Câu có tên mô hình, loại hồ sơ, số hồ sơ và trạng thái, không có nội dung hồ sơ.
+Hồ sơ thuộc loại có quy trình vừa được tạo hoặc nộp lại đọc là "Việc mới", dòng `due_soon` là "Sắp đến hạn xử lý", dòng `overdue` là "Quá hạn xử lý", dòng `escalated` là "Leo thang mức" kèm các vai nhận, dòng giao việc là "Được giao"; các dòng khác ghi hành động và trạng thái trước, sau.
 
 Để nối Mattermost, tạo Incoming Webhook cho kênh nhận, đặt URL vào đích `ops` ở ví dụ trên và khai `webhook: ops` trong mô hình.
 Giữ URL webhook ngoài Git và bảo đảm backend truy cập được; `localhost` trong container là chính container đó.
@@ -191,7 +191,7 @@ Lõi không đổi và không giữ trạng thái thiết bị; stack mặc đ�
 ### Bật
 
 1. Chép `deploy/mqtt/mqtt.env.example` thành `deploy/mqtt.env` (ngoài Git) và điền `MQTT_PASSWORD`, sinh bằng `openssl rand -hex 24`.
-2. Áp dụng mô hình có thực thể nhận số đo, ví dụ mẫu "Sự cố thiết bị" (`plant`) của thư viện mẫu, rồi đăng ký client của cầu nối: `dxos client add itot-mqtt --model plant --role SENSOR --env MQTT_BRIDGE`.
+2. Áp dụng mô hình có loại hồ sơ nhận số đo, ví dụ mẫu "Sự cố thiết bị" (`plant`) của thư viện mẫu, rồi đăng ký client của cầu nối: `dxos client add itot-mqtt --model plant --role SENSOR --env MQTT_BRIDGE`.
    Dán hai dòng `MQTT_BRIDGE_CLIENT_ID` và `MQTT_BRIDGE_CLIENT_SECRET` mà lệnh in ra vào `deploy/mqtt.env`.
 3. Đặt `COMPOSE_FILE=docker-compose.yml:docker-compose.mqtt.yml` trong `deploy/.env`, rồi chạy `dxos start`.
 4. Tắt bằng cách bỏ dòng `COMPOSE_FILE` rồi chạy `docker compose up -d --remove-orphans`; muốn xóa cả dữ liệu của broker thì `docker volume rm <dự án>_mqtt_data`.
@@ -210,15 +210,15 @@ Client chưa đăng ký hoặc mô hình chưa áp dụng thì cầu nối ghi l
 ### Tuyến
 
 Cầu nối đọc danh sách tuyến từ biến `MQTT_BRIDGE_ROUTES` trong `deploy/mqtt.env` (một dòng JSON, được giữ khi cập nhật bản cài), hoặc nếu không đặt thì từ `deploy/mqtt/bridge.json`, tuyến sự cố của mẫu `plant`.
-Mỗi tuyến nối một chủ đề với một thực thể:
+Mỗi tuyến nối một chủ đề với một loại hồ sơ:
 
 | Khóa | Ý nghĩa |
 |---|---|
 | `topic` | Bộ lọc chủ đề của MQTT, có thể dùng `+` và `#` |
-| `model`, `entity` | Thực thể sẽ nhận hồ sơ; vai của client phải ghi được vào đó |
+| `model`, `entity` | Loại hồ sơ sẽ nhận hồ sơ; vai của client phải ghi được vào đó |
 | `record` | Các trường của hồ sơ; giá trị là hằng hoặc chuỗi có mẫu |
 | `when` | Tùy chọn: `{"field": "reading", "op": ">", "value": 80}`; chỉ bản tin có trường của payload thỏa điều kiện mới thành hồ sơ (`op` là `>`, `>=`, `<`, `<=`, `==` hoặc `!=`) |
-| `skip_if_open` | Tùy chọn: `{"field": "device", "value": "{topic.1}"}`; bỏ qua bản tin khi thực thể (có quy trình) còn một hồ sơ chưa đóng với trường đó bằng giá trị đó |
+| `skip_if_open` | Tùy chọn: `{"field": "device", "value": "{topic.1}"}`; bỏ qua bản tin khi loại hồ sơ (có quy trình) còn một hồ sơ chưa đóng với trường đó bằng giá trị đó |
 | `key` | Tùy chọn: mã quan sát, thường `{payload.observation}`; không đặt thì dùng hash của cả bản tin |
 
 Trong chuỗi, `{topic.N}` là mức thứ N của chủ đề (từ 0) và `{payload.tên}` là một trường của payload JSON; chuỗi chỉ gồm một mẫu giữ nguyên kiểu của giá trị, nên số vẫn là số.

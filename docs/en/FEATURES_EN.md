@@ -44,7 +44,7 @@ Each feature is matched with its test in the [evidence matrix](https://haui-impl
   Whoever edits, deletes or inserts a row, one command points to that exact row.
 - **Data catalog.**
   One page tells where the data of each model lives, who may see it, and how the kinds of record relate to each other.
-  The page also shows where data comes in and goes out down to each field, and how complete and fresh the data is.
+  The page also shows where data comes in and goes out, what each field is used for, and how complete and fresh the data is.
 - **Archiving old records.**
   Records closed long ago are written to an archive on a daily schedule.
   The data in use stays as it is, the archive can be checked again and queried directly with DuckDB.

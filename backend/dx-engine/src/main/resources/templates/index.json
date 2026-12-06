@@ -32,7 +32,7 @@
     "file": "itaccess.yaml",
     "name": "Cấp quyền dịch vụ CNTT",
     "family": "approval",
-    "description": "Nhân viên xin vào một nhóm quyền; được duyệt thì Keycloak cấp quyền thật."
+    "description": "Nhân viên xin vào một nhóm quyền; được duyệt thì hệ thống cấp quyền thật cho tài khoản."
   },
   {
     "id": "equipment",

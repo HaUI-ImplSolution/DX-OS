@@ -4,7 +4,7 @@ import type { Removal } from "./api";
 import { t } from "../shell/t";
 
 const REMOVED_KIND: Record<string, string> = {
-  ENTITY: t("Thực thể"),
+  ENTITY: t("Loại hồ sơ"),
   FIELD: t("Trường"),
   ROLE: t("Vai"),
   UNIT: t("Đơn vị"),

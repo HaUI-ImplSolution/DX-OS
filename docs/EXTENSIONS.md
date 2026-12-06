@@ -1,7 +1,7 @@
 # Phát triển tại các điểm mở rộng
 
 DX-OS giữ nghiệp vụ phổ biến trong tệp mô hình và để logic đặc thù ở ngoài lõi.
-Tài liệu này hướng dẫn nối dịch vụ, bên nhận sự kiện và giao diện riêng vào hệ thống đang chạy mà không đưa tên thực thể, vai hay luồng của một lĩnh vực vào mã lõi.
+Tài liệu này hướng dẫn nối dịch vụ, bên nhận sự kiện và giao diện riêng vào hệ thống đang chạy mà không đưa tên loại hồ sơ, vai hay luồng của một lĩnh vực vào mã lõi.
 
 ## Mức hỗ trợ hiện tại
 
@@ -63,7 +63,7 @@ Các giá trị dịch vụ cần và nơi lấy chúng:
 | Địa chỉ lấy token | `<địa chỉ cổng vào>/realms/dxos/protocol/openid-connect/token` |
 | `clientId` | `dxos client add` in ra, hoặc trang **Ứng dụng ngoài**; có dạng `dxos-app-<tên>` |
 | secret | Hiện một lần khi đăng ký hoặc khi `dxos client rotate <tên>` |
-| Tên mô hình và thực thể | Tệp mô hình, hoặc `GET /api/v1/meta/models` |
+| Tên mô hình và loại hồ sơ | Tệp mô hình, hoặc `GET /api/v1/meta/models` |
 
 Ví dụ dưới đây giữ secret trong tệp có quyền `600` và không đặt giá trị secret trên dòng lệnh:
 
@@ -98,7 +98,7 @@ Invoke-RestMethod -Headers @{ Authorization = "Bearer $token" } `
   -Uri "$base/api/v1/meta/models/equipment/openapi" -OutFile equipment.openapi.json
 ```
 
-OpenAPI này được sinh từ phiên bản mô hình đang chạy và chỉ chứa các thực thể người gọi được đọc.
+OpenAPI này được sinh từ phiên bản mô hình đang chạy và chỉ chứa các loại hồ sơ người gọi được đọc.
 Dùng nó để sinh client hoặc làm đầu vào cho kiểm thử hợp đồng; không sao chép một schema cũ vào mã rồi coi đó là nguồn thật.
 
 Client sinh bằng [OpenAPI Generator](https://openapi-generator.tech) (Apache-2.0), chạy trong Docker trên tệp `equipment.openapi.json` vừa lấy:
@@ -243,7 +243,7 @@ Theo dõi `schemaVersion`, kiểm payload thử trước khi nâng và triển k
 
 Ứng dụng ngoài đưa người duyệt sang giao diện web của DX-OS bằng một liên kết.
 Hộp việc là trang chủ của địa chỉ công khai (`GATEWAY_PUBLIC_URL`), ví dụ `http://localhost:9080/`.
-Một hồ sơ nằm ở `<địa chỉ công khai>/<mô hình>-<thực thể>/<id>/show`, ví dụ `http://localhost:9080/retail-return_request/12/show`.
+Một hồ sơ nằm ở `<địa chỉ công khai>/<mô hình>-<loại hồ sơ>/<id>/show`, ví dụ `http://localhost:9080/retail-return_request/12/show`.
 Người mở liên kết đăng nhập bằng tài khoản DX-OS và chỉ thấy hồ sơ khi vai của họ được đọc.
 
 API dữ liệu trả sẵn địa chỉ này ở trường `webUrl` của hồ sơ, và thông điệp webhook cùng feed `GET /api/v1/events` mang cùng trường, nên ứng dụng không tự ghép địa chỉ.
@@ -285,7 +285,7 @@ Wildcard, user info, fragment, host hoặc cổng sai bị từ chối trước 
 `CORS_ALLOWED_ORIGINS` chỉ chứa các origin cách nhau bằng dấu phẩy, không có path, query hay dấu `/` cuối; backend kiểm lại khi khởi động và `dxos doctor` báo trước giá trị sai.
 
 Sau đăng nhập, gửi access token ở `Authorization: Bearer <token>` và đọc `/api/v1/meta/models/{model}/openapi` bằng chính người dùng đó.
-Tài liệu sinh ra chỉ chứa thực thể người dùng được xem, nên giao diện vẫn phải xử lý `403` khi quyền đổi và không tự suy quyền từ nút đang hiển thị.
+Tài liệu sinh ra chỉ chứa loại hồ sơ người dùng được xem, nên giao diện vẫn phải xử lý `403` khi quyền đổi và không tự suy quyền từ nút đang hiển thị.
 
 Kiểm luồng đăng nhập, callback, refresh hoặc đăng nhập lại khi token hết hạn, single logout, `401`, `403` và việc quay về đúng trang ban đầu.
 Liệt kê bằng `dxos client browser list` và gỡ bằng `dxos client browser remove partner-ui`.

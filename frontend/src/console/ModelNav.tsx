@@ -124,7 +124,7 @@ export default function ModelNav({
       {top("roles", t("Vai trò ({n})", { n: counts.roles }))}
       {top("units", t("Đơn vị ({n})", { n: counts.units }))}
       <Item
-        label={t("Thực thể ({n})", { n: entities.length })}
+        label={t("Loại hồ sơ ({n})", { n: entities.length })}
         depth={0}
         selected={current === "entities"}
         warn={!open.includes("entities") && levelUnder(issues, "entity")}
@@ -132,11 +132,11 @@ export default function ModelNav({
         onToggle={() => toggle("entities")}
         onClick={() => onSelect({ kind: "entities" })}
         action={
-          <Tooltip title={t("Thêm thực thể")}>
+          <Tooltip title={t("Thêm loại hồ sơ")}>
             <IconButton
               size="small"
               sx={{ p: 0.25 }}
-              aria-label={t("Thêm thực thể")}
+              aria-label={t("Thêm loại hồ sơ")}
               onClick={(event) => {
                 event.stopPropagation();
                 onAddEntity();

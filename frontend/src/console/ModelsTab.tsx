@@ -69,7 +69,7 @@ const ORDERS: Record<Order, string> = {
   recent: t("Sửa gần nhất"),
   oldest: t("Sửa lâu nhất"),
   name: t("Tên A đến Z"),
-  entities: t("Nhiều thực thể nhất"),
+  entities: t("Nhiều loại hồ sơ nhất"),
 };
 
 // A model that does not run, stopped half way or has warnings waits for the administrator.
@@ -268,7 +268,7 @@ export default function ModelsTab({ refresh, onBrowse, onOpen, onChanged }: Prop
                     ))}
                   </Box>
                   <Typography variant="caption" color="text.secondary">
-                    {t("{entities} thực thể · {roles} vai · {units} đơn vị", { entities: summary.entities.length, roles: summary.roles, units: summary.units })}
+                    {t("{entities} loại hồ sơ · {roles} vai · {units} đơn vị", { entities: summary.entities.length, roles: summary.roles, units: summary.units })}
                   </Typography>
                 </>
               ) : model.version > 0 ? (

@@ -107,7 +107,7 @@ export const app: Record<string, string> = {
   "Đang tìm…": "Searching…",
   "Bỏ chọn": "Clear",
   // Calendar
-  "Thực thể này không có lịch.": "This kind of record has no calendar.",
+  "Loại hồ sơ này không có lịch.": "This kind of record has no calendar.",
   "Không đổi được giờ": "Could not change the time",
   "Lịch {what}": "Calendar of {what}",
   "Lịch chỉ hiện {shown} trong {total} lượt của khoảng này; chuyển sang khoảng ngắn hơn (ngày hoặc tuần) để xem phần còn lại.": "The calendar shows {shown} of {total} bookings in this range; switch to a shorter range (day or week) to see the rest.",
@@ -135,7 +135,7 @@ export const app: Record<string, string> = {
   // Statistics
   "Chưa có hồ sơ nào.": "No records yet.",
   "Không đọc được số liệu": "Could not read the figures",
-  "Thực thể này không có thống kê.": "This kind of record has no statistics.",
+  "Loại hồ sơ này không có thống kê.": "This kind of record has no statistics.",
   "Thống kê {what}": "Statistics of {what}",
   "Tính trên các hồ sơ bạn được xem, lúc {time}. Bấm vào một số để mở danh sách tương ứng.": "Counted over the records you can see, at {time}. Click a number to open the matching list.",
   "Tính trên các hồ sơ bạn được xem.": "Counted over the records you can see.",

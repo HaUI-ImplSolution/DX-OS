@@ -170,6 +170,9 @@ test('the clients of the identity service carry no more than they need', () => {
   assert.equal(agent.publicClient, true);
   assert.equal(agent.consentRequired, true);
   assert.equal(agent.attributes['client.offline.session.idle.timeout'], '604800');
-  assert.deepEqual(agent.redirectUris, ['http://localhost:18792/callback', 'http://127.0.0.1:18792/callback']);
+  assert.deepEqual(agent.redirectUris, [
+    'http://localhost:18792/callback', 'http://localhost:18792/callback/*',
+    'http://127.0.0.1:18792/callback', 'http://127.0.0.1:18792/callback/*',
+  ]);
   assert.deepEqual(agent.protocolMappers.map(item => item.config['included.custom.audience']), ['dxos-authoring']);
 });

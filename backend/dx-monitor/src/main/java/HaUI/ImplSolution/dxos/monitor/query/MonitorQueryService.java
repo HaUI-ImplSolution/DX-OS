@@ -267,12 +267,17 @@ public class MonitorQueryService {
                     rs.getString("state"),
                     rs.getString("detail"),
                     rs.getTimestamp("occurred_at").toInstant()));
+    // The last event before the window is kept so a service that did not change keeps its state.
+    Timestamp since = Timestamp.from(Window.LAST_WEEK.start());
     List<StateChange> changes =
         jdbc.query(
             """
-            SELECT service, state, detail, occurred_at,
-              lead(occurred_at) OVER (PARTITION BY service ORDER BY occurred_at, id) AS next_at
-            FROM service_health_event WHERE occurred_at >= ? ORDER BY occurred_at DESC, id DESC LIMIT 300
+            SELECT service, state, detail, occurred_at, next_at FROM (
+              SELECT id, service, state, detail, occurred_at,
+                lead(occurred_at) OVER (PARTITION BY service ORDER BY occurred_at, id) AS next_at
+              FROM service_health_event) e
+            WHERE occurred_at >= ? OR next_at IS NULL OR next_at >= ?
+            ORDER BY occurred_at DESC, id DESC LIMIT 300
             """,
             (rs, i) -> {
               Timestamp next = rs.getTimestamp("next_at");
@@ -288,7 +293,8 @@ public class MonitorQueryService {
                   at,
                   downSeconds);
             },
-            Timestamp.from(Window.LAST_WEEK.start()));
+            since,
+            since);
     return new Health(
         services.stream().sorted(Comparator.comparing(ServiceState::service)).toList(), changes);
   }

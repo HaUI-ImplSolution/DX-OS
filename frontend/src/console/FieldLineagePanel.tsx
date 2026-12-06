@@ -1,94 +1,101 @@
 // SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 // SPDX-License-Identifier: Apache-2.0
 import { Box, Table, TableBody, TableCell, TableHead, TableRow, Typography } from "@mui/material";
-import type { FieldLineage, LineageEdge } from "./api";
-import { SCOPE_LABEL } from "./formGuide";
+import type { DataCatalog, FieldLineage, LineageEdge } from "./api";
+import { FIELD_TYPE_LABEL } from "./formGuide";
 import { t } from "../shell/t";
 
-// One line of plain words for an edge of the lineage of a field.
-function edgeText({ kind, name, detail }: LineageEdge): string {
+type Entity = DataCatalog["entities"][number];
+
+// The names a person reads for the codes of the model file.
+export interface Names {
+  entity: (code: string) => string;
+  field: (code: string) => string;
+}
+
+// One line of plain words for where a value comes from or what reads it.
+function edgeText({ kind, name, detail }: LineageEdge, names: Names): string {
   switch (kind) {
-    case "input":
-      return t("Nhập bởi vai {name} ({scope})", { name, scope: SCOPE_LABEL[detail ?? ""] ?? detail ?? "" });
     case "default":
       return t("Giá trị mặc định: {name}", { name });
     case "reference":
-      return t("Lấy từ hồ sơ của {name}", { name });
+      return t("Lấy từ hồ sơ của {name}", { name: names.entity(name) });
     case "unit":
       return t("Chọn từ các đơn vị: {name}", { name: detail ?? "" });
     case "file":
-      return t("Tệp lưu ở kho tệp");
+      return t("Tệp người dùng tải lên");
     case "generated":
       return t("Sinh khi tạo hồ sơ: {name}", { name });
     case "renamed_from":
       return t("Trước đây là trường {name}", { name });
     case "required_when":
-      return t("Quyết định trường {name} có bắt buộc không ({detail})", { name, detail: detail ?? "" });
+      return t("Quyết định trường {name} có bắt buộc không ({detail})", { name: names.field(name), detail: detail ?? "" });
     case "require":
       return t("Hành động {name} đòi phải có giá trị", { name });
     case "when":
       return t("Điều kiện của hành động {name} ({detail})", { name, detail: detail ?? "" });
     case "owner":
-      return t("Xác định chủ sở hữu qua {name}", { name });
+      return t("Xác định chủ sở hữu qua {name}", { name: names.entity(name) });
     case "unit_scope":
       return t("Vai {name} chỉ xem hồ sơ cùng đơn vị", { name });
-    case "history":
-      return t("Dòng lịch sử mỗi khi giá trị đổi");
-    case "feed":
-      return t("Dòng sự kiện");
-    case "webhook":
-      return t("Gửi tới hệ thống ngoài: {name}", { name });
-    case "archive":
-      return t("Lưu trữ dài hạn");
     default:
       return `${kind}: ${name}`;
   }
 }
 
-function Lines({ edges }: { edges: LineageEdge[] }) {
-  if (edges.length === 0) return <Typography variant="body2">—</Typography>;
+// The roles that may write a value are named on one line.
+function Lines({ edges: all, names }: { edges: LineageEdge[]; names: Names }) {
+  const writers = all.filter((edge) => edge.kind === "input").map((edge) => edge.name);
+  const edges = all.filter((edge) => edge.kind !== "input");
+  if (all.length === 0) return <Typography variant="body2">—</Typography>;
   return (
     <>
+      {writers.length > 0 && <Typography variant="body2">{t("Người nhập: {roles}", { roles: writers.join(", ") })}</Typography>}
       {edges.map((edge, index) => (
         <Typography variant="body2" key={`${edge.kind}-${edge.name}-${index}`}>
-          {edgeText(edge)}
+          {edgeText(edge, names)}
         </Typography>
       ))}
     </>
   );
 }
 
-// Where the value of each field of one entity comes from, what reads it and where it goes.
-export default function FieldLineagePanel({ fields }: { fields: FieldLineage[] }) {
+// The fields of one entity: what each holds, where its value comes from and what depends on it.
+export default function FieldLineagePanel({ fields, lineage, names }: { fields: Entity["fields"]; lineage: FieldLineage[]; names: Names }) {
   return (
     <Box sx={{ overflowX: "auto" }}>
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
-        {t("Đọc từ mô hình: lõi giữ nguyên giá trị người dùng nhập, không biến đổi qua bước nào.")}
-      </Typography>
       <Table size="small">
         <TableHead>
           <TableRow>
             <TableCell>{t("Trường")}</TableCell>
-            <TableCell>{t("Đi vào từ")}</TableCell>
-            <TableCell>{t("Được dùng bởi")}</TableCell>
-            <TableCell>{t("Đi ra tới")}</TableCell>
+            <TableCell>{t("Kiểu")}</TableCell>
+            <TableCell>{t("Ràng buộc")}</TableCell>
+            <TableCell>{t("Giá trị đến từ")}</TableCell>
+            <TableCell>{t("Dùng vào việc gì")}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
-          {fields.map((field) => (
-            <TableRow key={field.field} sx={{ verticalAlign: "top" }}>
-              <TableCell>{field.label || field.field}</TableCell>
-              <TableCell>
-                <Lines edges={field.origins} />
-              </TableCell>
-              <TableCell>
-                <Lines edges={field.uses} />
-              </TableCell>
-              <TableCell>
-                <Lines edges={field.destinations} />
-              </TableCell>
-            </TableRow>
-          ))}
+          {fields.map((field) => {
+            const found = lineage.find((item) => item.field === field.name);
+            const type = FIELD_TYPE_LABEL[field.type] ?? field.type;
+            return (
+              <TableRow key={field.name} sx={{ verticalAlign: "top" }}>
+                <TableCell>
+                  {field.label || field.name}
+                  <Typography variant="caption" color="text.secondary" display="block">
+                    {field.name}
+                  </Typography>
+                </TableCell>
+                <TableCell>
+                  {field.reference ? `${type} → ${names.entity(field.reference)}` : type}
+                  {field.multiple ? ` (${t("nhiều giá trị")})` : ""}
+                </TableCell>
+                <TableCell>{[field.required ? t("bắt buộc") : "", field.unique ? t("không trùng") : ""].filter(Boolean).join(", ")}</TableCell>
+                <TableCell>{found ? <Lines edges={found.origins} names={names} /> : "…"}</TableCell>
+                <TableCell>{found ? <Lines edges={found.uses} names={names} /> : "…"}</TableCell>
+              </TableRow>
+            );
+          })}
         </TableBody>
       </Table>
     </Box>

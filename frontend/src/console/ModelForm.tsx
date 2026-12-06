@@ -152,7 +152,7 @@ export default function ModelForm({ schema, value, onChange, nav, onNav, diagram
     if (place.kind === "general") return t("Thông tin chung");
     if (place.kind === "roles") return t("Vai trò");
     if (place.kind === "units") return t("Đơn vị");
-    if (place.kind === "entities") return t("Thực thể");
+    if (place.kind === "entities") return t("Loại hồ sơ");
     const name = text(rec(entities[place.entity]).label) || place.entity;
     return place.part === "process" ? `${name} › ${ENTITY_PART_LABEL.process} › ${PROCESS_PART_LABEL[place.step ?? "overview"]}` : `${name} › ${ENTITY_PART_LABEL[place.part]}`;
   };
@@ -213,7 +213,7 @@ export default function ModelForm({ schema, value, onChange, nav, onNav, diagram
           </Box>
         ))}
       </Group>
-      <Group title={t("Quyền truy cập theo vai trò")} hint={t("Mỗi ô là quyền của một vai trò trên một thực thể. Ô báo đỏ là vai trò xử lý quy trình nhưng không xem được hồ sơ.")}>
+      <Group title={t("Quyền truy cập theo vai trò")} hint={t("Mỗi ô là quyền của một vai trò trên một loại hồ sơ. Ô báo đỏ là vai trò xử lý quy trình nhưng không xem được hồ sơ.")}>
         <AccessMatrix roleNames={roleNames} entities={entities} scopes={scopes} onChange={setAccess} />
       </Group>
     </>
@@ -296,7 +296,7 @@ export default function ModelForm({ schema, value, onChange, nav, onNav, diagram
   };
 
   const removeEntity = (key: string) =>
-    ask(t("thực thể {name}", { name: text(rec(entities[key]).label) || key }), entityUses(entities, key), () => {
+    ask(t("loại hồ sơ {name}", { name: text(rec(entities[key]).label) || key }), entityUses(entities, key), () => {
       const rest = { ...entities };
       delete rest[key];
       set({ entities: rest });
@@ -307,15 +307,15 @@ export default function ModelForm({ schema, value, onChange, nav, onNav, diagram
     <>
       <GuideBox section="entities" />
       <Group
-        title={t("Danh sách thực thể")}
+        title={t("Danh sách loại hồ sơ")}
         action={
           <Button size="small" startIcon={<AddIcon />} onClick={addEntity}>
-            {t("Thêm thực thể")}
+            {t("Thêm loại hồ sơ")}
           </Button>
         }
       >
         {entityKeys.length === 0 ? (
-          <Empty>{t("Chưa có thực thể. Thêm một thực thể để bắt đầu.")}</Empty>
+          <Empty>{t("Chưa có loại hồ sơ. Thêm một loại hồ sơ để bắt đầu.")}</Empty>
         ) : (
           <Box sx={{ overflowX: "auto" }}>
             <Table size="small">
@@ -341,10 +341,10 @@ export default function ModelForm({ schema, value, onChange, nav, onNav, diagram
                         {item.process === undefined ? t("Không có") : process.family ? (FAMILY_LABEL[text(process.family)] ?? text(process.family)) : t("Tự khai báo")}
                       </TableCell>
                       <TableCell padding="checkbox">
-                        <Tooltip title={t("Xóa thực thể")}>
+                        <Tooltip title={t("Xóa loại hồ sơ")}>
                           <IconButton
                             size="small"
-                            aria-label={t("Xóa thực thể")}
+                            aria-label={t("Xóa loại hồ sơ")}
                             onClick={(event) => {
                               event.stopPropagation();
                               removeEntity(key);
@@ -375,13 +375,13 @@ export default function ModelForm({ schema, value, onChange, nav, onNav, diagram
           title={t("Thông tin chung")}
           action={
             <Button size="small" color="error" startIcon={<DeleteOutlineIcon />} onClick={() => removeEntity(entityKey)}>
-              {t("Xóa thực thể này")}
+              {t("Xóa loại hồ sơ này")}
             </Button>
           }
         >
           <FormGrid>
             <TextField variant="outlined" size="small" fullWidth label={t("Tên hiển thị")} value={text(entity.label)} sx={DENSE} onChange={(event) => setEntity(entityKey, { label: event.target.value })} />
-            <NameInput label={t("Định danh")} value={entityKey} pattern={NAME} taken={entityKeys} onCommit={renameEntity} help={t("Dùng trong API và tên bảng")} />
+            <NameInput label={t("Định danh")} value={entityKey} pattern={NAME} taken={entityKeys} onCommit={renameEntity} help={t("Mã lâu dài: chữ thường, số, gạch dưới. Đổi mã khi đã có hồ sơ thì hồ sơ cũ bị xóa")} />
             <TextField
               variant="outlined"
               select
@@ -390,7 +390,7 @@ export default function ModelForm({ schema, value, onChange, nav, onNav, diagram
               label={t("Kế thừa quyền từ hồ sơ liên quan")}
               value={text(entity.owner_via)}
               sx={DENSE}
-              helperText={t("Dành cho thực thể con: chọn trường tham chiếu tới hồ sơ cha, người có quyền trên hồ sơ cha có quyền trên hồ sơ này")}
+              helperText={t("Dành cho loại hồ sơ con: chọn trường tham chiếu tới hồ sơ cha, người có quyền trên hồ sơ cha có quyền trên hồ sơ này")}
               slotProps={{ select: { displayEmpty: true }, inputLabel: { shrink: true } }}
               onChange={(event) => setEntity(entityKey, { owner_via: event.target.value })}
             >
@@ -413,7 +413,7 @@ export default function ModelForm({ schema, value, onChange, nav, onNav, diagram
     return (
       <>
         <GuideBox section="access" />
-        <Group title={t("Quyền truy cập theo vai trò")} hint={t("Quyền của mọi vai trò trên mọi thực thể xem cùng lúc ở mục Vai trò.")}>
+        <Group title={t("Quyền truy cập theo vai trò")} hint={t("Quyền của mọi vai trò trên mọi loại hồ sơ xem cùng lúc ở mục Vai trò.")}>
           {roleNames.length === 0 && <Empty>{t("Khai báo vai trò ở mục Vai trò trước, rồi quay lại đây để cấp quyền.")}</Empty>}
           {[...roleNames, ...unknown].map((name) => (
             <Box key={name} sx={{ ...ITEM_ROW, gridTemplateColumns: { xs: "1fr", sm: "minmax(180px, 240px) minmax(220px, 320px)" } }}>
@@ -458,7 +458,7 @@ export default function ModelForm({ schema, value, onChange, nav, onNav, diagram
       <GuideBox section="general" />
       <Group title={t("Thông tin chung")}>
         <FormGrid>
-          <NameInput label={t("Tên mô hình")} value={text(value.name)} pattern={NAME} onCommit={(name) => set({ name })} help={t("Đặt tên bảng dữ liệu và API")} />
+          <NameInput label={t("Tên mô hình")} value={text(value.name)} pattern={NAME} onCommit={(name) => set({ name })} help={t("Chữ thường, số, gạch dưới. Tên mới là một mô hình mới, không mang theo dữ liệu cũ")} />
           <Box sx={{ gridColumn: { sm: "span 2" } }}>
             <TextField
               variant="outlined"
@@ -530,12 +530,12 @@ export default function ModelForm({ schema, value, onChange, nav, onNav, diagram
   const trail = () => {
     const root = <Link key="root" component="button" type="button" underline="hover" color="inherit" onClick={() => go({ kind: "general" })}>{t("Mô hình nghiệp vụ")}</Link>;
     if (target.kind !== "entity") {
-      const title = { general: t("Thông tin chung"), roles: t("Vai trò"), units: t("Đơn vị"), entities: t("Thực thể") }[target.kind];
+      const title = { general: t("Thông tin chung"), roles: t("Vai trò"), units: t("Đơn vị"), entities: t("Loại hồ sơ") }[target.kind];
       return [root, <Typography key="here" variant="body2" color="text.primary">{title}</Typography>];
     }
     const steps = [
       root,
-      <Link key="entities" component="button" type="button" underline="hover" color="inherit" onClick={() => go({ kind: "entities" })}>{t("Thực thể")}</Link>,
+      <Link key="entities" component="button" type="button" underline="hover" color="inherit" onClick={() => go({ kind: "entities" })}>{t("Loại hồ sơ")}</Link>,
       <Link key="entity" component="button" type="button" underline="hover" color="inherit" onClick={() => open(entityKey)}>{text(entity.label) || entityKey}</Link>,
     ];
     if (target.part === "process" && entity.process !== undefined) {

@@ -21,7 +21,7 @@ export default function AccessMatrix({
 }) {
   const keys = Object.keys(entities);
   if (roleNames.length === 0 || keys.length === 0) {
-    return <Empty>{t("Ma trận hiện khi mô hình có ít nhất một vai trò và một thực thể.")}</Empty>;
+    return <Empty>{t("Ma trận hiện khi mô hình có ít nhất một vai trò và một loại hồ sơ.")}</Empty>;
   }
   return (
     <>
@@ -46,7 +46,7 @@ export default function AccessMatrix({
                   const blind = handles && !VIEWING.includes(scope);
                   return (
                     <TableCell key={key} sx={{ minWidth: 150 }}>
-                      <Tooltip title={blind ? t("Vai trò này xử lý quy trình của thực thể nhưng không xem được hồ sơ") : handles ? t("Vai trò xử lý quy trình") : ""}>
+                      <Tooltip title={blind ? t("Vai trò này xử lý quy trình của loại hồ sơ nhưng không xem được hồ sơ") : handles ? t("Vai trò xử lý quy trình") : ""}>
                         <TextField
                           select
                           size="small"

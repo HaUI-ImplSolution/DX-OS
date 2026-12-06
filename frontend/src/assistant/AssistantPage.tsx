@@ -54,7 +54,7 @@ export default function AssistantPage() {
         void assistantRequest<{ revoked: boolean }>("/me/core/link", "DELETE").then(result => {
           setMe(current => current && { ...current, linked: false }); setItems([]); setPage(0);
           setNotice(result.revoked ? t("Đã hủy liên kết và thu hồi quyền của trợ lý.")
-            : t("Đã hủy liên kết ở trợ lý; dịch vụ đăng nhập chưa xác nhận thu hồi nên hãy kiểm tra phiên của bạn ở Keycloak."));
+            : t("Đã hủy liên kết ở trợ lý, nhưng hệ thống đăng nhập chưa xác nhận đã thu hồi quyền; hãy báo quản trị viên để thu hồi."));
         }).catch(e => setError(e instanceof Error ? e.message : t("Không thể hủy liên kết."))).finally(() => setBusy(false));
       }}>{t("Hủy liên kết")}</Button>}
     </Stack></Card>

@@ -36,6 +36,9 @@ Nâng cấp từ `2.1.2` giữ nguyên dữ liệu; một migration mới thêm 
 - Trang đăng nhập có tiếng Việt và tiếng Anh.
 - `/portal/` báo "ngừng" khi dịch vụ trả lỗi hoặc không trả lời.
 - Ô nhập và ô chọn dùng chung một kiểu viền.
+- Trang **Bản nháp** mặc định hiện mọi trạng thái.
+- Trang **Danh mục dữ liệu** đưa cảnh báo chất lượng lên đầu, giải thích từng đích dữ liệu, và bảng trường cho biết mỗi trường được dùng vào việc gì.
+- Giao diện gọi thực thể là "loại hồ sơ", nói bằng lời thường thay cho tên công cụ bên trong, và bước xóa trong lần áp dụng nêu rõ dữ liệu bị mất.
 
 ### Phụ thuộc
 

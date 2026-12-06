@@ -47,11 +47,11 @@ const ALL = "all";
 export default function DraftsTab({ refresh, onReview }: { refresh: number; onReview: (id: number) => void }) {
   const [params, change] = useAddress();
   const asked = params.get("status");
-  const status: DraftStatus | typeof ALL = asked === ALL || (asked !== null && asked in DRAFT_STATUS) ? (asked as DraftStatus | typeof ALL) : "open";
+  const status: DraftStatus | typeof ALL = asked !== null && asked in DRAFT_STATUS ? (asked as DraftStatus) : ALL;
   const page = Math.max(0, Math.trunc(Number(params.get("page"))) || 0);
   const size = [10, 50].find((value) => value === Number(params.get("size"))) ?? 20;
   const [typed, setTyped, search] = useAddressSearch("q", "page");
-  const setStatus = (next: DraftStatus | typeof ALL) => change({ status: next === "open" ? null : next, page: null });
+  const setStatus = (next: DraftStatus | typeof ALL) => change({ status: next === ALL ? null : next, page: null });
   const setPage = (next: number) => change({ page: next > 0 ? String(next) : null });
   const [loaded, setLoaded] = useState<DraftPage | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -96,12 +96,12 @@ export default function DraftsTab({ refresh, onReview }: { refresh: number; onRe
             setStatus(event.target.value as DraftStatus | typeof ALL);
           }}
         >
+          <MenuItem value={ALL}>{t("Tất cả")}</MenuItem>
           {(Object.keys(DRAFT_STATUS) as DraftStatus[]).map((key) => (
             <MenuItem key={key} value={key}>
               {DRAFT_STATUS[key].label}
             </MenuItem>
           ))}
-          <MenuItem value={ALL}>{t("Tất cả")}</MenuItem>
         </TextField>
       </Box>
       {error && <Alert severity="error">{error}</Alert>}
@@ -109,7 +109,7 @@ export default function DraftsTab({ refresh, onReview }: { refresh: number; onRe
       {!error && loaded && loaded.items.length === 0 && (
         <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
           <Typography variant="body2" color="text.secondary">
-            {search ? t("Không có bản nháp nào khớp “{search}”.", { search }) : t("Chưa có bản nháp nào ở trạng thái này.")}
+            {search ? t("Không có bản nháp nào khớp “{search}”.", { search }) : status === ALL ? t("Chưa có bản nháp nào.") : t("Chưa có bản nháp nào ở trạng thái này.")}
           </Typography>
           {search && status !== ALL && (
             <Button size="small" onClick={() => setStatus(ALL)}>

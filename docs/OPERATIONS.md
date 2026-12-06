@@ -84,7 +84,7 @@ Gateway ở cổng `APISIX_HOST_PORT` (mặc định 9080); từ trình duyệt 
 
 | Lệnh | Việc |
 |---|---|
-| `dxos import <mô hình> <thực thể> <tệp.csv> --client TÊN [--dry-run] [--secret-file TỆP] [--offset +HH:MM]` | Tạo mỗi dòng của tệp CSV thành một hồ sơ qua API dữ liệu, bằng ứng dụng ngoài đã đăng ký ([Nhập hồ sơ từ tệp CSV](#nhập-hồ-sơ-từ-tệp-csv)) |
+| `dxos import <mô hình> <loại hồ sơ> <tệp.csv> --client TÊN [--dry-run] [--secret-file TỆP] [--offset +HH:MM]` | Tạo mỗi dòng của tệp CSV thành một hồ sơ qua API dữ liệu, bằng ứng dụng ngoài đã đăng ký ([Nhập hồ sơ từ tệp CSV](#nhập-hồ-sơ-từ-tệp-csv)) |
 | `dxos archive <mô hình> [--before YYYY-MM-DD] [--out THƯ_MỤC \| --store]`, `dxos archive query <mô hình>/<lần chạy> ...`, `dxos archive check <thư mục> \| --store <mô hình>/<lần chạy>`, `dxos archive list` | Xuất hồ sơ đã xong ra Parquet, truy vấn chỉ đọc một lần chạy bằng DuckDB, kiểm một bản xuất, liệt kê các lần chạy trong kho (xem [`INTEGRATIONS.md`](./INTEGRATIONS.md#hồ-dữ-liệu)) |
 | `dxos archive auto`, `dxos archive schedule [install\|uninstall]` | Ghi vào kho hồ sơ đã đóng quá `ARCHIVE_AFTER_DAYS` ngày; `schedule install` chạy mỗi ngày bằng systemd user timer ([Lưu trữ hồ sơ đã đóng](#lưu-trữ-hồ-sơ-đã-đóng)) |
 | `dxos history verify`, `dxos history anchor` | Kiểm lịch sử hồ sơ chưa bị sửa, hoặc ghi điểm neo ngay (xem [`INTEGRATIONS.md`](./INTEGRATIONS.md#lịch-sử-chống-sửa)) |
@@ -635,7 +635,7 @@ Tách bản cài, hoặc ít nhất tách realm Keycloak, khi các dự án thu�
 
 ### Nhập hồ sơ từ tệp CSV
 
-`dxos import <mô hình> <thực thể> <tệp.csv> --client TÊN` tạo mỗi dòng của tệp thành một hồ sơ qua API dữ liệu chung, bằng một ứng dụng ngoài đã đăng ký (`dxos client add`).
+`dxos import <mô hình> <loại hồ sơ> <tệp.csv> --client TÊN` tạo mỗi dòng của tệp thành một hồ sơ qua API dữ liệu chung, bằng một ứng dụng ngoài đã đăng ký (`dxos client add`).
 Quyền là quyền của vai gắn với ứng dụng đó, nên mỗi dòng đi qua đúng quyền, ràng buộc, quy tắc và quy trình như hồ sơ tạo tay; lõi không có đường ghi riêng cho việc nhập.
 Bí mật của ứng dụng lấy từ `--secret-file`, biến `DXOS_CLIENT_SECRET` hoặc hỏi nhập, giống `dxos client test`.
 Lệnh cần Python 3.9 trở lên và dừng trước khi tạo gì nếu vai của ứng dụng không có quyền ghi.
@@ -661,7 +661,7 @@ Kết quả:
 
 ### Tệp bị gỡ khỏi hồ sơ
 
-Gỡ hoặc thay một tệp, xóa hồ sơ hay xóa thực thể thì đối tượng rời kho sau `DXOS_FILE_DELETE_DELAY` (mặc định 24 giờ).
+Gỡ hoặc thay một tệp, xóa hồ sơ hay xóa loại hồ sơ thì đối tượng rời kho sau `DXOS_FILE_DELETE_DELAY` (mặc định 24 giờ).
 Backend ghi một thông điệp `file.delete` vào outbox trong cùng giao dịch, đến hạn thì xóa đối tượng.
 Đối tượng đã mất thì thông điệp coi như xong; kho đang ngừng thì thông điệp được thử lại.
 Một lượt sao lưu ngắn hơn khoảng trễ này luôn có đủ tệp cho mọi dòng tệp đính kèm trong bản dump.

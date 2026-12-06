@@ -105,7 +105,7 @@ describe("the summary of a draft", () => {
 
   it("names what is dropped and where", () => {
     expect(removalText({ kind: "FIELD", entity: "item", name: "note", label: "Ghi chú", losesData: true })).toBe("Trường Ghi chú (note) trên item");
-    expect(removalText({ kind: "ENTITY", entity: "shelf", name: "shelf", label: "Kệ", losesData: true })).toBe("Thực thể Kệ (shelf)");
+    expect(removalText({ kind: "ENTITY", entity: "shelf", name: "shelf", label: "Kệ", losesData: true })).toBe("Loại hồ sơ Kệ (shelf)");
     expect(removalText({ kind: "ROLE", entity: null, name: "AUDITOR", label: "", losesData: false })).toBe("Vai AUDITOR");
   });
 });

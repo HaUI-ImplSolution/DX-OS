@@ -32,8 +32,9 @@ const STATUSES: OutboxStatus[] = ["failed", "stopped", "pending", "delivered"];
 
 const TOPIC_LABEL: Record<string, string> = {
   completion: t("Hành động hoàn tất"),
-  "record.event": t("Sự kiện hồ sơ gửi webhook"),
+  "record.event": t("Thay đổi hồ sơ gửi sang hệ thống khác"),
   "file.delete": t("Xóa tệp trong kho"),
+  "admin.event": t("Thay đổi quản trị gửi sang hệ thống khác"),
 };
 
 const message = (error: unknown) => (error instanceof Error ? error.message : t("Không xử lý được"));

@@ -1,6 +1,7 @@
 # The model file
 
 A YAML file that declares the entities, fields, roles, permissions and workflow of a business.
+The interface calls an entity a record type; it sits under the key `entities`.
 The core builds the data tables, the Keycloak roles, the API and the interface from this file, so changing the business means changing the file, not the code.
 An administrator can also let an AI write the file as a draft, then review and apply it, see [`authoring/README.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/authoring/README.md) (Vietnamese).
 The current specification for editors is [`model-v1.schema.json`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/backend/dx-model/src/main/resources/schema/model-v1.schema.json), and the wrongly formed files used by the automatic checks are in [`e2e/fixtures/invalid-models/`](https://github.com/HaUI-ImplSolution/DX-OS/tree/main/e2e/fixtures/invalid-models).

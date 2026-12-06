@@ -122,7 +122,7 @@ export function localIssues(value: Rec): Issue[] {
         issues.push({ key: `entity:${entity}:fields`, field, message: t("Trường {field} chưa có lựa chọn nào.", { field }) });
       }
       if (type === "reference" && !rec(spec).to) {
-        issues.push({ key: `entity:${entity}:fields`, field, message: t("Trường {field} chưa chọn thực thể tham chiếu tới.", { field }) });
+        issues.push({ key: `entity:${entity}:fields`, field, message: t("Trường {field} chưa chọn loại hồ sơ tham chiếu tới.", { field }) });
       }
     });
     if (item.process === undefined) return;

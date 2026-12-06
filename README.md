@@ -79,7 +79,7 @@ Hệ thống có ba tầng:
 
 Cách một nghiệp vụ đi vào hệ thống:
 
-1. **Khai báo.** Viết hoặc chọn một tệp mô hình: thực thể, trường, vai, quyền và quy trình.
+1. **Khai báo.** Viết hoặc chọn một tệp mô hình: loại hồ sơ, trường, vai, quyền và quy trình.
 2. **Áp dụng.** Xem kế hoạch rồi áp dụng; lõi dựng cơ sở dữ liệu, vai trong Keycloak, API và quy trình, và ghi lại từng bước.
 3. **Dùng.** Người dùng đăng nhập và làm việc trên giao diện web dựng từ chính tệp đó; mọi thay đổi để lại lịch sử và được báo ra ngoài.
 
@@ -155,7 +155,7 @@ Bốn nguyên lý kỹ thuật của đề (tách theo vòng đời dữ liệu,
 - Độ chính xác của trợ lý được đo trên câu do đội viết, chưa đo trên hồ sơ thật; trợ lý có thể từ chối câu hợp lệ hoặc gợi ý sai với cách nói chưa gặp.
 - Một bản cài chạy trên một máy bằng Docker Compose; chưa chạy nhiều bản sao của lõi.
 - Số đo của thiết bị vào lõi qua API chung; lõi không giữ trạng thái thiết bị.
-- Một số thay đổi mô hình, như hạn xử lý, trạng thái và hành động, chỉ làm được khi thực thể không còn hồ sơ đang xử lý; kế hoạch báo trước và từ chối nếu chưa đủ điều kiện.
+- Một số thay đổi mô hình, như hạn xử lý, trạng thái và hành động, chỉ làm được khi loại hồ sơ không còn hồ sơ đang xử lý; kế hoạch báo trước và từ chối nếu chưa đủ điều kiện.
 - Lịch sử chống sửa là cơ chế phát hiện, không ngăn việc sửa; người sửa được cả cơ sở dữ liệu lẫn kho tệp chỉ bị lộ khi đối chiếu với giá trị mà bên nhận webhook đã giữ.
 - Tìm kiếm chỉ trong các trường chữ của hồ sơ, không tìm trong nội dung tệp đính kèm.
 - Đổi vai của người đang đăng nhập có hiệu lực sau tối đa khoảng 5 phút.

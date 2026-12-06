@@ -152,7 +152,7 @@ export default function PlanPanel({ plan, busy, applyLabel = t("Áp dụng"), on
       {unchanged && <Alert severity="info">{t("Mô hình đang chạy đã giống tệp này, không có gì để áp dụng.")}</Alert>}
       {plan.action === "repair" && (
         <Alert severity="info" sx={{ mb: 1 }}>
-          {t("Tệp không đổi nhưng bảng hoặc tài khoản Keycloak của mô hình đã lệch khỏi tệp; áp dụng sẽ sửa phần lệch và giữ nguyên phiên bản.")}
+          {t("Tệp không đổi nhưng nơi lưu dữ liệu hoặc phần vai, đăng nhập của mô hình đã lệch khỏi tệp; áp dụng sẽ sửa phần lệch và giữ nguyên phiên bản.")}
         </Alert>
       )}
       {plan.rejections.map((text) => (
@@ -203,7 +203,7 @@ export default function PlanPanel({ plan, busy, applyLabel = t("Áp dụng"), on
           <TableHead>
             <TableRow>
               <TableCell>{t("Thay đổi")}</TableCell>
-              <TableCell>{t("Thực thể")}</TableCell>
+              <TableCell>{t("Loại hồ sơ")}</TableCell>
               <TableCell>{t("Trường")}</TableCell>
               <TableCell>{t("Mức")}</TableCell>
             </TableRow>

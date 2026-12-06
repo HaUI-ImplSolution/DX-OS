@@ -1,6 +1,7 @@
 # Tệp mô hình
 
-Một tệp YAML khai báo thực thể, trường, vai, quyền và quy trình của một nghiệp vụ.
+Một tệp YAML khai báo loại hồ sơ, trường, vai, quyền và quy trình của một nghiệp vụ.
+Mỗi loại hồ sơ, còn gọi là thực thể, nằm dưới khóa `entities`.
 Lõi dựng bảng dữ liệu, vai Keycloak, API và giao diện từ tệp này, nên đổi nghiệp vụ là đổi tệp, không đổi mã.
 Quản trị viên cũng có thể để AI soạn tệp thành bản nháp rồi xem lại và áp dụng, xem [`authoring/README.md`](../authoring/README.md) và mục "Kết nối Agent soạn mô hình" của [`OPERATIONS.md`](./OPERATIONS.md#kết-nối-agent-soạn-mô-hình).
 Đặc tả hiện hành cho trình soạn thảo ở [`model-v1.schema.json`](../backend/dx-model/src/main/resources/schema/model-v1.schema.json), và tệp sai mẫu dùng cho kiểm tự động ở [`e2e/fixtures/invalid-models/`](../e2e/fixtures/invalid-models).
@@ -102,9 +103,9 @@ Kết quả lint hợp lệ không có nghĩa là `apply` thành công; kết qu
   API nhận và trả một mảng, mỗi lựa chọn một lần và theo thứ tự của `options`, và lọc bằng `filter.<tên>.contains=<lựa chọn>`.
   `default` là một danh sách các lựa chọn của `options`, không trùng nhau và không rỗng, ví dụ `default: [Mới, Đã sửa]`; bản ghi tạo mà không gửi trường này nhận danh sách đó.
   Trường này không đi cùng `unique`.
-- Trường `reference` trỏ tới một thực thể cùng mô hình.
+- Trường `reference` trỏ tới một loại hồ sơ cùng mô hình.
   Ô chọn bản ghi ở giao diện tìm theo một phần của trường `text` đặt tên cho bản ghi đích (`name`, `title` hoặc `code`, nếu không có thì trường `text` đầu tiên) bằng `filter.<trường>.like`, không phân biệt hoa thường nhưng phải đúng dấu.
-  Thực thể đích không có trường `text` thì ô tìm theo số `id`.
+  Loại hồ sơ đích không có trường `text` thì ô tìm theo số `id`.
 - Trường `user` giữ id của một tài khoản; giao diện cho chọn theo tên, và API từ chối id không có thật.
 - Đơn vị khai báo ở `units`, mỗi đơn vị là một nhóm Keycloak; trường kiểu `unit` cho biết hồ sơ thuộc đơn vị nào.
   Đơn vị dùng chung cho cả hệ thống: hai mô hình khai cùng tên đơn vị thì dùng chung một nhóm và giữ nhãn của mô hình khai trước; kế hoạch ghi "Dùng chung đơn vị" và "Giữ nhãn đơn vị đã có" thay cho "Thêm đơn vị".
@@ -121,15 +122,15 @@ fields:
 ```
 
 - `format` gồm chữ cố định (chữ, số và `.` `_` `/` `-`), `{year}` là năm hồ sơ được tạo (4 chữ số, giờ Việt Nam) và đúng một `{seq:N}` là số thứ tự viết đủ `N` chữ số, từ 1 đến 9, thêm số 0 ở đầu.
-- Mỗi thực thể có tối đa một trường `code`; trường này luôn duy nhất và không đi cùng `required`, `unique`, `default`, `renamed_from` hay các ràng buộc giá trị.
+- Mỗi loại hồ sơ có tối đa một trường `code`; trường này luôn duy nhất và không đi cùng `required`, `unique`, `default`, `renamed_from` hay các ràng buộc giá trị.
 - Hệ thống gán mã một lần khi tạo hồ sơ; ghi hay sửa mã qua API bị từ chối (400), và sửa hồ sơ không đổi mã.
-- Số thứ tự đếm riêng cho từng mô hình, thực thể và trường; khuôn có `{year}` thì mỗi năm đếm lại từ 1, khuôn không có thì đếm tiếp mãi.
+- Số thứ tự đếm riêng cho từng mô hình, loại hồ sơ và trường; khuôn có `{year}` thì mỗi năm đếm lại từ 1, khuôn không có thì đếm tiếp mãi.
   Hai hồ sơ tạo cùng lúc không bao giờ trùng mã, và hồ sơ tạo không thành không làm mất số.
 - Hết số (ví dụ `{seq:3}` đã đến 999) thì hồ sơ mới bị từ chối với 422 `ERR_CODE_EXHAUSTED`; tăng `N` trong khuôn.
 - Tra theo mã bằng `filter.<trường>=<mã>` hoặc `filter.<trường>.like=<một phần của mã>`; metadata ghi `type: code` kèm `format`, và OpenAPI của mô hình đánh dấu trường chỉ đọc.
-- Thêm trường `code` vào thực thể đã có hồ sơ là thay đổi `MIGRATION`: khi áp dụng, hồ sơ cũ nhận mã theo thứ tự `id`, đếm theo năm hồ sơ được tạo, và hồ sơ mới nối tiếp.
+- Thêm trường `code` vào loại hồ sơ đã có hồ sơ là thay đổi `MIGRATION`: khi áp dụng, hồ sơ cũ nhận mã theo thứ tự `id`, đếm theo năm hồ sơ được tạo, và hồ sơ mới nối tiếp.
 - Đổi `format` là thay đổi `SAFE`: chỉ hồ sơ mới theo khuôn mới, số vẫn nối tiếp và mã cũ giữ nguyên.
-- Bỏ trường `code` rồi thêm lại (hoặc thêm trường khác cùng tên) thì số vẫn nối tiếp từ số cuối đã dùng, vì bộ đếm gắn với mô hình, thực thể và tên trường.
+- Bỏ trường `code` rồi thêm lại (hoặc thêm trường khác cùng tên) thì số vẫn nối tiếp từ số cuối đã dùng, vì bộ đếm gắn với mô hình, loại hồ sơ và tên trường.
 
 ## Ràng buộc giá trị
 
@@ -145,14 +146,14 @@ fields:
 
 ## Bắt buộc có điều kiện
 
-`required_when` làm một trường chỉ bắt buộc khi một trường khác của thực thể có giá trị nhất định:
+`required_when` làm một trường chỉ bắt buộc khi một trường khác của loại hồ sơ có giá trị nhất định:
 
 ```yaml
 note: {type: text, required_when: "kind == Phần mềm"}
 ```
 
 - Điều kiện viết như `when` của hành động: một phép so sánh, hoặc nhiều phép nối bằng `and`, `or`, `not` và ngoặc; `==` và `!=` cho mọi kiểu, `<`, `<=`, `>`, `>=` chỉ cho số và ngày.
-- Trường được so sánh là `number`, `date`, `text`, `choice` một lựa chọn hoặc `boolean` (`foreign == true`) của cùng thực thể.
+- Trường được so sánh là `number`, `date`, `text`, `choice` một lựa chọn hoặc `boolean` (`foreign == true`) của cùng loại hồ sơ.
 - Giá trị của trường `date` viết như `YYYY-MM-DD`, ví dụ `due >= 2026-01-31`; ngày không có thật bị từ chối khi đọc mô hình.
 - API kiểm khi tạo và khi sửa, trên hồ sơ sau khi gộp giá trị mới; trường còn trống thì báo `is required when kind == Phần mềm`.
 - Không đi cùng `required`, không đặt trên trường `boolean` hay `file`, và không so sánh trường với chính nó, kể cả trong một điều kiện nối nhiều phép.
@@ -160,7 +161,7 @@ note: {type: text, required_when: "kind == Phần mềm"}
 
 ## Giao diện `ui`
 
-Khối `ui` của một thực thể chọn cách nó hiện trên màn hình; không có thì giao diện dựng theo thứ tự các trường:
+Khối `ui` của một loại hồ sơ chọn cách nó hiện trên màn hình; không có thì giao diện dựng theo thứ tự các trường:
 
 ```yaml
 ui:
@@ -175,15 +176,15 @@ ui:
 ```
 
 - `icon` là một trong `description`, `folder`, `inbox`, `person`, `group`, `school`, `assignment`, `event`, `room`, `computer`, `build`, `inventory`, `payments`, `support`, `shield`, `settings`, `list`, `calendar`, `chat`, `local_shipping`.
-- `menu.group` gom các thực thể thành một nhóm trong menu và `menu.order` là thứ tự.
-- `list.columns` là các cột của danh sách: trường của thực thể, hoặc `created_at`, `updated_at`, và `status`, `assignee` khi thực thể có quy trình.
+- `menu.group` gom các loại hồ sơ thành một nhóm trong menu và `menu.order` là thứ tự.
+- `list.columns` là các cột của danh sách: trường của loại hồ sơ, hoặc `created_at`, `updated_at`, và `status`, `assignee` khi loại hồ sơ có quy trình.
   `list.sort` là tên cột, thêm dấu `-` ở đầu để sắp giảm dần.
-  Không khai thì danh sách mở theo `-id`; thực thể có quy trình mở theo `-updated_at` và hiện cột `updated_at`.
+  Không khai thì danh sách mở theo `-id`; loại hồ sơ có quy trình mở theo `-updated_at` và hiện cột `updated_at`.
 - `form.groups` chia form thành nhóm có nhãn; trường không nằm trong nhóm nào xếp vào nhóm cuối.
 - `hints` đặt dòng gợi ý dưới ô nhập của một trường.
 - `ui` chỉ chọn trong những gì giao diện đã có và không đổi quyền; sai tên trường, cột hay biểu tượng thì tệp bị từ chối kèm dòng và cột.
 - Cột mà người dùng chọn bằng nút Cột được giữ trong trình duyệt và đè lên cột mặc định của `ui`.
-- Đổi `ui` là thay đổi `SAFE`, không đụng dữ liệu, và áp dụng được cả khi thực thể còn hồ sơ đang xử lý.
+- Đổi `ui` là thay đổi `SAFE`, không đụng dữ liệu, và áp dụng được cả khi loại hồ sơ còn hồ sơ đang xử lý.
 
 Ví dụ đầy đủ ở [`asset_register.yaml`](../backend/dx-engine/src/main/resources/templates/asset_register.yaml).
 
@@ -200,13 +201,13 @@ Ví dụ đầy đủ ở [`asset_register.yaml`](../backend/dx-engine/src/main/
 | `assigned` | Dòng được giao cho mình |
 
 Đổi `access` không chạm dữ liệu, và kế hoạch ghi mỗi vai có mức đổi thành một dòng `vai: cũ → mới`.
-Cấp thêm (`GRANT_ACCESS`) và mở rộng (`WIDEN_ACCESS`) ở mức `MIGRATION`, kèm một câu hỏi nêu vai và thực thể, vì người đang giữ vai có quyền mới ngay khi áp dụng; cần `--accept MIGRATION` hoặc xác nhận ở khung Kế hoạch.
+Cấp thêm (`GRANT_ACCESS`) và mở rộng (`WIDEN_ACCESS`) ở mức `MIGRATION`, kèm một câu hỏi nêu vai và loại hồ sơ, vì người đang giữ vai có quyền mới ngay khi áp dụng; cần `--accept MIGRATION` hoặc xác nhận ở khung Kế hoạch.
 Ba loại còn lại ở mức `SAFE`.
 Dòng đó thuộc một trong năm loại: cấp thêm cho một vai chưa có (`GRANT_ACCESS`), thu hồi (`REVOKE_ACCESS`), mở rộng (`WIDEN_ACCESS`), thu hẹp (`NARROW_ACCESS`) và đổi (`CHANGE_ACCESS`).
 Mở rộng hay thu hẹp so theo hai điều: số dòng vai chạm tới (`own` và `assigned`, rồi `unit`, rồi `all` và `read`) và quyền ghi (`read` không ghi).
 Một lần đổi vừa tăng vừa giảm, như `own` sang `read`, hoặc không tăng không giảm, như `own` sang `assigned`, được ghi là đổi.
 
-`owner_via` cho thực thể con theo chủ sở hữu của thực thể cha, qua nhiều cấp.
+`owner_via` cho loại hồ sơ con theo chủ sở hữu của loại hồ sơ cha, qua nhiều cấp.
 
 ## Quy trình
 
@@ -236,7 +237,7 @@ Một lần đổi vừa tăng vừa giảm, như `own` sang `read`, hoặc khô
   `when` là một điều kiện trên các trường của hồ sơ: một phép so sánh một trường với một giá trị, viết thành chuỗi `trường toán_tử giá trị`, ví dụ `when: "amount > 5000000"`, hoặc nhiều phép nối bằng `and`, `or`, `not` và ngoặc.
   Hành động chỉ thực hiện được khi điều kiện đúng với hồ sơ ở lúc thực hiện.
   Toán tử là `==`, `!=`, `<`, `<=`, `>` hoặc `>=`.
-  Trường là trường `number`, `date`, `choice`, `text` hoặc `boolean` của thực thể; `<`, `<=`, `>` và `>=` chỉ dùng cho trường `number` và `date`.
+  Trường là trường `number`, `date`, `choice`, `text` hoặc `boolean` của loại hồ sơ; `<`, `<=`, `>` và `>=` chỉ dùng cho trường `number` và `date`.
   Giá trị của trường `number` là số, của trường `date` là ngày `YYYY-MM-DD`, của trường `choice` là một trong `options` của nó.
   Trường chưa có giá trị thì không đạt phép so sánh nào, nên `not` của phép đó là đúng.
   Nối nhiều phép: `when: "amount > 5000000 and (kind == book or kind == pen)"`.
@@ -335,7 +336,7 @@ Ví dụ ở [`itaccess.yaml`](../backend/dx-engine/src/main/resources/templates
 
 ## Tài liệu in
 
-Khóa `documents` của một thực thể khai báo các mẫu in; mỗi mẫu biến một hồ sơ thành một tệp PDF.
+Khóa `documents` của một loại hồ sơ khai báo các mẫu in; mỗi mẫu biến một hồ sơ thành một tệp PDF.
 Một mẫu có tên (`[a-z][a-z0-9_]*`), và các khóa `label`, `file`, `when`, `title` và `body`.
 
 ```yaml
@@ -354,7 +355,7 @@ documents:
 
 - `label` là tên mẫu ở màn hình hồ sơ; không có chỗ trống.
 - `file` là tên tệp tải về không kèm `.pdf`; chữ có dấu thành chữ không dấu, và ký tự ngoài chữ, số, `.`, `-`, `_` thành `_`.
-- `when` là một trạng thái hoặc danh sách trạng thái của quy trình mà hồ sơ phải ở trong đó mới in được; bỏ đi thì in ở mọi trạng thái, và thực thể không có quy trình thì không dùng `when`.
+- `when` là một trạng thái hoặc danh sách trạng thái của quy trình mà hồ sơ phải ở trong đó mới in được; bỏ đi thì in ở mọi trạng thái, và loại hồ sơ không có quy trình thì không dùng `when`.
 - `title` in ở giữa đầu trang đầu.
 - `body` là danh sách các khối, mỗi khối có đúng một khóa:
   - `heading`: dòng tiêu đề đậm.
@@ -363,14 +364,14 @@ documents:
   - `signatures`: từ một đến bốn tiêu đề ký, đặt cạnh nhau trên một khoảng trống để ký.
 
 Chỗ trống `{{tên}}` trong `file`, `title`, `heading`, `text` và `signatures` được thay bằng giá trị của hồ sơ.
-Tên là một trường của thực thể, hoặc một cột mọi hồ sơ có: `id`, `created_at`, `updated_at`, và với thực thể có quy trình thêm `status` và `decided_at`.
+Tên là một trường của loại hồ sơ, hoặc một cột mọi hồ sơ có: `id`, `created_at`, `updated_at`, và với loại hồ sơ có quy trình thêm `status` và `decided_at`.
 Mẫu không có điều kiện, vòng lặp hay biểu thức, và không đọc dữ liệu ngoài hồ sơ đang in.
 
 Giá trị in như sau: ngày `dd/MM/yyyy`, thời điểm `dd/MM/yyyy HH:mm` theo múi giờ của máy chủ, có hoặc không thành `Có` hoặc `Không`, trạng thái bằng nhãn của nó, đơn vị bằng nhãn đơn vị, trường nhiều lựa chọn cách nhau bằng dấu phẩy.
 Trường tham chiếu và trường người dùng in giá trị lưu của chúng.
 Nhãn của cột `id`, `status`, `created_at`, `updated_at` và `decided_at` trong bảng là `Mã`, `Trạng thái`, `Ngày tạo`, `Cập nhật lần cuối` và `Ngày quyết định`.
 
-Mỗi thực thể có tối đa 10 mẫu, mỗi mẫu tối đa 60 khối, mỗi văn bản tối đa 2000 ký tự và mỗi tài liệu tối đa 50 trang.
+Mỗi loại hồ sơ có tối đa 10 mẫu, mỗi mẫu tối đa 60 khối, mỗi văn bản tối đa 2000 ký tự và mỗi tài liệu tối đa 50 trang.
 `plan` và `apply` từ chối mẫu có chỗ trống không phải trường, trạng thái không có trong quy trình, khối lạ hay quá giới hạn, kèm dòng và cột.
 Một mẫu đổi là thay đổi mức `SAFE` (`CHANGE_DOCUMENTS`).
 
@@ -403,7 +404,7 @@ Tin của dòng `escalated` có thêm `level` (mức, từ 1) và `round` (lần
 
 ## Nhiệm vụ trợ lý nghiệp vụ
 
-Mỗi thực thể có thể khai báo từ một đến tám nhiệm vụ dưới `ai.tasks`, với khóa là tên nhiệm vụ.
+Mỗi loại hồ sơ có thể khai báo từ một đến tám nhiệm vụ dưới `ai.tasks`, với khóa là tên nhiệm vụ.
 Mỗi nhiệm vụ cần `classifier`, `input_fields` và `output_field`.
 `label` mặc định là tên nhiệm vụ.
 Khóa `classifier` là bắt buộc, khớp `^[a-z][a-z0-9_]{0,39}$` và là tên tệp trọng số mà trợ lý đã nạp.

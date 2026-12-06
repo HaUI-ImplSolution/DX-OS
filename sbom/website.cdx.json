@@ -24250,8 +24250,8 @@
     {
       "type": "library",
       "name": "terser",
-      "version": "5.51.2",
-      "bom-ref": "dx-os-docs@2.2.0|terser@5.51.2",
+      "version": "5.51.4",
+      "bom-ref": "dx-os-docs@2.2.0|terser@5.51.4",
       "author": "Mihai Bazon",
       "description": "JavaScript parser, mangler/compressor and beautifier toolkit for ES6+",
       "licenses": [
@@ -24262,7 +24262,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/terser@5.51.2",
+      "purl": "pkg:npm/terser@5.51.4",
       "externalReferences": [
         {
           "url": "git+https://github.com/terser/terser.git",
@@ -24280,9 +24280,15 @@
           "comment": "as detected from PackageJson property \"bugs.url\""
         },
         {
-          "url": "https://registry.npmjs.org/terser/-/terser-5.51.2.tgz",
+          "url": "https://registry.npmjs.org/terser/-/terser-5.51.4.tgz",
           "type": "distribution",
-          "comment": "as detected from npm-ls property \"resolved\""
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "54f8b50a40ef0962c6515213a1cb4d046f8d7476d25f038f8c7267437a5d0745e49da95d9c8efac1290014e1b157665d93338fe5dea0a50e5ce7c5ef0e0851bf"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
         }
       ],
       "properties": [
@@ -24300,7 +24306,7 @@
           "type": "library",
           "name": "commander",
           "version": "2.20.3",
-          "bom-ref": "dx-os-docs@2.2.0|terser@5.51.2|commander@2.20.3",
+          "bom-ref": "dx-os-docs@2.2.0|terser@5.51.4|commander@2.20.3",
           "author": "TJ Holowaychuk",
           "description": "the complete solution for node.js command-line programs",
           "licenses": [
@@ -24331,7 +24337,13 @@
             {
               "url": "https://registry.npmjs.org/commander/-/commander-2.20.3.tgz",
               "type": "distribution",
-              "comment": "as detected from npm-ls property \"resolved\""
+              "hashes": [
+                {
+                  "alg": "SHA-512",
+                  "content": "1a956498cf2f176bd05248f62ef6660f7e49c5e24e2c2c09f5c524ba0ca4da7ba16efdfe989be92d862dfb4f9448cc44fa88fe7b2fe52449e1670ef9c7f38c71"
+                }
+              ],
+              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
             }
           ],
           "properties": [
@@ -67500,7 +67512,7 @@
         "dx-os-docs@2.2.0|he@1.2.0",
         "dx-os-docs@2.2.0|param-case@3.0.4",
         "dx-os-docs@2.2.0|relateurl@0.2.7",
-        "dx-os-docs@2.2.0|terser@5.51.2"
+        "dx-os-docs@2.2.0|terser@5.51.4"
       ]
     },
     {
@@ -68443,7 +68455,7 @@
         "dx-os-docs@2.2.0|entities@4.5.0",
         "dx-os-docs@2.2.0|param-case@3.0.4",
         "dx-os-docs@2.2.0|relateurl@0.2.7",
-        "dx-os-docs@2.2.0|terser@5.51.2"
+        "dx-os-docs@2.2.0|terser@5.51.4"
       ]
     },
     {
@@ -68592,7 +68604,7 @@
         "dx-os-docs@2.2.0|@jridgewell/trace-mapping@0.3.31",
         "dx-os-docs@2.2.0|terser-webpack-plugin@5.6.1|jest-worker@27.5.1",
         "dx-os-docs@2.2.0|schema-utils@4.8.1",
-        "dx-os-docs@2.2.0|terser@5.51.2",
+        "dx-os-docs@2.2.0|terser@5.51.4",
         "dx-os-docs@2.2.0|webpack@5.112.2"
       ]
     },
@@ -69652,7 +69664,7 @@
         "dx-os-docs@2.2.0|@jridgewell/trace-mapping@0.3.31",
         "dx-os-docs@2.2.0|minimizer-webpack-plugin@5.13.1|jest-worker@27.5.1",
         "dx-os-docs@2.2.0|schema-utils@4.8.1",
-        "dx-os-docs@2.2.0|terser@5.51.2",
+        "dx-os-docs@2.2.0|terser@5.51.4",
         "dx-os-docs@2.2.0|webpack@5.112.2"
       ]
     },
@@ -71000,11 +71012,11 @@
       "ref": "dx-os-docs@2.2.0|relateurl@0.2.7"
     },
     {
-      "ref": "dx-os-docs@2.2.0|terser@5.51.2",
+      "ref": "dx-os-docs@2.2.0|terser@5.51.4",
       "dependsOn": [
         "dx-os-docs@2.2.0|@jridgewell/source-map@0.3.11",
         "dx-os-docs@2.2.0|acorn@8.19.0",
-        "dx-os-docs@2.2.0|terser@5.51.2|commander@2.20.3",
+        "dx-os-docs@2.2.0|terser@5.51.4|commander@2.20.3",
         "dx-os-docs@2.2.0|source-map-support@0.5.21"
       ]
     },

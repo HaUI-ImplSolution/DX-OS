@@ -1581,7 +1581,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `svgo` | 3.3.5 | MIT | prod |  |
 | `swc-loader` | 0.2.7 | MIT | prod |  |
 | `tapable` | 2.3.3 | MIT | prod |  |
-| `terser` | 5.51.2 | BSD-2-Clause | prod |  |
+| `terser` | 5.51.4 | BSD-2-Clause | prod |  |
 | `terser-webpack-plugin` | 5.6.1 | MIT | prod |  |
 | `thingies` | 2.6.1 | MIT | prod |  |
 | `thunky` | 1.1.0 | MIT | prod |  |

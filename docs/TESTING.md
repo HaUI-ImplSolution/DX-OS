@@ -24,7 +24,7 @@ Mức hoàn thiện của từng tính năng và bài kiểm của nó ở [`web
 | Điều kiện phát hành của bộ phân loại | `python3 tools/classifier/evaluate.py --task <task> --input tools/classifier/eval/acceptance/<task>.csv --check`; `python3 -m unittest discover -s tools/classifier/tests` | `Test the assistant` của `Assistant` |
 | Kiểu của web | `cd frontend && npx tsc --noEmit` | Workflow `Frontend` |
 | Phân tích tĩnh của web | `cd frontend && npm run lint` | Workflow `Frontend` |
-| Test đơn vị của web (Vitest, 234 test: nhà cung cấp dữ liệu (`body()` và từng lời gọi), điều kiện, xuất CSV, định dạng số và thời gian, đường dẫn của mọi lời gọi API, sơ đồ quy trình, thông báo lỗi, điều hướng của bộ dựng mô hình, nơi dùng và đổi tên của trường và vai trò, hàng của quy trình, luồng sự kiện thay đổi trực tiếp, ngôn ngữ giao diện, phiên đăng nhập và vai trò, ghi đè tệp YAML giữ nguyên chú thích, chuỗi mô tả lịch sử hồ sơ và kế hoạch áp dụng) | `cd frontend && npm test`; kèm độ phủ: `npm run coverage` | Workflow `Frontend` |
+| Test đơn vị của web (Vitest, 235 test: nhà cung cấp dữ liệu (`body()` và từng lời gọi), điều kiện, xuất CSV, định dạng số và thời gian, đường dẫn của mọi lời gọi API, sơ đồ quy trình, thông báo lỗi, điều hướng của bộ dựng mô hình, nơi dùng và đổi tên của trường và vai trò, hàng của quy trình, luồng sự kiện thay đổi trực tiếp, ngôn ngữ giao diện, phiên đăng nhập và vai trò, ghi đè tệp YAML giữ nguyên chú thích, chuỗi mô tả lịch sử hồ sơ và kế hoạch áp dụng) | `cd frontend && npm test`; kèm độ phủ: `npm run coverage` | Workflow `Frontend` |
 | Độ phủ | `python3 .github/scripts/check_coverage.py backend` sau `./mvnw verify`; `cd frontend && npm run coverage` | `Backend` (bảng ở tóm tắt của lượt chạy) và `Frontend` |
 | Giấy phép và header | `python3 .github/scripts/check_licenses.py`; `python3 .github/scripts/check_license_inventory.py check` (thêm `--maven` cho gói Maven, cần JDK 21); `pipx run --spec reuse==6.3.0 reuse lint` | `Check licenses` của `Compliance`; Maven ở `Scan backend SBOM` của `Dependencies` |
 | Văn bản giấy phép trong gói đi vào sản phẩm | `python3 .github/scripts/check_license_texts.py` (cần mạng) | `Check licenses` của `Compliance` |
@@ -52,7 +52,7 @@ Test chậm gắn `@Tag("slow")`, bỏ qua bằng `-DexcludedGroups=slow`.
 
 ### Test của backend
 
-`./mvnw verify` chạy 478 test, khoảng một đến hai phút ở máy dev.
+`./mvnw verify` chạy 494 test, khoảng một đến hai phút ở máy dev.
 Test không cần Docker:
 
 | Nhóm | Kiểm gì |
@@ -90,11 +90,11 @@ Lệnh `python3 .github/scripts/check_coverage.py backend` (chạy ở thư mụ
 | Phần | Dòng | Nhánh |
 |---|---|---|
 | `dx-model` | 75,2% | 63,4% |
-| `dx-engine` | 64,4% | 59,1% |
-| `dx-core` | 52,9% | 45,5% |
+| `dx-engine` | 64,5% | 58,7% |
+| `dx-core` | 52,1% | 46,1% |
 | `dx-monitor` | 63,2% | 47,5% |
-| Toàn backend | 64,9% | 58,8% |
-| Mã web | 29,2% | 21,8% |
+| Toàn backend | 64,8% | 58,6% |
+| Mã web | 26,5% | 19,8% |
 
 Số đo của backend không gồm các script `e2e/api/check_*.py` và kịch bản trình duyệt.
 

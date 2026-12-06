@@ -26,6 +26,7 @@ Việc còn lại trước hạn nằm ở mục 2.
 | Nâng thành phần lên dòng mới | APISIX 3.11 và Spring Boot 4.1 đang ở dòng cũ; Dependabot chỉ mở bản vá của hai thành phần này, nên nâng làm tay: đọc ghi chú phát hành rồi chạy các kiểm của `docs/TESTING.md` (kiểm cổng và e2e) | chưa có |
 | `fast-uri` cũ nằm trong gói MCP | `@modelcontextprotocol/server` 2.4.0 mang sẵn `fast-uri` 3.1.8, có bốn cảnh báo (hai trung bình, hai thấp) đã sửa ở 3.1.9; công cụ quét không thấy mã nhúng. Gói chỉ phân tích URI trong JSON Schema do dịch vụ khai. Nâng khi MCP ra bản mang bản đã sửa, không vá gói; danh sách ở `authoring/licenses/bundled.json` | chưa có |
 | Agent soạn mô hình ngoài bản cài tại máy | Chưa kiểm claude.ai trên web, Agent khác ngoài Claude Code và client MCP mã mở, và bản cài có địa chỉ công khai | chưa có |
+| Hàng đợi sự kiện hiện `onestop. #0` ở dòng thay đổi quản trị | Trang Tích hợp, tab hàng đợi: dòng loại "Thay đổi quản trị gửi sang hệ thống khác" ghi cột hồ sơ là tên mô hình kèm `#0`, vì sự kiện quản trị không thuộc hồ sơ nào; cần hiện tên việc quản trị thay cho số hồ sơ | chưa có |
 | Cảnh báo Scorecard và huy hiệu | Tab Security có 4 cảnh báo của Scorecard chưa duyệt (Maintained, CodeReview, Vulnerabilities, TokenPermissions); huy hiệu OpenSSF Best Practices mức passing còn ba tiêu chí khuyến nghị chưa đạt (`test_most`, `warnings_strict`, `dynamic_analysis`) | chưa có |
 
 ## 4. Giới hạn chấp nhận

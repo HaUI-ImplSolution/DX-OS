@@ -7,8 +7,10 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-06
+
 Soạn mô hình không cần viết YAML: mô tả bằng lời trên bảng điều khiển hoặc dùng Agent của mình, xem lại bản nháp rồi tự áp dụng.
-Ứng dụng web sắp xếp lại menu và khung trang; hộp việc có thêm hồ sơ đã gửi.
+Ứng dụng web sắp xếp lại menu và khung trang, dùng lời thường thay từ kỹ thuật, và hộp việc có thêm hồ sơ đã gửi.
 Nâng cấp từ `2.1.2` giữ nguyên dữ liệu; một migration mới thêm bảng bản nháp mô hình.
 
 ### Soạn mô hình
@@ -39,6 +41,13 @@ Nâng cấp từ `2.1.2` giữ nguyên dữ liệu; một migration mới thêm 
 - Trang **Bản nháp** mặc định hiện mọi trạng thái.
 - Trang **Danh mục dữ liệu** đưa cảnh báo chất lượng lên đầu, giải thích từng đích dữ liệu, và bảng trường cho biết mỗi trường được dùng vào việc gì.
 - Giao diện gọi thực thể là "loại hồ sơ", nói bằng lời thường thay cho tên công cụ bên trong, và bước xóa trong lần áp dụng nêu rõ dữ liệu bị mất.
+
+### Tài liệu
+
+- Hướng dẫn người dùng, README, ảnh chụp và video theo bố cục và cách gọi mới của ứng dụng web.
+- Tài liệu kiến trúc, vận hành và kiểm thử, cùng README của các module, nêu phần soạn mô hình.
+- Bộ trả lời câu hỏi hội đồng, ma trận bằng chứng và bản đánh giá theo đề theo bản này.
+- `DEPENDENCIES.txt`, `docs/DEPENDENCY_INVENTORY.md` và SBOM theo các phiên bản dưới đây.
 
 ### Phụ thuộc
 
@@ -686,7 +695,8 @@ Bản phát hành đầu tiên của DX-OS.
 - Backend, Keycloak và frontend không publish cổng, mọi truy cập đi qua gateway; `deploy/demo/seed_demo.py` tạo tài khoản và dữ liệu demo.
 - Tài liệu và nguồn mở: `LICENSE`, `LICENSES.md`, SBOM CycloneDX, `CONTRIBUTING.md`, mẫu issue và pull request.
 
-[Unreleased]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.1.2...main
+[Unreleased]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.2.0...main
+[2.2.0]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.1.2...v2.2.0
 [2.1.2]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.0.2...v2.1.0

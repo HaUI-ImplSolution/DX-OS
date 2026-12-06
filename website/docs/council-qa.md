@@ -1,6 +1,6 @@
 # Bộ trả lời câu hỏi hội đồng
 
-Những câu hội đồng dễ hỏi hoặc dễ ngắt lời trong lúc trình bày, kèm câu trả lời của đội cho bản `2.1.2`.
+Những câu hội đồng dễ hỏi hoặc dễ ngắt lời trong lúc trình bày, kèm câu trả lời của đội cho bản `2.2.0`.
 Các câu chia theo ba hướng: mã nguồn và phần đã làm, giấy phép, hướng phát triển và các phản bác.
 Mỗi câu mở bằng một dòng trả lời thẳng, rồi đến chi tiết; mỗi câu nói được trong khoảng nửa phút.
 Dòng **Hay bị hỏi ở** cho biết slide nào dễ gặp câu đó; dòng **Bằng chứng** là chỗ mở ngay khi hội đồng muốn xem: đường dẫn trong repository, lệnh, bước CI.
@@ -98,7 +98,7 @@ Quy tắc nằm ở máy chủ và ở quy trình, không ở giao diện.
 - **H, môi trường số chung:** một lần đăng nhập, vai và đơn vị khai trong mô hình; mỗi người chỉ thấy hồ sơ của mình, của đơn vị mình hoặc được giao.
 - **P, rào chắn và luồng tự động:** trạng thái chỉ đổi qua quy trình (gọi thẳng API để đổi bị chặn); từ chối và trả lại bắt buộc có lý do; mặc định người tạo không tự quyết hồ sơ của mình; hạn xử lý, quá hạn lên đầu hộp việc; việc sau khi duyệt chạy qua hàng đợi và được thử lại.
 - **D, một nguồn sự thật:** dữ liệu nghiệp vụ, lịch sử và hàng đợi cùng nằm ở PostgreSQL; lịch sử nối thành chuỗi hash; mọi thay đổi báo ra ngoài bằng webhook có chữ ký.
-- **I, trí tuệ:** một thành phần, trợ lý đề xuất giá trị một trường; người xác nhận trước khi ghi (câu 15).
+- **I, trí tuệ:** trợ lý đề xuất giá trị một trường, người xác nhận trước khi ghi; phần tùy chọn để AI soạn tệp mô hình thành bản nháp, người xem lại rồi áp dụng (câu 15).
 - **Bằng chứng:** `python3 e2e/api/check_demo.py` (tám tiêu chí); `check_case.py`, `check_process.py`, `check_events.py`.
 
 ## 5. Gọi thẳng API để lách quy trình thì sao, tài khoản máy là gì?
@@ -148,7 +148,7 @@ Phát hiện được, không ngăn được; ngăn thì cần bên nhận giữ
 - Từ mã nguồn: `deploy/make_env.sh`, rồi `cd deploy && docker compose up -d --build`; mật khẩu sinh ngẫu nhiên.
 - Không cần mã nguồn: `dxos-install.sh` của bản phát hành tải gói, kiểm SHA-256, cài vào `~/.dxos`; `dxos start <tệp mô hình>` lên đủ dịch vụ, áp dụng tệp và in tài khoản `admin`.
 - Đã kiểm trên container Ubuntu 24.04 mới, Docker chưa có image nào: dựng từ bản clone lên đủ dịch vụ; `dxos-install.sh` của release `v2.1.1` cài, kéo image từ GHCR và chạy được.
-- Mọi dịch vụ chạy trong Docker Compose trên một máy, không gọi ra Internet; cần mạng ở lần cài đầu (kéo image) và lần chạy `dxos archive` đầu (DuckDB tải extension). Đích webhook ở ngoài máy thì được thử lại khi có mạng.
+- Mọi dịch vụ chạy trong Docker Compose trên một máy và không gọi ra Internet, trừ khi người triển khai đặt dịch vụ AI bên ngoài cho phần soạn mô hình; cần mạng ở lần cài đầu (kéo image) và lần chạy `dxos archive` đầu (DuckDB tải extension). Đích webhook ở ngoài máy thì được thử lại khi có mạng.
 - Chưa có kiểm tự động với mạng bị cắt; điều này dựa vào cách cấu hình và kiểm tay.
 - **Bằng chứng:** `README.md` mục Bắt đầu nhanh; job `Test the install` và `Validate the Compose file` của workflow `Platform`; `docs/DEMO.md` mục "Nếu mạng ở buổi thi có sự cố".
 
@@ -195,7 +195,7 @@ Chạy thật, qua API, trên hai hệ thống riêng; dữ liệu là dữ li�
 
 Mọi thay đổi đi qua cùng một bộ kiểm trên stack thật; không có đường tắt.
 
-- Backend: `./mvnw verify` gồm test đơn vị, định dạng và kiểm kiến trúc, dùng Testcontainers; web có kiểm kiểu, phân tích tĩnh, test đơn vị và độ phủ; trợ lý và bộ phân loại có bộ kiểm riêng.
+- Backend: `./mvnw verify` gồm test đơn vị, định dạng và kiểm kiến trúc, dùng Testcontainers; web có kiểm kiểu, phân tích tĩnh, test đơn vị và độ phủ; trợ lý, bộ phân loại và dịch vụ soạn mô hình có bộ kiểm riêng.
 - Nền tảng: các script `e2e/api/check_*.py` chạy trên stack dựng thật ở workflow `Platform`, gồm kiểm cài đặt và kiểm gói sai SHA-256 bị từ chối.
 - Tuân thủ: header giấy phép, giấy phép của từng gói, danh mục image, quét bí mật; các check này là check bắt buộc của nhánh chính theo `.github/rulesets/main.json`.
 - Giới hạn: dữ liệu trong các kiểm do script tạo trên stack rỗng; chưa có kiểm tự động với mạng bị cắt và chưa thử tải lớn.
@@ -220,9 +220,9 @@ Cả bốn đáp ứng ở mức một máy chạy Compose; phần còn thiếu 
 
 **Hay bị hỏi ở:** Slide 11.
 
-Chưa có người dùng thật; phần AI mới có một thành phần; bốn dịch vụ bắt buộc đủ, ba cụm còn lại một phần hoặc chưa có.
+Chưa có người dùng thật; phần AI còn hẹp; bốn dịch vụ bắt buộc đủ, ba cụm còn lại một phần hoặc chưa có.
 
-- AI: mới có trợ lý đề xuất giá trị một trường cho vài mẫu đã huấn luyện; chưa có tìm kiếm tri thức có nguồn, hỏi đáp sinh câu trả lời và tác tử nghe sự kiện.
+- AI: có trợ lý đề xuất giá trị một trường cho vài mẫu đã huấn luyện, và phần tùy chọn để AI soạn tệp mô hình thành bản nháp; chưa có tìm kiếm tri thức có nguồn, hỏi đáp sinh câu trả lời và tác tử nghe sự kiện.
 - Duyệt nhiều cấp tuần tự và rẽ nhánh theo ngưỡng khai báo được, mới kiểm tay trên stack tạm, chưa có kiểm tự động.
 - Hồ dữ liệu có lưu trữ hồ sơ đã đóng theo lịch và truy vấn từng lần chạy; dữ liệu vận hành mới vào qua bộ mô phỏng IT/OT, chưa có bản sao số.
 - Một bản backend, chưa chịu lỗi nhiều nút, chưa thử tải lớn; đích webhook `chat` đã thử với Mattermost thật, chưa thử Slack thật.
@@ -237,14 +237,16 @@ Chưa có người dùng thật; phần AI mới có một thành phần; bốn 
 
 **Hay bị hỏi ở:** Slide 6 và 7.
 
-Một trợ lý đề xuất giá trị một trường; người xác nhận trước khi ghi.
+Trợ lý đề xuất giá trị một trường, và phần tùy chọn để AI soạn tệp mô hình; cả hai đều do người xác nhận.
 
 - Trợ lý đề xuất giá trị của một trường hồ sơ và rà hồ sơ ở Hộp việc; người dùng sửa, hủy hoặc xác nhận, việc ghi đi qua API chung nên quyền và quy tắc vẫn áp dụng.
 - Bộ phân loại tiếng Việt do đội tự huấn luyện, chạy trên CPU trong trợ lý, không cần mô hình ngoài; đề xuất kèm cụm chữ làm căn cứ và từ chối khi không đủ căn cứ.
 - Giới hạn: số đo lấy trên câu do đội viết, chưa trên hồ sơ thật; bộ phân loại mới bật cho ba mẫu; hỏi đáp có trích nguồn, tìm kiếm tri thức và tác tử nghe sự kiện nằm ngoài phạm vi.
+- Soạn mô hình: quản trị viên mô tả bằng lời trên bảng điều khiển hoặc nối Agent của mình qua MCP; AI chỉ lưu bản nháp, người xem lại rồi tự áp dụng.
+  Nền tảng không kèm mô hình ngôn ngữ nào; người triển khai tự chọn dịch vụ AI hoặc Agent.
 - Lõi đã có chỗ để nối: hàng đợi sự kiện, webhook có chữ ký và `GET /api/v1/events`.
 - Nguồn dữ liệu và giấy phép của mô hình ở câu 19.
-- **Bằng chứng:** `tools/classifier/MODEL_CARD.md`; `docs/AI.md`; [Việc tồn đọng](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md), dòng "Phạm vi AI".
+- **Bằng chứng:** `tools/classifier/MODEL_CARD.md`; `docs/AI.md`; `authoring/README.md`; [Việc tồn đọng](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md), dòng "Phạm vi AI".
 
 ## Hướng 2. Giấy phép
 
@@ -317,7 +319,7 @@ Mô hình đội tự huấn luyện, không dùng mô hình ngoài; dữ liệu
 
 Đội công khai việc dùng công cụ, người gửi chịu trách nhiệm về từng thay đổi và về giấy phép của nó.
 
-- Đội dùng Claude (Anthropic) và Codex (OpenAI) để viết nháp mã và tài liệu; 443 trong 1347 commit trên `Khuong/main` (hết ngày 03/12/2026) mang dòng `Co-Authored-By` của công cụ, và GitHub hiện chúng ở trang người đóng góp; không phải commit nào dùng công cụ cũng mang dòng đó.
+- Đội dùng Claude (Anthropic) và Codex (OpenAI) để viết nháp mã và tài liệu; 441 trong 1404 commit trên `Khuong/main` (hết ngày 06/12/2026) mang dòng `Co-Authored-By` của công cụ, và GitHub hiện chúng ở trang người đóng góp; không phải commit nào dùng công cụ cũng mang dòng đó.
 - Người gửi pull request đọc, chạy và chịu trách nhiệm về từng thay đổi; công cụ không tự gộp vào nhánh nào.
 - Mọi thay đổi đi qua cùng kiểm tra của CI: biên dịch, định dạng, kiểm đầu-cuối, kiểm giấy phép, quét bí mật.
 - Giấy phép của phần đóng góp do người gửi bảo đảm; thư viện mới qua kiểm OSI trước khi thêm, nên mã sinh ra không kéo theo thành phần ngoài danh sách.
@@ -372,7 +374,7 @@ Một lớp giữ lan can cho người và AI cùng làm việc trong tổ chứ
 
 - Lan can nghĩa là quy trình viết ra được, mọi hành động có dấu vết, mọi thay đổi có kiểm soát, dữ liệu ở yên nguồn.
 - Hôm nay là một lõi nguồn mở dựng hệ thống hồ sơ có quy trình từ một tệp mô hình; nó gỡ hai nỗi đau: không chứng minh được và không dám đổi quy trình.
-- Giá trị của phần nhỏ này: kiểm được (tám mục kiểm tự động của kịch bản, mười hai bản phát hành từ `v1.0.0` đến `v2.1.2`, dựng hệ thống từ một tệp trong 71 giây) và là nền: sự kiện có chữ ký, chuỗi bằng chứng, tài khoản máy với vai hẹp và kế hoạch rủi ro đều đã chạy.
+- Giá trị của phần nhỏ này: kiểm được (tám mục kiểm tự động của kịch bản, mười ba bản phát hành từ `v1.0.0` đến `v2.2.0`, dựng hệ thống từ một tệp trong 71 giây) và là nền: sự kiện có chữ ký, chuỗi bằng chứng, tài khoản máy với vai hẹp và kế hoạch rủi ro đều đã chạy.
 - Ốc đảo và việc mỗi nơi dựng lại cùng một quy trình là hướng phát triển (kho kỹ năng, mạng tri thức), chưa chạy; thang năm bậc ở Slide 4 phân biệt phần đã chạy.
 - **Bằng chứng:** `python3 e2e/api/check_demo.py`; [Ma trận bằng chứng](./evidence-matrix.md); [`docs/TRINH_BAY.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/TRINH_BAY.md) slide 4, 5 và 6; `ROADMAP.md`.
 
@@ -397,7 +399,7 @@ Không chặn được chatbot nói sai hay một công cụ có quyền thẳng
 - DX-OS không bảo đảm một chatbot nói đúng; với kiểu vụ Air Canada, nó giúp truy lại ai làm gì và dựa trên gì.
 - Agent đi qua lõi chỉ là một tài khoản máy với vai hẹp: không đổi được trạng thái ngoài quy trình, và thay đổi mô hình làm mất dữ liệu bị từ chối nếu không xác nhận rõ.
 - Với kiểu vụ Replit, điều đó chỉ đúng khi Agent không được cấp quyền vào máy chủ hay cơ sở dữ liệu; DX-OS không thay việc phân quyền hạ tầng và sao lưu.
-- Hôm nay AI trong DX-OS chỉ đề xuất giá trị một trường, người xác nhận trước khi ghi; trách nhiệm thuộc người duyệt.
+- Hôm nay AI trong DX-OS chỉ đề xuất giá trị một trường và soạn bản nháp mô hình; người xác nhận trước khi ghi hoặc áp dụng, và chịu trách nhiệm về quyết định đó.
 - Nhãn "hành động của Agent" và bằng chứng đính kèm mỗi quyết định chưa có; nghĩa vụ pháp lý cụ thể cần người am hiểu pháp lý xác nhận.
 - **Bằng chứng:** `python3 e2e/api/check_demo.py` (tiêu chí 4); `python3 e2e/api/check_conformance.py`; câu 5 và 15; `docs/AI.md`.
 
@@ -495,7 +497,7 @@ Có chuẩn cho từng phần; đội chưa khảo sát đủ sâu để nói ch
 DX-OS giữ dữ liệu ở máy của đơn vị; đội không tuyên bố đạt chuẩn tuân thủ.
 
 - Đội chỉ nói điều luật nêu: Luật số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP có hiệu lực từ 01/01/2026; chuyển dữ liệu cá nhân ra nước ngoài phải lập hồ sơ đánh giá tác động và gửi cơ quan chuyên trách trong 60 ngày kể từ lần chuyển đầu tiên.
-- DX-OS tự cài trên máy của đơn vị nên dữ liệu ở lại đó; trợ lý AI chạy trên CPU trong mạng nội bộ, không gửi hồ sơ ra ngoài.
+- DX-OS tự cài trên máy của đơn vị nên dữ liệu ở lại đó; trợ lý AI chạy trên CPU trong mạng nội bộ, không gửi hồ sơ ra ngoài; phần soạn mô hình bằng AI, nếu bật, gửi lời mô tả và tệp mô hình, không gửi hồ sơ, tới dịch vụ người triển khai chọn.
 - Với mạng tri thức, thiết kế là dữ liệu cá nhân ở yên nguồn và mỗi kho trả lời theo quyền của người hỏi; đây là thiết kế, chưa chạy.
 - Nghĩa vụ cụ thể của từng đơn vị cần người am hiểu pháp lý xác nhận.
 - **Bằng chứng:** `docs/OPERATIONS.md`, mục "Dữ liệu cá nhân ra nước ngoài"; `docs/AI.md`.

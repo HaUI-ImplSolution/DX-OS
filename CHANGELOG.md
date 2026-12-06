@@ -22,6 +22,8 @@ Nâng cấp từ `2.1.2` giữ nguyên dữ liệu; một migration mới thêm 
 - **Nhờ AI rà**: một lượt AI đọc bản nháp so với lời yêu cầu và bản đang chạy; cảnh báo không chặn áp dụng.
 - Trang **Dịch vụ AI** ở mục **Tích hợp**: trạng thái, dịch vụ và mô hình đang dùng, các biến cần đặt và nút **Thử kết nối**.
 - Trang **Agent (MCP)** và `/api/v1/agent-sessions`: lệnh nối điền sẵn, xem và thu hồi phiên Agent.
+- Client `dxos-agent` nhận cả callback `/callback/<mã>` mà Codex gửi; trang **Agent (MCP)** và tài liệu có một lệnh nối Codex kèm cổng callback và cấu hình `mcp_config.json` để sao chép cho Antigravity.
+- `dxos start` và `dxos update` chờ `authoring-sso` xong, nên Agent đăng nhập ngay sau khi đổi `AUTHORING_AGENT_REDIRECT_URIS` không bị từ chối.
 - `AUTHORING_AGENT_REDIRECT_URIS` khai thêm callback cho Agent không dùng cổng cố định; tài liệu có cấu hình mẫu cho Antigravity.
 - Cổng phục vụ `/.well-known/openid-configuration/realms/dxos` và trả `404` cho đường dẫn `/.well-known/*` không có.
 

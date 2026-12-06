@@ -157,6 +157,20 @@ recreate_backend() {
 
 # Starts the platform first, then the assistant and model authoring, so a failure of either is a warning and never holds
 # the platform.
+# Waits until authoring-sso, which tells Keycloak the sign-in addresses of agents, has finished, so that an agent
+# that signs in right after the command is not turned away.
+wait_authoring_sso() {
+  local id state i
+  id="$(compose ps -a -q authoring-sso 2>/dev/null)" || return 0
+  [[ -n "$id" ]] || return 0
+  for i in $(seq 90); do
+    state="$(docker inspect -f '{{.State.Status}}' "$id" 2>/dev/null)" || return 0
+    [[ "$state" == running || "$state" == created || "$state" == restarting ]] || return 0
+    sleep 1
+  done
+  echo "WARNING: authoring-sso is still running; an agent may be turned away for a few more seconds." >&2
+}
+
 up_stack() {
   local platform=() assistant=() authoring=() service
   while read -r service; do
@@ -174,6 +188,7 @@ up_stack() {
   if ((${#authoring[@]} > 0)); then
     compose up -d --no-build --pull missing "${authoring[@]}" \
       || echo "WARNING: model authoring did not start; the platform is not affected (see: docker compose logs authoring-init authoring)." >&2
+    wait_authoring_sso
   fi
 }
 

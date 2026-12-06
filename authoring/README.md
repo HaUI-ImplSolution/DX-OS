@@ -17,7 +17,7 @@ Nền tảng không kèm và không bắt buộc một mô hình ngôn ngữ hay
 | Client | Loại | Quyền |
 |---|---|---|
 | `dxos-authoring` | Bí mật, chỉ đổi token | Audience `dxos-api`, chỉ mang vai realm `ADMIN` |
-| `dxos-agent` | Công khai, Authorization Code + PKCE, hỏi người dùng đồng ý, callback localhost cổng cố định cùng các địa chỉ khai ở `AUTHORING_AGENT_REDIRECT_URIS`, phiên offline | Audience chỉ là `dxos-authoring`, chỉ mang vai realm `ADMIN` |
+| `dxos-agent` | Công khai, Authorization Code + PKCE, hỏi người dùng đồng ý, callback localhost cổng cố định, kể cả `/callback/` kèm mã riêng của Agent như Codex, cùng các địa chỉ khai ở `AUTHORING_AGENT_REDIRECT_URIS`, phiên offline | Audience chỉ là `dxos-authoring`, chỉ mang vai realm `ADMIN` |
 
 Nó cũng thêm audience `dxos-authoring` vào client `dxos-web`, để bảng điều khiển gọi được dịch vụ.
 

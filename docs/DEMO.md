@@ -1,6 +1,6 @@
 # Kịch bản trình diễn 15 phút
 
-Kịch bản trình diễn chung kết của bản `2.2.0`: chuẩn bị máy, các bước làm ở mỗi phần demo, kết quả mong đợi và cách xử lý sự cố.
+Kịch bản trình diễn chung kết của bản `2.2.1`: chuẩn bị máy, các bước làm ở mỗi phần demo, kết quả mong đợi và cách xử lý sự cố.
 Slide nằm ở [`TRINH_BAY.md`](./TRINH_BAY.md); mỗi phần dưới đây ứng với một slide.
 Khung kiểm gốc là tám mục "Thế nào là đạt" ở [`docs/dynamic-core/README.md`](./dynamic-core/README.md#thế-nào-là-đạt), chạy tự động bằng `python3 e2e/api/check_demo.py`.
 
@@ -14,7 +14,7 @@ Bản công khai <https://khuongdev.io.vn/> với mô hình Một cửa sinh vi�
 Làm trên đúng máy sẽ trình diễn; cách làm chi tiết từng việc ở README của ví dụ:
 
 1. Chạy ứng dụng bán hàng ở `http://localhost:3000`.
-2. Cài DX-OS bản `2.2.0` bằng `dxos-install.sh` rồi `dxos start`; `dxos doctor` phải không báo lỗi.
+2. Cài DX-OS bản `2.2.1` bằng `dxos-install.sh` rồi `dxos start`; `dxos doctor` phải không báo lỗi.
 3. Áp dụng mẫu "Đổi trả hàng" (mô hình `retail`) và mô hình `warranty`; tạo hai người dùng `manager` (vai `STORE_STAFF` của `retail`) và `technician` (vai `AGENT` của `warranty`).
 4. Đăng ký tài khoản máy cho bảo hành bằng `dxos connect warranty --role REQUESTER`.
    Tài khoản máy của `retail` và hai dòng `env_file`, `extra_hosts` trong Compose để làm trực tiếp ở Slide 5.
@@ -31,7 +31,7 @@ Mật khẩu của `nhanvien` in một lần ở `docker compose logs app`; mậ
 
 ### Phương án dự phòng: bản công khai
 
-Bản `2.2.0` chạy công khai tại <https://khuongdev.io.vn/> với mô hình Một cửa sinh viên và 40 hồ sơ mẫu.
+Bản `2.2.1` chạy công khai tại <https://khuongdev.io.vn/> với mô hình Một cửa sinh viên và 40 hồ sơ mẫu.
 Dùng khi máy trình diễn hỏng: demo cùng ý (một hồ sơ đi hết quy trình, chặn lách, lịch sử chống sửa; xem Phép thử lan can ở Slide 11) trên một hồ sơ của mô hình đó thay cho phiếu trả hàng.
 Bốn tài khoản `judge_*` dùng chung mật khẩu `15c9777835f0dfcf4e8d`; trên bản tự cài, `dxos demo` tạo cùng bốn tài khoản với mật khẩu riêng.
 

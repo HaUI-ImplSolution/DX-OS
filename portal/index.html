@@ -1,443 +1,287 @@
 <!-- SPDX-FileCopyrightText: 2026 HaUI-ImplSolution -->
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>DX-OS — Portal</title>
+<script>
+  // Theme before the first paint: the saved choice, else the system setting.
+  (function () {
+    var theme = "dark";
+    try {
+      var saved = window.localStorage.getItem("dxos.theme");
+      theme = saved === "light" || saved === "dark" ? saved
+        : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    } catch (e) { /* default stays */ }
+    document.documentElement.dataset.theme = theme;
+  })();
+</script>
 <style>
   :root {
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --grad: linear-gradient(120deg, #6f8bff 0%, #9a6cff 55%, #d1d9ff 100%);
+    --radius: 18px;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #060919; --bg2: #0b1030; --fg: #eef0ff; --muted: #a9b1dc;
+    --card: rgba(255, 255, 255, .05); --card2: rgba(255, 255, 255, .085); --border: rgba(160, 175, 255, .18);
+    --accent: #9fb0ff; --grid: rgba(160, 175, 255, .07); --shadow: 0 30px 80px -30px rgba(52, 81, 209, .55);
+    --ok: #52e0a0; --bad: #ff7b7b; --unk: #8d96c8; --blob: .5;
+  }
+  [data-theme="light"] {
     color-scheme: light;
-    --bg: #f5f7f2;
-    --bg-soft: #eef2e9;
-    --card-bg: #ffffff;
-    --border: #e1e8da;
-    --text: #1c2a18;
-    --muted: #63715c;
-    --muted-2: #8a9682;
-    --accent: #2f7d3c;
-    --accent-dark: #1f5c2a;
-    --accent-soft: #e5f1e3;
-    --gold: #b8860b;
-    --gold-soft: #fff6e0;
-    --shadow: 0 1px 2px rgba(24, 39, 20, 0.04), 0 8px 24px -12px rgba(24, 39, 20, 0.12);
-    --shadow-hover: 0 4px 10px rgba(24, 39, 20, 0.06), 0 18px 40px -14px rgba(31, 92, 42, 0.28);
+    --bg: #f5f6ff; --bg2: #e9ecff; --fg: #0f1340; --muted: #464d85;
+    --card: rgba(255, 255, 255, .78); --card2: #ffffff; --border: rgba(52, 81, 209, .18);
+    --accent: #3451d1; --grid: rgba(52, 81, 209, .07); --shadow: 0 30px 70px -35px rgba(52, 81, 209, .45);
+    --ok: #12864f; --bad: #c62f2f; --unk: #6b74a8; --blob: .26;
   }
 
   * { box-sizing: border-box; }
-
+  html { scroll-behavior: smooth; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
+    margin: 0; min-height: 100vh; font-family: var(--font); color: var(--fg); background: var(--bg);
+    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
   }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+  .wrap { width: min(1100px, calc(100% - 40px)); margin-inline: auto; }
 
-  /* ---------- Hero ---------- */
-  .hero {
-    position: relative;
-    overflow: hidden;
-    padding: 72px 20px 100px;
-    background:
-      radial-gradient(ellipse 900px 480px at 12% -10%, #dff3df 0%, transparent 60%),
-      radial-gradient(ellipse 700px 420px at 100% 0%, #eef7d8 0%, transparent 55%),
-      linear-gradient(180deg, #f8fbf5 0%, var(--bg) 100%);
-    border-bottom: 1px solid var(--border);
-  }
+  /* background */
+  .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+    background: radial-gradient(1100px 650px at 80% -10%, var(--bg2), transparent 70%), var(--bg); }
+  .bg::before { content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 15%, #000 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse at 50% 15%, #000 20%, transparent 75%); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: var(--blob); will-change: transform; }
+  .b1 { width: 480px; height: 480px; background: #3451d1; left: -120px; top: -90px; animation: drift1 22s ease-in-out infinite alternate; }
+  .b2 { width: 420px; height: 420px; background: #7c5cff; right: -90px; top: 120px; animation: drift2 26s ease-in-out infinite alternate; }
+  @keyframes drift1 { to { transform: translate(110px, 80px) scale(1.15); } }
+  @keyframes drift2 { to { transform: translate(-130px, 50px) scale(.9); } }
 
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(47, 125, 60, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(47, 125, 60, 0.05) 1px, transparent 1px);
-    background-size: 42px 42px;
-    mask-image: radial-gradient(ellipse 800px 400px at 50% 0%, black 0%, transparent 70%);
-    pointer-events: none;
-  }
+  /* top bar */
+  .top { display: flex; align-items: center; gap: 12px; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; }
+  .brand svg { width: 32px; height: 32px; }
+  .sp { flex: 1; }
+  .seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); }
+  .seg button { min-width: 40px; padding: 4px 12px; border: 0; border-radius: 999px; background: transparent;
+    color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .04em; transition: background .2s, color .2s; }
+  .seg button:hover { color: var(--fg); }
+  .seg button[aria-pressed="true"] { background: linear-gradient(120deg, #3451d1, #6a4bff); color: #fff; cursor: default; }
+  .icon-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--card);
+    display: grid; place-items: center; transition: transform .2s, background .2s; }
+  .icon-btn:hover { background: var(--card2); transform: rotate(12deg); }
+  .icon-btn svg { width: 18px; height: 18px; }
+  [data-theme="dark"] .sun { display: block; } [data-theme="dark"] .moon { display: none; }
+  [data-theme="light"] .sun { display: none; } [data-theme="light"] .moon { display: block; }
+  .doc-link { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--card); font-size: .88rem; transition: background .2s, transform .2s; }
+  .doc-link:hover { background: var(--card2); transform: translateY(-1px); }
 
-  .hero-inner {
-    position: relative;
-    max-width: 980px;
-    margin: 0 auto;
-    text-align: center;
-  }
+  /* hero */
+  .hero { text-align: center; padding: 44px 0 30px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: .84rem; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--card); color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 rgba(82, 224, 160, .6); animation: ping 2.2s infinite; }
+  @keyframes ping { 70% { box-shadow: 0 0 0 9px rgba(82, 224, 160, 0); } 100% { box-shadow: 0 0 0 0 rgba(82, 224, 160, 0); } }
+  h1 { font-size: clamp(2.2rem, 5.2vw, 3.8rem); line-height: 1.08; letter-spacing: -.035em; margin: 20px 0 16px; font-weight: 800; }
+  .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+    background-size: 200% 100%; animation: shimmer 7s ease-in-out infinite alternate; }
+  @keyframes shimmer { to { background-position: 100% 0; } }
+  .subtitle { max-width: 640px; margin: 0 auto 26px; color: var(--muted); font-size: 1.08rem; }
+  .hpdi { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .hpdi-item { display: inline-flex; align-items: center; gap: 9px; padding: 6px 14px 6px 6px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--card); font-size: .86rem; color: var(--muted); transition: transform .2s, background .2s; }
+  .hpdi-item:hover { transform: translateY(-2px); background: var(--card2); }
+  .hpdi-item .badge { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: .8rem;
+    background: linear-gradient(135deg, #3451d1, #7c5cff); }
+  .hpdi-item b { color: var(--fg); font-weight: 600; }
 
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    border: 1px solid #cfe6cd;
-    color: var(--accent-dark);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-  }
+  /* sections */
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 44px 0 18px; }
+  .section-head h2 { margin: 0; font-size: 1.5rem; letter-spacing: -.02em; }
+  .section-head span { color: var(--muted); font-size: .92rem; }
+  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+  .app-card { position: relative; display: flex; flex-direction: column; padding: 24px; border-radius: var(--radius);
+    border: 1px solid var(--border); background: var(--card); overflow: hidden;
+    transition: transform .3s, border-color .3s, background .3s; --mx: 50%; --my: 50%; }
+  .app-card::before { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(360px circle at var(--mx) var(--my), rgba(124, 92, 255, .26), transparent 60%); }
+  .app-card:hover { transform: translateY(-5px); border-color: rgba(130, 150, 255, .5); background: var(--card2); }
+  .app-card:hover::before { opacity: 1; }
+  .app-card > * { position: relative; }
+  .app-card.main { background: linear-gradient(135deg, rgba(52, 81, 209, .26), rgba(124, 92, 255, .16)), var(--card); border-color: rgba(124, 92, 255, .5); }
+  .pill { position: absolute; top: 18px; right: 18px; font-size: .68rem; font-weight: 800; letter-spacing: .06em; padding: 3px 10px; border-radius: 999px;
+    border: 1px solid var(--border); color: var(--accent); background: var(--card); }
+  .app-icon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 16px;
+    background: linear-gradient(135deg, rgba(52, 81, 209, .38), rgba(124, 92, 255, .38)); border: 1px solid var(--border); }
+  .app-icon svg { width: 24px; height: 24px; color: var(--accent); }
+  .app-name { font-size: 1.15rem; font-weight: 700; letter-spacing: -.01em; margin-bottom: 6px; }
+  .app-desc { color: var(--muted); font-size: .94rem; flex: 1; }
+  .app-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .app-url { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+  .app-cta { font-weight: 700; font-size: .9rem; color: var(--accent); transition: transform .25s; }
+  .app-card:hover .app-cta { transform: translateX(4px); }
 
-  .eyebrow .dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 3px rgba(47, 125, 60, 0.18);
-  }
+  /* status */
+  .status-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .status-item { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); }
+  .status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--unk); flex: none; }
+  .status-item > span:nth-child(2) { flex: 1; font-weight: 600; font-size: .94rem; }
+  .status-state { font-size: .8rem; color: var(--muted); }
+  .status-item[data-state="up"] .status-dot { background: var(--ok); box-shadow: 0 0 0 4px rgba(82, 224, 160, .18); }
+  .status-item[data-state="up"] .status-state { color: var(--ok); }
+  .status-item[data-state="down"] .status-dot { background: var(--bad); box-shadow: 0 0 0 4px rgba(255, 123, 123, .18); }
+  .status-item[data-state="down"] .status-state { color: var(--bad); }
+  .status-item[data-state="unknown"] .status-dot { animation: blink 1.2s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: .35; } }
 
-  .hero h1 {
-    font-size: clamp(2rem, 4.5vw, 3.1rem);
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    margin: 22px 0 14px;
-    font-weight: 750;
-  }
+  footer { margin-top: 70px; padding: 26px 0 36px; border-top: 1px solid var(--border); color: var(--muted); font-size: .88rem; text-align: center; }
+  .foot-brand { color: var(--fg); font-weight: 800; }
+  .foot-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-top: 10px; }
+  .foot-links a:hover { color: var(--fg); }
 
-  .hero h1 .brand {
-    background: linear-gradient(100deg, var(--accent-dark), var(--accent) 60%, #6fae4f);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
+  .rise { opacity: 0; transform: translateY(18px); animation: rise .7s cubic-bezier(.2, .7, .2, 1) forwards; animation-delay: var(--d, 0s); }
+  @keyframes rise { to { opacity: 1; transform: none; } }
 
-  .hero p.subtitle {
-    max-width: 620px;
-    margin: 0 auto;
-    color: var(--muted);
-    font-size: 1.05rem;
-    line-height: 1.6;
-  }
-
-  /* Language switch: the same choice as the main app, kept under the same key */
-  .lang {
-    position: absolute;
-    top: 16px; right: 20px;
-    display: inline-flex;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-    background: var(--card-bg);
-  }
-
-  .lang button {
-    border: 0;
-    background: transparent;
-    padding: 4px 10px;
-    font: inherit;
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--muted);
-    cursor: pointer;
-  }
-
-  .lang button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-dark); }
-
-  /* HPDI strip */
-  .hpdi {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 34px;
-  }
-
-  .hpdi-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 16px 9px 12px;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    box-shadow: var(--shadow);
-    font-size: 0.82rem;
-  }
-
-  .hpdi-item .badge {
-    width: 24px; height: 24px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 700;
-    font-size: 0.72rem;
-    color: #fff;
-  }
-
-  .hpdi-item .label { color: var(--muted); }
-  .hpdi-item .label b { color: var(--text); font-weight: 600; }
-
-  .hpdi-item:nth-child(1) .badge { background: #2f7d3c; }
-  .hpdi-item:nth-child(2) .badge { background: #3e7ea8; }
-  .hpdi-item:nth-child(3) .badge { background: #b8860b; }
-  .hpdi-item:nth-child(4) .badge { background: #7a52c2; }
-
-  /* ---------- Main ---------- */
-  main {
-    max-width: 980px;
-    margin: -56px auto 0;
-    padding: 0 20px 64px;
-    position: relative;
-  }
-
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    margin: 0 0 18px;
-    padding: 0 4px;
-  }
-
-  .section-head h2 {
-    font-size: 1.15rem;
-    margin: 0;
-    font-weight: 650;
-  }
-
-  .section-head span {
-    font-size: 0.82rem;
-    color: var(--muted-2);
-  }
-
-  .apps {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 18px;
-  }
-
-  [hidden] { display: none !important; }
-
-  a.app-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    padding: 24px 22px;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    text-decoration: none;
-    color: inherit;
-    box-shadow: var(--shadow);
-    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-  }
-
-  a.app-card:hover {
-    transform: translateY(-3px);
-    border-color: #c7ddc3;
-    box-shadow: var(--shadow-hover);
-  }
-
-  .app-icon {
-    width: 44px; height: 44px;
-    border-radius: 12px;
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 16px;
-  }
-
-  .app-icon svg { width: 22px; height: 22px; }
-
-  .app-card.main .app-icon { background: var(--accent-soft); color: var(--accent-dark); }
-  .app-card.api .app-icon { background: #e3f3f0; color: #1f6b5e; }
-  .app-card.console .app-icon { background: #e8edf8; color: #2f4a8a; }
-  .app-card.monitor .app-icon { background: #f6e9e4; color: #8a3b22; }
-
-  .section-head.spaced { margin-top: 40px; }
-
-  .app-name { font-weight: 650; font-size: 1.05rem; }
-  .app-desc { color: var(--muted); font-size: 0.88rem; margin-top: 6px; line-height: 1.5; flex-grow: 1; }
-
-  .app-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px dashed var(--border);
-  }
-
-  .app-url { color: var(--muted-2); font-size: 0.78rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-
-  .app-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--accent-dark);
-  }
-
-  a.app-card:hover .app-cta { gap: 7px; transition: gap 0.15s ease; }
-
-  .pill {
-    position: absolute;
-    top: 20px; right: 20px;
-    font-size: 0.68rem;
-    font-weight: 650;
-    padding: 3px 9px;
-    border-radius: 999px;
-    letter-spacing: 0.02em;
-  }
-
-  .pill.sso { background: var(--accent-soft); color: var(--accent-dark); border: 1px solid #cfe6cd; }
-  .pill.standalone { background: #f4f1e8; color: #8a7a45; border: 1px solid #e6dfc4; }
-
-  /* ---------- Service status ---------- */
-  .status-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 10px;
-  }
-
-  .status-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 11px 14px;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    font-size: 0.88rem;
-  }
-
-  .status-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--muted-2);
-    flex: none;
-  }
-
-  .status-item[data-state="up"] .status-dot { background: var(--accent); }
-  .status-item[data-state="down"] .status-dot { background: #c0392b; }
-  .status-state { margin-left: auto; color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
-  .status-item[data-state="down"] .status-state { color: #c0392b; font-weight: 600; }
-
-  /* ---------- Footer ---------- */
-  footer {
-    text-align: center;
-    padding: 28px 20px 40px;
-    color: var(--muted-2);
-    font-size: 0.8rem;
-  }
-
-  footer .foot-brand { color: var(--muted); font-weight: 600; }
-
-  /* Two columns fit here, so a card left alone on the last row takes the whole row. */
-  @media (min-width: 593px) and (max-width: 870px) {
-    .apps > :last-child:nth-child(odd) { grid-column: 1 / -1; }
-  }
-
-  @media (max-width: 520px) {
-    .hero { padding: 56px 16px 80px; }
-    main { margin-top: -44px; }
-    .hpdi-item { font-size: 0.76rem; padding: 7px 12px 7px 10px; }
+  @media (max-width: 620px) { .doc-link span { display: none; } .section-head span { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .rise { opacity: 1 !important; transform: none !important; }
   }
 </style>
 </head>
 <body>
+  <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div>
 
-  <section class="hero">
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="vi" aria-label="Tiếng Việt">VI</button>
-      <button type="button" data-lang="en" aria-label="English">EN</button>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="/portal/" aria-label="DX-OS">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#3451d1"/><g stroke="#fff" stroke-width="3" stroke-linecap="round"><line x1="32" y1="32" x2="32" y2="12"/><line x1="32" y1="32" x2="50" y2="25"/><line x1="32" y1="32" x2="44" y2="50"/><line x1="32" y1="32" x2="20" y2="50"/><line x1="32" y1="32" x2="14" y2="25"/></g><g fill="#c9d3ff"><circle cx="32" cy="12" r="5"/><circle cx="50" cy="25" r="5"/><circle cx="44" cy="50" r="5"/><circle cx="20" cy="50" r="5"/><circle cx="14" cy="25" r="5"/></g><circle cx="32" cy="32" r="9" fill="#fff"/><circle cx="32" cy="32" r="4" fill="#3451d1"/></svg>
+        DX-OS
+      </a>
+      <span class="sp"></span>
+      <a class="doc-link" href="https://haui-implsolution.github.io/DX-OS/" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg>
+        <span data-en="Documentation">Tài liệu</span>
+      </a>
+      <div class="seg lang" role="group" aria-label="Language / Ngôn ngữ">
+        <button type="button" data-lang="vi" aria-label="Tiếng Việt">VI</button>
+        <button type="button" data-lang="en" aria-label="English">EN</button>
+      </div>
+      <button class="icon-btn" id="theme" type="button" aria-label="Đổi giao diện sáng tối / Toggle theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
     </div>
-    <div class="hero-inner">
-      <span class="eyebrow"><span class="dot"></span> <span data-en="DX-OS · Internal digital transformation system">DX-OS · Hệ điều hành chuyển đổi số nội bộ</span></span>
-      <h1><span data-en="Gateway to">Cổng vào</span> <span class="brand" id="app-name">DX-OS</span></h1>
-      <p class="subtitle" data-en="A single entry point to the organisation's whole digital transformation system: business applications, administration and monitoring.">
-        Một điểm truy cập duy nhất cho toàn bộ hệ thống chuyển đổi số của đơn vị —
+
+    <section class="hero">
+      <span class="eyebrow rise"><span class="dot"></span> <span data-en="DX-OS · Internal digital transformation system">DX-OS · Hệ điều hành chuyển đổi số nội bộ</span></span>
+      <h1 class="rise" style="--d:.08s"><span data-en="Gateway to">Cổng vào</span> <span class="grad" id="app-name">DX-OS</span></h1>
+      <p class="subtitle rise" style="--d:.16s" data-en="A single entry point to the organisation's whole digital transformation system: business applications, administration and monitoring.">
+        Một điểm truy cập duy nhất cho toàn bộ hệ thống chuyển đổi số của đơn vị:
         ứng dụng nghiệp vụ, quản trị và giám sát.
       </p>
-
-      <div class="hpdi">
+      <div class="hpdi rise" style="--d:.24s">
         <div class="hpdi-item"><span class="badge">H</span><span class="label">Human · <b data-en="People">Con người</b></span></div>
         <div class="hpdi-item"><span class="badge">P</span><span class="label">Process · <b data-en="Process">Quy trình</b></span></div>
         <div class="hpdi-item"><span class="badge">D</span><span class="label">Data · <b data-en="Data">Dữ liệu</b></span></div>
         <div class="hpdi-item"><span class="badge">I</span><span class="label">Intelligence · <b data-en="Intelligence">Trí tuệ</b></span></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <main>
-    <div class="section-head">
-      <h2 data-en="Applications">Ứng dụng</h2>
-      <span data-en="Pick the application to use">Chọn ứng dụng cần dùng</span>
-    </div>
+    <main>
+      <div class="section-head">
+        <h2 data-en="Applications">Ứng dụng</h2>
+        <span data-en="Pick the application to use">Chọn ứng dụng cần dùng</span>
+      </div>
 
-    <div class="apps">
-      <a class="app-card main" href="/" target="_blank" rel="noopener">
-        <span class="pill sso">SSO</span>
-        <div class="app-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v6c0 5 3.8 8.7 9 10 5.2-1.3 9-5 9-10V6l-9-4Z"/><path d="m9 12 2 2 4-4"/></svg>
-        </div>
-        <div class="app-name" data-en="Main application">Ứng dụng chính</div>
-        <div class="app-desc" data-en="The business application that is running.">Ứng dụng nghiệp vụ đang chạy.</div>
-        <div class="app-meta">
-          <span class="app-url">/</span>
-          <span class="app-cta" data-en="Open →">Mở →</span>
-        </div>
-      </a>
+      <div class="apps">
+        <a class="app-card main rise" style="--d:.3s" href="/" target="_blank" rel="noopener">
+          <span class="pill">SSO</span>
+          <div class="app-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v6c0 5 3.8 8.7 9 10 5.2-1.3 9-5 9-10V6l-9-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div class="app-name" data-en="Main application">Ứng dụng chính</div>
+          <div class="app-desc" data-en="The business application that is running.">Ứng dụng nghiệp vụ đang chạy.</div>
+          <div class="app-meta">
+            <span class="app-url">/</span>
+            <span class="app-cta" data-en="Open →">Mở →</span>
+          </div>
+        </a>
+      </div>
 
-    </div>
+      <div class="section-head">
+        <h2 data-en="Administration &amp; documentation">Quản trị &amp; tài liệu</h2>
+        <span data-en="For administrators and developers">Dành cho quản trị viên và lập trình viên</span>
+      </div>
 
-    <div class="section-head spaced">
-      <h2 data-en="Administration &amp; documentation">Quản trị &amp; tài liệu</h2>
-      <span data-en="For administrators and developers">Dành cho quản trị viên và lập trình viên</span>
-    </div>
+      <div class="apps">
+        <a class="app-card rise" style="--d:.36s" href="/console" target="_blank" rel="noopener">
+          <span class="pill">SSO</span>
+          <div class="app-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10"/><path d="M18 6h2"/><circle cx="16" cy="6" r="2"/><path d="M4 12h2"/><path d="M10 12h10"/><circle cx="8" cy="12" r="2"/><path d="M4 18h10"/><path d="M18 18h2"/><circle cx="16" cy="18" r="2"/></svg>
+          </div>
+          <div class="app-name" data-en="Control panel">Bảng điều khiển</div>
+          <div class="app-desc" data-en="Apply models, manage users and outside applications (administrators).">Áp dụng mô hình, quản lý người dùng và ứng dụng ngoài (quản trị viên).</div>
+          <div class="app-meta">
+            <span class="app-url">/console</span>
+            <span class="app-cta" data-en="Open →">Mở →</span>
+          </div>
+        </a>
 
-    <div class="apps">
-      <a class="app-card console" href="/console" target="_blank" rel="noopener">
-        <span class="pill sso">SSO</span>
-        <div class="app-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10"/><path d="M18 6h2"/><circle cx="16" cy="6" r="2"/><path d="M4 12h2"/><path d="M10 12h10"/><circle cx="8" cy="12" r="2"/><path d="M4 18h10"/><path d="M18 18h2"/><circle cx="16" cy="18" r="2"/></svg>
-        </div>
-        <div class="app-name" data-en="Control panel">Bảng điều khiển</div>
-        <div class="app-desc" data-en="Apply models, manage users and outside applications (administrators).">Áp dụng mô hình, quản lý người dùng và ứng dụng ngoài (quản trị viên).</div>
-        <div class="app-meta">
-          <span class="app-url">/console</span>
-          <span class="app-cta" data-en="Open →">Mở →</span>
-        </div>
-      </a>
+        <a class="app-card rise" style="--d:.42s" href="/monitor/" target="_blank" rel="noopener">
+          <span class="pill">SSO</span>
+          <div class="app-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+          </div>
+          <div class="app-name" data-en="Monitoring and tracing">Giám sát và truy vết</div>
+          <div class="app-desc" data-en="Denied access, system errors, failed sign-ins and service status (administrators).">Truy cập bị từ chối, lỗi hệ thống, đăng nhập sai và trạng thái dịch vụ (quản trị viên).</div>
+          <div class="app-meta">
+            <span class="app-url">/monitor/</span>
+            <span class="app-cta" data-en="Open →">Mở →</span>
+          </div>
+        </a>
 
-      <a class="app-card monitor" href="/monitor/" target="_blank" rel="noopener">
-        <span class="pill sso">SSO</span>
-        <div class="app-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
-        </div>
-        <div class="app-name" data-en="Monitoring and tracing">Giám sát và truy vết</div>
-        <div class="app-desc" data-en="Denied access, system errors, failed sign-ins and service status (administrators).">Truy cập bị từ chối, lỗi hệ thống, đăng nhập sai và trạng thái dịch vụ (quản trị viên).</div>
-        <div class="app-meta">
-          <span class="app-url">/monitor/</span>
-          <span class="app-cta" data-en="Open →">Mở →</span>
-        </div>
-      </a>
+        <a class="app-card rise" style="--d:.48s" href="/v3/api-docs" target="_blank" rel="noopener">
+          <span class="pill">API</span>
+          <div class="app-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/></svg>
+          </div>
+          <div class="app-name" data-en="API specification">Đặc tả API</div>
+          <div class="app-desc" data-en="OpenAPI specification of the backend.">Đặc tả OpenAPI của Backend.</div>
+          <div class="app-meta">
+            <span class="app-url">/v3/api-docs</span>
+            <span class="app-cta" data-en="Open →">Mở →</span>
+          </div>
+        </a>
+      </div>
 
-      <a class="app-card api" href="/v3/api-docs" target="_blank" rel="noopener">
-        <span class="pill standalone">API</span>
-        <div class="app-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/></svg>
-        </div>
-        <div class="app-name" data-en="API specification">Đặc tả API</div>
-        <div class="app-desc" data-en="OpenAPI specification of the backend.">Đặc tả OpenAPI của Backend.</div>
-        <div class="app-meta">
-          <span class="app-url">/v3/api-docs</span>
-          <span class="app-cta" data-en="Open →">Mở →</span>
-        </div>
-      </a>
-    </div>
+      <div class="section-head">
+        <h2 data-en="Service status">Trạng thái dịch vụ</h2>
+        <span data-en="Refreshes every 30 seconds">Tự làm mới mỗi 30 giây</span>
+      </div>
 
-    <div class="section-head spaced">
-      <h2 data-en="Service status">Trạng thái dịch vụ</h2>
-      <span data-en="Refreshes every 30 seconds">Tự làm mới mỗi 30 giây</span>
-    </div>
+      <div class="status-list" id="status-list"></div>
+    </main>
 
-    <div class="status-list" id="status-list"></div>
-  </main>
-
-
-  <footer>
-    <span class="foot-brand">DX-OS</span> <span data-en="— Internal digital transformation system · OLP Open Source Software 2026 (VFOSSA)">— Hệ điều hành chuyển đổi số nội bộ · OLP Phần mềm nguồn mở 2026 (VFOSSA)</span>
-  </footer>
+    <footer>
+      <span class="foot-brand">DX-OS</span> <span data-en="— Internal digital transformation system · OLP Open Source Software 2026 (VFOSSA)">— Hệ điều hành chuyển đổi số nội bộ · OLP Phần mềm nguồn mở 2026 (VFOSSA)</span>
+      <div class="foot-links">
+        <a href="https://github.com/HaUI-ImplSolution/DX-OS" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://haui-implsolution.github.io/DX-OS/" target="_blank" rel="noopener" data-en="Documentation">Tài liệu</a>
+        <a href="https://github.com/HaUI-ImplSolution/DX-OS/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/HaUI-ImplSolution/DX-OS/blob/main/LICENSE" target="_blank" rel="noopener">Apache-2.0</a>
+      </div>
+    </footer>
+  </div>
 
   <script>
     // Language: the same key as the main app, which is served from the same address, so one choice
@@ -458,6 +302,22 @@
         if ((button.dataset.lang === "en") === english) return;
         try { window.localStorage.setItem(LANGUAGE_KEY, button.dataset.lang); } catch (e) { /* storage blocked */ }
         window.location.reload();
+      });
+    });
+
+    // Theme: light or dark, kept in this browser.
+    document.getElementById("theme").addEventListener("click", function () {
+      var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try { window.localStorage.setItem("dxos.theme", next); } catch (e) { /* storage blocked */ }
+    });
+
+    // Light that follows the pointer on the cards.
+    document.querySelectorAll(".app-card").forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        card.style.setProperty("--my", (e.clientY - r.top) + "px");
       });
     });
 

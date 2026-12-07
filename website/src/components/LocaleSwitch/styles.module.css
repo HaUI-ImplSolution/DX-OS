@@ -1,0 +1,35 @@
+/* SPDX-FileCopyrightText: 2026 HaUI-ImplSolution */
+/* SPDX-License-Identifier: Apache-2.0 */
+.switch {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--ifm-toc-border-color);
+  background: color-mix(in srgb, var(--ifm-color-primary) 7%, transparent);
+}
+
+.option {
+  min-width: 38px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: var(--ifm-navbar-link-color);
+  transition: background 0.2s, color 0.2s;
+}
+
+a.option:hover {
+  background: color-mix(in srgb, var(--ifm-color-primary) 16%, transparent);
+  color: var(--ifm-navbar-link-hover-color);
+  text-decoration: none;
+}
+
+.active {
+  background: linear-gradient(120deg, #3451d1, #6a4bff);
+  color: #fff;
+  cursor: default;
+}

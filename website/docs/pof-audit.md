@@ -23,7 +23,7 @@ Một tiêu chí chỉ được ✅ khi mọi dòng của nó và mọi điều 
 | 5. Thư viện, phụ thuộc, nguồn gốc | 10 | ✅ | |
 | 6. Tài liệu, quản lý lỗi, giao tiếp | 10 | ✅ | |
 
-Không có lỗi loại trừ: repository công khai, có `LICENSE`, đã có release (hiện đến `v2.2.0`), không phát hiện bí mật.
+Không có lỗi loại trừ: repository công khai, có `LICENSE`, đã có release (hiện đến `v2.2.1`), không phát hiện bí mật.
 
 ## 2. Điều kiện kiểm tra trước khi chấm
 
@@ -31,7 +31,7 @@ Không có lỗi loại trừ: repository công khai, có `LICENSE`, đã có re
 |---|---|---|---|
 | 1 | Repository công khai, có web viewer | ✅ | `HaUI-ImplSolution/DX-OS`, `visibility: public`, API trả 200 không đăng nhập |
 | 2 | Giấy phép OSI, có `LICENSE` toàn văn, có thông báo | ✅ | `LICENSE` Apache-2.0, GitHub nhận đúng `Apache-2.0`; `NOTICE`; `DEPENDENCIES.txt` |
-| 3 | Có release hoặc tag trước hạn nộp, không dùng định dạng độc quyền | ✅ | 13 release `v1.0.0` đến `v2.2.0`, mỗi release có `.tar.gz` |
+| 3 | Có release hoặc tag trước hạn nộp, không dùng định dạng độc quyền | ✅ | 14 release `v1.0.0` đến `v2.2.1`, trong đó 13 bản trước hạn nộp, mỗi release có `.tar.gz` |
 | 4 | Có hướng dẫn build và cài, chạy lại được | ✅ | `README.md` mục Bắt đầu nhanh; trên container Ubuntu 24.04 mới, Docker chưa có image nào: dựng từ bản clone và cài từ bản phát hành đều chạy được (tiêu chí 4) |
 | 5 | Khai báo thư viện, phiên bản, nguồn, giấy phép | ✅ | `DEPENDENCIES.txt`, `sbom/`, `.github/licenses/component-catalog.json` |
 | 6 | README, CHANGELOG, bug tracker, tài liệu đúng trạng thái | ✅ | Xem tiêu chí 6 |
@@ -44,11 +44,11 @@ Không có lỗi loại trừ: repository công khai, có `LICENSE`, đã có re
 |---|---|---|---|
 | ✅ | Kho công khai trên Internet, có web viewer | GitHub: duyệt mã, lịch sử, blame trên trình duyệt | −3 |
 | ✅ | Truy cập mở, không cần đăng nhập | API không đăng nhập trả 200 cho repository, release, tag, `LICENSE` | −3 |
-| ✅ | Repository được dùng thật | 1406 commit trên nhánh làm việc; 313 pull request đã gộp (GitHub); CI chạy trên mọi pull request | −5 |
-| ✅ | Lịch sử trải đều | Mười bốn tuần ISO liên tiếp từ W36 đến W49 đều có commit: 3, 80, 82, 53, 93, 97, 85, 84, 138, 119, 192, 127, 137, 116 | |
-| ✅ | Nhiều người đóng góp | 3 sinh viên: `KhuongSpring` 1062, `nddKhanh` 166, `tung51652-alt` 159 commit, cộng `dependabot` 17 và `Khuong-PlanB` 2 | |
+| ✅ | Repository được dùng thật | 1436 commit trên nhánh làm việc; 322 pull request đã gộp (GitHub); CI chạy trên mọi pull request | −5 |
+| ✅ | Lịch sử trải đều | Mười lăm tuần ISO liên tiếp từ W36 đến W50 đều có commit: 3, 80, 82, 53, 93, 97, 85, 84, 138, 119, 192, 127, 137, 143, 3 | |
+| ✅ | Nhiều người đóng góp | 3 sinh viên: `KhuongSpring` 1087, `nddKhanh` 166, `tung51652-alt` 160 commit, cộng `dependabot` 21 và `Khuong-PlanB` 2 | |
 | ✅ | Nhận diện tác giả | `.mailmap` gom các danh tính về một tên mỗi người | |
-| ✅ | Bug tracker có lịch sử | 141 issue (125 đã đóng) và 313 pull request đã gộp | |
+| ✅ | Bug tracker có lịch sử | 142 issue (142 đã đóng) và 322 pull request đã gộp | |
 
 ```bash
 git log --pretty='%h %ad %an %s' --date=short | tail -20     # lịch sử có trải đều không
@@ -77,8 +77,8 @@ head -3 LICENSE                                # toàn văn, không phải liên
 
 | Trạng thái | Yêu cầu | Bằng chứng | Mức trừ nếu thiếu |
 |---|---|---|---|
-| ✅ | Có ít nhất một release trước hạn nộp | Trang Releases: `v1.0.0`, `v1.0.1`, `v1.0.2`, `v1.0.3`, `v1.1.0`, `v1.1.1`, `v2.0.0`, `v2.0.1`, `v2.0.2`, `v2.1.0`, `v2.1.1`, `v2.1.2`, `v2.2.0` | −5 |
-| ✅ | Release là sản phẩm dự thi | `main` chứa mọi việc đã gộp và tag `v2.2.0` đặt trên `main` | −5 |
+| ✅ | Có ít nhất một release trước hạn nộp | Trang Releases: `v1.0.0`, `v1.0.1`, `v1.0.2`, `v1.0.3`, `v1.1.0`, `v1.1.1`, `v2.0.0`, `v2.0.1`, `v2.0.2`, `v2.1.0`, `v2.1.1`, `v2.1.2`, `v2.2.0`; bản `v2.2.1` phát hành sau hạn nộp | −5 |
+| ✅ | Release là sản phẩm dự thi | `main` chứa mọi việc đã gộp và tag `v2.2.1` đặt trên `main` | −5 |
 | ✅ | Phát hành theo phiên bản | Thẻ SemVer; `CHANGELOG.md` theo Keep a Changelog có mục cho mọi bản và `[Unreleased]` | −3 |
 | ✅ | Định dạng mở cho gói phát hành | Workflow `Release Package` chạy khi đẩy tag `v*`, đính kèm `dx-os-X.Y.Z.tar.gz`, `.sha256` và SBOM `.cdx.json`; không có `.zip` | −3 |
 | ✅ | Gói được kiểm trước khi đăng | `check_archive.sh` kiểm gói có `LICENSE`, `NOTICE`, `DEPENDENCIES.txt`, `README.md`, `CHANGELOG.md` và không có tệp giống bí mật; chạy ở job `Test the install` của workflow `Platform` của mọi pull request và trong `Release Package` trước khi đăng | |
@@ -131,8 +131,8 @@ git ls-files | grep -E '(^|/)(vendor|third_party|node_modules)/|\.patch$' && ech
 
 | Trạng thái | Yêu cầu | Bằng chứng | Mức trừ nếu thiếu |
 |---|---|---|---|
-| ✅ | Có bug tracker | GitHub Issues đã bật; mẫu `bug_report.yml`, `feature_request.yml`; 141 issue | −5 |
-| ✅ | Có changelog | `CHANGELOG.md` theo Keep a Changelog, mục `[Unreleased]` và mục cho mọi bản đến `[2.2.0]` | −5 |
+| ✅ | Có bug tracker | GitHub Issues đã bật; mẫu `bug_report.yml`, `feature_request.yml`; 142 issue | −5 |
+| ✅ | Có changelog | `CHANGELOG.md` theo Keep a Changelog, mục `[Unreleased]` và mục cho mọi bản đến `[2.2.1]` | −5 |
 | ✅ | Có README và hướng dẫn | `README.md`, `README_EN.md`; `ARCHITECTURE.md`; `docs/TESTING.md`; `docs/OPERATIONS.md`; API qua đặc tả OpenAPI và `check_docs.py` kiểm tài liệu khớp OpenAPI; job `Check required files` báo lỗi nếu thiếu một tài liệu bắt buộc hoặc `CHANGELOG.md` mất mục `[Unreleased]`; job `Build the docs site` dựng trang docs, trong đó có các tài liệu của `docs/` và `deploy/` chép lại mỗi lần dựng, và dừng khi có liên kết hỏng | −5 |
 | ✅ | Hướng dẫn đóng góp | `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, mẫu pull request | |
 | ✅ | Chính sách bảo mật | `SECURITY.md` | |
@@ -154,7 +154,7 @@ git ls-files | grep -E '(^|/)(vendor|third_party|node_modules)/|\.patch$' && ech
 |---|---|---|
 | Repository không công khai | Không chấm PoF | Không vi phạm |
 | Không có `LICENSE` hoặc giấy phép không rõ | −5 đến −10 | Không vi phạm |
-| Không có release hoặc tag | −5 | Không vi phạm; `v2.2.0` là tag mới nhất |
+| Không có release hoặc tag | −5 | Không vi phạm; `v2.2.1` là tag mới nhất |
 | Không build hoặc cài được từ mã nguồn | −5 đến −10 | Không vi phạm; đã chạy trên container Ubuntu 24.04 mới, Docker chưa có image nào |
 | Không có README hoặc hướng dẫn chạy | −5 | Không vi phạm |
 | Không có CHANGELOG hoặc bug tracker | −3 đến −5 | Không vi phạm |

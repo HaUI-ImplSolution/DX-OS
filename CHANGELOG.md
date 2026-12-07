@@ -7,6 +7,36 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ## [Unreleased]
 
+## [2.2.1] - 2026-12-07
+
+Sửa và bổ sung sau bản `2.2.0`: thanh trạng thái dịch vụ ở màn hình giám sát hiện đúng trạng thái của dịch vụ ổn định, trang chủ tài liệu và portal có giao diện mới song ngữ, sáng và tối, và hồ sơ cho giám khảo có một cửa vào.
+Nâng cấp từ `2.2.0` giữ nguyên dữ liệu và không có migration mới.
+
+### Giám sát
+
+- Lịch sử trạng thái dịch vụ giữ sự kiện cuối cùng trước cửa sổ thời gian, nên một dịch vụ không đổi trạng thái trong cửa sổ hiện đúng trạng thái đó và không hiện "không có dữ liệu".
+
+### Giao diện
+
+- Trang chủ GitHub Pages là một landing page có tiếng Việt và tiếng Anh, giao diện sáng và tối: nút **Dùng thử trực tiếp** mở portal của bản đang chạy, mục dùng thử ghim link tới mật khẩu chung trong kịch bản trình diễn, và các mục đều dẫn tới tài liệu.
+- Nút đổi ngôn ngữ của trang tài liệu là hai nút VI và EN cạnh nhau, ngôn ngữ đang dùng được tô đầy; thanh trên và chân trang cùng bộ màu với trang chủ.
+- Portal (`/portal/`) cùng giao diện với trang chủ tài liệu, có nút VI/EN và nút sáng/tối (khóa `dxos.theme`, mặc định theo hệ thống); phần kiểm trạng thái dịch vụ và khóa ngôn ngữ `dxos.locale` giữ nguyên.
+
+### Tài liệu
+
+- Trang **Dành cho giám khảo** là cửa vào duy nhất tới bằng chứng: ba cách tự kiểm, bảng đối chiếu đề với bằng chứng, bảng H-P-D-I và bảng các workflow CI.
+- Hai README rút gọn mục giám khảo thành ba bước kèm link tới trang đó, và có thêm badge Scorecard, REUSE, Backend, Frontend, Compliance và SBOM.
+- Số liệu về bản phát hành, commit, pull request, issue và người đóng góp ở `docs/dynamic-core/DANH_GIA.md`, `website/docs/pof-audit.md`, `website/docs/council-qa.md` và `website/docs/evidence-matrix.md` theo bản `2.2.1`.
+
+### Phát hành
+
+- Workflow `Scorecard` gửi kết quả lên API của OpenSSF (`publish_results: true`, quyền `id-token: write`), để badge Scorecard ở README có điểm.
+- SBOM, `docs/DEPENDENCY_INVENTORY.md` và số phiên bản của `backend`, `frontend`, `assistant`, `authoring`, `e2e/web` và `website` theo `2.2.1`.
+
+### Phụ thuộc
+
+- Giao diện web nâng `@dagrejs/dagre` lên 3.1.4 và `@vitest/coverage-v8` lên 5.1.2; `@types/node` 24.19.4 ở `assistant` và `authoring`; `github/codeql-action/upload-sarif` 4.39.5.
+
 ## [2.2.0] - 2026-12-06
 
 Soạn mô hình không cần viết YAML: mô tả bằng lời trên bảng điều khiển hoặc dùng Agent của mình, xem lại bản nháp rồi tự áp dụng.
@@ -700,7 +730,8 @@ Bản phát hành đầu tiên của DX-OS.
 - Backend, Keycloak và frontend không publish cổng, mọi truy cập đi qua gateway; `deploy/demo/seed_demo.py` tạo tài khoản và dữ liệu demo.
 - Tài liệu và nguồn mở: `LICENSE`, `LICENSES.md`, SBOM CycloneDX, `CONTRIBUTING.md`, mẫu issue và pull request.
 
-[Unreleased]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.2.0...main
+[Unreleased]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.2.1...main
+[2.2.1]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.1.2...v2.2.0
 [2.1.2]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.1.0...v2.1.1

@@ -54,4 +54,4 @@ Các tài liệu sản phẩm cũng đọc được trên [trang docs](https://h
 
 Việc chưa làm và giới hạn chấp nhận ở [`BACKLOG.md`](./dynamic-core/BACKLOG.md).
 Giới hạn của từng tính năng ở [ma trận bằng chứng](https://haui-implsolution.github.io/DX-OS/docs/evidence-matrix).
-AI soạn mô hình là tùy chọn, xem [`authoring/README.md`](../authoring/README.md); phần trí tuệ nhân tạo trên hồ sơ (chữ I của H-P-D-I) mới có trợ lý đề xuất giá trị một trường bằng bộ phân loại tự huấn luyện, xem [`assistant/README.md`](../assistant/README.md) và mục Đối chiếu với đề thi ở [`README.md`](../README.md#đối-chiếu-với-đề-thi).
+AI soạn mô hình là tùy chọn, xem [`authoring/README.md`](../authoring/README.md); phần trí tuệ nhân tạo trên hồ sơ (chữ I của H-P-D-I) mới có trợ lý đề xuất giá trị một trường bằng bộ phân loại tự huấn luyện, xem [`assistant/README.md`](../assistant/README.md) và bảng bốn không gian ở trang [Dành cho giám khảo](https://haui-implsolution.github.io/DX-OS/docs/danh-cho-giam-khao#bốn-không-gian-h-p-d-i).

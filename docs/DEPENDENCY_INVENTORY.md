@@ -55,8 +55,8 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `@biomejs/cli-linux-x64-musl` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
 | `@biomejs/cli-win32-arm64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
 | `@biomejs/cli-win32-x64` | 2.6.9 | MIT OR Apache-2.0 | dev |  |
-| `@dagrejs/dagre` | 3.1.3 | MIT | prod |  |
-| `@dagrejs/graphlib` | 4.0.6 | MIT | prod |  |
+| `@dagrejs/dagre` | 3.1.4 | MIT | prod |  |
+| `@dagrejs/graphlib` | 4.0.8 | MIT | prod |  |
 | `@emnapi/core` | 2.0.0-beta.2 | MIT | dev |  |
 | `@emnapi/runtime` | 2.0.0-beta.2 | MIT | dev |  |
 | `@emnapi/wasi-threads` | 2.2.0 | MIT | dev |  |
@@ -152,11 +152,11 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `@typescript/typescript-win32-arm64` | 7.0.2 | Apache-2.0 | dev |  |
 | `@typescript/typescript-win32-x64` | 7.0.2 | Apache-2.0 | dev |  |
 | `@vitejs/plugin-react` | 6.3.0 | MIT | dev |  |
-| `@vitest/coverage-v8` | 5.1.1 | MIT | dev |  |
+| `@vitest/coverage-v8` | 5.1.2 | MIT | dev |  |
 | `@vitest/istanbul-lib-coverage` | 2.1.1 | MIT | dev |  |
 | `@vitest/istanbul-lib-report` | 2.1.1 | MIT | dev |  |
-| `@vitest/mocker` | 5.1.1 | MIT | dev |  |
-| `@vitest/spy` | 5.1.1 | MIT | dev |  |
+| `@vitest/mocker` | 5.1.2 | MIT | dev |  |
+| `@vitest/spy` | 5.1.2 | MIT | dev |  |
 | `@vscode/l10n` | 0.0.18 | MIT | prod |  |
 | `@xyflow/react` | 12.12.1 | MIT | prod |  |
 | `@xyflow/system` | 0.0.84 | MIT | prod |  |
@@ -311,7 +311,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `typescript` | 7.0.2 | Apache-2.0 | dev |  |
 | `use-sync-external-store` | 1.7.0 | MIT | prod |  |
 | `vite` | 8.3.8 | MIT | dev |  |
-| `vitest` | 5.1.1 | MIT | dev |  |
+| `vitest` | 5.1.2 | MIT | dev |  |
 | `vscode-jsonrpc` | 10.0.0 | MIT | prod |  |
 | `vscode-languageserver-protocol` | 3.18.5 | MIT | prod |  |
 | `vscode-languageserver-textdocument` | 1.0.16 | MIT | prod |  |
@@ -1673,7 +1673,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `@fastify/proxy-addr` | 5.1.2 | MIT | prod |  |
 | `@fastify/swagger` | 9.9.5 | MIT | prod |  |
 | `@pinojs/redact` | 0.4.0 | MIT | prod |  |
-| `@types/node` | 24.19.2 | MIT | dev |  |
+| `@types/node` | 24.19.4 | MIT | dev |  |
 | `@typescript/typescript-aix-ppc64` | 7.0.2 | Apache-2.0 | dev |  |
 | `@typescript/typescript-darwin-arm64` | 7.0.2 | Apache-2.0 | dev |  |
 | `@typescript/typescript-darwin-x64` | 7.0.2 | Apache-2.0 | dev |  |
@@ -1762,7 +1762,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `@modelcontextprotocol/node` | 2.1.2 | MIT AND Apache-2.0 | prod |  |
 | `@modelcontextprotocol/server` | 2.4.0 | MIT AND Apache-2.0 | prod |  |
 | `@pinojs/redact` | 0.4.0 | MIT | prod |  |
-| `@types/node` | 24.19.2 | MIT | dev |  |
+| `@types/node` | 24.19.4 | MIT | dev |  |
 | `@typescript/typescript-aix-ppc64` | 7.0.2 | Apache-2.0 | dev |  |
 | `@typescript/typescript-darwin-arm64` | 7.0.2 | Apache-2.0 | dev |  |
 | `@typescript/typescript-darwin-x64` | 7.0.2 | Apache-2.0 | dev |  |
@@ -2396,7 +2396,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `docker/build-push-action` | v7.4.0 | Apache-2.0 | ci |  |
 | `docker/login-action` | v4.8.0 | Apache-2.0 | ci |  |
 | `docker/setup-buildx-action` | v4.4.1 | Apache-2.0 | ci |  |
-| `github/codeql-action/upload-sarif` | v4.39.4 | MIT | ci |  |
+| `github/codeql-action/upload-sarif` | v4.39.5 | MIT | ci |  |
 | `ossf/scorecard-action` | v2.6.0 | Apache-2.0 | ci |  |
 
 ## Go: pgschema trong image backend

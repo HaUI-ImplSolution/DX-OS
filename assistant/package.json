@@ -1,6 +1,6 @@
 {
   "name": "dxos-assistant",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
@@ -20,6 +20,6 @@
   },
   "devDependencies": {
     "typescript": "7.0.2",
-    "@types/node": "24.19.2"
+    "@types/node": "24.19.4"
   }
 }

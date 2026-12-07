@@ -1,6 +1,6 @@
 # Bộ trả lời câu hỏi hội đồng
 
-Những câu hội đồng dễ hỏi hoặc dễ ngắt lời trong lúc trình bày, kèm câu trả lời của đội cho bản `2.2.0`.
+Những câu hội đồng dễ hỏi hoặc dễ ngắt lời trong lúc trình bày, kèm câu trả lời của đội cho bản `2.2.1`.
 Các câu chia theo ba hướng: mã nguồn và phần đã làm, giấy phép, hướng phát triển và các phản bác.
 Mỗi câu mở bằng một dòng trả lời thẳng, rồi đến chi tiết; mỗi câu nói được trong khoảng nửa phút.
 Dòng **Hay bị hỏi ở** cho biết slide nào dễ gặp câu đó; dòng **Bằng chứng** là chỗ mở ngay khi hội đồng muốn xem: đường dẫn trong repository, lệnh, bước CI.
@@ -319,7 +319,7 @@ Mô hình đội tự huấn luyện, không dùng mô hình ngoài; dữ liệu
 
 Đội công khai việc dùng công cụ, người gửi chịu trách nhiệm về từng thay đổi và về giấy phép của nó.
 
-- Đội dùng Claude (Anthropic) và Codex (OpenAI) để viết nháp mã và tài liệu; 443 trong 1406 commit trên `Khuong/main` (hết ngày 06/12/2026) mang dòng `Co-Authored-By` của công cụ, và GitHub hiện chúng ở trang người đóng góp; không phải commit nào dùng công cụ cũng mang dòng đó.
+- Đội dùng Claude (Anthropic) và Codex (OpenAI) để viết nháp mã và tài liệu; 443 trong 1436 commit trên `Khuong/main` (tính đến ngày 07/12/2026) mang dòng `Co-Authored-By` của công cụ, và GitHub hiện chúng ở trang người đóng góp; không phải commit nào dùng công cụ cũng mang dòng đó.
 - Người gửi pull request đọc, chạy và chịu trách nhiệm về từng thay đổi; công cụ không tự gộp vào nhánh nào.
 - Mọi thay đổi đi qua cùng kiểm tra của CI: biên dịch, định dạng, kiểm đầu-cuối, kiểm giấy phép, quét bí mật.
 - Giấy phép của phần đóng góp do người gửi bảo đảm; thư viện mới qua kiểm OSI trước khi thêm, nên mã sinh ra không kéo theo thành phần ngoài danh sách.
@@ -374,7 +374,7 @@ Một lớp giữ lan can cho người và AI cùng làm việc trong tổ chứ
 
 - Lan can nghĩa là quy trình viết ra được, mọi hành động có dấu vết, mọi thay đổi có kiểm soát, dữ liệu ở yên nguồn.
 - Hôm nay là một lõi nguồn mở dựng hệ thống hồ sơ có quy trình từ một tệp mô hình; nó gỡ hai nỗi đau: không chứng minh được và không dám đổi quy trình.
-- Giá trị của phần nhỏ này: kiểm được (tám mục kiểm tự động của kịch bản, mười ba bản phát hành từ `v1.0.0` đến `v2.2.0`, dựng hệ thống từ một tệp trong 71 giây) và là nền: sự kiện có chữ ký, chuỗi bằng chứng, tài khoản máy với vai hẹp và kế hoạch rủi ro đều đã chạy.
+- Giá trị của phần nhỏ này: kiểm được (tám mục kiểm tự động của kịch bản, mười bốn bản phát hành từ `v1.0.0` đến `v2.2.1`, dựng hệ thống từ một tệp trong 71 giây) và là nền: sự kiện có chữ ký, chuỗi bằng chứng, tài khoản máy với vai hẹp và kế hoạch rủi ro đều đã chạy.
 - Ốc đảo và việc mỗi nơi dựng lại cùng một quy trình là hướng phát triển (kho kỹ năng, mạng tri thức), chưa chạy; thang năm bậc ở Slide 4 phân biệt phần đã chạy.
 - **Bằng chứng:** `python3 e2e/api/check_demo.py`; [Ma trận bằng chứng](./evidence-matrix.md); [`docs/TRINH_BAY.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/TRINH_BAY.md) slide 4, 5, 6 và 11; `ROADMAP.md`.
 

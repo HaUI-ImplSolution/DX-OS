@@ -10,8 +10,14 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 [![Release](https://img.shields.io/github/v/release/HaUI-ImplSolution/DX-OS)](https://github.com/HaUI-ImplSolution/DX-OS/releases)
-[![Platform](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-platform.yml/badge.svg)](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-platform.yml)
+[![SBOM](https://img.shields.io/badge/SBOM-CycloneDX-informational.svg)](./sbom/README.md)
+[![REUSE status](https://api.reuse.software/badge/github.com/HaUI-ImplSolution/DX-OS)](https://api.reuse.software/info/github.com/HaUI-ImplSolution/DX-OS)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16682/badge)](https://www.bestpractices.dev/projects/16682)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/HaUI-ImplSolution/DX-OS/badge)](https://scorecard.dev/viewer/?uri=github.com/HaUI-ImplSolution/DX-OS)<br>
+[![Platform](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-platform.yml/badge.svg)](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-platform.yml)
+[![Backend](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-backend.yml/badge.svg)](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-backend.yml)
+[![Frontend](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-frontend.yml/badge.svg)](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-frontend.yml)
+[![Compliance](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-compliance.yml/badge.svg)](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-compliance.yml)
 
 **[Dùng thử](#dùng-thử)** · **[Bắt đầu nhanh](./docs/QUICKSTART.md)** · **[Tài liệu](https://haui-implsolution.github.io/DX-OS/)** · **[Tính năng](./docs/FEATURES.md)** · **[Thay đổi theo bản](./CHANGELOG.md)**
 
@@ -103,25 +109,12 @@ Trên bản tự cài, `dxos demo` tạo cùng bốn tài khoản cùng 40 hồ 
 
 ## Dành cho giám khảo
 
+Trang [Dành cho giám khảo](https://haui-implsolution.github.io/DX-OS/docs/danh-cho-giam-khao) gom ba cách tự kiểm, bảng đối chiếu từng yêu cầu của đề với bằng chứng và các kiểm tra tự động đang chạy.
 Đường ngắn nhất để kiểm DX-OS:
 
 1. Mở bản chạy sẵn ở <https://khuongdev.io.vn/>, đăng nhập theo mục [Dùng thử](#dùng-thử), rồi làm theo [kịch bản trình diễn 15 phút](./docs/DEMO.md).
 2. Hoặc tự cài bằng hai lệnh ở mục [Bắt đầu nhanh](#bắt-đầu-nhanh).
 3. Đối chiếu từng tính năng với bài kiểm của nó ở [ma trận bằng chứng](https://haui-implsolution.github.io/DX-OS/docs/evidence-matrix), và với thang chấm kho mã ở [bảng rà soát PoF](https://haui-implsolution.github.io/DX-OS/docs/pof-audit).
-
-### Đối chiếu với đề thi
-
-Đề OLP 2026 nêu bốn không gian cần chạm tới; Một cửa sinh viên và các nghiệp vụ khác là tệp mô hình, tức ứng dụng của Tầng 3.
-
-| Không gian | DX-OS làm gì |
-|---|---|
-| H, môi trường số chung | Một lần đăng nhập; vai và đơn vị khai trong mô hình; mỗi người chỉ thấy phần việc của mình |
-| P, rào chắn và luồng tự động | Trạng thái chỉ đổi qua quy trình; hạn xử lý, quá hạn và leo thang; việc sau khi duyệt chạy qua hàng đợi và được thử lại |
-| D, một nguồn sự thật | Dữ liệu, lịch sử và hàng đợi cùng một cơ sở dữ liệu; lịch sử chống sửa; thay đổi báo ra ngoài bằng webhook có chữ ký |
-| I, trí tuệ nhân tạo | Trợ lý nghiệp vụ dùng bộ phân loại hồ sơ tiếng Việt tự huấn luyện, chạy trên CPU; AI soạn mô hình chỉ lưu được bản nháp; người dùng xác nhận trước khi lưu hay áp dụng |
-
-Phạm vi AI hiện có ở mục [Giới hạn đã biết](#giới-hạn-đã-biết).
-Đối chiếu chi tiết bốn nguyên lý kỹ thuật của đề ở [`DANH_GIA.md`](./docs/dynamic-core/DANH_GIA.md); cách chạy từng việc ở [`docs/DEMO.md`](./docs/DEMO.md#slide-11-dự-phòng-bốn-nguyên-lý-của-đề-phép-thử-lan-can).
 
 ## Giới hạn đã biết
 

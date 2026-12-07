@@ -27,3 +27,32 @@
   display: table;
   width: 100%;
 }
+
+/* Navbar and footer share the look of the landing page. */
+.navbar {
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  background: color-mix(in srgb, var(--ifm-background-color) 72%, transparent);
+  border-bottom: 1px solid var(--ifm-toc-border-color);
+  box-shadow: none;
+}
+
+.navbar__title {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.navbar__logo {
+  height: 2rem;
+}
+
+.navbar__item.dropdown--right + .navbar__item,
+.navbar__items--right > :has(> [role='group']) {
+  margin-inline: 0.5rem;
+}
+
+.footer--dark {
+  --ifm-footer-background-color: #090d26;
+  --ifm-footer-link-hover-color: #c9d3ff;
+  border-top: 1px solid rgba(160, 175, 255, 0.17);
+}

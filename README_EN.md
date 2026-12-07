@@ -10,8 +10,14 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 [![Release](https://img.shields.io/github/v/release/HaUI-ImplSolution/DX-OS)](https://github.com/HaUI-ImplSolution/DX-OS/releases)
-[![Platform](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-platform.yml/badge.svg)](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-platform.yml)
+[![SBOM](https://img.shields.io/badge/SBOM-CycloneDX-informational.svg)](./sbom/README.md)
+[![REUSE status](https://api.reuse.software/badge/github.com/HaUI-ImplSolution/DX-OS)](https://api.reuse.software/info/github.com/HaUI-ImplSolution/DX-OS)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16682/badge)](https://www.bestpractices.dev/projects/16682)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/HaUI-ImplSolution/DX-OS/badge)](https://scorecard.dev/viewer/?uri=github.com/HaUI-ImplSolution/DX-OS)<br>
+[![Platform](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-platform.yml/badge.svg)](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-platform.yml)
+[![Backend](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-backend.yml/badge.svg)](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-backend.yml)
+[![Frontend](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-frontend.yml/badge.svg)](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-frontend.yml)
+[![Compliance](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-compliance.yml/badge.svg)](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-compliance.yml)
 
 **[Try it](#try-it)** · **[Quick start](./docs/en/QUICKSTART_EN.md)** · **[Docs](https://haui-implsolution.github.io/DX-OS/en/)** · **[Features](./docs/en/FEATURES_EN.md)** · **[Changelog](./CHANGELOG.md)**
 
@@ -103,25 +109,12 @@ On a self-hosted install, `dxos demo` creates the same four accounts with 40 sam
 
 ## For judges
 
+The [For judges](https://haui-implsolution.github.io/DX-OS/docs/danh-cho-giam-khao) page (Vietnamese) gathers three ways to check for yourself, a table matching each requirement of the brief with its evidence, and the automated checks that run.
 The shortest way to check DX-OS:
 
 1. Open the running instance at <https://khuongdev.io.vn/>, sign in as described in [Try it](#try-it), then follow the [15-minute demo script](./docs/DEMO.md) (Vietnamese).
 2. Or install it yourself with the two commands in [Quick start](#quick-start).
 3. Match each feature with its test in the [evidence matrix](https://haui-implsolution.github.io/DX-OS/docs/evidence-matrix), and the repository against the scoring scale in the [PoF audit](https://haui-implsolution.github.io/DX-OS/docs/pof-audit) (both Vietnamese).
-
-### Against the brief
-
-The OLP 2026 brief names four spaces to reach; the student one-stop service and the other businesses are model files, which are the applications of Tier 3.
-
-| Space | What DX-OS does |
-|---|---|
-| H, shared digital environment | One sign-in; roles and units declared in the model; each person sees only their own work |
-| P, guard rails and automatic flows | A status changes only through the workflow; deadlines, overdue records and escalation; work after approval runs through a queue and is retried |
-| D, one source of truth | Data, history and queue in one database; tamper-evident history; every change reported outside by a signed webhook |
-| I, artificial intelligence | A business assistant with a Vietnamese record classifier the team trained, running on CPU; the AI that drafts models can only save a draft; the user confirms before saving or applying |
-
-The scope of the AI today is in [Known limits](#known-limits).
-The detailed match of the four technical principles of the brief is in [`DANH_GIA.md`](./docs/dynamic-core/DANH_GIA.md) (Vietnamese); how to run each one is in [`docs/DEMO.md`](./docs/DEMO.md#slide-11-dự-phòng-bốn-nguyên-lý-của-đề-phép-thử-lan-can) (Vietnamese).
 
 ## Known limits
 

@@ -104,22 +104,7 @@ Chỉ tệp chưa từng áp dụng, có kế hoạch an toàn và không có l�
 
 ## 5. Một yêu cầu đi qua API chung
 
-```mermaid
-sequenceDiagram
-  participant C as Client
-  participant G as APISIX
-  participant D as dx-engine
-  participant P as PostgreSQL
-  participant F as Flowable
-  C->>G: POST /api/v1/data/equipment/loan (token)
-  G->>D: chuyển tiếp, giữ token
-  D->>D: kiểm token, lấy vai, tra mô hình
-  D->>D: kiểm quyền, kiểm kiểu và quy tắc của từng trường
-  D->>P: INSERT (tham số hóa)
-  D->>F: khởi động quy trình của họ mẫu
-  Note over D,F: cùng một giao dịch
-  D-->>C: bản ghi, status = submitted
-```
+![Đường đi của một yêu cầu: Client gọi APISIX, dx-engine kiểm token, quyền và quy tắc, rồi ghi PostgreSQL và khởi động quy trình Flowable trong cùng một giao dịch](website/docs/images/vi/request-path.png)
 
 - **Tên và truy vấn:** tên bảng và cột chỉ lấy từ mô hình đã kiểm, giá trị luôn đi qua tham số; tên trường hay toán tử không có trong mô hình bị từ chối (400).
 - **Quyền:** các phạm vi của những vai người gọi có được hợp lại: `all` và `read` chạm mọi dòng, `own` chạm dòng do người gọi tạo, `unit` chạm dòng thuộc đơn vị của người gọi, `assigned` chạm dòng giao cho người gọi.
@@ -231,21 +216,7 @@ Flowable đặt `search_path` của kết nối nó dùng về `engine` và khô
 
 Đường đi của một bản nháp mô hình soạn bằng AI:
 
-```mermaid
-sequenceDiagram
-  participant U as Quản trị viên
-  participant A as Agent của quản trị viên
-  participant S as authoring
-  participant K as Keycloak
-  participant D as dx-engine
-  participant L as Dịch vụ AI (tùy chọn)
-  A->>S: gọi công cụ qua MCP (/mcp)
-  U->>S: trò chuyện trên Console
-  S->>L: lời người soạn, tệp mô hình
-  S->>K: đổi token của người gọi
-  S->>D: đọc, kiểm tệp, lưu bản nháp
-  U->>D: xem lại bản nháp rồi áp dụng
-```
+![Đường đi của một bản nháp: Agent hoặc quản trị viên gọi dịch vụ soạn, dịch vụ soạn hỏi dịch vụ AI, đổi token ở Keycloak và lưu bản nháp ở dx-engine; quản trị viên xem lại rồi áp dụng](website/docs/images/vi/authoring-path.png)
 
 ## 13. Đối chiếu với yêu cầu của đề
 

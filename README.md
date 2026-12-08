@@ -34,6 +34,19 @@ Cách viết tệp và các mẫu có sẵn ở [`docs/MODEL.md`](./docs/MODEL.m
 
 Toàn bộ hệ thống lắp từ phần mềm nguồn mở có giấy phép được OSI công nhận, tự cài trên máy của bạn, dữ liệu nằm hoàn toàn ở đó.
 
+## Tầm nhìn
+
+DX-OS muốn tổ chức, doanh nghiệp nhỏ dám giao việc cho AI: quy trình được viết ra, hệ thống ép đúng như thế, và người giữ quyền quyết định.
+
+Khi quy trình đã là một tệp, đội hướng tới ba bước:
+
+1. **Dùng lại:** một kho chung, nơi người đến sau lấy quy trình về rồi chỉnh cho hợp với mình.
+2. **Nối các nơi:** mỗi nơi tự giữ tri thức của mình, còn Agent biết phải hỏi ở đâu.
+3. **Thành chuẩn:** đủ nhiều nơi cùng mô tả quy trình theo một cách.
+
+Hiện đã có tệp mô hình và các mẫu dùng lại được; kho chung và việc nối các nơi chưa làm.
+Chi tiết ở [`ROADMAP.md`](./ROADMAP.md).
+
 ## Điểm nổi bật
 
 - **Một tệp dựng cả hệ thống:** bảng dữ liệu, tài khoản, vai, quy trình, màn hình và tài liệu API đều sinh từ tệp mô hình.

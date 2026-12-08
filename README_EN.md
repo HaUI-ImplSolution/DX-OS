@@ -34,6 +34,19 @@ How to write the file and the ready templates are in [`docs/MODEL_EN.md`](./docs
 
 The whole system is assembled from open-source software under OSI-approved licenses, installs on your own machine, and the data stays there.
 
+## Vision
+
+DX-OS wants organizations and small businesses to dare to hand work to AI: the process is written down, the system enforces it as written, and people keep the right to decide.
+
+Once a process is a file, the team aims for three steps:
+
+1. **Reuse:** a shared repository where the next adopter takes a process and adjusts it to fit.
+2. **Connect:** each place keeps its own knowledge, and an Agent knows where to ask.
+3. **Become a standard:** enough places describe their processes the same way.
+
+The model file and reusable templates exist today; the shared repository and the connections between places are not built yet.
+Details are in [`ROADMAP.md`](./ROADMAP.md) (Vietnamese).
+
 ## Highlights
 
 - **One file builds the whole system:** data tables, accounts, roles, workflow, screens and API documentation are all generated from the model file.

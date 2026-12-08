@@ -7,7 +7,8 @@ Hướng thiết kế và phạm vi đầy đủ ở [`docs/dynamic-core/README.
 
 ![Sơ đồ kiến trúc DX-OS: người dùng, ứng dụng và Agent gọi vào qua cổng APISIX, lõi dx-engine nối Keycloak, PostgreSQL, SeaweedFS và ClamAV, cùng trợ lý nghiệp vụ và dịch vụ soạn mô hình bằng AI](website/docs/images/video/architecture.gif)
 
-- **Tầng 1, lõi:** không có trang nào do đội viết; mọi thứ qua API.
+- **Tầng 1, lõi (headless):** không có giao diện, không có trang nào do đội viết; mọi thứ qua API.
+  Lõi dùng nguyên bản Keycloak (định danh), APISIX (cổng API), PostgreSQL và SeaweedFS (dữ liệu), Flowable (quy trình).
 - **Tầng 2:** giao diện đọc metadata của lõi, cùng portal, màn hình giám sát, trợ lý nghiệp vụ, dịch vụ soạn mô hình bằng AI và lệnh `dxos`.
 - **Tầng 3:** chỉ là tệp mô hình, không có mã.
 - Chữ người dùng đọc do frontend quyết định: backend trả thông báo tiếng Anh kèm `errorCode`, frontend dịch theo `frontend/src/shell/backendMessages.ts`.

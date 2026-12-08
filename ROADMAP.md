@@ -24,8 +24,8 @@ Mọi việc dưới đây giữ hướng đó: thêm nghiệp vụ là thêm t�
 
 Các ý dưới đây là hướng muốn đi, DX-OS chưa có.
 
-- **Kho quy trình dùng lại được:** một kho công khai, nơi mỗi quy trình đi kèm tệp mô hình, hướng dẫn cho Agent, bài kiểm tự động và dữ liệu mẫu, có dấu đã kiểm và đưa bản cập nhật tới nơi đang dùng.
-- **Mạng tri thức:** tri thức ở yên nơi sinh ra, và một bản đồ chỉ cho Agent biết phải hỏi ở đâu mà không gom dữ liệu về một chỗ; tệp mô hình đã khai mỗi nơi giữ gì và ai được xem, nên bản đồ có thể sinh ra từ đó.
+- **Dùng lại:** một kho quy trình công khai, nơi mỗi quy trình đi kèm tệp mô hình, hướng dẫn cho Agent, bài kiểm tự động và dữ liệu mẫu, có dấu đã kiểm và đưa bản cập nhật tới nơi đang dùng.
+- **Nối các nơi:** một mạng tri thức, ở đó tri thức ở yên nơi sinh ra, và một bản đồ chỉ cho Agent biết phải hỏi ở đâu mà không gom dữ liệu về một chỗ; tệp mô hình đã khai mỗi nơi giữ gì và ai được xem, nên bản đồ có thể sinh ra từ đó.
 - **Thành chuẩn:** khi đủ nhiều nơi cùng mô tả quy trình theo một cách, định dạng tệp mô hình có thể thành chuẩn chung để các công cụ khác cùng đọc.
 
 ## Đã cân nhắc và không làm

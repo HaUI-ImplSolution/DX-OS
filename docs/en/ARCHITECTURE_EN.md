@@ -7,7 +7,8 @@ The design direction and the full scope are in [`docs/dynamic-core/README.md`](h
 
 ![DX-OS architecture diagram: users, applications and agents call in through the APISIX gateway, and the dx-engine core connects Keycloak, PostgreSQL, SeaweedFS and ClamAV, with the business assistant and the AI model authoring service beside it](../../website/docs/images/video/architecture.gif)
 
-- **Tier 1, the core:** no page is written by the team; everything goes through the API.
+- **Tier 1, the core (headless):** it has no user interface and no page written by the team; everything goes through the API.
+  The core uses Keycloak (identity), APISIX (API gateway), PostgreSQL and SeaweedFS (data) and Flowable (workflow) unmodified.
 - **Tier 2:** the interface that reads the metadata of the core, plus the portal, the monitoring screen, the business assistant, the AI model authoring service and the `dxos` command.
 - **Tier 3:** only model files, with no code.
 - The text that users read is decided by the frontend: the backend returns an English message with an `errorCode`, and the frontend translates it by `frontend/src/shell/backendMessages.ts`.

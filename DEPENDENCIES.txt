@@ -4,6 +4,11 @@ Copyright 2026 HaUI-ImplSolution
 Sản phẩm dự thi OLP Phần mềm nguồn mở 2026 (khối thi DX-OS, VFOSSA),
 phát triển tại Trường Công nghệ Thông tin và Truyền thông, Đại học Công nghiệp Hà Nội.
 
+XEM NHANH
+- Phiên bản: từng gói ở docs/DEPENDENCY_INVENTORY.md; phiên bản image và công cụ ghi cạnh tên ở mục 4.
+- Giấy phép: mục 2 (backend), mục 3 (web), mục 4 (hạ tầng và công cụ).
+- Nguồn: mục 6; gói Maven và npm ở sbom/.
+
 Bản quyền và giấy phép của mã nguồn, thành phần bên thứ ba, mô hình và dữ liệu dùng trong sản phẩm.
 Văn bản giấy phép đầy đủ: LICENSE (Apache-2.0); thông báo ghi công: NOTICE.
 Danh mục từng gói kèm phiên bản và giấy phép: docs/DEPENDENCY_INVENTORY.md, do .github/scripts/check_license_inventory.py sinh.

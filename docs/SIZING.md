@@ -1,6 +1,8 @@
 # Cỡ cấu hình và tải đồng thời
 
 Tài liệu này trả lời hai câu hỏi: lõi chịu được bao nhiêu người dùng đồng thời, và cấu hình nhỏ nhất đáp ứng ngưỡng công bố là bao nhiêu nhân.
+
+**Kết quả chính:** từ 4 nhân trở lên đạt ngưỡng đến 100 người dùng đồng thời, 2 nhân đạt đến 75; ở 200 người dùng đồng thời không cấu hình nào đạt.
 Số liệu do `e2e/api/load_test.py` đo trên một stack tạm, ngày 2026-11-12.
 Mọi số là cận dưới vì bộ tạo tải chạy cùng máy với hệ thống được đo.
 

@@ -7,7 +7,8 @@ The design direction and the full scope are in [`docs/dynamic-core/README.md`](h
 
 ![DX-OS architecture diagram: users, applications and agents call in through the APISIX gateway, and the dx-engine core connects Keycloak, PostgreSQL, SeaweedFS and ClamAV, with the business assistant and the AI model authoring service beside it](../../website/docs/images/video/architecture.gif)
 
-- **Tier 1, the core:** no page is written by the team; everything goes through the API.
+- **Tier 1, the core (headless):** it has no user interface and no page written by the team; everything goes through the API.
+  The core uses Keycloak (identity), APISIX (API gateway), PostgreSQL and SeaweedFS (data) and Flowable (workflow) unmodified.
 - **Tier 2:** the interface that reads the metadata of the core, plus the portal, the monitoring screen, the business assistant, the AI model authoring service and the `dxos` command.
 - **Tier 3:** only model files, with no code.
 - The text that users read is decided by the frontend: the backend returns an English message with an `errorCode`, and the frontend translates it by `frontend/src/shell/backendMessages.ts`.
@@ -104,22 +105,7 @@ Only a file that was never applied, has a safe plan and has no interrupted run i
 
 ## 5. A request through the common API
 
-```mermaid
-sequenceDiagram
-  participant C as Client
-  participant G as APISIX
-  participant D as dx-engine
-  participant P as PostgreSQL
-  participant F as Flowable
-  C->>G: POST /api/v1/data/equipment/loan (token)
-  G->>D: forward, keeping the token
-  D->>D: check the token, take the roles, look up the model
-  D->>D: check permissions, check the type and rules of each field
-  D->>P: INSERT (parameterized)
-  D->>F: start the workflow of the family
-  Note over D,F: one transaction
-  D-->>C: the record, status = submitted
-```
+![Path of a request: the client calls APISIX, dx-engine checks the token, permissions and rules, then writes to PostgreSQL and starts the Flowable workflow in one transaction](../../website/docs/images/en/request-path.png)
 
 - **Names and queries:** table and column names come only from the checked model, values always go through parameters; a field name or operator that is not in the model is refused (400).
 - **Permissions:** the scopes of the roles the caller holds are combined: `all` and `read` touch every row, `own` touches the rows the caller created, `unit` touches the rows of the caller's unit, `assigned` touches the rows assigned to the caller.
@@ -231,21 +217,7 @@ Flowable sets the `search_path` of the connection it uses to `engine` and does n
 
 The path of a model draft authored with AI:
 
-```mermaid
-sequenceDiagram
-  participant U as Administrator
-  participant A as Agent of the administrator
-  participant S as authoring
-  participant K as Keycloak
-  participant D as dx-engine
-  participant L as AI service (optional)
-  A->>S: call tools over MCP (/mcp)
-  U->>S: chat in the console
-  S->>L: words of the author, model files
-  S->>K: exchange the token of the caller
-  S->>D: read, check files, save a draft
-  U->>D: review the draft, then apply
-```
+![Path of a draft: the agent or the administrator calls the authoring service, which asks the AI service, exchanges the token at Keycloak and saves a draft in dx-engine; the administrator reviews it and applies](../../website/docs/images/en/authoring-path.png)
 
 ## 13. Match with the requirements of the brief
 

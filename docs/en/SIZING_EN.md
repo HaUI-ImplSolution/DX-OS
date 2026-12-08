@@ -1,6 +1,8 @@
 # Sizing and concurrent load
 
 This document answers two questions: how many concurrent users the core can take, and how many cores the smallest configuration needs to meet the published threshold.
+
+**Main result:** 4 cores and above meet the threshold up to 100 concurrent users, 2 cores up to 75; no configuration meets it at 200 concurrent users.
 The figures were measured by `e2e/api/load_test.py` on a temporary stack, on 2026-11-12.
 Every figure is a lower bound because the load generator runs on the same machine as the system being measured.
 

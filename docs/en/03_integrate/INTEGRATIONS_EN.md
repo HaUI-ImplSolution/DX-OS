@@ -1,7 +1,7 @@
-# Integrating with outside systems
+# DX-OS reports to outside systems
 
 A document for the person who connects an outside system to DX-OS: event webhooks, the API for pulling events, tamper-evident history and the data lake.
-Installation and the `dxos` commands are in [Install and operations](../OPERATIONS.md) (Vietnamese); logs and audit are in [Monitoring and logs](./MONITORING_EN.md).
+Installation and the `dxos` commands are in [Install and operations](../../04_operate/OPERATIONS.md) (Vietnamese); logs and audit are in [Monitoring and logs](../04_operate/MONITORING_EN.md).
 Connecting a reporting tool straight to the business data with a read-only role is in [Connecting a reporting tool](./REPORTING_EN.md).
 
 ## Event webhooks
@@ -168,7 +168,7 @@ If the store cannot be read (a wrong key, SeaweedFS is not running), the command
 The command checks the row count and the SHA-256 of the file against the manifest before it runs the SQL; with no `--file`, with a wildcard, or with a file that is not in the manifest, the command exits with code 1.
 The command supports bound parameters with `--param`, switches off access to outside paths before it runs the SQL, and needs no database permission to be granted to a reporting tool.
 The command runs on the install machine with the object store key in `.env`, so only someone who may operate the deployment folder can use it.
-Examples and the parameter syntax are in [Install and operations](../OPERATIONS.md#lưu-trữ-hồ-sơ-đã-đóng) (Vietnamese).
+Examples and the parameter syntax are in [Install and operations](../../04_operate/OPERATIONS.md#lưu-trữ-hồ-sơ-đã-đóng) (Vietnamese).
 
 ### On a schedule
 

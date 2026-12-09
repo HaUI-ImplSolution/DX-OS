@@ -1,7 +1,7 @@
 # Features
 
 The full list of what DX-OS can do, written in plain words.
-Each feature is matched with its test in the [evidence matrix](https://haui-implsolution.github.io/DX-OS/docs/evidence-matrix) (Vietnamese); the known limits are in [`BACKLOG.md`](../dynamic-core/BACKLOG.md) (Vietnamese).
+Each feature is matched with its test in the [evidence matrix](https://haui-implsolution.github.io/DX-OS/docs/evidence-matrix) (Vietnamese); the known limits are in [`BACKLOG.md`](../../dynamic-core/BACKLOG.md) (Vietnamese).
 
 ## Model declaration
 
@@ -103,7 +103,7 @@ Each feature is matched with its test in the [evidence matrix](https://haui-impl
   There is a backup you can verify, services that restart by themselves, virus scanning of attachments, and operational metrics that your own monitoring tool can read.
 - **Single sign-on.**
   Through Keycloak, with an optional one-time code for administrators.
-- **[Business assistant](../../assistant/README.md) (Vietnamese).**
+- **[Business assistant](../../../assistant/README.md) (Vietnamese).**
   An AI model that the team trained, running with the install on your own server.
   It reads the content of a record to suggest how to fill it in, with the words used as evidence, and points out the records that should be looked at again.
   The user confirms before anything is saved.

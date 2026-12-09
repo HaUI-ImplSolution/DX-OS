@@ -29,7 +29,7 @@ The full specification is the OpenAPI document (`/v3/api-docs`) of the running b
 
 ## Operational metrics
 
-The name, type and labels of the `dxos_*` metrics at `/actuator/prometheus` (the table is in [`docs/MONITORING.md`](./MONITORING_EN.md)) stay the same within a major release; adding a metric or adding a value to a label is allowed in a minor release.
+The name, type and labels of the `dxos_*` metrics at `/actuator/prometheus` (the table is in [`docs/04_operate/MONITORING.md`](./MONITORING_EN.md)) stay the same within a major release; adding a metric or adding a value to a label is allowed in a minor release.
 Removing or renaming a metric, changing its type or meaning, and adding a new label to an existing metric happen only in the next major release.
 The standard JVM, database and HTTP metrics are produced by libraries and follow the library release, so the DX-OS table does not cover them.
 
@@ -42,10 +42,10 @@ A model file records `format`, the number of the format; it is currently `1`.
 - Within a major release, a file that was valid in the previous release stays valid.
 - When a check rule is tightened, a new file that breaks it is refused at once; the change must say how the rule treats saved versions, and a running model must not disappear silently.
 - A saved version that breaks the rule, but is still safe once the offending part is dropped, keeps running with that part dropped and a warning (today only an `auto_close` that calls an action requiring a note); if it cannot be dropped, the model is left out of operation, listed with the reason and measured by `dxos_models_left_out`.
-- The core upgrades a file of an older format in memory when it reads it; `dxos model upgrade` previews and writes the upgraded file (see `docs/MODEL.md`).
-- `dxos lint` reads the file with the same reader, so it accepts the same formats as the core and refuses a format newer than the core (see `docs/MODEL.md`).
+- The core upgrades a file of an older format in memory when it reads it; `dxos model upgrade` previews and writes the upgraded file (see `docs/02_build/MODEL.md`).
+- `dxos lint` reads the file with the same reader, so it accepts the same formats as the core and refuses a format newer than the core (see `docs/02_build/MODEL.md`).
 
-Changing a running model goes through a plan: the core says beforehand which changes can move the data and which are refused, and why (see [`docs/MODEL.md`](./MODEL_EN.md)).
+Changing a running model goes through a plan: the core says beforehand which changes can move the data and which are refused, and why (see [`docs/02_build/MODEL.md`](../02_build/MODEL_EN.md)).
 
 ## Webhooks and events
 
@@ -55,7 +55,7 @@ Every message has a `schemaVersion`, currently `1`.
 - Removing a field or changing its meaning raises `schemaVersion` in the next major release.
 - Receivers should ignore unknown fields and read `schemaVersion` before interpreting the content.
 
-The `X-Dxos-Signature` signature and the convention of de-duplicating by `eventId` stay the same within a major release; details are in [`docs/INTEGRATIONS.md`](./INTEGRATIONS_EN.md).
+The `X-Dxos-Signature` signature and the convention of de-duplicating by `eventId` stay the same within a major release; details are in [`docs/03_integrate/INTEGRATIONS.md`](../03_integrate/INTEGRATIONS_EN.md).
 
 ## Database
 

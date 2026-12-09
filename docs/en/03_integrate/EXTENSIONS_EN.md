@@ -1,4 +1,4 @@
-# Developing at the extension points
+# Writing extensions: your application connects to DX-OS
 
 DX-OS keeps common business logic in the model file and leaves specific logic outside the core.
 This document shows how to connect your own service, event receiver and interface to a running system without putting the entity names, roles or flows of a particular field into the core code.
@@ -16,7 +16,7 @@ It does not mean a model may change its fields without the integration code bein
 | An outside interface running at its own origin | Stable | Register a public client with `dxos client browser add`; redirects and CORS use an exact list, with no wildcard |
 | A page or a form component in the Tier 2 web app | Source customization | You must edit and rebuild the frontend image; there is no plugin registry or compatibility check yet |
 | A custom route under the DX-OS gateway | Stable | The `deploy/apisix/local.yaml` of the install is checked and merged with the core configuration; it is kept unchanged on upgrade |
-| A custom workflow | Stable by declaration | Declare `states` and `actions` in the model file, not a plugin; see [Writing a model file](./MODEL_EN.md#declaring-or-extending-a-workflow-yourself) |
+| A custom workflow | Stable by declaration | Declare `states` and `actions` in the model file, not a plugin; see [Writing a model file](../02_build/MODEL_EN.md#declaring-or-extending-a-workflow-yourself) |
 
 Prefer the model file and the common API before writing code.
 A service that only calls the DX-OS API does not need a route added to the APISIX of DX-OS.
@@ -51,7 +51,7 @@ Each client holds exactly one role of one model.
 The API of another model, the administration API and the user API return `403`.
 Switch to another role of the same model with `dxos client role <name> --role <role>` or the **Change role** button on the **Outside applications** page; the client id and the secret stay the same, and the tokens already issued keep the old role until they expire.
 To switch to another model, delete the client and register it again; the records the client already created remain.
-An install shared by several integrated systems groups the clients and models of each system into a project, with `--project` when registering or on the **Project** page; see [the Projects section of `OPERATIONS.md`](../OPERATIONS.md#dự-án) (Vietnamese).
+An install shared by several integrated systems groups the clients and models of each system into a project, with `--project` when registering or on the **Project** page; see [the Projects section of `OPERATIONS.md`](../../04_operate/OPERATIONS.md#dự-án) (Vietnamese).
 
 ### 2. Get the token and the OpenAPI of the model
 
@@ -133,7 +133,7 @@ Invoke-RestMethod -Headers @{ Authorization = "Bearer $token" } `
 When you create a record or call an action, generate a stable key for the business request itself and send it in the `Idempotency-Key` header.
 Sending the same key with the same content again returns the first result; using the same key for other content returns `409`.
 When you edit a record, send the `version` you read and handle `ERR_CONCURRENT_MODIFICATION` instead of overwriting.
-If you already have a CSV file to load, use `dxos import` ([Install and operations](../OPERATIONS.md#nhập-hồ-sơ-từ-tệp-csv), Vietnamese) instead of writing a script.
+If you already have a CSV file to load, use `dxos import` ([Install and operations](../../04_operate/OPERATIONS.md#nhập-hồ-sơ-từ-tệp-csv), Vietnamese) instead of writing a script.
 
 Do not write to PostgreSQL directly and do not change the `status` column through the data API.
 Every status change goes through `/actions/{action}` so that the rules, Flowable, the history and the events are all applied together.
@@ -200,7 +200,7 @@ The model file chooses the target with a key at the top of the file:
 webhook: extension_worker
 ```
 
-The details of reloading the configuration, retry, order and payload are in [Integrating with outside systems](./INTEGRATIONS_EN.md#event-webhooks).
+The details of reloading the configuration, retry, order and payload are in [DX-OS reports to outside systems](./INTEGRATIONS_EN.md#event-webhooks).
 
 ### 2. Handle it safely
 

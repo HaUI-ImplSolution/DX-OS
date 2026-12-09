@@ -92,7 +92,7 @@ A model saved earlier that has a duplicate key still runs, the later key is used
 Lint checks only the file, so `dxos plan` also compares the file with the running model, the webhook target and the existing data.
 A valid lint result does not mean `apply` succeeds; a lint result with errors means `plan` refuses exactly those errors too.
 
-`dxos conformance <model>` runs on a running system and checks the guard rails of the core for the applied model; how to run it and its conditions are in [Install and operations](../OPERATIONS.md#kiểm-tệp-mô-hình-và-rào-chắn-của-lõi) (Vietnamese).
+`dxos conformance <model>` runs on a running system and checks the guard rails of the core for the applied model; how to run it and its conditions are in [Install and operations](../../04_operate/OPERATIONS.md#kiểm-tệp-mô-hình-và-rào-chắn-của-lõi) (Vietnamese).
 
 ## Fields and units
 
@@ -251,7 +251,7 @@ A change that raises one and lowers the other, like `own` to `read`, or that nei
   The target name is declared in `deploy/webhooks/targets.yml` like the target of `webhook`; a name that is not in the file makes the model refused.
   The service is asked after every rule of the workflow has been met and before the status changes.
   A refused action returns 403 `ERR_ACTION_NOT_ALLOWED` with `data.reason` `CHECK_DENIED` and `data.code` the code that the service returned.
-  When the service does not answer or answers wrongly, what happens is decided by the `on_error` of the target; how to declare it and the protocol are in [Integrating with outside systems](./INTEGRATIONS_EN.md#checking-before-a-status-change).
+  When the service does not answer or answers wrongly, what happens is decided by the `on_error` of the target; how to declare it and the protocol are in [DX-OS reports to outside systems](../03_integrate/INTEGRATIONS_EN.md#checking-before-a-status-change).
   The automatic closing action of `auto_close` does not ask the service.
 - When there is a `family`, the declared entries override the keys of the workflow template one by one; write `null` to remove a status or an action of the template.
 - `withdraw` and the status `withdrawn` are reserved names: declaring `withdraw: {from: [...]}` makes the platform add the status `withdrawn` by itself, and this action is always performed by the submitter.
@@ -259,7 +259,7 @@ A change that raises one and lowers the other, like `own` to `read`, or that nei
 - Each status that is not final must have an action going out, and at least one action going out with no `when`, so a record always has a way forward; every status must be reachable from `initial`, a final status has no action going out, and there must be at least one final status.
 - `auto_close` is the time to wait for the submitter before the system performs an action in their place.
   The `work_item` family accepts the short form `auto_close: 7d` (the action `confirm`); in other cases write `auto_close: {after: 7d, action: <an action of the submitter>}`.
-  The action of `auto_close` must not set `needs_note: true`, because the system does not write a note; a file that violates this is refused on checking, while a saved version that violates it runs with `auto_close` dropped and a warning (see [Install and operations](../OPERATIONS.md#mô-hình-đã-lưu-không-còn-qua-bộ-kiểm), Vietnamese).
+  The action of `auto_close` must not set `needs_note: true`, because the system does not write a note; a file that violates this is refused on checking, while a saved version that violates it runs with `auto_close` dropped and a warning (see [Install and operations](../../04_operate/OPERATIONS.md#mô-hình-đã-lưu-không-còn-qua-bộ-kiểm), Vietnamese).
 - A workflow that differs from the original template runs on its own BPMN, generated from the declared statuses and actions when the model is applied.
 - Changing the first status, adding or removing a status, or changing `from`, `to`, `by` or `when` of an action while records are not yet in a final status makes the plan refused.
 - Changing a label, `role`, `require`, the statuses of `withdraw` or the list `handler` is safe and takes effect at once, even for records that are open.
@@ -400,7 +400,7 @@ The message of an `escalated` row also carries `level` (the level, from 1) and `
 - `default` fills in a value for a new required field on a table that already has rows; a multiple-choice field takes a list.
 - Changing the type of an existing field (even from single choice to multiple choice) is refused; add a new field instead of changing the type.
 - Renaming a field that has `min`, `max` or `pattern` keeps the data and renames its constraints too.
-- Preview, apply, rollback and the related commands are in [Install and operations](../OPERATIONS.md#cài-đặt-và-lệnh-dxos) (Vietnamese) and [API](./API_EN.md).
+- Preview, apply, rollback and the related commands are in [Install and operations](../../04_operate/OPERATIONS.md#cài-đặt-và-lệnh-dxos) (Vietnamese) and [API](../03_integrate/API_EN.md).
 
 ## Business assistant tasks
 

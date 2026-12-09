@@ -10,7 +10,7 @@ The `seaweedfs` service is declared in [`deploy/docker-compose.yml`](https://git
 - The log of `seaweedfs` holds only warnings and errors (`-v=-1` in compose); change it to `-v=0` to see informational logs.
 - The bucket `S3_BUCKET` (default `dxos-uploads`) is private, and the backend creates it at startup.
 - The object key is `<uuid>.<file extension>`, with the metadata `uploaded-by` (the `sub` of the uploader) and `source`.
-- The backend scans files for malware with ClamAV (`STORAGE_SCAN_HOST`, see [Install and operations](../OPERATIONS.md), Vietnamese) before handling them; an infected file is refused and never touches the store.
+- The backend scans files for malware with ClamAV (`STORAGE_SCAN_HOST`, see [Install and operations](../../04_operate/OPERATIONS.md), Vietnamese) before handling them; an infected file is refused and never touches the store.
 - The backend checks the file name and type (`engine.files.allowed-extensions`) before saving, and refuses a file with a RAR signature because the project's ClamAV cannot open RAR; clients never write to the store directly.
 - A file larger than `spring.servlet.multipart.max-file-size` (10 MB by default) is refused with `413` and `ERR_PAYLOAD_TOO_LARGE`; the web app checks the size before sending.
 - The client receives a download link with an expiry (15 minutes by default, `storage.presign-ttl`), signed for the address the client used to call the API, so the file can be downloaded through any address of the gateway.
@@ -27,7 +27,7 @@ The `seaweedfs` service is declared in [`deploy/docker-compose.yml`](https://git
 | `GATEWAY_PUBLIC_URL` | The gateway address that browsers use, used to sign links when there is no request |
 
 The data lives in `deploy/data/seaweedfs` (a bind mount) and is lost when `deploy/reset.sh` runs.
-`deploy/backup.sh` backs up this folder together with the database, see [Install and operations](../OPERATIONS.md) (Vietnamese).
+`deploy/backup.sh` backs up this folder together with the database, see [Install and operations](../../04_operate/OPERATIONS.md) (Vietnamese).
 
 ## Limits
 

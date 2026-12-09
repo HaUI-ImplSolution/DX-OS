@@ -3,7 +3,7 @@
 A document for the person who watches the system: the gateway log, sign-in events, rate limits, the audit inside the backend, the metrics for Prometheus and the monitoring screen.
 Every request into the stack goes through the APISIX gateway, so the gateway log is the main access record.
 Sign-in events live in Keycloak.
-Installation and the `dxos` commands are in [Install and operations](../OPERATIONS.md) (Vietnamese).
+Installation and the `dxos` commands are in [Install and operations](../../04_operate/OPERATIONS.md) (Vietnamese).
 
 ## The gateway log
 
@@ -46,7 +46,7 @@ For long-term tracing use the Keycloak events (90 days) and the business data in
 
 ## Keycloak sign-in events
 
-The Admin Console (opened as in [Install and operations](../OPERATIONS.md#keycloak-admin-console), Vietnamese) → realm `dxos` → **Events**:
+The Admin Console (opened as in [Install and operations](../../04_operate/OPERATIONS.md#keycloak-admin-console), Vietnamese) → realm `dxos` → **Events**:
 
 - **User events**: sign-in, failed sign-in, sign-out, password change or reset, a locked account; with the IP and the client; kept 90 days.
 - **Admin events**: administrative operations inside Keycloak, with the content of the change.

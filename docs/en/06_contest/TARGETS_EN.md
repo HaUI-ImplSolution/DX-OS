@@ -1,6 +1,6 @@
 # Verifying the target metrics
 
-This document records how the four target metrics in [`docs/dynamic-core/README.md`](../dynamic-core/README.md) (Vietnamese) are measured and what the results are, together with the infrastructure cost of a self-installed core.
+This document records how the four target metrics in [`docs/dynamic-core/README.md`](../../dynamic-core/README.md) (Vietnamese) are measured and what the results are, together with the infrastructure cost of a self-installed core.
 The figures were taken on 2026-11-12 on a 12-core Linux machine with 30 GB of RAM, with the images already present.
 No real person has tried it yet; the newcomer part is a simulation and is marked as such.
 
@@ -12,7 +12,7 @@ A level says what a system built on DX-OS has to write besides the model file.
 |---|---|---|
 | 1 | Entities, fields, roles, permissions and one of the built-in process families, with only parameters set such as deadline, handling role and interface | None |
 | 2 | As level 1, plus a self-declared or extended process: states, actions, `when` conditions, escalation, auto-close, completion actions | None |
-| 3 | Logic outside the core: a service that calls the API, a self-written webhook receiver, an action with `check`, a custom interface or page ([`EXTENSIONS.md`](./EXTENSIONS_EN.md)) | Yes |
+| 3 | Logic outside the core: a service that calls the API, a self-written webhook receiver, an action with `check`, a custom interface or page ([`EXTENSIONS.md`](../03_integrate/EXTENSIONS_EN.md)) | Yes |
 
 ## Rules for counting own code
 
@@ -68,13 +68,13 @@ Renaming a field is a `MIGRATION` plan, so `dxos apply` asks for `--accept MIGRA
 For a person who does not know the system yet, with a Linux machine that has Docker; the observer does not help unless asked and records every time they do.
 
 - **Task:** build a "Purchase request" system: a staff member submits a request with a title and an amount; a team lead approves requests up to 5 million dong, and a larger request must be forwarded to the director for approval.
-- **Documents allowed:** `README.md`, `docs/MODEL.md`, `docs/OPERATIONS.md`, and the pages of the control panel.
+- **Documents allowed:** `README.md`, `docs/02_build/MODEL.md`, `docs/04_operate/OPERATIONS.md`, and the pages of the control panel.
 - **Done when:** the system runs; there are three accounts in three roles; a 3 million request is approved by the team lead; a 20 million request is refused for direct approval by the team lead, forwarded, and then approved by the director.
 - **Record:** the start and finish times, every error met (message and how it was overcome), every time help was needed, the time spent reading documents, and whether the person believes they could do it alone.
 
 ### Simulation of 2026-11-12
 
-A Claude session played the newcomer, using only `README.md` and `docs/MODEL.md`, and did the task above on a separate stack.
+A Claude session played the newcomer, using only `README.md` and `docs/02_build/MODEL.md`, and did the task above on a separate stack.
 That session already knew the system, so its reading and writing times do not represent a real person and are not counted; only the command run time and the sticking points are real figures.
 
 The final model file:
@@ -121,7 +121,7 @@ The simulation does not prove "within one session" for a real person: it only sh
 ## Infrastructure cost of a self-installed core
 
 The reference configuration is one virtual machine that runs the whole stack with Docker Compose.
-Load measurements on 2, 4, 8 and 12 cores ([`SIZING.md`](./SIZING_EN.md)) show that 4 cores serve 100 concurrent users with a p95 under 500 ms, and 2 cores serve 75; the real RAM use of the main services peaks at about 2 GB.
+Load measurements on 2, 4, 8 and 12 cores ([`SIZING.md`](../04_operate/SIZING_EN.md)) show that 4 cores serve 100 concurrent users with a p95 under 500 ms, and 2 cores serve 75; the real RAM use of the main services peaks at about 2 GB.
 The measurement pins separate cores to the stack, while the shared vCPUs of a provider may give lower performance, so the reference configuration is only an estimate that has not been tested on a real virtual machine.
 The reference configuration is 4 vCPU, 8 GB of RAM and an SSD of 80 GB or more; 2 vCPU and 4 GB for a small group.
 
@@ -133,7 +133,7 @@ Monthly rental prices were looked up on 2026-11-12 from price aggregator sites, 
 | DigitalOcean Basic, 4 shared vCPU, 8 GB | about 48 USD ([getdeploying](https://getdeploying.com/digitalocean)) | about 576 USD |
 
 - Not counted: off-machine backup, a domain name, tax, and the operator's work.
-- The operator's work has not been measured; the periodic tasks are in [`docs/OPERATIONS.md`](../OPERATIONS.md) (Vietnamese): updating the release, backing up, checking the history.
+- The operator's work has not been measured; the periodic tasks are in [`docs/04_operate/OPERATIONS.md`](../../04_operate/OPERATIONS.md) (Vietnamese): updating the release, backing up, checking the history.
 - For 100 users over a year, the per-seat subscription solutions in `docs/dynamic-core/README.md` (Vietnamese) cost from 12,000 to 26,400 USD; a self-installed core adds only the server cost in the table above and the operating work.
 
 ## Not done yet

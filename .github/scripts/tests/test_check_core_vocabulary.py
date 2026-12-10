@@ -51,7 +51,7 @@ class CoreVocabularyTest(unittest.TestCase):
         self.assertEqual([], check.scan(root))
 
     def test_a_folder_that_is_not_part_of_the_core_is_not_checked(self):
-        root = tree({"examples/store/app.py": "student = 1\n", "docs/MODEL.md": "student\n"})
+        root = tree({"examples/store/app.py": "student = 1\n", "docs/02_build/MODEL.md": "student\n"})
         self.assertEqual([], check.scan(root))
 
     def test_the_repository_itself_passes(self):

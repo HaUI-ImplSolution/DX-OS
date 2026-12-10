@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 # SPDX-License-Identifier: Apache-2.0
-"""The list of every package the project uses, in docs/DEPENDENCY_INVENTORY.md.
+"""The list of every package the project uses, in docs/05_reference/DEPENDENCY_INVENTORY.md.
 
     python3 .github/scripts/check_license_inventory.py generate [--maven]
     python3 .github/scripts/check_license_inventory.py check [--maven]
@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DEPENDENCIES = ROOT / "DEPENDENCIES.txt"
-INVENTORY = ROOT / "docs/DEPENDENCY_INVENTORY.md"
+INVENTORY = ROOT / "docs/05_reference/DEPENDENCY_INVENTORY.md"
 NPM_PROJECTS = ["frontend", "website", "assistant", "authoring", "e2e/web"]
 # Packages whose lockfile entry does not tell their license in full, and the libraries they carry inside their own files.
 BUNDLED = "authoring/licenses/bundled.json"
@@ -350,23 +350,23 @@ def main(argv: list[str]) -> int:
     found = sections(maven, existing)
     if argv[0] == "generate":
         INVENTORY.write_text(render(found), encoding="utf-8")
-        print(f"{sum(len(rows) for rows in found.values())} rows written to docs/DEPENDENCY_INVENTORY.md")
+        print(f"{sum(len(rows) for rows in found.values())} rows written to docs/05_reference/DEPENDENCY_INVENTORY.md")
         return 0
     problems = policy_problems(found)
     if not INVENTORY.exists():
-        problems.append("docs/DEPENDENCY_INVENTORY.md is missing: run python3 .github/scripts/check_license_inventory.py generate")
+        problems.append("docs/05_reference/DEPENDENCY_INVENTORY.md is missing: run python3 .github/scripts/check_license_inventory.py generate")
     else:
         for title, rows in found.items():
             if title == "Maven: backend" and not maven:
                 continue
             have = set(existing.get(title, []))
             want = set(rows)
-            problems += [f"{title}: {name} {version} ({license_}, {scope}) is used but not in docs/DEPENDENCY_INVENTORY.md as such" for name, version, license_, scope in sorted(want - have)]
-            problems += [f"{title}: {name} {version} ({license_}, {scope}) is in docs/DEPENDENCY_INVENTORY.md but not used" for name, version, license_, scope in sorted(have - want)]
+            problems += [f"{title}: {name} {version} ({license_}, {scope}) is used but not in docs/05_reference/DEPENDENCY_INVENTORY.md as such" for name, version, license_, scope in sorted(want - have)]
+            problems += [f"{title}: {name} {version} ({license_}, {scope}) is in docs/05_reference/DEPENDENCY_INVENTORY.md but not used" for name, version, license_, scope in sorted(have - want)]
         if set(existing) - set(found):
-            problems.append(f"docs/DEPENDENCY_INVENTORY.md has sections the script does not know: {sorted(set(existing) - set(found))}")
-    if "docs/DEPENDENCY_INVENTORY.md" not in DEPENDENCIES.read_text(encoding="utf-8"):
-        problems.append("DEPENDENCIES.txt does not point to docs/DEPENDENCY_INVENTORY.md")
+            problems.append(f"docs/05_reference/DEPENDENCY_INVENTORY.md has sections the script does not know: {sorted(set(existing) - set(found))}")
+    if "docs/05_reference/DEPENDENCY_INVENTORY.md" not in DEPENDENCIES.read_text(encoding="utf-8"):
+        problems.append("DEPENDENCIES.txt does not point to docs/05_reference/DEPENDENCY_INVENTORY.md")
     for problem in problems:
         print(problem)
     print(f"check_license_inventory: {len(problems)} problem(s)")

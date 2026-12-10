@@ -1,5 +1,5 @@
 {
-  "_comment": "Components that no lockfile or POM lists: tools run in CI or by a developer, system tools of the machine that runs the stack, fonts, model weights and Python libraries. Each row is checked against .github/licenses/osi-approved.json; .github/scripts/check_license_inventory.py puts them in docs/DEPENDENCY_INVENTORY.md.",
+  "_comment": "Components that no lockfile or POM lists: tools run in CI or by a developer, system tools of the machine that runs the stack, fonts, model weights and Python libraries. Each row is checked against .github/licenses/osi-approved.json; .github/scripts/check_license_inventory.py puts them in docs/05_reference/DEPENDENCY_INVENTORY.md.",
   "tools": [
     {
       "name": "Maven",

@@ -225,7 +225,7 @@ jobs:
 
       - name: Name the images by the files they are built from
         id: key
-        run: echo "key=dxos-images-${{ hashFiles('backend/**', '!backend/**/src/test/**', '!backend/**/target/**', 'frontend/**', 'portal/**', 'sso/**', 'assistant/**', 'authoring/**', 'tools/classifier/model/**', 'docs/MODEL.md', 'deploy/docker-compose.yml') }}" >> "$GITHUB_OUTPUT"
+        run: echo "key=dxos-images-${{ hashFiles('backend/**', '!backend/**/src/test/**', '!backend/**/target/**', 'frontend/**', 'portal/**', 'sso/**', 'assistant/**', 'authoring/**', 'tools/classifier/model/**', 'docs/02_build/MODEL.md', 'deploy/docker-compose.yml') }}" >> "$GITHUB_OUTPUT"
 
       - name: Look for the images of these files in the cache
         id: cache
@@ -328,7 +328,7 @@ jobs:
           # ClamAV loads its signatures after the backend is up, and uploads are refused until it answers.
           if [ -n "$(docker compose ps -q clamav)" ]; then docker compose up -d --wait --wait-timeout 300 clamav; fi
 
-      - name: Run the checks in the order of docs/TESTING.md
+      - name: Run the checks in the order of docs/06_contest/TESTING.md
         env:
           # The core mode run keeps the virus scan, so its stack must have it.
           DXOS_REQUIRE_SCAN: ${{ matrix.mode == 'core' && '1' || '' }}

@@ -9,7 +9,7 @@
 
 The pairs are the Vietnamese document and its English version:
 
-- docs/NAME.md and docs/en/NAME_EN.md, and ARCHITECTURE.md and docs/en/ARCHITECTURE_EN.md; the site publishes the English ones;
+- docs/GROUP/NAME.md and docs/en/GROUP/NAME_EN.md, and ARCHITECTURE.md and docs/en/ARCHITECTURE_EN.md; the site publishes the English ones;
 - README.md and README_EN.md;
 - website/docs/PATH and website/i18n/en/docusaurus-plugin-content-docs/current/PATH, the pages that are written for the site.
 
@@ -37,14 +37,14 @@ OTHER_STRUCTURE = {"website/docs/hinh-anh.mdx"}
 
 def vietnamese_of(english: Path) -> str:
     """The Vietnamese original of an English document of docs/en, which sits in docs/ or at the root."""
-    name = re.sub(r"_EN\.md$", ".md", english.name)
+    name = re.sub(r"_EN\.md$", ".md", english.relative_to(ROOT / "docs" / "en").as_posix())
     return ("docs/" + name) if (ROOT / "docs" / name).exists() else name
 
 
 def pairs() -> dict[str, str]:
     """Vietnamese path -> English path, for every English document of the repository."""
     found = {"README.md": "README_EN.md"}
-    for path in sorted((ROOT / "docs" / "en").glob("*_EN.md")):
+    for path in sorted((ROOT / "docs" / "en").rglob("*_EN.md")):
         found[vietnamese_of(path)] = path.relative_to(ROOT).as_posix()
     for path in sorted((ROOT / SITE).rglob("*")):
         relative = path.relative_to(ROOT / SITE)
@@ -107,7 +107,7 @@ def main(argv: list[str]) -> int:
         return 0
 
     problems = []
-    for english in sorted((ROOT / "docs" / "en").glob("*_EN.md")):
+    for english in sorted((ROOT / "docs" / "en").rglob("*_EN.md")):
         original = vietnamese_of(english)
         if not (ROOT / original).exists():
             problems.append(f"{english.relative_to(ROOT)}: there is no Vietnamese original {original}")

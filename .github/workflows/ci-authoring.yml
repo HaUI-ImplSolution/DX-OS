@@ -10,7 +10,7 @@ on:
       - Khuong/main
     paths:
       - 'authoring/**'
-      - 'docs/MODEL.md'
+      - 'docs/02_build/MODEL.md'
       - 'deploy/docker-compose.yml'
       - 'deploy/lib/authoring-sso.sh'
       - 'sbom/authoring.cdx.json'
@@ -24,7 +24,7 @@ on:
       - Khuong/main
     paths:
       - 'authoring/**'
-      - 'docs/MODEL.md'
+      - 'docs/02_build/MODEL.md'
       - 'deploy/docker-compose.yml'
       - 'deploy/lib/authoring-sso.sh'
       - 'sbom/authoring.cdx.json'

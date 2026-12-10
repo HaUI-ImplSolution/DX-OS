@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 # SPDX-License-Identifier: Apache-2.0
-"""The packages inside the third-party images the stack runs, in docs/IMAGE_PACKAGES.md.
+"""The packages inside the third-party images the stack runs, in docs/05_reference/IMAGE_PACKAGES.md.
 
     python3 .github/scripts/check_image_packages.py generate [--all]
     python3 .github/scripts/check_image_packages.py check [--full]
@@ -25,7 +25,7 @@ from pathlib import Path
 import check_license_inventory as inventory
 
 ROOT = inventory.ROOT
-DOC = ROOT / "docs/IMAGE_PACKAGES.md"
+DOC = ROOT / "docs/05_reference/IMAGE_PACKAGES.md"
 TRIVY = "aquasec/trivy:0.58.1"
 # The images that run in the stack, in a script of the product or in a build of its images; the CI tools are in DEPENDENCY_INVENTORY.md.
 IMAGES = [
@@ -157,18 +157,18 @@ def main(argv: list[str]) -> int:
         kept = parse(DOC.read_text(encoding="utf-8")) if DOC.exists() and "--all" not in argv else {}
         tables = {key: kept[key] if key in kept else scan(ref) for key, ref in refs.items()}
         DOC.write_text(render(tables), encoding="utf-8")
-        print(f"{sum(len(rows) for rows in tables.values())} packages of {len(tables)} images written to docs/IMAGE_PACKAGES.md")
+        print(f"{sum(len(rows) for rows in tables.values())} packages of {len(tables)} images written to docs/05_reference/IMAGE_PACKAGES.md")
         return 0
     if not DOC.exists():
-        print("docs/IMAGE_PACKAGES.md is missing: run python3 .github/scripts/check_image_packages.py generate")
+        print("docs/05_reference/IMAGE_PACKAGES.md is missing: run python3 .github/scripts/check_image_packages.py generate")
         return 1
     have = parse(DOC.read_text(encoding="utf-8"))
-    problems = [f"{key} has no table in docs/IMAGE_PACKAGES.md" for key in refs if key not in have]
-    problems += [f"docs/IMAGE_PACKAGES.md has a table for {key}, which no file of the repository uses" for key in have if key not in refs]
+    problems = [f"{key} has no table in docs/05_reference/IMAGE_PACKAGES.md" for key in refs if key not in have]
+    problems += [f"docs/05_reference/IMAGE_PACKAGES.md has a table for {key}, which no file of the repository uses" for key in have if key not in refs]
     if "--full" in argv and not problems:
         for key, ref in refs.items():
             if scan(ref) != have[key]:
-                problems.append(f"{key}: the packages of the image are not what docs/IMAGE_PACKAGES.md lists")
+                problems.append(f"{key}: the packages of the image are not what docs/05_reference/IMAGE_PACKAGES.md lists")
     for problem in problems:
         print(problem)
     print(f"check_image_packages: {len(problems)} problem(s)")

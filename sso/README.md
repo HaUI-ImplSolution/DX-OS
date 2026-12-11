@@ -60,12 +60,12 @@ Trên máy chủ công khai, giữ `KEYCLOAK_ADMIN_CONSOLE=false`; khi cần m�
 Keycloak tạo URL theo địa chỉ của request.
 Máy chủ đứng sau proxy đặt `KEYCLOAK_HOSTNAME=${GATEWAY_PUBLIC_URL}` trong `deploy/.env`.
 Compose khi đó tự bật `KC_HOSTNAME`, `KC_HOSTNAME_BACKCHANNEL_DYNAMIC` và `KC_PROXY_HEADERS=xforwarded`; chỉ đặt `KC_HOSTNAME` một mình thì gateway từ chối mọi token.
-Keycloak khi đó tin các header `X-Forwarded-*` đi qua gateway, nên chỉ proxy được gọi tới gateway và proxy phải ghi đè giá trị client gửi (xem [`docs/DEPLOY.md`](../docs/DEPLOY.md)).
+Keycloak khi đó tin các header `X-Forwarded-*` đi qua gateway, nên chỉ proxy được gọi tới gateway và proxy phải ghi đè giá trị client gửi (xem [`docs/04_operate/DEPLOY.md`](../docs/04_operate/DEPLOY.md)).
 
 ## Sự kiện đăng nhập và khóa tạm
 
 - Realm import bật sự kiện người dùng (giữ 90 ngày), sự kiện quản trị kèm chi tiết, và khóa tạm sau 5 lần đăng nhập sai (chờ 1 phút, tăng dần, tối đa 15 phút, không khóa vĩnh viễn).
-- Cách xem sự kiện: [`docs/MONITORING.md`](../docs/MONITORING.md).
+- Cách xem sự kiện: [`docs/04_operate/MONITORING.md`](../docs/04_operate/MONITORING.md).
 - Realm chỉ import lần đầu, nên Keycloak đã có dữ liệu áp tay trong Admin Console (realm `dxos`):
   1. **Realm settings → Events → User events settings**: bật **Save events**, **Expiration** 90 ngày, chọn các loại `LOGIN`, `LOGIN_ERROR`, `LOGOUT`, `UPDATE_PASSWORD`, `RESET_PASSWORD` và loại bị khóa.
   2. **Realm settings → Events → Admin events settings**: bật **Save events** và **Include representation**.

@@ -5,15 +5,15 @@ Sản phẩm dự thi OLP Phần mềm nguồn mở 2026 (khối thi DX-OS, VFOS
 phát triển tại Trường Công nghệ Thông tin và Truyền thông, Đại học Công nghiệp Hà Nội.
 
 XEM NHANH
-- Phiên bản: từng gói ở docs/DEPENDENCY_INVENTORY.md; phiên bản image và công cụ ghi cạnh tên ở mục 4.
+- Phiên bản: từng gói ở docs/05_reference/DEPENDENCY_INVENTORY.md; phiên bản image và công cụ ghi cạnh tên ở mục 4.
 - Giấy phép: mục 2 (backend), mục 3 (web), mục 4 (hạ tầng và công cụ).
 - Nguồn: mục 6; gói Maven và npm ở sbom/.
 
 Bản quyền và giấy phép của mã nguồn, thành phần bên thứ ba, mô hình và dữ liệu dùng trong sản phẩm.
 Văn bản giấy phép đầy đủ: LICENSE (Apache-2.0); thông báo ghi công: NOTICE.
-Danh mục từng gói kèm phiên bản và giấy phép: docs/DEPENDENCY_INVENTORY.md, do .github/scripts/check_license_inventory.py sinh.
+Danh mục từng gói kèm phiên bản và giấy phép: docs/05_reference/DEPENDENCY_INVENTORY.md, do .github/scripts/check_license_inventory.py sinh.
 SBOM CycloneDX của phần chạy thật: thư mục sbom/.
-Gói bên trong các image bên thứ ba mà stack chạy: docs/IMAGE_PACKAGES.md, do .github/scripts/check_image_packages.py sinh.
+Gói bên trong các image bên thứ ba mà stack chạy: docs/05_reference/IMAGE_PACKAGES.md, do .github/scripts/check_image_packages.py sinh.
 Mỗi image do dự án phát hành kèm LICENSE, NOTICE, SOURCES.txt và giấy phép của thư viện nó chứa ở /licenses.
 Các tệp nằm ở thư mục licenses/ của từng image; .github/scripts/check_third_party_notices.py giữ phần của hai image Java và của pgschema.
 Bản build của ứng dụng web và của trang tài liệu kèm third-party-licenses.txt, chép thông báo bản quyền của từng thư viện npm đóng gói trong đó.
@@ -379,7 +379,7 @@ ngoại lệ, nếu có, ghi kèm lý do ở .github/licenses/dependency-excepti
 
 [10] Cầu nối MQTT tùy chọn chạy hai image nguyên bản, không sửa và không phân phối lại; chúng chỉ được kéo khi bật deploy/docker-compose.mqtt.yml.
     Giấy phép của dự án nguồn được kiểm ở đúng phiên bản bằng .github/scripts/check_upstream_licenses.py: Mosquitto 2.0.23 (EPL-2.0 hoặc EDL-1.0, LICENSE.txt) và CPython 3.13.18 (Python-2.0, PSF License Version 2).
-    Thành phần của hai image (Alpine 3.24.4), đọc từ metadata apk và từ tệp giấy phép của dự án gốc ở đúng phiên bản; đầy đủ từng gói ở docs/IMAGE_PACKAGES.md:
+    Thành phần của hai image (Alpine 3.24.4), đọc từ metadata apk và từ tệp giấy phép của dự án gốc ở đúng phiên bản; đầy đủ từng gói ở docs/05_reference/IMAGE_PACKAGES.md:
     - eclipse-mosquitto: Mosquitto liên kết với OpenSSL 3.5.9 (Apache-2.0), libwebsockets 4.3.5 (MIT) và musl 1.2.6 (MIT); cJSON 1.7.19 (MIT) và zlib 1.3.2 (Zlib) đi kèm.
     - python: CPython 3.13.18 (Python-2.0) cùng OpenSSL 3.5.9, libffi 3.5.2 (MIT), gdbm 1.26 và readline 8.3.3 (GPL-3.0-or-later), ncurses 6.6 (X11), libuuid, xz-libs (0BSD) và zlib.
     - Cả hai có gói nền Alpine: BusyBox, apk-tools, ssl_client (GPL-2.0-only), musl-utils, ca-certificates (MPL-2.0, MIT), alpine-keys (MIT) và tzdata (phạm vi công cộng).
@@ -468,7 +468,7 @@ JaCoCo           https://www.jacoco.org/jacoco/ | https://github.com/jacoco/jaco
 Mọi giấy phép của dự án và của thành phần dùng đều thuộc danh sách của OSI (https://opensource.org/licenses), trừ các trường hợp dưới đây.
 .github/scripts/check_licenses.py chỉ nhận một gói ngoài danh sách khi gói được nêu tên kèm lý do ở .github/licenses/dependency-exceptions.json.
 Với REUSE.toml, script chặn mọi giấy phép ngoài danh sách, trừ CC-BY-4.0 ở đúng các đường dẫn dữ liệu của bộ phân loại.
-.github/scripts/check_license_inventory.py áp cùng luật cho mọi gói ở docs/DEPENDENCY_INVENTORY.md, kể cả gói dev, gói test và plugin build.
+.github/scripts/check_license_inventory.py áp cùng luật cho mọi gói ở docs/05_reference/DEPENDENCY_INVENTORY.md, kể cả gói dev, gói test và plugin build.
 .github/scripts/check_license_texts.py đọc tệp giấy phép trong gói npm production của frontend, assistant, authoring và thư viện Maven compile, runtime của backend, và báo đỏ khi văn bản hạn chế việc sử dụng hoặc không phải giấy phép mở.
 
 Dữ liệu chỉ đọc lúc dựng trang tài liệu, không có trong trang đã dựng:
@@ -512,10 +512,10 @@ Lớp nền của image dự án phát hành lên GHCR được phân phối l�
   - frontend, portal: nginx:1.30-alpine-slim, không sửa.
   - assistant, authoring: node:24.23.0-alpine, đã xóa npm, corepack và yarn.
   - clamav: clamav/clamav:1.5.4, đã xóa libclamunrar.
-Gói ngoài OSI trong các lớp đó hiện ở cột Ngoài OSI của docs/IMAGE_PACKAGES.md; nơi lấy nguồn của gói hệ điều hành và thành phần GPL ở /licenses/SOURCES.txt của từng image.
+Gói ngoài OSI trong các lớp đó hiện ở cột Ngoài OSI của docs/05_reference/IMAGE_PACKAGES.md; nơi lấy nguồn của gói hệ điều hành và thành phần GPL ở /licenses/SOURCES.txt của từng image.
 
 Gói hệ điều hành và gói ngôn ngữ trong image bên thứ ba (kéo nguyên bản hoặc làm lớp nền ở trên) giữ giấy phép của nhà phân phối.
-Giấy phép ngoài OSI của chúng ở cột Ngoài OSI của docs/IMAGE_PACKAGES.md; ví dụ nổi bật:
+Giấy phép ngoài OSI của chúng ở cột Ngoài OSI của docs/05_reference/IMAGE_PACKAGES.md; ví dụ nổi bật:
   - libbz2 1.0.8 (giấy phép bzip2, kiểu BSD), sqlite-libs 3.53.4 (phạm vi công cộng) và ncurses 6.6 (giấy phép X11): image python của cầu nối MQTT.
   - tzdata (phạm vi công cộng): các image eclipse-mosquitto và python.
   - Tài liệu của go-digest (CC-BY-SA-4.0), mô-đun Go biên dịch vào image prometheus; mã của nó theo Apache-2.0.
@@ -543,7 +543,7 @@ GPL-2.0-only được OSI công nhận, và ngoại lệ chỉ thêm quyền; Ec
 8. DANH MỤC ĐẦY ĐỦ TỪNG GÓI
 ===========================
 
-Mọi gói mà dự án dùng ở bất kỳ bước nào, kể cả gói dev, gói test, plugin build và gói kéo theo, nằm ở docs/DEPENDENCY_INVENTORY.md, dạng bảng.
+Mọi gói mà dự án dùng ở bất kỳ bước nào, kể cả gói dev, gói test, plugin build và gói kéo theo, nằm ở docs/05_reference/DEPENDENCY_INVENTORY.md, dạng bảng.
 Mỗi dòng có tên, phiên bản chính xác đang khóa, giấy phép SPDX của đúng phiên bản đó, phạm vi và lý do khi giấy phép ngoài danh sách OSI.
 Bảng do .github/scripts/check_license_inventory.py sinh từ lockfile npm, POM và plugin của Maven, mô-đun Go của pgschema, GitHub Actions, image, công cụ, phông và model.
 Danh sách OSI nằm ở .github/licenses/osi-approved.json; `check_license_inventory.py check` ở mỗi pull request báo đỏ khi thiếu gói, thừa gói hoặc có giấy phép ngoài OSI mà chưa có lý do.

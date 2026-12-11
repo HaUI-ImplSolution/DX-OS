@@ -65,9 +65,9 @@ cd ../frontend && npm install && npm run dev
 
 | Phần đổi | Lệnh kiểm |
 |---|---|
-| Backend | `./mvnw spotless:check` rồi `./mvnw verify` trong `backend/`; các nhóm test và cách đo độ phủ ở [`docs/TESTING.md`](./docs/TESTING.md), «Test của backend» |
+| Backend | `./mvnw spotless:check` rồi `./mvnw verify` trong `backend/`; các nhóm test và cách đo độ phủ ở [`docs/06_contest/TESTING.md`](./docs/06_contest/TESTING.md), «Test của backend» |
 | Frontend | `npx tsc --noEmit`, `npm run lint` rồi `npm test` trong `frontend/` |
-| Toàn stack | Các script `e2e/api/check_*.py` theo thứ tự ở [`docs/TESTING.md`](./docs/TESTING.md), mục 4, trên stack mới dựng |
+| Toàn stack | Các script `e2e/api/check_*.py` theo thứ tự ở [`docs/06_contest/TESTING.md`](./docs/06_contest/TESTING.md), mục 4, trên stack mới dựng |
 | Giấy phép | `python3 .github/scripts/check_licenses.py`; `python3 .github/scripts/check_license_inventory.py check`; `python3 .github/scripts/check_license_texts.py` (cần mạng) |
 | Header giấy phép | `pipx run --spec reuse==6.3.0 reuse lint` |
 | Mã lõi không có từ của một lĩnh vực | `python3 .github/scripts/check_core_vocabulary.py` |
@@ -86,7 +86,7 @@ cd ../frontend && npm install && npm run dev
 - **Tên job CI:** một động từ và đối tượng của nó, tối đa bốn từ, như `Test the API`; động từ cho biết loại việc: `Build`, `Test`, `Check`, `Validate`, `Lint`, `Scan`, `Plan`, `Package`, `Publish`, `Rerun` hoặc `Summarize`, và biến thể của ma trận ghi trong ngoặc ở cuối.
   Tên job là tên của check bắt buộc ở `.github/rulesets/main.json` nên hai workflow không dùng cùng một tên; đổi tên một job thì đổi cả ruleset rồi nhập lại ở GitHub, và `check_workflow_names.py` kiểm các điều này.
 - **Tài liệu:** tiếng Việt, mỗi câu một dòng, chỉ ghi trạng thái hiện tại.
-- **Bản tiếng Anh của tài liệu:** tệp `<TÊN>_EN.md` trong `docs/en/` (ví dụ `docs/en/API_EN.md`) và `README_EN.md` ở gốc, và các trang viết riêng cho trang docs ở `website/i18n/en/`.
+- **Bản tiếng Anh của tài liệu:** tệp `<TÊN>_EN.md` trong `docs/en/` (ví dụ `docs/en/03_integrate/API_EN.md`) và `README_EN.md` ở gốc, và các trang viết riêng cho trang docs ở `website/i18n/en/`.
   Sửa một bên thì sửa bên kia trong cùng pull request, rồi chạy `python3 .github/scripts/check_translations.py --stamp <tệp>` để ghi rằng hai bản khớp nhau; bước `Docs` của CI đỏ khi hai bản lệch, và script chỉ kiểm hai bản còn cùng cấu trúc và cùng đang được xác nhận, không kiểm bản dịch đúng hay sai.
 - **Issue và pull request:** viết bằng tiếng Việt hoặc tiếng Anh; nhóm đọc và trả lời cả hai.
 - **Thông báo của backend:** viết bằng tiếng Anh kèm `errorCode`; mỗi thông báo mới cần thêm một mẫu dịch ở `frontend/src/shell/backendMessages.ts`, nếu không giao diện hiện nguyên văn tiếng Anh.
@@ -111,7 +111,7 @@ cd ../frontend && npm install && npm run dev
 - Chỉ dùng thành phần theo giấy phép được OSI công nhận; `check_licenses.py` chặn giấy phép ngoài danh sách, trừ vài gói có lý do ở `.github/licenses/dependency-exceptions.json`.
   Dữ liệu huấn luyện theo giấy phép dữ liệu mở; CC-BY-4.0 chỉ được nhận ở các đường dẫn dữ liệu bộ phân loại nêu trong `check_licenses.py`.
 - Không fork, vá hay đóng gói mã nguồn của dự án khác vào repository; dùng bản gốc và cấu hình nó.
-- Đổi dependency thì sinh lại SBOM theo [`sbom/README.md`](./sbom/README.md) và chạy `python3 .github/scripts/check_license_inventory.py generate` (thêm `--maven` khi đổi Maven) để cập nhật [`docs/DEPENDENCY_INVENTORY.md`](./docs/DEPENDENCY_INVENTORY.md), nơi mọi gói, kể cả gói dev, test và plugin build, có phiên bản và giấy phép; vai trò của thành phần cấp cao ghi ở các bảng của [`DEPENDENCIES.txt`](./DEPENDENCIES.txt).
+- Đổi dependency thì sinh lại SBOM theo [`sbom/README.md`](./sbom/README.md) và chạy `python3 .github/scripts/check_license_inventory.py generate` (thêm `--maven` khi đổi Maven) để cập nhật [`docs/05_reference/DEPENDENCY_INVENTORY.md`](./docs/05_reference/DEPENDENCY_INVENTORY.md), nơi mọi gói, kể cả gói dev, test và plugin build, có phiên bản và giấy phép; vai trò của thành phần cấp cao ghi ở các bảng của [`DEPENDENCIES.txt`](./DEPENDENCIES.txt).
 - Mỗi image do dự án phát hành chép `LICENSE`, `NOTICE` và văn bản giấy phép của thư viện nó chứa vào `/licenses`; bản sao `LICENSE` và `NOTICE` nằm ở thư mục `licenses/` cạnh mỗi Dockerfile (build context không thấy thư mục gốc) và `check_licenses.py` chặn khi lệch tệp gốc.
   Đổi thư viện Java thì chạy `python3 .github/scripts/check_third_party_notices.py generate`; đổi image bên thứ ba thì chạy `python3 .github/scripts/check_image_packages.py generate`.
 - Dependabot chỉ mở pull request cho bản vá và bản phụ; bản chính, dòng hỗ trợ dài hạn khác và image gốc khác nâng bằng tay, sau khi kiểm giấy phép OSI, thời hạn hỗ trợ và tương thích (xem [`.github/dependabot.yml`](.github/dependabot.yml)).
@@ -149,5 +149,5 @@ Sau đó chạy tay workflow `Release Images` trên tag để build và đẩy i
 Viết một tệp mô hình theo các mẫu ở [`backend/dx-engine/src/main/resources/templates/`](./backend/dx-engine/src/main/resources/templates); muốn nó hiện ở thư viện mẫu thì đặt tệp vào đó và khai trong `index.json`.
 Áp dụng bằng `POST /api/v1/models/apply`, `dxos apply <tệp>` hoặc `dxos start <tệp>...`; không cần sửa mã lõi.
 Sau khi áp dụng, `python3 e2e/api/check_conformance.py <tên mô hình>` kiểm mô hình giữ các rào chắn của lõi.
-Kiểu trường, ràng buộc, `required_when` và khối `ui:` mô tả ở [`docs/MODEL.md`](./docs/MODEL.md); tài liệu OpenAPI của mô hình ở `GET /api/v1/meta/models/{model}/openapi` dùng để sinh client, và một dịch vụ ngoài đăng ký bằng `dxos client add`.
+Kiểu trường, ràng buộc, `required_when` và khối `ui:` mô tả ở [`docs/02_build/MODEL.md`](./docs/02_build/MODEL.md); tài liệu OpenAPI của mô hình ở `GET /api/v1/meta/models/{model}/openapi` dùng để sinh client, và một dịch vụ ngoài đăng ký bằng `dxos client add`.
 Nếu nghiệp vụ cần một năng lực mà tệp mô hình chưa khai báo được, mở một issue mô tả: một năng lực mới chỉ được thêm khi cần ở ít nhất ba lĩnh vực và khai báo được mà không cần cú pháp mới.

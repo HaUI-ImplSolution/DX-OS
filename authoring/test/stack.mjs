@@ -13,7 +13,7 @@ import { CoreClient } from '../dist/core/client.js';
 import { createServer } from '../dist/server.js';
 
 export const issuer = 'https://identity.invalid/realms/dxos';
-export const guide = fileURLToPath(new URL('../../docs/MODEL.md', import.meta.url));
+export const guide = fileURLToPath(new URL('../../docs/02_build/MODEL.md', import.meta.url));
 
 export async function listen(t, handler) {
   const server = httpServer(async (request, response) => {

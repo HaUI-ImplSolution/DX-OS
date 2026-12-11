@@ -7,6 +7,11 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ## [Unreleased]
 
+### Tài liệu
+
+- Thư mục `docs/` chia theo hành trình đọc: `01_start`, `02_build`, `03_integrate`, `04_operate`, `05_reference`, `06_contest`; bản tiếng Anh ở `docs/en/` theo cùng cấu trúc.
+- `docs/01_start/QUICKSTART.md` chỉ còn cách dùng DX-OS; việc nối vào ứng dụng có sẵn ở `docs/01_start/CONNECT.md`, và `docs/03_integrate/README.md` giúp chọn cách nối.
+
 ## [2.2.1] - 2026-12-07
 
 Sửa và bổ sung sau bản `2.2.0`: thanh trạng thái dịch vụ ở màn hình giám sát hiện đúng trạng thái của dịch vụ ổn định, trang chủ tài liệu và portal có giao diện mới song ngữ, sáng và tối, và hồ sơ cho giám khảo có một cửa vào.

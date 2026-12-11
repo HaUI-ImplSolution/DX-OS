@@ -153,7 +153,7 @@ else
       "SELECT DISTINCT ip FROM monitor.gateway_event WHERE occurred_at > now() - interval '1 day' LIMIT 2" 2>/dev/null | tr -d ' \r')"
     if [[ -n "$recent_ips" && "$recent_ips" != *$'\n'* && "$recent_ips" =~ ^(10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.|f[cd][0-9a-f]*:) ]]; then
       echo "Proxy"
-      warn "every request of the last day came from the private address $recent_ips: the proxy in front of the gateway does not send the client address; add header_up CF-Connecting-IP {remote_host} to its Caddyfile (docs/DEPLOY.md, Install Caddy) and reload it"
+      warn "every request of the last day came from the private address $recent_ips: the proxy in front of the gateway does not send the client address; add header_up CF-Connecting-IP {remote_host} to its Caddyfile (docs/04_operate/DEPLOY.md, Install Caddy) and reload it"
     fi
   fi
 

@@ -19,7 +19,7 @@
 [![Frontend](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-frontend.yml/badge.svg)](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-frontend.yml)
 [![Compliance](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-compliance.yml/badge.svg)](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-compliance.yml)
 
-**[Try it](#try-it)** · **[Quick start](./docs/en/QUICKSTART_EN.md)** · **[Docs](https://haui-implsolution.github.io/DX-OS/en/)** · **[Features](./docs/en/FEATURES_EN.md)** · **[Changelog](./CHANGELOG.md)**
+**[Try it](#try-it)** · **[Quick start](./docs/en/01_start/QUICKSTART_EN.md)** · **[Docs](https://haui-implsolution.github.io/DX-OS/en/)** · **[Features](./docs/en/01_start/FEATURES_EN.md)** · **[Changelog](./CHANGELOG.md)**
 
 Entry of the **OLP Open Source Software 2026** contest, DX-OS track (VFOSSA), by team **HaUI-ImplSolution**, School of Information and Communication Technology, Hanoi University of Industry.
 
@@ -30,7 +30,7 @@ Each new business need usually means building login, permissions, file storage a
 
 DX-OS builds that shared part once, as a core that is not tied to any business.
 The person deploying it only describes the business in one model file; changing the business means changing the file, not the code.
-How to write the file and the ready templates are in [`docs/MODEL_EN.md`](./docs/en/MODEL_EN.md).
+How to write the file and the ready templates are in [`docs/MODEL_EN.md`](./docs/en/02_build/MODEL_EN.md).
 
 The whole system is assembled from open-source software under OSI-approved licenses, installs on your own machine, and the data stays there.
 
@@ -58,7 +58,7 @@ Details are in [`ROADMAP.md`](./ROADMAP.md) (Vietnamese).
 - **A business assistant that runs on site:** an AI model trained by the team suggests how to fill in a record, with the evidence; the user confirms before anything is saved.
 - **Installs with two commands, with the everyday tools included:** it runs on one machine with Docker and the data never leaves it; Vietnamese PDF documents, spreadsheet import, archiving, virus scanning and encrypted backup come ready.
 
-The full list is in [`docs/FEATURES_EN.md`](./docs/en/FEATURES_EN.md); each feature is matched with its test in the [evidence matrix](https://haui-implsolution.github.io/DX-OS/docs/evidence-matrix).
+The full list is in [`docs/FEATURES_EN.md`](./docs/en/01_start/FEATURES_EN.md); each feature is matched with its test in the [evidence matrix](https://haui-implsolution.github.io/DX-OS/docs/evidence-matrix).
 
 ## How it works
 
@@ -84,7 +84,7 @@ A record from the moment it is filed to its approval and printout:
 
 The core is assembled from open-source software as it is, with no change to upstream code: APISIX, Keycloak, PostgreSQL, SeaweedFS, Flowable and ClamAV.
 The version and license of each component are in [`DEPENDENCIES.txt`](./DEPENDENCIES.txt) and [`sbom/`](./sbom/README.md).
-The detailed diagrams are in [`docs/en/ARCHITECTURE_EN.md`](./docs/en/ARCHITECTURE_EN.md); how to write a model file is in [`docs/MODEL_EN.md`](./docs/en/MODEL_EN.md).
+The detailed diagrams are in [`docs/en/ARCHITECTURE_EN.md`](./docs/en/ARCHITECTURE_EN.md); how to write a model file is in [`docs/MODEL_EN.md`](./docs/en/02_build/MODEL_EN.md).
 
 ## Quick start
 
@@ -101,16 +101,16 @@ The installer downloads the latest release, checks its SHA-256 and installs it i
 2. Sign in at `http://localhost:9080/console` as `admin` and change the password.
 3. Open **Model**, click **From a template**, pick one, preview the plan and apply it.
 
-- **Connect your own application:** the [quick start](./docs/en/QUICKSTART_EN.md) has two paths, without code and with code.
-- **Only the API platform:** `dxos start --core`, see [Core-only mode](./docs/OPERATIONS.md#chế-độ-chỉ-lõi) (Vietnamese).
+- **Connect your own application:** [connect your application](./docs/en/01_start/CONNECT_EN.md) and [choose how to connect](./docs/en/03_integrate/README_EN.md).
+- **Only the API platform:** `dxos start --core`, see [Core-only mode](./docs/04_operate/OPERATIONS.md#chế-độ-chỉ-lõi) (Vietnamese).
 - **Build from source:** see [`CONTRIBUTING.md`](./CONTRIBUTING.md) (Vietnamese).
-- **Deploy to a server with a domain:** [`docs/DEPLOY.md`](./docs/DEPLOY.md) (Vietnamese).
-- **Machine requirements, the `dxos` commands, backup and troubleshooting:** [`docs/OPERATIONS.md`](./docs/OPERATIONS.md) (Vietnamese).
+- **Deploy to a server with a domain:** [`docs/04_operate/DEPLOY.md`](./docs/04_operate/DEPLOY.md) (Vietnamese).
+- **Machine requirements, the `dxos` commands, backup and troubleshooting:** [`docs/04_operate/OPERATIONS.md`](./docs/04_operate/OPERATIONS.md) (Vietnamese).
 
 ## Try it
 
 A public instance runs at <https://khuongdev.io.vn/> with the student one-stop model and sample records in several states.
-Pick a role to sign in; the shared password and the 15-minute demo script are in [`docs/DEMO.md`](./docs/DEMO.md#phương-án-dự-phòng-bản-công-khai) (Vietnamese).
+Pick a role to sign in; the shared password and the 15-minute demo script are in [`docs/06_contest/DEMO.md`](./docs/06_contest/DEMO.md#phương-án-dự-phòng-bản-công-khai) (Vietnamese).
 
 | To see | Sign in as |
 |---|---|
@@ -125,7 +125,7 @@ On a self-hosted install, `dxos demo` creates the same four accounts with 40 sam
 The [For judges](https://haui-implsolution.github.io/DX-OS/docs/danh-cho-giam-khao) page (Vietnamese) gathers three ways to check for yourself, a table matching each requirement of the brief with its evidence, and the automated checks that run.
 The shortest way to check DX-OS:
 
-1. Open the running instance at <https://khuongdev.io.vn/>, sign in as described in [Try it](#try-it), then follow the [15-minute demo script](./docs/DEMO.md) (Vietnamese).
+1. Open the running instance at <https://khuongdev.io.vn/>, sign in as described in [Try it](#try-it), then follow the [15-minute demo script](./docs/06_contest/DEMO.md) (Vietnamese).
 2. Or install it yourself with the two commands in [Quick start](#quick-start).
 3. Match each feature with its test in the [evidence matrix](https://haui-implsolution.github.io/DX-OS/docs/evidence-matrix), and the repository against the scoring scale in the [PoF audit](https://haui-implsolution.github.io/DX-OS/docs/pof-audit) (both Vietnamese).
 
@@ -155,13 +155,13 @@ Docs site: <https://haui-implsolution.github.io/DX-OS/en/>, in English for the f
 
 | You need | See |
 |---|---|
-| From a clean machine to a working process, or connecting your own application | [`docs/QUICKSTART_EN.md`](./docs/en/QUICKSTART_EN.md) |
+| From a clean machine to a working process, or connecting your own application | [`docs/QUICKSTART_EN.md`](./docs/en/01_start/QUICKSTART_EN.md) |
 | Using the system by role, screenshots and videos | [submitters](https://haui-implsolution.github.io/DX-OS/en/docs/huong-dan/nguoi-nop), [handlers](https://haui-implsolution.github.io/DX-OS/en/docs/huong-dan/nguoi-xu-ly), [deployers](https://haui-implsolution.github.io/DX-OS/en/docs/huong-dan/nguoi-trien-khai), [the gallery page](https://haui-implsolution.github.io/DX-OS/en/docs/hinh-anh) |
-| Writing a model file | [`docs/MODEL_EN.md`](./docs/en/MODEL_EN.md) |
-| AI in DX-OS: the business assistant and AI model authoring | [`docs/AI.md`](./docs/AI.md), [`authoring/README.md`](./authoring/README.md) (both Vietnamese) |
-| Calling the API, building extension services and webhooks | [`docs/API_EN.md`](./docs/en/API_EN.md), [`docs/EXTENSIONS_EN.md`](./docs/en/EXTENSIONS_EN.md); and the OpenAPI specification (`/v3/api-docs`) of the running backend |
-| Deploy, the `dxos` commands, backup, troubleshooting, monitoring | [`docs/DEPLOY.md`](./docs/DEPLOY.md) (Vietnamese), [`docs/OPERATIONS.md`](./docs/OPERATIONS.md) (Vietnamese), [`docs/MONITORING_EN.md`](./docs/en/MONITORING_EN.md) |
-| Architecture, testing and the glossary | [`docs/en/ARCHITECTURE_EN.md`](./docs/en/ARCHITECTURE_EN.md), [`docs/TESTING.md`](./docs/TESTING.md) (Vietnamese), [`docs/GLOSSARY_EN.md`](./docs/en/GLOSSARY_EN.md) |
+| Writing a model file | [`docs/MODEL_EN.md`](./docs/en/02_build/MODEL_EN.md) |
+| AI in DX-OS: the business assistant and AI model authoring | [`docs/02_build/AI.md`](./docs/02_build/AI.md), [`authoring/README.md`](./authoring/README.md) (both Vietnamese) |
+| Calling the API, building extension services and webhooks | [`docs/API_EN.md`](./docs/en/03_integrate/API_EN.md), [`docs/EXTENSIONS_EN.md`](./docs/en/03_integrate/EXTENSIONS_EN.md); and the OpenAPI specification (`/v3/api-docs`) of the running backend |
+| Deploy, the `dxos` commands, backup, troubleshooting, monitoring | [`docs/04_operate/DEPLOY.md`](./docs/04_operate/DEPLOY.md) (Vietnamese), [`docs/04_operate/OPERATIONS.md`](./docs/04_operate/OPERATIONS.md) (Vietnamese), [`docs/MONITORING_EN.md`](./docs/en/04_operate/MONITORING_EN.md) |
+| Architecture, testing and the glossary | [`docs/en/ARCHITECTURE_EN.md`](./docs/en/ARCHITECTURE_EN.md), [`docs/06_contest/TESTING.md`](./docs/06_contest/TESTING.md) (Vietnamese), [`docs/GLOSSARY_EN.md`](./docs/en/01_start/GLOSSARY_EN.md) |
 | Third-party components and licenses | [`DEPENDENCIES.txt`](./DEPENDENCIES.txt), [`NOTICE`](./NOTICE), [`sbom/`](./sbom/README.md) |
 
 ## Contributing

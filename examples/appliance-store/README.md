@@ -60,7 +60,7 @@ Lần đầu mất vài phút.
 `dxos start` in địa chỉ các trang và mật khẩu tạm của tài khoản quản trị `admin`.
 Mở `http://localhost:9080/console`, đăng nhập `admin` và đặt mật khẩu mới theo yêu cầu.
 Từ đây bạn làm việc trên trang này, gọi là Console.
-Tài liệu đầy đủ ở [`docs/QUICKSTART.md`](../../docs/QUICKSTART.md), đường 2.
+Tài liệu đầy đủ ở [`docs/01_start/CONNECT.md`](../../docs/01_start/CONNECT.md).
 
 ## Bước 3. Áp dụng hai quy trình
 
@@ -103,7 +103,7 @@ entities:
 
 `extends: support_desk` nghĩa là bắt đầu từ mẫu đó; các dòng còn lại chỉ nêu chỗ khác.
 Tệp đặt tên trường của phiếu bảo hành, bỏ trường đính kèm và phần trợ lý AI của mẫu, và đặt hạn xử lý 2 phút để thấy ngay phiếu quá hạn khi thử; dùng `8h` hoặc `2d` cho việc thật.
-Cách viết đầy đủ ở [`docs/MODEL.md`](../../docs/MODEL.md).
+Cách viết đầy đủ ở [`docs/02_build/MODEL.md`](../../docs/02_build/MODEL.md).
 
 Sau bước này DX-OS có hai mô hình với bốn vai:
 
@@ -132,7 +132,7 @@ Quản lý và kỹ thuật viên là người thật, nên họ có tài khoả
    DX-OS sinh mật khẩu tạm và chỉ hiện một lần; chép gửi cho từng người, họ đổi mật khẩu ở lần đăng nhập đầu.
 2. Mở từng người và gán vai: `STORE_STAFF` của `retail` cho quản lý, `AGENT` của `warranty` cho kỹ thuật viên.
 
-Chi tiết ở [`docs/QUICKSTART.md`](../../docs/QUICKSTART.md), đường 1, bước 3.
+Chi tiết ở [`docs/01_start/QUICKSTART.md`](../../docs/01_start/QUICKSTART.md), bước 3.
 
 ## Bước 5. Nối ứng dụng với DX-OS
 
@@ -308,9 +308,9 @@ Cấu hình webhook nằm ở tệp trên máy chủ, không có trên giao di�
   Thêm trường là mức `Safe`; bỏ trường là mức `Loss` và cần xác nhận.
 - **Hạn bảo hành thật:** đổi `deadline: 2m` thành `8h` hoặc `2d`; đổi hạn bị từ chối khi còn phiếu mở.
 - **Ứng dụng chạy ở máy khác DX-OS:** đặt `PUBLIC_HOST` của DX-OS thành địa chỉ máy chủ trước lần `dxos start` đầu tiên và dùng địa chỉ đó ở `DXOS_BASE_URL`.
-- **Tự dựng giao diện duyệt trong ứng dụng:** gọi API theo OpenAPI của từng mô hình; có thể sinh client bằng OpenAPI Generator, xem [`docs/EXTENSIONS.md`](../../docs/EXTENSIONS.md).
-- **Báo tin vào chat (Mattermost, Slack):** thêm một nơi nhận có `format: chat` trong `targets.yml`, xem [`docs/INTEGRATIONS.md`](../../docs/INTEGRATIONS.md).
-- **Giao cho trợ lý AI:** mọi bước trên có lệnh `dxos` tương đương (`dxos plan`, `dxos apply`, `dxos connect`, `dxos client`), nên một trợ lý AI đọc [`docs/OPERATIONS.md`](../../docs/OPERATIONS.md) có thể tích hợp giúp bạn mà không cần Console.
+- **Tự dựng giao diện duyệt trong ứng dụng:** gọi API theo OpenAPI của từng mô hình; có thể sinh client bằng OpenAPI Generator, xem [`docs/03_integrate/EXTENSIONS.md`](../../docs/03_integrate/EXTENSIONS.md).
+- **Báo tin vào chat (Mattermost, Slack):** thêm một nơi nhận có `format: chat` trong `targets.yml`, xem [`docs/03_integrate/INTEGRATIONS.md`](../../docs/03_integrate/INTEGRATIONS.md).
+- **Giao cho trợ lý AI:** mọi bước trên có lệnh `dxos` tương đương (`dxos plan`, `dxos apply`, `dxos connect`, `dxos client`), nên một trợ lý AI đọc [`docs/04_operate/OPERATIONS.md`](../../docs/04_operate/OPERATIONS.md) có thể tích hợp giúp bạn mà không cần Console.
 
 ## Làm lại từ đầu
 

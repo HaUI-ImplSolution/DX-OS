@@ -261,7 +261,7 @@ ensure_model() {
   secret="$(env_value DXOS_CLI_SECRET)"
   [[ -n "$secret" ]] || die "DXOS_CLI_SECRET is empty in $DEPLOY_DIR/.env"
   admin="$(token client_credentials dxos-cli "$secret")"
-  [[ -n "$admin" ]] || die "Keycloak refused the client dxos-cli (see docs/OPERATIONS.md)"
+  [[ -n "$admin" ]] || die "Keycloak refused the client dxos-cli (see docs/04_operate/OPERATIONS.md)"
   api "$admin" GET "/models/$MODEL/versions"
   if [[ "$API_STATUS" == 200 ]]; then
     echo "The model $MODEL runs already."

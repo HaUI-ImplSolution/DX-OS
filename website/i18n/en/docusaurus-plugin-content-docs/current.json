@@ -18,5 +18,21 @@
   "sidebar.docs.category.Mẫu tài liệu theo phase": {
     "message": "Phase document templates",
     "description": "The label for category 'Mẫu tài liệu theo phase' in sidebar 'docs'"
+  },
+  "sidebar.developers.category.Bắt đầu": {
+    "message": "Getting started",
+    "description": "The label for category 'Bắt đầu' in sidebar 'developers'"
+  },
+  "sidebar.developers.category.Nối ứng dụng": {
+    "message": "Connecting an application",
+    "description": "The label for category 'Nối ứng dụng' in sidebar 'developers'"
+  },
+  "sidebar.developers.category.Sự kiện và dữ liệu": {
+    "message": "Events and data",
+    "description": "The label for category 'Sự kiện và dữ liệu' in sidebar 'developers'"
+  },
+  "sidebar.developers.category.Tham chiếu": {
+    "message": "Reference",
+    "description": "The label for category 'Tham chiếu' in sidebar 'developers'"
   }
 }

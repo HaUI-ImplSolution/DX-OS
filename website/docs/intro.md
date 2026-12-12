@@ -11,6 +11,7 @@ Lõi nhận một tệp mô hình khai báo thực thể, trường, vai, quyề
 
 | Nội dung | Nơi xem |
 |---|---|
+| Nối phần mềm của bạn vào DX-OS: cài, mô hình, API, webhook | [Dành cho nhà phát triển](./nha-phat-trien.md) ở thanh trên |
 | Cách dùng theo vai: nộp, xử lý, triển khai | [Hướng dẫn sử dụng](./huong-dan/nguoi-nop.md) ở thanh bên của trang này |
 | Giới thiệu, cài đặt, mục lục tài liệu | [README](https://github.com/HaUI-ImplSolution/DX-OS#readme) trong repository |
 | Kiến trúc 3 tầng và luồng gọi dịch vụ | [Kiến trúc](./tai-lieu/kien-truc.md) |
@@ -19,15 +20,15 @@ Lõi nhận một tệp mô hình khai báo thực thể, trường, vai, quyề
 | Kho tệp đính kèm SeaweedFS | [Kho tệp đính kèm](./tai-lieu/luu-tep.md) |
 | Số người dùng đồng thời và cấu hình nhỏ nhất | [Cấu hình và tải đồng thời](./tai-lieu/cau-hinh-va-tai.md) |
 | Log, giới hạn tốc độ, sự kiện đăng nhập, audit, giám sát | [Giám sát và nhật ký](./tai-lieu/giam-sat.md) |
-| Webhook sự kiện, lịch sử chống sửa, hồ dữ liệu | [Tích hợp với hệ thống ngoài](./tai-lieu/tich-hop.md) |
+| Webhook sự kiện, lịch sử chống sửa, hồ dữ liệu | [DX-OS báo ra hệ thống ngoài](./tai-lieu/tich-hop.md) |
 | Kết nối công cụ báo cáo bằng `report_ro` | [Kết nối công cụ báo cáo](./tai-lieu/bao-cao.md) |
-| Phát triển dịch vụ, webhook và giao diện mở rộng | [Điểm mở rộng](./tai-lieu/mo-rong.md) |
+| Phát triển dịch vụ, webhook và giao diện mở rộng | [Viết phần mở rộng](./tai-lieu/mo-rong.md) |
 | Tham chiếu API | OpenAPI `/v3/api-docs` của backend đang chạy; bảng đường dẫn trong [API](./tai-lieu/api.md) |
 | Thay đổi theo phiên bản | [CHANGELOG.md](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/CHANGELOG.md) và [Releases](https://github.com/HaUI-ImplSolution/DX-OS/releases) |
 | Những gì DX-OS làm được, viết bằng lời thường | [Tính năng](./tai-lieu/tinh-nang.md) |
 | Viết tệp mô hình | [Viết tệp mô hình](./tai-lieu/viet-mo-hinh.md) |
 | Từ khó, thuật ngữ | [Thuật ngữ](./tai-lieu/thuat-ngu.md) |
-| Hướng dẫn kiểm thử | [docs/TESTING.md](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/TESTING.md) |
+| Hướng dẫn kiểm thử | [docs/06_contest/TESTING.md](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/06_contest/TESTING.md) |
 | Đóng góp, bảo mật, quy tắc ứng xử | [CONTRIBUTING.md](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/CONTRIBUTING.md), [SECURITY.md](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/SECURITY.md) |
 | Đánh giá, hồ sơ cuộc thi | Các mục ở thanh bên của trang này |
 

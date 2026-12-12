@@ -18,5 +18,9 @@
   "item.label.Releases": {
     "message": "Releases",
     "description": "Navbar item with label Releases"
+  },
+  "item.label.Nhà phát triển": {
+    "message": "Developers",
+    "description": "Navbar item with label Nhà phát triển"
   }
 }

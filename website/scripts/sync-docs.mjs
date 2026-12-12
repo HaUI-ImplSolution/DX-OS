@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 // SPDX-License-Identifier: Apache-2.0
 // Copies the product documents of the repository into website/docs/tai-lieu/ before every build, and their English
-// versions (docs/en/, such as docs/en/API_EN.md) into website/i18n/en/.../tai-lieu/.
+// versions (docs/en/, such as docs/en/03_integrate/API_EN.md) into website/i18n/en/.../tai-lieu/.
 // The files in docs/ stay the only source; the copies are not committed.
 // A link to another published document becomes a link inside the site, a link to any other file or folder
 // of the repository becomes a link to it on GitHub, and a link to something that does not exist fails the run.
@@ -21,30 +21,36 @@ const branch = 'main';
 
 // Repository path -> name of the page, its label in the sidebar and its label in the English sidebar.
 export const DOCS = {
-  'docs/FEATURES.md': {page: 'tinh-nang', label: 'Tính năng', en: 'Features'},
-  'docs/QUICKSTART.md': {page: 'bat-dau-nhanh', label: 'Bắt đầu nhanh', en: 'Quick start'},
-  'docs/MODEL.md': {page: 'viet-mo-hinh', label: 'Viết tệp mô hình', en: 'Writing a model file'},
-  'docs/API.md': {page: 'api', label: 'API', en: 'API'},
-  'docs/AI.md': {page: 'tri-tue-nhan-tao', label: 'Trí tuệ nhân tạo', en: 'Artificial intelligence'},
-  'docs/DEPLOY.md': {page: 'trien-khai', label: 'Triển khai lên máy chủ', en: 'Deploy to a server'},
-  'docs/OPERATIONS.md': {page: 'van-hanh', label: 'Cài đặt và vận hành', en: 'Install and operations'},
-  'docs/STORAGE.md': {page: 'luu-tep', label: 'Kho tệp đính kèm', en: 'Attachment storage'},
-  'docs/SIZING.md': {page: 'cau-hinh-va-tai', label: 'Cấu hình và tải đồng thời', en: 'Sizing and concurrent load'},
-  'docs/MONITORING.md': {page: 'giam-sat', label: 'Giám sát và nhật ký', en: 'Monitoring and logs'},
-  'docs/INTEGRATIONS.md': {page: 'tich-hop', label: 'Tích hợp với hệ thống ngoài', en: 'Integrating with outside systems'},
-  'docs/REPORTING.md': {page: 'bao-cao', label: 'Kết nối công cụ báo cáo', en: 'Connecting a reporting tool'},
-  'docs/EXTENSIONS.md': {page: 'mo-rong', label: 'Điểm mở rộng', en: 'Extension points'},
+  'docs/01_start/FEATURES.md': {page: 'tinh-nang', label: 'Tính năng', en: 'Features'},
+  'docs/01_start/QUICKSTART.md': {page: 'bat-dau-nhanh', label: 'Bắt đầu nhanh', en: 'Quick start'},
+  'docs/01_start/CONNECT.md': {page: 'noi-ung-dung', label: 'Nối ứng dụng vào DX-OS', en: 'Connect your application'},
+  'docs/02_build/MODEL.md': {page: 'viet-mo-hinh', label: 'Viết tệp mô hình', en: 'Writing a model file'},
+  'docs/03_integrate/README.md': {page: 'tich-hop-ung-dung', label: 'Tích hợp ứng dụng của bạn', en: 'Integrating your application'},
+  'docs/03_integrate/EXTENSIONS.md': {page: 'mo-rong', label: 'Viết phần mở rộng', en: 'Writing extensions'},
+  'docs/03_integrate/INTEGRATIONS.md': {page: 'tich-hop', label: 'DX-OS báo ra hệ thống ngoài', en: 'DX-OS reports to outside systems'},
+  'docs/03_integrate/API.md': {page: 'api', label: 'API', en: 'API'},
+  'docs/03_integrate/REPORTING.md': {page: 'bao-cao', label: 'Kết nối công cụ báo cáo', en: 'Connecting a reporting tool'},
+  'docs/02_build/AI.md': {page: 'tri-tue-nhan-tao', label: 'Trí tuệ nhân tạo', en: 'Artificial intelligence'},
+  'docs/04_operate/DEPLOY.md': {page: 'trien-khai', label: 'Triển khai lên máy chủ', en: 'Deploy to a server'},
+  'docs/04_operate/OPERATIONS.md': {page: 'van-hanh', label: 'Cài đặt và vận hành', en: 'Install and operations'},
+  'docs/04_operate/STORAGE.md': {page: 'luu-tep', label: 'Kho tệp đính kèm', en: 'Attachment storage'},
+  'docs/04_operate/SIZING.md': {page: 'cau-hinh-va-tai', label: 'Cấu hình và tải đồng thời', en: 'Sizing and concurrent load'},
+  'docs/04_operate/MONITORING.md': {page: 'giam-sat', label: 'Giám sát và nhật ký', en: 'Monitoring and logs'},
   'ARCHITECTURE.md': {page: 'kien-truc', label: 'Kiến trúc', en: 'Architecture'},
-  'docs/COMPATIBILITY.md': {page: 'tuong-thich', label: 'Tương thích giữa các bản', en: 'Compatibility between versions'},
-  'docs/DEMO.md': {page: 'trinh-dien', label: 'Kịch bản trình diễn', en: 'Demo script'},
-  'docs/GLOSSARY.md': {page: 'thuat-ngu', label: 'Thuật ngữ', en: 'Glossary'},
+  'docs/04_operate/COMPATIBILITY.md': {page: 'tuong-thich', label: 'Tương thích giữa các bản', en: 'Compatibility between versions'},
+  'docs/06_contest/DEMO.md': {page: 'trinh-dien', label: 'Kịch bản trình diễn', en: 'Demo script'},
+  'docs/01_start/GLOSSARY.md': {page: 'thuat-ngu', label: 'Thuật ngữ', en: 'Glossary'},
 };
 
-// docs/API.md -> docs/en/API_EN.md, and ARCHITECTURE.md -> docs/en/ARCHITECTURE_EN.md
-const englishOf = (source) => `docs/en/${posix.basename(source).replace(/\.md$/, '_EN.md')}`;
-// docs/en/API_EN.md -> docs/API.md, found among the documents by its name
-const vietnameseOf = (source) =>
-  source.startsWith('docs/en/') ? Object.keys(DOCS).find((path) => posix.basename(path) === posix.basename(source).replace(/_EN\.md$/, '.md')) ?? source : source;
+// docs/03_integrate/API.md -> docs/en/03_integrate/API_EN.md, and ARCHITECTURE.md -> docs/en/ARCHITECTURE_EN.md
+const englishOf = (source) =>
+  source.startsWith('docs/') ? `docs/en/${source.slice('docs/'.length).replace(/\.md$/, '_EN.md')}` : `docs/en/${source.replace(/\.md$/, '_EN.md')}`;
+// docs/en/03_integrate/API_EN.md -> docs/03_integrate/API.md, and docs/en/ARCHITECTURE_EN.md -> ARCHITECTURE.md
+const vietnameseOf = (source) => {
+  if (!source.startsWith('docs/en/')) return source;
+  const original = source.slice('docs/en/'.length).replace(/_EN\.md$/, '.md');
+  return DOCS[`docs/${original}`] ? `docs/${original}` : DOCS[original] ? original : source;
+};
 const hasEnglish = (source) => existsSync(join(root, ...englishOf(source).split('/')));
 
 const problems = [];

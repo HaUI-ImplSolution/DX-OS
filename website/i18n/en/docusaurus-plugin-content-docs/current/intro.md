@@ -13,6 +13,7 @@ Part of the documentation is available in English and part only in Vietnamese; p
 
 | Content | Where to look |
 |---|---|
+| Connecting your software to DX-OS: install, model, API, webhooks | [For developers](/docs/nha-phat-trien) in the top bar |
 | Using the system by role: submit, handle, deploy | [User guides](/docs/huong-dan/nguoi-nop) in the sidebar of this site |
 | Introduction, install, the table of contents of the documents | [README](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/README_EN.md) in the repository |
 | The three tiers and how services call each other | [Architecture](/docs/tai-lieu/kien-truc) |
@@ -21,15 +22,15 @@ Part of the documentation is available in English and part only in Vietnamese; p
 | The SeaweedFS attachment store | [Attachment storage](/docs/tai-lieu/luu-tep) |
 | Concurrent users and the smallest configuration | [Sizing and concurrent load](/docs/tai-lieu/cau-hinh-va-tai) |
 | Logs, rate limits, sign-in events, audit, monitoring | [Monitoring and logs](/docs/tai-lieu/giam-sat) |
-| Event webhooks, tamper-evident history, the data lake | [Integrating with outside systems](/docs/tai-lieu/tich-hop) |
+| Event webhooks, tamper-evident history, the data lake | [DX-OS reports to outside systems](/docs/tai-lieu/tich-hop) |
 | Connecting a reporting tool through `report_ro` | [Connecting a reporting tool](/docs/tai-lieu/bao-cao) |
-| Building services, webhooks and custom interfaces | [Extension points](/docs/tai-lieu/mo-rong) |
+| Building services, webhooks and custom interfaces | [Writing extensions](/docs/tai-lieu/mo-rong) |
 | API reference | The OpenAPI specification `/v3/api-docs` of the running backend; the table of paths in the [API](/docs/tai-lieu/api) page |
 | Changes by version | [CHANGELOG.md](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/CHANGELOG.md) (Vietnamese) and [Releases](https://github.com/HaUI-ImplSolution/DX-OS/releases) |
 | What DX-OS can do, in plain words | [Features](/docs/tai-lieu/tinh-nang) |
 | Writing a model file | [Writing a model file](/docs/tai-lieu/viet-mo-hinh) |
 | Hard words and terms | [Glossary](/docs/tai-lieu/thuat-ngu) |
-| Testing guide | [docs/TESTING.md](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/TESTING.md) (Vietnamese) |
+| Testing guide | [docs/06_contest/TESTING.md](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/06_contest/TESTING.md) (Vietnamese) |
 | Contributing, security, code of conduct | [CONTRIBUTING.md](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/CONTRIBUTING.md), [SECURITY.md](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/SECURITY.md) (Vietnamese) |
 | Evaluation and the contest dossier | The sections in the sidebar of this site (Vietnamese) |
 

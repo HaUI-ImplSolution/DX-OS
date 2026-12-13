@@ -34,6 +34,7 @@ import { DRAFTS_CHANGED, listDrafts } from "../console/api";
 import { ACCOUNT_URL } from "../shell/auth";
 import { Trail } from "../shell/back";
 import { i18nProvider } from "../shell/i18n";
+import HelpButton from "../shell/HelpButton";
 import LanguageSwitch from "../shell/LanguageSwitch";
 import { darkTheme, lightTheme } from "../shell/theme";
 import { listModels } from "./api";
@@ -100,6 +101,7 @@ const AppTopBar = () => (
     sx={{ backgroundColor: "background.paper", color: "text.primary", borderBottom: 1, borderColor: "divider" }}
   >
     <Brand />
+    <HelpButton />
     <LanguageSwitch />
   </AppBar>
 );

@@ -20,41 +20,41 @@ Trang này giúp chọn cách nối và liệt kê việc phải làm ở phía 
 | Cho người dùng sẵn có đăng nhập và có quyền riêng | Tài khoản DX-OS, hoặc nhà cung cấp ngoài qua Keycloak | Tùy tình huống | [Nối với người dùng và hệ định danh sẵn có](#nối-với-người-dùng-và-hệ-định-danh-sẵn-có) |
 | Không muốn code | Người dùng làm việc trên giao diện web của DX-OS | Không | [Bắt đầu nhanh](../01_start/QUICKSTART.md) |
 
-Các cách ghép được với nhau.
-Trường hợp thường gặp nhất là dòng đầu cộng dòng hai: phần mềm gọi API để tạo hồ sơ và nhận webhook khi hồ sơ được duyệt.
+> [!TIP]
+> Các cách ghép được với nhau.
+> Trường hợp thường gặp nhất là dòng đầu cộng dòng hai: phần mềm gọi API để tạo hồ sơ và nhận webhook khi hồ sơ được duyệt.
 
 ## Việc phải làm ở phía bạn
 
 Với cách nối phổ biến (phần mềm của bạn gọi API, tùy chọn nhận webhook):
 
-1. **Chuyển nghiệp vụ thành tệp mô hình.**
-   Liệt kê hồ sơ có những trường nào, ai được làm gì, hồ sơ đi qua những bước nào, rồi viết thành tệp mô hình hoặc để AI soạn bản nháp.
-   Cách viết ở [`MODEL.md`](../02_build/MODEL.md).
-2. **Cài DX-OS cạnh phần mềm và áp dụng mô hình:** `dxos start`, rồi `dxos plan` và `dxos apply`.
-3. **Cấp tài khoản máy cho phần mềm:** `dxos connect <mô hình> --role <VAI>`.
-   Lệnh ghi `DXOS_BASE_URL`, client id và secret vào `.env` của phần mềm.
-4. **Đưa `.env` vào container của phần mềm** bằng `env_file` và `extra_hosts`.
-5. **Viết mã gọi API:** lấy token, rồi tạo hồ sơ và gọi hành động bằng token đó.
-   Tên biến do phần mềm của bạn tự đặt, DX-OS không đọc chúng.
-   Cần client cho một ngôn ngữ thì sinh từ OpenAPI của mô hình: `GET /api/v1/meta/models/<mô hình>/openapi`.
-6. **Xử lý lỗi đúng cách:** lấy token mới khi gặp `401`, không thử lại khi gặp `403`, đọc lại hồ sơ khi gặp `409`, chờ rồi gọi lại khi gặp `429`.
-   Bảng đầy đủ ở [Gọi dữ liệu và quy trình](./EXTENSIONS.md#3-gọi-dữ-liệu-và-quy-trình).
-7. **Nhận sự kiện (tùy chọn):** khai đích webhook, viết đầu nhận kiểm chữ ký `X-Dxos-Signature` và khử trùng theo `eventId`.
-8. **Kiểm thử và đóng gói:** các tình huống cần kiểm ở [Chạy local và kiểm thử](./EXTENSIONS.md#4-chạy-local-và-kiểm-thử), cách nâng cấp ở [Đóng gói và nâng cấp](./EXTENSIONS.md#5-đóng-gói-và-nâng-cấp).
+| Bước | Việc | Chi tiết |
+|---|---|---|
+| 1 | Chuyển nghiệp vụ thành tệp mô hình: hồ sơ có trường nào, ai được làm gì, đi qua bước nào; hoặc để AI soạn bản nháp | [Viết tệp mô hình](../02_build/MODEL.md) |
+| 2 | Cài DX-OS cạnh phần mềm và áp dụng mô hình | `dxos start`, rồi `dxos plan` và `dxos apply` |
+| 3 | Cấp tài khoản máy cho phần mềm | `dxos connect <mô hình> --role <VAI>`; lệnh ghi `DXOS_BASE_URL`, client id và secret vào `.env` |
+| 4 | Đưa `.env` vào container của phần mềm | `env_file` và `extra_hosts` |
+| 5 | Viết mã gọi API: lấy token, rồi tạo hồ sơ và gọi hành động | [Xác thực](./AUTH.md), [API dữ liệu](./DATA.md) |
+| 6 | Xử lý lỗi đúng cách | [Mã lỗi và giới hạn tốc độ](./ERRORS.md) |
+| 7 | Nhận sự kiện (tùy chọn) | [Webhook](./WEBHOOK.md) |
+| 8 | Kiểm thử và đóng gói | [Chạy local và kiểm thử](./EXTENSIONS.md#4-chạy-local-và-kiểm-thử), [Đóng gói và nâng cấp](./EXTENSIONS.md#5-đóng-gói-và-nâng-cấp) |
 
-Bước 3 và 4 đi bằng lệnh và ví dụ từng dòng ở [Nối ứng dụng vào DX-OS](../01_start/CONNECT.md).
+Bước 3 và 4 có lệnh và ví dụ từng dòng ở [Nối ứng dụng vào DX-OS](../01_start/CONNECT.md).
+
+> [!NOTE]
+> Tên biến môi trường do phần mềm của bạn tự đặt, DX-OS không đọc chúng.
+> Cần client cho một ngôn ngữ thì sinh từ OpenAPI của mô hình, xem [Sinh thư viện client](./CLIENT_LIBRARIES.md).
 
 ## Quyết định trước khi viết mã
 
-- **Ai là người thực hiện.**
-  Tài khoản máy giữ đúng một vai của một mô hình, phù hợp cho phần mềm tự động làm việc theo một vai.
-  Khi từng người thật phải có quyền riêng và để lại dấu vết riêng thì họ đăng nhập bằng tài khoản DX-OS (giao diện của DX-OS, hoặc giao diện của bạn qua public client).
-  Chi tiết ở [Nối với người dùng và hệ định danh sẵn có](#nối-với-người-dùng-và-hệ-định-danh-sẵn-có).
-- **Nơi giữ sự thật của hồ sơ.**
-  Hồ sơ nằm ở DX-OS; phần mềm của bạn đọc và ghi qua API, không ghi thẳng vào PostgreSQL và không đổi cột `status` ngoài `actions`.
-  Nếu phần mềm cũ vẫn giữ bản sao, coi bản sao đó là dữ liệu dẫn xuất và đồng bộ từ sự kiện.
-- **Mô hình đổi thì tích hợp phải kiểm lại.**
-  OpenAPI sinh từ phiên bản mô hình đang chạy; sinh lại client và chạy lại kiểm thử sau mỗi lần áp dụng mô hình mới.
+| Câu hỏi | Gợi ý |
+|---|---|
+| Ai là người thực hiện? | Phần mềm tự động làm việc theo một vai thì dùng tài khoản máy, giữ đúng một vai của một mô hình. Từng người thật cần quyền và dấu vết riêng thì họ đăng nhập bằng tài khoản DX-OS, ở giao diện của DX-OS hoặc giao diện của bạn qua public client. Chi tiết ở [Nối với người dùng và hệ định danh sẵn có](#nối-với-người-dùng-và-hệ-định-danh-sẵn-có) |
+| Hồ sơ nằm ở đâu? | Ở DX-OS. Phần mềm của bạn đọc và ghi qua API. Nếu phần mềm cũ vẫn giữ bản sao, coi bản sao là dữ liệu dẫn xuất và đồng bộ từ sự kiện |
+| Mô hình đổi thì sao? | OpenAPI sinh từ phiên bản mô hình đang chạy. Sinh lại client và chạy lại kiểm thử sau mỗi lần áp dụng mô hình mới |
+
+> [!WARNING]
+> Không ghi thẳng vào PostgreSQL và không đổi cột `status` ngoài `actions`.
 
 ## Nối với người dùng và hệ định danh sẵn có
 
@@ -70,19 +70,26 @@ Phần mềm cũ của bạn thuộc một trong ba tình huống:
 
 Cần lưu ý:
 
-- Tài khoản tạo ở Console, hoặc bằng `POST /api/v1/users`; API người dùng cần token `ADMIN`, còn client của ứng dụng gọi vào nhận `403`.
-  Một script đồng bộ người dùng từ phần mềm cũ phải dùng tài khoản `ADMIN`.
+- Tạo tài khoản ở Console, hoặc bằng `POST /api/v1/users`.
+- API người dùng cần token `ADMIN`; client của ứng dụng gọi vào nhận `403`, nên script đồng bộ người dùng từ phần mềm cũ phải dùng tài khoản `ADMIN`.
 - Vai `ADMIN` của nền tảng không cấp được ở trang **Người dùng**; cấp ở Keycloak Admin Console ([`OPERATIONS.md`](../04_operate/OPERATIONS.md#keycloak-admin-console)).
-- Với nhà cung cấp ngoài, DX-OS không kèm cấu hình hay bài kiểm riêng; việc cấu hình và kiểm là của người triển khai.
-  Vai và đơn vị của mô hình vẫn gán ở trang **Người dùng**.
-- Đổi nhóm (đơn vị) của một người chỉ có hiệu lực khi họ lấy token mới.
+- Vai và đơn vị của mô hình vẫn gán ở trang **Người dùng**.
+
+> [!WARNING]
+> Với nhà cung cấp ngoài (OIDC, SAML, LDAP), DX-OS không kèm cấu hình hay bài kiểm riêng; việc cấu hình và kiểm là của người triển khai.
+
+> [!NOTE]
+> Đổi nhóm (đơn vị) của một người chỉ có hiệu lực khi họ lấy token mới.
 
 ## Quy tắc áp dụng cho mọi cách nối
 
-- Một client giữ một vai; không đưa secret vào image, repository, URL hay log.
+- Một client giữ một vai.
 - Gửi `Idempotency-Key` khi tạo hồ sơ và khi gọi hành động có thể bị thử lại.
-- Giao diện chạy trong trình duyệt không bao giờ giữ secret và không dùng `client_credentials`.
 - Truyền `X-Request-Id` để đối chiếu log giữa các bên.
+
+> [!WARNING]
+> Không đưa secret vào image, repository, URL hay log.
+> Giao diện chạy trong trình duyệt không bao giờ giữ secret và không dùng `client_credentials`.
 
 Danh sách đầy đủ ở [Nguyên tắc chung](./EXTENSIONS.md#nguyên-tắc-chung).
 

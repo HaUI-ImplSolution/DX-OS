@@ -2,9 +2,17 @@
 
 This document answers two questions: how many concurrent users the core can take, and how many cores the smallest configuration needs to meet the published threshold.
 
-**Main result:** 4 cores and above meet the threshold up to 100 concurrent users, 2 cores up to 75; no configuration meets it at 200 concurrent users.
-The figures were measured by `e2e/api/load_test.py` on a temporary stack, on 2026-11-12.
-Every figure is a lower bound because the load generator runs on the same machine as the system being measured.
+**Main result:**
+
+| Cores | Meets the threshold up to |
+|---|---|
+| 4 cores and above | 100 concurrent users |
+| 2 cores | 75 concurrent users |
+| Any configuration | Does not meet it at 200 concurrent users |
+
+> [!NOTE]
+> The figures were measured by `e2e/api/load_test.py` on a temporary stack, on 2026-11-12.
+> Every figure is a lower bound because the load generator runs on the same machine as the system being measured.
 
 ## The published threshold
 
@@ -16,8 +24,16 @@ p99 is only reported and is not used to decide a pass.
 - The measuring machine has 12 cores and 30 GB of RAM; the 12-core run uses the whole machine.
 - The 8, 4 and 2-core levels pin every container to the core range `0` to `N-1` with `cpuset`, and the load generator is pinned outside that range.
 - At the 12-core level only, the load generator shares cores with the system and uses 0.04 to 0.33 of a core.
-- The memory limits of every configuration, about 4.7 GB in total: PostgreSQL, the backend and Keycloak 1 GB; APISIX, monitor and SeaweedFS 512 MB; frontend and portal 64 MB.
-- One extra run at 2 cores uses smaller limits, about 3.06 GB in total: backend and Keycloak 768 MB, PostgreSQL 512 MB, APISIX 384 MB, SeaweedFS and monitor 256 MB, frontend and portal 32 MB.
+- The memory limits of every configuration, about 4.7 GB in total:
+  - PostgreSQL, the backend and Keycloak: 1 GB.
+  - APISIX, monitor and SeaweedFS: 512 MB.
+  - Frontend and portal: 64 MB.
+- One extra run at 2 cores uses smaller limits, about 3.06 GB in total:
+  - Backend and Keycloak: 768 MB.
+  - PostgreSQL: 512 MB.
+  - APISIX: 384 MB.
+  - SeaweedFS and monitor: 256 MB.
+  - Frontend and portal: 32 MB.
 - The measured model has one entity `ticket` with the `work_item` workflow family, 10 submitters and 5 handlers.
 - Each virtual user loops: create a record, list the open records with a filter, take the first action of the workflow, read the history, list their own records.
 - Before each concurrency level, the data is brought back to exactly 10,000 records; each level warms up for 30 seconds and then measures for 60 seconds.
@@ -111,9 +127,9 @@ CPU is taken from the `cpu.stat` of the cgroup, expressed as the average number 
 
 ### Smaller memory limits, 2 cores
 
-The configuration with memory limits of about 3.06 GB gives the same result as the 1 GB configuration at 2 cores: it passes up to 75 concurrent users and breaks at 100.
-No container was stopped for lack of memory or restarted, and the backend log has no `OutOfMemoryError`.
-The peak RAM in this run: backend 494 MiB, Keycloak 476, APISIX 356, PostgreSQL 242, SeaweedFS 111.
+- The configuration with memory limits of about 3.06 GB gives the same result as the 1 GB configuration at 2 cores: it passes up to 75 concurrent users and breaks at 100.
+- No container was stopped for lack of memory or restarted, and the backend log has no `OutOfMemoryError`.
+- The peak RAM in this run: backend 494 MiB, Keycloak 476, APISIX 356, PostgreSQL 242, SeaweedFS 111.
 
 | Concurrency | Requests/second | p50 / p95 / p99 (ms) | Pass |
 |---|---|---|---|
@@ -128,8 +144,8 @@ The variables that set the limits are `LOAD_MEM_BACKEND`, `LOAD_MEM_KEYCLOAK`, `
 
 ### A larger connection pool, 12 cores
 
-The database connection pool of the backend was set to 30 (`SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE=30`) and measured again at 12 cores with the same 1 GB memory limits; PostgreSQL sees 32 connections.
-Each cell gives the pool-30 run, with the throughput and p95 of the default pool of 10 in the last column.
+- The database connection pool of the backend was set to 30 (`SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE=30`) and measured again at 12 cores with the same 1 GB memory limits; PostgreSQL sees 32 connections.
+- Each row gives the pool-30 run, with the throughput and p95 of the default pool of 10 in the last column.
 
 | Concurrency | Requests/second | p50 / p95 / p99 (ms) | Errors | Pool 10: requests/second, p95 |
 |---|---|---|---|---|
@@ -143,7 +159,10 @@ Each cell gives the pool-30 run, with the throughput and p95 of the default pool
 - Peak RAM: backend 582 MiB, Keycloak 514, PostgreSQL 376, APISIX 378, SeaweedFS 156.
 - Sign-in at levels 1, 10 and 50: 31, 33 and 35 per second, p95 of 35, 335 and 1531 ms.
 - The throughput still stays below about 1000 requests per second although only 6 to 7 of 12 cores are used; the rest of the cause has not been verified.
-- A hypothesis: every write of a history row takes the same global advisory lock of PostgreSQL (`HistoryChain.lock()`) to put the hash chain in order, so writes follow one after another; writes are three of the five steps of the measuring loop.
+
+> [!NOTE]
+> An unverified hypothesis: every write of a history row takes the same global advisory lock of PostgreSQL (`HistoryChain.lock()`) to put the hash chain in order, so writes follow one after another.
+> Writes are three of the five steps of the measuring loop.
 
 ## Sign-in
 
@@ -157,19 +176,27 @@ Keycloak saturates at about 23 to 34 sign-ins per second (28 to 34 at 50 concurr
 | 4 | 28 / 32 / 34 | 49 / 326 / 1536 |
 | 2 | 27 / 29 / 34 | 41 / 435 / 1617 |
 
-So a large number of users signing in at once within a few seconds will be slow, while users who already have a token are not affected.
+> [!TIP]
+> A large number of users signing in at once within a few seconds will be slow, while users who already have a token are not affected.
 
 ## Latency by data size
 
 Latency depends on the number of records in the table.
-At the same 12 cores and 10 concurrent users: with 10,000 records, the throughput is 800 requests per second and the p95 is 26 ms; with about 198,000 records, the throughput is 335 requests per second and the p95 is 43 ms, with PostgreSQL then using about 2.8 to 3 cores.
-Every table of figures above was measured on a table of 10,000 records; a larger table needs a new measurement.
+At the same 12 cores and 10 concurrent users:
+
+| Records | Requests/second | p95 (ms) | PostgreSQL CPU |
+|---|---|---|---|
+| 10,000 | 800 | 26 | |
+| About 198,000 | 335 | 43 | About 2.8 to 3 cores |
+
+> [!NOTE]
+> Every table of figures above was measured on a table of 10,000 records; a larger table needs a new measurement.
 
 ## A bug found and fixed while measuring
 
-The first run showed that from 50 concurrent users up, the backend hung for 30 seconds and then returned error 500 (74% to 92% errors), while the CPU of the backend was close to 0.
-The id generator of Flowable takes a block of ids from the database inside a synchronized block and needs one more connection; the 10 connections of the pool were all held by threads waiting for that synchronized block, so no thread could move.
-Flowable now uses UUID ids generated in memory, so it no longer needs a connection to get ids.
+- Symptom: from 50 concurrent users up, the backend hung for 30 seconds and then returned error 500 (74% to 92% errors), while the CPU of the backend was close to 0.
+- Cause: the id generator of Flowable takes a block of ids from the database inside a synchronized block and needs one more connection; the 10 connections of the pool were all held by threads waiting for that synchronized block, so no thread could move.
+- Fix: Flowable now uses UUID ids generated in memory, so it no longer needs a connection to get ids.
 
 ## What has not been measured
 
@@ -183,27 +210,33 @@ Flowable now uses UUID ids generated in memory, so it no longer needs a connecti
 
 ## Run it again
 
-Run it on a temporary copy of `deploy/`, never on a stack in use: `--reset` deletes the data of the stack.
+> [!WARNING]
+> Run it on a temporary copy of `deploy/`, never on a stack in use: `--reset` deletes the data of the stack.
 
-1. Copy `deploy/` (without the `data/` folder) to a temporary folder and build the `.env` of the copy with `COMPOSE_PROJECT_NAME=dxscratch`, `APISIX_HOST_PORT=9180`, `POSTGRES_HOST_PORT=127.0.0.1:5532`, `KEYCLOAK_ADMIN_CONSOLE=true` and `RATE_LIMIT_ENABLED=false`.
+1. Copy `deploy/` (without the `data/` folder) to a temporary folder and build the `.env` of the copy with:
+   - `COMPOSE_PROJECT_NAME=dxscratch`
+   - `APISIX_HOST_PORT=9180`
+   - `POSTGRES_HOST_PORT=127.0.0.1:5532`
+   - `KEYCLOAK_ADMIN_CONSOLE=true`
+   - `RATE_LIMIT_ENABLED=false`
 2. Loosen the `limit-count` values in `apisix/common.yaml` of the copy.
 3. Have the images ready with the same `DXOS_IMAGE_TAG`.
 4. Bring the stack up with the core range of the simulated machine, in the copy of `deploy/`.
    If you change `LOAD_CPUSET` you must recreate the containers because the JVM reads the number of cores at startup:
 
-```
+```bash
 LOAD_CPUSET=0-3 docker compose -p dxscratch -f docker-compose.yml -f ../e2e/api/load_override.yml up -d --force-recreate
 ```
 
 5. Run the load generator from the root of the repository.
    From 8 cores down, pin the load generator outside the core range of the stack with `taskset -c N-11` (N is the number of cores):
 
-```
+```bash
 DXOS_ENV_FILE=<.env of the copy> DXOS_BASE_URL=http://localhost:9180 DXOS_PROJECT=dxscratch \
   taskset -c 4-11 python3 e2e/api/load_test.py --levels 1,10,25,50,75,100,200 --reset \
   --warmup 30 --duration 60 --login-levels 1,10,50 --out result.json
 ```
 
-`LOAD_CPUSET` is the core range of the simulated machine, for example `0-3` for four cores.
-`DXOS_PROJECT` is required: `--reset` and the CPU and RAM figures all go through the `docker compose` of that project.
-The CPU figures are read from `/sys/fs/cgroup`, so you need cgroup v2 and permission to read that folder.
+- `LOAD_CPUSET` is the core range of the simulated machine, for example `0-3` for four cores.
+- `DXOS_PROJECT` is required: `--reset` and the CPU and RAM figures all go through the `docker compose` of that project.
+- The CPU figures are read from `/sys/fs/cgroup`, so you need cgroup v2 and permission to read that folder.

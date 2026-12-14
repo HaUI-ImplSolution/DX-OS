@@ -28,7 +28,12 @@ dxos start
 
 Bộ cài ([`get.sh`](../../deploy/get.sh), phát hành kèm mỗi bản với tên `dxos-install.sh`) tải gói của bản phát hành, so với SHA-256 trong `dx-os-X.Y.Z.sha256`, rồi chạy [`install.sh`](../../deploy/install.sh) của gói đó.
 Gói sai SHA-256 thì không cài gì.
-`install.sh` chép `deploy/`, `sso/realm-dxos.json` và ba script `e2e/api/` mà `dxos conformance` chạy vào `~/.dxos` (đổi bằng `--prefix` hoặc biến `DXOS_HOME`), sinh `deploy/.env` bằng [`make_env.sh`](../../deploy/make_env.sh), đặt `COMPOSE_PROJECT_NAME=dxos` cùng image GHCR của bản đó, và tạo liên kết `~/.local/bin/dxos`.
+`install.sh` làm bốn việc:
+
+- Chép `deploy/`, `sso/realm-dxos.json` và ba script `e2e/api/` mà `dxos conformance` chạy vào `~/.dxos` (đổi bằng `--prefix` hoặc biến `DXOS_HOME`).
+- Sinh `deploy/.env` bằng [`make_env.sh`](../../deploy/make_env.sh).
+- Đặt `COMPOSE_PROJECT_NAME=dxos` cùng image GHCR của bản đó.
+- Tạo liên kết `~/.local/bin/dxos`.
 Chọn bản bằng `--version vX.Y.Z`; cài từ gói có sẵn trên máy bằng `--file dx-os-X.Y.Z.tar.gz`.
 
 ### Windows (WSL2)
@@ -46,18 +51,53 @@ Gateway ở cổng `APISIX_HOST_PORT` (mặc định 9080); từ trình duyệt 
 
 | Lệnh | Việc |
 |---|---|
-| `dxos start [--core\|--full] [tệp...]` | Chạy `doctor.sh`, tải image còn thiếu, khởi động (chạy lại được khi stack mới lên một phần, nó dựng nốt phần còn thiếu), chờ mọi dịch vụ sẵn sàng (`--core` chỉ chạy Tầng 1, xem [Chế độ chỉ lõi](#chế-độ-chỉ-lõi)); realm chưa có ai vai `ADMIN` thì tạo tài khoản `admin` với mật khẩu tạm in ra một lần; có tệp mô hình thì đưa các tệp vào và in kết quả của từng tệp ([Tệp mô hình lúc khởi động](#tệp-mô-hình-lúc-khởi-động)); rồi in các địa chỉ |
+| `dxos start [--core\|--full] [tệp...]` | Khởi động stack và chờ mọi dịch vụ sẵn sàng; chi tiết ở [Chi tiết các lệnh](#chi-tiết-các-lệnh) |
 | `dxos stop` | Dừng các container, giữ dữ liệu |
 | `dxos status` | Trạng thái từng dịch vụ, các địa chỉ và trạng thái quét mã độc |
 | `dxos logs [dịch vụ]` | Theo dõi log |
 | `dxos admin` | Đặt mật khẩu tạm mới cho `admin`, tạo tài khoản nếu chưa có |
-| `dxos update [vX.Y.Z]` | Cài bản mới hơn (mặc định bản mới nhất): thay tệp chạy, giữ `.env`, `data/` và `apisix/local.yaml`, thêm biến mới, rồi chạy `update.sh`; script này gán cho `dxos-backend-admin` scope `kc-admin-api` mà Keycloak 26.8 đòi (`lib/keycloak-admin-scope.sh`, chạy lại được), bật tiếng Việt và tiếng Anh cho trang đăng nhập của realm chưa đặt ngôn ngữ (`lib/keycloak-locale.sh`), và nên sao lưu trước vì cơ sở dữ liệu của Keycloak không hạ phiên bản được |
+| `dxos update [vX.Y.Z]` | Cài bản mới hơn (mặc định bản mới nhất), giữ `.env`, `data/` và `apisix/local.yaml`; nên sao lưu trước |
 | `dxos doctor`, `dxos backup` | Chạy `doctor.sh`, `backup.sh` |
 | `dxos av [on\|off]` | Bật hoặc tắt quét mã độc tệp tải lên ([Quét mã độc tệp tải lên](#quét-mã-độc-tệp-tải-lên)); không có đối số thì in trạng thái quét |
 | `dxos reconcile [install\|uninstall]` | Đưa stack về đúng khai báo; `install` chạy mỗi phút bằng systemd user timer ([Tự phục hồi](#tự-phục-hồi)) |
-| `dxos demo [--password MẬT_KHẨU]`, `dxos demo remove` | Áp dụng mô hình Một cửa sinh viên nếu chưa chạy, tạo bốn tài khoản thử `judge_student`, `judge_officer`, `judge_officer2` và `judge_supervisor` với một mật khẩu (ngẫu nhiên nếu không nêu, in một lần; chạy lại thì đặt và in mật khẩu mới) và nộp khoảng 40 hồ sơ mẫu qua API chung, mỗi bước do đúng người làm; chạy lại không nộp thêm hồ sơ; `remove` chỉ gỡ bốn tài khoản, hồ sơ có quy trình không xóa được nên còn lại; cần client `dxos-cli` như `dxos plan`. Hạn xử lý 72 giờ của mô hình nên hồ sơ quá hạn chỉ có sau ba ngày kể từ lần nộp |
+| `dxos demo [--password MẬT_KHẨU]`, `dxos demo remove` | Tạo bốn tài khoản thử và khoảng 40 hồ sơ mẫu; chi tiết ở [Chi tiết các lệnh](#chi-tiết-các-lệnh) |
 | `dxos version` | In bản đang cài (thẻ image) và thư mục cài |
-| `dxos uninstall [--purge]` | Xóa container và lệnh `dxos`; `--purge` xóa cả dữ liệu, kho sao lưu trong `deploy/backups` và thư mục cài, phải gõ xác nhận; kho ở `BACKUP_DIR` hoặc `BACKUP_REPOSITORY` ngoài thư mục cài được giữ nguyên |
+| `dxos uninstall [--purge]` | Xóa container và lệnh `dxos`; `--purge` xóa cả dữ liệu và thư mục cài, phải gõ xác nhận |
+
+##### Chi tiết các lệnh
+
+**`dxos start`** làm lần lượt:
+
+1. Chạy `doctor.sh`, tải image còn thiếu.
+2. Khởi động; chạy lại được khi stack mới lên một phần, nó dựng nốt phần còn thiếu.
+3. Chờ mọi dịch vụ sẵn sàng (`--core` chỉ chạy Tầng 1, xem [Chế độ chỉ lõi](#chế-độ-chỉ-lõi)).
+4. Realm chưa có ai vai `ADMIN` thì tạo tài khoản `admin` với mật khẩu tạm in ra một lần.
+5. Có tệp mô hình thì đưa các tệp vào và in kết quả của từng tệp ([Tệp mô hình lúc khởi động](#tệp-mô-hình-lúc-khởi-động)).
+6. In các địa chỉ.
+
+**`dxos update`** thay tệp chạy, giữ `.env`, `data/` và `apisix/local.yaml`, thêm biến mới, rồi chạy `update.sh`. Script này:
+
+- Gán cho `dxos-backend-admin` scope `kc-admin-api` mà Keycloak 26.8 đòi (`lib/keycloak-admin-scope.sh`, chạy lại được).
+- Bật tiếng Việt và tiếng Anh cho trang đăng nhập của realm chưa đặt ngôn ngữ (`lib/keycloak-locale.sh`).
+
+> [!WARNING]
+> Nên sao lưu trước khi cập nhật vì cơ sở dữ liệu của Keycloak không hạ phiên bản được.
+
+**`dxos demo`:**
+
+- Áp dụng mô hình Một cửa sinh viên nếu chưa chạy.
+- Tạo bốn tài khoản thử `judge_student`, `judge_officer`, `judge_officer2` và `judge_supervisor` với một mật khẩu: ngẫu nhiên nếu không nêu và in một lần; chạy lại thì đặt và in mật khẩu mới.
+- Nộp khoảng 40 hồ sơ mẫu qua API chung, mỗi bước do đúng người làm; chạy lại không nộp thêm hồ sơ.
+- `remove` chỉ gỡ bốn tài khoản; hồ sơ có quy trình không xóa được nên còn lại.
+- Cần client `dxos-cli` như `dxos plan`.
+
+> [!NOTE]
+> Hạn xử lý 72 giờ của mô hình nên hồ sơ quá hạn chỉ có sau ba ngày kể từ lần nộp.
+
+**`dxos uninstall --purge`** xóa cả dữ liệu, kho sao lưu trong `deploy/backups` và thư mục cài.
+
+> [!NOTE]
+> Kho ở `BACKUP_DIR` hoặc `BACKUP_REPOSITORY` ngoài thư mục cài được giữ nguyên.
 
 #### Tệp mô hình
 
@@ -101,18 +141,37 @@ Cách khai báo và nạp lại ở [Route riêng trong APISIX](../03_integrate/
 ### Kiểm tra trước khi chạy
 
 `./doctor.sh` (trong `deploy/`) chỉ đọc, không đổi gì và không in giá trị nào của `.env`.
-Nó kiểm Docker và Compose, RAM, ổ đĩa, `deploy/.env` (kể cả `DXOS_MODE` khớp với profile `app`) và các cổng.
-`.env` được so với các biến `${NAME:?}` mà Compose bắt buộc phải có: biến thiếu hoặc để trống bị báo `FAIL`.
-Biến có trong `.env` mà `.env.example` không liệt kê bị báo `WARN`.
-Khi `KEYCLOAK_HOSTNAME` được đặt (đứng sau proxy HTTPS) và mọi yêu cầu của một ngày gần nhất trong `monitor.gateway_event` đều tới từ một địa chỉ riêng của mạng Docker, `doctor` báo `WARN` kèm dòng `header_up CF-Connecting-IP {remote_host}` còn thiếu ở proxy; chưa có dữ liệu giám sát thì bỏ qua bước này.
-Với mỗi cổng `APISIX_HOST_PORT` và `POSTGRES_HOST_PORT`, nó phân biệt cổng do container của chính stack giữ (ổn, kể cả khi stack mới lên một phần và `dxos start` sẽ dựng nốt) với cổng bị chương trình khác ngoài stack giữ (FAIL).
-Cổng bị chương trình ngoài giữ thì `dxos stop` không giải phóng được: đổi giá trị của khóa đó trong `deploy/.env` hoặc dừng chương trình đó.
-Khi Docker không trả lời, `doctor` không kết luận cổng đang bị chương trình ngoài giữ: cổng đang dùng chỉ bị báo `WARN`, vì không biết container của stack có giữ nó không.
-Trên Windows, chương trình giữ cổng ở phía Windows không hiện trong WSL, nên `doctor` và `dxos start` còn hỏi chính Windows qua `powershell.exe`: gateway phải trả JSON trạng thái của nó và PostgreSQL phải trả lời gói `SSLRequest`.
-Cổng mà một chương trình khác ở phía Windows giữ độc quyền bị báo `FAIL` nêu khóa `APISIX_HOST_PORT` hoặc `POSTGRES_HOST_PORT` cần đổi, dù Docker vẫn khởi động được container; `dxos start` thoát mã 1 ở cả hai lúc, trước khi dựng và sau khi stack đã lên.
-Khi `powershell.exe` không gọi được từ WSL, `doctor` bỏ qua bước này; nếu Docker không mở được cổng thì `dxos start` vẫn dừng ở lỗi của Docker và nêu khóa cần đổi.
-Quét mã độc được báo là bật hay tắt; `STORAGE_SCAN_HOST=clamav` mà `COMPOSE_PROFILES` không có `av` bị báo `FAIL`, vì ClamAV sẽ không chạy và mọi tệp tải lên bị từ chối.
 Thoát với mã 1 khi có `FAIL`, nên chạy trước `./update.sh` và `docker compose up -d` trên máy chủ.
+
+Nó kiểm:
+
+| Mục | Kết quả |
+|---|---|
+| Docker và Compose, RAM, ổ đĩa, các cổng | `FAIL` hoặc `WARN` khi không đạt |
+| `deploy/.env` (kể cả `DXOS_MODE` khớp với profile `app`) | Biến `${NAME:?}` mà Compose bắt buộc phải có mà thiếu hoặc để trống bị `FAIL` |
+| Biến có trong `.env` mà `.env.example` không liệt kê | `WARN` |
+| `KEYCLOAK_HOSTNAME` đã đặt (đứng sau proxy HTTPS) và mọi yêu cầu của một ngày gần nhất trong `monitor.gateway_event` đều tới từ một địa chỉ riêng của mạng Docker | `WARN` kèm dòng `header_up CF-Connecting-IP {remote_host}` còn thiếu ở proxy; chưa có dữ liệu giám sát thì bỏ qua |
+| Quét mã độc | Báo là bật hay tắt; `STORAGE_SCAN_HOST=clamav` mà `COMPOSE_PROFILES` không có `av` bị `FAIL`, vì ClamAV sẽ không chạy và mọi tệp tải lên bị từ chối |
+
+#### Kiểm các cổng
+
+Với mỗi cổng `APISIX_HOST_PORT` và `POSTGRES_HOST_PORT`, `doctor` phân biệt:
+
+- Cổng do container của chính stack giữ: ổn, kể cả khi stack mới lên một phần và `dxos start` sẽ dựng nốt.
+- Cổng bị chương trình khác ngoài stack giữ: `FAIL`.
+
+> [!TIP]
+> Cổng bị chương trình ngoài giữ thì `dxos stop` không giải phóng được: đổi giá trị của khóa đó trong `deploy/.env` hoặc dừng chương trình đó.
+
+> [!NOTE]
+> Khi Docker không trả lời, `doctor` không kết luận cổng đang bị chương trình ngoài giữ: cổng đang dùng chỉ bị báo `WARN`, vì không biết container của stack có giữ nó không.
+
+**Trên Windows (WSL):**
+
+- Chương trình giữ cổng ở phía Windows không hiện trong WSL, nên `doctor` và `dxos start` còn hỏi chính Windows qua `powershell.exe`: gateway phải trả JSON trạng thái của nó và PostgreSQL phải trả lời gói `SSLRequest`.
+- Cổng mà một chương trình khác ở phía Windows giữ độc quyền bị báo `FAIL` nêu khóa `APISIX_HOST_PORT` hoặc `POSTGRES_HOST_PORT` cần đổi, dù Docker vẫn khởi động được container.
+- `dxos start` thoát mã 1 ở cả hai lúc, trước khi dựng và sau khi stack đã lên.
+- Khi `powershell.exe` không gọi được từ WSL, `doctor` bỏ qua bước này; nếu Docker không mở được cổng thì `dxos start` vẫn dừng ở lỗi của Docker và nêu khóa cần đổi.
 
 ### Kiểm image phát hành theo digest
 
@@ -257,7 +316,11 @@ Thử bằng tệp EICAR (chuỗi kiểm thử chuẩn của ngành diệt virus
 Kế hoạch in bằng chữ tiếng Anh: mô hình và phiên bản, mức rủi ro, mỗi thay đổi một dòng, hồ sơ đang xử lý, tác động lên hành động, dòng vi phạm, lý do từ chối và lệnh `dxos apply` kèm `--accept` cần dùng.
 `dxos plan --json <tệp>` in JSON đầy đủ, gồm cả các câu lệnh SQL; không có `jq` thì lệnh luôn in JSON.
 Thay đổi hành động của quy trình hiện từng hành động và từng thuộc tính đổi (nhãn, vai, `needs_note`, điều kiện kiểm, `require` thêm hoặc bỏ).
-Hành động nhận thêm `require` thì kế hoạch vẫn ở mức SAFE và có thêm mục `impacts`: với mỗi hành động, số hồ sơ đang chờ ở trạng thái nguồn mà còn thiếu trường mới (trống hoặc chỉ có khoảng trắng cũng là thiếu); hành động từ chối những hồ sơ đó cho đến khi bổ sung.
+Hành động nhận thêm `require`:
+
+- Kế hoạch vẫn ở mức SAFE và có thêm mục `impacts`.
+- Mỗi hành động nêu số hồ sơ đang chờ ở trạng thái nguồn mà còn thiếu trường mới; trống hoặc chỉ có khoảng trắng cũng là thiếu.
+- Hành động từ chối những hồ sơ đó cho đến khi bổ sung.
 Chế độ `auto` của GitOps vẫn tự áp dụng kế hoạch SAFE, nên `impacts` chỉ là cảnh báo cho người đọc kế hoạch, không chặn lần áp dụng.
 `dxos plan --check <tệp>` thoát với mã 0 khi mô hình đang chạy giống tệp, 2 khi kế hoạch có thay đổi và 1 khi bị từ chối, để dùng trong pipeline.
 `dxos apply <tệp> [--accept SAFE|MIGRATION|LOSS] [--json]` lấy kế hoạch rồi áp dụng với phiên bản của kế hoạch làm `base`.
@@ -265,7 +328,13 @@ Khi áp dụng thành công, lệnh in tên mô hình, phiên bản và các bư
 Kế hoạch có mức cao hơn `--accept` (mặc định `SAFE`) thì bị từ chối với mã thoát 1 và không đổi gì; lệnh không bao giờ tự nâng mức.
 Tệp giống mô hình đang chạy và không có gì lệch thì in "Nothing to apply" và thoát với mã 0.
 Tệp giống nhưng bảng hoặc Keycloak đã lệch khỏi tệp thì kế hoạch ghi `repair`; `dxos apply` sửa phần lệch, và cần `--accept MIGRATION` khi kế hoạch ở mức đó.
-Việc kiểm lệch chỉ chạy khi xem kế hoạch hoặc áp dụng, không chạy lúc backend khởi động; bảng hoặc cột thừa do sửa tay bị từ chối chứ không bị xóa, vai thừa ở client của mô hình và nhóm đơn vị thừa không bị đụng, còn chỉ mục hay ràng buộc thừa bị xóa khi áp dụng với mức `MIGRATION`.
+Việc kiểm lệch chỉ chạy khi xem kế hoạch hoặc áp dụng, không chạy lúc backend khởi động.
+
+| Thừa do sửa tay | Cách xử lý |
+|---|---|
+| Bảng hoặc cột | Bị từ chối, không bị xóa |
+| Vai ở client của mô hình, nhóm đơn vị | Không bị đụng |
+| Chỉ mục hoặc ràng buộc | Bị xóa khi áp dụng, với mức `MIGRATION` |
 Đường dẫn tương đối tính theo thư mục gõ lệnh.
 
 Lệnh đăng nhập bằng client `dxos-cli` của realm, dùng `DXOS_CLI_SECRET` trong `.env`; tài khoản dịch vụ của client giữ vai `ADMIN`, và lịch sử áp dụng ghi tên nó (`service-account-dxos-cli`).
@@ -529,11 +598,19 @@ Trước khi áp dụng thay đổi mức mất dữ liệu (`accept=LOSS`), ch�
 ### Mô hình đã lưu không còn qua bộ kiểm
 
 Khi một bản mới siết thêm một luật kiểm, phiên bản đã lưu của một mô hình có thể vi phạm luật đó.
-Nếu bỏ phần vi phạm vẫn an toàn thì mô hình tiếp tục chạy và danh sách mô hình (`GET /api/v1/models`) ghi `warnings` về phần đã bị bỏ; hiện chỉ có `auto_close` gọi hành động cần ghi chú, và `auto_close` đó không chạy.
-Nếu không bỏ được thì mô hình bị loại khỏi hoạt động: danh sách ghi `leftOut` kèm `problems`, các yêu cầu dữ liệu của nó trả 409 nêu lý do, `dxos_models_left_out` khác 0 và log ghi lý do khi khởi động.
+
+| Tình huống | Kết quả |
+|---|---|
+| Bỏ phần vi phạm vẫn an toàn | Mô hình tiếp tục chạy; danh sách mô hình (`GET /api/v1/models`) ghi `warnings` về phần đã bị bỏ. Hiện chỉ có `auto_close` gọi hành động cần ghi chú, và `auto_close` đó không chạy |
+| Không bỏ được | Mô hình bị loại khỏi hoạt động: danh sách ghi `leftOut` kèm `problems`, các yêu cầu dữ liệu của nó trả 409 nêu lý do, `dxos_models_left_out` khác 0 và log ghi lý do khi khởi động |
+
 Dữ liệu và các phiên bản đã lưu không mất.
-Mô hình có `warnings` sửa bằng cách sửa tệp mô hình rồi `dxos apply`: lần áp dụng tạo phiên bản mới và xóa cảnh báo.
-Mô hình `leftOut` chưa sửa được bằng `dxos apply`, vì kế hoạch và lần áp dụng đọc phiên bản đã lưu trước và gặp lại chính lỗi đó; mô hình chạy lại khi phiên bản đã lưu qua được bộ kiểm, và hiện chỉ sửa được ở bảng `engine.model_version`.
+
+- Mô hình có `warnings` sửa bằng cách sửa tệp mô hình rồi `dxos apply`: lần áp dụng tạo phiên bản mới và xóa cảnh báo.
+- Mô hình `leftOut` chưa sửa được bằng `dxos apply`, vì kế hoạch và lần áp dụng đọc phiên bản đã lưu trước và gặp lại chính lỗi đó.
+
+> [!NOTE]
+> Mô hình `leftOut` chạy lại khi phiên bản đã lưu qua được bộ kiểm, và hiện chỉ sửa được ở bảng `engine.model_version`.
 
 ## Người dùng, ứng dụng ngoài và dự án
 
@@ -549,21 +626,66 @@ Backend cần tài khoản dịch vụ `dxos-backend-admin` có quyền client v
 
 ### Ứng dụng ngoài
 
-Một dịch vụ ngoài gọi API bằng token máy; đăng ký nó ở trang Ứng dụng ngoài của bảng điều khiển (`/console`, ADMIN), bằng `dxos client add <tên> --model <mô hình> --role <vai>`, hoặc bằng `dxos connect` khi cần nối một ứng dụng với một hay nhiều vai.
-Mỗi ứng dụng là một client Keycloak `dxos-app-<tên>` dạng client credentials, giữ đúng một vai của một mô hình; vai `ADMIN` và các vai của nền tảng không cấp được.
-Mã bí mật hiện một lần khi đăng ký hoặc đổi, hệ thống không giữ lại và không ghi vào nhật ký hay lịch sử.
-Ứng dụng lấy token bằng `grant_type=client_credentials` ở `<địa chỉ>/realms/dxos/protocol/openid-connect/token`, rồi gọi API dữ liệu của mô hình đó; mô hình khác, API quản trị và API người dùng trả 403.
-`dxos client add` và `dxos client rotate` nhận thêm `--env <TIỀN_TỐ>` (ví dụ `--env DXOS_REQUESTER`): lệnh chỉ in hai dòng `<TIỀN_TỐ>_CLIENT_ID=...` và `<TIỀN_TỐ>_CLIENT_SECRET=...`, nối thẳng vào tệp `.env` của ứng dụng được bằng `>>`.
-`dxos connect <mô hình> --role R [--role R ...]` làm việc đó cho mọi vai trong một lệnh: đăng ký client `dxos-app-<mô hình>-<vai>`, ghi `DXOS_BASE_URL` và `DXOS_<VAI>_CLIENT_ID`, `DXOS_<VAI>_CLIENT_SECRET` vào `.env` ở thư mục hiện tại (quyền `600` khi tạo mới), đăng nhập thử bằng client đầu tiên và in hai dòng cần thêm vào `docker-compose.yml` của ứng dụng.
+Một dịch vụ ngoài gọi API bằng token máy.
+Đăng ký nó theo một trong ba cách:
+
+- Trang **Ứng dụng ngoài** của bảng điều khiển (`/console`, vai ADMIN).
+- `dxos client add <tên> --model <mô hình> --role <vai>`.
+- `dxos connect`, khi cần nối một ứng dụng với một hay nhiều vai.
+
+**Cách hoạt động**
+
+- Mỗi ứng dụng là một client Keycloak `dxos-app-<tên>` dạng client credentials, giữ đúng một vai của một mô hình.
+- Vai `ADMIN` và các vai của nền tảng không cấp được.
+- Ứng dụng lấy token bằng `grant_type=client_credentials` ở `<địa chỉ>/realms/dxos/protocol/openid-connect/token`, rồi gọi API dữ liệu của mô hình đó.
+- Mô hình khác, API quản trị và API người dùng trả 403.
+
+> [!IMPORTANT]
+> Mã bí mật hiện một lần khi đăng ký hoặc đổi.
+> Hệ thống không giữ lại và không ghi vào nhật ký hay lịch sử.
+
+**`dxos connect`**
+
+```bash
+dxos connect <mô hình> --role R [--role R ...]
+```
+
+Một lệnh làm cho mọi vai:
+
+- Đăng ký client `dxos-app-<mô hình>-<vai>`.
+- Ghi `DXOS_BASE_URL`, `DXOS_<VAI>_CLIENT_ID` và `DXOS_<VAI>_CLIENT_SECRET` vào `.env` ở thư mục hiện tại, quyền `600` khi tạo mới.
+- Đăng nhập thử bằng client đầu tiên.
+- In hai dòng cần thêm vào `docker-compose.yml` của ứng dụng.
+
 Chạy lại thì client đã có secret trong tệp được giữ nguyên; client đã đăng ký mà tệp không có secret của nó cần `--rotate`.
-`--app` đổi tên dùng để đặt tên client, `--prefix` đổi tiền tố biến, `--env-file` đổi tệp ghi và `--base-url` đổi địa chỉ ghi vào `DXOS_BASE_URL` (mặc định `http://host.docker.internal:<cổng>`, dùng được từ container trên cùng máy khi service có `extra_hosts: ["host.docker.internal:host-gateway"]`).
-`dxos client test <tên>` đăng nhập bằng client đó rồi gọi API của mô hình của nó, và nói bước nào hỏng: không tới được địa chỉ, sai mã bí mật, hay mô hình chưa áp dụng.
-Mã bí mật lấy từ `--secret-file`, biến `DXOS_CLIENT_SECRET` hoặc hỏi lúc chạy, không bao giờ nằm trên dòng lệnh; `--url` đổi địa chỉ cổng vào cần thử.
-`dxos client list` liệt kê ứng dụng kèm mô hình và vai, `dxos client role <tên> --role <vai>` (hoặc nút đổi vai ở trang Ứng dụng ngoài) chuyển ứng dụng sang vai khác của cùng mô hình mà giữ nguyên tên và mã bí mật, `dxos client rotate <tên>` cấp mã mới và mã cũ hết hiệu lực ngay, `dxos client remove <tên>` xóa client; hồ sơ ứng dụng đã tạo vẫn còn.
-Token đã cấp trước khi đổi mã, đổi vai hoặc xóa ứng dụng vẫn dùng được đến khi hết hạn, tối đa khoảng 5 phút; token đổi vai vẫn mang vai cũ cho đến lúc đó.
-Đổi sang mô hình khác thì gỡ ứng dụng rồi đăng ký lại.
-Tài khoản dịch vụ của ứng dụng không hiện trong danh sách người dùng, và nhật ký quản trị ghi `CLIENT_CREATED`, `CLIENT_SECRET_ROTATED` và `CLIENT_DELETED` kèm tên ứng dụng, và mô hình và vai của nó khi tạo hoặc xóa.
-Lệnh dùng client `dxos-cli` như `dxos plan`, nên cần `DXOS_CLI_SECRET` trong `.env`.
+
+| Cờ | Đổi gì |
+|---|---|
+| `--app` | Tên dùng để đặt tên client |
+| `--prefix` | Tiền tố biến |
+| `--env-file` | Tệp ghi |
+| `--base-url` | Địa chỉ ghi vào `DXOS_BASE_URL`; mặc định `http://host.docker.internal:<cổng>`, dùng được từ container cùng máy khi service có `extra_hosts: ["host.docker.internal:host-gateway"]` |
+
+**Lệnh `dxos client`**
+
+| Lệnh | Làm gì |
+|---|---|
+| `add`, `rotate` kèm `--env <TIỀN_TỐ>` (ví dụ `--env DXOS_REQUESTER`) | Chỉ in hai dòng `<TIỀN_TỐ>_CLIENT_ID=...` và `<TIỀN_TỐ>_CLIENT_SECRET=...`, nối thẳng vào `.env` của ứng dụng bằng `>>` |
+| `list` | Liệt kê ứng dụng kèm mô hình và vai |
+| `test <tên>` | Đăng nhập bằng client đó rồi gọi API của mô hình của nó, và nói bước nào hỏng: không tới được địa chỉ, sai mã bí mật hay mô hình chưa áp dụng |
+| `role <tên> --role <vai>` | Chuyển ứng dụng sang vai khác của cùng mô hình, giữ nguyên tên và mã bí mật; cũng có nút đổi vai ở trang Ứng dụng ngoài |
+| `rotate <tên>` | Cấp mã mới; mã cũ hết hiệu lực ngay |
+| `remove <tên>` | Xóa client; hồ sơ ứng dụng đã tạo vẫn còn |
+
+- `dxos client test` lấy mã bí mật từ `--secret-file`, biến `DXOS_CLIENT_SECRET` hoặc hỏi lúc chạy, không bao giờ nằm trên dòng lệnh; `--url` đổi địa chỉ cổng vào cần thử.
+- Đổi sang mô hình khác thì gỡ ứng dụng rồi đăng ký lại.
+- Tài khoản dịch vụ của ứng dụng không hiện trong danh sách người dùng.
+- Nhật ký quản trị ghi `CLIENT_CREATED`, `CLIENT_SECRET_ROTATED` và `CLIENT_DELETED` kèm tên ứng dụng; khi tạo hoặc xóa còn ghi mô hình và vai của nó.
+- Lệnh dùng client `dxos-cli` như `dxos plan`, nên cần `DXOS_CLI_SECRET` trong `.env`.
+
+> [!NOTE]
+> Token đã cấp trước khi đổi mã, đổi vai hoặc xóa ứng dụng vẫn dùng được đến khi hết hạn, tối đa khoảng 5 phút.
+> Token của lần đổi vai vẫn mang vai cũ cho đến lúc đó.
 
 #### Giao diện trình duyệt ngoài
 
@@ -753,10 +875,17 @@ Văn bản áp dụng (đọc ngày 2026-11-11):
 - [Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15](https://congbao.chinhphu.vn/van-ban/luat-so-91-2025-qh15-45578.htm), có hiệu lực từ 2026-01-01.
 - [Nghị định 356/2025/NĐ-CP](https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-356-2025-nd-cp-468371.htm) hướng dẫn luật, ban hành 2025-12-31, có hiệu lực từ 2026-01-01.
 
-Điều 20 của luật coi là chuyển xuyên biên giới ba trường hợp: chuyển dữ liệu đang lưu ở Việt Nam sang hệ thống lưu trữ ngoài lãnh thổ, chuyển cho tổ chức hoặc cá nhân ở nước ngoài, và dùng nền tảng ngoài lãnh thổ để xử lý dữ liệu thu thập ở Việt Nam.
-Bên chuyển phải lập hồ sơ đánh giá tác động chuyển dữ liệu cá nhân xuyên biên giới và gửi một bản chính cho cơ quan chuyên trách về bảo vệ dữ liệu cá nhân trong 60 ngày kể từ ngày đầu tiên chuyển.
-Hồ sơ lập một lần cho suốt thời gian hoạt động và được cập nhật khi có thay đổi.
-Điều 18 của nghị định quy định hồ sơ gồm báo cáo theo Mẫu số 09, bản sao hợp đồng hoặc văn bản chuyển giao dữ liệu, và các chính sách, quy trình bảo vệ dữ liệu cá nhân liên quan.
+Điều 20 của luật coi là chuyển xuyên biên giới ba trường hợp:
+
+- Chuyển dữ liệu đang lưu ở Việt Nam sang hệ thống lưu trữ ngoài lãnh thổ.
+- Chuyển cho tổ chức hoặc cá nhân ở nước ngoài.
+- Dùng nền tảng ngoài lãnh thổ để xử lý dữ liệu thu thập ở Việt Nam.
+
+Bên chuyển phải lập hồ sơ đánh giá tác động chuyển dữ liệu cá nhân xuyên biên giới:
+
+- Gửi một bản chính cho cơ quan chuyên trách về bảo vệ dữ liệu cá nhân trong 60 ngày kể từ ngày đầu tiên chuyển.
+- Hồ sơ lập một lần cho suốt thời gian hoạt động và được cập nhật khi có thay đổi.
+- Điều 18 của nghị định quy định hồ sơ gồm báo cáo theo Mẫu số 09, bản sao hợp đồng hoặc văn bản chuyển giao dữ liệu, và các chính sách, quy trình bảo vệ dữ liệu cá nhân liên quan.
 
 Luật không đòi hồ sơ này trong các trường hợp sau:
 
@@ -765,12 +894,19 @@ Luật không đòi hồ sơ này trong các trường hợp sau:
 - Chủ thể dữ liệu tự chuyển dữ liệu của mình.
 - Các trường hợp Điều 17 của nghị định liệt kê thêm: báo chí và truyền thông, dữ liệu đã công khai theo pháp luật, tình huống khẩn cấp để bảo vệ tính mạng, sức khỏe và tài sản, quản lý nhân sự xuyên biên giới theo quy chế lao động, và dữ liệu cung cấp để ký hợp đồng hoặc làm thủ tục vận chuyển, chuyển tiền, thanh toán, khách sạn, thị thực, học bổng.
 
-Cơ quan chuyên trách được kiểm tra định kỳ không quá một lần mỗi năm, kiểm tra đột xuất khi có vi phạm hoặc sự cố lộ, mất dữ liệu, và có quyền yêu cầu ngừng chuyển khi dữ liệu bị dùng vào hoạt động có thể gây tổn hại quốc phòng, an ninh quốc gia.
-Giữ máy chủ, kho sao lưu và đích webhook trong lãnh thổ Việt Nam là cách tránh phát sinh nghĩa vụ này.
+Cơ quan chuyên trách:
 
-Hai liên kết trỏ tới bản đăng trên Công báo điện tử, và nội dung các điều được nêu ở trên đã đối chiếu với bản PDF ở đó.
-Điều kiện áp dụng cho từng bản cài, như vai trò bên kiểm soát hay bên xử lý và loại dữ liệu nhạy cảm, cần luật sư hoặc cơ quan chuyên trách xác nhận.
-Mục này tóm tắt văn bản, không phải tư vấn pháp lý.
+- Được kiểm tra định kỳ không quá một lần mỗi năm.
+- Kiểm tra đột xuất khi có vi phạm hoặc sự cố lộ, mất dữ liệu.
+- Có quyền yêu cầu ngừng chuyển khi dữ liệu bị dùng vào hoạt động có thể gây tổn hại quốc phòng, an ninh quốc gia.
+
+> [!TIP]
+> Giữ máy chủ, kho sao lưu và đích webhook trong lãnh thổ Việt Nam là cách tránh phát sinh nghĩa vụ này.
+
+> [!WARNING]
+> Mục này tóm tắt văn bản, không phải tư vấn pháp lý.
+> Hai liên kết trỏ tới bản đăng trên Công báo điện tử, và nội dung các điều được nêu ở trên đã đối chiếu với bản PDF ở đó.
+> Điều kiện áp dụng cho từng bản cài, như vai trò bên kiểm soát hay bên xử lý và loại dữ liệu nhạy cảm, cần luật sư hoặc cơ quan chuyên trách xác nhận.
 
 ## Giám sát và sự cố
 
@@ -787,24 +923,41 @@ Mục này tóm tắt văn bản, không phải tư vấn pháp lý.
 
 ### Tự phục hồi
 
-Mọi service chạy lâu có `restart: unless-stopped`, nên Docker khởi động lại chúng khi tiến trình thoát hoặc máy khởi động lại.
-`dxos reconcile` chạy `docker compose up -d --no-build` theo các image đã ghim trong `.env`: container bị xóa được tạo lại, container lệch cấu hình được tạo lại theo khai báo, container đang đúng thì để nguyên.
-Mỗi lượt có thay đổi ghi một dòng vào `deploy/reconcile.log`; lượt đến khi lượt trước còn chạy thì bỏ qua.
-`update.sh` và `backup.sh` giữ cùng khóa `deploy/.reconcile.lock`, nên khi một lần cập nhật hoặc sao lưu đang chạy thì `dxos reconcile` bỏ qua lượt; hai script đợi tối đa 5 phút để lấy khóa rồi báo lỗi.
-`dxos stop` để lại tệp `deploy/.stopped`, và `dxos reconcile` không bật lại stack có tệp này; `dxos start` xóa nó.
+- Mọi service chạy lâu có `restart: unless-stopped`, nên Docker khởi động lại chúng khi tiến trình thoát hoặc máy khởi động lại.
+- `dxos reconcile` chạy `docker compose up -d --no-build` theo các image đã ghim trong `.env`:
+  - Container bị xóa được tạo lại.
+  - Container lệch cấu hình được tạo lại theo khai báo.
+  - Container đang đúng thì để nguyên.
+- Mỗi lượt có thay đổi ghi một dòng vào `deploy/reconcile.log`; lượt đến khi lượt trước còn chạy thì bỏ qua.
+- `dxos stop` để lại tệp `deploy/.stopped`, và `dxos reconcile` không bật lại stack có tệp này; `dxos start` xóa nó.
+
+> [!NOTE]
+> `update.sh` và `backup.sh` giữ cùng khóa `deploy/.reconcile.lock`, nên khi một lần cập nhật hoặc sao lưu đang chạy thì `dxos reconcile` bỏ qua lượt.
+> Hai script đợi tối đa 5 phút để lấy khóa rồi báo lỗi.
 
 `dxos reconcile install` cài `dxos-reconcile.timer` (systemd user timer) chạy lệnh trên mỗi phút, `dxos reconcile uninstall` gỡ.
-Máy không có systemd thì chạy `dxos reconcile` từ cron mỗi phút.
-Timer của user chỉ chạy khi user còn phiên đăng nhập, trừ khi bật `loginctl enable-linger <user>`.
+
+- Máy không có systemd thì chạy `dxos reconcile` từ cron mỗi phút.
+- Timer của user chỉ chạy khi user còn phiên đăng nhập, trừ khi bật `loginctl enable-linger <user>`.
 
 ### Giám sát từ ngoài
 
-`./online-check.sh` (trong `deploy/`) gọi web, portal, trang đăng nhập và `/api/v1/system/status` qua địa chỉ công khai, rồi thoát với mã 1 khi một đường không trả 200 hoặc khi `backend` hoặc `storage` không `UP`.
-Địa chỉ lấy từ `GATEWAY_PUBLIC_URL` trong `.env`; biến `PUBLIC_URL` trong shell ghi đè để kiểm địa chỉ khác.
-Chạy theo lịch bằng cron, ví dụ mỗi 12 giờ: `0 */12 * * * cd /đường/dẫn/deploy && ./online-check.sh >> online-check.log 2>&1`.
-Khi `.env` có `ALERT_WEBHOOK_URL_ADMIN` (hoặc `ALERT_WEBHOOK_URL`), script gửi một tin vào kênh khi site chuyển sang lỗi và một tin khi site trở lại, không gửi lặp trong lúc còn lỗi.
-Script chạy trên chính máy chủ nên không phát hiện được việc máy chủ tắt hẳn; muốn phát hiện, thêm một dịch vụ ping ngoài (ví dụ UptimeRobot) trỏ vào `/api/v1/system/status`.
-Người đã có Prometheus thì đọc số hồ sơ theo trạng thái, hồ sơ quá hạn, hàng đợi sự kiện và lần áp dụng mô hình ở `/actuator/prometheus`, cách đọc ở [`MONITORING.md`](./MONITORING.md#số-đo-cho-prometheus).
+`./online-check.sh` (trong `deploy/`) gọi web, portal, trang đăng nhập và `/api/v1/system/status` qua địa chỉ công khai.
+Nó thoát với mã 1 khi một đường không trả 200 hoặc khi `backend` hoặc `storage` không `UP`.
+
+- Địa chỉ lấy từ `GATEWAY_PUBLIC_URL` trong `.env`; biến `PUBLIC_URL` trong shell ghi đè để kiểm địa chỉ khác.
+- Khi `.env` có `ALERT_WEBHOOK_URL_ADMIN` (hoặc `ALERT_WEBHOOK_URL`), script gửi một tin vào kênh khi site chuyển sang lỗi và một tin khi site trở lại, không gửi lặp trong lúc còn lỗi.
+- Người đã có Prometheus thì đọc số hồ sơ theo trạng thái, hồ sơ quá hạn, hàng đợi sự kiện và lần áp dụng mô hình ở `/actuator/prometheus`, cách đọc ở [Giám sát và log](./MONITORING.md#số-đo-cho-prometheus).
+
+Chạy theo lịch bằng cron, ví dụ mỗi 12 giờ:
+
+```text
+0 */12 * * * cd /đường/dẫn/deploy && ./online-check.sh >> online-check.log 2>&1
+```
+
+> [!NOTE]
+> Script chạy trên chính máy chủ nên không phát hiện được việc máy chủ tắt hẳn.
+> Muốn phát hiện, thêm một dịch vụ ping ngoài (ví dụ UptimeRobot) trỏ vào `/api/v1/system/status`.
 
 ### Ứng phó sự cố
 

@@ -20,41 +20,41 @@ This page helps you choose how to connect and lists the work that falls on your 
 | Let existing users sign in and have their own permissions | DX-OS accounts, or an outside provider through Keycloak | Depends on the situation | [Connecting to your existing users and identity system](#connecting-to-your-existing-users-and-identity-system) |
 | Write no code | Users work in the DX-OS web interface | None | [Quick start](../01_start/QUICKSTART_EN.md) |
 
-The ways can be combined.
-The most common case is the first two rows together: your software calls the API to create a record and receives a webhook when the record is approved.
+> [!TIP]
+> The ways can be combined.
+> The most common case is the first two rows together: your software calls the API to create a record and receives a webhook when the record is approved.
 
 ## What falls on your side
 
 For the common way (your software calls the API, and optionally receives webhooks):
 
-1. **Turn the business into a model file.**
-   List what fields a record has, who may do what and what steps a record goes through, then write it as a model file or let AI draft it.
-   How to write it is in [`MODEL_EN.md`](../02_build/MODEL_EN.md).
-2. **Install DX-OS next to your software and apply the model:** `dxos start`, then `dxos plan` and `dxos apply`.
-3. **Give your software a machine account:** `dxos connect <model> --role <ROLE>`.
-   The command writes `DXOS_BASE_URL`, the client id and the secret into the `.env` of your software.
-4. **Pass the `.env` to the container of your software** with `env_file` and `extra_hosts`.
-5. **Write the code that calls the API:** get a token, then create records and call actions with it.
-   The names of the variables are yours to choose; DX-OS does not read them.
-   If you need a client for a language, generate it from the OpenAPI of the model: `GET /api/v1/meta/models/<model>/openapi`.
-6. **Handle errors correctly:** get a new token on `401`, do not retry on `403`, read the record again on `409`, wait and call again on `429`.
-   The full table is in [Call the data and the workflow](./EXTENSIONS_EN.md#3-call-the-data-and-the-workflow).
-7. **Receive events (optional):** declare a webhook target, write a receiver that checks the `X-Dxos-Signature` signature and removes duplicates by `eventId`.
-8. **Test and package:** the cases to test are in [Run locally and test](./EXTENSIONS_EN.md#4-run-locally-and-test), and how to upgrade in [Package and upgrade](./EXTENSIONS_EN.md#5-package-and-upgrade).
+| Step | Work | Details |
+|---|---|---|
+| 1 | Turn the business into a model file: what fields a record has, who may do what, what steps it goes through; or let AI draft it | [Writing a model file](../02_build/MODEL_EN.md) |
+| 2 | Install DX-OS next to your software and apply the model | `dxos start`, then `dxos plan` and `dxos apply` |
+| 3 | Give your software a machine account | `dxos connect <model> --role <ROLE>`; the command writes `DXOS_BASE_URL`, the client id and the secret into the `.env` |
+| 4 | Pass the `.env` to the container of your software | `env_file` and `extra_hosts` |
+| 5 | Write the code that calls the API: get a token, then create records and call actions | [Authentication](./AUTH_EN.md), [The data API](./DATA_EN.md) |
+| 6 | Handle errors correctly | [Error codes and rate limits](./ERRORS_EN.md) |
+| 7 | Receive events (optional) | [Webhooks](./WEBHOOK_EN.md) |
+| 8 | Test and package | [Run locally and test](./EXTENSIONS_EN.md#4-run-locally-and-test), [Package and upgrade](./EXTENSIONS_EN.md#5-package-and-upgrade) |
 
 Steps 3 and 4 come with commands and examples line by line in [Connect your application](../01_start/CONNECT_EN.md).
 
+> [!NOTE]
+> The names of the environment variables are yours to choose; DX-OS does not read them.
+> If you need a client for a language, generate it from the OpenAPI of the model, see [Generating client libraries](./CLIENT_LIBRARIES_EN.md).
+
 ## Decide before you write code
 
-- **Who acts.**
-  A machine account holds exactly one role of one model, which suits software that works automatically in one role.
-  When each real person must have their own permissions and leave their own trail, they sign in with a DX-OS account (the DX-OS interface, or your interface through a public client).
-  Details are in [Connecting to your existing users and identity system](#connecting-to-your-existing-users-and-identity-system).
-- **Where the truth of a record lives.**
-  The record lives in DX-OS; your software reads and writes it through the API, never writes into PostgreSQL directly and never changes the `status` column outside `actions`.
-  If your old software keeps a copy, treat that copy as derived data and fill it from events.
-- **A model change means checking the integration again.**
-  The OpenAPI is generated from the running version of the model; generate the client again and rerun the tests after every new model you apply.
+| Question | Suggestion |
+|---|---|
+| Who acts? | Software that works automatically in one role uses a machine account, which holds exactly one role of one model. Each real person who needs their own permissions and trail signs in with a DX-OS account, on the DX-OS interface or on your interface through a public client. Details are in [Connecting to your existing users and identity system](#connecting-to-your-existing-users-and-identity-system) |
+| Where does the record live? | In DX-OS. Your software reads and writes it through the API. If your old software keeps a copy, treat the copy as derived data and fill it from events |
+| What if the model changes? | The OpenAPI is generated from the running version of the model. Generate the client again and rerun the tests after every new model you apply |
+
+> [!WARNING]
+> Never write into PostgreSQL directly and never change the `status` column outside `actions`.
 
 ## Connecting to your existing users and identity system
 
@@ -70,19 +70,26 @@ Your old software is in one of three situations:
 
 Keep in mind:
 
-- Accounts are created in the Console, or with `POST /api/v1/users`; the user API needs an `ADMIN` token, and a client of an application that calls it gets `403`.
-  A script that syncs users from the old software must use an `ADMIN` account.
+- Create accounts in the Console, or with `POST /api/v1/users`.
+- The user API needs an `ADMIN` token; a client of an application that calls it gets `403`, so a script that syncs users from the old software must use an `ADMIN` account.
 - The platform role `ADMIN` cannot be given on the **Users** page; give it in the Keycloak Admin Console ([`OPERATIONS.md`](../../04_operate/OPERATIONS.md#keycloak-admin-console)).
-- With an outside provider, DX-OS ships no configuration and no test of its own; configuring and checking it is up to the person who deploys.
-  The roles and units of a model are still given on the **Users** page.
-- A change of group (unit) of a person takes effect only when they get a new token.
+- The roles and units of a model are still given on the **Users** page.
+
+> [!WARNING]
+> With an outside provider (OIDC, SAML, LDAP), DX-OS ships no configuration and no test of its own; configuring and checking it is up to the person who deploys.
+
+> [!NOTE]
+> A change of group (unit) of a person takes effect only when they get a new token.
 
 ## Rules that apply to every way of connecting
 
-- One client holds one role; keep secrets out of images, repositories, URLs and logs.
+- One client holds one role.
 - Send `Idempotency-Key` when creating a record and when calling an action that may be retried.
-- An interface that runs in the browser never holds a secret and never uses `client_credentials`.
 - Pass `X-Request-Id` so the logs of the parties can be matched.
+
+> [!WARNING]
+> Keep secrets out of images, repositories, URLs and logs.
+> An interface that runs in the browser never holds a secret and never uses `client_credentials`.
 
 The full list is in [General principles](./EXTENSIONS_EN.md#general-principles).
 

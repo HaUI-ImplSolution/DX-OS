@@ -7,9 +7,11 @@ Caddy làm reverse proxy trên máy chủ, ngoài Docker, và tự lấy, gia h�
 trình duyệt → Caddy (cổng 80, 443) → 127.0.0.1:9080 (gateway APISIX) → các dịch vụ
 ```
 
-Đăng nhập giao diện web từ máy khác cần HTTPS, vì trình duyệt chỉ cho tạo mã PKCE trên HTTPS hoặc `localhost`.
-Cấu hình Caddy nằm ngoài repository; DX-OS không kèm và không cần nó khi chạy ở `localhost`.
-Lệnh `dxos`, danh sách biến `.env`, sao lưu và xử lý sự cố ở [`OPERATIONS.md`](./OPERATIONS.md).
+> [!IMPORTANT]
+> Đăng nhập giao diện web từ máy khác cần HTTPS, vì trình duyệt chỉ cho tạo mã PKCE trên HTTPS hoặc `localhost`.
+
+- Cấu hình Caddy nằm ngoài repository; DX-OS không kèm và không cần nó khi chạy ở `localhost`.
+- Lệnh `dxos`, danh sách biến `.env`, sao lưu và xử lý sự cố ở [Cài đặt và vận hành](./OPERATIONS.md).
 
 ## Chuẩn bị máy chủ
 
@@ -89,10 +91,15 @@ ten-mien.example {
 }
 ```
 
-`X-Forwarded-Port 443` giữ cho các địa chỉ chuyển hướng của Keycloak không mang cổng 9080.
-`CF-Connecting-IP` là header gateway đọc địa chỉ client; Caddy ghi nó bằng địa chỉ thật, nên giới hạn tốc độ và nhật ký tính theo từng client và client không tự khai được địa chỉ.
-Proxy khác Caddy phải ghi đè cả `X-Forwarded-Proto`, `X-Forwarded-Host`, `X-Forwarded-Port` và `CF-Connecting-IP`, không chuyển tiếp giá trị client gửi.
-Gateway tin các header này, nên chỉ proxy được gọi tới nó (`APISIX_HOST_PORT=127.0.0.1:9080`).
+| Header | Tác dụng |
+|---|---|
+| `X-Forwarded-Port 443` | Giữ cho các địa chỉ chuyển hướng của Keycloak không mang cổng 9080 |
+| `CF-Connecting-IP` | Gateway đọc địa chỉ client từ đây; Caddy ghi nó bằng địa chỉ thật, nên giới hạn tốc độ và nhật ký tính theo từng client và client không tự khai được địa chỉ |
+
+> [!WARNING]
+> Gateway tin các header này, nên chỉ proxy được gọi tới nó (`APISIX_HOST_PORT=127.0.0.1:9080`).
+> Proxy khác Caddy phải ghi đè cả `X-Forwarded-Proto`, `X-Forwarded-Host`, `X-Forwarded-Port` và `CF-Connecting-IP`, không chuyển tiếp giá trị client gửi.
+
 Nạp cấu hình khi DNS đã trỏ đúng, vì Let's Encrypt kiểm tên miền ngay lúc đó:
 
 ```bash
@@ -139,7 +146,9 @@ cd ~/.dxos/deploy
 ./backup.sh verify
 ```
 
-Cất `BACKUP_PASSWORD` của `.env` ở nơi khác máy chủ.
+> [!WARNING]
+> Cất `BACKUP_PASSWORD` của `.env` ở nơi khác máy chủ.
+
 Rồi chạy `crontab -e` và thêm hai dòng, để sao lưu mỗi đêm và kiểm trang mỗi 12 giờ:
 
 ```text
@@ -147,7 +156,11 @@ Rồi chạy `crontab -e` và thêm hai dòng, để sao lưu mỗi đêm và ki
 0 */12 * * * cd $HOME/.dxos/deploy && ./online-check.sh >> online-check.log 2>&1
 ```
 
-Chi tiết ở [Tự phục hồi](./OPERATIONS.md#tự-phục-hồi), [Sao lưu và khôi phục](./OPERATIONS.md#sao-lưu-và-khôi-phục) và [Giám sát từ ngoài](./OPERATIONS.md#giám-sát-từ-ngoài).
+Chi tiết:
+
+- [Tự phục hồi](./OPERATIONS.md#tự-phục-hồi)
+- [Sao lưu và khôi phục](./OPERATIONS.md#sao-lưu-và-khôi-phục)
+- [Giám sát từ ngoài](./OPERATIONS.md#giám-sát-từ-ngoài)
 
 ## Đổi cấu hình sau khi đã chạy
 
@@ -167,8 +180,10 @@ dxos backup
 dxos update            # bản mới nhất; chọn bản bằng dxos update vX.Y.Z
 ```
 
-`.env`, `data/` và `apisix/local.yaml` được giữ nguyên.
-Cơ sở dữ liệu của Keycloak không hạ phiên bản được, nên luôn sao lưu trước.
+- `.env`, `data/` và `apisix/local.yaml` được giữ nguyên.
+
+> [!WARNING]
+> Cơ sở dữ liệu của Keycloak không hạ phiên bản được, nên luôn sao lưu trước.
 
 ## Lỗi khi triển khai
 

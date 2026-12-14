@@ -1,9 +1,11 @@
 # Giám sát và nhật ký
 
-Tài liệu cho người theo dõi hệ thống: log của gateway, sự kiện đăng nhập, giới hạn tốc độ, audit trong backend, số đo cho Prometheus và màn hình giám sát.
-Mọi request vào stack đi qua gateway APISIX, nên log của gateway là bản ghi truy cập chính.
-Sự kiện đăng nhập nằm ở Keycloak.
-Cài đặt và các lệnh `dxos` ở [`OPERATIONS.md`](./OPERATIONS.md).
+Tài liệu cho người theo dõi hệ thống.
+
+- Nội dung: log của gateway, sự kiện đăng nhập, giới hạn tốc độ, audit trong backend, số đo cho Prometheus và màn hình giám sát.
+- Mọi request vào stack đi qua gateway APISIX, nên log của gateway là bản ghi truy cập chính.
+- Sự kiện đăng nhập nằm ở Keycloak.
+- Cài đặt và các lệnh `dxos` ở [Cài đặt và vận hành](./OPERATIONS.md).
 
 ## Log của gateway
 
@@ -23,13 +25,14 @@ Mỗi request là một dòng JSON trên stdout của container `apisix`.
 
 Backend ghi `request_id` này vào log của nó (trong `[...]` sau mức log).
 
-`remote_addr` là địa chỉ trong header `CF-Connecting-IP` khi một proxy phía trước đặt nó, và là IP của client trong mạng khi vào trực tiếp.
-Header chỉ được tin khi request đến từ mạng Docker (`172.16.0.0/12`) hoặc loopback.
-Ở máy có dải Docker khác thì sửa `real_ip_from` trong `apisix/config.yaml`.
+- `remote_addr` là địa chỉ trong header `CF-Connecting-IP` khi một proxy phía trước đặt nó, và là IP của client trong mạng khi vào trực tiếp.
+- Header chỉ được tin khi request đến từ mạng Docker (`172.16.0.0/12`) hoặc loopback.
+- Ở máy có dải Docker khác thì sửa `real_ip_from` trong `apisix/config.yaml`.
 
-Log của container còn có dòng không phải JSON (cảnh báo khi khởi động, error log của nginx), nên `jq` đọc từng dòng và bỏ qua dòng lỗi bằng `fromjson?`.
-Kiểm tra sức khỏe của container gửi một request từ `127.0.0.1` (đường dẫn `/`, mã 400) mỗi 10 giây.
-Các ví dụ dưới loại dòng này.
+> [!NOTE]
+> Log của container còn có dòng không phải JSON (cảnh báo khi khởi động, error log của nginx), nên `jq` đọc từng dòng và bỏ qua dòng lỗi bằng `fromjson?`.
+> Kiểm tra sức khỏe của container gửi một request từ `127.0.0.1` (đường dẫn `/`, mã 400) mỗi 10 giây; các ví dụ dưới loại dòng này.
+
 Ví dụ (cần `jq`, cài bằng `apt install jq` nếu máy chủ chưa có):
 
 ```bash
@@ -61,9 +64,9 @@ IP trong sự kiện theo cùng quy tắc với `remote_addr` ở phần log c�
 
 ## Giới hạn tốc độ
 
-Gateway đếm theo IP thật của client (xem phần log), vượt ngưỡng thì trả `429` kèm `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset`.
-Backend đếm thêm theo người dùng (`sub` của token), vượt ngưỡng thì trả `429` kèm `Retry-After`.
-Request có token sai nhận `401` mà không bị đếm.
+- Gateway đếm theo IP thật của client (xem phần log), vượt ngưỡng thì trả `429` kèm `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset`.
+- Backend đếm thêm theo người dùng (`sub` của token), vượt ngưỡng thì trả `429` kèm `Retry-After`.
+- Request có token sai nhận `401` mà không bị đếm.
 
 | Nơi đếm | Đường dẫn | Ngưỡng mỗi phút |
 |---|---|---|
@@ -72,11 +75,18 @@ Request có token sai nhận `401` mà không bị đếm.
 | Gateway, mỗi IP | `/api/v1/system/status` (công khai) | Xem `deploy/apisix/common.yaml` |
 | Backend, mỗi người dùng | Mọi `/api/**` | 300 |
 
-Bộ đếm của backend nằm trong bộ nhớ nên về 0 khi backend khởi động lại.
-`RATE_LIMIT_ENABLED=false` trong `deploy/.env` tắt phần của backend, dùng khi thử tải.
-Đổi ngưỡng của gateway ở `count` của `limit-count` trong `deploy/apisix/common.yaml` rồi chạy `docker compose up -d --force-recreate apisix-config && docker compose restart apisix` để gateway nạp lại.
-Nhiều người dùng chung một IP (mạng di động) cùng dùng bộ đếm, nên thấy `429` trong thao tác thường ngày thì tăng ngưỡng.
-Mỗi lần đăng nhập tốn hai request (form và token), nên script đăng nhập hơn 60 tài khoản trong một phút từ một máy sẽ chạm giới hạn; chờ một phút hoặc chạy cách nhau.
+- Bộ đếm của backend nằm trong bộ nhớ nên về 0 khi backend khởi động lại.
+- `RATE_LIMIT_ENABLED=false` trong `deploy/.env` tắt phần của backend, dùng khi thử tải.
+- Đổi ngưỡng của gateway ở `count` của `limit-count` trong `deploy/apisix/common.yaml`, rồi cho gateway nạp lại:
+
+```bash
+docker compose up -d --force-recreate apisix-config && docker compose restart apisix
+```
+
+> [!TIP]
+> Nhiều người dùng chung một IP (mạng di động) cùng dùng bộ đếm, nên thấy `429` trong thao tác thường ngày thì tăng ngưỡng.
+> Mỗi lần đăng nhập tốn hai request (form và token), nên script đăng nhập hơn 60 tài khoản trong một phút từ một máy sẽ chạm giới hạn; chờ một phút hoặc chạy cách nhau.
+
 Giới hạn này chỉ chặn lượng request lớn từ một địa chỉ; đoán mật khẩu từng tài khoản do khóa tạm của Keycloak xử lý.
 
 ## Audit trong backend
@@ -96,10 +106,18 @@ Mỗi bản ghi có người thực hiện (`sub`, tên, vai, client của token
 | `USER_*` (tạo, khóa, mở, đặt lại mật khẩu, gán và gỡ vai, thêm và bỏ đơn vị) | ADMIN đổi tài khoản ở trang Người dùng; `target_id` là mã người dùng, `metadata` có tên đăng nhập và mô hình, vai hoặc đơn vị; không có mật khẩu |
 | `AGENT_SESSION_REVOKED`, `AGENT_DISCONNECTED` | Thu hồi một phiên Agent, hoặc ngắt mọi Agent của một người; `target_id` là mã người dùng đó, `metadata` có mã phiên và việc trình duyệt có bị đăng xuất, hoặc số phiên |
 
-Thay đổi tài khoản làm thẳng ở Keycloak Admin Console không vào `audit_log`; tra ở sự kiện quản trị của Keycloak (Events, Admin events; giữ 90 ngày), có tài khoản người thực hiện.
+> [!NOTE]
+> Thay đổi tài khoản làm thẳng ở Keycloak Admin Console không vào `audit_log`.
+> Tra ở sự kiện quản trị của Keycloak (Events, Admin events; giữ 90 ngày), có tài khoản người thực hiện.
 
-Thay đổi trên từng bản ghi nằm ở `engine.record_event`, lịch sử áp dụng mô hình ở `engine.apply_run` và `engine.apply_step`.
-Đăng nhập và đổi mật khẩu nằm ở sự kiện của Keycloak.
+Những thứ nằm ngoài `audit_log`:
+
+| Thông tin | Nơi tra |
+|---|---|
+| Thay đổi trên từng bản ghi | `engine.record_event` |
+| Lịch sử áp dụng mô hình | `engine.apply_run` và `engine.apply_step` |
+| Đăng nhập và đổi mật khẩu | Sự kiện của Keycloak |
+
 Mỗi địa chỉ client có tối đa 20 bản ghi mỗi loại `ACCESS_DENIED`, `AUTH_FAILED`, `SERVER_ERROR` hoặc `ADMIN_ACTION_FAILED` mỗi phút (`audit.denied.max-per-minute` trong `application.yaml`).
 Số bản ghi bị bỏ qua nằm trong `metadata.suppressed` của bản ghi đầu phút kế tiếp.
 
@@ -122,7 +140,9 @@ Chạy lâu thì theo dõi dung lượng bảng.
 ## Số đo cho Prometheus
 
 Dịch vụ lõi xuất số đo vận hành theo định dạng Prometheus ở `GET /actuator/prometheus` của cổng `8081` trong mạng Docker, để Prometheus hoặc công cụ tương tự đọc.
-Công cụ giám sát bên ngoài là tùy chọn: stack mặc định không kèm Prometheus, và overlay [Prometheus kèm theo](#prometheus-kèm-theo-tùy-chọn) chạy nó khi bạn bật.
+
+> [!NOTE]
+> Công cụ giám sát bên ngoài là tùy chọn: stack mặc định không kèm Prometheus, và overlay [Prometheus kèm theo](#prometheus-kèm-theo-tùy-chọn) chạy nó khi bạn bật.
 
 Truy cập:
 
@@ -130,8 +150,8 @@ Truy cập:
 - Endpoint đòi HTTP Basic với người dùng `metrics` và mật khẩu `METRICS_PASSWORD` trong `deploy/.env`; `make_env.sh` sinh mật khẩu ngẫu nhiên, và để trống thì endpoint đóng với mọi người.
 - Chỉ endpoint này và `/actuator/health` được mở; các endpoint khác của Actuator không mở.
 
-Số đo do dịch vụ lõi tính từ cơ sở dữ liệu mỗi 30 giây (đổi bằng `METRICS_REFRESH_MS`, tính bằng mili giây), nên một lần đọc không truy vấn dữ liệu.
-Nhãn chỉ là tên mô hình, tên thực thể, trạng thái và kết quả áp dụng do các tệp mô hình khai báo, không bao giờ là hồ sơ, người dùng hay chữ tự do, nên số chuỗi theo số mô hình chứ không theo số hồ sơ.
+- Số đo do dịch vụ lõi tính từ cơ sở dữ liệu mỗi 30 giây (đổi bằng `METRICS_REFRESH_MS`, tính bằng mili giây), nên một lần đọc không truy vấn dữ liệu.
+- Nhãn chỉ là tên mô hình, tên thực thể, trạng thái và kết quả áp dụng do các tệp mô hình khai báo, không bao giờ là hồ sơ, người dùng hay chữ tự do, nên số chuỗi theo số mô hình chứ không theo số hồ sơ.
 
 | Số đo | Kiểu | Nhãn | Ý nghĩa |
 |---|---|---|---|
@@ -144,7 +164,9 @@ Nhãn chỉ là tên mô hình, tên thực thể, trạng thái và kết quả
 | `dxos_models` | gauge | không | Số mô hình đang chạy |
 | `dxos_models_left_out` | gauge | không | Số mô hình đã lưu bị loại khỏi hoạt động vì phiên bản đã lưu không qua bộ kiểm của bản này; khác 0 thì xem lý do ở danh sách mô hình và áp dụng tệp đã sửa |
 
-Dịch vụ cũng xuất các số đo chuẩn của JVM, cơ sở dữ liệu và HTTP (`jvm_*`, `hikaricp_*`, `http_server_requests_*`); nhãn `uri` của chúng là mẫu đường dẫn như `/api/v1/data/{model}/{entity}`, không chứa mã hồ sơ.
+> [!NOTE]
+> Dịch vụ cũng xuất các số đo chuẩn của JVM, cơ sở dữ liệu và HTTP (`jvm_*`, `hikaricp_*`, `http_server_requests_*`).
+> Nhãn `uri` của chúng là mẫu đường dẫn như `/api/v1/data/{model}/{entity}`, không chứa mã hồ sơ.
 
 Thử đọc từ máy chủ của stack:
 
@@ -203,7 +225,9 @@ Stack mặc định không chạy nó và lõi không đổi.
 
 ### Bật
 
-1. Đặt `METRICS_PASSWORD` trong `deploy/.env` (`make_env.sh` sinh sẵn cho bản cài mới; bản cài cũ thì tự đặt, ví dụ bằng `openssl rand -hex 24`) rồi khởi động lại dịch vụ lõi; để trống thì endpoint đóng, và `dxos start` dừng ở bước kiểm máy với dòng FAIL nêu biến còn thiếu.
+1. Đặt `METRICS_PASSWORD` trong `deploy/.env` rồi khởi động lại dịch vụ lõi.
+   - `make_env.sh` sinh sẵn cho bản cài mới; bản cài cũ thì tự đặt, ví dụ `openssl rand -hex 24`.
+   - Để trống thì endpoint đóng, và `dxos start` dừng ở bước kiểm máy với dòng FAIL nêu biến còn thiếu.
 2. Đặt `COMPOSE_FILE=docker-compose.yml:docker-compose.prometheus.yml` trong `deploy/.env`, rồi chạy `dxos start`.
 3. Mở `http://127.0.0.1:9090` và chạy các truy vấn ở trên.
 4. Tắt bằng cách bỏ dòng `COMPOSE_FILE` rồi chạy `docker compose up -d --remove-orphans`; muốn xóa cả số đo đã lưu thì `docker volume rm <dự án>_prometheus_data`.
@@ -225,5 +249,7 @@ Stack mặc định không chạy nó và lõi không đổi.
 ## Màn hình giám sát
 
 Dịch vụ `monitor` gom log gateway, `audit_log`, sự kiện đăng nhập của Keycloak và trạng thái dịch vụ vào một màn hình `/monitor/` cho ADMIN, kèm cảnh báo qua webhook khi có cấu hình.
-Cách đọc, truy vết một sự cố, dữ liệu, cảnh báo và cấu hình ở [`backend/dx-monitor/README.md`](../../backend/dx-monitor/README.md).
-Request từ 10 giây trở lên được ghi là `SLOW`, trừ đường dẫn nằm trong `monitor.gateway.slow-exempt-paths`; mặc định danh sách có `/inbox/stream`, kênh Hộp việc được giữ mở theo thiết kế, và người triển khai thêm kênh dài khác vào đó.
+
+- Cách đọc, truy vết một sự cố, dữ liệu, cảnh báo và cấu hình ở [`backend/dx-monitor/README.md`](../../backend/dx-monitor/README.md).
+- Request từ 10 giây trở lên được ghi là `SLOW`, trừ đường dẫn nằm trong `monitor.gateway.slow-exempt-paths`.
+- Mặc định danh sách có `/inbox/stream`, kênh Hộp việc được giữ mở theo thiết kế; người triển khai thêm kênh dài khác vào đó.

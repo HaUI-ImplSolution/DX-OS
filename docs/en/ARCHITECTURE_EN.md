@@ -219,9 +219,9 @@ The path of a model draft authored with AI:
 
 ![Path of a draft: the agent or the administrator calls the authoring service, which asks the AI service, exchanges the token at Keycloak and saves a draft in dx-engine; the administrator reviews it and applies](../../website/docs/images/en/authoring-path.png)
 
-## 13. Match with the requirements of the brief
+## 13. Base services and technical principles
 
-| The brief requires | How it is met |
+| Base service | How it is met |
 |---|---|
 | Identity and SSO | Keycloak; roles generated from the model, user administration in the control panel |
 | API gateway | APISIX checks tokens, limits rates, routes |
@@ -230,7 +230,7 @@ The path of a model draft authored with AI:
 | Workflow engine | Embedded Flowable; the families `approval`, `work_item`, `reservation` |
 | A core with no interface | `dx-engine` serves only the API; the interface belongs to Tier 2 |
 
-| The technical principle of the brief | How it is met |
+| Technical principle | How it is met |
 |---|---|
 | Separate by data life cycle, push history down to a data lake | `dxos archive --store` writes closed records to Parquet with a manifest and hashes, on a daily schedule (section 10) |
 | Converge administrative (IT) and operational (OT) data | A device simulator creates incident records through the API (`examples/itot-simulator`), with the same workflow, permissions and history as administrative records |
@@ -294,7 +294,7 @@ The reasons for choosing each tool are on the [components page](https://khuongsp
 
 ### QĐ-8: Open-source components used as they are, OSI licenses
 
-- **Context:** the brief demands an open-source product, and the core must not depend on one vendor.
+- **Context:** the product must be open source, and the core must not depend on one vendor.
 - **Options:** rewrite the components; edit or patch upstream code; use them as they are and configure them.
 - **Decision:** official images pinned by tag and digest, no change to upstream code, every license in the OSI list and checked by a machine on every pull request.
 - **Consequence:** replacing a component means changing a configuration or an address; in return, what the project needs and upstream does not have must be written in the glue layer.

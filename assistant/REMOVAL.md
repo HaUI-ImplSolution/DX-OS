@@ -29,12 +29,12 @@ Gỡ hẳn khỏi mã nguồn thì làm theo ba nhóm sau.
 - `frontend/src/admin/InboxPage.tsx`: nút "Rà loại hồ sơ" và phần làm nổi hồ sơ cần rà.
 - `frontend/src/shell/en/index.ts`: `assistantEn`.
 - `frontend/src/shell/auth.ts`: `clearInboxReviews` và dòng import của nó.
-- Giấy phép, văn bản: `DEPENDENCIES.txt`, `NOTICE` (cả bản trong `*/licenses/`), hai khối bộ phân loại trong `REUSE.toml`, `sbom/README.md`, `website/docs/dependencies.md`, `website/docs/pof-audit.md`, `CONTRIBUTING.md` và `.github/PULL_REQUEST_TEMPLATE.md`.
+- Giấy phép, văn bản: `DEPENDENCIES.txt`, `NOTICE` (cả bản trong `*/licenses/`), hai khối bộ phân loại trong `REUSE.toml`, `sbom/README.md`, `website/docs/dependencies.md`, `CONTRIBUTING.md` và `.github/PULL_REQUEST_TEMPLATE.md`.
 - Giấy phép, dữ liệu máy đọc trong `.github/licenses/`: `component-catalog.json` (mô tả của `node` và các tệp trọng số), `license-inventory.json` (các mục `DX-OS record classifier weights`, `DX-OS record classifier data`, `MASSIVE vi-VN` và `SLURP`) và `dependency-exceptions.json` (các mục `DX-OS record classifier data`, `MASSIVE vi-VN` và `SLURP`).
 - `.github/scripts/check_licenses.py`: `CLASSIFIER_DATA_PATHS`, và `assistant` trong danh sách dự án của `check_declared_licenses`, `LEGAL_CONTEXTS`, `SHIPPED_BASES` và `COPIED_SCRIPTS`.
 - `.github/scripts/check_license_inventory.py`: `assistant` trong `NPM_PROJECTS`, rồi chạy script với `generate` để sinh lại `docs/05_reference/DEPENDENCY_INVENTORY.md`.
 - `.github/scripts/check_image_packages.py`: chữ `node` trong câu về lớp nền được phân phối lại, rồi chạy script với `generate` để sinh lại `docs/05_reference/IMAGE_PACKAGES.md`.
-- Tài liệu: hai `README`, `ARCHITECTURE.md`, `CHANGELOG.md`, `ROADMAP.md`, `docs/04_operate/OPERATIONS.md`, `docs/06_contest/TESTING.md`, `docs/06_contest/DEMO.md`, `docs/06_contest/TRINH_BAY.md`, `docs/README.md`, `docs/06_contest/DX_OS_TEXTBOOK.md`, `docs/dynamic-core/README.md`, `docs/dynamic-core/BACKLOG.md`, `docs/dynamic-core/DANH_GIA.md`, `website/docs/council-qa.md`, `website/docs/evidence-matrix.md` và `website/docs/huong-dan/nguoi-xu-ly.md`.
+- Tài liệu: hai `README`, `ARCHITECTURE.md`, `CHANGELOG.md`, `ROADMAP.md`, `docs/04_operate/OPERATIONS.md`, `docs/04_operate/TESTING.md`, `docs/01_start/DEMO.md`, `docs/README.md`, `docs/dynamic-core/README.md`, `docs/dynamic-core/BACKLOG.md`, `website/docs/evidence-matrix.md` và `website/docs/huong-dan/nguoi-xu-ly.md`.
 - Dữ liệu còn lại: `deploy/data/assistant` và client `dxos-assistant` trong Keycloak.
 
 ## Khai báo `ai:` trong mô hình (thuộc lõi, có thể giữ)

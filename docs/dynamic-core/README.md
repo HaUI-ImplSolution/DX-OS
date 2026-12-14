@@ -1,8 +1,7 @@
 # Lõi dynamic của DX-OS
 
 Định hướng và phạm vi của lõi dynamic.
-Việc chưa làm, chưa kiểm và giới hạn đã biết nằm ở [`BACKLOG.md`](./BACKLOG.md); cách kiểm ở [`docs/06_contest/TESTING.md`](../06_contest/TESTING.md).
-Đối chiếu thuật ngữ, kiến trúc H-P-D-I và DX-Ticket của giáo trình nằm ở [`DX_OS_TEXTBOOK.md`](../06_contest/DX_OS_TEXTBOOK.md).
+Việc chưa làm, chưa kiểm và giới hạn đã biết nằm ở [`BACKLOG.md`](./BACKLOG.md); cách kiểm ở [`docs/04_operate/TESTING.md`](../04_operate/TESTING.md).
 
 ## Tóm tắt
 
@@ -14,96 +13,6 @@ Việc chưa làm, chưa kiểm và giới hạn đã biết nằm ở [`BACKLOG
 - **Ba tính năng đào sâu:** GitOps cho nghiệp vụ, quy trình không lách được, trợ lý AI có người xác nhận.
 - **Mở rộng:** người dùng có thể viết thêm API và giao diện, luôn nằm ngoài lõi.
 - **Nguồn mở:** mọi thành phần của bản phát hành đều mở, kể cả công cụ, dữ liệu và mô hình AI; mô hình AI là bộ phân loại hồ sơ do đội tự huấn luyện.
-- **Hạn gửi bài:** 17:00 ngày 2026-12-06.
-
-## Đề thi
-
-Nguồn: [đề thi](https://vfossa.vn/tin-tuc/de-thi-phan-mem-nguon-mo-olp-2026-798.html), [thể lệ](https://vfossa.vn/tin-tuc/the-le-olp-phan-mem-nguon-mo-nam-2026-760.html), [bài giới thiệu chủ đề](https://vfossa.vn/tin-tuc/gioi-thieu-mo-hinh-dx-os-va-chu-de-cuoc-thi-phan-mem-nguon-mo-olp-2026-761.html) và [giáo trình DX-OS](https://opendigitransform.gitbook.io/dx-os).
-
-### Yêu cầu bắt buộc
-
-- Bài thi gồm một nền tảng lõi ở Tầng 1 và ít nhất một ứng dụng minh họa có giao diện ở Tầng 2.
-- Lõi hoàn toàn không có giao diện, chỉ hoạt động như một PaaS phục vụ các ứng dụng tầng trên.
-- Lõi phải có định danh và SSO, cổng API, quản trị dữ liệu có cấu trúc và phi cấu trúc, động cơ luồng công việc.
-- Sản phẩm theo giấy phép được OSI công nhận, công khai mã nguồn, có bản phát hành trước khi nộp.
-- Đội được toàn quyền chọn công nghệ; bảng 7 lớp trong đề chỉ là ví dụ.
-- Đề gợi ý tham khảo Supabase, Strapi, Directus.
-
-### Mốc thời gian và thang điểm
-
-
-| Ngày                       | Việc                                      |
-| ----------------------------- | -------------------------------------------- |
-| **2026-12-06, 17:00**       | **Hạn gửi bài**                         |
-| 2026-12-07 đến 2026-12-09 | Chấm kho mã nguồn                       |
-| 2026-12-10                  | Trình diễn 15 phút và chấm chung kết |
-| 2026-12-11                  | Công bố và trao giải                   |
-
-
-| Phần                                                                                | Điểm |
-| -------------------------------------------------------------------------------------- | -------- |
-| Kho mã, giấy phép, bản phát hành, dịch từ mã nguồn, thư viện, tài liệu | 50     |
-| Tính nguyên gốc của giải pháp                                                  | 10     |
-| Mức độ hoàn thiện                                                               | 10     |
-| Mức độ thân thiện                                                               | 10     |
-| Phát triển bền vững                                                              | 10     |
-| Phong cách trình diễn, thu hút cộng đồng                                      | 10     |
-
-### Gửi bài và trình diễn
-
-- **Gửi bài:** thư điện tử tới `olpvietnam@vaip.vn` và `thuky@vfossa.vn`, tiêu đề `BÀI THI PMNM 2026 - [Tên Đội] - [Tên Trường]`.
-- **Nội dung thư:** thành viên đội, người hướng dẫn, đường dẫn kho mã nguồn, cam kết bản quyền theo mẫu trong đề.
-- **Chung kết:** trình bày giải pháp và lựa chọn công nghệ, tính năng nền tảng và bài toán minh họa, kết quả và demo, định hướng phát triển.
-- **Môi trường demo:** đề khuyến khích chạy thử trên Internet để người dùng truy cập và phản hồi.
-
-### Người ra đề muốn gì
-
-Đề mở đầu bằng hai thái cực cần tránh: nhiều phần mềm rời rạc tạo ra "ốc đảo dữ liệu", và một hệ thống nguyên khối biến tổ chức thành "con tin" của nhà cung cấp.
-Giữa hai thái cực đó là kiến trúc lắp ghép: nhiều thành phần độc lập nhưng có chung nền.
-
-Bài giới thiệu định nghĩa chuyển đổi số là "quá trình chuyển giao quyền kiểm soát từ thao tác thủ công của con người sang các thuật toán tự động".
-H-P-D-I là chuỗi tiến hóa đi theo thứ tự: môi trường số chung, rào chắn và luồng tự động, một nguồn sự thật, rồi tác tử AI với con người duyệt ngoại lệ.
-AI vô nghĩa nếu chưa có rào chắn và dữ liệu sạch.
-
-Bốn mục đích của lõi, rút từ đề và cột giá trị của bảng 7 lớp:
-
-1. **Trừu tượng hóa hạ tầng:** "tập trung trừu tượng hóa độ phức tạp của hạ tầng kỹ thuật".
-2. **Tách tốc độ thay đổi:** "linh hoạt thay đổi nghiệp vụ kinh doanh ở tầng trên mà luôn bảo đảm giữ vững tính ổn định của hệ thống nền tảng".
-   Đây là câu quan trọng nhất của đề.
-3. **Hợp nhất dữ liệu và sự kiện:** chống ốc đảo dữ liệu là nỗi lo trung tâm của đề.
-4. **Giữ chủ quyền số:** nguồn mở là ưu tiên số một, AI chạy nội bộ, không bị một nhà cung cấp nắm giữ.
-
-Các hàm ý sau là suy luận từ cách đề viết, người ra đề không nói thẳng:
-
-- **Bài kiểm tra thật là tính trung lập:** Tầng 3 trải từ bán lẻ, bệnh án đến nhà máy, nên câu hỏi ngầm là chúng có dùng chung được lõi không.
-- **Đề kiểm tra tư duy kiến trúc:** điểm nguyên gốc nằm ở cách "lắp ghép các phần mềm mã nguồn mở một cách logic", không nằm ở số lượng công cụ.
-- **Danh sách dài ở Tầng 1 là tầm nhìn:** phần bắt buộc chỉ có bốn dịch vụ.
-- **Low-code hợp mạch đề:** đề gom ba chủ đề OLP trước là low-code, dữ liệu liên kết và LLM.
-- **Đối tượng là SME, cơ quan nhà nước và tư vấn viên:** giáo trình đề cao tỷ suất hoàn vốn, nên bộ cài càng nhẹ càng có lợi.
-- **Dự án xuyên suốt của giáo trình là DX-Ticket:** ứng dụng yêu cầu và phê duyệt rất gần ngôn ngữ của người chấm.
-
-### Lõi đáp ứng đề thế nào
-
-
-| Đề nêu                                                               | Lõi đáp ứng                                                                            |
-| ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Tự động tạo API từ cơ sở dữ liệu, phân quyền tới cấp dòng | API chung đọc mô hình lúc chạy, phân quyền theo vai và theo dòng; tài liệu OpenAPI riêng cho từng mô hình; ứng dụng ngoài gọi bằng token máy của một vai |
-| Điều chỉnh quy trình không cần sửa mã nguồn, BPMN | Họ mẫu quy trình trên Flowable, hoặc tự khai báo trạng thái và hành động; BPMN sinh từ tệp mô hình |
-| GitOps, tự phục hồi                                                  | Triển khai hạ tầng và nghiệp vụ kéo từ git (`dxos gitops`), tệp sai bị chặn, áp dụng dở được hoàn tất hoặc hủy bỏ, `dxos reconcile` tự phục hồi |
-| Kiến trúc hướng sự kiện | Trục sự kiện bằng bảng outbox: webhook có chữ ký, API kéo theo `eventId`, kênh báo cho hộp việc đang mở |
-| Tác tử AI, Human-in-the-loop, RAG                                     | Trợ lý đề xuất giá trị một trường bằng bộ phân loại tự huấn luyện, người xác nhận trước khi ghi; hỏi đáp kèm nguồn và tác tử nghe sự kiện không làm |
-| Chống nguyên khối, chủ quyền số                                   | Thành phần thay được, dữ liệu trong PostgreSQL thuần                               |
-| Chống ốc đảo dữ liệu | Một định danh, một cơ sở dữ liệu, mô hình là danh mục dữ liệu và trang Danh mục dữ liệu đọc từ đó; hồ sơ đã đóng ghi ra kho Parquet |
-
-### Bốn nguyên lý kỹ thuật của đề
-
-
-| Nguyên lý                                                                                               | Lõi đáp ứng                                                                                |
-| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Phân tách theo vòng đời và tốc độ của dữ liệu, đẩy dữ liệu lịch sử xuống hồ dữ liệu | `dxos archive --store` ghi hồ sơ đã đóng và lịch sử của chúng ra tệp Parquet vào một bucket riêng của SeaweedFS, kèm manifest và hash để kiểm lại; `dxos archive query` đọc chỉ một lần chạy bằng DuckDB; `dxos archive schedule install` đặt lịch chạy hằng ngày cho hồ sơ đã đóng quá `ARCHIVE_AFTER_DAYS`; dữ liệu trong cơ sở dữ liệu giữ nguyên; công cụ báo cáo vẫn có thể đọc dữ liệu đang chạy qua vai `report_ro` |
-| Hội tụ dữ liệu hành chính và dữ liệu vận hành, bản sao số | `examples/itot-simulator` và mẫu `plant_incident` đưa số đo của thiết bị vào thành hồ sơ sự cố đi qua cùng quy trình, quyền và lịch sử với hồ sơ hành chính; lõi không giữ trạng thái thời gian thực của thiết bị, nên bản sao số chỉ được phủ một phần |
-| Quản trị dữ liệu, phả hệ và nguồn gốc | Mô hình là danh mục dữ liệu; trang Danh mục dữ liệu đọc từ đó nơi dữ liệu đi vào, nơi đi ra, liên kết giữa các thực thể, quyền theo vai, số bản ghi và số đo chất lượng của từng thực thể (độ điền, thiếu theo điều kiện, vi phạm ràng buộc, độ mới), cùng phả hệ của từng trường (đi vào từ đâu, quy tắc nào đọc, đi ra đâu; không có bước biến đổi vì lõi giữ nguyên giá trị); lịch sử mỗi hồ sơ nối thành chuỗi hash |
-| Zero-Trust gắn với GitOps, kiểm dịch mã độc, tự phục hồi                                        | APISIX và API chung đều kiểm token, ClamAV quét tệp tải lên và từ chối khi chưa quét được, hạ tầng và nghiệp vụ kéo từ git    |
 
 ## Tư tưởng thiết kế
 
@@ -256,7 +165,7 @@ dxos apply model.yaml  # áp dụng
 
 Bộ cài và các lệnh `dxos` ở [`docs/04_operate/OPERATIONS.md`](../04_operate/OPERATIONS.md#cài-đặt-và-lệnh-dxos); `dxos plan` và `dxos apply` đưa tệp mô hình vào hệ thống đang chạy với cùng kế hoạch và mức xác nhận như bảng điều khiển.
 `dxos start --core` chỉ chạy Tầng 1 làm nền tảng API, xem [chế độ chỉ lõi](../04_operate/OPERATIONS.md#chế-độ-chỉ-lõi).
-`dxos demo` tạo bốn tài khoản thử và khoảng 40 hồ sơ mẫu của mô hình Một cửa sinh viên; kịch bản trình diễn 15 phút ở [`docs/06_contest/DEMO.md`](../06_contest/DEMO.md).
+`dxos demo` tạo bốn tài khoản thử và khoảng 40 hồ sơ mẫu của mô hình Một cửa sinh viên; cách chạy thử và trình diễn ở [`docs/01_start/DEMO.md`](../01_start/DEMO.md).
 
 
 | Trường hợp                                          | Hành vi                                                   |
@@ -374,7 +283,7 @@ Ví dụ đầy đủ ở [`onestop.yaml`](../../backend/dx-engine/src/main/reso
 ### 1. GitOps cho nghiệp vụ
 
 Nghiệp vụ được khai báo trong git, lõi đưa toàn bộ hệ thống về đúng trạng thái đó, lỗi thì quay lui.
-Đây là đặt cược về tính nguyên gốc: đề không yêu cầu trực tiếp, và theo những gì đã đọc, các dự án tham khảo không tập trung vào việc đổi mô hình an toàn trên hệ thống đang chạy.
+Đây là hướng đi riêng của lõi: đổi mô hình an toàn trên hệ thống đang chạy.
 
 
 | Bước            | Lõi làm gì                                                                            | Người dùng nhận được                                     |
@@ -460,7 +369,7 @@ Tham số của từng họ mẫu ở [`docs/02_build/MODEL.md`](../02_build/MOD
 
 Khai báo `ai.tasks` trên một thực thể để người dùng nhờ trợ lý đề xuất giá trị cho một trường.
 Người dùng xem căn cứ, sửa hoặc xác nhận; Core kiểm quyền, quy tắc và phiên bản trước khi ghi, nên model không có đường ghi trực tiếp.
-Đây là bước từ P tới I với Human-in-the-loop của đề.
+Đây là bước từ rào chắn tới trí tuệ nhân tạo, với người xác nhận trước khi ghi.
 
 Mô hình của trợ lý là bộ phân loại hồ sơ tiếng Việt do đội tự huấn luyện: nó chạy trên CPU ngay trong trợ lý, đề xuất kèm cụm chữ trích từ hồ sơ làm căn cứ và từ chối khi không đủ căn cứ.
 Trọng số theo Apache-2.0; mã huấn luyện, dữ liệu huấn luyện và cách lấy dữ liệu ngoài công bố theo [cam kết nguồn mở](#cam-kết-nguồn-mở), xem [`tools/classifier/`](../../tools/classifier/README.md).
@@ -494,7 +403,7 @@ Lõi có webhook theo mô hình và API kéo sự kiện, kèm hai ví dụ ở 
 
 - **Xử lý có hạn:** hồ sơ được giao cho một vai và phải xử lý trong hạn.
 - **Phê duyệt một cấp:** hồ sơ chờ một vai duyệt hoặc từ chối.
-- **Tính năng thêm lúc trình diễn:** thêm một trường, một thực thể hoặc một bước chỉ bằng cách sửa tệp mô hình, không viết mã; đây là cách chứng minh tính dynamic của lõi.
+- **Tính năng thêm khi chạy thử:** thêm một trường, một thực thể hoặc một bước chỉ bằng cách sửa tệp mô hình, không viết mã; đây là cách chứng minh tính dynamic của lõi.
 
 Kịch bản demo chính là **Một cửa sinh viên**: gửi yêu cầu xin giấy xác nhận, phúc khảo, hoãn thi kèm minh chứng.
 Đây là mô hình yêu cầu và phê duyệt chạy trên lõi.
@@ -518,20 +427,19 @@ Trên máy sạch, không có mã nguồn:
 7. Mô hình mới mà dữ liệu đang vi phạm quy tắc thì bị từ chối, kèm các dòng vi phạm.
 8. Cán bộ yêu cầu bổ sung, sinh viên sửa và nộp lại, hồ sơ đi tiếp theo quy trình.
 
-Tám mục này cũng là khung kịch bản trình diễn 15 phút, cộng thêm phần vấn đề, kiến trúc và định hướng phát triển.
+Tám mục này cũng là khung kịch bản chạy thử ở [`DEMO.md`](../01_start/DEMO.md), chạy tự động bằng `python3 e2e/api/check_demo.py`.
 
 ## Rủi ro
 
 - **Hai nguồn trạng thái:** trạng thái trong Flowable và trong bảng dữ liệu có thể lệch nhau.
 - **Bề mặt của API chung:** truy vấn dựng lúc chạy từ mô hình nên chèn SQL, quyền theo dòng sai và hiệu năng đều nằm trong mã tự viết.
 - **Điểm hoàn thiện và thân thiện:** giao diện dựng từ metadata dễ trông chung chung.
-- **Đặt cược vòng đời mô hình:** đề không yêu cầu trực tiếp, nên phải giải thích được giá trị trong vài phút.
+- **Giá trị của vòng đời mô hình:** người mới phải hiểu được giá trị của việc xem trước và đổi an toàn trong vài phút.
 - **Giới hạn của khai báo:** "không code" chỉ đúng ở mức 1 và 2.
 
 ## Khách hàng và giá trị
 
-Phần này là giả thuyết về khách hàng.
-Đến chung kết, giám khảo là khách hàng số một; phần này phục vụ tầm nhìn dài hạn.
+Phần này là giả thuyết về khách hàng, phục vụ tầm nhìn dài hạn.
 
 > Dựng hệ thống hồ sơ có quy trình cho một tổ chức trong vài giờ, chạy trên máy chủ của mình, và đổi được khi nghiệp vụ đổi mà không sợ hỏng dữ liệu.
 
@@ -540,7 +448,7 @@ Phần này là giả thuyết về khách hàng.
 - **Đối thủ thật:** bảng tính và thuê làm riêng; với người muốn trọn gói tự cài thì là Frappe.
 - **Lý do chọn:** thay đổi an toàn trên toàn hệ thống, dữ liệu ở máy chủ của mình, không tính phí theo đầu người.
 - **Pháp lý:** [Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15](https://congbao.chinhphu.vn/van-ban/luat-so-91-2025-qh15-45578.htm) và [Nghị định 356/2025/NĐ-CP](https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-356-2025-nd-cp-468371.htm) có hiệu lực từ 2026-01-01; chuyển dữ liệu ra nước ngoài phải lập hồ sơ đánh giá tác động và gửi cơ quan chuyên trách trong 60 ngày (Điều 20 luật), chi tiết ở [`docs/04_operate/OPERATIONS.md`](../04_operate/OPERATIONS.md#dữ-liệu-cá-nhân-ra-nước-ngoài).
-- **Đo công sức:** mười hệ thống mẫu cần 285 dòng khai báo và không dòng mã nào, hệ thống đề nghị mua sắm ba vai cần 23 dòng, còn phần Lab viết tay gồm 5.792 dòng Java, 4.524 dòng giao diện và 8 migration; số đo và cách đo ở [`docs/06_contest/TARGETS.md`](../06_contest/TARGETS.md).
+- **Đo công sức:** mười hệ thống mẫu cần 285 dòng khai báo và không dòng mã nào, hệ thống đề nghị mua sắm ba vai cần 23 dòng, còn phần Lab viết tay gồm 5.792 dòng Java, 4.524 dòng giao diện và 8 migration; mã tự viết đếm bằng [`tools/count_own_code.py`](../../tools/count_own_code.py).
 
 Mục tiêu:
 
@@ -552,7 +460,7 @@ Mục tiêu:
 | Đổi một trường và áp dụng | Vài phút, không mất dữ liệu | 0,7 giây, dữ liệu còn nguyên |
 | Mã tự viết cho một hệ thống thường gặp | Bằng 0 ở mức 1 và 2 | 0 dòng trên mười mẫu |
 
-Đo ngày 2026-11-12; cách đo, bài thử cho người thật và chi phí tự cài ở [`docs/06_contest/TARGETS.md`](../06_contest/TARGETS.md).
+Đo ngày 2026-11-12.
 
 Giá tham khảo cho 100 người dùng trong một năm, từ các trang tổng hợp giá nên cần đối chiếu với nhà cung cấp:
 
@@ -567,7 +475,7 @@ Giá tham khảo cho 100 người dùng trong một năm, từ các trang tổng
 ## Cam kết nguồn mở
 
 Mọi thành phần của bản phát hành phải mở: mã, công cụ, mô hình AI và dữ liệu.
-Thể lệ chỉ bắt buộc giấy phép OSI cho sản phẩm; cam kết của đội chặt hơn thể lệ.
+Cam kết này chặt hơn mức tối thiểu là giấy phép OSI cho sản phẩm.
 
 ### Tiêu chuẩn
 
@@ -580,13 +488,13 @@ Thể lệ chỉ bắt buộc giấy phép OSI cho sản phẩm; cam kết của
 | Dữ liệu                      | CC0, CC BY, ODbL, hoặc không thuộc diện bảo hộ quyền tác giả                                                                                                     | "Công khai trên mạng" nhưng giữ toàn quyền                       |
 | Dịch vụ ngoài               | Không bắt buộc khi chạy                                                                                                                                               | Sản phẩm phụ thuộc dịch vụ đóng                                 |
 
-Nơi lưu mã và máy chủ demo như GitHub, máy chủ EC2, dịch vụ DNS không thuộc sản phẩm; được dùng nhưng phải tùy chọn và công bố rõ.
+Nơi lưu mã như GitHub và dịch vụ DNS không thuộc sản phẩm; được dùng nhưng phải tùy chọn và công bố rõ.
 
 ### Giấy phép của các thành phần
 
 Mọi thành phần của bản phát hành đạt tiêu chuẩn trên; danh mục và giấy phép từng thành phần ở [`DEPENDENCIES.txt`](../../DEPENDENCIES.txt), kiểm tự động bằng `.github/scripts/check_licenses.py`.
 ClamAV (GPL-2.0) chạy thành dịch vụ riêng qua mạng, và react-admin chỉ dùng phần MIT, không dùng gói Enterprise.
-Caddy (Apache-2.0) chỉ chạy ở máy chủ công khai của đội để lấy chứng chỉ HTTPS, còn Cloudflare giữ bản ghi DNS của tên miền và là dịch vụ đóng, nên cấu hình giữ ngoài repository và hệ thống chạy được mà không cần chúng.
+Caddy (Apache-2.0) chỉ là cấu hình mẫu để lấy chứng chỉ HTTPS khi đưa lên máy chủ có tên miền, và hệ thống chạy được mà không cần nó.
 
 ## Công cụ
 

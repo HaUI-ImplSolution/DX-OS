@@ -108,7 +108,7 @@ dxos start
 
 Lần đầu lệnh tải image, chờ mọi dịch vụ sẵn sàng, rồi in mật khẩu tạm của tài khoản `admin` một lần.
 Đưa tệp mô hình vào ngay lúc khởi động bằng `dxos start <tệp>`, xem [Tệp mô hình lúc khởi động](./OPERATIONS.md#tệp-mô-hình-lúc-khởi-động).
-Máy trình diễn cần dữ liệu thử thì chạy `dxos demo`.
+Máy cần dữ liệu thử thì chạy `dxos demo`.
 
 ### 5. Kiểm tra
 

@@ -38,7 +38,7 @@ export const DOCS = {
   'docs/04_operate/MONITORING.md': {page: 'giam-sat', label: 'Giám sát và nhật ký', en: 'Monitoring and logs'},
   'ARCHITECTURE.md': {page: 'kien-truc', label: 'Kiến trúc', en: 'Architecture'},
   'docs/04_operate/COMPATIBILITY.md': {page: 'tuong-thich', label: 'Tương thích giữa các bản', en: 'Compatibility between versions'},
-  'docs/06_contest/DEMO.md': {page: 'trinh-dien', label: 'Kịch bản trình diễn', en: 'Demo script'},
+  'docs/01_start/DEMO.md': {page: 'trinh-dien', label: 'Chạy thử và trình diễn', en: 'Try it and demo'},
   'docs/01_start/GLOSSARY.md': {page: 'thuat-ngu', label: 'Thuật ngữ', en: 'Glossary'},
 };
 

@@ -38,7 +38,7 @@ npm test           # test đơn vị bằng Vitest, chạy trên Node
 npm run coverage   # test kèm độ phủ của mã web
 ```
 
-Test nằm cạnh mã ở `src/**/*.test.ts` và chỉ kiểm phần logic thuần; thành phần React do Playwright và các script e2e kiểm (xem [`docs/06_contest/TESTING.md`](../docs/06_contest/TESTING.md), mục Độ phủ).
+Test nằm cạnh mã ở `src/**/*.test.ts` và chỉ kiểm phần logic thuần; thành phần React do Playwright và các script e2e kiểm (xem [`docs/04_operate/TESTING.md`](../docs/04_operate/TESTING.md), mục Độ phủ).
 
 Dev cần backend và Keycloak chạy qua gateway (`docker compose up -d` trong `deploy/`); client `dxos-web` đã cho phép redirect `http://localhost:5173/*`.
 

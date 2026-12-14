@@ -11,14 +11,13 @@ Mỗi từ được giải thích trong một hoặc hai dòng, kèm tài liệu
 | Lõi, Tầng 1 | Phần chạy ngầm, không có giao diện, chỉ có API: định danh, cổng API, dữ liệu, quy trình, lịch sử, sự kiện | [`ARCHITECTURE.md`](../../ARCHITECTURE.md#1-ba-tầng) |
 | Ứng dụng, Tầng 2 | Giao diện web, bảng điều khiển, portal, màn hình giám sát và lệnh `dxos`, dựng từ dữ liệu của lõi và gọi lõi qua cổng API | [`ARCHITECTURE.md`](../../ARCHITECTURE.md#1-ba-tầng) |
 | Mô hình, Tầng 3 | Các tệp mô tả nghiệp vụ; thêm một nghiệp vụ mới là thêm một tệp, không viết mã | [`MODEL.md`](../02_build/MODEL.md) |
-| H-P-D-I | Bốn không gian của đề thi: H môi trường số chung, P rào chắn và luồng tự động, D một nguồn sự thật, I trí tuệ nhân tạo | [Dành cho giám khảo](https://khuongspring.github.io/DX-OS/docs/danh-cho-giam-khao#bốn-không-gian-h-p-d-i) |
 | Headless | Không có giao diện: lõi chỉ phục vụ API cho ứng dụng tầng trên | [`ARCHITECTURE.md`](../../ARCHITECTURE.md) |
 | Cổng API, APISIX | Cổng duy nhất mở ra ngoài: kiểm token ở biên, giới hạn tốc độ, định tuyến đến web, API, Keycloak và giám sát | [`ARCHITECTURE.md`](../../ARCHITECTURE.md#3-định-danh-và-token) |
 | `dx-engine` | Dịch vụ lõi chạy được: phần điều khiển, API chung và Flowable nhúng | [`ARCHITECTURE.md`](../../ARCHITECTURE.md#2-module-backend) |
 | `dx-model` | Module đọc và kiểm tra tệp mô hình, báo lỗi theo dòng và cột; không phụ thuộc Spring | [`ARCHITECTURE.md`](../../ARCHITECTURE.md#2-module-backend) |
 | `dx-core` | Thư viện dùng chung của backend: bảo mật, audit, lưu trữ, quét tệp, client Keycloak | [`ARCHITECTURE.md`](../../ARCHITECTURE.md#2-module-backend) |
 | `dx-monitor` | Dịch vụ giám sát chạy riêng, không phụ thuộc các module còn lại | [`docs/04_operate/MONITORING.md`](../04_operate/MONITORING.md) |
-| Bảng điều khiển | Trang `/console` của người triển khai (ADMIN): mô hình, mẫu có sẵn, soạn mô hình, bản nháp, xem kế hoạch, áp dụng, tích hợp, người dùng, ứng dụng ngoài, danh mục dữ liệu, dự án | [`TESTING.md`](../06_contest/TESTING.md) |
+| Bảng điều khiển | Trang `/console` của người triển khai (ADMIN): mô hình, mẫu có sẵn, soạn mô hình, bản nháp, xem kế hoạch, áp dụng, tích hợp, người dùng, ứng dụng ngoài, danh mục dữ liệu, dự án | [`TESTING.md`](../04_operate/TESTING.md) |
 | Portal | Trang `/portal/` liệt kê các địa chỉ và trạng thái dịch vụ | [`README.md`](../../README.md) |
 | Chế độ chỉ lõi | `dxos start --core` chỉ chạy Tầng 1, không có ứng dụng web, portal, giám sát và trợ lý | [`OPERATIONS.md`](../04_operate/OPERATIONS.md#chế-độ-chỉ-lõi) |
 | Điểm mở rộng | Chỗ để người dùng viết thêm dịch vụ, bên nhận webhook, giao diện riêng hay route riêng ở ngoài lõi | [`EXTENSIONS.md`](../03_integrate/EXTENSIONS.md) |
@@ -51,7 +50,7 @@ Mỗi từ được giải thích trong một hoặc hai dòng, kèm tài liệu
 | Trạng thái | Chỗ một hồ sơ đang đứng trong quy trình; chỉ quy trình đổi được cột trạng thái | [`MODEL.md`](../02_build/MODEL.md#tự-khai-báo-hoặc-mở-rộng-quy-trình) |
 | Hành động | Một bước chuyển trạng thái do một vai thực hiện, có thể cần lý do, trường bắt buộc hoặc điều kiện `when` | [`MODEL.md`](../02_build/MODEL.md#tự-khai-báo-hoặc-mở-rộng-quy-trình) |
 | Trạng thái cuối | Trạng thái đóng hồ sơ: sau đó hồ sơ bị đóng băng và ghi ai quyết định, lúc nào | [`MODEL.md`](../02_build/MODEL.md#tự-khai-báo-hoặc-mở-rộng-quy-trình) |
-| Hộp việc | Danh sách việc đang chờ của một người; tự làm mới khi hồ sơ đổi | [`TESTING.md`](../06_contest/TESTING.md#giao-diện-web) |
+| Hộp việc | Danh sách việc đang chờ của một người; tự làm mới khi hồ sơ đổi | [`TESTING.md`](../04_operate/TESTING.md#giao-diện-web) |
 | Hạn xử lý | Thời gian một hồ sơ được xử lý (`deadline`); quá hạn thì ghi vào lịch sử và nhắc | [`MODEL.md`](../02_build/MODEL.md#quy-trình) |
 | Lịch làm việc | Ngày làm, giờ làm và ngày nghỉ khai ở `calendars`; quy trình chọn một lịch bằng `calendar` để hạn xử lý chỉ đếm trong giờ làm | [`MODEL.md`](../02_build/MODEL.md#lịch-làm-việc) |
 | Leo thang | Các mức báo tiếp cho vai khác khi hồ sơ quá hạn lâu; chỉ thông báo, không đổi trạng thái hay người giữ hồ sơ | [`MODEL.md`](../02_build/MODEL.md#quy-trình) |

@@ -28,19 +28,19 @@ Lõi nhận một tệp mô hình khai báo thực thể, trường, vai, quyề
 | Những gì DX-OS làm được, viết bằng lời thường | [Tính năng](./tai-lieu/tinh-nang.md) |
 | Viết tệp mô hình | [Viết tệp mô hình](./tai-lieu/viet-mo-hinh.md) |
 | Từ khó, thuật ngữ | [Thuật ngữ](./tai-lieu/thuat-ngu.md) |
-| Hướng dẫn kiểm thử | [docs/06_contest/TESTING.md](https://github.com/KhuongSpring/DX-OS/blob/main/docs/06_contest/TESTING.md) |
+| Hướng dẫn kiểm thử | [docs/04_operate/TESTING.md](https://github.com/KhuongSpring/DX-OS/blob/main/docs/04_operate/TESTING.md) |
 | Đóng góp, bảo mật, quy tắc ứng xử | [CONTRIBUTING.md](https://github.com/KhuongSpring/DX-OS/blob/main/CONTRIBUTING.md), [SECURITY.md](https://github.com/KhuongSpring/DX-OS/blob/main/SECURITY.md) |
-| Đánh giá, hồ sơ cuộc thi | Các mục ở thanh bên của trang này |
+| Chạy thử và trình diễn | [Chạy thử và trình diễn](./tai-lieu/trinh-dien.md) |
 
 ## Các mục trên trang này
 
 Thanh bên của mục **Tài liệu** chia theo hành trình đọc:
 
-- **Bắt đầu:** bắt đầu nhanh, tính năng, thuật ngữ và hướng dẫn cho người nộp và người xử lý hồ sơ.
+- **Bắt đầu:** bắt đầu nhanh, chạy thử và trình diễn, tính năng, thuật ngữ và hướng dẫn cho người nộp và người xử lý hồ sơ.
 - **Xây dựng và tích hợp:** trí tuệ nhân tạo, kèm dòng chỉ sang mục **Nhà phát triển** cho tệp mô hình, nối ứng dụng, API và webhook.
 - **Triển khai và vận hành:** hướng dẫn cho người triển khai, cài đặt và vận hành, triển khai lên máy chủ, kho tệp đính kèm, cấu hình và tải đồng thời, giám sát, tương thích giữa các bản.
 - **Kiến trúc.**
-- **Hồ sơ dự thi:** trang cho giám khảo, kịch bản trình diễn, ma trận bằng chứng, bảng rà soát PoF, câu hỏi hội đồng, thành phần được chọn và không chọn.
+- **Tham chiếu:** ma trận bằng chứng, thành phần được chọn và không chọn.
 - **Mẫu tài liệu theo phase:** mẫu dùng khi mở một phase làm việc mới.
 
 Các trang sản phẩm được chép từ `docs/` và `deploy/` mỗi lần dựng trang, nên nội dung luôn khớp với repository.

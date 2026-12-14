@@ -12,7 +12,7 @@ Mọi việc dưới đây giữ hướng đó: thêm nghiệp vụ là thêm t�
 ## Tiếp theo
 
 - **Thử với đơn vị thật:** đưa DX-OS cho một đơn vị có quy trình duyệt để kiểm các giả thuyết về nhu cầu, vì nhu cầu hiện là giả thuyết.
-- **Nâng thành phần lên dòng mới:** gateway APISIX (3.11) và Spring Boot (4.1) đang ở dòng cũ; Dependabot chỉ mở bản vá của hai thành phần này, nên việc nâng làm tay, kèm bộ kiểm của [`docs/06_contest/TESTING.md`](./docs/06_contest/TESTING.md).
+- **Nâng thành phần lên dòng mới:** gateway APISIX (3.11) và Spring Boot (4.1) đang ở dòng cũ; Dependabot chỉ mở bản vá của hai thành phần này, nên việc nâng làm tay, kèm bộ kiểm của [`docs/04_operate/TESTING.md`](./docs/04_operate/TESTING.md).
 
 ## Sau đó
 

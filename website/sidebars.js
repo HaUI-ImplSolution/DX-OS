@@ -11,7 +11,7 @@ const sidebars = {
       type: 'category',
       label: 'Bắt đầu',
       collapsed: false,
-      items: ['tai-lieu/bat-dau-nhanh', 'tai-lieu/tinh-nang', 'tai-lieu/thuat-ngu', 'huong-dan/nguoi-nop', 'huong-dan/nguoi-xu-ly'],
+      items: ['tai-lieu/bat-dau-nhanh', 'tai-lieu/trinh-dien', 'tai-lieu/tinh-nang', 'tai-lieu/thuat-ngu', 'huong-dan/nguoi-nop', 'huong-dan/nguoi-xu-ly'],
     },
     {
       type: 'category',
@@ -49,9 +49,9 @@ const sidebars = {
     },
     {
       type: 'category',
-      label: 'Hồ sơ dự thi',
+      label: 'Tham chiếu',
       collapsed: false,
-      items: ['danh-cho-giam-khao', 'tai-lieu/trinh-dien', 'evidence-matrix', 'pof-audit', 'council-qa', 'dependencies'],
+      items: ['evidence-matrix', 'dependencies'],
     },
     {
       type: 'category',

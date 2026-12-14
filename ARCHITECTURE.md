@@ -219,9 +219,9 @@ Flowable đặt `search_path` của kết nối nó dùng về `engine` và khô
 
 ![Đường đi của một bản nháp: Agent hoặc quản trị viên gọi dịch vụ soạn, dịch vụ soạn hỏi dịch vụ AI, đổi token ở Keycloak và lưu bản nháp ở dx-engine; quản trị viên xem lại rồi áp dụng](website/docs/images/vi/authoring-path.png)
 
-## 13. Đối chiếu với yêu cầu của đề
+## 13. Dịch vụ nền và nguyên lý kỹ thuật
 
-| Đề yêu cầu | Đáp ứng |
+| Dịch vụ nền | Đáp ứng |
 |---|---|
 | Định danh và SSO | Keycloak; vai sinh từ mô hình, quản trị người dùng ở bảng điều khiển |
 | Cổng API | APISIX kiểm token, giới hạn tốc độ, định tuyến |
@@ -230,7 +230,7 @@ Flowable đặt `search_path` của kết nối nó dùng về `engine` và khô
 | Động cơ luồng công việc | Flowable nhúng; họ mẫu `approval`, `work_item`, `reservation` |
 | Lõi không có giao diện | `dx-engine` chỉ phục vụ API; giao diện thuộc Tầng 2 |
 
-| Nguyên lý kỹ thuật của đề | Đáp ứng |
+| Nguyên lý kỹ thuật | Đáp ứng |
 |---|---|
 | Phân tách theo vòng đời dữ liệu, đẩy lịch sử xuống hồ dữ liệu | `dxos archive --store` ghi hồ sơ đã đóng ra Parquet kèm manifest và hash, đặt lịch hằng ngày (mục 10) |
 | Hội tụ dữ liệu hành chính (IT) và vận hành (OT) | Chương trình giả lập thiết bị tạo hồ sơ sự cố qua API (`examples/itot-simulator`), cùng quy trình, quyền và lịch sử với hồ sơ hành chính |
@@ -294,7 +294,7 @@ Lý do chọn từng công cụ ở [trang thành phần](https://khuongspring.g
 
 ### QĐ-8: Thành phần nguồn mở dùng nguyên bản, giấy phép OSI
 
-- **Bối cảnh:** đề thi đòi sản phẩm nguồn mở, và lõi không được phụ thuộc vào một nhà cung cấp.
+- **Bối cảnh:** sản phẩm phải là nguồn mở, và lõi không được phụ thuộc vào một nhà cung cấp.
 - **Phương án:** viết lại các thành phần; sửa hoặc vá mã thượng nguồn; dùng nguyên bản và cấu hình.
 - **Quyết định:** image chính thức ghim tag và digest, không sửa mã thượng nguồn, mọi giấy phép thuộc danh sách OSI và được máy kiểm ở mỗi pull request.
 - **Hệ quả:** thay một thành phần là đổi cấu hình hoặc địa chỉ; đổi lại, phần dự án cần mà thượng nguồn không có phải tự viết ở lớp nối.

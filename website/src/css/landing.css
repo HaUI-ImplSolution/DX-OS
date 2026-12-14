@@ -36,13 +36,6 @@
 .dxl .ai-lead{color:var(--muted);font-size:1.06rem}
 .dxl .nums-sec{padding:30px 0 10px}
 .dxl .marq{margin-top:44px}
-.dxl .role.pin{border-color:rgba(124,92,255,.55);background:linear-gradient(120deg,rgba(52,81,209,.22),rgba(124,92,255,.16)),var(--card);color:inherit}
-.dxl .role.pin{flex-wrap:wrap;row-gap:4px}
-.dxl .role.pin > span:nth-child(2){flex:1;min-width:0}
-.dxl .role.pin em{flex-basis:100%;margin:2px 0 0 56px;font-style:normal;font-weight:700;color:var(--accent);white-space:nowrap}
-.dxl .role.pin:hover em{text-decoration:underline}
-.dxl .av.key{background:linear-gradient(135deg,#3451d1,#7c5cff);color:#fff}
-.dxl .av.key svg{width:20px;height:20px}
 .dxl .band{margin-top:56px}
 .dxl .ev a{color:inherit}
 .dxl .btn{text-decoration:none}

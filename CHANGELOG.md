@@ -20,9 +20,11 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 ### Tài liệu
 
 - Trang tài liệu có thêm khu **Nhà phát triển** với sidebar riêng và trang giới thiệu bằng tiếng Việt và tiếng Anh.
-- Thanh bên của mục Tài liệu chia theo hành trình đọc (Bắt đầu, Xây dựng và tích hợp, Triển khai và vận hành, Kiến trúc) và nhớ nhóm nào đã thu gọn khi chuyển giữa Tài liệu và Nhà phát triển.
+- Thanh bên của mục Tài liệu chia theo hành trình đọc (Bắt đầu, Xây dựng và tích hợp, Triển khai và vận hành, Kiến trúc, Tham chiếu) và nhớ nhóm nào đã thu gọn khi chuyển giữa Tài liệu và Nhà phát triển.
 - Trang chủ của site tài liệu và cổng `/portal/` có lối vào **Nhà phát triển**.
-- Thư mục `docs/` chia theo hành trình đọc: `01_start`, `02_build`, `03_integrate`, `04_operate`, `05_reference`, `06_contest`; bản tiếng Anh ở `docs/en/` theo cùng cấu trúc.
+- Thư mục `docs/` chia theo hành trình đọc: `01_start`, `02_build`, `03_integrate`, `04_operate`, `05_reference`; bản tiếng Anh ở `docs/en/` theo cùng cấu trúc.
+- Đã gỡ các tài liệu riêng cho cuộc thi: hồ sơ trình bày, chỉ số mục tiêu, đối chiếu giáo trình, đánh giá, trang dành cho giám khảo, rà soát PoF và câu hỏi hội đồng; mục "Hồ sơ dự thi" ở thanh bên đổi thành "Tham chiếu". Trang chủ không còn nút tới bản chạy công khai mà dẫn tới hướng dẫn chạy thử.
+- Kịch bản trình diễn thành hướng dẫn chạy thử ở `docs/01_start/DEMO.md`, và hướng dẫn kiểm thử chuyển sang `docs/04_operate/TESTING.md`.
 - `docs/01_start/QUICKSTART.md` chỉ còn cách dùng DX-OS; việc nối vào ứng dụng có sẵn ở `docs/01_start/CONNECT.md`, và `docs/03_integrate/README.md` giúp chọn cách nối.
 
 ## [2.2.1] - 2026-12-07

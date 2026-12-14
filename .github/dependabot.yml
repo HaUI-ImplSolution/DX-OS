@@ -5,7 +5,7 @@ version: 2
 # Dependabot knows version numbers and nothing else: not the license of a new version, not whether a line is
 # still supported, not whether the project still works with it. So it opens pull requests for minor and patch
 # updates only, and a new major version, a new runtime line or a change of base image is decided by hand
-# (license in .github/licenses/component-catalog.json, support line, compatibility, then the checks in docs/06_contest/TESTING.md).
+# (license in .github/licenses/component-catalog.json, support line, compatibility, then the checks in docs/04_operate/TESTING.md).
 # A new release must also be a week old before it is proposed (except for the Compose images), so that a yanked or
 # hijacked release is gone before it arrives; for Maven and npm a new minor waits two weeks, so that its first fixes are out too.
 # Dependabot accepts the per-level wait only for ecosystems it can read semantic versions from, which excludes
@@ -41,7 +41,7 @@ updates:
       prefix: "chore(deps)"
     # Spring Boot, Flowable and the other libraries change their API between majors.
     # A new Spring Boot minor changes defaults and the libraries it manages, so it is moved by hand with the checks of
-    # docs/06_contest/TESTING.md; its patch updates come from the bot.
+    # docs/04_operate/TESTING.md; its patch updates come from the bot.
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]

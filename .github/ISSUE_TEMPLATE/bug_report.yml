@@ -8,7 +8,7 @@ body:
     attributes:
       value: |
         Không đưa mật khẩu, token hay dữ liệu thật vào issue.
-        Lỗ hổng bảo mật báo theo [`SECURITY.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/SECURITY.md), không mở issue công khai.
+        Lỗ hổng bảo mật báo theo [`SECURITY.md`](https://github.com/KhuongSpring/DX-OS/blob/main/SECURITY.md), không mở issue công khai.
   - type: textarea
     id: description
     attributes:

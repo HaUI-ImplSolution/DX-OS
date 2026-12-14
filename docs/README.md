@@ -11,10 +11,10 @@ Không cần cài gì:
 1. **Hệ thống là gì (1 phút):** [`README.md`](../README.md), mục Giới thiệu và sơ đồ ở mục Cách hoạt động; từ nào lạ thì tra ở [`GLOSSARY.md`](./01_start/GLOSSARY.md).
 2. **Dùng thử (2 phút):** <https://khuongdev.io.vn/>.
    Tài khoản thử và mật khẩu ở [`DEMO.md`](./06_contest/DEMO.md#phương-án-dự-phòng-bản-công-khai), mục Phương án dự phòng.
-   Bấm gì ở từng bước, theo vai: [người nộp](https://haui-implsolution.github.io/DX-OS/docs/huong-dan/nguoi-nop), [người xử lý](https://haui-implsolution.github.io/DX-OS/docs/huong-dan/nguoi-xu-ly) và [người triển khai](https://haui-implsolution.github.io/DX-OS/docs/huong-dan/nguoi-trien-khai).
-3. **Đổi nghiệp vụ bằng tệp (1 phút):** hai đoạn video ở [trang hình ảnh](https://haui-implsolution.github.io/DX-OS/docs/hinh-anh): một hồ sơ đi từ nộp đến duyệt, và một lần sửa tệp mô hình rồi áp dụng mà dữ liệu cũ vẫn còn.
-4. **Mức hoàn thiện (30 giây):** [ma trận bằng chứng](https://haui-implsolution.github.io/DX-OS/docs/evidence-matrix) cho từng tính năng: cách kiểm, bước CI, lệnh chạy lại và giới hạn đã biết.
-5. **Kiểm tự động (30 giây):** tab [Actions](https://github.com/HaUI-ImplSolution/DX-OS/actions), workflow `Platform` và `Compliance`.
+   Bấm gì ở từng bước, theo vai: [người nộp](https://khuongspring.github.io/DX-OS/docs/huong-dan/nguoi-nop), [người xử lý](https://khuongspring.github.io/DX-OS/docs/huong-dan/nguoi-xu-ly) và [người triển khai](https://khuongspring.github.io/DX-OS/docs/huong-dan/nguoi-trien-khai).
+3. **Đổi nghiệp vụ bằng tệp (1 phút):** hai đoạn video ở [trang hình ảnh](https://khuongspring.github.io/DX-OS/docs/hinh-anh): một hồ sơ đi từ nộp đến duyệt, và một lần sửa tệp mô hình rồi áp dụng mà dữ liệu cũ vẫn còn.
+4. **Mức hoàn thiện (30 giây):** [ma trận bằng chứng](https://khuongspring.github.io/DX-OS/docs/evidence-matrix) cho từng tính năng: cách kiểm, bước CI, lệnh chạy lại và giới hạn đã biết.
+5. **Kiểm tự động (30 giây):** tab [Actions](https://github.com/KhuongSpring/DX-OS/actions), workflow `Platform` và `Compliance`.
 
 Tự cài thì theo [`QUICKSTART.md`](./01_start/QUICKSTART.md), nối vào ứng dụng của bạn thì theo [`CONNECT.md`](./01_start/CONNECT.md) và [`03_integrate/README.md`](./03_integrate/README.md); hướng dẫn kiểm tay ở [`TESTING.md`](./06_contest/TESTING.md).
 
@@ -40,7 +40,7 @@ Tài liệu chia theo hành trình đọc; số ở đầu tên thư mục là t
 
 ### Tích hợp ứng dụng của bạn: [`03_integrate/`](./03_integrate/README.md)
 
-Trang tài liệu có khu [Nhà phát triển](https://haui-implsolution.github.io/DX-OS/docs/nha-phat-trien) gom nhóm này với `CONNECT.md` và `MODEL.md`; dấu "?" ở thanh trên của Console mở tới đó.
+Trang tài liệu có khu [Nhà phát triển](https://khuongspring.github.io/DX-OS/docs/nha-phat-trien) gom nhóm này với `CONNECT.md` và `MODEL.md`; dấu "?" ở thanh trên của Console mở tới đó.
 
 | Tệp | Nội dung |
 |---|---|
@@ -81,10 +81,10 @@ Trang tài liệu có khu [Nhà phát triển](https://haui-implsolution.github.
 | [`dynamic-core/`](./dynamic-core/README.md) | Hướng thiết kế của lõi, [đối chiếu với đề thi](./dynamic-core/DANH_GIA.md) và [việc còn lại](./dynamic-core/BACKLOG.md) |
 
 Kiến trúc ở [`ARCHITECTURE.md`](../ARCHITECTURE.md) và các liên kết chính ở [`README.md`](../README.md#tài-liệu), mục Tài liệu.
-Các tài liệu sản phẩm cũng đọc được trên [trang docs](https://haui-implsolution.github.io/DX-OS/), có mục lục và liên kết giữa các trang.
+Các tài liệu sản phẩm cũng đọc được trên [trang docs](https://khuongspring.github.io/DX-OS/), có mục lục và liên kết giữa các trang.
 
 ## Giới hạn đã biết
 
 Việc chưa làm và giới hạn chấp nhận ở [`BACKLOG.md`](./dynamic-core/BACKLOG.md).
-Giới hạn của từng tính năng ở [ma trận bằng chứng](https://haui-implsolution.github.io/DX-OS/docs/evidence-matrix).
-AI soạn mô hình là tùy chọn, xem [`authoring/README.md`](../authoring/README.md); phần trí tuệ nhân tạo trên hồ sơ (chữ I của H-P-D-I) mới có trợ lý đề xuất giá trị một trường bằng bộ phân loại tự huấn luyện, xem [`assistant/README.md`](../assistant/README.md) và bảng bốn không gian ở trang [Dành cho giám khảo](https://haui-implsolution.github.io/DX-OS/docs/danh-cho-giam-khao#bốn-không-gian-h-p-d-i).
+Giới hạn của từng tính năng ở [ma trận bằng chứng](https://khuongspring.github.io/DX-OS/docs/evidence-matrix).
+AI soạn mô hình là tùy chọn, xem [`authoring/README.md`](../authoring/README.md); phần trí tuệ nhân tạo trên hồ sơ (chữ I của H-P-D-I) mới có trợ lý đề xuất giá trị một trường bằng bộ phân loại tự huấn luyện, xem [`assistant/README.md`](../assistant/README.md) và bảng bốn không gian ở trang [Dành cho giám khảo](https://khuongspring.github.io/DX-OS/docs/danh-cho-giam-khao#bốn-không-gian-h-p-d-i).

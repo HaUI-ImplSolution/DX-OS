@@ -1,6 +1,6 @@
 # Mẫu tài liệu cho một đợt làm
 
-Sao chép thư mục này thành `docs/phase-{N}-{slug}/` khi bắt đầu một đợt làm cần kế hoạch riêng; xong đợt thì gộp việc còn lại vào [`docs/dynamic-core/BACKLOG.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md) và xóa thư mục phase.
+Sao chép thư mục này thành `docs/phase-{N}-{slug}/` khi bắt đầu một đợt làm cần kế hoạch riêng; xong đợt thì gộp việc còn lại vào [`docs/dynamic-core/BACKLOG.md`](https://github.com/KhuongSpring/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md) và xóa thư mục phase.
 
 | File | Vai trò | Bắt buộc |
 |---|---|---|

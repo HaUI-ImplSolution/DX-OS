@@ -30,7 +30,7 @@ jobs:
 
       - name: Download dxos-lint.jar and check its checksum
         run: |
-          base="https://github.com/HaUI-ImplSolution/DX-OS/releases/download/${DXOS_VERSION}"
+          base="https://github.com/KhuongSpring/DX-OS/releases/download/${DXOS_VERSION}"
           curl -fsSLO "$base/dxos-lint.jar"
           curl -fsSL "$base/dx-os-${DXOS_VERSION#v}.sha256" | grep ' dxos-lint.jar$' | sha256sum -c -
 

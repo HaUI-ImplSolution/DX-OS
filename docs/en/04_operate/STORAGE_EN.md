@@ -1,7 +1,7 @@
 # File storage (SeaweedFS)
 
 An S3-compatible object store keeps the attachments of records; on the backend side it is `core.storage` (`StorageService`).
-The `seaweedfs` service is declared in [`deploy/docker-compose.yml`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/deploy/docker-compose.yml) and uses the `chrislusf/seaweedfs` image, pinned by tag and digest.
+The `seaweedfs` service is declared in [`deploy/docker-compose.yml`](https://github.com/KhuongSpring/DX-OS/blob/main/deploy/docker-compose.yml) and uses the `chrislusf/seaweedfs` image, pinned by tag and digest.
 
 ## How it works
 

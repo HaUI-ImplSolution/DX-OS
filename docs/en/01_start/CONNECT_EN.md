@@ -3,7 +3,7 @@
 This page is for an application that already runs in Docker Compose and needs to create, read and approve records through the API of DX-OS.
 You install DX-OS next to the application, then add a few variables so that the application can call it.
 To connect with a webhook or your own interface, see [choosing how to connect](../03_integrate/README_EN.md).
-A working example: [`examples/order_approval`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/examples/order_approval/README.md).
+A working example: [`examples/order_approval`](https://github.com/KhuongSpring/DX-OS/blob/main/examples/order_approval/README.md).
 
 ## Preparation
 

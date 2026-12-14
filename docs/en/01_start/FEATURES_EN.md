@@ -1,7 +1,7 @@
 # Features
 
 The full list of what DX-OS can do, written in plain words.
-Each feature is matched with its test in the [evidence matrix](https://haui-implsolution.github.io/DX-OS/docs/evidence-matrix) (Vietnamese); the known limits are in [`BACKLOG.md`](../../dynamic-core/BACKLOG.md) (Vietnamese).
+Each feature is matched with its test in the [evidence matrix](https://khuongspring.github.io/DX-OS/docs/evidence-matrix) (Vietnamese); the known limits are in [`BACKLOG.md`](../../dynamic-core/BACKLOG.md) (Vietnamese).
 
 ## Model declaration
 

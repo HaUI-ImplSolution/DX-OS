@@ -42,7 +42,7 @@ Theo [quy tắc đếm của dự án](../../docs/06_contest/TARGETS.md), mẫu 
 
 ## Kiểm chức năng và thời gian áp dụng
 
-Kiểm cùng [support.yaml](./support.yaml) trên Core đã tích hợp [PR #268](https://github.com/HaUI-ImplSolution/DX-OS/pull/268): tạo phiếu → tải tệp → giao việc → nhập kết quả → người nộp đánh giá và đóng → xem lịch sử.
+Kiểm cùng [support.yaml](./support.yaml) trên Core đã tích hợp [PR #268](https://github.com/KhuongSpring/DX-OS/pull/268): tạo phiếu → tải tệp → giao việc → nhập kết quả → người nộp đánh giá và đóng → xem lịch sử.
 Cả **33 kiểm API và 9 bước UI đạt**, gồm chặn xem phiếu người khác, chặn xử lý sai người được giao, yêu cầu đủ kết quả/đánh giá và giữ tệp sau khi đóng.
 
 | Thao tác trên nền tảng đã sẵn sàng | Thời gian đo |

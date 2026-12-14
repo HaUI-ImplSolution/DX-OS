@@ -74,7 +74,7 @@
       "externalReferences" : [
         {
           "type" : "website",
-          "url" : "https://github.com/HaUI-ImplSolution/DX-OS"
+          "url" : "https://github.com/KhuongSpring/DX-OS"
         },
         {
           "type" : "vcs",
@@ -5728,7 +5728,7 @@
       "externalReferences" : [
         {
           "type" : "website",
-          "url" : "https://github.com/HaUI-ImplSolution/DX-OS/tree/main/backend/dx-model"
+          "url" : "https://github.com/KhuongSpring/DX-OS/tree/main/backend/dx-model"
         },
         {
           "type" : "vcs",
@@ -5755,7 +5755,7 @@
       "externalReferences" : [
         {
           "type" : "website",
-          "url" : "https://github.com/HaUI-ImplSolution/DX-OS/tree/main/backend/dx-core"
+          "url" : "https://github.com/KhuongSpring/DX-OS/tree/main/backend/dx-core"
         },
         {
           "type" : "vcs",
@@ -10116,7 +10116,7 @@
       "externalReferences" : [
         {
           "type" : "website",
-          "url" : "https://github.com/HaUI-ImplSolution/DX-OS/tree/main/backend/dx-engine"
+          "url" : "https://github.com/KhuongSpring/DX-OS/tree/main/backend/dx-engine"
         },
         {
           "type" : "vcs",
@@ -14165,7 +14165,7 @@
       "externalReferences" : [
         {
           "type" : "website",
-          "url" : "https://github.com/HaUI-ImplSolution/DX-OS/tree/main/backend/dx-monitor"
+          "url" : "https://github.com/KhuongSpring/DX-OS/tree/main/backend/dx-monitor"
         },
         {
           "type" : "vcs",

@@ -144,7 +144,7 @@ Chưa có: bản đồ tri thức, việc chọn đúng kho, đưa tài liệu v
 ## Slide 9. Nguồn mở và cộng đồng
 
 Keycloak, APISIX, PostgreSQL cùng SeaweedFS, Flowable, dùng nguyên bản không sửa mã thượng nguồn.
-Lý do chọn ở [trang thành phần](https://haui-implsolution.github.io/DX-OS/docs/dependencies); kiến trúc đầy đủ ở [`ARCHITECTURE.md`](../../ARCHITECTURE.md).
+Lý do chọn ở [trang thành phần](https://khuongspring.github.io/DX-OS/docs/dependencies); kiến trúc đầy đủ ở [`ARCHITECTURE.md`](../../ARCHITECTURE.md).
 Luật Bảo vệ dữ liệu cá nhân: nội dung và nghĩa vụ xem [Vận hành](../04_operate/OPERATIONS.md#dữ-liệu-cá-nhân-ra-nước-ngoài); nghĩa vụ cụ thể của từng đơn vị cần người am hiểu pháp lý xác nhận.
 
 ## Slide 10. Lời kêu gọi

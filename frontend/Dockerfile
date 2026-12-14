@@ -18,7 +18,7 @@ RUN npm run build
 FROM nginx:1.30-alpine-slim@sha256:e9eaa7298465eab06d618c51556fdcf3fb5061f9ff40bd28ee898fbd7ee7f900
 COPY --from=builder /app/dist /usr/share/nginx/html
 # The nginx image fills ${DOCS_URL} in this template when the container starts.
-ENV DOCS_URL=https://haui-implsolution.github.io/DX-OS/
+ENV DOCS_URL=https://khuongspring.github.io/DX-OS/
 COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
 COPY licenses/ /licenses/
 EXPOSE 80

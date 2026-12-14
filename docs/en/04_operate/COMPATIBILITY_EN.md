@@ -1,7 +1,7 @@
 # Compatibility between releases
 
 This document says what a party that uses DX-OS can rely on when moving to a new release: applications that call the API, webhook receivers, model files, the database and operational metrics.
-Every change a user can see is recorded per release in [`CHANGELOG.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/CHANGELOG.md) (Vietnamese).
+Every change a user can see is recorded per release in [`CHANGELOG.md`](https://github.com/KhuongSpring/DX-OS/blob/main/CHANGELOG.md) (Vietnamese).
 
 ## Numbering
 

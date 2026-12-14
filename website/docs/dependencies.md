@@ -1,7 +1,7 @@
 # Thành phần được chọn và không chọn
 
 Tài liệu này nói vì sao mỗi thành phần có trong DX-OS, cách dùng nó, và những thành phần đã cân nhắc nhưng không dùng.
-Bảng giấy phép và phiên bản đầy đủ nằm ở [`DEPENDENCIES.txt`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/DEPENDENCIES.txt); danh mục từng gói kể cả gói dev, test, plugin build và gói gián tiếp nằm ở `docs/05_reference/DEPENDENCY_INVENTORY.md` (do máy sinh và kiểm); SBOM CycloneDX của phần chạy thật nằm ở [`sbom/`](https://github.com/HaUI-ImplSolution/DX-OS/tree/main/sbom).
+Bảng giấy phép và phiên bản đầy đủ nằm ở [`DEPENDENCIES.txt`](https://github.com/KhuongSpring/DX-OS/blob/main/DEPENDENCIES.txt); danh mục từng gói kể cả gói dev, test, plugin build và gói gián tiếp nằm ở `docs/05_reference/DEPENDENCY_INVENTORY.md` (do máy sinh và kiểm); SBOM CycloneDX của phần chạy thật nằm ở [`sbom/`](https://github.com/KhuongSpring/DX-OS/tree/main/sbom).
 Hai nơi đó được máy kiểm ở mỗi pull request, tài liệu này chỉ giữ phần lý do.
 
 ## 1. Nguyên tắc chọn

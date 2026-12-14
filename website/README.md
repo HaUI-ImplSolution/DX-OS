@@ -1,7 +1,7 @@
 # DX-OS Docs
 
 Trang tài liệu của DX-OS, nằm trong thư mục `website/` của repository này, dựng bằng [Docusaurus](https://docusaurus.io).
-Địa chỉ: https://haui-implsolution.github.io/DX-OS/
+Địa chỉ: https://khuongspring.github.io/DX-OS/
 
 ## Chạy trên máy
 

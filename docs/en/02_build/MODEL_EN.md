@@ -3,12 +3,12 @@
 A YAML file that declares the entities, fields, roles, permissions and workflow of a business.
 The interface calls an entity a record type; it sits under the key `entities`.
 The core builds the data tables, the Keycloak roles, the API and the interface from this file, so changing the business means changing the file, not the code.
-An administrator can also let an AI write the file as a draft, then review and apply it, see [`authoring/README.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/authoring/README.md) (Vietnamese).
-The current specification for editors is [`model-v1.schema.json`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/backend/dx-model/src/main/resources/schema/model-v1.schema.json), and the wrongly formed files used by the automatic checks are in [`e2e/fixtures/invalid-models/`](https://github.com/HaUI-ImplSolution/DX-OS/tree/main/e2e/fixtures/invalid-models).
+An administrator can also let an AI write the file as a draft, then review and apply it, see [`authoring/README.md`](https://github.com/KhuongSpring/DX-OS/blob/main/authoring/README.md) (Vietnamese).
+The current specification for editors is [`model-v1.schema.json`](https://github.com/KhuongSpring/DX-OS/blob/main/backend/dx-model/src/main/resources/schema/model-v1.schema.json), and the wrongly formed files used by the automatic checks are in [`e2e/fixtures/invalid-models/`](https://github.com/KhuongSpring/DX-OS/tree/main/e2e/fixtures/invalid-models).
 
 ## Example
 
-Shortened from [`equipment.yaml`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/backend/dx-engine/src/main/resources/templates/equipment.yaml):
+Shortened from [`equipment.yaml`](https://github.com/KhuongSpring/DX-OS/blob/main/backend/dx-engine/src/main/resources/templates/equipment.yaml):
 
 ```yaml
 format: 1
@@ -31,7 +31,7 @@ entities:
     process: {family: approval, handler: KEEPER}
 ```
 
-The templates you can use are in [`templates/`](https://github.com/HaUI-ImplSolution/DX-OS/tree/main/backend/dx-engine/src/main/resources/templates) and show on the Templates page of the control panel.
+The templates you can use are in [`templates/`](https://github.com/KhuongSpring/DX-OS/tree/main/backend/dx-engine/src/main/resources/templates) and show on the Templates page of the control panel.
 
 ## Upgrading the format
 
@@ -84,7 +84,7 @@ Each error prints one line `file:line:column: message`, or `file: message` when 
 The exit code is 0 when every file is valid, 1 when there is an error and 2 when a file cannot be read.
 On an install the command runs in the installed backend image, opens no network and changes no file.
 On a machine without DX-OS, download `dxos-lint.jar` from the Release page and run `java -jar dxos-lint.jar <file>...` with Java 21; if you set `DXOS_LINT_JAR`, `dxos lint` uses this file instead of the image.
-An example CI workflow for a model repository is in [`examples/model-repo`](https://github.com/HaUI-ImplSolution/DX-OS/tree/main/examples/model-repo).
+An example CI workflow for a model repository is in [`examples/model-repo`](https://github.com/KhuongSpring/DX-OS/tree/main/examples/model-repo).
 
 A key written twice in the same block is refused, with the line and column of the second one (`key BORROWER is written twice`), so that a permission row or a field does not vanish quietly.
 A model saved earlier that has a duplicate key still runs, the later key is used, and a warning shows on the Model page; edit the file and apply again to clear the warning.
@@ -110,7 +110,7 @@ A valid lint result does not mean `apply` succeeds; a lint result with errors me
 - Units are declared in `units`, each unit being a Keycloak group; a field of type `unit` tells which unit a record belongs to.
   A unit is shared by the whole system: two models that declare the same unit name share one group and keep the label of the model that declared it first; the plan says "Share a unit another model already has" and "Keep the label the unit already has" instead of "Add a unit".
   A unit only limits the rows a role sees and gives no access to a model: the user still needs a role of that model.
-  A complete example is in [`onestop.yaml`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/backend/dx-engine/src/main/resources/templates/onestop.yaml).
+  A complete example is in [`onestop.yaml`](https://github.com/KhuongSpring/DX-OS/blob/main/backend/dx-engine/src/main/resources/templates/onestop.yaml).
 
 ## Readable record codes
 
@@ -186,7 +186,7 @@ ui:
 - The columns a user chooses with the Columns button are kept in the browser and override the default columns of `ui`.
 - Changing `ui` is a `SAFE` change, touches no data, and can be applied even while the entity still has records being handled.
 
-A complete example is in [`asset_register.yaml`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/backend/dx-engine/src/main/resources/templates/asset_register.yaml).
+A complete example is in [`asset_register.yaml`](https://github.com/KhuongSpring/DX-OS/blob/main/backend/dx-engine/src/main/resources/templates/asset_register.yaml).
 
 ## Permissions by role
 
@@ -323,7 +323,7 @@ entities:
 `family: reservation` (which can be extended as above) with `booking: {resource, starts, ends, capacity}`.
 A booking that makes the number of runs at the same time exceed the capacity is refused, and the application has a calendar view.
 The calendar loads every booking the viewer can see in the interval being viewed, 200 per page and at most 5000; for a larger interval the calendar reports the number shown out of the total and tells you to move to a shorter interval.
-An example is in [`room_booking.yaml`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/backend/dx-engine/src/main/resources/templates/room_booking.yaml).
+An example is in [`room_booking.yaml`](https://github.com/KhuongSpring/DX-OS/blob/main/backend/dx-engine/src/main/resources/templates/room_booking.yaml).
 
 ### Completion actions
 
@@ -332,7 +332,7 @@ The operations run after the transaction ends and are retried on error.
 The operations available are `add_to_group` and `remove_from_group`.
 The Keycloak group must already exist; if it does not, the message can be seen on the Event queue page.
 When the user or group field is empty, the operation is skipped and the record gets one more history row `completion_skipped` with the reason.
-An example is in [`itaccess.yaml`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/backend/dx-engine/src/main/resources/templates/itaccess.yaml).
+An example is in [`itaccess.yaml`](https://github.com/KhuongSpring/DX-OS/blob/main/backend/dx-engine/src/main/resources/templates/itaccess.yaml).
 
 ## Print documents
 
@@ -409,7 +409,7 @@ Each task needs `classifier`, `input_fields` and `output_field`.
 `label` is the task name by default.
 The key `classifier` is required, matches `^[a-z][a-z0-9_]{0,39}$` and is the name of a weights file that the assistant has loaded.
 The assistant has `onestop`, `support` and `clinic` ready.
-For other businesses, follow the [guide to adding a classifier](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/tools/classifier/README.md#thêm-bộ-phân-loại-cho-nghiệp-vụ-mới) (Vietnamese).
+For other businesses, follow the [guide to adding a classifier](https://github.com/KhuongSpring/DX-OS/blob/main/tools/classifier/README.md#thêm-bộ-phân-loại-cho-nghiệp-vụ-mới) (Vietnamese).
 `input_fields` holds only `text` fields, in the order used when training.
 `output_field` is a single-choice `choice` field whose set of choices equals the business label set of the classifier.
 
@@ -429,4 +429,4 @@ Adding, changing or removing a task shows in the plan with the kind `CHANGE_AI_T
 When the assistant has loaded the weights for the task, the **Review record classifications** button in the Inbox reviews up to 25 eligible records on the page per round through `POST /assistant-api/v1/me/reviews`.
 A record whose value differs from the suggestion is marked **Needs review**, with the suggested value and the words used as evidence.
 Clicking the **Needs review** mark opens the assistant block on the detail page and creates a suggestion for the matching task so that the user can check and confirm it.
-The assistant service runs in full mode, see [`assistant/README.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/assistant/README.md) (Vietnamese).
+The assistant service runs in full mode, see [`assistant/README.md`](https://github.com/KhuongSpring/DX-OS/blob/main/assistant/README.md) (Vietnamese).

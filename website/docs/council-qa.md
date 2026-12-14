@@ -5,7 +5,7 @@ Các câu chia theo ba hướng: mã nguồn và phần đã làm, giấy phép,
 Mỗi câu mở bằng một dòng trả lời thẳng, rồi đến chi tiết; mỗi câu nói được trong khoảng nửa phút.
 Dòng **Hay bị hỏi ở** cho biết slide nào dễ gặp câu đó; dòng **Bằng chứng** là chỗ mở ngay khi hội đồng muốn xem: đường dẫn trong repository, lệnh, bước CI.
 Số liệu chỉ lấy từ số đã đo; chưa đo hoặc chưa có thì nói chưa.
-Mức hoàn thiện của từng tính năng ở [Ma trận bằng chứng](./evidence-matrix.md), việc chưa làm ở [Việc tồn đọng](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md).
+Mức hoàn thiện của từng tính năng ở [Ma trận bằng chứng](./evidence-matrix.md), việc chưa làm ở [Việc tồn đọng](https://github.com/KhuongSpring/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md).
 
 ## Câu hỏi theo đề
 
@@ -163,7 +163,7 @@ Lỗi được xử lý ở từng bước; về quy mô, chưa đo ở mức 10
 - **Hành động hoàn tất lỗi:** nằm ở hàng đợi, thử lại với thời gian chờ tăng dần; **bên nhận webhook lỗi:** gửi lại đúng thứ tự, bên nhận kéo lại theo `eventId`.
 - **Tải:** đo đến 200 người dùng ảo; từ 4 nhân trở lên đạt p95 dưới 500 ms đến 100 người dùng đồng thời, 2 nhân đạt đến 75; danh sách 10.000 dòng có lọc trả về ở p95 là 11 ms; cả tám dịch vụ dùng khoảng 1,8 GiB RAM lúc rảnh.
 - **Giới hạn:** backend chạy một bản; thử hai bản sau gateway thì trạng thái giữ lệch nhau sau một lần áp dụng mô hình, nên đây là giới hạn đã ghi, không phải khả năng đã có.
-- **Bằng chứng:** `check_recovery.py`, `check_guards.py`, `check_events.py`; [`docs/04_operate/SIZING.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/04_operate/SIZING.md); `docs/06_contest/TESTING.md`.
+- **Bằng chứng:** `check_recovery.py`, `check_guards.py`, `check_events.py`; [`docs/04_operate/SIZING.md`](https://github.com/KhuongSpring/DX-OS/blob/main/docs/04_operate/SIZING.md); `docs/06_contest/TESTING.md`.
 
 ## 10. Các con số 71 giây, 91,93% và 109 dòng được đo thế nào?
 
@@ -214,7 +214,7 @@ Cả bốn đáp ứng ở mức một máy chạy Compose; phần còn thiếu 
 | (iii) Quản trị dữ liệu, phả hệ, chất lượng | Trang Danh mục dữ liệu ở `/console`, chất lượng dữ liệu (độ đầy đủ, độ mới), `dxos history verify` | Phả hệ dừng ở mô hình, chưa đến từng trường |
 | (iv) Zero-Trust, GitOps, kiểm dịch mã độc, tự phục hồi | Token kiểm ở gateway và backend, tệp EICAR bị chặn, `dxos gitops status`, `dxos reconcile` dựng lại container bị xóa | Một máy chạy Compose |
 
-- **Bằng chứng:** `docs/06_contest/DEMO.md`, Slide 11; [`DANH_GIA.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/DANH_GIA.md); câu 5 và 14.
+- **Bằng chứng:** `docs/06_contest/DEMO.md`, Slide 11; [`DANH_GIA.md`](https://github.com/KhuongSpring/DX-OS/blob/main/docs/dynamic-core/DANH_GIA.md); câu 5 và 14.
 
 ## 14. Còn gì chưa làm, và đề nêu bảy cụm Tầng 1 thì còn thiếu cụm nào?
 
@@ -231,7 +231,7 @@ Chưa có người dùng thật; phần AI còn hẹp; bốn dịch vụ bắt b
   Đã có một phần: cổng API kèm giới hạn tốc độ, cách ly theo đơn vị và mô hình, hàng đợi và webhook ký, lịch sử nối chuỗi hash, sao lưu khôi phục, GitOps.
   Chưa có: két bí mật, chữ ký số và PKI, đa thuê giữa các tổ chức, che dữ liệu cá nhân, tìm toàn văn, số liệu đóng băng theo kỳ, lớp ngữ nghĩa cho báo cáo, kịch bản serverless, trục streaming riêng.
   Lý do: lõi tự cài trên một máy, nên đội chọn làm sâu việc khai báo mô hình và đổi mô hình an toàn thay vì mở rộng bề ngang; mở lại nếu Ban tổ chức xác nhận cả bảy cụm là bắt buộc.
-- **Bằng chứng:** [Việc tồn đọng](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md); [Ma trận bằng chứng](./evidence-matrix.md) mục 4; [`DANH_GIA.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/DANH_GIA.md) mục 3.
+- **Bằng chứng:** [Việc tồn đọng](https://github.com/KhuongSpring/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md); [Ma trận bằng chứng](./evidence-matrix.md) mục 4; [`DANH_GIA.md`](https://github.com/KhuongSpring/DX-OS/blob/main/docs/dynamic-core/DANH_GIA.md) mục 3.
 
 ## 15. AI nằm ở đâu, giới hạn là gì?
 
@@ -246,7 +246,7 @@ Trợ lý đề xuất giá trị một trường, và phần tùy chọn để 
   Nền tảng không kèm mô hình ngôn ngữ nào; người triển khai tự chọn dịch vụ AI hoặc Agent.
 - Lõi đã có chỗ để nối: hàng đợi sự kiện, webhook có chữ ký và `GET /api/v1/events`.
 - Nguồn dữ liệu và giấy phép của mô hình ở câu 19.
-- **Bằng chứng:** `tools/classifier/MODEL_CARD.md`; `docs/02_build/AI.md`; `authoring/README.md`; [Việc tồn đọng](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md), dòng "Phạm vi AI".
+- **Bằng chứng:** `tools/classifier/MODEL_CARD.md`; `docs/02_build/AI.md`; `authoring/README.md`; [Việc tồn đọng](https://github.com/KhuongSpring/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md), dòng "Phạm vi AI".
 
 ## Hướng 2. Giấy phép
 
@@ -376,7 +376,7 @@ Một lớp giữ lan can cho người và AI cùng làm việc trong tổ chứ
 - Hôm nay là một lõi nguồn mở dựng hệ thống hồ sơ có quy trình từ một tệp mô hình; nó gỡ hai nỗi đau: không chứng minh được và không dám đổi quy trình.
 - Giá trị của phần nhỏ này: kiểm được (tám mục kiểm tự động của kịch bản, mười bốn bản phát hành từ `v1.0.0` đến `v2.2.1`, dựng hệ thống từ một tệp trong 71 giây) và là nền: sự kiện có chữ ký, chuỗi bằng chứng, tài khoản máy với vai hẹp và kế hoạch rủi ro đều đã chạy.
 - Ốc đảo và việc mỗi nơi dựng lại cùng một quy trình là hướng phát triển (kho kỹ năng, mạng tri thức), chưa chạy; thang năm bậc ở Slide 4 phân biệt phần đã chạy.
-- **Bằng chứng:** `python3 e2e/api/check_demo.py`; [Ma trận bằng chứng](./evidence-matrix.md); [`docs/06_contest/TRINH_BAY.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/06_contest/TRINH_BAY.md) slide 4, 5, 6 và 11; `ROADMAP.md`.
+- **Bằng chứng:** `python3 e2e/api/check_demo.py`; [Ma trận bằng chứng](./evidence-matrix.md); [`docs/06_contest/TRINH_BAY.md`](https://github.com/KhuongSpring/DX-OS/blob/main/docs/06_contest/TRINH_BAY.md) slide 4, 5, 6 và 11; `ROADMAP.md`.
 
 ## 24. Đã có người dùng thật chưa, ba nỗi đau lấy từ đâu?
 

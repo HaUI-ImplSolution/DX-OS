@@ -22,7 +22,7 @@ Kết nối công cụ báo cáo bằng vai PostgreSQL chỉ đọc ở [`REPORT
 ### Cài và chạy
 
 ```bash
-curl -fsSL https://github.com/HaUI-ImplSolution/DX-OS/releases/latest/download/dxos-install.sh | bash
+curl -fsSL https://github.com/KhuongSpring/DX-OS/releases/latest/download/dxos-install.sh | bash
 dxos start
 ```
 
@@ -116,15 +116,15 @@ Thoát với mã 1 khi có `FAIL`, nên chạy trước `./update.sh` và `docke
 
 ### Kiểm image phát hành theo digest
 
-Mỗi image `ghcr.io/haui-implsolution/dxos-*` do `release-images.yml` đẩy lên kèm SBOM (SPDX) và thông tin dựng (SLSA), nên mỗi tag là một chỉ mục gồm image và manifest attestation.
+Mỗi image `ghcr.io/khuongspring/dxos-*` do `release-images.yml` đẩy lên kèm SBOM (SPDX) và thông tin dựng (SLSA), nên mỗi tag là một chỉ mục gồm image và manifest attestation.
 `docker pull` và `dxos update` kéo image như bình thường.
 
 Lấy digest của tag đang chạy, rồi đọc hai attestation theo digest đó:
 
 ```bash
-D=$(docker buildx imagetools inspect ghcr.io/haui-implsolution/dxos-backend:vX.Y.Z --format '{{.Manifest.Digest}}')
-docker buildx imagetools inspect ghcr.io/haui-implsolution/dxos-backend:vX.Y.Z@$D --format '{{json .SBOM}}'
-docker buildx imagetools inspect ghcr.io/haui-implsolution/dxos-backend:vX.Y.Z@$D --format '{{json .Provenance}}'
+D=$(docker buildx imagetools inspect ghcr.io/khuongspring/dxos-backend:vX.Y.Z --format '{{.Manifest.Digest}}')
+docker buildx imagetools inspect ghcr.io/khuongspring/dxos-backend:vX.Y.Z@$D --format '{{json .SBOM}}'
+docker buildx imagetools inspect ghcr.io/khuongspring/dxos-backend:vX.Y.Z@$D --format '{{json .Provenance}}'
 ```
 
 SBOM liệt kê các gói trong image; thông tin dựng ghi lần dựng của image đó, gồm commit (`vcs:revision`) và tag (`refs/tags/vX.Y.Z`) được dựng, nên commit này phải trùng commit của tag.
@@ -134,7 +134,7 @@ Attestation của BuildKit không có chữ ký.
 Chữ ký của người phát hành là attestation do workflow `Release Images` ký bằng Sigstore, không có khóa nào phải giữ; kiểm bằng `gh` (cần đăng nhập `gh auth login`):
 
 ```bash
-gh attestation verify oci://ghcr.io/haui-implsolution/dxos-backend:vX.Y.Z --repo HaUI-ImplSolution/DX-OS
+gh attestation verify oci://ghcr.io/khuongspring/dxos-backend:vX.Y.Z --repo KhuongSpring/DX-OS
 ```
 
 Lệnh in lỗi và thoát với mã 1 khi image không do workflow của repo này dựng.
@@ -142,7 +142,7 @@ Lệnh in lỗi và thoát với mã 1 khi image không do workflow của repo n
 Tệp trên GitHub Release (`.tar.gz`, `dxos-install.sh`, `dxos-lint.jar`, `LICENSE`, `NOTICE`, `.sha256`, SBOM) được workflow `Release Package` ký theo cách đó:
 
 ```bash
-gh attestation verify dx-os-X.Y.Z.tar.gz --repo HaUI-ImplSolution/DX-OS
+gh attestation verify dx-os-X.Y.Z.tar.gz --repo KhuongSpring/DX-OS
 ```
 
 ## Triển khai lên máy chủ
@@ -168,7 +168,7 @@ Danh sách đầy đủ kèm chú thích từng dòng ở [`deploy/.env.example`
 | `STAFF_OTP_FLOW` | `DISABLED` | Máy chủ thật: đặt `CONDITIONAL` để vai `ADMIN` phải nhập mã một lần; phải đặt trước lần `dxos start` đầu tiên |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Giao diện trình duyệt ở tên miền khác gọi API; `dxos client browser add` tự thêm origin |
 | `DXOS_MODE` | `full` | `core` để chỉ chạy lõi, không có giao diện web; đổi bằng `dxos start --core` hoặc `--full`, không sửa tay |
-| `DOCS_URL` | `https://haui-implsolution.github.io/DX-OS/` | Địa chỉ trang tài liệu mà dấu "?" ở thanh trên của web mở tới; đổi khi bạn tự đăng tải bản tài liệu của mình |
+| `DOCS_URL` | `https://khuongspring.github.io/DX-OS/` | Địa chỉ trang tài liệu mà dấu "?" ở thanh trên của web mở tới; đổi khi bạn tự đăng tải bản tài liệu của mình |
 | `KEYCLOAK_ADMIN_CONSOLE` | `false` | `true` để mở trang quản trị Keycloak tại `/admin` |
 | `METRICS_PASSWORD` | ngẫu nhiên | Để trống thì endpoint số đo cho Prometheus đóng; xem [`MONITORING.md`](./MONITORING.md) |
 

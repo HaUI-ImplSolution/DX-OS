@@ -16,7 +16,7 @@
 	<packaging>pom</packaging>
 	<name>dx-os-parent</name>
 	<description>DX-OS: a model-driven core for record-and-workflow systems</description>
-	<url>https://github.com/HaUI-ImplSolution/DX-OS</url>
+	<url>https://github.com/KhuongSpring/DX-OS</url>
 	<licenses>
 		<license>
 			<name>Apache-2.0</name>

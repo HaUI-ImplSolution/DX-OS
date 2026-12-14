@@ -248,7 +248,7 @@ Người dùng chỉ cần Docker, không cần mã nguồn, JDK, Node hay Pytho
 | `model.yaml`         | Service này là gì                        |
 
 ```bash
-curl -fsSL https://github.com/HaUI-ImplSolution/DX-OS/releases/latest/download/dxos-install.sh | bash
+curl -fsSL https://github.com/KhuongSpring/DX-OS/releases/latest/download/dxos-install.sh | bash
 dxos start model.yaml   # khởi động, tạo tài khoản admin đầu tiên, áp dụng model.yaml nếu là tệp mới, in các địa chỉ
 dxos plan model.yaml   # xem trước sau khi sửa model.yaml
 dxos apply model.yaml  # áp dụng

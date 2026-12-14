@@ -9,7 +9,7 @@ Một số tài liệu có bản tiếng Anh, nằm ở [`en/`](./en) với tên
 Không cần cài gì:
 
 1. **Hệ thống là gì (1 phút):** [`README.md`](../README.md), mục Giới thiệu và sơ đồ ở mục Cách hoạt động; từ nào lạ thì tra ở [`GLOSSARY.md`](./01_start/GLOSSARY.md).
-2. **Bấm gì theo vai (2 phút):** [người nộp](https://khuongspring.github.io/DX-OS/docs/huong-dan/nguoi-nop), [người xử lý](https://khuongspring.github.io/DX-OS/docs/huong-dan/nguoi-xu-ly) và [người triển khai](https://khuongspring.github.io/DX-OS/docs/huong-dan/nguoi-trien-khai).
+2. **Bấm gì theo vai (2 phút):** [người nộp](https://khuongspring.github.io/DX-OS/docs/huong-dan/nguoi-nop), [người xử lý](https://khuongspring.github.io/DX-OS/docs/huong-dan/nguoi-xu-ly) và [người triển khai](https://khuongspring.github.io/DX-OS/developers/docs/huong-dan/nguoi-trien-khai).
 3. **Đổi nghiệp vụ bằng tệp (1 phút):** hai đoạn video ở [trang hình ảnh](https://khuongspring.github.io/DX-OS/docs/hinh-anh): một hồ sơ đi từ nộp đến duyệt, và một lần sửa tệp mô hình rồi áp dụng mà dữ liệu cũ vẫn còn.
 4. **Mức hoàn thiện (30 giây):** [ma trận bằng chứng](https://khuongspring.github.io/DX-OS/docs/evidence-matrix) cho từng tính năng: cách kiểm, bước CI, lệnh chạy lại và giới hạn đã biết.
 5. **Kiểm tự động (30 giây):** tab [Actions](https://github.com/KhuongSpring/DX-OS/actions), workflow `Platform` và `Compliance`.
@@ -27,7 +27,8 @@ Tài liệu chia theo hành trình đọc; số ở đầu tên thư mục là t
 | [`FEATURES.md`](./01_start/FEATURES.md) | Danh sách đầy đủ những gì DX-OS làm được, viết bằng lời thường |
 | [`QUICKSTART.md`](./01_start/QUICKSTART.md) | Từ máy sạch đến một quy trình chạy được trên giao diện web của DX-OS |
 | [`CONNECT.md`](./01_start/CONNECT.md) | Nối DX-OS vào ứng dụng bạn đã có: cấp tài khoản máy, đưa biến vào Docker Compose, gọi API |
-| [`DEMO.md`](./01_start/DEMO.md) | Chạy thử và trình diễn: bản có dữ liệu mẫu, gắn vào ứng dụng có sẵn, soạn mô hình bằng AI, phép thử lan can |
+| [`DEMO.md`](./01_start/DEMO.md) | Chạy thử: bản có dữ liệu mẫu, gắn vào ứng dụng có sẵn, soạn mô hình bằng AI, phép thử lan can |
+| [`FAQ.md`](./01_start/FAQ.md) | Câu hỏi thường gặp khi cài, nối và gọi API |
 | [`GLOSSARY.md`](./01_start/GLOSSARY.md) | Thuật ngữ dùng trong tài liệu và giao diện |
 
 ### Xây dựng nghiệp vụ: [`02_build/`](./02_build)
@@ -39,11 +40,16 @@ Tài liệu chia theo hành trình đọc; số ở đầu tên thư mục là t
 
 ### Tích hợp ứng dụng của bạn: [`03_integrate/`](./03_integrate/README.md)
 
-Trang tài liệu có khu [Nhà phát triển](https://khuongspring.github.io/DX-OS/docs/nha-phat-trien) gom nhóm này với `CONNECT.md` và `MODEL.md`; dấu "?" ở thanh trên của Console mở tới đó.
+Trang tài liệu có khu [Nhà phát triển](https://khuongspring.github.io/DX-OS/developers/) gom nhóm này với `CONNECT.md` và `MODEL.md`; dấu "?" ở thanh trên của Console mở tới đó.
 
 | Tệp | Nội dung |
 |---|---|
 | [`README.md`](./03_integrate/README.md) | Chọn cách nối và việc phải làm ở phía bạn: bắt đầu từ đây |
+| [`AUTH.md`](./03_integrate/AUTH.md) | Cấp client, lấy token và gọi API bằng curl, Python, Node.js, Java và PHP |
+| [`DATA.md`](./03_integrate/DATA.md) | API dữ liệu: danh sách, lọc, tìm, sửa có kiểm phiên bản, khóa chống gửi trùng |
+| [`ERRORS.md`](./03_integrate/ERRORS.md) | Khung phản hồi, từng mã lỗi và giới hạn tốc độ |
+| [`WEBHOOK.md`](./03_integrate/WEBHOOK.md) | Nhận webhook từng bước: bật, kiểm chữ ký, khử trùng, bên nhận bằng bốn ngôn ngữ |
+| [`CLIENT_LIBRARIES.md`](./03_integrate/CLIENT_LIBRARIES.md) | Sinh thư viện client từ OpenAPI của mô hình |
 | [`EXTENSIONS.md`](./03_integrate/EXTENSIONS.md) | Phần mềm của bạn gọi vào DX-OS: dịch vụ riêng gọi API, giao diện ngoài, bên nhận webhook, route riêng |
 | [`INTEGRATIONS.md`](./03_integrate/INTEGRATIONS.md) | DX-OS báo ra ngoài: webhook có chữ ký, dòng sự kiện, lịch sử chống sửa, hồ dữ liệu, cầu nối MQTT tùy chọn |
 | [`API.md`](./03_integrate/API.md) | Đường dẫn API Core và API trợ lý nghiệp vụ |

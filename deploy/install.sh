@@ -96,11 +96,6 @@ if [[ "$UPGRADE" == true ]]; then
       echo "    added $key"
     fi
   done < "$fresh"
-  # The images of the releases made before the repository moved stay under the old owner; the newer ones exist only under the new one.
-  if grep -qx 'DXOS_IMAGE_PREFIX=ghcr.io/haui-implsolution/dxos' "$ENV_FILE"; then
-    set_env DXOS_IMAGE_PREFIX "$IMAGE_PREFIX"
-    echo "    DXOS_IMAGE_PREFIX moved to $IMAGE_PREFIX"
-  fi
 else
   echo "==> Writing $ENV_FILE"
   "$PREFIX/deploy/make_env.sh" "$ENV_FILE"

@@ -30,7 +30,7 @@ Each new business need usually means building login, permissions, file storage a
 
 DX-OS builds that shared part once, as a core that is not tied to any business.
 The person deploying it only describes the business in one model file; changing the business means changing the file, not the code.
-How to write the file and the ready templates are in [`docs/MODEL_EN.md`](./docs/en/02_build/MODEL_EN.md).
+How to write the file and the ready templates are in [`docs/en/02_build/MODEL_EN.md`](./docs/en/02_build/MODEL_EN.md).
 
 The whole system is assembled from open-source software under OSI-approved licenses, installs on your own machine, and the data stays there.
 
@@ -58,7 +58,7 @@ Details are in [`ROADMAP.md`](./ROADMAP.md) (Vietnamese).
 - **A business assistant that runs on site:** an AI model trained by the team suggests how to fill in a record, with the evidence; the user confirms before anything is saved.
 - **Installs with two commands, with the everyday tools included:** it runs on one machine with Docker and the data never leaves it; Vietnamese PDF documents, spreadsheet import, archiving, virus scanning and encrypted backup come ready.
 
-The full list is in [`docs/FEATURES_EN.md`](./docs/en/01_start/FEATURES_EN.md); each feature is matched with its test in the [evidence matrix](https://haui-implsolution.github.io/DX-OS/docs/evidence-matrix).
+The full list is in [`docs/en/01_start/FEATURES_EN.md`](./docs/en/01_start/FEATURES_EN.md); each feature is matched with its test in the [evidence matrix](https://haui-implsolution.github.io/DX-OS/docs/evidence-matrix).
 
 ## How it works
 
@@ -84,7 +84,7 @@ A record from the moment it is filed to its approval and printout:
 
 The core is assembled from open-source software as it is, with no change to upstream code: APISIX, Keycloak, PostgreSQL, SeaweedFS, Flowable and ClamAV.
 The version and license of each component are in [`DEPENDENCIES.txt`](./DEPENDENCIES.txt) and [`sbom/`](./sbom/README.md).
-The detailed diagrams are in [`docs/en/ARCHITECTURE_EN.md`](./docs/en/ARCHITECTURE_EN.md); how to write a model file is in [`docs/MODEL_EN.md`](./docs/en/02_build/MODEL_EN.md).
+The detailed diagrams are in [`docs/en/ARCHITECTURE_EN.md`](./docs/en/ARCHITECTURE_EN.md); how to write a model file is in [`docs/en/02_build/MODEL_EN.md`](./docs/en/02_build/MODEL_EN.md).
 
 ## Quick start
 
@@ -151,17 +151,18 @@ The full list and the reasons are in [`BACKLOG.md`](./docs/dynamic-core/BACKLOG.
 
 ## Documentation
 
-Docs site: <https://haui-implsolution.github.io/DX-OS/en/>, in English for the features, the quick start, the model file, the API, the architecture, monitoring, integrations, extension points, reporting, storage, sizing, the glossary and the guides by role; each of these has an English file with the suffix `_EN` in `docs/en/`; the other documents are in Vietnamese only, and the full table of contents by folder is in [`docs/README.md`](./docs/README.md).
+Docs site: <https://haui-implsolution.github.io/DX-OS/en/>, in English for the features, the quick start, the model file, the API, the architecture, monitoring, integrations, extension points, reporting, storage, sizing, the glossary and the guides by role; each of these has an English file with the suffix `_EN` in `docs/en/`, in the same folders as the Vietnamese one; the other documents are in Vietnamese only, and the full table of contents by folder is in [`docs/README.md`](./docs/README.md).
 
 | You need | See |
 |---|---|
-| From a clean machine to a working process, or connecting your own application | [`docs/QUICKSTART_EN.md`](./docs/en/01_start/QUICKSTART_EN.md) |
+| From a clean machine to a working process | [`docs/en/01_start/QUICKSTART_EN.md`](./docs/en/01_start/QUICKSTART_EN.md) |
+| Connecting your own application: machine accounts, the API, webhooks, existing users | [`docs/en/01_start/CONNECT_EN.md`](./docs/en/01_start/CONNECT_EN.md), [`docs/en/03_integrate/README_EN.md`](./docs/en/03_integrate/README_EN.md), [the Developers area](https://haui-implsolution.github.io/DX-OS/en/docs/nha-phat-trien) |
 | Using the system by role, screenshots and videos | [submitters](https://haui-implsolution.github.io/DX-OS/en/docs/huong-dan/nguoi-nop), [handlers](https://haui-implsolution.github.io/DX-OS/en/docs/huong-dan/nguoi-xu-ly), [deployers](https://haui-implsolution.github.io/DX-OS/en/docs/huong-dan/nguoi-trien-khai), [the gallery page](https://haui-implsolution.github.io/DX-OS/en/docs/hinh-anh) |
-| Writing a model file | [`docs/MODEL_EN.md`](./docs/en/02_build/MODEL_EN.md) |
+| Writing a model file | [`docs/en/02_build/MODEL_EN.md`](./docs/en/02_build/MODEL_EN.md) |
 | AI in DX-OS: the business assistant and AI model authoring | [`docs/02_build/AI.md`](./docs/02_build/AI.md), [`authoring/README.md`](./authoring/README.md) (both Vietnamese) |
-| Calling the API, building extension services and webhooks | [`docs/API_EN.md`](./docs/en/03_integrate/API_EN.md), [`docs/EXTENSIONS_EN.md`](./docs/en/03_integrate/EXTENSIONS_EN.md); and the OpenAPI specification (`/v3/api-docs`) of the running backend |
-| Deploy, the `dxos` commands, backup, troubleshooting, monitoring | [`docs/04_operate/DEPLOY.md`](./docs/04_operate/DEPLOY.md) (Vietnamese), [`docs/04_operate/OPERATIONS.md`](./docs/04_operate/OPERATIONS.md) (Vietnamese), [`docs/MONITORING_EN.md`](./docs/en/04_operate/MONITORING_EN.md) |
-| Architecture, testing and the glossary | [`docs/en/ARCHITECTURE_EN.md`](./docs/en/ARCHITECTURE_EN.md), [`docs/06_contest/TESTING.md`](./docs/06_contest/TESTING.md) (Vietnamese), [`docs/GLOSSARY_EN.md`](./docs/en/01_start/GLOSSARY_EN.md) |
+| Calling the API, building extension services and webhooks | [`docs/en/03_integrate/API_EN.md`](./docs/en/03_integrate/API_EN.md), [`docs/en/03_integrate/EXTENSIONS_EN.md`](./docs/en/03_integrate/EXTENSIONS_EN.md); and the OpenAPI specification (`/v3/api-docs`) of the running backend |
+| Deploy, the `dxos` commands, backup, troubleshooting, monitoring | [`docs/04_operate/DEPLOY.md`](./docs/04_operate/DEPLOY.md) (Vietnamese), [`docs/04_operate/OPERATIONS.md`](./docs/04_operate/OPERATIONS.md) (Vietnamese), [`docs/en/04_operate/MONITORING_EN.md`](./docs/en/04_operate/MONITORING_EN.md) |
+| Architecture, testing and the glossary | [`docs/en/ARCHITECTURE_EN.md`](./docs/en/ARCHITECTURE_EN.md), [`docs/06_contest/TESTING.md`](./docs/06_contest/TESTING.md) (Vietnamese), [`docs/en/01_start/GLOSSARY_EN.md`](./docs/en/01_start/GLOSSARY_EN.md) |
 | Third-party components and licenses | [`DEPENDENCIES.txt`](./DEPENDENCIES.txt), [`NOTICE`](./NOTICE), [`sbom/`](./sbom/README.md) |
 
 ## Contributing

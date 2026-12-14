@@ -155,7 +155,8 @@ Trang tài liệu: <https://haui-implsolution.github.io/DX-OS/>; mục lục đ�
 
 | Cần gì | Xem |
 |---|---|
-| Từ máy sạch đến một quy trình chạy được, hoặc nối vào ứng dụng của bạn | [`docs/01_start/QUICKSTART.md`](./docs/01_start/QUICKSTART.md) |
+| Từ máy sạch đến một quy trình chạy được | [`docs/01_start/QUICKSTART.md`](./docs/01_start/QUICKSTART.md) |
+| Nối vào ứng dụng của bạn: tài khoản máy, API, webhook, người dùng sẵn có | [`docs/01_start/CONNECT.md`](./docs/01_start/CONNECT.md), [`docs/03_integrate/README.md`](./docs/03_integrate/README.md), [khu Nhà phát triển](https://haui-implsolution.github.io/DX-OS/docs/nha-phat-trien) |
 | Dùng hệ thống theo vai, ảnh màn hình và video | [người nộp](https://haui-implsolution.github.io/DX-OS/docs/huong-dan/nguoi-nop), [người xử lý](https://haui-implsolution.github.io/DX-OS/docs/huong-dan/nguoi-xu-ly), [người triển khai](https://haui-implsolution.github.io/DX-OS/docs/huong-dan/nguoi-trien-khai), [trang hình ảnh](https://haui-implsolution.github.io/DX-OS/docs/hinh-anh) |
 | Viết tệp mô hình | [`docs/02_build/MODEL.md`](./docs/02_build/MODEL.md) |
 | AI trong DX-OS: trợ lý nghiệp vụ và soạn mô hình bằng AI | [`docs/02_build/AI.md`](./docs/02_build/AI.md), [`authoring/README.md`](./authoring/README.md) |

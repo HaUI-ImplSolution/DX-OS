@@ -40,6 +40,8 @@ Tài liệu chia theo hành trình đọc; số ở đầu tên thư mục là t
 
 ### Tích hợp ứng dụng của bạn: [`03_integrate/`](./03_integrate/README.md)
 
+Trang tài liệu có khu [Nhà phát triển](https://haui-implsolution.github.io/DX-OS/docs/nha-phat-trien) gom nhóm này với `CONNECT.md` và `MODEL.md`; dấu "?" ở thanh trên của Console mở tới đó.
+
 | Tệp | Nội dung |
 |---|---|
 | [`README.md`](./03_integrate/README.md) | Chọn cách nối và việc phải làm ở phía bạn: bắt đầu từ đây |

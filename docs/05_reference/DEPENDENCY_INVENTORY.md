@@ -273,12 +273,12 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `prettier` | 3.9.10 | MIT | prod |  |
 | `prop-types` | 15.8.1 | MIT | prod |  |
 | `proxy-disposable` | 1.0.0 | MIT | prod |  |
-| `ra-core` | 5.15.7 | MIT | prod |  |
-| `ra-i18n-polyglot` | 5.15.7 | MIT | prod |  |
-| `ra-language-english` | 5.15.7 | MIT | prod |  |
-| `ra-ui-materialui` | 5.15.7 | MIT | prod |  |
+| `ra-core` | 5.15.8 | MIT | prod |  |
+| `ra-i18n-polyglot` | 5.15.8 | MIT | prod |  |
+| `ra-language-english` | 5.15.8 | MIT | prod |  |
+| `ra-ui-materialui` | 5.15.8 | MIT | prod |  |
 | `react` | 18.3.1 | MIT | prod |  |
-| `react-admin` | 5.15.7 | MIT | prod |  |
+| `react-admin` | 5.15.8 | MIT | prod |  |
 | `react-dom` | 18.3.1 | MIT | prod |  |
 | `react-dropzone` | 14.4.1 | MIT | prod |  |
 | `react-error-boundary` | 4.1.2 | MIT | prod |  |

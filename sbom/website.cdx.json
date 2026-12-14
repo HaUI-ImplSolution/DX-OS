@@ -3,9 +3,9 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
   "version": 1,
-  "serialNumber": "urn:uuid:c90b0cf9-a261-49dd-9a50-c52a6f40d606",
+  "serialNumber": "urn:uuid:c2f72d61-9493-49dd-890a-71ecd5930eb0",
   "metadata": {
-    "timestamp": "2026-12-14T12:58:04.477Z",
+    "timestamp": "2026-12-14T13:10:52.478Z",
     "tools": {
       "components": [
         {
@@ -621,177 +621,6 @@
     },
     {
       "type": "library",
-      "name": "core",
-      "group": "@emnapi",
-      "version": "1.11.3",
-      "bom-ref": "dx-os-docs@2.3.0|@emnapi/core@1.11.3",
-      "author": "toyobayashi",
-      "description": "emnapi core",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40emnapi/core@1.11.3",
-      "externalReferences": [
-        {
-          "url": "git+https://github.com/toyobayashi/emnapi.git",
-          "type": "vcs",
-          "comment": "as detected from PackageJson property \"repository.url\""
-        },
-        {
-          "url": "https://github.com/toyobayashi/emnapi#readme",
-          "type": "website",
-          "comment": "as detected from PackageJson property \"homepage\""
-        },
-        {
-          "url": "https://github.com/toyobayashi/emnapi/issues",
-          "type": "issue-tracker",
-          "comment": "as detected from PackageJson property \"bugs.url\""
-        },
-        {
-          "url": "https://registry.npmjs.org/@emnapi/core/-/core-1.11.3.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "ccba52e5ab2311bee5abc8d82eadfb37a5ca684e350c87b1958d6b17fcf8fed225df0a35dd2aa6dbc7d1c9f22c2990fe359f263394682a4a56feb05cba84994a"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:extraneous",
-          "value": "true"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@emnapi/core"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "runtime",
-      "group": "@emnapi",
-      "version": "1.11.3",
-      "bom-ref": "dx-os-docs@2.3.0|@emnapi/runtime@1.11.3",
-      "author": "toyobayashi",
-      "description": "emnapi runtime",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40emnapi/runtime@1.11.3",
-      "externalReferences": [
-        {
-          "url": "git+https://github.com/toyobayashi/emnapi.git",
-          "type": "vcs",
-          "comment": "as detected from PackageJson property \"repository.url\""
-        },
-        {
-          "url": "https://github.com/toyobayashi/emnapi#readme",
-          "type": "website",
-          "comment": "as detected from PackageJson property \"homepage\""
-        },
-        {
-          "url": "https://github.com/toyobayashi/emnapi/issues",
-          "type": "issue-tracker",
-          "comment": "as detected from PackageJson property \"bugs.url\""
-        },
-        {
-          "url": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.3.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "5f3e13a72922ed7caba5b50ad6347502174075a5f2861638959de778ba1d9a1a6e59fcb63c040de41e3ab00894e2588e5c62e41f2a67fea53e8ef7d64826182c"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:extraneous",
-          "value": "true"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@emnapi/runtime"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "wasi-threads",
-      "group": "@emnapi",
-      "version": "1.2.3",
-      "bom-ref": "dx-os-docs@2.3.0|@emnapi/wasi-threads@1.2.3",
-      "author": "toyobayashi",
-      "description": "WASI threads proposal implementation in JavaScript",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40emnapi/wasi-threads@1.2.3",
-      "externalReferences": [
-        {
-          "url": "git+https://github.com/toyobayashi/emnapi.git",
-          "type": "vcs",
-          "comment": "as detected from PackageJson property \"repository.url\""
-        },
-        {
-          "url": "https://github.com/toyobayashi/emnapi#readme",
-          "type": "website",
-          "comment": "as detected from PackageJson property \"homepage\""
-        },
-        {
-          "url": "https://github.com/toyobayashi/emnapi/issues",
-          "type": "issue-tracker",
-          "comment": "as detected from PackageJson property \"bugs.url\""
-        },
-        {
-          "url": "https://registry.npmjs.org/@emnapi/wasi-threads/-/wasi-threads-1.2.3.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "10b1017bc3ec2efbc9e9032bd332edf1f7ef3875bf75cd66dc213334c83b68952fddb31aa03b70d935f20c0c24601baba31c6e1c4c214532c949ee6cc9ae78ee"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:extraneous",
-          "value": "true"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@emnapi/wasi-threads"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "name": "react",
       "group": "@mdx-js",
       "version": "3.1.1",
@@ -839,63 +668,6 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/@mdx-js/react"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "wasm-util",
-      "group": "@tybys",
-      "version": "0.10.4",
-      "bom-ref": "dx-os-docs@2.3.0|@tybys/wasm-util@0.10.4",
-      "author": "toyobayashi",
-      "description": "WASI polyfill for browser and some wasm util",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40tybys/wasm-util@0.10.4",
-      "externalReferences": [
-        {
-          "url": "git+https://github.com/toyobayashi/wasm-util.git",
-          "type": "vcs",
-          "comment": "as detected from PackageJson property \"repository.url\""
-        },
-        {
-          "url": "https://github.com/toyobayashi/wasm-util#readme",
-          "type": "website",
-          "comment": "as detected from PackageJson property \"homepage\""
-        },
-        {
-          "url": "https://github.com/toyobayashi/wasm-util/issues",
-          "type": "issue-tracker",
-          "comment": "as detected from PackageJson property \"bugs.url\""
-        },
-        {
-          "url": "https://registry.npmjs.org/@tybys/wasm-util/-/wasm-util-0.10.4.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "5b77388118a0152d13fcc6b8a88605dc60c07390107476f5c8be739c94f566fd58683f4a8adc7ae7ac018efaf5f6a6e2a2c9994fc9560cce4110cca752a5fae4"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:extraneous",
-          "value": "true"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@tybys/wasm-util"
         }
       ]
     },
@@ -18363,61 +18135,6 @@
     },
     {
       "type": "library",
-      "name": "core-linux-x64-musl",
-      "group": "@swc",
-      "version": "1.16.20",
-      "bom-ref": "dx-os-docs@2.3.0|@swc/core-linux-x64-musl@1.16.20",
-      "author": "강동윤",
-      "description": "Super-fast alternative for babel",
-      "scope": "optional",
-      "licenses": [
-        {
-          "expression": "Apache-2.0 AND MIT",
-          "acknowledgement": "declared"
-        }
-      ],
-      "purl": "pkg:npm/%40swc/core-linux-x64-musl@1.16.20",
-      "externalReferences": [
-        {
-          "url": "git+https://github.com/swc-project/swc.git",
-          "type": "vcs",
-          "comment": "as detected from PackageJson property \"repository.url\""
-        },
-        {
-          "url": "https://swc.rs",
-          "type": "website",
-          "comment": "as detected from PackageJson property \"homepage\""
-        },
-        {
-          "url": "https://github.com/swc-project/swc/issues",
-          "type": "issue-tracker",
-          "comment": "as detected from PackageJson property \"bugs.url\""
-        },
-        {
-          "url": "https://registry.npmjs.org/@swc/core-linux-x64-musl/-/core-linux-x64-musl-1.16.20.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "a9e1775082daf8c038cc9dbd09d43c284ed86c614f3100715a8dcb87411dd044c5109f2908a2125a8ef0406e3f4a67ccf475f8293d4e7688fa8b1c819fa262d9"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:constraint:engine:node",
-          "value": ">=10"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@swc/core-linux-x64-musl"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "name": "counter",
       "group": "@swc",
       "version": "0.1.3",
@@ -18572,61 +18289,6 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/@swc/html-linux-x64-gnu"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "html-linux-x64-musl",
-      "group": "@swc",
-      "version": "1.16.20",
-      "bom-ref": "dx-os-docs@2.3.0|@swc/html-linux-x64-musl@1.16.20",
-      "author": "강동윤",
-      "description": "Super-fast HTML minifier",
-      "scope": "optional",
-      "licenses": [
-        {
-          "expression": "Apache-2.0 AND MIT",
-          "acknowledgement": "declared"
-        }
-      ],
-      "purl": "pkg:npm/%40swc/html-linux-x64-musl@1.16.20",
-      "externalReferences": [
-        {
-          "url": "git+https://github.com/swc-project/swc.git",
-          "type": "vcs",
-          "comment": "as detected from PackageJson property \"repository.url\""
-        },
-        {
-          "url": "https://swc.rs",
-          "type": "website",
-          "comment": "as detected from PackageJson property \"homepage\""
-        },
-        {
-          "url": "https://github.com/swc-project/swc/issues",
-          "type": "issue-tracker",
-          "comment": "as detected from PackageJson property \"bugs.url\""
-        },
-        {
-          "url": "https://registry.npmjs.org/@swc/html-linux-x64-musl/-/html-linux-x64-musl-1.16.20.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "789bc8a9bd2f162b7ffeb04f9331117c4928a43d3465cff9159fcf5c96140d31bf3ea0df2e26df9f5f6161f9210a639b3348932bff525e607a3c660c5b3017d9"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:constraint:engine:node",
-          "value": ">=10"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@swc/html-linux-x64-musl"
         }
       ]
     },
@@ -18999,61 +18661,6 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/lightningcss-linux-x64-gnu"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "lightningcss-linux-x64-musl",
-      "version": "1.33.0",
-      "bom-ref": "dx-os-docs@2.3.0|lightningcss-linux-x64-musl@1.33.0",
-      "description": "A CSS parser, transformer, and minifier written in Rust",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MPL-2.0",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/lightningcss-linux-x64-musl@1.33.0",
-      "externalReferences": [
-        {
-          "url": "git+https://github.com/parcel-bundler/lightningcss.git",
-          "type": "vcs",
-          "comment": "as detected from PackageJson property \"repository.url\""
-        },
-        {
-          "url": "https://github.com/parcel-bundler/lightningcss#readme",
-          "type": "website",
-          "comment": "as detected from PackageJson property \"homepage\""
-        },
-        {
-          "url": "https://github.com/parcel-bundler/lightningcss/issues",
-          "type": "issue-tracker",
-          "comment": "as detected from PackageJson property \"bugs.url\""
-        },
-        {
-          "url": "https://registry.npmjs.org/lightningcss-linux-x64-musl/-/lightningcss-linux-x64-musl-1.33.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "4588986e4a24c34b6b7caaaacdf179e658229f010fac3dce2437d3b89cc5b3530aea21670de9dacf57ea2cbb57e084c6dce92d2505ce7936b0d5ac2b0409593f"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:constraint:engine:node",
-          "value": ">= 12.0.0"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/lightningcss-linux-x64-musl"
         }
       ]
     },
@@ -21998,63 +21605,6 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/@node-rs/jieba-linux-x64-gnu"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "jieba-linux-x64-musl",
-      "group": "@node-rs",
-      "version": "1.10.4",
-      "bom-ref": "dx-os-docs@2.3.0|@node-rs/jieba-linux-x64-musl@1.10.4",
-      "author": "LongYinan",
-      "description": "Fastest Chinese word segmentation in Node.js",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40node-rs/jieba-linux-x64-musl@1.10.4",
-      "externalReferences": [
-        {
-          "url": "git+https://github.com/napi-rs/node-rs.git",
-          "type": "vcs",
-          "comment": "as detected from PackageJson property \"repository.url\""
-        },
-        {
-          "url": "https://github.com/napi-rs/node-rs",
-          "type": "website",
-          "comment": "as detected from PackageJson property \"homepage\""
-        },
-        {
-          "url": "https://github.com/napi-rs/node-rs/issues",
-          "type": "issue-tracker",
-          "comment": "as detected from PackageJson property \"bugs.url\""
-        },
-        {
-          "url": "https://registry.npmjs.org/@node-rs/jieba-linux-x64-musl/-/jieba-linux-x64-musl-1.10.4.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "b81043e12d6b18a7200b2024e9508a6ad11541be840c3e48e34bff0f13838b90ae655080362f66e6879efcc41b028697ed1c9d0367f4392084f7fb5cc1713052"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:constraint:engine:node",
-          "value": ">= 10"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@node-rs/jieba-linux-x64-musl"
         }
       ]
     },
@@ -45947,58 +45497,6 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/@rspack/binding-linux-x64-gnu"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "binding-linux-x64-musl",
-      "group": "@rspack",
-      "version": "1.7.12",
-      "bom-ref": "dx-os-docs@2.3.0|@rspack/binding-linux-x64-musl@1.7.12",
-      "description": "Node binding for rspack",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40rspack/binding-linux-x64-musl@1.7.12",
-      "externalReferences": [
-        {
-          "url": "git+https://github.com/web-infra-dev/rspack.git#packages/rspack",
-          "type": "vcs",
-          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
-        },
-        {
-          "url": "https://rspack.rs",
-          "type": "website",
-          "comment": "as detected from PackageJson property \"homepage\""
-        },
-        {
-          "url": "https://github.com/web-infra-dev/rspack/issues",
-          "type": "issue-tracker",
-          "comment": "as detected from PackageJson property \"bugs.url\""
-        },
-        {
-          "url": "https://registry.npmjs.org/@rspack/binding-linux-x64-musl/-/binding-linux-x64-musl-1.7.12.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "25c00c54a5ce9e37e90b77285a30853d60f7625f11070e9af885d043c99f4651da1cc2223aff087d9ab1d795d1c4c527e3d0ad3fb67435af2288083668aadc7f"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@rspack/binding-linux-x64-musl"
         }
       ]
     },
@@ -77196,11 +76694,7 @@
         "dx-os-docs@2.3.0|@docusaurus/preset-classic@3.10.2",
         "dx-os-docs@2.3.0|@docusaurus/theme-mermaid@3.10.2",
         "dx-os-docs@2.3.0|@easyops-cn/docusaurus-search-local@0.55.3",
-        "dx-os-docs@2.3.0|@emnapi/core@1.11.3",
-        "dx-os-docs@2.3.0|@emnapi/runtime@1.11.3",
-        "dx-os-docs@2.3.0|@emnapi/wasi-threads@1.2.3",
         "dx-os-docs@2.3.0|@mdx-js/react@3.1.1",
-        "dx-os-docs@2.3.0|@tybys/wasm-util@0.10.4",
         "dx-os-docs@2.3.0|clsx@2.1.1",
         "dx-os-docs@2.3.0|prism-react-renderer@2.4.1",
         "dx-os-docs@2.3.0|react-dom@19.3.1",
@@ -77371,36 +76865,11 @@
       "ref": "dx-os-docs@2.3.0|@easyops-cn/docusaurus-search-local@0.55.3|entities@7.0.1"
     },
     {
-      "ref": "dx-os-docs@2.3.0|@emnapi/core@1.11.3",
-      "dependsOn": [
-        "dx-os-docs@2.3.0|@emnapi/wasi-threads@1.2.3",
-        "dx-os-docs@2.3.0|tslib@2.8.1"
-      ]
-    },
-    {
-      "ref": "dx-os-docs@2.3.0|@emnapi/runtime@1.11.3",
-      "dependsOn": [
-        "dx-os-docs@2.3.0|tslib@2.8.1"
-      ]
-    },
-    {
-      "ref": "dx-os-docs@2.3.0|@emnapi/wasi-threads@1.2.3",
-      "dependsOn": [
-        "dx-os-docs@2.3.0|tslib@2.8.1"
-      ]
-    },
-    {
       "ref": "dx-os-docs@2.3.0|@mdx-js/react@3.1.1",
       "dependsOn": [
         "dx-os-docs@2.3.0|@types/mdx@2.0.14",
         "dx-os-docs@2.3.0|@types/react@19.3.0",
         "dx-os-docs@2.3.0|react@19.3.1"
-      ]
-    },
-    {
-      "ref": "dx-os-docs@2.3.0|@tybys/wasm-util@0.10.4",
-      "dependsOn": [
-        "dx-os-docs@2.3.0|tslib@2.8.1"
       ]
     },
     {
@@ -77978,7 +77447,6 @@
       "ref": "dx-os-docs@2.3.0|@swc/core@1.16.20",
       "dependsOn": [
         "dx-os-docs@2.3.0|@swc/core-linux-x64-gnu@1.16.20",
-        "dx-os-docs@2.3.0|@swc/core-linux-x64-musl@1.16.20",
         "dx-os-docs@2.3.0|@swc/counter@0.1.3",
         "dx-os-docs@2.3.0|@swc/types@0.1.28"
       ]
@@ -77987,8 +77455,7 @@
       "ref": "dx-os-docs@2.3.0|@swc/html@1.16.20",
       "dependsOn": [
         "dx-os-docs@2.3.0|@swc/counter@0.1.3",
-        "dx-os-docs@2.3.0|@swc/html-linux-x64-gnu@1.16.20",
-        "dx-os-docs@2.3.0|@swc/html-linux-x64-musl@1.16.20"
+        "dx-os-docs@2.3.0|@swc/html-linux-x64-gnu@1.16.20"
       ]
     },
     {
@@ -78005,8 +77472,7 @@
       "ref": "dx-os-docs@2.3.0|lightningcss@1.33.0",
       "dependsOn": [
         "dx-os-docs@2.3.0|detect-libc@2.1.2",
-        "dx-os-docs@2.3.0|lightningcss-linux-x64-gnu@1.33.0",
-        "dx-os-docs@2.3.0|lightningcss-linux-x64-musl@1.33.0"
+        "dx-os-docs@2.3.0|lightningcss-linux-x64-gnu@1.33.0"
       ]
     },
     {
@@ -78306,8 +77772,7 @@
     {
       "ref": "dx-os-docs@2.3.0|@node-rs/jieba@1.10.4",
       "dependsOn": [
-        "dx-os-docs@2.3.0|@node-rs/jieba-linux-x64-gnu@1.10.4",
-        "dx-os-docs@2.3.0|@node-rs/jieba-linux-x64-musl@1.10.4"
+        "dx-os-docs@2.3.0|@node-rs/jieba-linux-x64-gnu@1.10.4"
       ]
     },
     {
@@ -79927,8 +79392,7 @@
     {
       "ref": "dx-os-docs@2.3.0|@rspack/binding@1.7.12",
       "dependsOn": [
-        "dx-os-docs@2.3.0|@rspack/binding-linux-x64-gnu@1.7.12",
-        "dx-os-docs@2.3.0|@rspack/binding-linux-x64-musl@1.7.12"
+        "dx-os-docs@2.3.0|@rspack/binding-linux-x64-gnu@1.7.12"
       ]
     },
     {
@@ -79936,9 +79400,6 @@
     },
     {
       "ref": "dx-os-docs@2.3.0|@swc/core-linux-x64-gnu@1.16.20"
-    },
-    {
-      "ref": "dx-os-docs@2.3.0|@swc/core-linux-x64-musl@1.16.20"
     },
     {
       "ref": "dx-os-docs@2.3.0|@swc/counter@0.1.3"
@@ -79951,9 +79412,6 @@
     },
     {
       "ref": "dx-os-docs@2.3.0|@swc/html-linux-x64-gnu@1.16.20"
-    },
-    {
-      "ref": "dx-os-docs@2.3.0|@swc/html-linux-x64-musl@1.16.20"
     },
     {
       "ref": "dx-os-docs@2.3.0|baseline-browser-mapping@2.11.34"
@@ -79980,9 +79438,6 @@
     },
     {
       "ref": "dx-os-docs@2.3.0|lightningcss-linux-x64-gnu@1.33.0"
-    },
-    {
-      "ref": "dx-os-docs@2.3.0|lightningcss-linux-x64-musl@1.33.0"
     },
     {
       "ref": "dx-os-docs@2.3.0|cheerio@1.0.0-rc.12",
@@ -80370,9 +79825,6 @@
     },
     {
       "ref": "dx-os-docs@2.3.0|@node-rs/jieba-linux-x64-gnu@1.10.4"
-    },
-    {
-      "ref": "dx-os-docs@2.3.0|@node-rs/jieba-linux-x64-musl@1.10.4"
     },
     {
       "ref": "dx-os-docs@2.3.0|cheerio-select@2.1.0",
@@ -83285,9 +82737,6 @@
     },
     {
       "ref": "dx-os-docs@2.3.0|@rspack/binding-linux-x64-gnu@1.7.12"
-    },
-    {
-      "ref": "dx-os-docs@2.3.0|@rspack/binding-linux-x64-musl@1.7.12"
     },
     {
       "ref": "dx-os-docs@2.3.0|escalade@3.2.0"

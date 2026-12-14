@@ -56,3 +56,15 @@
   --ifm-footer-link-hover-color: #c9d3ff;
   border-top: 1px solid rgba(160, 175, 255, 0.17);
 }
+
+/* A line in the sidebar that points to another section; each language shows only its own text. */
+.sidebar-note {
+  display: block;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-700);
+}
+html[lang^='en'] .sidebar-note [lang='vi'],
+html:not([lang^='en']) .sidebar-note [lang='en'] {
+  display: none;
+}

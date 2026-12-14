@@ -9,32 +9,49 @@ const sidebars = {
     'hinh-anh',
     {
       type: 'category',
-      label: 'Hướng dẫn sử dụng',
+      label: 'Bắt đầu',
       collapsed: false,
-      items: ['tai-lieu/bat-dau-nhanh', 'huong-dan/nguoi-nop', 'huong-dan/nguoi-xu-ly', 'huong-dan/nguoi-trien-khai'],
+      items: ['tai-lieu/bat-dau-nhanh', 'tai-lieu/tinh-nang', 'tai-lieu/thuat-ngu', 'huong-dan/nguoi-nop', 'huong-dan/nguoi-xu-ly'],
     },
     {
       type: 'category',
-      label: 'Tài liệu sản phẩm',
+      label: 'Xây dựng và tích hợp',
       collapsed: false,
       items: [
-        'tai-lieu/tinh-nang',
+        'tai-lieu/tri-tue-nhan-tao',
+        {
+          type: 'html',
+          defaultStyle: true,
+          value:
+            '<span class="sidebar-note"><span lang="vi">Viết tệp mô hình, nối ứng dụng, API và webhook: xem mục <b>Nhà phát triển</b> ở thanh trên.</span><span lang="en">Writing a model file, connecting an application, the API and webhooks: see <b>Developers</b> in the top bar.</span></span>',
+        },
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Triển khai và vận hành',
+      collapsed: false,
+      items: [
+        'huong-dan/nguoi-trien-khai',
         'tai-lieu/van-hanh',
         'tai-lieu/trien-khai',
         'tai-lieu/luu-tep',
         'tai-lieu/cau-hinh-va-tai',
         'tai-lieu/giam-sat',
         'tai-lieu/tuong-thich',
-        'tai-lieu/kien-truc',
-        'tai-lieu/trinh-dien',
-        'tai-lieu/thuat-ngu',
       ],
+    },
+    {
+      type: 'category',
+      label: 'Kiến trúc',
+      collapsed: false,
+      items: ['tai-lieu/kien-truc'],
     },
     {
       type: 'category',
       label: 'Hồ sơ dự thi',
       collapsed: false,
-      items: ['danh-cho-giam-khao', 'tai-lieu/tri-tue-nhan-tao', 'evidence-matrix', 'pof-audit', 'council-qa', 'dependencies'],
+      items: ['danh-cho-giam-khao', 'tai-lieu/trinh-dien', 'evidence-matrix', 'pof-audit', 'council-qa', 'dependencies'],
     },
     {
       type: 'category',

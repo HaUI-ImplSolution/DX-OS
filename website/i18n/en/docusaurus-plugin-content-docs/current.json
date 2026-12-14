@@ -3,13 +3,21 @@
     "message": "Next",
     "description": "The label for version current"
   },
-  "sidebar.docs.category.Hướng dẫn sử dụng": {
-    "message": "User guides",
-    "description": "The label for category 'Hướng dẫn sử dụng' in sidebar 'docs'"
+  "sidebar.docs.category.Bắt đầu": {
+    "message": "Getting started",
+    "description": "The label for category 'Bắt đầu' in sidebar 'docs'"
   },
-  "sidebar.docs.category.Tài liệu sản phẩm": {
-    "message": "Product documentation",
-    "description": "The label for category 'Tài liệu sản phẩm' in sidebar 'docs'"
+  "sidebar.docs.category.Xây dựng và tích hợp": {
+    "message": "Build and integrate",
+    "description": "The label for category 'Xây dựng và tích hợp' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Triển khai và vận hành": {
+    "message": "Deploy and operate",
+    "description": "The label for category 'Triển khai và vận hành' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Kiến trúc": {
+    "message": "Architecture",
+    "description": "The label for category 'Kiến trúc' in sidebar 'docs'"
   },
   "sidebar.docs.category.Hồ sơ dự thi": {
     "message": "Contest dossier",

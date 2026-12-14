@@ -1,8 +1,8 @@
 # Hướng dẫn cho người triển khai
 
 Trang này dành cho người cài DX-OS lên máy chủ, chọn hoặc viết tệp mô hình nghiệp vụ, cấp tài khoản và vận hành.
-Từng lệnh và tùy chọn có ở [`docs/OPERATIONS.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/OPERATIONS.md); trang này chỉ vạch đường đi.
-Muốn đi từ máy sạch đến một quy trình chạy được, hoặc nối DX-OS vào ứng dụng của bạn, theo [Bắt đầu nhanh](../tai-lieu/bat-dau-nhanh.md).
+Từng lệnh và tùy chọn có ở [`docs/04_operate/OPERATIONS.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/04_operate/OPERATIONS.md); trang này chỉ vạch đường đi.
+Muốn đi từ máy sạch đến một quy trình chạy được, hoặc nối DX-OS vào ứng dụng của bạn, theo [Bắt đầu nhanh](../tai-lieu/bat-dau-nhanh.md) và [Nối ứng dụng vào DX-OS](../tai-lieu/noi-ung-dung.md).
 
 ## Cài và chạy
 
@@ -27,7 +27,7 @@ Vào `/console` bằng tài khoản `ADMIN`.
   Mỗi phần có hướng dẫn nói rõ viết được những gì.
   Mở một mẫu hoặc một mô hình khác khi bản đang soạn có thay đổi chưa áp dụng thì bảng điều khiển hỏi trước; chọn Hủy giữ nguyên bản đang soạn.
 
-Thêm một nghiệp vụ mới là thêm một tệp mô hình; cách viết ở [`docs/MODEL.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/MODEL.md).
+Thêm một nghiệp vụ mới là thêm một tệp mô hình; cách viết ở [`docs/02_build/MODEL.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/02_build/MODEL.md).
 
 ## Đổi nghiệp vụ khi đã có dữ liệu
 
@@ -48,7 +48,7 @@ Muốn tệp mô hình nằm trong git và tự được đối chiếu với h�
 - **Dùng Agent của bạn:** trang **Tích hợp** → **Agent (MCP)** ghi sẵn lệnh nối, và là nơi thu hồi kết nối.
 - **Áp dụng:** mọi bản nháp nằm ở trang **Bản nháp**; đọc màn xem lại rồi mới bấm áp dụng.
 
-Cấu hình ở [`docs/OPERATIONS.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/OPERATIONS.md#kết-nối-agent-soạn-mô-hình).
+Cấu hình ở [`docs/04_operate/OPERATIONS.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/04_operate/OPERATIONS.md#kết-nối-agent-soạn-mô-hình).
 
 ## Người dùng và vai
 
@@ -58,11 +58,11 @@ Vai `ADMIN` của nền tảng không cấp ở trang này mà cấp ở Keycloa
 
 ## Nối hệ thống khác
 
-- **Webhook:** mọi thay đổi của hồ sơ được báo tới địa chỉ web hoặc kênh chat, có chữ ký để bên nhận kiểm tra; chi tiết ở [`docs/INTEGRATIONS.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/INTEGRATIONS.md).
+- **Webhook:** mọi thay đổi của hồ sơ được báo tới địa chỉ web hoặc kênh chat, có chữ ký để bên nhận kiểm tra; chi tiết ở [`docs/03_integrate/INTEGRATIONS.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/03_integrate/INTEGRATIONS.md).
 - **Ứng dụng ngoài:** **Tích hợp** → **Ứng dụng ngoài**, `dxos client add` hoặc `dxos connect` (một lệnh cho mọi vai, ghi sẵn `.env` của ứng dụng) đăng ký một ứng dụng gọi API với đúng một vai của một mô hình.
-- **Dự án:** trang **Dự án** hoặc `dxos project add` gom các mô hình và ứng dụng ngoài của một hệ thống tích hợp để lọc và xem phạm vi ảnh hưởng; dự án không cấp quyền và không tách dữ liệu, còn quản trị viên của dự án (`dxos project member add --admin`) tự gán vai của các mô hình trong dự án cho thành viên của mình, chi tiết ở [`docs/OPERATIONS.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/OPERATIONS.md#dự-án).
+- **Dự án:** trang **Dự án** hoặc `dxos project add` gom các mô hình và ứng dụng ngoài của một hệ thống tích hợp để lọc và xem phạm vi ảnh hưởng; dự án không cấp quyền và không tách dữ liệu, còn quản trị viên của dự án (`dxos project member add --admin`) tự gán vai của các mô hình trong dự án cho thành viên của mình, chi tiết ở [`docs/04_operate/OPERATIONS.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/04_operate/OPERATIONS.md#dự-án).
 - **Hàng đợi sự kiện:** trang **Tích hợp** → **Hàng đợi sự kiện** cho xem việc chờ gửi và thử lại khi lỗi.
-- **Công cụ báo cáo:** nối bằng vai chỉ đọc `report_ro`; xem [`docs/REPORTING.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/REPORTING.md).
+- **Công cụ báo cáo:** nối bằng vai chỉ đọc `report_ro`; xem [`docs/03_integrate/REPORTING.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/03_integrate/REPORTING.md).
 
 ## Dữ liệu và an toàn
 
@@ -73,4 +73,4 @@ Vai `ADMIN` của nền tảng không cấp ở trang này mà cấp ở Keycloa
 - **Quét mã độc tệp tải lên:** bật sẵn; `dxos av off` để tắt, `dxos av` để xem trạng thái.
 - **Kiểm tệp mô hình:** `dxos lint <tệp>` báo lỗi theo dòng và cột mà không cần hệ thống đang chạy; `dxos conformance <mô hình>` kiểm các rào chắn của lõi trên stack đang chạy.
 - **Cập nhật:** `dxos update` cài bản mới, giữ cấu hình và dữ liệu.
-- **Kéo từ git:** `dxos gitops` kéo hạ tầng từ một kho DX-OS và các tệp mô hình từ một kho của bạn, rồi báo lệch, chờ bạn duyệt hoặc tự áp dụng; cách cấu hình ở mục Kéo từ git của `docs/OPERATIONS.md`.
+- **Kéo từ git:** `dxos gitops` kéo hạ tầng từ một kho DX-OS và các tệp mô hình từ một kho của bạn, rồi báo lệch, chờ bạn duyệt hoặc tự áp dụng; cách cấu hình ở mục Kéo từ git của `docs/04_operate/OPERATIONS.md`.

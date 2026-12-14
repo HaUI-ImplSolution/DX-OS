@@ -137,7 +137,7 @@ Phát hiện được, không ngăn được; ngăn thì cần bên nhận giữ
 - Chuỗi chỉ phát hiện: người sửa được cả cơ sở dữ liệu lẫn kho đối tượng của cùng máy chủ có thể tính lại cả chuỗi.
 - Vì vậy bên nhận webhook giữ cặp `eventId` và `hash`, rồi so bằng `examples/history-witness/witness.py`; sửa lại cả chuỗi vẫn bị lộ.
 - Dòng `updated` ghi cả giá trị cũ và mới của từng trường.
-- **Bằng chứng:** `python3 e2e/api/check_events.py`; `examples/history-witness/README.md`; `docs/TESTING.md` mục 4.
+- **Bằng chứng:** `python3 e2e/api/check_events.py`; `examples/history-witness/README.md`; `docs/06_contest/TESTING.md` mục 4.
 
 ## 8. Dựng lại từ mã nguồn trên máy mới được không, mất mạng thì sao?
 
@@ -150,7 +150,7 @@ Phát hiện được, không ngăn được; ngăn thì cần bên nhận giữ
 - Đã kiểm trên container Ubuntu 24.04 mới, Docker chưa có image nào: dựng từ bản clone lên đủ dịch vụ; `dxos-install.sh` của release `v2.1.1` cài, kéo image từ GHCR và chạy được.
 - Mọi dịch vụ chạy trong Docker Compose trên một máy và không gọi ra Internet, trừ khi người triển khai đặt dịch vụ AI bên ngoài cho phần soạn mô hình; cần mạng ở lần cài đầu (kéo image) và lần chạy `dxos archive` đầu (DuckDB tải extension). Đích webhook ở ngoài máy thì được thử lại khi có mạng.
 - Chưa có kiểm tự động với mạng bị cắt; điều này dựa vào cách cấu hình và kiểm tay.
-- **Bằng chứng:** `README.md` mục Bắt đầu nhanh; job `Test the install` và `Validate the Compose file` của workflow `Platform`; `docs/DEMO.md` mục "Nếu mạng ở buổi thi có sự cố".
+- **Bằng chứng:** `README.md` mục Bắt đầu nhanh; job `Test the install` và `Validate the Compose file` của workflow `Platform`; `docs/06_contest/DEMO.md` mục "Nếu mạng ở buổi thi có sự cố".
 
 ## 9. Một thành phần ngừng thì sao, từ 100 lên 100.000 người dùng thì sao?
 
@@ -163,7 +163,7 @@ Lỗi được xử lý ở từng bước; về quy mô, chưa đo ở mức 10
 - **Hành động hoàn tất lỗi:** nằm ở hàng đợi, thử lại với thời gian chờ tăng dần; **bên nhận webhook lỗi:** gửi lại đúng thứ tự, bên nhận kéo lại theo `eventId`.
 - **Tải:** đo đến 200 người dùng ảo; từ 4 nhân trở lên đạt p95 dưới 500 ms đến 100 người dùng đồng thời, 2 nhân đạt đến 75; danh sách 10.000 dòng có lọc trả về ở p95 là 11 ms; cả tám dịch vụ dùng khoảng 1,8 GiB RAM lúc rảnh.
 - **Giới hạn:** backend chạy một bản; thử hai bản sau gateway thì trạng thái giữ lệch nhau sau một lần áp dụng mô hình, nên đây là giới hạn đã ghi, không phải khả năng đã có.
-- **Bằng chứng:** `check_recovery.py`, `check_guards.py`, `check_events.py`; [`docs/SIZING.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/SIZING.md); `docs/TESTING.md`.
+- **Bằng chứng:** `check_recovery.py`, `check_guards.py`, `check_events.py`; [`docs/04_operate/SIZING.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/04_operate/SIZING.md); `docs/06_contest/TESTING.md`.
 
 ## 10. Các con số 71 giây, 91,93% và 109 dòng được đo thế nào?
 
@@ -174,7 +174,7 @@ Lỗi được xử lý ở từng bước; về quy mô, chưa đo ở mức 10
 - **71 giây:** đo trên máy đã có sẵn image, từ thư mục bản cài rỗng; `dxos start <tệp mô hình>` đưa các dịch vụ lên đủ, tạo tài khoản `admin` và áp dụng tệp; lần đầu còn thêm thời gian tải image, chưa đo. Thêm và đổi tên một trường trên bảng 2 hồ sơ mất 0,7 giây.
 - **91,93%:** một luồng ticket cơ bản, 347 dòng Java viết tay của bản Lab so với YAML 28 dòng, tính `(347 − 28) / 347`; chỉ một luồng chứ không phải cả hệ thống, không gồm AI, trao đổi nội bộ hay SLA theo ưu tiên; Core tái sử dụng mã nền tảng nên đây là mức giảm mã phải viết cho ứng dụng.
 - **109 dòng:** mã bên trong ứng dụng bán hàng ví dụ, không tính chú thích và dòng trống (`app/dxos.mjs`, hàm gửi phiếu 28 dòng và hàm làm mới trạng thái 7 dòng); ứng dụng không có mã vòng duyệt, phân quyền hay lịch sử; là số của ứng dụng ví dụ này, không phải của mọi ứng dụng.
-- **Bằng chứng:** `docs/TARGETS.md` mục "Thời gian dựng và đổi"; `examples/effort-benchmark/README.md` và `measure.py`; `examples/appliance-store/README.md` mục "Bạn đã thêm gì vào ứng dụng".
+- **Bằng chứng:** `docs/06_contest/TARGETS.md` mục "Thời gian dựng và đổi"; `examples/effort-benchmark/README.md` và `measure.py`; `examples/appliance-store/README.md` mục "Bạn đã thêm gì vào ứng dụng".
 
 ## 11. Demo chạy thật hay dựng sẵn?
 
@@ -187,7 +187,7 @@ Chạy thật, qua API, trên hai hệ thống riêng; dữ liệu là dữ li�
 - Ứng dụng bán hàng là ví dụ của đội, không phải hệ thống của một khách hàng; chưa có tổ chức nào dùng thật.
 - Mẫu "Đổi trả hàng" ghi quyết định đổi hoặc trả; chưa có trường số tiền hoàn, thêm trường đó là một thay đổi `SAFE`, áp dụng khi đang chạy và không build lại.
 - Có phương án dự phòng nếu mạng hoặc máy trình diễn có sự cố.
-- **Bằng chứng:** `docs/DEMO.md`; `examples/appliance-store/README.md`; `python3 e2e/api/check_demo.py`.
+- **Bằng chứng:** `docs/06_contest/DEMO.md`; `examples/appliance-store/README.md`; `python3 e2e/api/check_demo.py`.
 
 ## 12. Kiểm thử và CI bao phủ đến đâu?
 
@@ -199,7 +199,7 @@ Mọi thay đổi đi qua cùng một bộ kiểm trên stack thật; không có
 - Nền tảng: các script `e2e/api/check_*.py` chạy trên stack dựng thật ở workflow `Platform`, gồm kiểm cài đặt và kiểm gói sai SHA-256 bị từ chối.
 - Tuân thủ: header giấy phép, giấy phép của từng gói, danh mục image, quét bí mật; các check này là check bắt buộc của nhánh chính theo `.github/rulesets/main.json`.
 - Giới hạn: dữ liệu trong các kiểm do script tạo trên stack rỗng; chưa có kiểm tự động với mạng bị cắt và chưa thử tải lớn.
-- **Bằng chứng:** `docs/TESTING.md`; `.github/workflows/`; `.github/rulesets/main.json`; tab Actions của repository.
+- **Bằng chứng:** `docs/06_contest/TESTING.md`; `.github/workflows/`; `.github/rulesets/main.json`; tab Actions của repository.
 
 ## 13. Bốn nguyên lý kỹ thuật của đề được đáp ứng ra sao?
 
@@ -214,7 +214,7 @@ Cả bốn đáp ứng ở mức một máy chạy Compose; phần còn thiếu 
 | (iii) Quản trị dữ liệu, phả hệ, chất lượng | Trang Danh mục dữ liệu ở `/console`, chất lượng dữ liệu (độ đầy đủ, độ mới), `dxos history verify` | Phả hệ dừng ở mô hình, chưa đến từng trường |
 | (iv) Zero-Trust, GitOps, kiểm dịch mã độc, tự phục hồi | Token kiểm ở gateway và backend, tệp EICAR bị chặn, `dxos gitops status`, `dxos reconcile` dựng lại container bị xóa | Một máy chạy Compose |
 
-- **Bằng chứng:** `docs/DEMO.md`, Slide 11; [`DANH_GIA.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/DANH_GIA.md); câu 5 và 14.
+- **Bằng chứng:** `docs/06_contest/DEMO.md`, Slide 11; [`DANH_GIA.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/DANH_GIA.md); câu 5 và 14.
 
 ## 14. Còn gì chưa làm, và đề nêu bảy cụm Tầng 1 thì còn thiếu cụm nào?
 
@@ -246,7 +246,7 @@ Trợ lý đề xuất giá trị một trường, và phần tùy chọn để 
   Nền tảng không kèm mô hình ngôn ngữ nào; người triển khai tự chọn dịch vụ AI hoặc Agent.
 - Lõi đã có chỗ để nối: hàng đợi sự kiện, webhook có chữ ký và `GET /api/v1/events`.
 - Nguồn dữ liệu và giấy phép của mô hình ở câu 19.
-- **Bằng chứng:** `tools/classifier/MODEL_CARD.md`; `docs/AI.md`; `authoring/README.md`; [Việc tồn đọng](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md), dòng "Phạm vi AI".
+- **Bằng chứng:** `tools/classifier/MODEL_CARD.md`; `docs/02_build/AI.md`; `authoring/README.md`; [Việc tồn đọng](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md), dòng "Phạm vi AI".
 
 ## Hướng 2. Giấy phép
 
@@ -270,7 +270,7 @@ Mã của đội Apache-2.0, thành phần bên thứ ba đều theo giấy phé
 - Không dùng BUSL, SSPL, RSAL, MSCL hay phần Enterprise; không có thành phần AGPL nào trong cây mã.
 - Bảng tham chiếu của đề có năm thành phần không đạt OSI: Vault, n8n, Redpanda, MongoDB và immudb; đội không dùng thành phần nào trong số này.
 - Mỗi bản phát hành có gói `.tar.gz` kèm `.sha256` và SBOM CycloneDX; mỗi image kèm `LICENSE`, `NOTICE` và giấy phép của thư viện ở `/licenses`.
-- Job `Check licenses` của workflow `Compliance` chạy ở mọi pull request: header, giấy phép từng gói trong SBOM, danh mục image, và `docs/DEPENDENCY_INVENTORY.md` liệt kê mọi gói kể cả gói dev, test và plugin build.
+- Job `Check licenses` của workflow `Compliance` chạy ở mọi pull request: header, giấy phép từng gói trong SBOM, danh mục image, và `docs/05_reference/DEPENDENCY_INVENTORY.md` liệt kê mọi gói kể cả gói dev, test và plugin build.
 - Mọi ngoại lệ ngoài danh sách OSI nêu tên kèm lý do ở `DEPENDENCIES.txt`: dữ liệu, phông, công cụ dựng và gói có sẵn trong image bên thứ ba.
 - **Bằng chứng:** `LICENSE`, `NOTICE`, `DEPENDENCIES.txt`; `python3 .github/scripts/check_licenses.py`; `python3 .github/scripts/check_license_inventory.py check`; [Thành phần được chọn và không chọn](./dependencies.md); [Rà soát PoF](./pof-audit.md).
 
@@ -285,7 +285,7 @@ Không lây: ClamAV chạy là một container riêng, mã của đội không l
 - Image phát hành kèm GPL-2.0 của ClamAV và giấy phép các phần bên thứ ba ở `/licenses/THIRD-PARTY-LICENSES-clamav.txt`, nguồn ở `github.com/Cisco-Talos/clamav` tag `clamav-1.5.4`.
 - Chữ ký virus do freshclam tải từ mạng phân phối chính thức của ClamAV vào volume của từng bản cài; dự án không mirror hay đóng gói chúng.
 - Đội đọc ranh giới này là ranh giới giữa hai chương trình riêng; đây là cách đọc của đội, không phải ý kiến pháp lý.
-- **Bằng chứng:** `DEPENDENCIES.txt` chú thích [1]; `clamav/Dockerfile`; `docs/IMAGE_PACKAGES.md`.
+- **Bằng chứng:** `DEPENDENCIES.txt` chú thích [1]; `clamav/Dockerfile`; `docs/05_reference/IMAGE_PACKAGES.md`.
 
 ## 18. Thượng nguồn đổi giấy phép thì sao?
 
@@ -376,7 +376,7 @@ Một lớp giữ lan can cho người và AI cùng làm việc trong tổ chứ
 - Hôm nay là một lõi nguồn mở dựng hệ thống hồ sơ có quy trình từ một tệp mô hình; nó gỡ hai nỗi đau: không chứng minh được và không dám đổi quy trình.
 - Giá trị của phần nhỏ này: kiểm được (tám mục kiểm tự động của kịch bản, mười bốn bản phát hành từ `v1.0.0` đến `v2.2.1`, dựng hệ thống từ một tệp trong 71 giây) và là nền: sự kiện có chữ ký, chuỗi bằng chứng, tài khoản máy với vai hẹp và kế hoạch rủi ro đều đã chạy.
 - Ốc đảo và việc mỗi nơi dựng lại cùng một quy trình là hướng phát triển (kho kỹ năng, mạng tri thức), chưa chạy; thang năm bậc ở Slide 4 phân biệt phần đã chạy.
-- **Bằng chứng:** `python3 e2e/api/check_demo.py`; [Ma trận bằng chứng](./evidence-matrix.md); [`docs/TRINH_BAY.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/TRINH_BAY.md) slide 4, 5, 6 và 11; `ROADMAP.md`.
+- **Bằng chứng:** `python3 e2e/api/check_demo.py`; [Ma trận bằng chứng](./evidence-matrix.md); [`docs/06_contest/TRINH_BAY.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/06_contest/TRINH_BAY.md) slide 4, 5, 6 và 11; `ROADMAP.md`.
 
 ## 24. Đã có người dùng thật chưa, ba nỗi đau lấy từ đâu?
 
@@ -388,7 +388,7 @@ Chưa; ba nỗi đau là giả thuyết của đội.
 - Ba nỗi đau (không chứng minh được, không dám đổi quy trình, ốc đảo) chưa qua phỏng vấn.
 - Hai vụ Air Canada và Replit là chuyện có thật nhưng đội đọc qua báo chí, chưa đọc hồ sơ gốc, và không dùng chúng như số liệu khảo sát.
 - Bước tiếp theo là một sandbox nhỏ để thử tính khả thi và nhu cầu: chạy thử một quy trình thật ở một đơn vị (duyệt hoàn tiền hoặc duyệt chi) để biết nỗi đau nào là thật; có thể ba nỗi đau không đúng như đội nghĩ, và đó chính là điều cần kiểm.
-- **Bằng chứng:** câu 14; slide 3 và 10 của `docs/TRINH_BAY.md`.
+- **Bằng chứng:** câu 14; slide 3 và 10 của `docs/06_contest/TRINH_BAY.md`.
 
 ## 25. Hai vụ Air Canada và Replit, DX-OS có chặn được không, AI làm sai thì ai chịu trách nhiệm?
 
@@ -401,7 +401,7 @@ Không chặn được chatbot nói sai hay một công cụ có quyền thẳng
 - Với kiểu vụ Replit, điều đó chỉ đúng khi Agent không được cấp quyền vào máy chủ hay cơ sở dữ liệu; DX-OS không thay việc phân quyền hạ tầng và sao lưu.
 - Hôm nay AI trong DX-OS chỉ đề xuất giá trị một trường và soạn bản nháp mô hình; người xác nhận trước khi ghi hoặc áp dụng, và chịu trách nhiệm về quyết định đó.
 - Nhãn "hành động của Agent" và bằng chứng đính kèm mỗi quyết định chưa có; nghĩa vụ pháp lý cụ thể cần người am hiểu pháp lý xác nhận.
-- **Bằng chứng:** `python3 e2e/api/check_demo.py` (tiêu chí 4); `python3 e2e/api/check_conformance.py`; câu 5 và 15; `docs/AI.md`.
+- **Bằng chứng:** `python3 e2e/api/check_demo.py` (tiêu chí 4); `python3 e2e/api/check_conformance.py`; câu 5 và 15; `docs/02_build/AI.md`.
 
 ## 26. Khác gì low-code, công cụ duyệt kéo thả hay các đội khai báo bằng manifest?
 
@@ -414,7 +414,7 @@ Không chặn được chatbot nói sai hay một công cụ có quyền thẳng
 - Các nền low-code đội xem đầu tiên bị loại vì giấy phép: NocoBase có điều khoản cấm cung cấp sản phẩm no-code, low-code hay PaaS xây trên nó; Directus theo giấy phép có điều kiện, không thuộc OSI; Strapi trộn phần MIT với phần Enterprise đóng.
 - Supabase được đọc để học kiến trúc; lõi tự viết API chung vì cần đọc mô hình lúc chạy và chặn đổi trạng thái ngoài quy trình.
 - Đội chưa chạy sản phẩm hay kho mã của các đội khác và không có bảng so sánh chi tiết; một số đội cũng khai báo dữ liệu, quyền và quy trình trong một tệp, đội chỉ đọc tài liệu của họ.
-- **Bằng chứng:** [Thành phần được chọn và không chọn](./dependencies.md) mục 3; `docs/MODEL.md`; `docs/TARGETS.md`; `e2e/api/check_change.py`.
+- **Bằng chứng:** [Thành phần được chọn và không chọn](./dependencies.md) mục 3; `docs/02_build/MODEL.md`; `docs/06_contest/TARGETS.md`; `e2e/api/check_change.py`.
 
 ## 27. Hệ thống đã có quy trình riêng, hoặc hãng lớn tự làm lớp này, thì DX-OS còn gì?
 
@@ -426,7 +426,7 @@ Nếu hệ thống đó đã giữ trách nhiệm đầy đủ thì không cần
 - Giá trị nằm ở việc người giữ quy trình đổi được quy trình bằng một tệp, biết trước hậu quả, và lịch sử khó sửa lén, mà không chờ nhà cung cấp.
 - Một hãng lớn có thể làm lớp tương tự; điều đội dựa vào là nguồn mở, chạy tại máy của người dùng, và quy trình là tệp mang đi được, không khóa vào một nhà cung cấp (xem câu 34).
 - Chưa có người dùng thật nên đội chưa biết chỗ nào thật sự đang thiếu; đội không có so sánh chi tiết với sản phẩm cụ thể.
-- **Bằng chứng:** `examples/appliance-store/README.md`; câu 24 và 26; slide 5 và 9 của `docs/TRINH_BAY.md`.
+- **Bằng chứng:** `examples/appliance-store/README.md`; câu 24 và 26; slide 5 và 9 của `docs/06_contest/TRINH_BAY.md`.
 
 ## 28. Hôm nay Agent làm được gì, để AI sửa quy trình có nguy hiểm không?
 
@@ -440,7 +440,7 @@ Hôm nay Agent là một tài khoản máy với vai hẹp; vòng AI tự cải 
 - Chưa có: nhãn "hành động của Agent", bằng chứng đính kèm mỗi quyết định.
 - Vòng tự cải tiến có kiểm soát (AI chỉ ra chỗ nghẽn và đề xuất, kế hoạch báo rủi ro, người duyệt, đo lại) là kế hoạch, chưa chạy; dữ liệu đầu vào đã có (thời gian xử lý, tỷ lệ đúng hạn).
 - Theo thiết kế, thay đổi mức `LOSS` bị từ chối nếu người duyệt chưa xác nhận rõ và thay đổi làm hồ sơ cũ vi phạm bị từ chối hẳn; AI không có đường tắt riêng.
-- **Bằng chứng:** câu 6 và 15; `docs/API.md`; `docs/EXTENSIONS.md`; slide 6 của `docs/TRINH_BAY.md`.
+- **Bằng chứng:** câu 6 và 15; `docs/03_integrate/API.md`; `docs/03_integrate/EXTENSIONS.md`; slide 6 của `docs/06_contest/TRINH_BAY.md`.
 
 ## 29. Kho kỹ năng khác kho prompt ở đâu, ai bảo đảm một kỹ năng an toàn?
 
@@ -452,7 +452,7 @@ Một kỹ năng là tệp mô hình mà lõi ép thực thi, không phải lờ
 - Mô hình ở mức 1 và 2 không chứa dòng mã nào (mười mẫu có 285 dòng khai báo, 0 dòng mã), nên tệp kỹ năng không chạy mã tùy ý.
 - Nếu một kỹ năng viết sai (kế toán trưởng viết nhầm một điều kiện): `dxos lint` kiểm tệp, `dxos plan` báo hồ sơ đang mở nào bị ảnh hưởng, người duyệt rồi mới áp dụng; trách nhiệm với quy trình đã lấy về thuộc tổ chức áp dụng, giống một thư viện nguồn mở.
 - Chưa có: định dạng gói chuẩn, kho công khai, dấu "đã kiểm", phiên bản và cập nhật kỹ năng, hướng dẫn cho Agent; dấu "đã kiểm" khi có sẽ nghĩa là qua kiểm tự động, không phải bảo đảm đúng nghiệp vụ hay pháp luật.
-- **Bằng chứng:** `docs/MODEL.md`; câu 3 và 26; slide 7 của `docs/TRINH_BAY.md`.
+- **Bằng chứng:** `docs/02_build/MODEL.md`; câu 3 và 26; slide 7 của `docs/06_contest/TRINH_BAY.md`.
 
 ## 30. Mạng tri thức là gì, sao các bên chịu tham gia, bên kia có làm hại mình không?
 
@@ -466,7 +466,7 @@ Mỗi Agent có kho tri thức riêng và biết phải hỏi ở đâu, thay v�
 - Sao các bên chịu tham gia: không ai phải giao dữ liệu; mạng cần đủ nhiều bên mới có giá trị, nên trước hết nó hữu ích bên trong một tổ chức, giữa các bộ phận.
 - Bên kia có làm hại mình không: yêu cầu từ ngoài đi qua quy trình và quyền của bên nhận, qua tài khoản máy với vai hẹp.
 - Chưa có: bản đồ tri thức, việc chọn đúng kho, đưa tài liệu và kinh nghiệm vào kho, liên kết danh tính giữa các bản cài; chọn sai kho hay kho trả lời sai thì ai chịu là câu hỏi chưa giải.
-- **Bằng chứng:** `examples/appliance-store/README.md`; `docs/EXTENSIONS.md`; câu 5, 7 và 28; slide 8 của `docs/TRINH_BAY.md`.
+- **Bằng chứng:** `examples/appliance-store/README.md`; `docs/03_integrate/EXTENSIONS.md`; câu 5, 7 và 28; slide 8 của `docs/06_contest/TRINH_BAY.md`.
 
 ## 31. Đã có chuẩn mở nào cho việc này chưa, DX-OS định đi đến đâu?
 
@@ -478,7 +478,7 @@ Có chuẩn cho từng phần; đội chưa khảo sát đủ sâu để nói ch
 - Theo hiểu biết của đội, đã có chuẩn cho trao đổi dữ liệu giữa tổ chức (như EDI, X-Road) và giao thức cho Agent dùng công cụ hoặc gọi nhau (như MCP, A2A); đội chưa đánh giá chúng đủ sâu.
 - Nguyên tắc của đội: dùng lại chuẩn nào phủ được, và chỉ làm riêng phần chưa chuẩn nào có.
 - Hôm nay phần gần nhất là định dạng tệp mô hình có đánh phiên bản và API sinh riêng cho mỗi mô hình.
-- **Bằng chứng:** `docs/MODEL.md`; câu 30; slide 8 của `docs/TRINH_BAY.md`.
+- **Bằng chứng:** `docs/02_build/MODEL.md`; câu 30; slide 8 của `docs/06_contest/TRINH_BAY.md`.
 
 ## 32. Tầm nhìn rộng hơn nhiều so với bản chạy, sao không làm sâu một thứ?
 
@@ -488,7 +488,7 @@ Có chuẩn cho từng phần; đội chưa khảo sát đủ sâu để nói ch
 
 - Đã chạy hai bậc "mọi lĩnh vực" và "ai cũng viết được", và một phần "dùng lại được"; "nối các nơi" và "thành chuẩn" là hướng.
 - Đội không nói các hướng đã chạy; thứ tự xây nằm ở `ROADMAP.md`, và bước đầu là thử với một đơn vị thật để biết hướng nào đáng làm sâu trước.
-- **Bằng chứng:** `ROADMAP.md`; câu 14 và 24; slide 4 và 8 của `docs/TRINH_BAY.md`.
+- **Bằng chứng:** `ROADMAP.md`; câu 14 và 24; slide 4 và 8 của `docs/06_contest/TRINH_BAY.md`.
 
 ## 33. Luật bảo vệ dữ liệu cá nhân: DX-OS giúp được gì?
 
@@ -500,7 +500,7 @@ DX-OS giữ dữ liệu ở máy của đơn vị; đội không tuyên bố đ�
 - DX-OS tự cài trên máy của đơn vị nên dữ liệu ở lại đó; trợ lý AI chạy trên CPU trong mạng nội bộ, không gửi hồ sơ ra ngoài; phần soạn mô hình bằng AI, nếu bật, gửi lời mô tả và tệp mô hình, không gửi hồ sơ, tới dịch vụ người triển khai chọn.
 - Với mạng tri thức, thiết kế là dữ liệu cá nhân ở yên nguồn và mỗi kho trả lời theo quyền của người hỏi; đây là thiết kế, chưa chạy.
 - Nghĩa vụ cụ thể của từng đơn vị cần người am hiểu pháp lý xác nhận.
-- **Bằng chứng:** `docs/OPERATIONS.md`, mục "Dữ liệu cá nhân ra nước ngoài"; `docs/AI.md`.
+- **Bằng chứng:** `docs/04_operate/OPERATIONS.md`, mục "Dữ liệu cá nhân ra nước ngoài"; `docs/02_build/AI.md`.
 
 ## 34. Nguồn mở thì dự án duy trì thế nào, cộng đồng đóng góp ra sao?
 
@@ -513,4 +513,4 @@ Lõi vẫn mở và duy trì nhờ cộng đồng đóng góp; đội không nê
 - Thêm một nghiệp vụ là thêm một tệp mô hình: đặt vào `backend/dx-engine/src/main/resources/templates/` và khai trong `index.json`; kiểm bằng `POST /api/v1/models/plan` hoặc `dxos plan`; tệp sai mẫu ở `e2e/fixtures/invalid-models/`.
 - Thêm họ mẫu quy trình mới là thêm một `ProcessFamily` và tệp BPMN cùng tên trong `dx-engine`.
 - `CONTRIBUTING.md` nêu quy trình nhánh, pull request và kiểm trước khi gửi; có mẫu issue và pull request ở `.github/`; CI chạy riêng cho backend, web, nền tảng, phụ thuộc và tuân thủ.
-- **Bằng chứng:** `CONTRIBUTING.md`; `.github/ISSUE_TEMPLATE/`; `.github/workflows/`; câu 16 và 21; slide 9 của `docs/TRINH_BAY.md`.
+- **Bằng chứng:** `CONTRIBUTING.md`; `.github/ISSUE_TEMPLATE/`; `.github/workflows/`; câu 16 và 21; slide 9 của `docs/06_contest/TRINH_BAY.md`.

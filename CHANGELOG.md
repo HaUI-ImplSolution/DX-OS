@@ -7,6 +7,19 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ## [Unreleased]
 
+### Giao diện
+
+- Thanh trên của web có dấu "?" mở một hướng dẫn ngắn đi kèm bản cài, đọc được khi không có mạng, mỗi mục dẫn tới trang đầy đủ của tài liệu.
+- Địa chỉ trang tài liệu mà dấu "?" mở tới đặt bằng `DOCS_URL` trong `deploy/.env`; web server báo lại ở `/config.json`.
+
+### Tài liệu
+
+- Trang tài liệu có thêm khu **Nhà phát triển** với sidebar riêng và trang giới thiệu bằng tiếng Việt và tiếng Anh.
+- Thanh bên của mục Tài liệu chia theo hành trình đọc (Bắt đầu, Xây dựng và tích hợp, Triển khai và vận hành, Kiến trúc) và nhớ nhóm nào đã thu gọn khi chuyển giữa Tài liệu và Nhà phát triển.
+- Trang chủ của site tài liệu và cổng `/portal/` có lối vào **Nhà phát triển**.
+- Thư mục `docs/` chia theo hành trình đọc: `01_start`, `02_build`, `03_integrate`, `04_operate`, `05_reference`, `06_contest`; bản tiếng Anh ở `docs/en/` theo cùng cấu trúc.
+- `docs/01_start/QUICKSTART.md` chỉ còn cách dùng DX-OS; việc nối vào ứng dụng có sẵn ở `docs/01_start/CONNECT.md`, và `docs/03_integrate/README.md` giúp chọn cách nối.
+
 ## [2.2.1] - 2026-12-07
 
 Sửa và bổ sung sau bản `2.2.0`: thanh trạng thái dịch vụ ở màn hình giám sát hiện đúng trạng thái của dịch vụ ổn định, trang chủ tài liệu và portal có giao diện mới song ngữ, sáng và tối, và hồ sơ cho giám khảo có một cửa vào.

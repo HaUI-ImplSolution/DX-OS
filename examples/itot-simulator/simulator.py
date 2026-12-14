@@ -11,7 +11,7 @@ The simulator lives outside the core: it only signs in with its own service acco
   run     reads the devices every few seconds; a reading over the threshold opens one incident per
           observation, and a resolved incident is confirmed when the reading is back to normal or
           reopened when it is not; with --transport mqtt every reading is published to the broker
-          of the MQTT bridge (docs/INTEGRATIONS.md), which opens the incidents
+          of the MQTT bridge (docs/03_integrate/INTEGRATIONS.md), which opens the incidents
   replay  sends the last observation again, which the core refuses as a duplicate; with
           --transport mqtt it publishes the last message again, which the bridge turns into no new record
 

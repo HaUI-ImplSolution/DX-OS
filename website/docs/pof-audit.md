@@ -65,11 +65,11 @@ git shortlog -sn                                             # đóng góp có n
 | ✅ | Có thông báo về mục đích của giấy phép | `NOTICE`, mục "Mục đích của giấy phép": vì sao chọn Apache-2.0, bốn quyền tự do, quyền sáng chế, và cách khai giấy phép của từng tệp | −5 |
 | ✅ | Có bản sao toàn văn giấy phép | `LICENSE` | −5 |
 | ✅ | Mọi giấy phép được OSI công nhận | `check_licenses.py` chỉ cho phép giấy phép OSI; các ngoại lệ (dữ liệu, phông, mô-đun công cộng trong `pgschema`, thư viện của plugin build và dữ liệu đóng trong PDFBox) nêu tên kèm lý do ở `.github/licenses/dependency-exceptions.json`; dữ liệu của bộ phân loại theo CC-BY-4.0 chỉ được nhận ở đúng các đường dẫn nêu trong `check_licenses.py`; gói có sẵn trong image bên thứ ba, kể cả lớp nền của image phát hành, nêu ở phần "Giấy phép ngoài danh sách OSI" của `DEPENDENCIES.txt` | |
-| ✅ | GitHub nhận một giấy phép | `LICENSE` là Apache-2.0 và là tệp duy nhất mà tab License liệt kê; danh mục thành phần nằm ở `DEPENDENCIES.txt`, `docs/DEPENDENCY_INVENTORY.md` và `.github/licenses/`, không đặt tên như tệp giấy phép ở thư mục gốc nên GitHub không coi là giấy phép thứ hai | |
+| ✅ | GitHub nhận một giấy phép | `LICENSE` là Apache-2.0 và là tệp duy nhất mà tab License liệt kê; danh mục thành phần nằm ở `DEPENDENCIES.txt`, `docs/05_reference/DEPENDENCY_INVENTORY.md` và `.github/licenses/`, không đặt tên như tệp giấy phép ở thư mục gốc nên GitHub không coi là giấy phép thứ hai | |
 
 ```bash
 python3 .github/scripts/check_licenses.py      # header, giấy phép của SBOM, danh mục image và mô hình
-python3 .github/scripts/check_license_inventory.py check   # docs/DEPENDENCY_INVENTORY.md: mọi gói, kể cả dev, test và plugin
+python3 .github/scripts/check_license_inventory.py check   # docs/05_reference/DEPENDENCY_INVENTORY.md: mọi gói, kể cả dev, test và plugin
 head -3 LICENSE                                # toàn văn, không phải liên kết
 ```
 
@@ -116,7 +116,7 @@ dxos start
 
 | Trạng thái | Yêu cầu | Bằng chứng | Mức trừ nếu thiếu |
 |---|---|---|---|
-| ✅ | Tài liệu làm rõ thư viện và gói đã dùng | `DEPENDENCIES.txt` (vai trò của thành phần cấp cao) và `docs/DEPENDENCY_INVENTORY.md` (từng gói kể cả gói dev, test, plugin build và gói gián tiếp, mỗi gói có phiên bản và giấy phép, do máy sinh và kiểm), `docs/IMAGE_PACKAGES.md` (gói bên trong các image bên thứ ba); mỗi image phát hành kèm `LICENSE`, `NOTICE` và giấy phép của thư viện ở `/licenses`; `sbom/*.cdx.json` của phần chạy thật, đính kèm mỗi release; lý do chọn ở [Thành phần được chọn và không chọn](./dependencies.md) | |
+| ✅ | Tài liệu làm rõ thư viện và gói đã dùng | `DEPENDENCIES.txt` (vai trò của thành phần cấp cao) và `docs/05_reference/DEPENDENCY_INVENTORY.md` (từng gói kể cả gói dev, test, plugin build và gói gián tiếp, mỗi gói có phiên bản và giấy phép, do máy sinh và kiểm), `docs/05_reference/IMAGE_PACKAGES.md` (gói bên trong các image bên thứ ba); mỗi image phát hành kèm `LICENSE`, `NOTICE` và giấy phép của thư viện ở `/licenses`; `sbom/*.cdx.json` của phần chạy thật, đính kèm mỗi release; lý do chọn ở [Thành phần được chọn và không chọn](./dependencies.md) | |
 | ✅ | Ưu tiên thư viện sẵn có | Dùng image chính thức, ghim tag và digest trong `deploy/docker-compose.yml`; Keycloak dựng từ bản phát hành chính thức kiểm SHA-1; binary `pgschema` lấy từ image chính thức ghim digest | −5 |
 | ✅ | Không phát hành kèm gói của dự án phụ thuộc | Gói mã nguồn `.tar.gz` là `git archive` của cây mã, và `git ls-files` không có `vendor/`, `node_modules/`, `third_party/`; thư viện của image và của `dxos-lint.jar` (chỉ SnakeYAML) lấy từ Maven Central và npm theo tệp khóa, không sửa, kèm giấy phép ở `/licenses` hoặc `META-INF`; image `sso` chứa bản Keycloak chính thức kiểm SHA-1, image `backend` chứa tệp chạy `pgschema` ghim digest, và image `clamav` dựng trên image ClamAV chính thức chỉ xóa tệp `libclamunrar`; không có mã nào bị sửa | −5 |
 | ✅ | Không chỉnh sửa mã nguồn gói đính kèm | Không có tệp `.patch`; tùy biến bằng cấu hình (route APISIX, realm Keycloak, biến môi trường) | −5 |
@@ -133,7 +133,7 @@ git ls-files | grep -E '(^|/)(vendor|third_party|node_modules)/|\.patch$' && ech
 |---|---|---|---|
 | ✅ | Có bug tracker | GitHub Issues đã bật; mẫu `bug_report.yml`, `feature_request.yml`; 142 issue | −5 |
 | ✅ | Có changelog | `CHANGELOG.md` theo Keep a Changelog, mục `[Unreleased]` và mục cho mọi bản đến `[2.2.1]` | −5 |
-| ✅ | Có README và hướng dẫn | `README.md`, `README_EN.md`; `ARCHITECTURE.md`; `docs/TESTING.md`; `docs/OPERATIONS.md`; API qua đặc tả OpenAPI và `check_docs.py` kiểm tài liệu khớp OpenAPI; job `Check required files` báo lỗi nếu thiếu một tài liệu bắt buộc hoặc `CHANGELOG.md` mất mục `[Unreleased]`; job `Build the docs site` dựng trang docs, trong đó có các tài liệu của `docs/` và `deploy/` chép lại mỗi lần dựng, và dừng khi có liên kết hỏng | −5 |
+| ✅ | Có README và hướng dẫn | `README.md`, `README_EN.md`; `ARCHITECTURE.md`; `docs/06_contest/TESTING.md`; `docs/04_operate/OPERATIONS.md`; API qua đặc tả OpenAPI và `check_docs.py` kiểm tài liệu khớp OpenAPI; job `Check required files` báo lỗi nếu thiếu một tài liệu bắt buộc hoặc `CHANGELOG.md` mất mục `[Unreleased]`; job `Build the docs site` dựng trang docs, trong đó có các tài liệu của `docs/` và `deploy/` chép lại mỗi lần dựng, và dừng khi có liên kết hỏng | −5 |
 | ✅ | Hướng dẫn đóng góp | `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, mẫu pull request | |
 | ✅ | Chính sách bảo mật | `SECURITY.md` | |
 | ✅ | Bảo vệ nhánh và tag | Hai ruleset đang `active` (API GitHub): `main` (cấm xóa, cấm ghi đè lịch sử, bắt buộc pull request, 16 check phải xanh; một đối tượng được bỏ qua) và `tags-v-immutable` (cấm sửa và xóa tag `v*`); khớp với `.github/rulesets/main.json` và `tags.json` | |

@@ -8,44 +8,77 @@ Một số tài liệu có bản tiếng Anh, nằm ở [`en/`](./en) với tên
 
 Không cần cài gì:
 
-1. **Hệ thống là gì (1 phút):** [`README.md`](../README.md), mục Giới thiệu và sơ đồ ở mục Cách hoạt động; từ nào lạ thì tra ở [`GLOSSARY.md`](./GLOSSARY.md).
+1. **Hệ thống là gì (1 phút):** [`README.md`](../README.md), mục Giới thiệu và sơ đồ ở mục Cách hoạt động; từ nào lạ thì tra ở [`GLOSSARY.md`](./01_start/GLOSSARY.md).
 2. **Dùng thử (2 phút):** <https://khuongdev.io.vn/>.
-   Tài khoản thử và mật khẩu ở [`DEMO.md`](./DEMO.md#phương-án-dự-phòng-bản-công-khai), mục Phương án dự phòng.
+   Tài khoản thử và mật khẩu ở [`DEMO.md`](./06_contest/DEMO.md#phương-án-dự-phòng-bản-công-khai), mục Phương án dự phòng.
    Bấm gì ở từng bước, theo vai: [người nộp](https://haui-implsolution.github.io/DX-OS/docs/huong-dan/nguoi-nop), [người xử lý](https://haui-implsolution.github.io/DX-OS/docs/huong-dan/nguoi-xu-ly) và [người triển khai](https://haui-implsolution.github.io/DX-OS/docs/huong-dan/nguoi-trien-khai).
 3. **Đổi nghiệp vụ bằng tệp (1 phút):** hai đoạn video ở [trang hình ảnh](https://haui-implsolution.github.io/DX-OS/docs/hinh-anh): một hồ sơ đi từ nộp đến duyệt, và một lần sửa tệp mô hình rồi áp dụng mà dữ liệu cũ vẫn còn.
 4. **Mức hoàn thiện (30 giây):** [ma trận bằng chứng](https://haui-implsolution.github.io/DX-OS/docs/evidence-matrix) cho từng tính năng: cách kiểm, bước CI, lệnh chạy lại và giới hạn đã biết.
 5. **Kiểm tự động (30 giây):** tab [Actions](https://github.com/HaUI-ImplSolution/DX-OS/actions), workflow `Platform` và `Compliance`.
 
-Tự cài và nối vào ứng dụng của bạn thì theo [`QUICKSTART.md`](./QUICKSTART.md); hướng dẫn kiểm tay ở [`TESTING.md`](./TESTING.md).
+Tự cài thì theo [`QUICKSTART.md`](./01_start/QUICKSTART.md), nối vào ứng dụng của bạn thì theo [`CONNECT.md`](./01_start/CONNECT.md) và [`03_integrate/README.md`](./03_integrate/README.md); hướng dẫn kiểm tay ở [`TESTING.md`](./06_contest/TESTING.md).
 
 ## Tài liệu trong thư mục này
 
+Tài liệu chia theo hành trình đọc; số ở đầu tên thư mục là thứ tự nên đọc.
+
+### Bắt đầu: [`01_start/`](./01_start)
+
 | Tệp | Nội dung |
 |---|---|
-| [`FEATURES.md`](./FEATURES.md) | Danh sách đầy đủ những gì DX-OS làm được, viết bằng lời thường |
-| [`QUICKSTART.md`](./QUICKSTART.md) | Từ máy sạch đến một quy trình chạy được: không có code (giao diện web) hoặc có code (ứng dụng của bạn gọi API) |
-| [`MODEL.md`](./MODEL.md) | Cách viết tệp mô hình: trường, ràng buộc, quyền, quy trình, tài liệu in |
-| [`API.md`](./API.md) | Đường dẫn API Core và API trợ lý nghiệp vụ |
-| [`AI.md`](./AI.md) | Trợ lý phân loại hồ sơ, rào chắn, thống kê dữ liệu, giấy phép, nghiệm thu và cách đo lại |
-| [`EXTENSIONS.md`](./EXTENSIONS.md) | Viết dịch vụ riêng, bên nhận webhook, giao diện ngoài và route riêng ở ngoài lõi |
-| [`DEPLOY.md`](./DEPLOY.md) | Đưa lên máy chủ có tên miền và HTTPS: biến cần đổi, lệnh cần chạy, kiểm tra và cập nhật |
-| [`OPERATIONS.md`](./OPERATIONS.md) | Cài đặt, các lệnh `dxos`, biến `.env`, sao lưu, ứng phó sự cố, quản trị người dùng và dự án |
-| [`MONITORING.md`](./MONITORING.md) | Số đo, nhật ký, màn hình giám sát, Prometheus tùy chọn |
-| [`INTEGRATIONS.md`](./INTEGRATIONS.md) | Webhook có chữ ký, dòng sự kiện, lịch sử chống sửa và cầu nối MQTT tùy chọn |
-| [`REPORTING.md`](./REPORTING.md) | Nối công cụ báo cáo vào dữ liệu chỉ đọc |
-| [`STORAGE.md`](./STORAGE.md) | Kho tệp đính kèm SeaweedFS: cách hoạt động và cấu hình |
-| [`TESTING.md`](./TESTING.md) | Các loại kiểm, độ phủ, cách dựng stack, các script kiểm API và danh sách kiểm tay trước khi phát hành |
-| [`DEMO.md`](./DEMO.md) | Kịch bản trình diễn 15 phút và cách xử lý khi sự cố |
-| [`TRINH_BAY.md`](./TRINH_BAY.md) | Đặc tả từng slide của bài trình bày chung kết 15 phút |
-| [`SIZING.md`](./SIZING.md) | Số người dùng đồng thời và cấu hình nhỏ nhất, kèm cách đo lại |
-| [`TARGETS.md`](./TARGETS.md) | Kiểm chứng các chỉ số mục tiêu: mã tự viết, thời gian dựng, chi phí tự cài |
-| [`COMPATIBILITY.md`](./COMPATIBILITY.md) | Những gì giữ nguyên giữa các bản: API, số đo, tệp mô hình, webhook, cơ sở dữ liệu |
-| [`DEPENDENCY_INVENTORY.md`](./DEPENDENCY_INVENTORY.md) | Từng gói dự án dùng ở mọi bước, kèm phiên bản và giấy phép (tệp sinh tự động) |
-| [`IMAGE_PACKAGES.md`](./IMAGE_PACKAGES.md) | Gói bên trong các image bên thứ ba mà stack chạy, kèm giấy phép (tệp sinh tự động) |
-| [`GLOSSARY.md`](./GLOSSARY.md) | Thuật ngữ dùng trong tài liệu và giao diện |
-| [`DX_OS_TEXTBOOK.md`](./DX_OS_TEXTBOOK.md) | Đối chiếu giáo trình DX-OS, H-P-D-I và dự án DX-Ticket với lõi hiện tại |
-| [`dynamic-core/`](./dynamic-core/README.md) | Hướng thiết kế của lõi, [đối chiếu với đề thi](./dynamic-core/DANH_GIA.md) và [việc còn lại](./dynamic-core/BACKLOG.md) |
+| [`FEATURES.md`](./01_start/FEATURES.md) | Danh sách đầy đủ những gì DX-OS làm được, viết bằng lời thường |
+| [`QUICKSTART.md`](./01_start/QUICKSTART.md) | Từ máy sạch đến một quy trình chạy được trên giao diện web của DX-OS |
+| [`CONNECT.md`](./01_start/CONNECT.md) | Nối DX-OS vào ứng dụng bạn đã có: cấp tài khoản máy, đưa biến vào Docker Compose, gọi API |
+| [`GLOSSARY.md`](./01_start/GLOSSARY.md) | Thuật ngữ dùng trong tài liệu và giao diện |
+
+### Xây dựng nghiệp vụ: [`02_build/`](./02_build)
+
+| Tệp | Nội dung |
+|---|---|
+| [`MODEL.md`](./02_build/MODEL.md) | Cách viết tệp mô hình: trường, ràng buộc, quyền, quy trình, tài liệu in |
+| [`AI.md`](./02_build/AI.md) | Trợ lý phân loại hồ sơ, rào chắn, thống kê dữ liệu, giấy phép, nghiệm thu và cách đo lại |
+
+### Tích hợp ứng dụng của bạn: [`03_integrate/`](./03_integrate/README.md)
+
+Trang tài liệu có khu [Nhà phát triển](https://haui-implsolution.github.io/DX-OS/docs/nha-phat-trien) gom nhóm này với `CONNECT.md` và `MODEL.md`; dấu "?" ở thanh trên của Console mở tới đó.
+
+| Tệp | Nội dung |
+|---|---|
+| [`README.md`](./03_integrate/README.md) | Chọn cách nối và việc phải làm ở phía bạn: bắt đầu từ đây |
+| [`EXTENSIONS.md`](./03_integrate/EXTENSIONS.md) | Phần mềm của bạn gọi vào DX-OS: dịch vụ riêng gọi API, giao diện ngoài, bên nhận webhook, route riêng |
+| [`INTEGRATIONS.md`](./03_integrate/INTEGRATIONS.md) | DX-OS báo ra ngoài: webhook có chữ ký, dòng sự kiện, lịch sử chống sửa, hồ dữ liệu, cầu nối MQTT tùy chọn |
+| [`API.md`](./03_integrate/API.md) | Đường dẫn API Core và API trợ lý nghiệp vụ |
+| [`REPORTING.md`](./03_integrate/REPORTING.md) | Nối công cụ báo cáo vào dữ liệu chỉ đọc |
+
+### Triển khai và vận hành: [`04_operate/`](./04_operate)
+
+| Tệp | Nội dung |
+|---|---|
+| [`OPERATIONS.md`](./04_operate/OPERATIONS.md) | Cài đặt, các lệnh `dxos`, biến `.env`, sao lưu, ứng phó sự cố, quản trị người dùng và dự án |
+| [`DEPLOY.md`](./04_operate/DEPLOY.md) | Đưa lên máy chủ có tên miền và HTTPS: biến cần đổi, lệnh cần chạy, kiểm tra và cập nhật |
+| [`STORAGE.md`](./04_operate/STORAGE.md) | Kho tệp đính kèm SeaweedFS: cách hoạt động và cấu hình |
+| [`SIZING.md`](./04_operate/SIZING.md) | Số người dùng đồng thời và cấu hình nhỏ nhất, kèm cách đo lại |
+| [`MONITORING.md`](./04_operate/MONITORING.md) | Số đo, nhật ký, màn hình giám sát, Prometheus tùy chọn |
+| [`COMPATIBILITY.md`](./04_operate/COMPATIBILITY.md) | Những gì giữ nguyên giữa các bản: API, số đo, tệp mô hình, webhook, cơ sở dữ liệu |
+
+### Tham chiếu: [`05_reference/`](./05_reference)
+
+| Tệp | Nội dung |
+|---|---|
+| [`DEPENDENCY_INVENTORY.md`](./05_reference/DEPENDENCY_INVENTORY.md) | Từng gói dự án dùng ở mọi bước, kèm phiên bản và giấy phép (tệp sinh tự động) |
+| [`IMAGE_PACKAGES.md`](./05_reference/IMAGE_PACKAGES.md) | Gói bên trong các image bên thứ ba mà stack chạy, kèm giấy phép (tệp sinh tự động) |
 | [`diagrams/`](./diagrams) | Nguồn draw.io của sơ đồ kiến trúc |
+
+### Hồ sơ dự thi: [`06_contest/`](./06_contest) và [`dynamic-core/`](./dynamic-core/README.md)
+
+| Tệp | Nội dung |
+|---|---|
+| [`DEMO.md`](./06_contest/DEMO.md) | Kịch bản trình diễn 15 phút và cách xử lý khi sự cố |
+| [`TRINH_BAY.md`](./06_contest/TRINH_BAY.md) | Đặc tả từng slide của bài trình bày chung kết 15 phút |
+| [`TARGETS.md`](./06_contest/TARGETS.md) | Kiểm chứng các chỉ số mục tiêu: mã tự viết, thời gian dựng, chi phí tự cài |
+| [`TESTING.md`](./06_contest/TESTING.md) | Các loại kiểm, độ phủ, cách dựng stack, các script kiểm API và danh sách kiểm tay trước khi phát hành |
+| [`DX_OS_TEXTBOOK.md`](./06_contest/DX_OS_TEXTBOOK.md) | Đối chiếu giáo trình DX-OS, H-P-D-I và dự án DX-Ticket với lõi hiện tại |
+| [`dynamic-core/`](./dynamic-core/README.md) | Hướng thiết kế của lõi, [đối chiếu với đề thi](./dynamic-core/DANH_GIA.md) và [việc còn lại](./dynamic-core/BACKLOG.md) |
 
 Kiến trúc ở [`ARCHITECTURE.md`](../ARCHITECTURE.md) và các liên kết chính ở [`README.md`](../README.md#tài-liệu), mục Tài liệu.
 Các tài liệu sản phẩm cũng đọc được trên [trang docs](https://haui-implsolution.github.io/DX-OS/), có mục lục và liên kết giữa các trang.

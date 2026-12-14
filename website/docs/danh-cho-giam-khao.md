@@ -6,8 +6,8 @@ Chi tiết của từng việc nằm ở các tài liệu được link; trang n
 ## Ba cách tự kiểm
 
 1. **Bản chạy sẵn.**
-   Mở <https://khuongdev.io.vn/> với mô hình Một cửa sinh viên và hồ sơ mẫu ở nhiều trạng thái, rồi làm theo [kịch bản trình diễn 15 phút](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/DEMO.md).
-   Mật khẩu chung ở [`docs/DEMO.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/DEMO.md#phương-án-dự-phòng-bản-công-khai).
+   Mở <https://khuongdev.io.vn/> với mô hình Một cửa sinh viên và hồ sơ mẫu ở nhiều trạng thái, rồi làm theo [kịch bản trình diễn 15 phút](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/06_contest/DEMO.md).
+   Mật khẩu chung ở [`docs/06_contest/DEMO.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/06_contest/DEMO.md#phương-án-dự-phòng-bản-công-khai).
 
    | Muốn xem | Đăng nhập |
    |---|---|
@@ -18,7 +18,7 @@ Chi tiết của từng việc nằm ở các tài liệu được link; trang n
 2. **Tự cài.**
    Hai lệnh `curl ... | bash` và `dxos start` ở [Bắt đầu nhanh](https://github.com/HaUI-ImplSolution/DX-OS#bắt-đầu-nhanh); `dxos demo` tạo cùng bốn tài khoản và 40 hồ sơ mẫu.
 3. **Chạy lại bài kiểm.**
-   Cách chạy từng loại kiểm và bước CI tương ứng ở [`docs/TESTING.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/TESTING.md); tám tiêu chí của buổi trình diễn chạy bằng `python3 e2e/api/check_demo.py` trên một stack đã dựng.
+   Cách chạy từng loại kiểm và bước CI tương ứng ở [`docs/06_contest/TESTING.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/06_contest/TESTING.md); tám tiêu chí của buổi trình diễn chạy bằng `python3 e2e/api/check_demo.py` trên một stack đã dựng.
 
 ## Đối chiếu với đề thi
 
@@ -47,7 +47,7 @@ Mức của từng dòng trong ma trận do đội tự xếp theo [điều ki�
 | I, trí tuệ nhân tạo | Trợ lý nghiệp vụ dùng bộ phân loại hồ sơ tiếng Việt tự huấn luyện, chạy trên CPU; AI soạn mô hình chỉ lưu được bản nháp; người dùng xác nhận trước khi lưu hay áp dụng |
 
 Phạm vi AI hiện có ở mục [Giới hạn đã biết](https://github.com/HaUI-ImplSolution/DX-OS#giới-hạn-đã-biết) của README.
-Cách chạy từng nguyên lý của đề ở [`docs/DEMO.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/DEMO.md#slide-11-dự-phòng-bốn-nguyên-lý-của-đề-phép-thử-lan-can).
+Cách chạy từng nguyên lý của đề ở [`docs/06_contest/DEMO.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/06_contest/DEMO.md#slide-11-dự-phòng-bốn-nguyên-lý-của-đề-phép-thử-lan-can).
 
 ## Kiểm tra tự động trên mỗi pull request
 

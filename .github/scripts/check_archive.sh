@@ -22,7 +22,7 @@ case "$version" in 1.*) dependencies=COPYRIGHT.txt ;; esac
 
 # From v2.1.0 DEPENDENCIES.txt points to the tables of every package and of the packages inside the images.
 packages=()
-case "$version" in 1.*|2.0.*) ;; *) packages=(docs/DEPENDENCY_INVENTORY.md docs/IMAGE_PACKAGES.md) ;; esac
+case "$version" in 1.*|2.0.*) ;; *) packages=(docs/05_reference/DEPENDENCY_INVENTORY.md docs/05_reference/IMAGE_PACKAGES.md) ;; esac
 
 for file in LICENSE NOTICE "$dependencies" README.md CHANGELOG.md "${packages[@]}"; do
   grep -qx "dx-os-${version}/${file}" "$list" \

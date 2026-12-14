@@ -275,6 +275,7 @@ function Landing({t, numbersLabels}) {
             <p>{t.band.p}</p>
             <div className="cta">
               <Link className="btn primary" to="/docs/tai-lieu/bat-dau-nhanh"><span>{t.band.start}</span><Arrow /></Link>
+              <Link className="btn ghost" to="/docs/nha-phat-trien">{t.band.dev}</Link>
               <a className="btn ghost" href={REPO} target="_blank" rel="noopener noreferrer">{t.band.source}</a>
             </div>
           </div>

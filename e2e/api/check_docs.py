@@ -12,7 +12,7 @@ import sys
 import check_api as rt
 import kc
 
-DOCS = ["ARCHITECTURE.md", "docs/API.md", "docs/MODEL.md", "docs/OPERATIONS.md", "docs/MONITORING.md", "docs/INTEGRATIONS.md"]
+DOCS = ["ARCHITECTURE.md", "docs/03_integrate/API.md", "docs/02_build/MODEL.md", "docs/04_operate/OPERATIONS.md", "docs/04_operate/MONITORING.md", "docs/03_integrate/INTEGRATIONS.md"]
 METHODS = ("GET", "POST", "PUT", "PATCH", "DELETE")
 # A method (optional) and an absolute API path inside backticks; a path that starts without /api/v1 is a shorthand.
 MENTION = re.compile(r"`(?:(GET|POST|PUT|PATCH|DELETE) )?(/api/v1/[A-Za-z0-9_{}\-./]*)(?:\?[^`]*)?`")

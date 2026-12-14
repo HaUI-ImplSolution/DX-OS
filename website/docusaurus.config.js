@@ -69,6 +69,7 @@ const config = {
         logo: {alt: 'DX-OS', src: 'img/logo.svg'},
         items: [
           {type: 'docSidebar', sidebarId: 'docs', position: 'left', label: 'Tài liệu'},
+          {type: 'docSidebar', sidebarId: 'developers', position: 'left', label: 'Nhà phát triển'},
           {type: 'custom-localeSwitch', position: 'right'},
           {href: 'https://github.com/HaUI-ImplSolution/DX-OS', label: 'Mã nguồn', position: 'right'},
           {href: 'https://github.com/HaUI-ImplSolution/DX-OS/releases', label: 'Releases', position: 'right'},

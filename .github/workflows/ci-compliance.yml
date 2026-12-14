@@ -180,5 +180,5 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: The packages of every image are those that docs/IMAGE_PACKAGES.md lists
+      - name: The packages of every image are those that docs/05_reference/IMAGE_PACKAGES.md lists
         run: python3 .github/scripts/check_image_packages.py check --full

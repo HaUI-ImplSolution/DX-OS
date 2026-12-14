@@ -143,7 +143,7 @@ The status of a record changes only through the workflow.
 - An action that declares `check: <target name>` asks that target before the status changes, inside the transaction that holds the record lock; when the target refuses, or does not answer according to `on_error`, the record stays as it is and a `check_denied` or `check_unavailable` row is written.
 - When the model has a webhook target (the key `webhook` or `DXOS_WEBHOOK_URL`), each history row also gets a `record.event` message in the outbox in the same transaction, sent with a signature and delivered in order within one record.
   Applying a model and changing accounts go through the topic `admin.event`; a receiver that missed messages pulls them again with `GET /api/v1/events`.
-  The message structure, the signature, retries and the target of kind `chat` are in [Integrating with outside systems](./INTEGRATIONS_EN.md).
+  The message structure, the signature, retries and the target of kind `chat` are in [DX-OS reports to outside systems](./03_integrate/INTEGRATIONS_EN.md).
 
 ## 8. Attachments and print templates
 
@@ -160,7 +160,7 @@ The status of a record changes only through the workflow.
 - Each successful account change, and each apply, rollback, resume or abandon of a model, writes an `audit_log` record with the actor taken from the token; a failed audit write leaves only a log line and the change still succeeds.
   `GET /api/v1/audit-logs` can be filtered by object (`targetType`, `targetId`).
 - A change made directly in the Keycloak Admin Console does not go through here; the administration events of Keycloak (kept 90 days) are the place to look.
-- The write actions and how to look them up are in [`docs/MONITORING.md`](./MONITORING_EN.md).
+- The write actions and how to look them up are in [`docs/04_operate/MONITORING.md`](./04_operate/MONITORING_EN.md).
 
 ## 10. Integrity and recovery
 
@@ -173,7 +173,7 @@ The status of a record changes only through the workflow.
 - **GitOps:** `dxos gitops` pulls, on a cycle, the infrastructure (`deploy/`, the entry configuration, the image tags) from a DX-OS repository and the model files from a repository of the deployer, verifies the signature of the commit if switched on, and then reports drift, waits for approval or applies on its own.
   Upgrading the infrastructure goes through `install.sh --upgrade` and `update.sh`.
 - **Backup:** `deploy/backup.sh` takes an encrypted backup of Postgres and the file store; `verify` loads the dump into a temporary Postgres and checks that every attachment is there.
-- How to do each task is in [`docs/OPERATIONS.md`](../OPERATIONS.md) and [`docs/INTEGRATIONS.md`](./INTEGRATIONS_EN.md).
+- How to do each task is in [`docs/04_operate/OPERATIONS.md`](../04_operate/OPERATIONS.md) and [`docs/03_integrate/INTEGRATIONS.md`](./03_integrate/INTEGRATIONS_EN.md).
 
 ## 11. Data
 
@@ -188,7 +188,7 @@ The status of a record changes only through the workflow.
 Flowable sets the `search_path` of the connection it uses to `engine` and does not give it back, so a query on a table outside `engine` always names the schema.
 
 - **Writing and reading:** the core service is the only write connection to the business data.
-  The role `report_ro` is read-only, sees every row of every business table and applies none of the `own`, `unit`, `assigned` permissions of the viewer, so it is given only to the operator's reporting tool; how to connect is in [`docs/REPORTING.md`](./REPORTING_EN.md).
+  The role `report_ro` is read-only, sees every row of every business table and applies none of the `own`, `unit`, `assigned` permissions of the viewer, so it is given only to the operator's reporting tool; how to connect is in [`docs/03_integrate/REPORTING.md`](./03_integrate/REPORTING_EN.md).
 - **Figures by permission:** the APIs below use the same rows and filters as the list, so row-level permissions apply; a reporting tool that needs row-level permissions uses them instead of `report_ro`.
   - `GET /api/v1/data/{model}/{entity}/stats`: overview figures.
   - `.../report`: group by a field and compute count, sum, average, minimum and maximum over a numeric field; the field names and the computations are checked against the model so no part of the request becomes SQL.
@@ -213,7 +213,7 @@ Flowable sets the `search_path` of the connection it uses to `engine` and does n
 - The agent of an administrator connects to this service over MCP at `/mcp` and signs in at Keycloak; the token of the agent reaches only the authoring service.
   Keycloak holds the sessions of agents; an administrator lists and ends them through the API of the core, and the authoring service refuses an ended session at the next request.
   It sits on its own network, reaches the core, Keycloak and the gateway, and has a way out of the stack.
-- Operation details are in [`docs/OPERATIONS.md`](../OPERATIONS.md), logs and audit in [`docs/MONITORING.md`](./MONITORING_EN.md), webhooks and tamper-evident history in [`docs/INTEGRATIONS.md`](./INTEGRATIONS_EN.md).
+- Operation details are in [`docs/04_operate/OPERATIONS.md`](../04_operate/OPERATIONS.md), logs and audit in [`docs/04_operate/MONITORING.md`](./04_operate/MONITORING_EN.md), webhooks and tamper-evident history in [`docs/03_integrate/INTEGRATIONS.md`](./03_integrate/INTEGRATIONS_EN.md).
 
 The path of a model draft authored with AI:
 
@@ -308,7 +308,7 @@ The reasons for choosing each tool are on the [components page](https://haui-imp
 - **Consequence:** the weights are small, can be reproduced from the data that is described, and are compared with keyword matching at the same coverage.
   A new business needs its own labels, data and validation.
   Weak suggestions are refused by a threshold, and the decision to save belongs to the person with authority.
-  [The design and the measured results](../AI.md) (Vietnamese)
+  [The design and the measured results](../02_build/AI.md) (Vietnamese)
 
 ### QĐ-10: Authoring models with AI through drafts a person applies
 

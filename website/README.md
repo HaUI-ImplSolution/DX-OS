@@ -24,8 +24,10 @@ npm run build      # ra build/, báo lỗi khi có link hỏng
 | `src/pages/index.js` | Trang chủ |
 
 Thêm một tài liệu: tạo tệp `.md` trong `docs/`, rồi thêm id của nó vào `sidebars.js`; bước `Docs` của CI báo khi một tài liệu chưa có trong thanh bên.
-Tài liệu sản phẩm (`docs/MODEL.md`, `docs/OPERATIONS.md` và các tệp khác ở danh sách đầu `scripts/sync-docs.mjs`) viết ở `docs/` và `deploy/` của repository; `npm run build` và `npm start` chép chúng vào `docs/tai-lieu/` (không commit), đổi liên kết giữa các tệp thành liên kết trong trang và liên kết sang các tệp khác thành liên kết GitHub.
+Tài liệu sản phẩm (`docs/02_build/MODEL.md`, `docs/04_operate/OPERATIONS.md` và các tệp khác ở danh sách đầu `scripts/sync-docs.mjs`) viết ở `docs/` và `deploy/` của repository; `npm run build` và `npm start` chép chúng vào `docs/tai-lieu/` (không commit), đổi liên kết giữa các tệp thành liên kết trong trang và liên kết sang các tệp khác thành liên kết GitHub.
 Thêm một tài liệu sản phẩm: thêm dòng vào danh sách đó và id `tai-lieu/<trang>` vào `sidebars.js`.
+`sidebars.js` có hai thanh bên: `docs` (mục Tài liệu, chia theo hành trình đọc) và `developers` (mục Nhà phát triển); mỗi trang thuộc đúng một thanh bên, thanh bên kia chỉ nhắc bằng một dòng ghi chú.
+`src/theme/DocSidebarItem/Category/` nhớ nhóm nào đang thu gọn khi người đọc chuyển giữa hai thanh bên.
 Thêm bản tiếng Anh của một tài liệu sản phẩm: viết `docs/en/<TÊN>_EN.md` (cho `docs/<TÊN>.md`; `ARCHITECTURE.md` ở gốc có `docs/en/ARCHITECTURE_EN.md`) (tiêu đề tiếng Anh, liên kết tới tài liệu khác viết như bản Việt nhưng trỏ `_EN` khi trang đó đã dịch), rồi chạy `npm run build`.
 Script sinh trang tiếng Anh, gắn cho mỗi tiêu đề mã neo của tiêu đề tiếng Việt cùng vị trí và đổi các liên kết theo; trang chưa dịch hiện bản tiếng Việt.
 Trang viết riêng cho trang docs (giới thiệu, hướng dẫn theo vai, hình ảnh) có bản tiếng Anh nằm trực tiếp ở `i18n/en/docusaurus-plugin-content-docs/current/`, cùng đường dẫn với bản Việt.

@@ -3,9 +3,9 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
   "version": 1,
-  "serialNumber": "urn:uuid:0e44e794-94a3-4b33-bcc0-b1e16c7b057a",
+  "serialNumber": "urn:uuid:8b71a7dd-af70-485f-a09a-02db83f5b1e2",
   "metadata": {
-    "timestamp": "2026-12-14T13:10:41.804Z",
+    "timestamp": "2026-12-14T16:44:43.489Z",
     "tools": {
       "components": [
         {
@@ -909,8 +909,8 @@
     {
       "type": "library",
       "name": "ra-i18n-polyglot",
-      "version": "5.15.7",
-      "bom-ref": "dx-os-frontend@2.3.0|ra-i18n-polyglot@5.15.7",
+      "version": "5.15.8",
+      "bom-ref": "dx-os-frontend@2.3.0|ra-i18n-polyglot@5.15.8",
       "description": "Polyglot i18n provider for react-admin",
       "licenses": [
         {
@@ -920,7 +920,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/ra-i18n-polyglot@5.15.7",
+      "purl": "pkg:npm/ra-i18n-polyglot@5.15.8",
       "externalReferences": [
         {
           "url": "git+https://github.com/marmelab/react-admin.git",
@@ -938,12 +938,12 @@
           "comment": "as detected from PackageJson property \"bugs.url\""
         },
         {
-          "url": "https://registry.npmjs.org/ra-i18n-polyglot/-/ra-i18n-polyglot-5.15.7.tgz",
+          "url": "https://registry.npmjs.org/ra-i18n-polyglot/-/ra-i18n-polyglot-5.15.8.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "94dce714f4eab5d07dac477498b26c221cf7340ead464cc1006bb3fd29072cef2b56243988bc7d1070876ac7a7b1f822567382fa3abc45e5f2a394dd375b6f02"
+              "content": "d476cc835b50baa98ef464a8712fe125012386d8ece975163b8328da43e1ba77b646a85df5d70c3f7f4d80d509a50ca44c61a8ac3aa481457df63cd7e22e246b"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -959,8 +959,8 @@
     {
       "type": "library",
       "name": "ra-language-english",
-      "version": "5.15.7",
-      "bom-ref": "dx-os-frontend@2.3.0|ra-language-english@5.15.7",
+      "version": "5.15.8",
+      "bom-ref": "dx-os-frontend@2.3.0|ra-language-english@5.15.8",
       "author": "François Zaninotto",
       "description": "English messages for react-admin, the frontend framework for building admin applications on top of REST/GraphQL services",
       "licenses": [
@@ -971,7 +971,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/ra-language-english@5.15.7",
+      "purl": "pkg:npm/ra-language-english@5.15.8",
       "externalReferences": [
         {
           "url": "git+https://github.com/marmelab/react-admin.git",
@@ -989,12 +989,12 @@
           "comment": "as detected from PackageJson property \"bugs.url\""
         },
         {
-          "url": "https://registry.npmjs.org/ra-language-english/-/ra-language-english-5.15.7.tgz",
+          "url": "https://registry.npmjs.org/ra-language-english/-/ra-language-english-5.15.8.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "5434ab4f9dd269012f51403545fabe45fa823421b119dd8afbfd81b01245b99eb506560ce52e7b68e07f00bd7440f52626aae48916c012840343f06e48313504"
+              "content": "f590548512d2c68b6e28af68f35342a3f7972a09f1c38d45096806cb680958cf02d1126e4439a57a1ffcfd7e31491f22dccb2c208c8d3d6c76ca4986d1c5e13b"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -1010,8 +1010,8 @@
     {
       "type": "library",
       "name": "react-admin",
-      "version": "5.15.7",
-      "bom-ref": "dx-os-frontend@2.3.0|react-admin@5.15.7",
+      "version": "5.15.8",
+      "bom-ref": "dx-os-frontend@2.3.0|react-admin@5.15.8",
       "description": "A frontend Framework for building admin applications on top of REST services, using ES6, React and Material UI",
       "licenses": [
         {
@@ -1021,7 +1021,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/react-admin@5.15.7",
+      "purl": "pkg:npm/react-admin@5.15.8",
       "externalReferences": [
         {
           "url": "git+https://github.com/marmelab/react-admin.git",
@@ -1039,12 +1039,12 @@
           "comment": "as detected from PackageJson property \"bugs.url\""
         },
         {
-          "url": "https://registry.npmjs.org/react-admin/-/react-admin-5.15.7.tgz",
+          "url": "https://registry.npmjs.org/react-admin/-/react-admin-5.15.8.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "863e15ea13d8ff2c34d57faacdc7b17a4af14c1ebe48d152fba970492dd045f579dce9cf965616bcfe0f17bbc301337d8be13bef1f7d06025a0e40360d915c99"
+              "content": "531d2108de88772bce6e29f5e27a3a239fcf6e043f42bfdb46be97bcc2d35e0b6df97eafbf808daacb85a9437964704cefc50ed8fcf8eb5534624b886970e79a"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -3614,8 +3614,8 @@
     {
       "type": "library",
       "name": "ra-core",
-      "version": "5.15.7",
-      "bom-ref": "dx-os-frontend@2.3.0|ra-core@5.15.7",
+      "version": "5.15.8",
+      "bom-ref": "dx-os-frontend@2.3.0|ra-core@5.15.8",
       "description": "Core components of react-admin, a frontend Framework for building admin applications on top of REST services, using ES6, React",
       "licenses": [
         {
@@ -3625,7 +3625,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/ra-core@5.15.7",
+      "purl": "pkg:npm/ra-core@5.15.8",
       "externalReferences": [
         {
           "url": "git+https://github.com/marmelab/react-admin.git",
@@ -3643,12 +3643,12 @@
           "comment": "as detected from PackageJson property \"bugs.url\""
         },
         {
-          "url": "https://registry.npmjs.org/ra-core/-/ra-core-5.15.7.tgz",
+          "url": "https://registry.npmjs.org/ra-core/-/ra-core-5.15.8.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "dbb16fffad2412da6ee099559dbf61f7048f99ac1a6c10cd82b908122828554ecf5f13a04eb54dfdde60638ea03c1431e7d8a5daa7409bffe3a6ae6b2e922616"
+              "content": "7114f27270b76c2d1c66de96821038b4dccc0e7282e93607457e13770463a5f9279fa52c81198cda45aec2ec216d4288c3262d7b61bd2aacbf511213de204265"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -3716,8 +3716,8 @@
     {
       "type": "library",
       "name": "ra-ui-materialui",
-      "version": "5.15.7",
-      "bom-ref": "dx-os-frontend@2.3.0|ra-ui-materialui@5.15.7",
+      "version": "5.15.8",
+      "bom-ref": "dx-os-frontend@2.3.0|ra-ui-materialui@5.15.8",
       "description": "UI Components for react-admin with Material UI",
       "licenses": [
         {
@@ -3727,7 +3727,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/ra-ui-materialui@5.15.7",
+      "purl": "pkg:npm/ra-ui-materialui@5.15.8",
       "externalReferences": [
         {
           "url": "git+https://github.com/marmelab/react-admin.git",
@@ -3745,12 +3745,12 @@
           "comment": "as detected from PackageJson property \"bugs.url\""
         },
         {
-          "url": "https://registry.npmjs.org/ra-ui-materialui/-/ra-ui-materialui-5.15.7.tgz",
+          "url": "https://registry.npmjs.org/ra-ui-materialui/-/ra-ui-materialui-5.15.8.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "579af33b5e8459dbdcae3e3f10c21a51094fc169148aef54f09c590a78cff54b415201095367b22e1b09e7165cdb27af61c2d64e205b275a4a0da3d101e5a92d"
+              "content": "84e6cecf7e98a430149ca5fe76654b89275710a2c3675b13525e383b6250ab0f50df7543023d6173cdde76e29a8805a7545052e7917913758bb3ed86f36eb992"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -10102,9 +10102,9 @@
         "dx-os-frontend@2.3.0|monaco-editor@0.57.0",
         "dx-os-frontend@2.3.0|monaco-yaml@5.5.1",
         "dx-os-frontend@2.3.0|oidc-client-ts@3.5.0",
-        "dx-os-frontend@2.3.0|ra-i18n-polyglot@5.15.7",
-        "dx-os-frontend@2.3.0|ra-language-english@5.15.7",
-        "dx-os-frontend@2.3.0|react-admin@5.15.7",
+        "dx-os-frontend@2.3.0|ra-i18n-polyglot@5.15.8",
+        "dx-os-frontend@2.3.0|ra-language-english@5.15.8",
+        "dx-os-frontend@2.3.0|react-admin@5.15.8",
         "dx-os-frontend@2.3.0|react-dom@18.3.1",
         "dx-os-frontend@2.3.0|react-router-dom@7.18.7",
         "dx-os-frontend@2.3.0|react@18.3.1",
@@ -10261,30 +10261,30 @@
       ]
     },
     {
-      "ref": "dx-os-frontend@2.3.0|ra-i18n-polyglot@5.15.7",
+      "ref": "dx-os-frontend@2.3.0|ra-i18n-polyglot@5.15.8",
       "dependsOn": [
         "dx-os-frontend@2.3.0|node-polyglot@2.6.0",
-        "dx-os-frontend@2.3.0|ra-core@5.15.7"
+        "dx-os-frontend@2.3.0|ra-core@5.15.8"
       ]
     },
     {
-      "ref": "dx-os-frontend@2.3.0|ra-language-english@5.15.7",
+      "ref": "dx-os-frontend@2.3.0|ra-language-english@5.15.8",
       "dependsOn": [
-        "dx-os-frontend@2.3.0|ra-core@5.15.7"
+        "dx-os-frontend@2.3.0|ra-core@5.15.8"
       ]
     },
     {
-      "ref": "dx-os-frontend@2.3.0|react-admin@5.15.7",
+      "ref": "dx-os-frontend@2.3.0|react-admin@5.15.8",
       "dependsOn": [
         "dx-os-frontend@2.3.0|@emotion/react@11.14.0",
         "dx-os-frontend@2.3.0|@emotion/styled@11.14.1",
         "dx-os-frontend@2.3.0|@mui/icons-material@6.5.0",
         "dx-os-frontend@2.3.0|@mui/material@6.5.0",
         "dx-os-frontend@2.3.0|@tanstack/react-query@5.105.1",
-        "dx-os-frontend@2.3.0|ra-core@5.15.7",
-        "dx-os-frontend@2.3.0|ra-i18n-polyglot@5.15.7",
-        "dx-os-frontend@2.3.0|ra-language-english@5.15.7",
-        "dx-os-frontend@2.3.0|ra-ui-materialui@5.15.7",
+        "dx-os-frontend@2.3.0|ra-core@5.15.8",
+        "dx-os-frontend@2.3.0|ra-i18n-polyglot@5.15.8",
+        "dx-os-frontend@2.3.0|ra-language-english@5.15.8",
+        "dx-os-frontend@2.3.0|ra-ui-materialui@5.15.8",
         "dx-os-frontend@2.3.0|react-dom@18.3.1",
         "dx-os-frontend@2.3.0|react-hook-form@7.91.0",
         "dx-os-frontend@2.3.0|react-router-dom@7.18.7",
@@ -10574,7 +10574,7 @@
       ]
     },
     {
-      "ref": "dx-os-frontend@2.3.0|ra-core@5.15.7",
+      "ref": "dx-os-frontend@2.3.0|ra-core@5.15.8",
       "dependsOn": [
         "dx-os-frontend@2.3.0|@marmelab/query-string@7.1.4",
         "dx-os-frontend@2.3.0|@tanstack/react-query@5.105.1",
@@ -10601,7 +10601,7 @@
       ]
     },
     {
-      "ref": "dx-os-frontend@2.3.0|ra-ui-materialui@5.15.7",
+      "ref": "dx-os-frontend@2.3.0|ra-ui-materialui@5.15.8",
       "dependsOn": [
         "dx-os-frontend@2.3.0|@marmelab/query-string@7.1.4",
         "dx-os-frontend@2.3.0|@mui/icons-material@6.5.0",
@@ -10618,7 +10618,7 @@
         "dx-os-frontend@2.3.0|inflection@3.0.2",
         "dx-os-frontend@2.3.0|jsonexport@3.2.0",
         "dx-os-frontend@2.3.0|lodash@4.18.1",
-        "dx-os-frontend@2.3.0|ra-core@5.15.7",
+        "dx-os-frontend@2.3.0|ra-core@5.15.8",
         "dx-os-frontend@2.3.0|react-dom@18.3.1",
         "dx-os-frontend@2.3.0|react-dropzone@14.4.1",
         "dx-os-frontend@2.3.0|react-error-boundary@4.1.2",

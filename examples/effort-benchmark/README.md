@@ -38,11 +38,11 @@ Danh sách hàm cố định trong script; `--details` xuất từng hàm và kh
 **Mức giảm số dòng: `(347 − 28) / 347 × 100 = 91,93%`.**
 Đây là tỷ lệ giảm lượng mã/khai báo trong phạm vi đã nêu, không phải tỷ lệ giảm số giờ lao động.
 Core tái sử dụng mã nền tảng và giao diện sinh từ metadata; công cụ đo và bản sửa nền tảng #268 không được tính là mã riêng của ứng dụng ticket.
-Theo [quy tắc đếm của dự án](../../docs/TARGETS.md), mẫu này thuộc mức 2, chỉ có khai báo mô hình.
+Theo quy tắc đếm của [`tools/count_own_code.py`](../../tools/count_own_code.py), mẫu này thuộc mức 2, chỉ có khai báo mô hình.
 
 ## Kiểm chức năng và thời gian áp dụng
 
-Kiểm cùng [support.yaml](./support.yaml) trên Core đã tích hợp [PR #268](https://github.com/HaUI-ImplSolution/DX-OS/pull/268): tạo phiếu → tải tệp → giao việc → nhập kết quả → người nộp đánh giá và đóng → xem lịch sử.
+Kiểm cùng [support.yaml](./support.yaml) trên Core đã tích hợp [PR #268](https://github.com/KhuongSpring/DX-OS/pull/268): tạo phiếu → tải tệp → giao việc → nhập kết quả → người nộp đánh giá và đóng → xem lịch sử.
 Cả **33 kiểm API và 9 bước UI đạt**, gồm chặn xem phiếu người khác, chặn xử lý sai người được giao, yêu cầu đủ kết quả/đánh giá và giữ tệp sau khi đóng.
 
 | Thao tác trên nền tảng đã sẵn sàng | Thời gian đo |
@@ -71,7 +71,7 @@ python3 examples/effort-benchmark/measure.py --details
 
 Đầu ra `--details` phải khớp trường `measurement` trong dữ liệu nếu YAML và hai mốc nguồn không đổi.
 Ref, file hoặc hàm thiếu làm công cụ thoát 1; chọn `--baseline` hoặc `--core` khác là một phép so sánh mới.
-Để kiểm lại luồng, dựng stack riêng theo [TESTING](../../docs/TESTING.md#3-dựng-stack), áp dụng YAML, tạo tài khoản REQUESTER/AGENT rồi thực hiện các việc trong bảng chức năng.
+Để kiểm lại luồng, dựng stack riêng theo [TESTING](../../docs/04_operate/TESTING.md#3-dựng-stack), áp dụng YAML, tạo tài khoản REQUESTER/AGENT rồi thực hiện các việc trong bảng chức năng.
 
 ## Giấy phép
 

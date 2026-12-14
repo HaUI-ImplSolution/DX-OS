@@ -9,7 +9,7 @@
 
 The pairs are the Vietnamese document and its English version:
 
-- docs/NAME.md and docs/en/NAME_EN.md, and ARCHITECTURE.md and docs/en/ARCHITECTURE_EN.md; the site publishes the English ones;
+- docs/GROUP/NAME.md and docs/en/GROUP/NAME_EN.md, and ARCHITECTURE.md and docs/en/ARCHITECTURE_EN.md; the site publishes the English ones;
 - README.md and README_EN.md;
 - website/docs/PATH and website/i18n/en/docusaurus-plugin-content-docs/current/PATH, the pages that are written for the site.
 
@@ -29,7 +29,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "docs" / "translations.json"
-SITE = Path("website/i18n/en/docusaurus-plugin-content-docs/current")
+# The two workspaces of the docs site: website/docs (general) and website/developers, each with its English folder.
+SITES = {
+    Path("website/docs"): Path("website/i18n/en/docusaurus-plugin-content-docs/current"),
+    Path("website/developers"): Path("website/i18n/en/docusaurus-plugin-content-docs-developers/current"),
+}
 # Pages whose English version is built differently from the original on purpose: the English gallery has no section for
 # the English interface. They are still checked for changes.
 OTHER_STRUCTURE = {"website/docs/hinh-anh.mdx"}
@@ -37,20 +41,21 @@ OTHER_STRUCTURE = {"website/docs/hinh-anh.mdx"}
 
 def vietnamese_of(english: Path) -> str:
     """The Vietnamese original of an English document of docs/en, which sits in docs/ or at the root."""
-    name = re.sub(r"_EN\.md$", ".md", english.name)
+    name = re.sub(r"_EN\.md$", ".md", english.relative_to(ROOT / "docs" / "en").as_posix())
     return ("docs/" + name) if (ROOT / "docs" / name).exists() else name
 
 
 def pairs() -> dict[str, str]:
     """Vietnamese path -> English path, for every English document of the repository."""
     found = {"README.md": "README_EN.md"}
-    for path in sorted((ROOT / "docs" / "en").glob("*_EN.md")):
+    for path in sorted((ROOT / "docs" / "en").rglob("*_EN.md")):
         found[vietnamese_of(path)] = path.relative_to(ROOT).as_posix()
-    for path in sorted((ROOT / SITE).rglob("*")):
-        relative = path.relative_to(ROOT / SITE)
-        # tai-lieu is generated from docs/en by website/scripts/sync-docs.mjs and is not committed
-        if path.is_file() and path.suffix in (".md", ".mdx") and relative.parts[0] != "tai-lieu":
-            found[(Path("website/docs") / relative).as_posix()] = (SITE / relative).as_posix()
+    for vietnamese_root, site in SITES.items():
+        for path in sorted((ROOT / site).rglob("*")):
+            relative = path.relative_to(ROOT / site)
+            # tai-lieu is generated from docs/en by website/scripts/sync-docs.mjs and is not committed
+            if path.is_file() and path.suffix in (".md", ".mdx") and relative.parts[0] != "tai-lieu":
+                found[(vietnamese_root / relative).as_posix()] = (site / relative).as_posix()
     return found
 
 
@@ -107,7 +112,7 @@ def main(argv: list[str]) -> int:
         return 0
 
     problems = []
-    for english in sorted((ROOT / "docs" / "en").glob("*_EN.md")):
+    for english in sorted((ROOT / "docs" / "en").rglob("*_EN.md")):
         original = vietnamese_of(english)
         if not (ROOT / original).exists():
             problems.append(f"{english.relative_to(ROOT)}: there is no Vietnamese original {original}")

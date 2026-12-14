@@ -9,19 +9,17 @@
 > Changing the business means changing the file, not the code.
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
-[![Release](https://img.shields.io/github/v/release/HaUI-ImplSolution/DX-OS)](https://github.com/HaUI-ImplSolution/DX-OS/releases)
+[![Release](https://img.shields.io/github/v/release/KhuongSpring/DX-OS)](https://github.com/KhuongSpring/DX-OS/releases)
 [![SBOM](https://img.shields.io/badge/SBOM-CycloneDX-informational.svg)](./sbom/README.md)
-[![REUSE status](https://api.reuse.software/badge/github.com/HaUI-ImplSolution/DX-OS)](https://api.reuse.software/info/github.com/HaUI-ImplSolution/DX-OS)
+[![REUSE status](https://api.reuse.software/badge/github.com/KhuongSpring/DX-OS)](https://api.reuse.software/info/github.com/KhuongSpring/DX-OS)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16682/badge)](https://www.bestpractices.dev/projects/16682)
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/HaUI-ImplSolution/DX-OS/badge)](https://scorecard.dev/viewer/?uri=github.com/HaUI-ImplSolution/DX-OS)<br>
-[![Platform](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-platform.yml/badge.svg)](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-platform.yml)
-[![Backend](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-backend.yml/badge.svg)](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-backend.yml)
-[![Frontend](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-frontend.yml/badge.svg)](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-frontend.yml)
-[![Compliance](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-compliance.yml/badge.svg)](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-compliance.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/KhuongSpring/DX-OS/badge)](https://scorecard.dev/viewer/?uri=github.com/KhuongSpring/DX-OS)<br>
+[![Platform](https://github.com/KhuongSpring/DX-OS/actions/workflows/ci-platform.yml/badge.svg)](https://github.com/KhuongSpring/DX-OS/actions/workflows/ci-platform.yml)
+[![Backend](https://github.com/KhuongSpring/DX-OS/actions/workflows/ci-backend.yml/badge.svg)](https://github.com/KhuongSpring/DX-OS/actions/workflows/ci-backend.yml)
+[![Frontend](https://github.com/KhuongSpring/DX-OS/actions/workflows/ci-frontend.yml/badge.svg)](https://github.com/KhuongSpring/DX-OS/actions/workflows/ci-frontend.yml)
+[![Compliance](https://github.com/KhuongSpring/DX-OS/actions/workflows/ci-compliance.yml/badge.svg)](https://github.com/KhuongSpring/DX-OS/actions/workflows/ci-compliance.yml)
 
-**[Try it](#try-it)** · **[Quick start](./docs/en/QUICKSTART_EN.md)** · **[Docs](https://haui-implsolution.github.io/DX-OS/en/)** · **[Features](./docs/en/FEATURES_EN.md)** · **[Changelog](./CHANGELOG.md)**
-
-Entry of the **OLP Open Source Software 2026** contest, DX-OS track (VFOSSA), by team **HaUI-ImplSolution**, School of Information and Communication Technology, Hanoi University of Industry.
+**[Try it](#try-it)** · **[Quick start](./docs/en/01_start/QUICKSTART_EN.md)** · **[Docs](https://khuongspring.github.io/DX-OS/en/)** · **[Features](./docs/en/01_start/FEATURES_EN.md)** · **[Changelog](./CHANGELOG.md)**
 
 ## Overview
 
@@ -30,7 +28,7 @@ Each new business need usually means building login, permissions, file storage a
 
 DX-OS builds that shared part once, as a core that is not tied to any business.
 The person deploying it only describes the business in one model file; changing the business means changing the file, not the code.
-How to write the file and the ready templates are in [`docs/MODEL_EN.md`](./docs/en/MODEL_EN.md).
+How to write the file and the ready templates are in [`docs/en/02_build/MODEL_EN.md`](./docs/en/02_build/MODEL_EN.md).
 
 The whole system is assembled from open-source software under OSI-approved licenses, installs on your own machine, and the data stays there.
 
@@ -58,7 +56,7 @@ Details are in [`ROADMAP.md`](./ROADMAP.md) (Vietnamese).
 - **A business assistant that runs on site:** an AI model trained by the team suggests how to fill in a record, with the evidence; the user confirms before anything is saved.
 - **Installs with two commands, with the everyday tools included:** it runs on one machine with Docker and the data never leaves it; Vietnamese PDF documents, spreadsheet import, archiving, virus scanning and encrypted backup come ready.
 
-The full list is in [`docs/FEATURES_EN.md`](./docs/en/FEATURES_EN.md); each feature is matched with its test in the [evidence matrix](https://haui-implsolution.github.io/DX-OS/docs/evidence-matrix).
+The full list is in [`docs/en/01_start/FEATURES_EN.md`](./docs/en/01_start/FEATURES_EN.md); each feature is matched with its test in the [evidence matrix](https://khuongspring.github.io/DX-OS/docs/evidence-matrix).
 
 ## How it works
 
@@ -84,14 +82,14 @@ A record from the moment it is filed to its approval and printout:
 
 The core is assembled from open-source software as it is, with no change to upstream code: APISIX, Keycloak, PostgreSQL, SeaweedFS, Flowable and ClamAV.
 The version and license of each component are in [`DEPENDENCIES.txt`](./DEPENDENCIES.txt) and [`sbom/`](./sbom/README.md).
-The detailed diagrams are in [`docs/en/ARCHITECTURE_EN.md`](./docs/en/ARCHITECTURE_EN.md); how to write a model file is in [`docs/MODEL_EN.md`](./docs/en/MODEL_EN.md).
+The detailed diagrams are in [`docs/en/ARCHITECTURE_EN.md`](./docs/en/ARCHITECTURE_EN.md); how to write a model file is in [`docs/en/02_build/MODEL_EN.md`](./docs/en/02_build/MODEL_EN.md).
 
 ## Quick start
 
 You need a Linux machine (or WSL2 on Windows) with Docker and Compose v2; no source code is needed.
 
 ```bash
-curl -fsSL https://github.com/HaUI-ImplSolution/DX-OS/releases/latest/download/dxos-install.sh | bash
+curl -fsSL https://github.com/KhuongSpring/DX-OS/releases/latest/download/dxos-install.sh | bash
 dxos start
 ```
 
@@ -101,33 +99,22 @@ The installer downloads the latest release, checks its SHA-256 and installs it i
 2. Sign in at `http://localhost:9080/console` as `admin` and change the password.
 3. Open **Model**, click **From a template**, pick one, preview the plan and apply it.
 
-- **Connect your own application:** the [quick start](./docs/en/QUICKSTART_EN.md) has two paths, without code and with code.
-- **Only the API platform:** `dxos start --core`, see [Core-only mode](./docs/OPERATIONS.md#chế-độ-chỉ-lõi) (Vietnamese).
+- **Connect your own application:** [connect your application](./docs/en/01_start/CONNECT_EN.md) and [choose how to connect](./docs/en/03_integrate/README_EN.md).
+- **Only the API platform:** `dxos start --core`, see [Core-only mode](./docs/04_operate/OPERATIONS.md#chế-độ-chỉ-lõi) (Vietnamese).
 - **Build from source:** see [`CONTRIBUTING.md`](./CONTRIBUTING.md) (Vietnamese).
-- **Deploy to a server with a domain:** [`docs/DEPLOY.md`](./docs/DEPLOY.md) (Vietnamese).
-- **Machine requirements, the `dxos` commands, backup and troubleshooting:** [`docs/OPERATIONS.md`](./docs/OPERATIONS.md) (Vietnamese).
+- **Deploy to a server with a domain:** [`docs/04_operate/DEPLOY.md`](./docs/04_operate/DEPLOY.md) (Vietnamese).
+- **Machine requirements, the `dxos` commands, backup and troubleshooting:** [`docs/04_operate/OPERATIONS.md`](./docs/04_operate/OPERATIONS.md) (Vietnamese).
 
 ## Try it
 
-A public instance runs at <https://khuongdev.io.vn/> with the student one-stop model and sample records in several states.
-Pick a role to sign in; the shared password and the 15-minute demo script are in [`docs/DEMO.md`](./docs/DEMO.md#phương-án-dự-phòng-bản-công-khai) (Vietnamese).
+After installing, `dxos demo` applies the student one-stop model with four test accounts and 40 sample records in several states; the password is printed when the command runs.
+How to walk through one round of filing, handling and approving is in [`docs/01_start/DEMO.md`](./docs/01_start/DEMO.md) (Vietnamese).
 
 | To see | Sign in as |
 |---|---|
 | A student filing a record | `judge_student` |
 | An officer handling the records of one office | `judge_officer` or `judge_officer2` |
 | A supervisor reading every record, with statistics | `judge_supervisor` |
-
-On a self-hosted install, `dxos demo` creates the same four accounts with 40 sample records.
-
-## For judges
-
-The [For judges](https://haui-implsolution.github.io/DX-OS/docs/danh-cho-giam-khao) page (Vietnamese) gathers three ways to check for yourself, a table matching each requirement of the brief with its evidence, and the automated checks that run.
-The shortest way to check DX-OS:
-
-1. Open the running instance at <https://khuongdev.io.vn/>, sign in as described in [Try it](#try-it), then follow the [15-minute demo script](./docs/DEMO.md) (Vietnamese).
-2. Or install it yourself with the two commands in [Quick start](#quick-start).
-3. Match each feature with its test in the [evidence matrix](https://haui-implsolution.github.io/DX-OS/docs/evidence-matrix), and the repository against the scoring scale in the [PoF audit](https://haui-implsolution.github.io/DX-OS/docs/pof-audit) (both Vietnamese).
 
 ## Known limits
 
@@ -144,30 +131,31 @@ The shortest way to check DX-OS:
 
 **Left out on purpose**
 
-- Digital signatures, a secret vault, masking of single fields and multi-tenancy across organizations: they lie outside the four services the brief requires, and the deployer attaches them at the edge of the core; isolation today is per model.
+- Digital signatures, a secret vault, masking of single fields and multi-tenancy across organizations: they lie outside the four base services of the core, and the deployer attaches them at the edge of the core; isolation today is per model.
 - A digital twin of devices: a reading becomes an incident case with the same process and permissions as any other case, and the core keeps no real-time state.
 
 The full list and the reasons are in [`BACKLOG.md`](./docs/dynamic-core/BACKLOG.md) (Vietnamese); where the project goes next is in [`ROADMAP.md`](./ROADMAP.md) (Vietnamese).
 
 ## Documentation
 
-Docs site: <https://haui-implsolution.github.io/DX-OS/en/>, in English for the features, the quick start, the model file, the API, the architecture, monitoring, integrations, extension points, reporting, storage, sizing, the glossary and the guides by role; each of these has an English file with the suffix `_EN` in `docs/en/`; the other documents are in Vietnamese only, and the full table of contents by folder is in [`docs/README.md`](./docs/README.md).
+Docs site: <https://khuongspring.github.io/DX-OS/en/>, in English for the features, the quick start, the model file, the API, the architecture, monitoring, integrations, extension points, reporting, storage, sizing, the glossary and the guides by role; each of these has an English file with the suffix `_EN` in `docs/en/`, in the same folders as the Vietnamese one; the other documents are in Vietnamese only, and the full table of contents by folder is in [`docs/README.md`](./docs/README.md).
 
 | You need | See |
 |---|---|
-| From a clean machine to a working process, or connecting your own application | [`docs/QUICKSTART_EN.md`](./docs/en/QUICKSTART_EN.md) |
-| Using the system by role, screenshots and videos | [submitters](https://haui-implsolution.github.io/DX-OS/en/docs/huong-dan/nguoi-nop), [handlers](https://haui-implsolution.github.io/DX-OS/en/docs/huong-dan/nguoi-xu-ly), [deployers](https://haui-implsolution.github.io/DX-OS/en/docs/huong-dan/nguoi-trien-khai), [the gallery page](https://haui-implsolution.github.io/DX-OS/en/docs/hinh-anh) |
-| Writing a model file | [`docs/MODEL_EN.md`](./docs/en/MODEL_EN.md) |
-| AI in DX-OS: the business assistant and AI model authoring | [`docs/AI.md`](./docs/AI.md), [`authoring/README.md`](./authoring/README.md) (both Vietnamese) |
-| Calling the API, building extension services and webhooks | [`docs/API_EN.md`](./docs/en/API_EN.md), [`docs/EXTENSIONS_EN.md`](./docs/en/EXTENSIONS_EN.md); and the OpenAPI specification (`/v3/api-docs`) of the running backend |
-| Deploy, the `dxos` commands, backup, troubleshooting, monitoring | [`docs/DEPLOY.md`](./docs/DEPLOY.md) (Vietnamese), [`docs/OPERATIONS.md`](./docs/OPERATIONS.md) (Vietnamese), [`docs/MONITORING_EN.md`](./docs/en/MONITORING_EN.md) |
-| Architecture, testing and the glossary | [`docs/en/ARCHITECTURE_EN.md`](./docs/en/ARCHITECTURE_EN.md), [`docs/TESTING.md`](./docs/TESTING.md) (Vietnamese), [`docs/GLOSSARY_EN.md`](./docs/en/GLOSSARY_EN.md) |
+| From a clean machine to a working process | [`docs/en/01_start/QUICKSTART_EN.md`](./docs/en/01_start/QUICKSTART_EN.md) |
+| Connecting your own application: machine accounts, the API, webhooks, existing users | [`docs/en/01_start/CONNECT_EN.md`](./docs/en/01_start/CONNECT_EN.md), [`docs/en/03_integrate/README_EN.md`](./docs/en/03_integrate/README_EN.md), [the Developers area](https://khuongspring.github.io/DX-OS/en/developers/) |
+| Using the system by role, screenshots and videos | [submitters](https://khuongspring.github.io/DX-OS/en/docs/huong-dan/nguoi-nop), [handlers](https://khuongspring.github.io/DX-OS/en/docs/huong-dan/nguoi-xu-ly), [deployers](https://khuongspring.github.io/DX-OS/en/developers/docs/huong-dan/nguoi-trien-khai), [the gallery page](https://khuongspring.github.io/DX-OS/en/docs/hinh-anh) |
+| Writing a model file | [`docs/en/02_build/MODEL_EN.md`](./docs/en/02_build/MODEL_EN.md) |
+| AI in DX-OS: the business assistant and AI model authoring | [`docs/02_build/AI.md`](./docs/02_build/AI.md), [`authoring/README.md`](./authoring/README.md) (both Vietnamese) |
+| Calling the API, building extension services and webhooks | [`docs/en/03_integrate/API_EN.md`](./docs/en/03_integrate/API_EN.md), [`docs/en/03_integrate/EXTENSIONS_EN.md`](./docs/en/03_integrate/EXTENSIONS_EN.md); and the OpenAPI specification (`/v3/api-docs`) of the running backend |
+| Deploy, the `dxos` commands, backup, troubleshooting, monitoring | [`docs/04_operate/DEPLOY.md`](./docs/04_operate/DEPLOY.md) (Vietnamese), [`docs/04_operate/OPERATIONS.md`](./docs/04_operate/OPERATIONS.md) (Vietnamese), [`docs/en/04_operate/MONITORING_EN.md`](./docs/en/04_operate/MONITORING_EN.md) |
+| Architecture, testing and the glossary | [`docs/en/ARCHITECTURE_EN.md`](./docs/en/ARCHITECTURE_EN.md), [`docs/04_operate/TESTING.md`](./docs/04_operate/TESTING.md) (Vietnamese), [`docs/en/01_start/GLOSSARY_EN.md`](./docs/en/01_start/GLOSSARY_EN.md) |
 | Third-party components and licenses | [`DEPENDENCIES.txt`](./DEPENDENCIES.txt), [`NOTICE`](./NOTICE), [`sbom/`](./sbom/README.md) |
 
 ## Contributing
 
-- **Report a bug:** [open a bug report](https://github.com/HaUI-ImplSolution/DX-OS/issues/new?template=bug_report.yml).
-- **Suggest a feature:** [open a feature request](https://github.com/HaUI-ImplSolution/DX-OS/issues/new?template=feature_request.yml).
+- **Report a bug:** [open a bug report](https://github.com/KhuongSpring/DX-OS/issues/new?template=bug_report.yml).
+- **Suggest a feature:** [open a feature request](https://github.com/KhuongSpring/DX-OS/issues/new?template=feature_request.yml).
 - **Send code:** read [`CONTRIBUTING.md`](./CONTRIBUTING.md), which also holds the structure of the repository, and follow [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md).
 - **Security vulnerability:** do not post it in public, follow [`SECURITY.md`](./SECURITY.md).
 
@@ -187,4 +175,4 @@ ClamAV (GPL-2.0) runs as a separate service and talks over the network, with no 
 
 ## References
 
-[Contest topic](https://vfossa.vn/tin-tuc/gioi-thieu-mo-hinh-dx-os-va-chu-de-cuoc-thi-phan-mem-nguon-mo-olp-2026-761.html) · [DX-OS textbook](https://opendigitransform.gitbook.io/dx-os)
+[DX-OS textbook](https://opendigitransform.gitbook.io/dx-os)

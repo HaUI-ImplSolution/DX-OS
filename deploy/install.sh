@@ -10,7 +10,7 @@
 # writes <prefix>/deploy/.env with random secrets and links the dxos command into ~/.local/bin.
 # --upgrade replaces runtime files, keeps .env, data/ and apisix/local.yaml, adds the variables
 # a newer .env.example brings and sets the image tag.
-# Images are pulled from DXOS_IMAGE_PREFIX (default ghcr.io/haui-implsolution/dxos), nothing is built there;
+# Images are pulled from DXOS_IMAGE_PREFIX (default ghcr.io/khuongspring/dxos), nothing is built there;
 # DXOS_IMAGE_PREFIX and DXOS_IMAGE_TAG in the environment override the defaults (tests with local images).
 set -euo pipefail
 
@@ -34,7 +34,7 @@ source "$SOURCE/deploy/lib/runtime-files.sh"
 mkdir -p "${ARGS[0]:-${DXOS_HOME:-$HOME/.dxos}}"
 PREFIX="$(cd "${ARGS[0]:-${DXOS_HOME:-$HOME/.dxos}}" && pwd)"
 TAG="${DXOS_IMAGE_TAG:-${ARGS[1]:-latest}}"
-IMAGE_PREFIX="${DXOS_IMAGE_PREFIX:-ghcr.io/haui-implsolution/dxos}"
+IMAGE_PREFIX="${DXOS_IMAGE_PREFIX:-ghcr.io/khuongspring/dxos}"
 ENV_FILE="$PREFIX/deploy/.env"
 MANIFEST="$PREFIX/.dxos-files"
 BIN_DIR="${DXOS_BIN_DIR:-$HOME/.local/bin}"

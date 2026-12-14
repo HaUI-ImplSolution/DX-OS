@@ -1,7 +1,7 @@
 # Architecture
 
 The core takes a model file and serves the business that the file declares.
-The design direction and the full scope are in [`docs/dynamic-core/README.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/README.md) (Vietnamese); this document describes what already runs.
+The design direction and the full scope are in [`docs/dynamic-core/README.md`](https://github.com/KhuongSpring/DX-OS/blob/main/docs/dynamic-core/README.md) (Vietnamese); this document describes what already runs.
 
 ## 1. Three tiers
 
@@ -26,7 +26,7 @@ The design direction and the full scope are in [`docs/dynamic-core/README.md`](h
 
 ## 3. Identity and tokens
 
-Keycloak keeps the accounts, the passwords and the roles; the realm `dxos` is imported once from [`sso/realm-dxos.json`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/sso/realm-dxos.json).
+Keycloak keeps the accounts, the passwords and the roles; the realm `dxos` is imported once from [`sso/realm-dxos.json`](https://github.com/KhuongSpring/DX-OS/blob/main/sso/realm-dxos.json).
 
 | Client | Used for |
 |---|---|
@@ -43,7 +43,7 @@ Keycloak keeps the accounts, the passwords and the roles; the realm `dxos` is im
 - The platform role `ADMIN` is in `realm_access`, the roles of a model in `resource_access.dxos-m-<model>.roles`, and the unit in the claim `groups`.
 - APISIX checks the token at the edge; the backend checks the signature, the expiry and the audience `dxos-api` again.
 - Roles and units are read from the signed token, so a change of role or unit takes effect after at most about 5 minutes (a token lives for 300 seconds).
-- The Admin API of Keycloak 26.8 accepts only a token whose audience is its own, so `dxos-backend-admin` carries the scope `kc-admin-api`; see [`sso/README.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/sso/README.md) (Vietnamese).
+- The Admin API of Keycloak 26.8 accepts only a token whose audience is its own, so `dxos-backend-admin` carries the scope `kc-admin-api`; see [`sso/README.md`](https://github.com/KhuongSpring/DX-OS/blob/main/sso/README.md) (Vietnamese).
 - Projects (`engine.project`, `engine.model_project`, `engine.client_project`) group models and outside applications for administration; tokens and the permission to read and write data know nothing about projects, so a project is not an isolation boundary.
 - Members (`engine.project_member`, level `MEMBER` or `ADMIN`) divide the administration of users: the backend reads the scope of the caller from the database on every request (`UserScope`), so a project administrator sees and assigns only the roles of the models in their own project, and a change of level takes effect at once, without waiting for the token to expire.
 
@@ -143,7 +143,7 @@ The status of a record changes only through the workflow.
 - An action that declares `check: <target name>` asks that target before the status changes, inside the transaction that holds the record lock; when the target refuses, or does not answer according to `on_error`, the record stays as it is and a `check_denied` or `check_unavailable` row is written.
 - When the model has a webhook target (the key `webhook` or `DXOS_WEBHOOK_URL`), each history row also gets a `record.event` message in the outbox in the same transaction, sent with a signature and delivered in order within one record.
   Applying a model and changing accounts go through the topic `admin.event`; a receiver that missed messages pulls them again with `GET /api/v1/events`.
-  The message structure, the signature, retries and the target of kind `chat` are in [Integrating with outside systems](./INTEGRATIONS_EN.md).
+  The message structure, the signature, retries and the target of kind `chat` are in [DX-OS reports to outside systems](./03_integrate/INTEGRATIONS_EN.md).
 
 ## 8. Attachments and print templates
 
@@ -160,7 +160,7 @@ The status of a record changes only through the workflow.
 - Each successful account change, and each apply, rollback, resume or abandon of a model, writes an `audit_log` record with the actor taken from the token; a failed audit write leaves only a log line and the change still succeeds.
   `GET /api/v1/audit-logs` can be filtered by object (`targetType`, `targetId`).
 - A change made directly in the Keycloak Admin Console does not go through here; the administration events of Keycloak (kept 90 days) are the place to look.
-- The write actions and how to look them up are in [`docs/MONITORING.md`](./MONITORING_EN.md).
+- The write actions and how to look them up are in [`docs/04_operate/MONITORING.md`](./04_operate/MONITORING_EN.md).
 
 ## 10. Integrity and recovery
 
@@ -173,7 +173,7 @@ The status of a record changes only through the workflow.
 - **GitOps:** `dxos gitops` pulls, on a cycle, the infrastructure (`deploy/`, the entry configuration, the image tags) from a DX-OS repository and the model files from a repository of the deployer, verifies the signature of the commit if switched on, and then reports drift, waits for approval or applies on its own.
   Upgrading the infrastructure goes through `install.sh --upgrade` and `update.sh`.
 - **Backup:** `deploy/backup.sh` takes an encrypted backup of Postgres and the file store; `verify` loads the dump into a temporary Postgres and checks that every attachment is there.
-- How to do each task is in [`docs/OPERATIONS.md`](../OPERATIONS.md) and [`docs/INTEGRATIONS.md`](./INTEGRATIONS_EN.md).
+- How to do each task is in [`docs/04_operate/OPERATIONS.md`](../04_operate/OPERATIONS.md) and [`docs/03_integrate/INTEGRATIONS.md`](./03_integrate/INTEGRATIONS_EN.md).
 
 ## 11. Data
 
@@ -188,7 +188,7 @@ The status of a record changes only through the workflow.
 Flowable sets the `search_path` of the connection it uses to `engine` and does not give it back, so a query on a table outside `engine` always names the schema.
 
 - **Writing and reading:** the core service is the only write connection to the business data.
-  The role `report_ro` is read-only, sees every row of every business table and applies none of the `own`, `unit`, `assigned` permissions of the viewer, so it is given only to the operator's reporting tool; how to connect is in [`docs/REPORTING.md`](./REPORTING_EN.md).
+  The role `report_ro` is read-only, sees every row of every business table and applies none of the `own`, `unit`, `assigned` permissions of the viewer, so it is given only to the operator's reporting tool; how to connect is in [`docs/03_integrate/REPORTING.md`](./03_integrate/REPORTING_EN.md).
 - **Figures by permission:** the APIs below use the same rows and filters as the list, so row-level permissions apply; a reporting tool that needs row-level permissions uses them instead of `report_ro`.
   - `GET /api/v1/data/{model}/{entity}/stats`: overview figures.
   - `.../report`: group by a field and compute count, sum, average, minimum and maximum over a numeric field; the field names and the computations are checked against the model so no part of the request becomes SQL.
@@ -203,8 +203,8 @@ Flowable sets the `search_path` of the connection it uses to `engine` and does n
   The Keycloak Admin Console is not opened to the gateway by default.
 - The gateway checks the token for every API route; the routes that do not check a token are in a public list checked by `e2e/api/check_routes.py`.
 - `dxos start <file>...` brings model files in through `deploy/model/` and prints the result of `ModelBootstrap` for each file.
-- The service [`assistant/`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/assistant/README.md) (Vietnamese) suggests the value of a field, reading and writing through the Core API with the sign-in session of the user.
-  Its model is a Vietnamese record classifier that the team trained ([`tools/classifier/`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/tools/classifier/README.md), Vietnamese), running inside the process on the CPU with the weights packaged in the image.
+- The service [`assistant/`](https://github.com/KhuongSpring/DX-OS/blob/main/assistant/README.md) (Vietnamese) suggests the value of a field, reading and writing through the Core API with the sign-in session of the user.
+  Its model is a Vietnamese record classifier that the team trained ([`tools/classifier/`](https://github.com/KhuongSpring/DX-OS/blob/main/tools/classifier/README.md), Vietnamese), running inside the process on the CPU with the weights packaged in the image.
   It has its own SQLite and does not access the business database.
   It runs on an internal network with no route to the Internet.
   The Core checks the permissions together with `modelVersion` and `version` in the write transaction.
@@ -213,15 +213,15 @@ Flowable sets the `search_path` of the connection it uses to `engine` and does n
 - The agent of an administrator connects to this service over MCP at `/mcp` and signs in at Keycloak; the token of the agent reaches only the authoring service.
   Keycloak holds the sessions of agents; an administrator lists and ends them through the API of the core, and the authoring service refuses an ended session at the next request.
   It sits on its own network, reaches the core, Keycloak and the gateway, and has a way out of the stack.
-- Operation details are in [`docs/OPERATIONS.md`](../OPERATIONS.md), logs and audit in [`docs/MONITORING.md`](./MONITORING_EN.md), webhooks and tamper-evident history in [`docs/INTEGRATIONS.md`](./INTEGRATIONS_EN.md).
+- Operation details are in [`docs/04_operate/OPERATIONS.md`](../04_operate/OPERATIONS.md), logs and audit in [`docs/04_operate/MONITORING.md`](./04_operate/MONITORING_EN.md), webhooks and tamper-evident history in [`docs/03_integrate/INTEGRATIONS.md`](./03_integrate/INTEGRATIONS_EN.md).
 
 The path of a model draft authored with AI:
 
 ![Path of a draft: the agent or the administrator calls the authoring service, which asks the AI service, exchanges the token at Keycloak and saves a draft in dx-engine; the administrator reviews it and applies](../../website/docs/images/en/authoring-path.png)
 
-## 13. Match with the requirements of the brief
+## 13. Base services and technical principles
 
-| The brief requires | How it is met |
+| Base service | How it is met |
 |---|---|
 | Identity and SSO | Keycloak; roles generated from the model, user administration in the control panel |
 | API gateway | APISIX checks tokens, limits rates, routes |
@@ -230,7 +230,7 @@ The path of a model draft authored with AI:
 | Workflow engine | Embedded Flowable; the families `approval`, `work_item`, `reservation` |
 | A core with no interface | `dx-engine` serves only the API; the interface belongs to Tier 2 |
 
-| The technical principle of the brief | How it is met |
+| Technical principle | How it is met |
 |---|---|
 | Separate by data life cycle, push history down to a data lake | `dxos archive --store` writes closed records to Parquet with a manifest and hashes, on a daily schedule (section 10) |
 | Converge administrative (IT) and operational (OT) data | A device simulator creates incident records through the API (`examples/itot-simulator`), with the same workflow, permissions and history as administrative records |
@@ -240,7 +240,7 @@ The path of a model draft authored with AI:
 ## 14. Decisions made
 
 Each decision is recorded in a template: context, options, decision, consequence.
-The reasons for choosing each tool are on the [components page](https://haui-implsolution.github.io/DX-OS/docs/dependencies) (Vietnamese); this section records only the decisions about structure.
+The reasons for choosing each tool are on the [components page](https://khuongspring.github.io/DX-OS/docs/dependencies) (Vietnamese); this section records only the decisions about structure.
 
 ### QĐ-1: The common API reads the model at run time
 
@@ -294,7 +294,7 @@ The reasons for choosing each tool are on the [components page](https://haui-imp
 
 ### QĐ-8: Open-source components used as they are, OSI licenses
 
-- **Context:** the brief demands an open-source product, and the core must not depend on one vendor.
+- **Context:** the product must be open source, and the core must not depend on one vendor.
 - **Options:** rewrite the components; edit or patch upstream code; use them as they are and configure them.
 - **Decision:** official images pinned by tag and digest, no change to upstream code, every license in the OSI list and checked by a machine on every pull request.
 - **Consequence:** replacing a component means changing a configuration or an address; in return, what the project needs and upstream does not have must be written in the glue layer.
@@ -308,7 +308,7 @@ The reasons for choosing each tool are on the [components page](https://haui-imp
 - **Consequence:** the weights are small, can be reproduced from the data that is described, and are compared with keyword matching at the same coverage.
   A new business needs its own labels, data and validation.
   Weak suggestions are refused by a threshold, and the decision to save belongs to the person with authority.
-  [The design and the measured results](../AI.md) (Vietnamese)
+  [The design and the measured results](../02_build/AI.md) (Vietnamese)
 
 ### QĐ-10: Authoring models with AI through drafts a person applies
 
@@ -318,4 +318,4 @@ The reasons for choosing each tool are on the [components page](https://haui-imp
 - **Consequences:** with the service off the platform runs as before.
   The AI service is chosen by whoever runs the install and is not part of the product.
   Whoever hands a terminal or an administrator password to an agent lets it go around this boundary.
-  [The authoring service](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/authoring/README.md) (Vietnamese)
+  [The authoring service](https://github.com/KhuongSpring/DX-OS/blob/main/authoring/README.md) (Vietnamese)

@@ -1,7 +1,7 @@
 # Kiểm tự động trên stack đang chạy
 
 - `api/`: các script Python `check_*.py` kiểm API, phục hồi, hồ sơ, đổi mô hình, quy trình, đặt chỗ, sự kiện, tài liệu in, người dùng, cổng, dòng lệnh, soạn mô hình (quyền của dịch vụ soạn, bản nháp, Agent, hội thoại) và kịch bản trình diễn, cùng `kc.py` giữ các hàm dùng chung; `eval_authoring.py` đo bộ đề mẫu soạn mô hình với một dịch vụ AI thật.
-  `load_test.py` và `load_override.yml` đo tải; thứ tự chạy và cách dùng ở [`docs/TESTING.md`](../docs/TESTING.md).
+  `load_test.py` và `load_override.yml` đo tải; thứ tự chạy và cách dùng ở [`docs/04_operate/TESTING.md`](../docs/04_operate/TESTING.md).
 - `fixtures/invalid-models/`: tệp mô hình sai mẫu mà các script đó gửi lên để kiểm lỗi.
 - `web/`: dự án Playwright kiểm giao diện web (`tests/`, kèm `helpers/case.py` dựng dữ liệu), mô tả dưới đây.
 
@@ -21,7 +21,7 @@ Hai ca cần stack ở chế độ full và một hồ sơ do người chạy ch
 
 ### Chạy
 
-Cần một stack rỗng đã lên (xem [`docs/TESTING.md`](../docs/TESTING.md), mục 3) và tài khoản `ui_admin` vai `ADMIN`:
+Cần một stack rỗng đã lên (xem [`docs/04_operate/TESTING.md`](../docs/04_operate/TESTING.md), mục 3) và tài khoản `ui_admin` vai `ADMIN`:
 
 ```bash
 python3 -c "import sys; sys.path.insert(0, 'e2e/api'); import kc; kc.ensure_user('ui_admin', ['ADMIN'])"

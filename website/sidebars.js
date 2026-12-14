@@ -2,6 +2,8 @@
 // SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 // SPDX-License-Identifier: Apache-2.0
 
+// The general documents (route /docs): what DX-OS is, how it is built, who uses it. The documents for the people who
+// build, connect and run it are the second workspace, sidebars-developers.js (route /developers).
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 const sidebars = {
   docs: [
@@ -9,37 +11,27 @@ const sidebars = {
     'hinh-anh',
     {
       type: 'category',
-      label: 'Hướng dẫn sử dụng',
+      label: 'Giới thiệu',
       collapsed: false,
-      items: ['tai-lieu/bat-dau-nhanh', 'huong-dan/nguoi-nop', 'huong-dan/nguoi-xu-ly', 'huong-dan/nguoi-trien-khai'],
+      items: ['tai-lieu/tinh-nang', 'tai-lieu/thuat-ngu'],
     },
     {
       type: 'category',
-      label: 'Tài liệu sản phẩm',
+      label: 'Hướng dẫn theo vai',
       collapsed: false,
-      items: [
-        'tai-lieu/tinh-nang',
-        'tai-lieu/viet-mo-hinh',
-        'tai-lieu/api',
-        'tai-lieu/trien-khai',
-        'tai-lieu/van-hanh',
-        'tai-lieu/luu-tep',
-        'tai-lieu/cau-hinh-va-tai',
-        'tai-lieu/giam-sat',
-        'tai-lieu/tich-hop',
-        'tai-lieu/bao-cao',
-        'tai-lieu/mo-rong',
-        'tai-lieu/kien-truc',
-        'tai-lieu/tuong-thich',
-        'tai-lieu/trinh-dien',
-        'tai-lieu/thuat-ngu',
-      ],
+      items: ['huong-dan/nguoi-nop', 'huong-dan/nguoi-xu-ly'],
     },
     {
       type: 'category',
-      label: 'Hồ sơ dự thi',
+      label: 'Kiến trúc',
       collapsed: false,
-      items: ['danh-cho-giam-khao', 'tai-lieu/tri-tue-nhan-tao', 'evidence-matrix', 'pof-audit', 'council-qa', 'dependencies'],
+      items: ['tai-lieu/kien-truc'],
+    },
+    {
+      type: 'category',
+      label: 'Tham chiếu',
+      collapsed: false,
+      items: ['evidence-matrix', 'dependencies'],
     },
     {
       type: 'category',

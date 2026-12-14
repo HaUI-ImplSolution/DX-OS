@@ -7,7 +7,7 @@
 
 Three kinds of reference break without anyone noticing, because the site still builds:
 
-- A citation of docs/TESTING.md, written `docs/TESTING.md` mục 6, «Title» (several titles may follow).
+- A citation of docs/04_operate/TESTING.md, written `docs/04_operate/TESTING.md` mục 6, «Title» (several titles may follow).
   The section number must be a section of that file, and every «Title» must be the bold title of a
   numbered item of that section.
 - A check script named as `check_<name>.py` must exist somewhere in the repository.
@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-TESTING = ROOT / "docs" / "TESTING.md"
+TESTING = ROOT / "docs" / "04_operate" / "TESTING.md"
 SCRIPTS = ROOT / "e2e" / "api"
 
 CITE = re.compile(r"TESTING\.md`?,?\s+mục\s+(\d+)((?:,?\s*(?:và\s+|đến\s+)?«[^»]+»)*)")
@@ -39,7 +39,7 @@ def tracked(pattern: str) -> list[str]:
 
 
 def tracked_markdown() -> list[Path]:
-    return [ROOT / p for p in tracked("*.md") if not p.startswith(("website/docs/templates/", "website/docs/tai-lieu/"))]
+    return [ROOT / p for p in tracked("*.md") if not p.startswith(("website/docs/templates/", "website/docs/tai-lieu/", "website/developers/tai-lieu/"))]
 
 
 def testing_sections(text: str) -> dict[int, str]:
@@ -60,15 +60,15 @@ def main() -> int:
         items = item_titles(section)
         numbers = [n for n, _ in items]
         if numbers and numbers != list(range(1, len(numbers) + 1)):
-            problems.append(f"docs/TESTING.md: the items of section {number} are not numbered 1 to {len(numbers)} in order")
+            problems.append(f"docs/04_operate/TESTING.md: the items of section {number} are not numbered 1 to {len(numbers)} in order")
         titles = [t for _, t in items]
         for title in {t for t in titles if titles.count(t) > 1}:
-            problems.append(f"docs/TESTING.md: two items of section {number} are titled «{title}»")
+            problems.append(f"docs/04_operate/TESTING.md: two items of section {number} are titled «{title}»")
     # The manual checks are numbered across their sub-sections, so they form one list.
     manual = [(n, t) for n, t in item_titles(sections.get(6, ""))]
     numbers = [n for n, _ in manual]
     if numbers != list(range(1, len(numbers) + 1)):
-        problems.append("docs/TESTING.md: the manual checks of section 6 are not numbered 1 to N in order")
+        problems.append("docs/04_operate/TESTING.md: the manual checks of section 6 are not numbered 1 to N in order")
     manual_titles = {t for _, t in manual}
 
     label_prefixes: set[str] = set()
@@ -85,15 +85,15 @@ def main() -> int:
         for m in CITE.finditer(body):
             section = int(m.group(1))
             if section not in sections:
-                problems.append(f"{name}: cites section {section} of docs/TESTING.md, which does not exist")
+                problems.append(f"{name}: cites section {section} of docs/04_operate/TESTING.md, which does not exist")
                 continue
             for title in TITLE.findall(m.group(2)):
                 if section != 6 or title not in manual_titles:
-                    problems.append(f"{name}: cites «{title}» of docs/TESTING.md section {section}, which has no item with that title")
+                    problems.append(f"{name}: cites «{title}» of docs/04_operate/TESTING.md section {section}, which has no item with that title")
         for script in sorted(set(SCRIPT_NAME.findall(body))):
             if script not in script_names:
                 problems.append(f"{name}: names {script}, which is not in the repository")
-        if name in ("website/docs/evidence-matrix.md", "docs/TESTING.md", "docs/MODEL.md", "docs/OPERATIONS.md"):
+        if name in ("website/docs/evidence-matrix.md", "docs/04_operate/TESTING.md", "docs/02_build/MODEL.md", "docs/04_operate/OPERATIONS.md"):
             for prefix, digits in LABEL.findall(body):
                 label = f"{prefix}-{digits}"
                 if prefix in label_prefixes and label not in labels_in_scripts:

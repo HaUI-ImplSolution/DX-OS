@@ -18,5 +18,41 @@
   "item.label.Releases": {
     "message": "Releases",
     "description": "Navbar item with label Releases"
+  },
+  "item.label.Nhà phát triển": {
+    "message": "Developers",
+    "description": "Navbar item with label Nhà phát triển"
+  },
+  "item.label.Tổng quan": {
+    "message": "Overview",
+    "description": "Navbar item with label Tổng quan"
+  },
+  "item.label.Bắt đầu nhanh": {
+    "message": "Quick start",
+    "description": "Navbar item with label Bắt đầu nhanh"
+  },
+  "item.label.Tài liệu API": {
+    "message": "API reference",
+    "description": "Navbar item with label Tài liệu API"
+  },
+  "item.label.Webhook": {
+    "message": "Webhooks",
+    "description": "Navbar item with label Webhook"
+  },
+  "item.label.Môi trường thử": {
+    "message": "Sandbox",
+    "description": "Navbar item with label Môi trường thử"
+  },
+  "item.label.Changelog": {
+    "message": "Changelog",
+    "description": "Navbar item with label Changelog"
+  },
+  "item.label.Tính năng": {
+    "message": "Features",
+    "description": "Navbar item with label Tính năng"
+  },
+  "item.label.Cách hoạt động": {
+    "message": "How it works",
+    "description": "Navbar item with label Cách hoạt động"
   }
 }

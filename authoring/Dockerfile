@@ -23,13 +23,13 @@ COPY --from=builder /app/package.json ./
 COPY --from=builder /app/third-party-licenses.txt /licenses/THIRD-PARTY-LICENSES.txt
 COPY authoring/licenses/LICENSE authoring/licenses/NOTICE authoring/licenses/SOURCES.txt /licenses/
 # The guide of the model format that the tools hand to an AI.
-COPY --chmod=0444 docs/MODEL.md ./guide/MODEL.md
+COPY --chmod=0444 docs/02_build/MODEL.md ./guide/MODEL.md
 RUN chmod 0755 ./guide
 
 # One flat layer, so the removed npm, corepack and yarn files are not left in a lower layer.
 FROM scratch
 LABEL org.opencontainers.image.licenses="Apache-2.0" \
-      org.opencontainers.image.source="https://github.com/HaUI-ImplSolution/DX-OS"
+      org.opencontainers.image.source="https://github.com/KhuongSpring/DX-OS"
 COPY --from=runtime / /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin NODE_VERSION=24.23.0
 WORKDIR /app

@@ -180,6 +180,9 @@ services:
         VITE_API_BASE_URL: ""
         VITE_KEYCLOAK_URL: ""
         VITE_KEYCLOAK_CLIENT_ID: dxos-web
+    environment:
+      # Where the "?" of the top bar leads; the web server reports it at /config.json.
+      DOCS_URL: ${DOCS_URL:-https://khuongspring.github.io/DX-OS/}
     depends_on:
       - backend
     # No published port: the gateway serves the web app.

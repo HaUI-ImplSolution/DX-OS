@@ -1,7 +1,7 @@
 # Thành phần được chọn và không chọn
 
 Tài liệu này nói vì sao mỗi thành phần có trong DX-OS, cách dùng nó, và những thành phần đã cân nhắc nhưng không dùng.
-Bảng giấy phép và phiên bản đầy đủ nằm ở [`DEPENDENCIES.txt`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/DEPENDENCIES.txt); danh mục từng gói kể cả gói dev, test, plugin build và gói gián tiếp nằm ở `docs/DEPENDENCY_INVENTORY.md` (do máy sinh và kiểm); SBOM CycloneDX của phần chạy thật nằm ở [`sbom/`](https://github.com/HaUI-ImplSolution/DX-OS/tree/main/sbom).
+Bảng giấy phép và phiên bản đầy đủ nằm ở [`DEPENDENCIES.txt`](https://github.com/KhuongSpring/DX-OS/blob/main/DEPENDENCIES.txt); danh mục từng gói kể cả gói dev, test, plugin build và gói gián tiếp nằm ở `docs/05_reference/DEPENDENCY_INVENTORY.md` (do máy sinh và kiểm); SBOM CycloneDX của phần chạy thật nằm ở [`sbom/`](https://github.com/KhuongSpring/DX-OS/tree/main/sbom).
 Hai nơi đó được máy kiểm ở mỗi pull request, tài liệu này chỉ giữ phần lý do.
 
 ## 1. Nguyên tắc chọn
@@ -46,7 +46,7 @@ Hai nơi đó được máy kiểm ở mỗi pull request, tài liệu này ch�
 | reuse | Apache-2.0, GPL-3.0-or-later (mã); CC0-1.0, CC-BY-SA-4.0 (tài liệu) | Kiểm giấy phép và bản quyền của từng tệp theo chuẩn REUSE trong CI | Công cụ nguồn mở, chạy bằng `pipx run`, không đóng gói vào sản phẩm | `.github/workflows/ci-compliance.yml` |
 
 
-ClamAV được giữ vì đề thi yêu cầu kiểm dịch mã độc ngay tại cửa ngõ, và nó bật mặc định.
+ClamAV được giữ vì lõi cần kiểm dịch mã độc ngay tại cửa ngõ, và nó bật mặc định.
 Image `clamav` của dự án dựng trên image chính thức ghim digest và chỉ xóa `libclamunrar`, có giấy phép UnRAR không phải OSI.
 ClamAV không mở được tệp RAR nên backend từ chối tệp có chữ ký RAR dù tên tệp đổi đuôi.
 
@@ -57,17 +57,16 @@ ClamAV không mở được tệp RAR nên backend từ chối tệp có chữ k
 | NocoBase | Không làm nền | Điều khoản 5.4 và 7.3 trong LICENSE cấm cung cấp hoặc phân phối sản phẩm no-code, low-code hay PaaS xây trên nó, dù nhãn là Apache-2.0 |
 | Directus | Không dùng | Giấy phép MSCL-1.0-GPL của Monospace giới hạn mục đích sử dụng (loại trừ sử dụng cạnh tranh với bản thương mại của họ), không thuộc OSI |
 | Strapi | Không làm nền | Một hệ quản trị nội dung không giao diện (headless CMS); mã ngoài thư mục `ee/` theo MIT nhưng mã trong `ee/` theo giấy phép Enterprise riêng, và MIT chỉ áp dụng khi không dùng phần `ee/` và không có tài khoản trên dịch vụ đám mây của họ, nên một kho trộn cả hai phần không đạt điều kiện nguồn mở thuần; được đánh giá ở mức giấy phép và mục đích, chưa chạy thử |
-| Supabase | Chỉ đọc để học | Apache-2.0; đề gợi ý tham khảo; kiến trúc của nó (PostgreSQL, API sinh từ bảng, xác thực, lưu trữ) là mẫu để đọc, nhưng lõi cần đọc mô hình lúc chạy, đổi tên trường giữ dữ liệu và chặn đổi trạng thái ngoài quy trình, nên dịch vụ lõi tự viết phần API chung |
-| Frappe | Chỉ lấy ý tưởng | Một mô hình là nguồn sự thật cho bảng, form và quyền; không dùng làm nền vì đề yêu cầu lõi không có giao diện |
+| Supabase | Chỉ đọc để học | Apache-2.0; kiến trúc của nó (PostgreSQL, API sinh từ bảng, xác thực, lưu trữ) là mẫu để đọc, nhưng lõi cần đọc mô hình lúc chạy, đổi tên trường giữ dữ liệu và chặn đổi trạng thái ngoài quy trình, nên dịch vụ lõi tự viết phần API chung |
+| Frappe | Chỉ lấy ý tưởng | Một mô hình là nguồn sự thật cho bảng, form và quyền; không dùng làm nền vì lõi không có giao diện |
 | Trình thiết kế BPMN kéo thả | Không làm | Người triển khai nhập tham số, hệ thống sinh quy trình từ họ mẫu |
 | Mattermost | Đã gỡ khỏi cây mã | Giấy phép bản Team Edition bị tranh cãi (MIT cho bản build, AGPL cho mã nguồn) và bản 11 giới hạn 250 người dùng; thông báo chat đi qua webhook dạng `chat` nên đổi sang Zulip, Slack hay dịch vụ khác chỉ đổi địa chỉ |
-| Superset | Đã gỡ khỏi cây mã | Gỡ cùng các ứng dụng cũ; vai `report_ro` chỉ đọc dành cho công cụ báo cáo do người vận hành cấp; Superset (Apache-2.0) chỉ là ví dụ trong `docs/REPORTING.md`, cài riêng và không thuộc stack |
+| Superset | Đã gỡ khỏi cây mã | Gỡ cùng các ứng dụng cũ; vai `report_ro` chỉ đọc dành cho công cụ báo cáo do người vận hành cấp; Superset (Apache-2.0) chỉ là ví dụ trong `docs/03_integrate/REPORTING.md`, cài riêng và không thuộc stack |
 | Qwen2.5 | Đã gỡ | Trọng số Apache-2.0 nhưng dữ liệu huấn luyện không công khai, không đạt định nghĩa Open Source AI |
 | Reranker mMARCO | Đã gỡ | Thẻ mô hình ghi Apache-2.0 nhưng MS MARCO, bộ dữ liệu nó dựa trên, chỉ cho nghiên cứu phi thương mại |
 | Redis, Langfuse | Đã gỡ | Redis theo RSALv2 hoặc SSPLv1; Langfuse có phần EE riêng; cả hai chỉ phục vụ bộ đánh giá RAG đã bỏ |
 | Refine | Dự phòng, không dùng | Chỉ dùng nếu react-admin không dựng được giao diện theo metadata đổi lúc chạy; điều đó đã kiểm và không xảy ra |
-| Caddy | Ngoài repository | Apache-2.0. Chạy ở máy chủ công khai của đội để lấy chứng chỉ HTTPS; cấu hình mẫu ở `docs/DEPLOY.md`, hệ thống chạy được không cần nó |
-| Cloudflare DNS | Ngoài repository | Dịch vụ đóng. Máy chủ công khai của đội giữ bản ghi DNS của tên miền ở đó, không chạy tunnel hay proxy; đổi sang DNS khác thì chỉ đổi bản ghi |
+| Caddy | Ngoài repository | Apache-2.0. Cấu hình mẫu để lấy chứng chỉ HTTPS ở `docs/04_operate/DEPLOY.md`, hệ thống chạy được không cần nó |
 
 Mã của bản trước (hai ứng dụng nghiệp vụ viết tay, Superset, Mattermost) nằm ở tag `v1.1.1`.
 
@@ -79,8 +78,8 @@ Mã của bản trước (hai ứng dụng nghiệp vụ viết tay, Superset, M
 | Mọi gói trong SBOM có giấy phép cho phép, ngoại lệ có lý do | `check_licenses.py`, `.github/licenses/dependency-exceptions.json` | Cùng job |
 | Mọi nơi dự án khai giấy phép của chính nó (`package.json`, `pom.xml`, `CITATION.cff`, chân trang trang docs) đều là Apache-2.0 | `.github/scripts/check_licenses.py` | Job `Check licenses` của `Compliance` |
 | Image, mô hình và tệp dữ liệu khai báo giấy phép | `.github/licenses/component-catalog.json` | Cùng job |
-| `docs/DEPENDENCY_INVENTORY.md` liệt kê mọi gói của lockfile npm (kể cả dev), của Maven (mọi scope và plugin), mọi action và công cụ CI, mỗi gói có giấy phép OSI hoặc ngoại lệ có lý do | `.github/scripts/check_license_inventory.py check` | Job `Check licenses` của `Compliance` (npm, action, image, công cụ) và `Scan backend SBOM` của `Dependencies` (Maven) |
-| Mỗi image mà stack chạy có bảng gói và giấy phép trong `docs/IMAGE_PACKAGES.md`; hằng tuần đọc lại image và so với bảng | `.github/scripts/check_image_packages.py` | Job `Check licenses` của `Compliance` (đủ bảng) và job `Check image packages` (đọc lại image, theo lịch) |
+| `docs/05_reference/DEPENDENCY_INVENTORY.md` liệt kê mọi gói của lockfile npm (kể cả dev), của Maven (mọi scope và plugin), mọi action và công cụ CI, mỗi gói có giấy phép OSI hoặc ngoại lệ có lý do | `.github/scripts/check_license_inventory.py check` | Job `Check licenses` của `Compliance` (npm, action, image, công cụ) và `Scan backend SBOM` của `Dependencies` (Maven) |
+| Mỗi image mà stack chạy có bảng gói và giấy phép trong `docs/05_reference/IMAGE_PACKAGES.md`; hằng tuần đọc lại image và so với bảng | `.github/scripts/check_image_packages.py` | Job `Check licenses` của `Compliance` (đủ bảng) và job `Check image packages` (đọc lại image, theo lịch) |
 | Image phát hành kèm `LICENSE`, `NOTICE` và văn bản giấy phép của thư viện ở `/licenses`; bản sao nằm cạnh Dockerfile khớp tệp gốc | `.github/scripts/check_third_party_notices.py`, `check_licenses.py` | Job `Scan backend SBOM` của `Dependencies` và job `Check licenses` của `Compliance` |
 | Giấy phép của từng image và bản tải về ở đúng phiên bản đang dùng đúng như đã khai và thuộc danh sách OSI; không xác định được thì đỏ | `.github/scripts/check_upstream_licenses.py` | Job `Check upstream licenses` của workflow `Compliance`, mỗi pull request và mỗi tuần |
 | Giấy phép của gói Maven và npm ở phiên bản mà pull request đề xuất | `check_licenses.py sbom` trên SBOM sinh lại | Job `Check SBOMs against lockfiles` và `Scan backend SBOM` |
@@ -89,7 +88,7 @@ Mã của bản trước (hai ứng dụng nghiệp vụ viết tay, Superset, M
 | Không dependency có lỗ hổng HIGH hoặc CRITICAL đã có bản vá | Trivy, SBOM của Maven | workflow `Dependencies`, chạy cả theo lịch |
 | Không có `vendor/`, `node_modules/`, `third_party/` trong Git | `git ls-files \| grep -E '(^\|/)(vendor\|third_party\|node_modules)/'` | Chạy tay |
 
-Gói mang giấy phép chưa nằm trong danh sách của OSI được nêu tên kèm lý do ở `.github/licenses/dependency-exceptions.json`, và lý do hiện cuối dòng của gói ở `docs/DEPENDENCY_INVENTORY.md`.
+Gói mang giấy phép chưa nằm trong danh sách của OSI được nêu tên kèm lý do ở `.github/licenses/dependency-exceptions.json`, và lý do hiện cuối dòng của gói ở `docs/05_reference/DEPENDENCY_INVENTORY.md`.
 Đó là `caniuse-lite` (CC-BY-4.0) và `mdn-data` (CC0-1.0), dữ liệu chứ không phải mã, chỉ đọc lúc dựng trang docs và không có trong trang đã dựng; `jdom2` và `xz` 1.9, chỉ do plugin Maven dùng lúc dựng backend và không có trong sản phẩm; phông Codicons (CC-BY-4.0) trong bản build web, kèm ghi công ở `third-party-licenses.txt`; mô-đun Go `xi2/xz` (phạm vi công cộng) trong tệp chạy `pgschema` của image `backend`; và vài gói mà lockfile thiếu trường giấy phép nhưng văn bản giấy phép của gói là MIT hoặc BSD.
 Dữ liệu của bộ phân loại hồ sơ (CC-BY-4.0) khai ở `REUSE.toml` và chỉ được nhận ở các đường dẫn nêu trong `check_licenses.py`.
 Dữ liệu đóng trong thư viện PDFBox của image `backend` gồm tệp số đo phông của Adobe (điều khoản riêng), hình Font Awesome (CC-BY-4.0) và hồ sơ màu ICC (CC0-1.0); thư viện được dùng nguyên bản và văn bản giấy phép nằm ở `/licenses` của image.
@@ -97,4 +96,4 @@ Image dự án phát hành chứa nguyên lớp nền `eclipse-temurin`, `nginx`
 Thành phần nằm sẵn trong image bên thứ ba, kéo nguyên bản hoặc làm lớp nền (như gói hệ điều hành của image Debian, Ubuntu), nêu ở phần "Giấy phép ngoài danh sách OSI" của `DEPENDENCIES.txt`.
 Mọi gói khác phải thuộc danh sách OSI ở `.github/licenses/osi-approved.json` (đối chiếu danh sách SPDX và opensource.org), hoặc có một lựa chọn thay thế thuộc danh sách đó như `MIT OR CC0-1.0`.
 
-Muốn thêm một thành phần: đọc giấy phép ở kho gốc, chạy `python3 .github/scripts/check_license_inventory.py generate` (thêm `--maven` khi đổi Maven) để cập nhật `docs/DEPENDENCY_INVENTORY.md`, ghi vai trò vào các mục 2 đến 4 nếu là thành phần cấp cao, và nếu là image hoặc mô hình thì khai báo ở `.github/licenses/component-catalog.json`; `check_licenses.py` và `check_license_inventory.py check` sẽ chặn nếu thiếu.
+Muốn thêm một thành phần: đọc giấy phép ở kho gốc, chạy `python3 .github/scripts/check_license_inventory.py generate` (thêm `--maven` khi đổi Maven) để cập nhật `docs/05_reference/DEPENDENCY_INVENTORY.md`, ghi vai trò vào các mục 2 đến 4 nếu là thành phần cấp cao, và nếu là image hoặc mô hình thì khai báo ở `.github/licenses/component-catalog.json`; `check_licenses.py` và `check_license_inventory.py check` sẽ chặn nếu thiếu.

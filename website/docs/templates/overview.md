@@ -13,9 +13,7 @@
 
 | Nguồn yêu cầu | Nội dung | Mức độ | Phạm vi trong phase này |
 |---|---|---|---|
-| mục {X} của `docs/dynamic-core/BACKLOG.md`, mục {Y} của đề thi, hoặc quyết định {Dz} | {tên mục} | {mức} | Toàn bộ / Một phần ({phần nào}) |
-
-_Gợi ý: ghi thêm đề mục nào của đề thi và hạng mục rubric nào phase này đáp ứng._
+| mục {X} của `docs/dynamic-core/BACKLOG.md`, issue {Y} trên GitHub, hoặc quyết định {Dz} | {tên mục} | {mức} | Toàn bộ / Một phần ({phần nào}) |
 
 ## 2. Lý do
 
@@ -63,18 +61,13 @@ _Gợi ý: ghi thêm đề mục nào của đề thi và hạng mục rubric n�
 - Cần từ phase trước: {…}.
 - Phase sau cần từ phase này: {…}.
 
-## 8. Ảnh hưởng đến thi
-
-- Điểm rubric liên quan: {tiêu chí, số điểm}.
-- Dùng làm bằng chứng cho: báo cáo / slide / video / câu hỏi định hướng số {n} ở mục 13 của đề.
-
-## 9. Câu hỏi mở và quyết định cần chốt
+## 8. Câu hỏi mở và quyết định cần chốt
 
 | # | Câu hỏi | Lựa chọn | Hạn chốt | Kết luận |
 |---|---|---|---|---|
 | Q1 | {…} | A / B | {ngày} | _(chưa chốt)_ |
 
-## 10. Tài liệu cần cập nhật khi xong
+## 9. Tài liệu cần cập nhật khi xong
 
 - [ ] `README.md`, `CHANGELOG.md` (chỉ ghi trạng thái cuối).
 - [ ] Swagger (springdoc) nếu đổi API.

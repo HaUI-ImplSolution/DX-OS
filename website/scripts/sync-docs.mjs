@@ -1,7 +1,9 @@
 // SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 // SPDX-License-Identifier: Apache-2.0
-// Copies the product documents of the repository into website/docs/tai-lieu/ before every build, and their English
-// versions (docs/en/, such as docs/en/API_EN.md) into website/i18n/en/.../tai-lieu/.
+// Copies the product documents of the repository into the two workspaces of the site before every build: the general
+// documents into website/docs/tai-lieu/ (route /docs/tai-lieu/<page>) and the developer documents into
+// website/developers/tai-lieu/ (route /developers/docs/<page>). Their English versions (docs/en/, such as
+// docs/en/03_integrate/API_EN.md) go to website/i18n/en/.../tai-lieu/ of the same workspace.
 // The files in docs/ stay the only source; the copies are not committed.
 // A link to another published document becomes a link inside the site, a link to any other file or folder
 // of the repository becomes a link to it on GitHub, and a link to something that does not exist fails the run.
@@ -14,37 +16,67 @@ import {dirname, join, posix, relative, resolve, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const out = join(root, 'website', 'docs', 'tai-lieu');
-const outEnglish = join(root, 'website', 'i18n', 'en', 'docusaurus-plugin-content-docs', 'current', 'tai-lieu');
-const github = 'https://github.com/HaUI-ImplSolution/DX-OS';
+// Where each workspace keeps its generated pages, and the plugin folder that holds their English versions.
+const WORKSPACES = {
+  docs: {dir: join(root, 'website', 'docs', 'tai-lieu'), english: join(root, 'website', 'i18n', 'en', 'docusaurus-plugin-content-docs', 'current', 'tai-lieu'), base: 'website/docs/tai-lieu'},
+  developers: {dir: join(root, 'website', 'developers', 'tai-lieu'), english: join(root, 'website', 'i18n', 'en', 'docusaurus-plugin-content-docs-developers', 'current', 'tai-lieu'), base: 'website/developers/tai-lieu'},
+};
+const github = 'https://github.com/KhuongSpring/DX-OS';
 const branch = 'main';
 
 // Repository path -> name of the page, its label in the sidebar and its label in the English sidebar.
 export const DOCS = {
-  'docs/FEATURES.md': {page: 'tinh-nang', label: 'Tính năng', en: 'Features'},
-  'docs/QUICKSTART.md': {page: 'bat-dau-nhanh', label: 'Bắt đầu nhanh', en: 'Quick start'},
-  'docs/MODEL.md': {page: 'viet-mo-hinh', label: 'Viết tệp mô hình', en: 'Writing a model file'},
-  'docs/API.md': {page: 'api', label: 'API', en: 'API'},
-  'docs/AI.md': {page: 'tri-tue-nhan-tao', label: 'Trí tuệ nhân tạo', en: 'Artificial intelligence'},
-  'docs/DEPLOY.md': {page: 'trien-khai', label: 'Triển khai lên máy chủ', en: 'Deploy to a server'},
-  'docs/OPERATIONS.md': {page: 'van-hanh', label: 'Cài đặt và vận hành', en: 'Install and operations'},
-  'docs/STORAGE.md': {page: 'luu-tep', label: 'Kho tệp đính kèm', en: 'Attachment storage'},
-  'docs/SIZING.md': {page: 'cau-hinh-va-tai', label: 'Cấu hình và tải đồng thời', en: 'Sizing and concurrent load'},
-  'docs/MONITORING.md': {page: 'giam-sat', label: 'Giám sát và nhật ký', en: 'Monitoring and logs'},
-  'docs/INTEGRATIONS.md': {page: 'tich-hop', label: 'Tích hợp với hệ thống ngoài', en: 'Integrating with outside systems'},
-  'docs/REPORTING.md': {page: 'bao-cao', label: 'Kết nối công cụ báo cáo', en: 'Connecting a reporting tool'},
-  'docs/EXTENSIONS.md': {page: 'mo-rong', label: 'Điểm mở rộng', en: 'Extension points'},
+  'docs/01_start/FEATURES.md': {page: 'tinh-nang', label: 'Tính năng', en: 'Features'},
+  'docs/01_start/QUICKSTART.md': {page: 'bat-dau-nhanh', label: 'Bắt đầu nhanh', en: 'Quick start'},
+  'docs/01_start/CONNECT.md': {page: 'noi-ung-dung', label: 'Nối ứng dụng vào DX-OS', en: 'Connect your application'},
+  'docs/02_build/MODEL.md': {page: 'viet-mo-hinh', label: 'Viết tệp mô hình', en: 'Writing a model file'},
+  'docs/03_integrate/README.md': {page: 'tich-hop-ung-dung', label: 'Tích hợp ứng dụng của bạn', en: 'Integrating your application'},
+  'docs/03_integrate/EXTENSIONS.md': {page: 'mo-rong', label: 'Viết phần mở rộng', en: 'Writing extensions'},
+  'docs/03_integrate/INTEGRATIONS.md': {page: 'tich-hop', label: 'DX-OS báo ra hệ thống ngoài', en: 'DX-OS reports to outside systems'},
+  'docs/03_integrate/AUTH.md': {page: 'xac-thuc', label: 'Xác thực', en: 'Authentication'},
+  'docs/03_integrate/API.md': {page: 'api', label: 'API', en: 'API'},
+  'docs/03_integrate/DATA.md': {page: 'du-lieu', label: 'API dữ liệu', en: 'Data API'},
+  'docs/03_integrate/ERRORS.md': {page: 'ma-loi', label: 'Mã lỗi và giới hạn tốc độ', en: 'Error codes and rate limits'},
+  'docs/03_integrate/WEBHOOK.md': {page: 'webhook', label: 'Nhận webhook', en: 'Receiving webhooks'},
+  'docs/03_integrate/CLIENT_LIBRARIES.md': {page: 'thu-vien-client', label: 'Sinh thư viện client', en: 'Generate a client library'},
+  'docs/03_integrate/REPORTING.md': {page: 'bao-cao', label: 'Kết nối công cụ báo cáo', en: 'Connecting a reporting tool'},
+  'docs/02_build/AI.md': {page: 'tri-tue-nhan-tao', label: 'Trí tuệ nhân tạo', en: 'Artificial intelligence'},
+  'docs/04_operate/DEPLOY.md': {page: 'trien-khai', label: 'Triển khai lên máy chủ', en: 'Deploy to a server'},
+  'docs/04_operate/OPERATIONS.md': {page: 'van-hanh', label: 'Cài đặt và vận hành', en: 'Install and operations'},
+  'docs/04_operate/STORAGE.md': {page: 'luu-tep', label: 'Kho tệp đính kèm', en: 'Attachment storage'},
+  'docs/04_operate/SIZING.md': {page: 'cau-hinh-va-tai', label: 'Cấu hình và tải đồng thời', en: 'Sizing and concurrent load'},
+  'docs/04_operate/MONITORING.md': {page: 'giam-sat', label: 'Giám sát và nhật ký', en: 'Monitoring and logs'},
   'ARCHITECTURE.md': {page: 'kien-truc', label: 'Kiến trúc', en: 'Architecture'},
-  'docs/COMPATIBILITY.md': {page: 'tuong-thich', label: 'Tương thích giữa các bản', en: 'Compatibility between versions'},
-  'docs/DEMO.md': {page: 'trinh-dien', label: 'Kịch bản trình diễn', en: 'Demo script'},
-  'docs/GLOSSARY.md': {page: 'thuat-ngu', label: 'Thuật ngữ', en: 'Glossary'},
+  'docs/04_operate/COMPATIBILITY.md': {page: 'tuong-thich', label: 'Tương thích giữa các bản', en: 'Compatibility between versions'},
+  'docs/01_start/DEMO.md': {page: 'trinh-dien', label: 'Chạy thử', en: 'Try it out'},
+  'docs/01_start/GLOSSARY.md': {page: 'thuat-ngu', label: 'Thuật ngữ', en: 'Glossary'},
+  'docs/01_start/FAQ.md': {page: 'hoi-dap', label: 'Câu hỏi thường gặp', en: 'Frequently asked questions'},
+  // The changelog has no English version; both languages show the Vietnamese text under a line that says so.
+  'CHANGELOG.md': {
+    page: 'changelog',
+    label: 'Changelog',
+    en: 'Changelog',
+    notice: '> [!NOTE]\n> Changelog chỉ có tiếng Việt.\n> The changelog is in Vietnamese only.\n\n',
+  },
 };
 
-// docs/API.md -> docs/en/API_EN.md, and ARCHITECTURE.md -> docs/en/ARCHITECTURE_EN.md
-const englishOf = (source) => `docs/en/${posix.basename(source).replace(/\.md$/, '_EN.md')}`;
-// docs/en/API_EN.md -> docs/API.md, found among the documents by its name
-const vietnameseOf = (source) =>
-  source.startsWith('docs/en/') ? Object.keys(DOCS).find((path) => posix.basename(path) === posix.basename(source).replace(/_EN\.md$/, '.md')) ?? source : source;
+// The pages about the project itself are general documents; every other page is for the people who build, connect
+// and run DX-OS and belongs to the developer workspace.
+const GENERAL = new Set(['tinh-nang', 'kien-truc', 'thuat-ngu']);
+for (const doc of Object.values(DOCS)) doc.workspace = GENERAL.has(doc.page) ? 'docs' : 'developers';
+
+// The route of a generated page.
+const routeOf = (doc) => (doc.workspace === 'docs' ? `/docs/tai-lieu/${doc.page}` : `/developers/docs/${doc.page}`);
+
+// docs/03_integrate/API.md -> docs/en/03_integrate/API_EN.md, and ARCHITECTURE.md -> docs/en/ARCHITECTURE_EN.md
+const englishOf = (source) =>
+  source.startsWith('docs/') ? `docs/en/${source.slice('docs/'.length).replace(/\.md$/, '_EN.md')}` : `docs/en/${source.replace(/\.md$/, '_EN.md')}`;
+// docs/en/03_integrate/API_EN.md -> docs/03_integrate/API.md, and docs/en/ARCHITECTURE_EN.md -> ARCHITECTURE.md
+const vietnameseOf = (source) => {
+  if (!source.startsWith('docs/en/')) return source;
+  const original = source.slice('docs/en/'.length).replace(/_EN\.md$/, '.md');
+  return DOCS[`docs/${original}`] ? `docs/${original}` : DOCS[original] ? original : source;
+};
 const hasEnglish = (source) => existsSync(join(root, ...englishOf(source).split('/')));
 
 const problems = [];
@@ -114,7 +146,7 @@ function target(source, href) {
   const doc = publishedAt(repoPath);
   // A page is reached by its route, which holds in both languages: a Vietnamese page that the English site does not
   // translate opens in Vietnamese there, and a link written as a file name could not be followed to a translated page.
-  if (doc) return `/docs/tai-lieu/${doc.page}${hash}`;
+  if (doc) return `${routeOf(doc)}${hash}`;
   const absolute = join(root, ...repoPath.split('/'));
   if (!existsSync(absolute)) {
     problems.push(`${source}: the link ${href} points to ${repoPath}, which does not exist`);
@@ -125,7 +157,7 @@ function target(source, href) {
 }
 
 // A link written with a file name as its text reads as the title of the page it now leads to.
-function convert(source, text, english = false) {
+function convert(source, text, english = false, base = WORKSPACES.docs.base) {
   return outsideFences(text, (line) =>
     line.replace(/(!?)\[([^\]]*)\]\(([^)\s]+)\)/g, (_, bang, label, href) => {
       if (english && href.startsWith('#')) {
@@ -135,7 +167,7 @@ function convert(source, text, english = false) {
       const repoPath = repoPathOf(source, href);
       if (bang && repoPath !== null && repoPath.startsWith('website/docs/') && existsSync(join(root, ...repoPath.split('/')))) {
         // The Vietnamese pages sit beside the images; the English ones are kept elsewhere and name them through the site alias.
-        return english ? `![${label}](@site/${repoPath.slice('website/'.length)})` : `![${label}](${posix.relative('website/docs/tai-lieu', repoPath)})`;
+        return english ? `![${label}](@site/${repoPath.slice('website/'.length)})` : `![${label}](${posix.relative(base, repoPath)})`;
       }
       const doc = repoPath !== null ? publishedAt(repoPath) : undefined;
       const named = doc !== undefined && /^`[^`]*\.md`$/.test(label);
@@ -144,8 +176,8 @@ function convert(source, text, english = false) {
   );
 }
 
-function frontMatter(label, position, edit) {
-  return ['---', `sidebar_label: ${label}`, `sidebar_position: ${position}`, `custom_edit_url: ${github}/edit/Khuong/main/${edit}`, '---', '', ''].join('\n');
+function frontMatter(label, position, edit, slug) {
+  return ['---', `sidebar_label: ${label}`, `sidebar_position: ${position}`, ...(slug ? [`slug: ${slug}`] : []), `custom_edit_url: ${github}/edit/Khuong/main/${edit}`, '---', '', ''].join('\n');
 }
 
 // The English document with each heading below the title given the id of the Vietnamese heading at the same place.
@@ -183,18 +215,26 @@ for (const source of Object.keys(DOCS)) {
   if (hasEnglish(source)) englishText.set(source, withHeadingIds(source, readFileSync(join(root, ...englishOf(source).split('/')), 'utf8')));
 }
 
-rmSync(out, {recursive: true, force: true});
-rmSync(outEnglish, {recursive: true, force: true});
-mkdirSync(out, {recursive: true});
-mkdirSync(outEnglish, {recursive: true});
+for (const {dir, english} of Object.values(WORKSPACES)) {
+  rmSync(dir, {recursive: true, force: true});
+  rmSync(english, {recursive: true, force: true});
+  mkdirSync(dir, {recursive: true});
+  mkdirSync(english, {recursive: true});
+}
+// A note after the title of a page: the first heading stays first so that the page keeps its title.
+const insertNotice = (body, notice) => (notice ? body.replace(/^(# .*\n\n)/, `$1${notice}`) : body);
 let position = 1;
 let translated = 0;
-for (const [source, {page, label, en}] of Object.entries(DOCS)) {
-  const body = convert(source, readFileSync(join(root, ...source.split('/')), 'utf8'));
-  writeFileSync(join(out, `${page}.md`), frontMatter(label, position, source) + body);
+for (const [source, doc] of Object.entries(DOCS)) {
+  const {page, label, en, workspace} = doc;
+  const {dir, english: englishDir, base} = WORKSPACES[workspace];
+  // A developer page is reached at /developers/docs/<page> although its file sits in the tai-lieu folder.
+  const slug = workspace === 'developers' ? `/${page}` : undefined;
+  const body = convert(source, readFileSync(join(root, ...source.split('/')), 'utf8'), false, base);
+  writeFileSync(join(dir, `${page}.md`), frontMatter(label, position, source, slug) + insertNotice(body, doc.notice));
   if (englishText.has(source)) {
-    const english = englishOf(source);
-    writeFileSync(join(outEnglish, `${page}.md`), frontMatter(en, position, english) + convert(english, englishText.get(source), true));
+    const englishSource = englishOf(source);
+    writeFileSync(join(englishDir, `${page}.md`), frontMatter(en, position, englishSource, slug) + convert(englishSource, englishText.get(source), true, base));
     translated++;
   }
   position++;
@@ -205,5 +245,5 @@ if (problems.length > 0) {
   process.exit(1);
 }
 console.log(
-  `sync-docs: ${Object.keys(DOCS).length} documents copied to ${relative(root, out).split(sep).join('/')}, ${translated} English versions to ${relative(root, outEnglish).split(sep).join('/')}`,
+  `sync-docs: ${Object.keys(DOCS).length} documents copied to ${Object.values(WORKSPACES).map((w) => relative(root, w.dir).split(sep).join('/')).join(' and ')}, ${translated} English versions`,
 );

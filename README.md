@@ -9,19 +9,17 @@
 > Đổi nghiệp vụ là đổi tệp, không đổi mã.
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
-[![Release](https://img.shields.io/github/v/release/HaUI-ImplSolution/DX-OS)](https://github.com/HaUI-ImplSolution/DX-OS/releases)
+[![Release](https://img.shields.io/github/v/release/KhuongSpring/DX-OS)](https://github.com/KhuongSpring/DX-OS/releases)
 [![SBOM](https://img.shields.io/badge/SBOM-CycloneDX-informational.svg)](./sbom/README.md)
-[![REUSE status](https://api.reuse.software/badge/github.com/HaUI-ImplSolution/DX-OS)](https://api.reuse.software/info/github.com/HaUI-ImplSolution/DX-OS)
+[![REUSE status](https://api.reuse.software/badge/github.com/KhuongSpring/DX-OS)](https://api.reuse.software/info/github.com/KhuongSpring/DX-OS)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16682/badge)](https://www.bestpractices.dev/projects/16682)
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/HaUI-ImplSolution/DX-OS/badge)](https://scorecard.dev/viewer/?uri=github.com/HaUI-ImplSolution/DX-OS)<br>
-[![Platform](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-platform.yml/badge.svg)](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-platform.yml)
-[![Backend](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-backend.yml/badge.svg)](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-backend.yml)
-[![Frontend](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-frontend.yml/badge.svg)](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-frontend.yml)
-[![Compliance](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-compliance.yml/badge.svg)](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-compliance.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/KhuongSpring/DX-OS/badge)](https://scorecard.dev/viewer/?uri=github.com/KhuongSpring/DX-OS)<br>
+[![Platform](https://github.com/KhuongSpring/DX-OS/actions/workflows/ci-platform.yml/badge.svg)](https://github.com/KhuongSpring/DX-OS/actions/workflows/ci-platform.yml)
+[![Backend](https://github.com/KhuongSpring/DX-OS/actions/workflows/ci-backend.yml/badge.svg)](https://github.com/KhuongSpring/DX-OS/actions/workflows/ci-backend.yml)
+[![Frontend](https://github.com/KhuongSpring/DX-OS/actions/workflows/ci-frontend.yml/badge.svg)](https://github.com/KhuongSpring/DX-OS/actions/workflows/ci-frontend.yml)
+[![Compliance](https://github.com/KhuongSpring/DX-OS/actions/workflows/ci-compliance.yml/badge.svg)](https://github.com/KhuongSpring/DX-OS/actions/workflows/ci-compliance.yml)
 
-**[Dùng thử](#dùng-thử)** · **[Bắt đầu nhanh](./docs/QUICKSTART.md)** · **[Tài liệu](https://haui-implsolution.github.io/DX-OS/)** · **[Tính năng](./docs/FEATURES.md)** · **[Thay đổi theo bản](./CHANGELOG.md)**
-
-Bài dự thi **OLP Phần mềm nguồn mở 2026**, khối thi DX-OS (VFOSSA), của đội **HaUI-ImplSolution**, Trường Công nghệ Thông tin và Truyền thông, Đại học Công nghiệp Hà Nội.
+**[Dùng thử](#dùng-thử)** · **[Bắt đầu nhanh](./docs/01_start/QUICKSTART.md)** · **[Tài liệu](https://khuongspring.github.io/DX-OS/)** · **[Tính năng](./docs/01_start/FEATURES.md)** · **[Thay đổi theo bản](./CHANGELOG.md)**
 
 ## Giới thiệu
 
@@ -30,7 +28,7 @@ Mỗi lần có nghiệp vụ mới, phần đăng nhập, phân quyền, lưu t
 
 DX-OS làm phần dùng chung đó một lần, thành một lõi không gắn với nghiệp vụ nào.
 Người triển khai chỉ mô tả nghiệp vụ trong một tệp mô hình; đổi nghiệp vụ là đổi tệp, không đổi mã.
-Cách viết tệp và các mẫu có sẵn ở [`docs/MODEL.md`](./docs/MODEL.md).
+Cách viết tệp và các mẫu có sẵn ở [`docs/02_build/MODEL.md`](./docs/02_build/MODEL.md).
 
 Toàn bộ hệ thống lắp từ phần mềm nguồn mở có giấy phép được OSI công nhận, tự cài trên máy của bạn, dữ liệu nằm hoàn toàn ở đó.
 
@@ -58,7 +56,7 @@ Chi tiết ở [`ROADMAP.md`](./ROADMAP.md).
 - **Trợ lý nghiệp vụ chạy tại chỗ:** mô hình AI do đội tự huấn luyện gợi ý cách điền hồ sơ kèm căn cứ; người dùng xác nhận mới lưu.
 - **Cài bằng hai lệnh, đủ đồ dùng:** chạy trên một máy bằng Docker, dữ liệu không rời máy; có sẵn in PDF tiếng Việt, nhập từ bảng tính, lưu trữ, quét mã độc và sao lưu mã hóa.
 
-Danh sách đầy đủ ở [`docs/FEATURES.md`](./docs/FEATURES.md); mỗi tính năng đối chiếu với bài kiểm của nó ở [ma trận bằng chứng](https://haui-implsolution.github.io/DX-OS/docs/evidence-matrix).
+Danh sách đầy đủ ở [`docs/01_start/FEATURES.md`](./docs/01_start/FEATURES.md); mỗi tính năng đối chiếu với bài kiểm của nó ở [ma trận bằng chứng](https://khuongspring.github.io/DX-OS/docs/evidence-matrix).
 
 ## Cách hoạt động
 
@@ -84,14 +82,14 @@ Một hồ sơ đi từ lúc nộp đến khi được duyệt và in ra:
 
 Lõi lắp từ phần mềm nguồn mở nguyên bản, không sửa mã thượng nguồn: APISIX, Keycloak, PostgreSQL, SeaweedFS, Flowable và ClamAV.
 Phiên bản và giấy phép của từng thành phần ở [`DEPENDENCIES.txt`](./DEPENDENCIES.txt) và [`sbom/`](./sbom/README.md).
-Sơ đồ chi tiết ở [`ARCHITECTURE.md`](./ARCHITECTURE.md); cách viết tệp mô hình ở [`docs/MODEL.md`](./docs/MODEL.md).
+Sơ đồ chi tiết ở [`ARCHITECTURE.md`](./ARCHITECTURE.md); cách viết tệp mô hình ở [`docs/02_build/MODEL.md`](./docs/02_build/MODEL.md).
 
 ## Bắt đầu nhanh
 
 Cần máy Linux (hoặc WSL2 trên Windows) có Docker với Compose v2; không cần mã nguồn.
 
 ```bash
-curl -fsSL https://github.com/HaUI-ImplSolution/DX-OS/releases/latest/download/dxos-install.sh | bash
+curl -fsSL https://github.com/KhuongSpring/DX-OS/releases/latest/download/dxos-install.sh | bash
 dxos start
 ```
 
@@ -101,33 +99,22 @@ Bộ cài tải bản phát hành mới nhất, kiểm SHA-256 rồi cài vào `
 2. Đăng nhập `http://localhost:9080/console` bằng `admin` và đổi mật khẩu.
 3. Vào **Mô hình**, bấm **Từ mẫu có sẵn**, chọn một mẫu, xem kế hoạch rồi áp dụng.
 
-- **Nối vào ứng dụng của bạn:** [bắt đầu nhanh](./docs/QUICKSTART.md) có hai đường, không cần code và có code.
-- **Chỉ cần nền tảng API:** `dxos start --core`, xem [Chế độ chỉ lõi](./docs/OPERATIONS.md#chế-độ-chỉ-lõi).
+- **Nối vào ứng dụng của bạn:** [nối vào ứng dụng](./docs/01_start/CONNECT.md) và [chọn cách nối](./docs/03_integrate/README.md).
+- **Chỉ cần nền tảng API:** `dxos start --core`, xem [Chế độ chỉ lõi](./docs/04_operate/OPERATIONS.md#chế-độ-chỉ-lõi).
 - **Tự build từ mã nguồn:** xem [`CONTRIBUTING.md`](./CONTRIBUTING.md).
-- **Đưa lên máy chủ có tên miền:** [`docs/DEPLOY.md`](./docs/DEPLOY.md).
-- **Yêu cầu máy, lệnh `dxos`, sao lưu và xử lý sự cố:** [`docs/OPERATIONS.md`](./docs/OPERATIONS.md).
+- **Đưa lên máy chủ có tên miền:** [`docs/04_operate/DEPLOY.md`](./docs/04_operate/DEPLOY.md).
+- **Yêu cầu máy, lệnh `dxos`, sao lưu và xử lý sự cố:** [`docs/04_operate/OPERATIONS.md`](./docs/04_operate/OPERATIONS.md).
 
 ## Dùng thử
 
-Bản chạy công khai tại <https://khuongdev.io.vn/> với mô hình Một cửa sinh viên và hồ sơ mẫu ở nhiều trạng thái.
-Chọn một vai để đăng nhập; mật khẩu chung và kịch bản trình diễn 15 phút ở [`docs/DEMO.md`](./docs/DEMO.md#phương-án-dự-phòng-bản-công-khai).
+Sau khi cài, `dxos demo` áp dụng mô hình Một cửa sinh viên kèm bốn tài khoản thử và 40 hồ sơ mẫu ở nhiều trạng thái; mật khẩu in ra lúc chạy lệnh.
+Cách đi qua một vòng nộp, xử lý và duyệt ở [`docs/01_start/DEMO.md`](./docs/01_start/DEMO.md).
 
 | Muốn xem | Đăng nhập |
 |---|---|
 | Sinh viên nộp hồ sơ | `judge_student` |
 | Cán bộ xử lý hồ sơ của một phòng | `judge_officer` hoặc `judge_officer2` |
 | Người giám sát đọc mọi hồ sơ, thống kê | `judge_supervisor` |
-
-Trên bản tự cài, `dxos demo` tạo cùng bốn tài khoản cùng 40 hồ sơ mẫu.
-
-## Dành cho giám khảo
-
-Trang [Dành cho giám khảo](https://haui-implsolution.github.io/DX-OS/docs/danh-cho-giam-khao) gom ba cách tự kiểm, bảng đối chiếu từng yêu cầu của đề với bằng chứng và các kiểm tra tự động đang chạy.
-Đường ngắn nhất để kiểm DX-OS:
-
-1. Mở bản chạy sẵn ở <https://khuongdev.io.vn/>, đăng nhập theo mục [Dùng thử](#dùng-thử), rồi làm theo [kịch bản trình diễn 15 phút](./docs/DEMO.md).
-2. Hoặc tự cài bằng hai lệnh ở mục [Bắt đầu nhanh](#bắt-đầu-nhanh).
-3. Đối chiếu từng tính năng với bài kiểm của nó ở [ma trận bằng chứng](https://haui-implsolution.github.io/DX-OS/docs/evidence-matrix), và với thang chấm kho mã ở [bảng rà soát PoF](https://haui-implsolution.github.io/DX-OS/docs/pof-audit).
 
 ## Giới hạn đã biết
 
@@ -144,30 +131,31 @@ Trang [Dành cho giám khảo](https://haui-implsolution.github.io/DX-OS/docs/da
 
 **Chủ động không làm**
 
-- Chữ ký số, két bí mật, che dữ liệu theo trường và đa thuê giữa các tổ chức: nằm ngoài bốn dịch vụ bắt buộc của đề, và người triển khai gắn chúng ở biên của lõi; cách ly hiện theo từng mô hình.
+- Chữ ký số, két bí mật, che dữ liệu theo trường và đa thuê giữa các tổ chức: nằm ngoài bốn dịch vụ nền của lõi, và người triển khai gắn chúng ở biên của lõi; cách ly hiện theo từng mô hình.
 - Bản sao số của thiết bị: số đo thành hồ sơ sự cố có quy trình và quyền như hồ sơ khác, lõi không giữ trạng thái thời gian thực.
 
 Danh sách đầy đủ và lý do ở [`BACKLOG.md`](./docs/dynamic-core/BACKLOG.md); hướng đi tiếp ở [`ROADMAP.md`](./ROADMAP.md).
 
 ## Tài liệu
 
-Trang tài liệu: <https://haui-implsolution.github.io/DX-OS/>; mục lục đầy đủ theo thư mục ở [`docs/README.md`](./docs/README.md).
+Trang tài liệu: <https://khuongspring.github.io/DX-OS/>; mục lục đầy đủ theo thư mục ở [`docs/README.md`](./docs/README.md).
 
 | Cần gì | Xem |
 |---|---|
-| Từ máy sạch đến một quy trình chạy được, hoặc nối vào ứng dụng của bạn | [`docs/QUICKSTART.md`](./docs/QUICKSTART.md) |
-| Dùng hệ thống theo vai, ảnh màn hình và video | [người nộp](https://haui-implsolution.github.io/DX-OS/docs/huong-dan/nguoi-nop), [người xử lý](https://haui-implsolution.github.io/DX-OS/docs/huong-dan/nguoi-xu-ly), [người triển khai](https://haui-implsolution.github.io/DX-OS/docs/huong-dan/nguoi-trien-khai), [trang hình ảnh](https://haui-implsolution.github.io/DX-OS/docs/hinh-anh) |
-| Viết tệp mô hình | [`docs/MODEL.md`](./docs/MODEL.md) |
-| AI trong DX-OS: trợ lý nghiệp vụ và soạn mô hình bằng AI | [`docs/AI.md`](./docs/AI.md), [`authoring/README.md`](./authoring/README.md) |
-| Gọi API, viết dịch vụ và webhook | [`docs/API.md`](./docs/API.md), [`docs/EXTENSIONS.md`](./docs/EXTENSIONS.md) |
-| Triển khai, lệnh `dxos`, sao lưu, sự cố, giám sát | [`docs/DEPLOY.md`](./docs/DEPLOY.md), [`docs/OPERATIONS.md`](./docs/OPERATIONS.md), [`docs/MONITORING.md`](./docs/MONITORING.md) |
-| Kiến trúc, kiểm thử và thuật ngữ | [`ARCHITECTURE.md`](./ARCHITECTURE.md), [`docs/TESTING.md`](./docs/TESTING.md), [`docs/GLOSSARY.md`](./docs/GLOSSARY.md) |
+| Từ máy sạch đến một quy trình chạy được | [`docs/01_start/QUICKSTART.md`](./docs/01_start/QUICKSTART.md) |
+| Nối vào ứng dụng của bạn: tài khoản máy, API, webhook, người dùng sẵn có | [`docs/01_start/CONNECT.md`](./docs/01_start/CONNECT.md), [`docs/03_integrate/README.md`](./docs/03_integrate/README.md), [khu Nhà phát triển](https://khuongspring.github.io/DX-OS/developers/) |
+| Dùng hệ thống theo vai, ảnh màn hình và video | [người nộp](https://khuongspring.github.io/DX-OS/docs/huong-dan/nguoi-nop), [người xử lý](https://khuongspring.github.io/DX-OS/docs/huong-dan/nguoi-xu-ly), [người triển khai](https://khuongspring.github.io/DX-OS/developers/docs/huong-dan/nguoi-trien-khai), [trang hình ảnh](https://khuongspring.github.io/DX-OS/docs/hinh-anh) |
+| Viết tệp mô hình | [`docs/02_build/MODEL.md`](./docs/02_build/MODEL.md) |
+| AI trong DX-OS: trợ lý nghiệp vụ và soạn mô hình bằng AI | [`docs/02_build/AI.md`](./docs/02_build/AI.md), [`authoring/README.md`](./authoring/README.md) |
+| Gọi API, viết dịch vụ và webhook | [`docs/03_integrate/API.md`](./docs/03_integrate/API.md), [`docs/03_integrate/EXTENSIONS.md`](./docs/03_integrate/EXTENSIONS.md) |
+| Triển khai, lệnh `dxos`, sao lưu, sự cố, giám sát | [`docs/04_operate/DEPLOY.md`](./docs/04_operate/DEPLOY.md), [`docs/04_operate/OPERATIONS.md`](./docs/04_operate/OPERATIONS.md), [`docs/04_operate/MONITORING.md`](./docs/04_operate/MONITORING.md) |
+| Kiến trúc, kiểm thử và thuật ngữ | [`ARCHITECTURE.md`](./ARCHITECTURE.md), [`docs/04_operate/TESTING.md`](./docs/04_operate/TESTING.md), [`docs/01_start/GLOSSARY.md`](./docs/01_start/GLOSSARY.md) |
 | Thành phần bên thứ ba và giấy phép | [`DEPENDENCIES.txt`](./DEPENDENCIES.txt), [`NOTICE`](./NOTICE), [`sbom/`](./sbom/README.md) |
 
 ## Đóng góp
 
-- **Báo lỗi:** [tạo bug report](https://github.com/HaUI-ImplSolution/DX-OS/issues/new?template=bug_report.yml).
-- **Đề xuất tính năng:** [tạo feature request](https://github.com/HaUI-ImplSolution/DX-OS/issues/new?template=feature_request.yml).
+- **Báo lỗi:** [tạo bug report](https://github.com/KhuongSpring/DX-OS/issues/new?template=bug_report.yml).
+- **Đề xuất tính năng:** [tạo feature request](https://github.com/KhuongSpring/DX-OS/issues/new?template=feature_request.yml).
 - **Gửi mã:** đọc [`CONTRIBUTING.md`](./CONTRIBUTING.md), nơi có cả cấu trúc thư mục của repository, và tuân theo [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md).
 - **Lỗ hổng bảo mật:** không đăng công khai, làm theo [`SECURITY.md`](./SECURITY.md).
 
@@ -187,4 +175,4 @@ ClamAV (GPL-2.0) chạy thành dịch vụ riêng, giao tiếp qua mạng, khôn
 
 ## Tham khảo
 
-[Chủ đề cuộc thi](https://vfossa.vn/tin-tuc/gioi-thieu-mo-hinh-dx-os-va-chu-de-cuoc-thi-phan-mem-nguon-mo-olp-2026-761.html) · [Giáo trình DX-OS](https://opendigitransform.gitbook.io/dx-os)
+[Giáo trình DX-OS](https://opendigitransform.gitbook.io/dx-os)

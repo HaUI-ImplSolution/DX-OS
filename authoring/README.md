@@ -29,7 +29,7 @@ Khi Keycloak chưa nhận client, dịch vụ vẫn healthy; lời gọi cần t
 `/mcp` phục vụ [Model Context Protocol](https://modelcontextprotocol.io) qua streamable HTTP, không giữ phiên: mỗi yêu cầu mang token riêng.
 Yêu cầu thiếu token hoặc thuộc phiên đã thu hồi nhận 401 kèm đường dẫn metadata (RFC 9728), từ đó Agent tìm tới Keycloak (RFC 8414).
 Yêu cầu từ trang web khác nguồn bị từ chối.
-Cách nối Agent ở [`docs/OPERATIONS.md`](../docs/OPERATIONS.md#kết-nối-agent-soạn-mô-hình).
+Cách nối Agent ở [`docs/04_operate/OPERATIONS.md`](../docs/04_operate/OPERATIONS.md#kết-nối-agent-soạn-mô-hình).
 
 ## Hội thoại
 
@@ -43,7 +43,7 @@ Cách nối Agent ở [`docs/OPERATIONS.md`](../docs/OPERATIONS.md#kết-nối-a
 - Chỉ token của ứng dụng web dùng được; Agent mang mô hình của nó.
 - Dịch vụ không lưu hội thoại: bảng điều khiển gửi lại cả cuộc mỗi lượt.
 
-Cấu hình ở [`docs/OPERATIONS.md`](../docs/OPERATIONS.md#soạn-bằng-hội-thoại-trong-console).
+Cấu hình ở [`docs/04_operate/OPERATIONS.md`](../docs/04_operate/OPERATIONS.md#soạn-bằng-hội-thoại-trong-console).
 Bộ đề mẫu ở `eval/cases.json`; `python3 e2e/api/eval_authoring.py` đo chúng trên một stack đã cấu hình dịch vụ AI.
 
 ## Rà bản nháp
@@ -63,7 +63,7 @@ Qua MCP, kết quả về bản nháp có thêm `reviewUrl`, đường dẫn mà
 
 | Công cụ | Làm gì |
 |---|---|
-| `read_spec` | JSON Schema của tệp mô hình và [`docs/MODEL.md`](../docs/MODEL.md) đóng trong image |
+| `read_spec` | JSON Schema của tệp mô hình và [`docs/02_build/MODEL.md`](../docs/02_build/MODEL.md) đóng trong image |
 | `list_models`, `read_model` | Mô hình đang chạy và tệp của một phiên bản |
 | `list_families`, `list_templates`, `read_template` | Họ quy trình và mẫu có sẵn |
 | `check_model`, `show_process` | Kiểm tệp, xem kế hoạch áp dụng và quy trình; không đổi gì |
@@ -86,7 +86,7 @@ Qua MCP, kết quả về bản nháp có thêm `reviewUrl`, đường dẫn mà
 
 ## Cấu hình
 
-Compose đặt sẵn mọi biến; biến một bản cài có thể đổi ghi ở [`docs/OPERATIONS.md`](../docs/OPERATIONS.md#kết-nối-agent-soạn-mô-hình) và mục hội thoại cạnh đó.
+Compose đặt sẵn mọi biến; biến một bản cài có thể đổi ghi ở [`docs/04_operate/OPERATIONS.md`](../docs/04_operate/OPERATIONS.md#kết-nối-agent-soạn-mô-hình) và mục hội thoại cạnh đó.
 Secret của client do `authoring-init` sinh một lần ở `deploy/data/authoring/private/client.secret`; mô tả hai client nằm ở `deploy/data/authoring/sso/`.
 
 ## Phát triển

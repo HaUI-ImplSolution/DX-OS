@@ -143,7 +143,7 @@ Trạng thái của hồ sơ chỉ đổi qua quy trình.
 - Hành động khai `check: <tên đích>` hỏi đích đó trước khi trạng thái đổi, trong giao dịch giữ khóa hồ sơ; đích từ chối hoặc không trả lời theo `on_error` thì hồ sơ giữ nguyên và dòng `check_denied` hoặc `check_unavailable` được ghi.
 - Khi mô hình có đích webhook (khóa `webhook` hoặc `DXOS_WEBHOOK_URL`), mỗi dòng lịch sử có thêm một thông điệp `record.event` trong outbox cùng giao dịch, gửi kèm chữ ký và giao theo thứ tự trong một hồ sơ.
   Việc áp dụng mô hình và thay đổi tài khoản đi qua chủ đề `admin.event`; bên nhận lỡ tin kéo lại bằng `GET /api/v1/events`.
-  Cấu trúc thông điệp, chữ ký, thử lại và đích dạng `chat` ở [`docs/INTEGRATIONS.md`](./docs/INTEGRATIONS.md).
+  Cấu trúc thông điệp, chữ ký, thử lại và đích dạng `chat` ở [`docs/03_integrate/INTEGRATIONS.md`](./docs/03_integrate/INTEGRATIONS.md).
 
 ## 8. Tệp đính kèm và mẫu in
 
@@ -160,7 +160,7 @@ Trạng thái của hồ sơ chỉ đổi qua quy trình.
 - Mỗi thay đổi tài khoản thành công và mỗi lần áp dụng, quay về, tiếp tục hay hủy bỏ mô hình ghi một bản ghi `audit_log` kèm người thực hiện lấy từ token; ghi audit lỗi chỉ để lại dòng log, thay đổi vẫn thành công.
   `GET /api/v1/audit-logs` lọc được theo đối tượng (`targetType`, `targetId`).
 - Thay đổi làm thẳng ở Keycloak Admin Console không đi qua đây; sự kiện quản trị của Keycloak (giữ 90 ngày) là nơi tra cứu.
-- Các hành động ghi và cách tra cứu ở [`docs/MONITORING.md`](./docs/MONITORING.md).
+- Các hành động ghi và cách tra cứu ở [`docs/04_operate/MONITORING.md`](./docs/04_operate/MONITORING.md).
 
 ## 10. Toàn vẹn và phục hồi
 
@@ -173,7 +173,7 @@ Trạng thái của hồ sơ chỉ đổi qua quy trình.
 - **GitOps:** `dxos gitops` kéo theo chu kỳ hạ tầng (`deploy/`, cấu hình cổng vào, tag image) từ một kho DX-OS và các tệp mô hình từ một kho của người triển khai, xác minh chữ ký commit nếu bật, rồi báo lệch, chờ duyệt hoặc tự áp dụng.
   Nâng cấp hạ tầng đi qua `install.sh --upgrade` và `update.sh`.
 - **Sao lưu:** `deploy/backup.sh` chụp bản sao lưu mã hóa của Postgres và kho tệp; `verify` nạp bản dump vào Postgres tạm và kiểm mọi tệp đính kèm đều có.
-- Cách dùng từng việc ở [`docs/OPERATIONS.md`](./docs/OPERATIONS.md) và [`docs/INTEGRATIONS.md`](./docs/INTEGRATIONS.md).
+- Cách dùng từng việc ở [`docs/04_operate/OPERATIONS.md`](./docs/04_operate/OPERATIONS.md) và [`docs/03_integrate/INTEGRATIONS.md`](./docs/03_integrate/INTEGRATIONS.md).
 
 ## 11. Dữ liệu
 
@@ -188,7 +188,7 @@ Trạng thái của hồ sơ chỉ đổi qua quy trình.
 Flowable đặt `search_path` của kết nối nó dùng về `engine` và không trả lại, nên truy vấn vào bảng ngoài `engine` luôn ghi rõ schema.
 
 - **Ghi và đọc:** dịch vụ lõi là kết nối ghi duy nhất vào dữ liệu nghiệp vụ.
-  Vai `report_ro` chỉ đọc, thấy mọi dòng của mọi bảng nghiệp vụ và không áp quyền `own`, `unit`, `assigned` của người xem, nên chỉ cấp cho công cụ báo cáo của người vận hành; cách kết nối ở [`docs/REPORTING.md`](./docs/REPORTING.md).
+  Vai `report_ro` chỉ đọc, thấy mọi dòng của mọi bảng nghiệp vụ và không áp quyền `own`, `unit`, `assigned` của người xem, nên chỉ cấp cho công cụ báo cáo của người vận hành; cách kết nối ở [`docs/03_integrate/REPORTING.md`](./docs/03_integrate/REPORTING.md).
 - **Số liệu theo quyền:** các API dưới đây dùng cùng dòng và bộ lọc với danh sách, nên quyền theo dòng được áp dụng; công cụ báo cáo cần quyền theo dòng dùng chúng thay cho `report_ro`.
   - `GET /api/v1/data/{model}/{entity}/stats`: số liệu tổng quan.
   - `.../report`: nhóm theo một trường và tính đếm, tổng, trung bình, nhỏ nhất, lớn nhất trên trường số; tên trường và phép tính được kiểm theo mô hình nên không phần nào của yêu cầu thành SQL.
@@ -213,15 +213,15 @@ Flowable đặt `search_path` của kết nối nó dùng về `engine` và khô
 - Agent của quản trị viên nối vào dịch vụ này qua MCP ở `/mcp` và đăng nhập tại Keycloak; token của Agent chỉ gọi được dịch vụ soạn.
   Phiên của Agent do Keycloak giữ; quản trị viên xem và thu hồi qua API của lõi, và dịch vụ soạn từ chối phiên đã thu hồi ngay ở yêu cầu kế tiếp.
   Nó ở network riêng, tới được lõi, Keycloak và cổng vào, và có đường ra ngoài stack.
-- Chi tiết vận hành ở [`docs/OPERATIONS.md`](./docs/OPERATIONS.md), log và audit ở [`docs/MONITORING.md`](./docs/MONITORING.md), webhook và lịch sử chống sửa ở [`docs/INTEGRATIONS.md`](./docs/INTEGRATIONS.md).
+- Chi tiết vận hành ở [`docs/04_operate/OPERATIONS.md`](./docs/04_operate/OPERATIONS.md), log và audit ở [`docs/04_operate/MONITORING.md`](./docs/04_operate/MONITORING.md), webhook và lịch sử chống sửa ở [`docs/03_integrate/INTEGRATIONS.md`](./docs/03_integrate/INTEGRATIONS.md).
 
 Đường đi của một bản nháp mô hình soạn bằng AI:
 
 ![Đường đi của một bản nháp: Agent hoặc quản trị viên gọi dịch vụ soạn, dịch vụ soạn hỏi dịch vụ AI, đổi token ở Keycloak và lưu bản nháp ở dx-engine; quản trị viên xem lại rồi áp dụng](website/docs/images/vi/authoring-path.png)
 
-## 13. Đối chiếu với yêu cầu của đề
+## 13. Dịch vụ nền và nguyên lý kỹ thuật
 
-| Đề yêu cầu | Đáp ứng |
+| Dịch vụ nền | Đáp ứng |
 |---|---|
 | Định danh và SSO | Keycloak; vai sinh từ mô hình, quản trị người dùng ở bảng điều khiển |
 | Cổng API | APISIX kiểm token, giới hạn tốc độ, định tuyến |
@@ -230,7 +230,7 @@ Flowable đặt `search_path` của kết nối nó dùng về `engine` và khô
 | Động cơ luồng công việc | Flowable nhúng; họ mẫu `approval`, `work_item`, `reservation` |
 | Lõi không có giao diện | `dx-engine` chỉ phục vụ API; giao diện thuộc Tầng 2 |
 
-| Nguyên lý kỹ thuật của đề | Đáp ứng |
+| Nguyên lý kỹ thuật | Đáp ứng |
 |---|---|
 | Phân tách theo vòng đời dữ liệu, đẩy lịch sử xuống hồ dữ liệu | `dxos archive --store` ghi hồ sơ đã đóng ra Parquet kèm manifest và hash, đặt lịch hằng ngày (mục 10) |
 | Hội tụ dữ liệu hành chính (IT) và vận hành (OT) | Chương trình giả lập thiết bị tạo hồ sơ sự cố qua API (`examples/itot-simulator`), cùng quy trình, quyền và lịch sử với hồ sơ hành chính |
@@ -240,7 +240,7 @@ Flowable đặt `search_path` của kết nối nó dùng về `engine` và khô
 ## 14. Quyết định đã chốt
 
 Mỗi quyết định ghi theo mẫu: bối cảnh, phương án, quyết định, hệ quả.
-Lý do chọn từng công cụ ở [trang thành phần](https://haui-implsolution.github.io/DX-OS/docs/dependencies); mục này chỉ ghi các quyết định về cấu trúc.
+Lý do chọn từng công cụ ở [trang thành phần](https://khuongspring.github.io/DX-OS/docs/dependencies); mục này chỉ ghi các quyết định về cấu trúc.
 
 ### QĐ-1: API chung đọc mô hình lúc chạy
 
@@ -294,7 +294,7 @@ Lý do chọn từng công cụ ở [trang thành phần](https://haui-implsolut
 
 ### QĐ-8: Thành phần nguồn mở dùng nguyên bản, giấy phép OSI
 
-- **Bối cảnh:** đề thi đòi sản phẩm nguồn mở, và lõi không được phụ thuộc vào một nhà cung cấp.
+- **Bối cảnh:** sản phẩm phải là nguồn mở, và lõi không được phụ thuộc vào một nhà cung cấp.
 - **Phương án:** viết lại các thành phần; sửa hoặc vá mã thượng nguồn; dùng nguyên bản và cấu hình.
 - **Quyết định:** image chính thức ghim tag và digest, không sửa mã thượng nguồn, mọi giấy phép thuộc danh sách OSI và được máy kiểm ở mỗi pull request.
 - **Hệ quả:** thay một thành phần là đổi cấu hình hoặc địa chỉ; đổi lại, phần dự án cần mà thượng nguồn không có phải tự viết ở lớp nối.
@@ -308,7 +308,7 @@ Lý do chọn từng công cụ ở [trang thành phần](https://haui-implsolut
 - **Hệ quả:** trọng số nhỏ, có thể tái tạo từ dữ liệu được mô tả và so sánh với dò từ khóa ở cùng độ phủ.
   Một nghiệp vụ mới cần nhãn, dữ liệu và kiểm định riêng.
   Các đề xuất yếu bị từ chối theo ngưỡng và quyết định lưu thuộc người có thẩm quyền.
-  [Thiết kế và kết quả đo](./docs/AI.md)
+  [Thiết kế và kết quả đo](./docs/02_build/AI.md)
 
 ### QĐ-10: Soạn mô hình bằng AI qua bản nháp do người áp dụng
 

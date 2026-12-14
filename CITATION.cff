@@ -4,8 +4,8 @@ cff-version: 1.2.0
 message: "Nếu bạn dùng DX-OS trong công trình của mình, hãy trích dẫn như sau."
 title: "DX-OS"
 type: software
-version: "2.2.1"
-date-released: "2026-12-07"
+version: "2.3.0"
+date-released: "2026-12-14"
 abstract: >-
   Lõi dynamic nguồn mở cho các hệ thống hồ sơ có quy trình:
   khai báo nghiệp vụ trong một tệp mô hình, DX-OS dựng cơ sở dữ liệu,
@@ -17,8 +17,8 @@ authors:
     given-names: "Đình Duy Khánh"
   - family-names: "Trần"
     given-names: "Quang Tùng"
-repository-code: "https://github.com/HaUI-ImplSolution/DX-OS"
-url: "https://haui-implsolution.github.io/DX-OS/"
+repository-code: "https://github.com/KhuongSpring/DX-OS"
+url: "https://khuongspring.github.io/DX-OS/"
 license: Apache-2.0
 keywords:
   - open source

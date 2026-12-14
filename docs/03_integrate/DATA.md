@@ -1,0 +1,73 @@
+# API dữ liệu: danh sách, lọc, tạo và sửa hồ sơ
+
+`/api/v1/data/{model}/{entity}` là đường dẫn của hồ sơ trong một mô hình: danh sách, tạo, xem, sửa, xóa và các hành động của quy trình.
+
+- Mã lỗi ở [Mã lỗi và giới hạn tốc độ](./ERRORS.md), cách lấy token ở [Xác thực](./AUTH.md).
+- Trường và hành động của từng mô hình nằm trong OpenAPI riêng của nó (`GET /api/v1/meta/models/{model}/openapi`).
+- Các ví dụ dưới đây chạy trên ứng dụng duyệt đơn `order_approval`.
+
+## Danh sách
+
+`GET /api/v1/data/{model}/{entity}` trả về trong `data`:
+
+```json
+{
+  "items": [ { "id": 1, "status": "approved" } ],
+  "page": 0,
+  "size": 2,
+  "totalElements": 1,
+  "totalPages": 1
+}
+```
+
+| Tham số | Việc |
+|---|---|
+| `page`, `size` | Trang đếm từ 0; `size` tối đa 200, vượt thì lấy 200 |
+| `sort`, `order` | Trường sắp xếp và `asc` hoặc `desc` |
+| `filter.<trường>[.<phép>]` | Lọc theo một trường, ví dụ `filter.status=approved` |
+| `q` | Các từ cần tìm |
+
+Phép lọc theo kiểu trường:
+
+- Trường `boolean` chỉ so bằng.
+- Trường `date` so bằng và có `gte`, `lte`, ví dụ `filter.date.gte=2026-01-01`.
+- Trường nhiều lựa chọn chỉ nhận `contains`.
+
+`q` là các từ cần tìm:
+
+- Mỗi từ phải có, không phân biệt hoa thường và dấu, trong ít nhất một trường `text`, `code` hoặc `choice` một lựa chọn của thực thể.
+- Tối đa 8 từ và 200 ký tự; lỗi `400` khi thực thể không có trường nào như vậy.
+- Chỉ khớp văn bản đã chuẩn hóa NFC; truy vấn có `q` bị cắt sau 10 giây.
+
+## Giá trị và thời gian
+
+- Thời điểm là giờ UTC theo ISO 8601 có `Z`, ví dụ `2026-12-14T07:50:27.392854Z`.
+- Trường `date` là `YYYY-MM-DD`; trường `boolean` là `true` hoặc `false`; trường nhiều lựa chọn là mảng chuỗi.
+- Hồ sơ trả về kèm `webUrl`, trang của hồ sơ trên giao diện web ([xem](./EXTENSIONS.md#liên-kết-sang-giao-diện-web-của-dx-os)); không có khi chạy `dxos start --core`.
+
+## Sửa hồ sơ
+
+- Sửa nhận `version` và `modelVersion` đã đọc.
+- Hồ sơ đã đổi thì `409` với `ERR_CONCURRENT_MODIFICATION`, kể cả khi giá trị không đổi.
+- Mô hình đã đổi thì `409` với `data.reason` là `MODEL_VERSION_CHANGED`.
+- Gặp `409` thì đọc lại hồ sơ rồi sửa tiếp.
+
+> [!WARNING]
+> Trạng thái chỉ đổi qua hành động của quy trình (`.../{id}/actions/<tên>`), không sửa trực tiếp trường `status`.
+
+## Khóa chống gửi trùng
+
+Tạo hồ sơ và hành động nhận header `Idempotency-Key`: 1 đến 128 ký tự `A-Za-z0-9._:-`.
+
+- Gửi lại cùng khóa và cùng nội dung thì nhận lại câu trả lời lần đầu, kèm header `Idempotent-Replayed: true`, và không làm lại.
+- Cùng khóa với yêu cầu khác (nội dung hay đích khác) thì `409` với `data.reason` là `IDEMPOTENCY_KEY_REUSED`.
+- Khóa sai khuôn thì `400`.
+- Yêu cầu bị từ chối không giữ khóa.
+- Khóa thuộc về người gửi và giữ 24 giờ.
+
+Dùng một khóa cho mỗi việc muốn làm đúng một lần, ví dụ mã đơn của ứng dụng, để gửi lại khi mạng lỗi mà không tạo hồ sơ thứ hai.
+
+## Đọc tiếp
+
+- [Mã lỗi và giới hạn tốc độ](./ERRORS.md)
+- [API](./API.md): các đường dẫn còn lại của lõi.

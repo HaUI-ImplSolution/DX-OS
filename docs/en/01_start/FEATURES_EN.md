@@ -1,0 +1,67 @@
+# Features
+
+What DX-OS can do, in five groups and in plain words.
+Each feature is matched with its test in the [evidence matrix](https://khuongspring.github.io/DX-OS/docs/evidence-matrix) (Vietnamese); the known limits are in [`BACKLOG.md`](../../dynamic-core/BACKLOG.md) (Vietnamese).
+
+## Model declaration
+
+The business lives in one model file; DX-OS builds the records, data tables, accounts, roles, lists and forms from it.
+A file written in the older style still runs, and a command moves it to the new style after previewing what will change.
+
+| Feature | What it does |
+|---|---|
+| Readable record codes | A code pattern of a prefix, the year and a running number; each record gets its own code, even when many people submit at once |
+| Data rules | True/false, dates, multiple choices, limits, string patterns and required-when conditions are declared in the file; the database refuses wrong values too |
+| Customizable workflows | Three ready templates (approval, a task to handle, a booking by time slot with a capacity check), add or remove steps, give them to a role, or declare your own |
+| Rules of a step | A step can open only when the record meets a condition; refusing and returning need a reason; nobody approves their own record |
+| Change the business with data in place | Preview the impact, see risk warnings, keep data when renaming and go back to the previous version |
+
+## Authoring a model without writing the file
+
+The administrator describes the model in words; the one who applies it is always an administrator.
+
+| Feature | What it does |
+|---|---|
+| Describe it in words | In the control panel the AI asks about what is missing, checks the file and saves it as a draft; it can create a new model or edit a running one |
+| Your own AI assistant | Connect the assistant on your machine to the install to author; see or cut the connection in the control panel |
+| Review before applying | A summary in words, what was left out, the workflow drawn, the permission table and the impact on data |
+| Ask the AI to review a draft | An independent pass points out what looks doubtful against what was asked; the warnings are for reference only |
+| AI is optional | Without an AI service the platform runs in full; when one is set up, the screen says where the content is sent and the connection can be tested |
+
+## Permissions and traces
+
+| Feature | What it does |
+|---|---|
+| Row-level permissions | Each role sees and edits only its own work, its unit’s, or what is assigned to it |
+| A trace that cannot be edited | The history of a record is a chain with a check; whoever edits, deletes or inserts a line, one command points to that line |
+| Data catalog | One page says where the data of each model lives, who can see it, where it comes from and goes, what each field is used for, and how complete and fresh the data is |
+| Archiving old records | Records closed a long time ago are written to an archive every day; the archive can be checked and queried with DuckDB |
+
+## Extension and connection
+
+| Feature | What it does |
+|---|---|
+| Reporting outward | Every change of a record goes to a web address or a chat channel (Mattermost, Slack), signed so the receiver can check it and sent again when the receiver fails |
+| Open to outside applications | Each model has its own API document that follows the model; an outside service registers with exactly one role and its own secret; an interface on another domain signs users in with OIDC (Authorization Code with PKCE) |
+| A control panel for deployers | Ready templates, a model editor (write the file or build it in a form with a workflow diagram), drafts, plan preview, apply, history, user management and record statistics |
+| Import from a spreadsheet | One command turns the rows of a CSV file into records, each through the full permissions, rules and workflow; a wrong row is reported with its reason; sending the same file again creates no duplicates |
+| Device readings over MQTT (optional) | Add a broker and a small bridge; a message becomes a record through the right permissions and workflow; sent twice it makes one record, and if the core stops the messages are kept |
+| Ready metrics (optional) | Turn on a Prometheus already wired to the core metrics for records, due dates, the event queue and model applies |
+| Group and administer by project | When several systems share one install, models and outside applications are grouped by project; a project administrator assigns roles to members without rights over the whole system; this divides the administration and does not separate data |
+| Print papers from records | The model file declares a template of a certificate, slip or minutes; the record becomes a Vietnamese PDF for the right viewer, printable only in the states the template allows |
+
+## Use and operation
+
+| Feature | What it does |
+|---|---|
+| Interface from the declaration | The model file chooses icons, menu groups, columns, default sorting, how forms are grouped and hints; pick many records and handle them together, each still through every rule |
+| View by status, search and export | A list of a workflow can be viewed as a table by status; search by words without typing accents; export CSV with exactly what the viewer may see |
+| An inbox that updates itself | When a record changes, the open inbox, list and detail page refresh themselves; submitters see the records they sent in the inbox |
+| Try it at once | One command creates a trial account for each role and sample records in several states |
+| Simple install and operation | One command to install, one to run; checkable backups, services restart themselves, attachments are scanned for malware, and operating metrics are readable by the monitoring tool you already have |
+| Single sign-on | Through Keycloak; administrators can be required to enter a one-time code |
+| [Business assistant](../../../assistant/README.md) (Vietnamese) | An AI model the team trained itself, running with the install; it reads the content of a record to suggest how to fill it in, with the words it relied on, and points out records to review; the user confirms before saving |
+
+## Ten ready templates
+
+You can pick them at once in the control panel: student one-stop service, technical support, equipment incident, room booking, IT service access, equipment loan, notes, an asset register, clinic appointments and retail returns.

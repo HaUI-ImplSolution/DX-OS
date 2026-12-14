@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 # SPDX-License-Identifier: Apache-2.0
 # Optional Prometheus for the dxos_* metrics of the core, loaded only when deploy/.env sets
-# COMPOSE_FILE=docker-compose.yml:docker-compose.prometheus.yml (see docs/MONITORING.md).
+# COMPOSE_FILE=docker-compose.yml:docker-compose.prometheus.yml (see docs/04_operate/MONITORING.md).
 # It reads METRICS_PASSWORD from deploy/.env, the password of the metrics endpoint.
 # Prometheus has no login and is published on 127.0.0.1 only; PROMETHEUS_BIND in deploy/.env changes that,
 # and then it should sit behind a VPN or a proxy with TLS and a login.

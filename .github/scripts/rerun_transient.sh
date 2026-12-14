@@ -35,7 +35,7 @@ if [[ -z "$failed" ]]; then
 fi
 
 # Reads the log of job $1 into $log, true when it has content. The error of the request goes to $read_error.
-read_log() { gh api "repos/$repo/actions/jobs/$1/logs" > "$log" 2> "$read_error" && [[ -s "$log" ]]; }
+read_log() { gh api --allow-escape-sequences "repos/$repo/actions/jobs/$1/logs" > "$log" 2> "$read_error" && [[ -s "$log" ]]; }
 
 # Prints transient, other (a log was read and has no such error) or unreadable (no log could be read).
 # When none of three reads gave a log, one more read follows after a longer wait.

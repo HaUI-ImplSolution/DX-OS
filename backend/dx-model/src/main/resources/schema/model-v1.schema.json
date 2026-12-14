@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/HaUI-ImplSolution/DX-OS/schemas/model-v1.schema.json",
+  "$id": "https://github.com/KhuongSpring/DX-OS/schemas/model-v1.schema.json",
   "title": "DX-OS model file, format 1",
   "type": "object",
   "required": ["name"],

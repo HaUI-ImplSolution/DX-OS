@@ -246,7 +246,7 @@ EOF
 
 # What to do after a start: pointers only, so a new user knows where to go.
 print_next_steps() {
-  local guide="https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/QUICKSTART.md"
+  local guide="https://github.com/KhuongSpring/DX-OS/blob/main/docs/01_start/QUICKSTART.md"
   echo
   if [[ "$(stack_mode)" == core ]]; then
     echo "Next: dxos apply <model-file>, then dxos connect <model> --role R for your application."
@@ -529,7 +529,7 @@ api() {
     --data-urlencode "client_secret@$work/secret" "$url/realms/dxos/protocol/openid-connect/token" \
     || die "Keycloak did not answer at $url"
   token="$(sed -n 's/.*"access_token":"\([^"]*\)".*/\1/p' "$work/token")"
-  [[ -n "$token" ]] || die "Keycloak refused the client dxos-cli: $(cat "$work/token") (a realm imported by an older release has no such client, see docs/OPERATIONS.md)"
+  [[ -n "$token" ]] || die "Keycloak refused the client dxos-cli: $(cat "$work/token") (a realm imported by an older release has no such client, see docs/04_operate/OPERATIONS.md)"
   printf 'Authorization: Bearer %s\n' "$token" >"$work/header"
   [[ -n "$file" ]] && args=(-H "Content-Type: $type" --data-binary "@$file")
   API_STATUS="$(curl -sS -o "$work/body" -w '%{http_code}' -X "$method" -H "@$work/header" \

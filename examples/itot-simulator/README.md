@@ -7,8 +7,8 @@ Mỗi lần đo có một mã quan sát không trùng, nên gửi lại cùng m�
 Sự cố đã xử lý xong được simulator xác nhận khi chỉ số trở lại bình thường, hoặc mở lại khi chỉ số vẫn cao.
 
 Simulator chỉ cần Python 3.9 trở lên, không cần thư viện ngoài.
-Quy trình chung để cấp quyền, kiểm thử, đóng gói và nâng cấp dịch vụ ngoài nằm ở [`docs/EXTENSIONS.md`](../../docs/EXTENSIONS.md#dịch-vụ-riêng-gọi-api).
-Lệnh `setup` dưới đây gọi thẳng Keycloak để ví dụ tự chạy, nên cần `KEYCLOAK_ADMIN_CONSOLE=true` trong `deploy/.env` (xem [Keycloak Admin Console](../../docs/OPERATIONS.md#keycloak-admin-console)); bản triển khai thật nên đăng ký client bằng `dxos client add`.
+Quy trình chung để cấp quyền, kiểm thử, đóng gói và nâng cấp dịch vụ ngoài nằm ở [`docs/03_integrate/EXTENSIONS.md`](../../docs/03_integrate/EXTENSIONS.md#dịch-vụ-riêng-gọi-api).
+Lệnh `setup` dưới đây gọi thẳng Keycloak để ví dụ tự chạy, nên cần `KEYCLOAK_ADMIN_CONSOLE=true` trong `deploy/.env` (xem [Keycloak Admin Console](../../docs/04_operate/OPERATIONS.md#keycloak-admin-console)); bản triển khai thật nên đăng ký client bằng `dxos client add`.
 
 ## Chạy thử
 
@@ -37,9 +37,9 @@ Lệnh `setup` dưới đây gọi thẳng Keycloak để ví dụ tự chạy, 
 
 ## Qua MQTT
 
-Với `--transport mqtt`, simulator publish mọi số đo lên broker của [cầu nối MQTT](../../docs/INTEGRATIONS.md#cầu-nối-mqtt-tùy-chọn) như một thiết bị thật, và cầu nối mới là bên tạo sự cố.
+Với `--transport mqtt`, simulator publish mọi số đo lên broker của [cầu nối MQTT](../../docs/03_integrate/INTEGRATIONS.md#cầu-nối-mqtt-tùy-chọn) như một thiết bị thật, và cầu nối mới là bên tạo sự cố.
 
-1. Bật cầu nối theo [`docs/INTEGRATIONS.md`](../../docs/INTEGRATIONS.md#cầu-nối-mqtt-tùy-chọn): đặt `deploy/mqtt.env`, đăng ký client `itot-mqtt` vai `SENSOR`, đặt `COMPOSE_FILE` rồi `dxos start`.
+1. Bật cầu nối theo [`docs/03_integrate/INTEGRATIONS.md`](../../docs/03_integrate/INTEGRATIONS.md#cầu-nối-mqtt-tùy-chọn): đặt `deploy/mqtt.env`, đăng ký client `itot-mqtt` vai `SENSOR`, đặt `COMPOSE_FILE` rồi `dxos start`.
 2. Chạy `python3 examples/itot-simulator/simulator.py setup` như ở trên: simulator vẫn dùng tài khoản này để xác nhận hoặc mở lại sự cố đã xử lý.
 3. Chạy simulator qua MQTT:
 

@@ -1,63 +1,99 @@
 {
   "ARCHITECTURE.md": {
-    "vi": "460b7457687e6d4b",
-    "en": "360aae7b7df04f49"
+    "vi": "ee5603fdd77b609b",
+    "en": "4cdb40653d9e484e"
   },
   "README.md": {
-    "vi": "f5a98e34adcffc15",
-    "en": "c8afcb652e268094"
+    "vi": "d74b4259a542d37e",
+    "en": "848aea67fc845fe3"
   },
-  "docs/API.md": {
-    "vi": "99009b625836dc05",
-    "en": "76038a3f335f570e"
+  "docs/01_start/CONNECT.md": {
+    "vi": "25851330b514ed88",
+    "en": "03037c33caf1010f"
   },
-  "docs/COMPATIBILITY.md": {
-    "vi": "12585421d6d7b67d",
-    "en": "3c4a38485c602c5e"
+  "docs/01_start/FAQ.md": {
+    "vi": "8a5f5f78b7458255",
+    "en": "a8079aaaf4870da4"
   },
-  "docs/EXTENSIONS.md": {
-    "vi": "5b867046cb02f7e4",
-    "en": "d3000ed1821c78ee"
+  "docs/01_start/FEATURES.md": {
+    "vi": "d7b292982c2b9e1f",
+    "en": "6c42c47aec30a685"
   },
-  "docs/FEATURES.md": {
-    "vi": "7bfa96fde094f921",
-    "en": "4faba84bc116098c"
+  "docs/01_start/GLOSSARY.md": {
+    "vi": "8b87bcf8af657deb",
+    "en": "d9c19ef6661dd418"
   },
-  "docs/GLOSSARY.md": {
-    "vi": "7efa2606d40d059f",
-    "en": "e050477cabbfbf46"
+  "docs/01_start/QUICKSTART.md": {
+    "vi": "2d9c8df877f110f5",
+    "en": "9ca603e05a620fd8"
   },
-  "docs/INTEGRATIONS.md": {
-    "vi": "bd32d225d688735c",
-    "en": "50e00d7f4e8f0f19"
+  "docs/02_build/MODEL.md": {
+    "vi": "407586cef0693a42",
+    "en": "de688510eddccc34"
   },
-  "docs/MODEL.md": {
-    "vi": "28edf2b12eea1c7a",
-    "en": "a92923770431e7d2"
+  "docs/03_integrate/API.md": {
+    "vi": "25da5ef20fe4f848",
+    "en": "3e8aed183687d512"
   },
-  "docs/MONITORING.md": {
-    "vi": "05a789ca17197f6f",
-    "en": "8abb68db18b0278a"
+  "docs/03_integrate/AUTH.md": {
+    "vi": "ccee4002f6887358",
+    "en": "dbef6d5cbf0678d9"
   },
-  "docs/QUICKSTART.md": {
-    "vi": "e84398636b5f9b50",
-    "en": "69a32c0ffb19b0bc"
+  "docs/03_integrate/CLIENT_LIBRARIES.md": {
+    "vi": "c53b7a399230df35",
+    "en": "080adc22b8388b1c"
   },
-  "docs/REPORTING.md": {
-    "vi": "eb8ce4a635b12dc4",
-    "en": "e6374b7e4c4e60ee"
+  "docs/03_integrate/DATA.md": {
+    "vi": "14cb02d22c9f4109",
+    "en": "06fbaf794b5ab6d3"
   },
-  "docs/SIZING.md": {
-    "vi": "0b71ac8204686d12",
-    "en": "85a63ababb20ccb6"
+  "docs/03_integrate/ERRORS.md": {
+    "vi": "59dd8dc839a2f27d",
+    "en": "a7441438f8d9a585"
   },
-  "docs/STORAGE.md": {
-    "vi": "c8c37c9ae19a1ded",
-    "en": "a2ca82b4be0ae3c4"
+  "docs/03_integrate/EXTENSIONS.md": {
+    "vi": "785da3b55f23efaf",
+    "en": "3090cbe8992388ec"
   },
-  "docs/TARGETS.md": {
-    "vi": "6cec2424a340127d",
-    "en": "d25bcd1e355076de"
+  "docs/03_integrate/INTEGRATIONS.md": {
+    "vi": "0a234aeabb0b6b5c",
+    "en": "a9a6c24511021c60"
+  },
+  "docs/03_integrate/README.md": {
+    "vi": "e095c6a49b3ea3ea",
+    "en": "5c8b2f959db8b984"
+  },
+  "docs/03_integrate/REPORTING.md": {
+    "vi": "168f777f839460ee",
+    "en": "f053f951908311ea"
+  },
+  "docs/03_integrate/WEBHOOK.md": {
+    "vi": "d6eabe0c221cabd5",
+    "en": "8f3b368d69f19cdb"
+  },
+  "docs/04_operate/COMPATIBILITY.md": {
+    "vi": "ce058b4bc79e17aa",
+    "en": "e95fd603b8a7da66"
+  },
+  "docs/04_operate/MONITORING.md": {
+    "vi": "3822c58fbc416f1b",
+    "en": "5a6fbe61c73ce067"
+  },
+  "docs/04_operate/SIZING.md": {
+    "vi": "6f83e16941383be5",
+    "en": "d4c4e1dac1751a47"
+  },
+  "docs/04_operate/STORAGE.md": {
+    "vi": "a31a60a0c40aa7ec",
+    "en": "ab084fe62c8d3dff"
+  },
+  "website/developers/huong-dan/nguoi-trien-khai.md": {
+    "vi": "91a79ea1f4bb6fd5",
+    "en": "4bd11be9174b0d11"
+  },
+  "website/developers/intro.mdx": {
+    "vi": "b599af2bfbf18298",
+    "en": "7676b840240101e9"
   },
   "website/docs/hinh-anh.mdx": {
     "vi": "41edc8a897e53b20",
@@ -67,16 +103,12 @@
     "vi": "52f657f260857224",
     "en": "62956b4b216a149b"
   },
-  "website/docs/huong-dan/nguoi-trien-khai.md": {
-    "vi": "d240edc29905aae9",
-    "en": "74c92a0cbcb45368"
-  },
   "website/docs/huong-dan/nguoi-xu-ly.md": {
     "vi": "0a22e5f7cfb938ac",
     "en": "b8a0a64f8cbe403a"
   },
-  "website/docs/intro.md": {
-    "vi": "511f88001e6e0817",
-    "en": "ed4178893fd8be05"
+  "website/docs/intro.mdx": {
+    "vi": "0396d8d6b2be8eb4",
+    "en": "d9eae05c6e8ebda2"
   }
 }

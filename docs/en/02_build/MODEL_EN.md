@@ -1,0 +1,665 @@
+# The model file
+
+A YAML file declares one business:
+
+- Each record type, also called an entity, sits under the key `entities`.
+- Each record type has fields, roles, permissions and a workflow.
+- The core builds the data tables, the Keycloak roles, the API and the interface from this file, so changing the business means changing the file, not the code.
+
+Related documents:
+
+- To let an AI write the file as a draft: [`authoring/README.md`](https://github.com/KhuongSpring/DX-OS/blob/main/authoring/README.md) (Vietnamese) and the section "Connecting an authoring agent" of [Install and operations](../../04_operate/OPERATIONS.md#kết-nối-agent-soạn-mô-hình) (Vietnamese).
+- The specification for editors: [`model-v1.schema.json`](https://github.com/KhuongSpring/DX-OS/blob/main/backend/dx-model/src/main/resources/schema/model-v1.schema.json).
+- The wrongly formed files used by the automatic checks: [`e2e/fixtures/invalid-models/`](https://github.com/KhuongSpring/DX-OS/tree/main/e2e/fixtures/invalid-models).
+
+## Example
+
+Shortened from [`equipment.yaml`](https://github.com/KhuongSpring/DX-OS/blob/main/backend/dx-engine/src/main/resources/templates/equipment.yaml):
+
+```yaml
+format: 1
+name: equipment
+roles:
+  - {name: BORROWER}
+  - {name: KEEPER, staff: true}
+entities:
+  device:
+    fields:
+      code: {type: text, required: true, unique: true}
+      name: {type: text, required: true}
+    access: {BORROWER: read, KEEPER: all}
+  loan:
+    fields:
+      device: {type: reference, to: device, required: true}
+      reason: {type: text, required: true}
+      from_at: {type: datetime, required: true}
+    access: {BORROWER: own, KEEPER: all}
+    process: {family: approval, handler: KEEPER}
+```
+
+The templates you can use are in [`templates/`](https://github.com/KhuongSpring/DX-OS/tree/main/backend/dx-engine/src/main/resources/templates) and show on the Templates page of the control panel.
+
+## Upgrading the format
+
+The current format is `1`.
+
+- The core still reads format `0`: it runs the migration `0 → 1` in memory before checking the file.
+- A format newer than the core is refused.
+
+**Upgrade one file**
+
+1. `dxos model upgrade <file>` prints a unified diff and writes no file.
+2. Read the diff, then `dxos model upgrade --write <file>` replaces the file with the complete result in one atomic rename.
+3. Running it again on the current format changes nothing.
+
+**Good to know**
+
+- The system recognizes a changed file by its text, so the first apply of an upgraded file creates one more version that changes no table or permission, and `dxos plan --check` returns 2 until then.
+- The temporary file sits in the same folder as the original and keeps its permissions, owner and group.
+- An error in the migration or in writing the temporary file: the original file stays as it was.
+- The process stopped before the rename: delete the leftover `.dxos-model-upgrade.*` file and run it again.
+- To go back after the rename: use the Git history or a backup.
+
+## Extending a template
+
+The key `extends` at the top level starts a file from a template of the library; the file writes only what differs from the template:
+
+```yaml
+extends: asset_register
+name: school_assets
+roles:
+  - name: AUDITOR
+    description: Kiểm kê
+entities:
+  asset:
+    fields:
+      price: null
+      serial: {type: text, label: Số seri, unique: true}
+    access: {CUSTODIAN: all, AUDITOR: read}
+```
+
+**Merge rules**
+
+- `name` is always written in the file; `format` may be left out, and if written it must equal the format of the template.
+- A mapping merges key by key; a key set to `null` removes the key of the template.
+- `roles` and `units` merge by `name`:
+  - An entry with the same name merges key by key.
+  - A new entry is appended after the entries of the template.
+  - A role or unit of the template cannot be removed.
+- Every other list (`options`, `columns`, `groups`, states, actions) is replaced whole by the list of the file.
+- The merged result is checked like a complete file.
+  Removing a field that is still mentioned elsewhere gives an error, with the line number in the merged file.
+
+**Commands**
+
+- `dxos plan` and `dxos apply` merge at run time.
+- `dxos model merge <file>` prints the complete file to compare.
+- `dxos lint` checks only the part in the short file (YAML, `extends` is text, there is a `name`) and reports `ok (extends <template>)`; the merge is checked by `dxos plan`.
+- A template name that is not in the library is refused.
+- The merged file is stored with the name and the hash of the template.
+
+## Checking a file before applying
+
+`dxos lint <file>...` reads the file with the same reader as the backend; it needs no running system, opens no network and changes no file.
+
+| Exit code | Meaning |
+|---|---|
+| `0` | Every file is valid |
+| `1` | There are errors |
+| `2` | A file could not be read |
+
+- Each error prints one line `file:line:column: message`, or `file: message` when the error has no single position.
+- On an install, the command runs in the installed backend image.
+- On a machine without DX-OS: download `dxos-lint.jar` from the Release page and run `java -jar dxos-lint.jar <file>...` with Java 21; set `DXOS_LINT_JAR` and `dxos lint` uses that file instead of the image.
+- An example CI workflow for a model repository is in [`examples/model-repo`](https://github.com/KhuongSpring/DX-OS/tree/main/examples/model-repo).
+
+**A key written twice**
+
+- A key written twice in the same block is refused, with the line and column of the second one (`key BORROWER is written twice`), so that a permission line or a field does not disappear silently.
+- A model saved earlier with a duplicate key still runs, the later key is used and a warning shows on the Models page; fix the file and apply again to clear the warning.
+
+**Lint and plan**
+
+- Lint checks only the file; `dxos plan` also compares the file with the running model, the webhook target and the data that exists.
+- A valid lint does not mean `apply` will succeed.
+- A lint with errors means `plan` refuses the same errors.
+
+`dxos conformance <model>` runs on a running system and checks the guard rails of the core for the applied model; how to run it and its conditions are in [Install and operations](../../04_operate/OPERATIONS.md#kiểm-tệp-mô-hình-và-rào-chắn-của-lõi) (Vietnamese).
+
+## Fields and units
+
+| Type | Holds |
+|---|---|
+| `text` | A string, at most 10,000 characters |
+| `number` | A number |
+| `date` | A day in the form `YYYY-MM-DD` |
+| `datetime` | A moment with a time zone |
+| `boolean` | `true` or `false` |
+| `choice` | One or several values from `options` |
+| `reference` | A record of another entity of the same model |
+| `user` | The id of an account |
+| `unit` | The unit a record belongs to |
+| `code` | A readable record code ([the next section](#readable-record-codes)) |
+
+**`boolean`**
+
+- Do not set `required` or `unique`.
+- Set `default` if you want an initial value.
+
+**`choice` with `multiple: true`** (several choices)
+
+- The API accepts and returns an array: each choice once, in the order of `options`.
+- Filter with `filter.<name>.contains=<choice>`.
+- `default` is a list of choices from `options`, with no duplicates and not empty, for example `default: [Mới, Đã sửa]`; a record created without sending this field gets that list.
+- It does not go with `unique`.
+
+**`reference`**
+
+- Points to an entity of the same model.
+- The record picker in the interface searches with `filter.<field>.like` on the `text` field that names the target record:
+  - The order for choosing the field: `name`, `title`, `code`; or else the first `text` field.
+  - It ignores case but needs the right accents.
+  - A target entity without a `text` field makes the picker search by the number `id`.
+
+**`user`**
+
+- The interface lets you choose by name.
+- The API refuses an id that does not exist.
+
+**`unit` and `units`**
+
+- Units are declared in `units`; each unit is a Keycloak group.
+- A field of type `unit` tells which unit a record belongs to.
+- A unit is shared by the whole system: two models that declare the same unit name share one group and keep the label of the model that declared it first.
+  The plan says "Share a unit another model already has" and "Keep the label the unit already has" instead of "Add a unit".
+- A unit only limits the rows a role sees and gives no access to a model: the user still needs a role of that model.
+- A complete example is in [`onestop.yaml`](https://github.com/KhuongSpring/DX-OS/blob/main/backend/dx-engine/src/main/resources/templates/onestop.yaml).
+
+## Readable record codes
+
+A field with `type: code` gives each record a short code to read, print and look up, for example `HS-2026-00007`.
+
+```yaml
+fields:
+  ma_ho_so: {type: code, format: "HS-{year}-{seq:5}"}
+```
+
+**The `format` pattern** has:
+
+- Fixed text: letters, digits and `.` `_` `/` `-`.
+- `{year}`: the year the record is created, 4 digits, Vietnam time.
+- Exactly one `{seq:N}`: the running number written with `N` digits (from 1 to 9), padded with zeros at the start.
+
+**Rules**
+
+- Each entity has at most one `code` field.
+- The field is always unique; it does not go with `required`, `unique`, `default`, `renamed_from` or the value constraints.
+- The system gives the code once, when the record is created; writing or editing the code through the API is refused (400), and editing the record does not change the code.
+- Numbers run out (for example `{seq:3}` has reached 999): a new record is refused with 422 `ERR_CODE_EXHAUSTED`; raise `N` in the pattern.
+- Look up by code: `filter.<field>=<code>` or `filter.<field>.like=<part of the code>`.
+- Metadata records `type: code` with `format`; the OpenAPI of the model marks the field read-only.
+
+**The running number**
+
+- Counted separately for each model, entity and field.
+- A pattern with `{year}` restarts from 1 each year; one without keeps counting forever.
+- Two records created at the same moment never get the same code, and a record that fails to be created does not lose a number.
+
+**Changing a model that has a `code` field**
+
+| Change | Level | Result |
+|---|---|---|
+| Adding a `code` field to an entity that already has records | `MIGRATION` | Old records get codes in the order of `id`, counted by the year each record was created; new records continue |
+| Changing `format` | `SAFE` | Only new records follow the new pattern; numbers continue and old codes stay |
+| Removing the `code` field and adding it again (or adding another field with the same name) | | Numbers continue from the last one used, because the counter is tied to the model, entity and field name |
+
+## Value constraints
+
+| Key | Used for | Meaning |
+|---|---|---|
+| `min`, `max` | `number`, `date` | Limits the value; both ends are accepted: `qty: {type: number, min: 1, max: 100}` |
+| `pattern` | `text` | A regular expression that must match the whole value: `code: {type: text, pattern: "[A-Z]{3}-[0-9]+"}` |
+
+**The expression of `pattern`**
+
+- It has only characters, the dot, character classes `[...]`, groups `(...)`, `|` and the quantifiers `*`, `+`, `?`, `{n}`, `{n,m}` with a repeat count of at most 255.
+- It has no `^`, `$`, `\d`, `(?` or lazy quantifiers.
+- A group that has a quantifier inside cannot be repeated with `*`, `+` or `{n,m}`, like `([a-z]+)*`, because that form can make the match run for a very long time.
+- A value checked with `pattern` is at most 1000 characters long; the match may read only a limited number of characters, and beyond that the value is refused with `is too complex to check against the pattern`.
+
+**Other limits**
+
+- A `text` field accepts at most 10,000 characters, even without a `pattern`; a longer value is refused with `must be at most 10000 characters`, and the input form stops it before sending.
+- A violating value is refused by the API with the field name.
+- The table has a `CHECK` constraint, so writing straight into the database is blocked too.
+
+**Changing a constraint on a table that has data**
+
+- Tightening or adding a constraint on a table that has violating rows: the plan is refused and names the number of violating rows.
+- Loosening or removing a constraint: the plan is at level `SAFE`.
+
+## Conditional required
+
+`required_when` makes a field required only when another field of the entity has a given value:
+
+```yaml
+note: {type: text, required_when: "kind == Phần mềm"}
+```
+
+**The condition**
+
+- Written like the `when` of an action: one comparison, or several joined with `and`, `or`, `not` and parentheses.
+- `==` and `!=` work for every type; `<`, `<=`, `>`, `>=` only for numbers and dates.
+- The field compared is a `number`, `date`, `text`, single-choice `choice` or `boolean` (`foreign == true`) of the same entity.
+- A `date` value is written like `YYYY-MM-DD`, for example `due >= 2026-01-31`; a day that does not exist is refused when the model is read.
+
+**Checking and limits**
+
+- The API checks on create and on edit, on the record after the new values are merged; an empty field reports `is required when kind == Phần mềm`.
+- It is checked only in the API; the database has no such constraint.
+- It does not go with `required`.
+- It cannot be set on a `boolean` or `file` field.
+- A field cannot be compared with itself, even inside a condition that joins several comparisons.
+
+## The `ui` block
+
+The `ui` block of an entity chooses how it shows on the screen; without it the interface is built in the order of the fields:
+
+```yaml
+ui:
+  icon: inventory
+  menu: {group: Kho, order: 1}
+  list: {columns: [code, kind, price], sort: -created_at}
+  form:
+    groups:
+      - {label: Nhận dạng, fields: [code, kind]}
+      - {label: Chi tiết, fields: [price, bought_on]}
+  hints: {code: "Ba chữ in hoa, dấu gạch ngang, bốn chữ số"}
+```
+
+| Key | What it does |
+|---|---|
+| `icon` | The icon, one of: `description`, `folder`, `inbox`, `person`, `group`, `school`, `assignment`, `event`, `room`, `computer`, `build`, `inventory`, `payments`, `support`, `shield`, `settings`, `list`, `calendar`, `chat`, `local_shipping` |
+| `menu.group`, `menu.order` | Groups entities into a menu group and sets the order |
+| `list.columns` | The columns of the list: fields of the entity, or `created_at`, `updated_at`; plus `status`, `assignee` when there is a workflow |
+| `list.sort` | A column name; add `-` at the start to sort descending |
+| `form.groups` | Splits the form into labelled groups; a field in no group goes into the last group |
+| `hints` | A hint line under the input of a field |
+
+**Defaults**
+
+- No `list.sort`: the list opens by `-id`.
+- An entity with a workflow: opens by `-updated_at` and shows the column `updated_at`.
+- Columns that the user chooses with the Columns button stay in the browser and override the default columns of `ui`.
+
+**Limits**
+
+- `ui` only chooses among what the interface already has and changes no permission.
+- A wrong field, column or icon name: the file is refused with the line and column.
+- Changing `ui` is a `SAFE` change, touches no data and can be applied even when the entity still has records in progress.
+
+A complete example is in [`asset_register.yaml`](https://github.com/KhuongSpring/DX-OS/blob/main/backend/dx-engine/src/main/resources/templates/asset_register.yaml).
+
+## Permissions by role
+
+`access` gives each role a level:
+
+| Level | Meaning |
+|---|---|
+| `all` | Every row, read and write |
+| `own` | The rows of the person themselves |
+| `read` | Every row, read-only |
+| `unit` | The rows of the person's own unit |
+| `assigned` | The rows assigned to the person |
+
+`owner_via` lets a child entity follow the owner of its parent entity, across several levels.
+
+**Changing `access`**
+
+- It touches no data.
+- The plan records each role whose level changes as a line `role: old → new`.
+- Each line belongs to one of five kinds:
+
+| Kind | Meaning | Level |
+|---|---|---|
+| `GRANT_ACCESS` | Granting to a role that had none | `MIGRATION` |
+| `WIDEN_ACCESS` | Widening | `MIGRATION` |
+| `REVOKE_ACCESS` | Revoking | `SAFE` |
+| `NARROW_ACCESS` | Narrowing | `SAFE` |
+| `CHANGE_ACCESS` | Changing | `SAFE` |
+
+- The two kinds at `MIGRATION` come with a question naming the role and the entity, because the person who holds the role has the new permission as soon as it is applied; you need `--accept MIGRATION` or a confirmation in the Plan panel.
+- Widening or narrowing is judged on two things:
+  - The number of rows the role touches: `own` and `assigned`, then `unit`, then `all` and `read`.
+  - The write permission: `read` cannot write.
+- A change that raises one and lowers the other (like `own` to `read`), or that neither raises nor lowers (like `own` to `assigned`), is recorded as a change.
+
+## Workflow
+
+The `process` block of an entity declares how a record is handled.
+
+| Key | What it does |
+|---|---|
+| `handler` | The handling role, or a list of roles such as `[MANAGER, SELLER]`; whoever holds one of those roles can handle |
+| `family` | A workflow family to start from: `approval`, `work_item` or `reservation`; left empty, you declare the full `states` and `actions` yourself |
+| `deadline` | An optional handling deadline: a number with `m` (minutes), `h` (hours) or `d` (days), for example `72h`; add `calendar` to count by a [working calendar](#working-calendars) |
+| `escalate` | A list of at most 5 escalation levels counted from the moment a record passes its `deadline` (so the workflow must declare a `deadline`) |
+| `withdraw` | The statuses in which the submitter may withdraw a record; if not declared, withdrawing is not allowed |
+| `allow_self_decision` | `true` lets the creator of a record decide on it |
+
+**General rules**
+
+- The families require a reason when rejecting and returning; a workflow you declare yourself sets `needs_note: true` on each action that needs a reason.
+- A record with a workflow cannot be deleted.
+- A record that has been decided cannot be edited.
+- A record that has been assigned can be handled only by the assignee.
+- The creator of a record cannot decide on it, unless `allow_self_decision: true` is declared.
+
+**`escalate`**
+
+- Each level declares `after` (the time after the deadline) and `to` (a role or a list of roles, each of which must be able to read the record).
+- For a repeated reminder add `repeat: {every: 12h, times: 3}`; without `repeat` each level sends once.
+- For example: `escalate: [{after: 24h, to: MANAGER}, {after: 72h, to: [DIRECTOR], repeat: {every: 12h, times: 3}}]`.
+- Escalation only writes an `escalated` history row and sends a notification through the webhook of the model; it changes no status, no holder of the record and no one's permission.
+- When the service is switched off and on again, only the latest notification that has fallen due is sent.
+- A record that enters a new deadline is counted from the start again.
+
+### Declaring or extending a workflow yourself
+
+**States**
+
+- `states` is a map from a state name to `{label, terminal}`.
+- `initial` is the state a new record enters; the default is the first declared state.
+
+**Actions**
+
+`actions` is a map from an action name to `{label, from, to, by, role, needs_note, require, when, check}`:
+
+| Key | What it does |
+|---|---|
+| `label` | The button label; left empty, the interface shows the action code |
+| `from`, `to` | The state it leaves and the state it reaches; `from` is one state or a list |
+| `by` | `handler` (the default) or `owner` |
+| `role` | Limits an action of the handler to one role instead of the whole `handler`; this role does not have to be in `handler` |
+| `needs_note` | `true` requires a reason |
+| `require` | A list of fields that must have a value before the action can be performed |
+| `when` | A condition on the fields of the record (below) |
+| `check` | Lets a separate service decide the action (below) |
+
+**The `when` condition**
+
+- One comparison of a field with a value, written as the string `field operator value`, for example `when: "amount > 5000000"`.
+- Or several comparisons joined with `and`, `or`, `not` and parentheses: `when: "amount > 5000000 and (kind == book or kind == pen)"`.
+- Operators: `==`, `!=`, `<`, `<=`, `>`, `>=`; the four `<`, `<=`, `>` and `>=` are only for `number` and `date` fields.
+- The field is a `number`, `date`, `choice`, `text` or `boolean` field of the entity.
+- The value of a `number` is a number, of a `date` is a day `YYYY-MM-DD`, of a `choice` is one of its `options`.
+- The action can be performed only when the condition holds for the record at the moment of performing.
+- A field without a value meets no comparison, so the `not` of that comparison is true.
+- Order of evaluation: `not` before `and`, `and` before `or`; parentheses change the order.
+- When joining several comparisons, a value with spaces, parentheses or equal to `and`, `or`, `not` goes in quotes, for example `kind == "Phần mềm"`; a single comparison needs no quotes.
+- At most 8 comparisons and parentheses nested at most 3 levels; wrong syntax is refused with the line, column and place of the error.
+- `when` is only for actions of the handler, so it cannot be used with `withdraw` and the action of `auto_close`.
+- `when: null` removes the condition of an action in a family.
+- An action that does not meet the condition returns 409 `ERR_INVALID_STATE` with `data.reason` `CONDITION_NOT_MET`.
+
+**Checking with an outside service, `check`**
+
+- `check: <target name>` lets a separate service decide the action before the record changes status.
+- The target name is declared in `deploy/webhooks/targets.yml` like the target of `webhook`; a name that is not in the file makes the model refused.
+- The service is asked after every rule of the workflow has been met and before the status changes.
+- A refused action returns 403 `ERR_ACTION_NOT_ALLOWED` with `data.reason` `CHECK_DENIED` and `data.code` the code that the service returned.
+- When the service does not answer or answers wrongly, what happens is decided by the `on_error` of the target; how to declare it and the protocol are in [DX-OS reports to outside systems](../03_integrate/INTEGRATIONS_EN.md#checking-before-a-status-change).
+- The automatic closing action of `auto_close` does not ask the service.
+
+**Extending a family**
+
+- When there is a `family`, the declared entries override the keys of the workflow template one by one.
+- Write `null` to remove a status or an action of the template.
+
+**Reserved names**
+
+- `withdraw` and the status `withdrawn`: declaring `withdraw: {from: [...]}` makes the platform add the status `withdrawn` by itself, and this action is always performed by the submitter.
+- The action names `created`, `updated`, `deleted`, `assigned`, `file_added`, `file_removed`, `completion_skipped`, `auto_closed`, `overdue`, `due_soon`, `escalated`, `check_denied`, `check_unavailable` and `check_skipped`, because the record history uses them for the rows the platform writes.
+
+**A valid graph of states**
+
+- Each state that is not final has an action going out, and at least one action going out with no `when`, so a record always has a way forward.
+- Every state is reachable from `initial`.
+- A final state has no action going out.
+- There is at least one final state.
+
+**`auto_close`**
+
+- The time to wait for the submitter before the system performs an action in their place.
+- The `work_item` family accepts the short form `auto_close: 7d` (the action `confirm`).
+- In other cases write `auto_close: {after: 7d, action: <an action of the submitter>}`.
+- The action of `auto_close` must not set `needs_note: true`, because the system does not write a note.
+  A file that violates this is refused on checking; a saved version that violates it runs with `auto_close` dropped and a warning (see [Install and operations](../../04_operate/OPERATIONS.md#mô-hình-đã-lưu-không-còn-qua-bộ-kiểm), Vietnamese).
+
+**Changing a workflow that has records**
+
+- A workflow that differs from the base template runs on its own BPMN, generated from the declared states and actions when the model is applied.
+
+| Change | Result |
+|---|---|
+| Changing the initial state, adding or removing a state, or changing `from`, `to`, `by` or `when` of an action, while records are not yet in a final state | The plan is refused |
+| Removing a state that still has records in it, or removing `terminal` from a state that has closed records | Refused, because a closed record cannot continue |
+| Changing a label, `role`, `require`, the states of `withdraw` or the `handler` list | Safe and takes effect at once, even for open records |
+| Adding `require` to an action | Safe, but a record waiting in the source state of the action that still lacks that field (empty or only spaces counts as lacking) is refused by the action until it is filled in; the plan names the action, the field and the number of such records in `impacts` |
+
+**Examples**
+
+```yaml
+process:
+  handler: [MANAGER, SELLER]
+  states:
+    todo: {label: Mới}
+    review: {label: Đang xem}
+    done: {label: Xong, terminal: true}
+  actions:
+    take: {from: todo, to: review, role: SELLER}
+    finish: {from: review, to: done, role: MANAGER, require: [amount]}
+    withdraw: {from: todo}
+```
+
+Two actions with mutually exclusive `when` split records by the value of a field; an action without `when` is always the way out:
+
+```yaml
+states:
+  lead_approved: {label: Chờ giám đốc}
+actions:
+  lead_approve: {from: submitted, to: approved, role: LEAD, when: "amount <= 5000000"}
+  lead_forward: {from: submitted, to: lead_approved, role: LEAD, when: "amount > 5000000"}
+  lead_reject: {from: submitted, to: rejected, role: LEAD, needs_note: true}
+  approve: {from: lead_approved, to: approved, role: DIRECTOR}
+```
+
+### Working calendars
+
+`calendars` at the top of the file declares working calendars; a workflow with a `deadline` chooses one with `calendar: <name>`.
+A workflow that does not declare `calendar` counts the deadline continuously, day and night.
+
+```yaml
+calendars:
+  office:
+    days: [mon, tue, wed, thu, fri]
+    hours: ['08:00-12:00', '13:30-17:30']
+    holidays: [2026-12-25]
+entities:
+  leave_request:
+    process: {family: approval, handler: MANAGER, deadline: 2d, calendar: office}
+```
+
+| Key | Meaning |
+|---|---|
+| `days` | The working days of the week (`mon` to `sun`); at least one day is required |
+| `hours` | A list of time ranges `HH:MM-HH:MM` in time order, neither touching nor overlapping; `24:00` is only for an end time; without `hours` the whole day is working time |
+| `holidays` | A list of days off (`2026-12-25`), at most 1000 days |
+
+**How the deadline is counted**
+
+- Time is in the time zone `Asia/Ho_Chi_Minh`.
+- A `deadline` in `m` or `h` counts only through working hours.
+- A `deadline` in `d` is that many working days, ending at the same time of day as the start.
+- A record that starts waiting outside working hours is counted from the next opening: Friday 16:00 with a deadline of `1d` ends at 16:00 on Monday.
+- The deadline of a record (`handle_by`) is computed once, when the record enters the waiting state, so changing the calendar does not move the deadline of an existing record.
+- `due_soon` and `escalate` still count in ordinary hours from that deadline, so a notification can fall on a day off.
+
+**Changing a calendar**
+
+- Changing the calendar of a workflow, or the hours, working days or days off of a calendar, is a `SAFE` change (`CHANGE_CALENDAR`) and is refused while records are open, like changing `deadline`.
+- A calendar that no workflow uses is still stored.
+- `extends` merges `calendars` by calendar name.
+
+### Booking
+
+`family: reservation` (which can be extended as above) with `booking: {resource, starts, ends, capacity}`.
+
+- A booking that makes the number of concurrent bookings pass the capacity is refused.
+- The app has a calendar view.
+- The calendar loads every booking the viewer can see in the range being viewed, 200 per page, at most 5000.
+- A range with more: the calendar says how many are shown out of the total and asks you to switch to a shorter range.
+
+An example is in [`room_booking.yaml`](https://github.com/KhuongSpring/DX-OS/blob/main/backend/dx-engine/src/main/resources/templates/room_booking.yaml).
+
+### Completion actions
+
+`after` gives a list of operations to a final state, for example `after: {approved: [{do: add_to_group, user: created_by, group_from: nhom}]}`.
+
+- The operations run after the transaction is done and are retried on error.
+- Available operations: `add_to_group` and `remove_from_group`.
+- The Keycloak group must already exist; if it does not, the message can be seen on the Event queue page.
+- An empty user or group field: the operation is skipped and the record gets a history row `completion_skipped` with the reason.
+
+An example is in [`itaccess.yaml`](https://github.com/KhuongSpring/DX-OS/blob/main/backend/dx-engine/src/main/resources/templates/itaccess.yaml).
+
+## Print documents
+
+The `documents` key of an entity declares print templates; each template turns a record into a PDF file.
+
+```yaml
+documents:
+  confirmation:
+    label: Giấy xác nhận
+    file: giay-xac-nhan-{{id}}
+    when: approved
+    title: GIẤY XÁC NHẬN
+    body:
+      - heading: Thông tin chung
+      - text: "Xác nhận {{full_name}} đã nộp hồ sơ số {{id}}."
+      - fields: [full_name, created_at]
+      - signatures: [Người nộp, Cán bộ phụ trách]
+```
+
+**Keys of a template**
+
+| Key | Meaning |
+|---|---|
+| template name | `[a-z][a-z0-9_]*` |
+| `label` | The template name on the record screen; no placeholders |
+| `file` | The download file name without `.pdf`; accented letters become plain letters, and characters other than letters, digits, `.`, `-`, `_` become `_` |
+| `when` | A state or list of states of the workflow that the record must be in to be printed; left out, it prints in every state; an entity without a workflow does not use `when` |
+| `title` | Printed in the centre at the top of the first page |
+| `body` | A list of blocks, each with exactly one key (the table below) |
+
+**Blocks of `body`**
+
+| Block | Prints |
+|---|---|
+| `heading` | A bold heading line |
+| `text` | Text; each line break is a line of the page and a blank line is a gap |
+| `fields` | A table of labels and values for each named field; an empty value prints `—` |
+| `signatures` | One to four signing titles, side by side over a blank space to sign |
+
+**Placeholders `{{name}}`**
+
+- Allowed in `file`, `title`, `heading`, `text` and `signatures`, and replaced by the value of the record.
+- The name is a field of the entity, or a column every record has: `id`, `created_at`, `updated_at`; for an entity with a workflow also `status` and `decided_at`.
+- A template has no conditions, loops or expressions, and reads no data outside the record being printed.
+
+**How values print**
+
+- A date: `dd/MM/yyyy`.
+- A moment: `dd/MM/yyyy HH:mm` in the time zone of the server.
+- `boolean`: `Có` or `Không`.
+- A status: by its label; a unit: by the unit label.
+- A multiple-choice field: separated by commas.
+- A reference field and a user field: print the value stored.
+- The labels of the columns `id`, `status`, `created_at`, `updated_at` and `decided_at` in a table are `Mã`, `Trạng thái`, `Ngày tạo`, `Cập nhật lần cuối` and `Ngày quyết định`.
+
+**Limits**
+
+- At most 10 templates per entity; at most 60 blocks per template; at most 2000 characters per text; at most 50 pages per document.
+- `plan` and `apply` refuse a template with a placeholder that is not a field, a state that is not in the workflow, an unknown block or one over the limits, with the line and column.
+- Changing a template is a `SAFE` change (`CHANGE_DOCUMENTS`).
+
+**API**
+
+- `GET /api/v1/data/{model}/{entity}/{id}/documents` lists the templates of a record, the file names and whether the record can be printed in its current state.
+- `GET /api/v1/data/{model}/{entity}/{id}/documents/{name}` returns the PDF file as an attachment.
+- Both are allowed only for someone who can read the record, like the record screen.
+- A template outside the allowed states returns 409 with the reason `DOCUMENT_NOT_AVAILABLE`.
+- Each print is recorded in `audit_log` (`DOCUMENT_PRINTED`).
+
+## Attachments
+
+A field with `type: file`.
+
+- Upload with `POST /api/v1/data/{model}/{entity}/{id}/files`; the permission follows the permission of the record.
+- The accepted file types are set with `engine.files.allowed-extensions`; files always download as attachments.
+- A RAR file is always refused, even if the extension is changed or the list of file types is empty, because the ClamAV of the project cannot open RAR.
+- Each record keeps at most 20 files, set with `engine.files.max-per-record`.
+
+## Webhook
+
+`webhook: <target name>` at the top of the file chooses where the record history of the model goes.
+
+- The address and secret of the target are in `deploy/webhooks/targets.yml`, outside git; the template is `deploy/webhooks/targets.example.yml`.
+- A model that declares none uses `DXOS_WEBHOOK_URL`.
+- A target name that is not in the file means the model cannot be applied.
+- Each target has `format: json` (the default) or `format: chat`.
+- The message of an `escalated` row also has `level` (the level, from 1) and `round` (the reminder round, from 0); the chat message names the receiving role.
+
+## Changing a model that already has data
+
+| Task | How |
+|---|---|
+| Rename a field and keep its data | Declare `renamed_from` with the old name |
+| Add a required field to a table that already has rows | Set `default` to fill in a value; a multiple-choice field takes a list |
+| Change the type of an existing field (even from single to multiple choice) | Refused; add a new field instead of changing the type |
+| Rename a field that has `min`, `max` or `pattern` | The data stays and its constraints are renamed too |
+
+Preview, apply, rollback and the related commands are in [Install and operations](../../04_operate/OPERATIONS.md#cài-đặt-và-lệnh-dxos) (Vietnamese) and [API](../03_integrate/API_EN.md).
+
+## Business assistant tasks
+
+Each entity declares one to eight tasks under `ai.tasks`; the key is the task name.
+
+```yaml
+ai:
+  tasks:
+    classify_kind:
+      label: Gợi ý loại hồ sơ
+      classifier: onestop
+      input_fields: [reason]
+      output_field: kind
+```
+
+| Key | Meaning |
+|---|---|
+| `classifier` | Required; matches `^[a-z][a-z0-9_]{0,39}$`; the name of a weights file that the assistant has loaded |
+| `input_fields` | Required; only `text` fields, in the order used in training |
+| `output_field` | Required; a single-choice `choice` field whose set of choices equals the business label set of the classifier |
+| `label` | The default is the task name |
+
+- The assistant has `onestop`, `support` and `clinic` ready; for other businesses, follow the [guide to adding a classifier](https://github.com/KhuongSpring/DX-OS/blob/main/tools/classifier/README.md#thêm-bộ-phân-loại-cho-nghiệp-vụ-mới) (Vietnamese).
+- The output field of a task must not be used to grant group membership.
+- Declaring a task grants no extra permission; the person confirming still needs permission to edit the record.
+- Adding, editing or removing a task shows in the plan with the kind `CHANGE_AI_TASKS`.
+
+**Reviewing record types in the Inbox**
+
+- When the assistant has loaded the weights for the task, the **Review record classifications** button reviews up to 25 eligible records on the page per round, through `POST /assistant-api/v1/me/reviews`.
+- A record whose value differs from the suggestion is marked **Needs review**, with the suggested value and the phrase it relied on.
+- Clicking the **Needs review** mark opens the assistant block on the detail page and creates a suggestion for the matching task so that the user can check and confirm it.
+- The assistant service runs in full mode, see [`assistant/README.md`](https://github.com/KhuongSpring/DX-OS/blob/main/assistant/README.md) (Vietnamese).

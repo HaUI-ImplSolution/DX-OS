@@ -3,7 +3,7 @@
 name: Docs
 
 # Builds the site of website/ on every pull request, so a broken link or anchor fails it.
-# It also checks that the documents cite real items of docs/TESTING.md and real check scripts.
+# It also checks that the documents cite real items of docs/04_operate/TESTING.md and real check scripts.
 # The product documents of docs/ are copied into the site on every build, with the English ones (docs/en) for the English site.
 # It fails when a document was changed in one language and not in the other (check_translations.py).
 # A push to main also publishes the build to GitHub Pages.

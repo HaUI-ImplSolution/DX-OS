@@ -1,6 +1,6 @@
 # Ứng dụng duyệt đơn
 
-Ví dụ nhỏ nhất cho đường "có code" của [hướng dẫn bắt đầu nhanh](../../docs/QUICKSTART.md): một ứng dụng chạy trong Docker Compose, nộp một đơn rồi duyệt nó qua API của DX-OS.
+Ví dụ nhỏ nhất cho đường "có code" của [hướng dẫn bắt đầu nhanh](../../docs/01_start/QUICKSTART.md): một ứng dụng chạy trong Docker Compose, nộp một đơn rồi duyệt nó qua API của DX-OS.
 
 | Tệp | Việc |
 |---|---|
@@ -18,7 +18,7 @@ dxos connect order_approval --role REQUESTER --role APPROVER
 docker compose run --rm app
 ```
 
-`dxos connect` đăng ký hai client và ghi `DXOS_BASE_URL` cùng các biến của chúng vào `.env`, xem [`docs/QUICKSTART.md`](../../docs/QUICKSTART.md#bước-3-nối-ứng-dụng-với-dx-os).
+`dxos connect` đăng ký hai client và ghi `DXOS_BASE_URL` cùng các biến của chúng vào `.env`, xem [`docs/01_start/CONNECT.md`](../../docs/01_start/CONNECT.md#bước-1-cấp-tài-khoản-máy-cho-ứng-dụng).
 
 Kết quả mong đợi:
 

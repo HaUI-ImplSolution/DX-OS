@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 // SPDX-License-Identifier: Apache-2.0
 import {themes as prismThemes} from 'prism-react-renderer';
+import dxDocs from './src/remark/dx-docs.js';
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -13,9 +14,9 @@ const config = {
     v4: true,
   },
 
-  url: 'https://haui-implsolution.github.io',
+  url: 'https://khuongspring.github.io',
   baseUrl: '/DX-OS/',
-  organizationName: 'HaUI-ImplSolution',
+  organizationName: 'KhuongSpring',
   projectName: 'DX-OS',
 
   onBrokenLinks: 'throw',
@@ -37,7 +38,41 @@ const config = {
     },
   },
 
-  themes: ['@docusaurus/theme-mermaid'],
+  themes: [
+    '@docusaurus/theme-mermaid',
+    [
+      '@easyops-cn/docusaurus-search-local',
+      {
+        // The index is built at build time and searched in the browser; no outside service is called.
+        hashed: true,
+        language: ['vi', 'en'],
+        indexDocs: true,
+        indexBlog: false,
+        indexPages: false,
+        docsRouteBasePath: ['/docs', '/developers/docs'],
+        docsDir: ['docs', 'developers'],
+        highlightSearchTermsOnTargetPage: true,
+        explicitSearchResultPath: true,
+      },
+    ],
+  ],
+
+  plugins: [
+    [
+      // The second workspace: the documents for the people who build, connect and run DX-OS.
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'developers',
+        path: 'developers',
+        routeBasePath: 'developers/docs',
+        sidebarPath: './sidebars-developers.js',
+        beforeDefaultRemarkPlugins: [dxDocs],
+        editUrl: 'https://github.com/KhuongSpring/DX-OS/edit/Khuong/main/website/',
+      },
+    ],
+  ],
+
+  clientModules: [require.resolve('./src/clientModules/section.js')],
 
   presets: [
     [
@@ -47,11 +82,12 @@ const config = {
         docs: {
           sidebarPath: './sidebars.js',
           routeBasePath: 'docs',
-          editUrl: 'https://github.com/HaUI-ImplSolution/DX-OS/edit/Khuong/main/website/',
+          beforeDefaultRemarkPlugins: [dxDocs],
+          editUrl: 'https://github.com/KhuongSpring/DX-OS/edit/Khuong/main/website/',
         },
         blog: false,
         theme: {
-          customCss: './src/css/custom.css',
+          customCss: ['./src/css/custom.css', './src/css/docs.css'],
         },
       }),
     ],
@@ -68,10 +104,36 @@ const config = {
         title: 'DX-OS',
         logo: {alt: 'DX-OS', src: 'img/logo.svg'},
         items: [
-          {type: 'docSidebar', sidebarId: 'docs', position: 'left', label: 'Tài liệu'},
+          // The header of the site: the pages of the product, the general documents and the way into the developer area.
+          {to: '/tinh-nang', label: 'Tính năng', position: 'left', className: 'dx-nav-site'},
+          {to: '/cach-hoat-dong', label: 'Cách hoạt động', position: 'left', className: 'dx-nav-site'},
+          {type: 'doc', docId: 'intro', position: 'left', label: 'Tài liệu', activeBaseRegex: '^/(en/)?docs', className: 'dx-nav-site'},
+          {
+            type: 'dropdown',
+            label: 'Nhà phát triển',
+            position: 'left',
+            to: '/developers/',
+            className: 'dx-nav-site',
+            items: [
+              {label: 'Tổng quan', to: '/developers/'},
+              {label: 'Bắt đầu nhanh', to: '/developers/docs/bat-dau-nhanh'},
+              {label: 'Tài liệu API', to: '/developers/docs/api'},
+              {label: 'Webhook', to: '/developers/docs/webhook'},
+              {label: 'Môi trường thử', to: '/developers/docs/trinh-dien'},
+              {label: 'Changelog', to: '/developers/docs/changelog'},
+            ],
+          },
+          // The header inside the developer area, as the developer sites of other products have their own.
+          {to: '/developers/', label: 'Tổng quan', position: 'left', className: 'dx-nav-dev', activeBaseRegex: '^/(en/)?developers/?$'},
+          {to: '/developers/docs/', label: 'Tài liệu', position: 'left', className: 'dx-nav-dev', activeBaseRegex: '^/(en/)?developers/docs'},
+          {to: '/developers/docs/api', label: 'Tài liệu API', position: 'left', className: 'dx-nav-dev'},
+          {to: '/developers/docs/webhook', label: 'Webhook', position: 'left', className: 'dx-nav-dev'},
+          {to: '/developers/docs/trinh-dien', label: 'Môi trường thử', position: 'left', className: 'dx-nav-dev'},
+          {to: '/developers/docs/changelog', label: 'Changelog', position: 'left', className: 'dx-nav-dev'},
+          {to: '/', label: 'DX-OS', position: 'right', className: 'dx-nav-dev'},
           {type: 'custom-localeSwitch', position: 'right'},
-          {href: 'https://github.com/HaUI-ImplSolution/DX-OS', label: 'Mã nguồn', position: 'right'},
-          {href: 'https://github.com/HaUI-ImplSolution/DX-OS/releases', label: 'Releases', position: 'right'},
+          {href: 'https://github.com/KhuongSpring/DX-OS', label: 'Mã nguồn', position: 'right'},
+          {href: 'https://github.com/KhuongSpring/DX-OS/releases', label: 'Releases', position: 'right'},
         ],
       },
       footer: {
@@ -80,20 +142,20 @@ const config = {
           {
             title: 'Dự án',
             items: [
-              {label: 'Repository', href: 'https://github.com/HaUI-ImplSolution/DX-OS'},
-              {label: 'Releases', href: 'https://github.com/HaUI-ImplSolution/DX-OS/releases'},
-              {label: 'Issues', href: 'https://github.com/HaUI-ImplSolution/DX-OS/issues'},
+              {label: 'Repository', href: 'https://github.com/KhuongSpring/DX-OS'},
+              {label: 'Releases', href: 'https://github.com/KhuongSpring/DX-OS/releases'},
+              {label: 'Issues', href: 'https://github.com/KhuongSpring/DX-OS/issues'},
             ],
           },
           {
             title: 'Trong repository',
             items: [
-              {label: 'README', href: 'https://github.com/HaUI-ImplSolution/DX-OS#readme'},
-              {label: 'ARCHITECTURE', href: 'https://github.com/HaUI-ImplSolution/DX-OS/blob/main/ARCHITECTURE.md'},
-              {label: 'CHANGELOG', href: 'https://github.com/HaUI-ImplSolution/DX-OS/blob/main/CHANGELOG.md'},
-              {label: 'LICENSE (Apache-2.0)', href: 'https://github.com/HaUI-ImplSolution/DX-OS/blob/main/LICENSE'},
-              {label: 'NOTICE', href: 'https://github.com/HaUI-ImplSolution/DX-OS/blob/main/NOTICE'},
-              {label: 'DEPENDENCIES', href: 'https://github.com/HaUI-ImplSolution/DX-OS/blob/main/DEPENDENCIES.txt'},
+              {label: 'README', href: 'https://github.com/KhuongSpring/DX-OS#readme'},
+              {label: 'ARCHITECTURE', href: 'https://github.com/KhuongSpring/DX-OS/blob/main/ARCHITECTURE.md'},
+              {label: 'CHANGELOG', href: 'https://github.com/KhuongSpring/DX-OS/blob/main/CHANGELOG.md'},
+              {label: 'LICENSE (Apache-2.0)', href: 'https://github.com/KhuongSpring/DX-OS/blob/main/LICENSE'},
+              {label: 'NOTICE', href: 'https://github.com/KhuongSpring/DX-OS/blob/main/NOTICE'},
+              {label: 'DEPENDENCIES', href: 'https://github.com/KhuongSpring/DX-OS/blob/main/DEPENDENCIES.txt'},
             ],
           },
         ],

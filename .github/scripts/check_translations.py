@@ -29,7 +29,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "docs" / "translations.json"
-SITE = Path("website/i18n/en/docusaurus-plugin-content-docs/current")
+# The two workspaces of the docs site: website/docs (general) and website/developers, each with its English folder.
+SITES = {
+    Path("website/docs"): Path("website/i18n/en/docusaurus-plugin-content-docs/current"),
+    Path("website/developers"): Path("website/i18n/en/docusaurus-plugin-content-docs-developers/current"),
+}
 # Pages whose English version is built differently from the original on purpose: the English gallery has no section for
 # the English interface. They are still checked for changes.
 OTHER_STRUCTURE = {"website/docs/hinh-anh.mdx"}
@@ -46,11 +50,12 @@ def pairs() -> dict[str, str]:
     found = {"README.md": "README_EN.md"}
     for path in sorted((ROOT / "docs" / "en").rglob("*_EN.md")):
         found[vietnamese_of(path)] = path.relative_to(ROOT).as_posix()
-    for path in sorted((ROOT / SITE).rglob("*")):
-        relative = path.relative_to(ROOT / SITE)
-        # tai-lieu is generated from docs/en by website/scripts/sync-docs.mjs and is not committed
-        if path.is_file() and path.suffix in (".md", ".mdx") and relative.parts[0] != "tai-lieu":
-            found[(Path("website/docs") / relative).as_posix()] = (SITE / relative).as_posix()
+    for vietnamese_root, site in SITES.items():
+        for path in sorted((ROOT / site).rglob("*")):
+            relative = path.relative_to(ROOT / site)
+            # tai-lieu is generated from docs/en by website/scripts/sync-docs.mjs and is not committed
+            if path.is_file() and path.suffix in (".md", ".mdx") and relative.parts[0] != "tai-lieu":
+                found[(vietnamese_root / relative).as_posix()] = (site / relative).as_posix()
     return found
 
 

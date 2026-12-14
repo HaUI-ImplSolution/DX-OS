@@ -1,0 +1,6646 @@
+{
+  "components": {
+    "schemas": {
+      "Action": {
+        "properties": {
+          "by": {
+            "enum": [
+              "HANDLER",
+              "OWNER"
+            ],
+            "type": "string"
+          },
+          "check": {
+            "type": "string"
+          },
+          "from": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "label": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "needsNote": {
+            "type": "boolean"
+          },
+          "require": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "to": {
+            "type": "string"
+          },
+          "when": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Comparison"
+              },
+              {
+                "$ref": "#/components/schemas/Group"
+              }
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "AgentSession": {
+        "properties": {
+          "connectedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "current": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "lastUsedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "sharesBrowser": {
+            "type": "boolean"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "AgentSessions": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AgentSession"
+            },
+            "type": "array"
+          },
+          "more": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "AiReview": {
+        "properties": {
+          "current": {
+            "type": "boolean"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "type": "array"
+          },
+          "requestedByName": {
+            "type": "string"
+          },
+          "reviewedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "reviewer": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "AiTask": {
+        "properties": {
+          "classifier": {
+            "type": "string"
+          },
+          "inputFields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "label": {
+            "type": "string"
+          },
+          "outputField": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseAgentSessions": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AgentSessions"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseAiReview": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AiReview"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseAppView": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AppView"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseApplied": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Applied"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseCatalog": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Catalog"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseCreatedApp": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/CreatedApp"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseCreatedUser": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/CreatedUser"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseDiagram": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Diagram"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseDraft": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Draft"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseEntityMeta": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/EntityMeta"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseLineage": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Lineage"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseListAppView": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/AppView"
+            },
+            "type": "array"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseListMapStringObject": {
+        "properties": {
+          "data": {
+            "items": {
+              "additionalProperties": {},
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseListMemberView": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/MemberView"
+            },
+            "type": "array"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseListModelMeta": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/ModelMeta"
+            },
+            "type": "array"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseListPerson": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Person"
+            },
+            "type": "array"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseListProjectView": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectView"
+            },
+            "type": "array"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseMapStringObject": {
+        "properties": {
+          "data": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseMapStringString": {
+        "properties": {
+          "data": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseMemberView": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/MemberView"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseMine": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Mine"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseModelLink": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ModelLink"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseOptions": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Options"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponsePageResponseAuditLogResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PageResponseAuditLogResponse"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponsePageResponseDraft": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PageResponseDraft"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponsePageResponseItem": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PageResponseItem"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponsePageResponseMapStringObject": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PageResponseMapStringObject"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponsePageResponseUserView": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PageResponseUserView"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponsePlan": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Plan"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseProjectView": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ProjectView"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseRenewedApp": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/RenewedApp"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseResolved": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Resolved"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseResult": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Result"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseReview": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Review"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseServiceStatusResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ServiceStatusResponse"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseUserDetail": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/UserDetail"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseVoid": {
+        "properties": {
+          "data": {},
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseWaiting": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Waiting"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "AppView": {
+        "properties": {
+          "clientId": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "model": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Applied": {
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "runId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "status": {
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/PlannedStep"
+            },
+            "type": "array"
+          },
+          "version": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "AuditLogResponse": {
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "actorName": {
+            "type": "string"
+          },
+          "actorRoles": {
+            "type": "string"
+          },
+          "actorUserId": {
+            "type": "string"
+          },
+          "clientId": {
+            "type": "string"
+          },
+          "httpMethod": {
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "ip": {
+            "type": "string"
+          },
+          "metadata": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "occurredAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "SUCCESS",
+              "DENIED",
+              "FAILED"
+            ],
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "targetId": {
+            "type": "string"
+          },
+          "targetType": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Booking": {
+        "properties": {
+          "capacity": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "ends": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string"
+          },
+          "starts": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Catalog": {
+        "properties": {
+          "destinations": {
+            "items": {
+              "$ref": "#/components/schemas/Point"
+            },
+            "type": "array"
+          },
+          "entities": {
+            "items": {
+              "$ref": "#/components/schemas/EntityInfo"
+            },
+            "type": "array"
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "type": "array"
+          },
+          "model": {
+            "type": "string"
+          },
+          "origins": {
+            "items": {
+              "$ref": "#/components/schemas/Point"
+            },
+            "type": "array"
+          },
+          "project": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Change": {
+        "properties": {
+          "detail": {
+            "type": "string"
+          },
+          "entity": {
+            "type": "string"
+          },
+          "field": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "level": {
+            "enum": [
+              "SAFE",
+              "MIGRATION",
+              "LOSS"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ChangedDraft": {
+        "properties": {
+          "base": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "content": {
+            "type": "string"
+          },
+          "request": {
+            "type": "string"
+          },
+          "revision": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "ChangedProject": {
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ChangedRole": {
+        "properties": {
+          "role": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Comparison": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Condition"
+          },
+          {
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "op": {
+                "type": "string"
+              },
+              "value": {}
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "Completion": {
+        "properties": {
+          "group": {
+            "type": "string"
+          },
+          "groupField": {
+            "type": "string"
+          },
+          "operation": {
+            "type": "string"
+          },
+          "user": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Condition": {},
+      "CreatedApp": {
+        "properties": {
+          "clientId": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "secret": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "CreatedUser": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "temporaryPassword": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Diagram": {
+        "properties": {
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "type": "array"
+          },
+          "processes": {
+            "items": {
+              "$ref": "#/components/schemas/ProcessView"
+            },
+            "type": "array"
+          },
+          "valid": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "DocumentMeta": {
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "when": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "Draft": {
+        "properties": {
+          "appliedVersion": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "baseVersion": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "closedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "closedByName": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "createdByName": {
+            "type": "string"
+          },
+          "currentVersion": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "model": {
+            "type": "string"
+          },
+          "request": {
+            "type": "string"
+          },
+          "revision": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "source": {
+            "type": "string"
+          },
+          "stale": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedByName": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Edge": {
+        "properties": {
+          "detail": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Effect": {
+        "properties": {
+          "asynchronous": {
+            "type": "boolean"
+          },
+          "group": {
+            "type": "string"
+          },
+          "groupField": {
+            "type": "string"
+          },
+          "operation": {
+            "type": "string"
+          },
+          "user": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "EntityFacts": {
+        "properties": {
+          "access": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "calendar": {
+            "type": "string"
+          },
+          "fields": {
+            "items": {
+              "$ref": "#/components/schemas/FieldFacts"
+            },
+            "type": "array"
+          },
+          "label": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "ownerVia": {
+            "type": "string"
+          },
+          "workingDays": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "EntityInfo": {
+        "properties": {
+          "access": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "family": {
+            "type": "string"
+          },
+          "fields": {
+            "items": {
+              "$ref": "#/components/schemas/Field"
+            },
+            "type": "array"
+          },
+          "handlers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "hasProcess": {
+            "type": "boolean"
+          },
+          "label": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "rows": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "EntityMeta": {
+        "properties": {
+          "aiTasks": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/AiTask"
+            },
+            "type": "object"
+          },
+          "canAssign": {
+            "type": "boolean"
+          },
+          "canHandle": {
+            "type": "boolean"
+          },
+          "canRead": {
+            "type": "boolean"
+          },
+          "canWrite": {
+            "type": "boolean"
+          },
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/DocumentMeta"
+            },
+            "type": "array"
+          },
+          "fields": {
+            "items": {
+              "$ref": "#/components/schemas/FieldMeta"
+            },
+            "type": "array"
+          },
+          "handlerActions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "hasProcess": {
+            "type": "boolean"
+          },
+          "label": {
+            "type": "string"
+          },
+          "modelVersion": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "process": {
+            "$ref": "#/components/schemas/ProcessInfo"
+          },
+          "ui": {
+            "$ref": "#/components/schemas/Ui"
+          },
+          "unitField": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "EscalationInfo": {
+        "properties": {
+          "afterSeconds": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "everySeconds": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "times": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "to": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "Field": {
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "multiple": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "type": {
+            "type": "string"
+          },
+          "unique": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "FieldFacts": {
+        "properties": {
+          "defaultValue": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "max": {
+            "type": "string"
+          },
+          "min": {
+            "type": "string"
+          },
+          "multiple": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "pattern": {
+            "type": "string"
+          },
+          "renamedFrom": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "requiredWhen": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "unique": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "FieldLineage": {
+        "properties": {
+          "destinations": {
+            "items": {
+              "$ref": "#/components/schemas/Edge"
+            },
+            "type": "array"
+          },
+          "entity": {
+            "type": "string"
+          },
+          "field": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "origins": {
+            "items": {
+              "$ref": "#/components/schemas/Edge"
+            },
+            "type": "array"
+          },
+          "type": {
+            "type": "string"
+          },
+          "uses": {
+            "items": {
+              "$ref": "#/components/schemas/Edge"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "FieldMeta": {
+        "properties": {
+          "format": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "max": {
+            "type": "string"
+          },
+          "min": {
+            "type": "string"
+          },
+          "multiple": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "pattern": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "requiredWhen": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Comparison"
+              },
+              {
+                "$ref": "#/components/schemas/Group"
+              }
+            ]
+          },
+          "type": {
+            "type": "string"
+          },
+          "unique": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "Finding": {
+        "properties": {
+          "entity": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "FormGroup": {
+        "properties": {
+          "fields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "FormView": {
+        "properties": {
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/FormGroup"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "Group": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Condition"
+          },
+          {
+            "properties": {
+              "conditions": {
+                "items": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Comparison"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Group"
+                    }
+                  ]
+                },
+                "type": "array"
+              },
+              "op": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "Impact": {
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "entity": {
+            "type": "string"
+          },
+          "fields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "rows": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "states": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "Item": {
+        "properties": {
+          "assignee": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "entity": {
+            "type": "string"
+          },
+          "entityLabel": {
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "model": {
+            "type": "string"
+          },
+          "overdue": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Lineage": {
+        "properties": {
+          "fields": {
+            "items": {
+              "$ref": "#/components/schemas/FieldLineage"
+            },
+            "type": "array"
+          },
+          "model": {
+            "type": "string"
+          },
+          "version": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "Link": {
+        "properties": {
+          "project": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ListView": {
+        "properties": {
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "sort": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "MemberLevel": {
+        "properties": {
+          "level": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "MemberView": {
+        "properties": {
+          "level": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Menu": {
+        "properties": {
+          "group": {
+            "type": "string"
+          },
+          "order": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "Mine": {
+        "properties": {
+          "global": {
+            "type": "boolean"
+          },
+          "projects": {
+            "items": {
+              "$ref": "#/components/schemas/MineProject"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "MineProject": {
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ModelFacts": {
+        "properties": {
+          "entities": {
+            "items": {
+              "$ref": "#/components/schemas/EntityFacts"
+            },
+            "type": "array"
+          },
+          "roles": {
+            "items": {
+              "$ref": "#/components/schemas/Role"
+            },
+            "type": "array"
+          },
+          "units": {
+            "items": {
+              "$ref": "#/components/schemas/Unit"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "ModelLink": {
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ModelMeta": {
+        "properties": {
+          "entities": {
+            "items": {
+              "$ref": "#/components/schemas/EntityMeta"
+            },
+            "type": "array"
+          },
+          "held": {
+            "type": "boolean"
+          },
+          "modelVersion": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "units": {
+            "items": {
+              "$ref": "#/components/schemas/Unit"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "ModelRoles": {
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "roles": {
+            "items": {
+              "$ref": "#/components/schemas/RoleInfo"
+            },
+            "type": "array"
+          },
+          "units": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "NewApp": {
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "NewDraft": {
+        "properties": {
+          "base": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "content": {
+            "type": "string"
+          },
+          "request": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "NewProject": {
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "NewReview": {
+        "properties": {
+          "comparedWith": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "type": "array"
+          },
+          "reviewer": {
+            "type": "string"
+          },
+          "revision": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "NewUser": {
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "temporaryPassword": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Options": {
+        "properties": {
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/ModelRoles"
+            },
+            "type": "array"
+          },
+          "units": {
+            "items": {
+              "$ref": "#/components/schemas/UnitInfo"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "PageResponseAuditLogResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AuditLogResponse"
+            },
+            "type": "array"
+          },
+          "page": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "size": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalElements": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalPages": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PageResponseDraft": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Draft"
+            },
+            "type": "array"
+          },
+          "page": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "size": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalElements": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalPages": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PageResponseItem": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Item"
+            },
+            "type": "array"
+          },
+          "page": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "size": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalElements": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalPages": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PageResponseMapStringObject": {
+        "properties": {
+          "items": {
+            "items": {
+              "additionalProperties": {},
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "page": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "size": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalElements": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalPages": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PageResponseUserView": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/UserView"
+            },
+            "type": "array"
+          },
+          "page": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "size": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalElements": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalPages": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "Person": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Plan": {
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/Change"
+            },
+            "type": "array"
+          },
+          "fromVersion": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "impacts": {
+            "items": {
+              "$ref": "#/components/schemas/Impact"
+            },
+            "type": "array"
+          },
+          "level": {
+            "enum": [
+              "SAFE",
+              "MIGRATION",
+              "LOSS"
+            ],
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "openRecords": {
+            "additionalProperties": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "questions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "rejections": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "statements": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "version": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "violations": {
+            "items": {
+              "$ref": "#/components/schemas/Violation"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "PlannedStep": {
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Point": {
+        "properties": {
+          "detail": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Problem": {
+        "properties": {
+          "column": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "line": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ProcessInfo": {
+        "properties": {
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "type": "array"
+          },
+          "allowSelfDecision": {
+            "type": "boolean"
+          },
+          "booking": {
+            "$ref": "#/components/schemas/Booking"
+          },
+          "deadlineSeconds": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "effects": {
+            "additionalProperties": {
+              "items": {
+                "$ref": "#/components/schemas/Effect"
+              },
+              "type": "array"
+            },
+            "type": "object"
+          },
+          "escalations": {
+            "items": {
+              "$ref": "#/components/schemas/EscalationInfo"
+            },
+            "type": "array"
+          },
+          "family": {
+            "type": "string"
+          },
+          "handlers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "states": {
+            "items": {
+              "$ref": "#/components/schemas/State"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "ProcessView": {
+        "properties": {
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "type": "array"
+          },
+          "allowSelfDecision": {
+            "type": "boolean"
+          },
+          "autoCloseAction": {
+            "type": "string"
+          },
+          "autoCloseSeconds": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "awaiting": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "booking": {
+            "$ref": "#/components/schemas/Booking"
+          },
+          "deadlineSeconds": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "entity": {
+            "type": "string"
+          },
+          "escalations": {
+            "items": {
+              "$ref": "#/components/schemas/EscalationInfo"
+            },
+            "type": "array"
+          },
+          "family": {
+            "type": "string"
+          },
+          "handlers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "initial": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "states": {
+            "items": {
+              "$ref": "#/components/schemas/StateView"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "ProjectApp": {
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ProjectView": {
+        "properties": {
+          "clients": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectApp"
+            },
+            "type": "array"
+          },
+          "description": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "memberCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "models": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Removal": {
+        "properties": {
+          "entity": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "ENTITY",
+              "FIELD",
+              "ROLE",
+              "UNIT",
+              "ACCESS",
+              "PROCESS",
+              "STATE",
+              "ACTION",
+              "DOCUMENT",
+              "AI_TASK"
+            ],
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "losesData": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "RenewedApp": {
+        "properties": {
+          "clientId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "secret": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Resolved": {
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "template": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Result": {
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "fromFormat": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "migrations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "toFormat": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "Review": {
+        "properties": {
+          "aiReview": {
+            "$ref": "#/components/schemas/AiReview"
+          },
+          "content": {
+            "type": "string"
+          },
+          "draft": {
+            "$ref": "#/components/schemas/Draft"
+          },
+          "facts": {
+            "$ref": "#/components/schemas/ModelFacts"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/Plan"
+          },
+          "previous": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "problems": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "processes": {
+            "items": {
+              "$ref": "#/components/schemas/ProcessView"
+            },
+            "type": "array"
+          },
+          "removed": {
+            "items": {
+              "$ref": "#/components/schemas/Removal"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "Role": {
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "staff": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "RoleInfo": {
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "unitScoped": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "Service": {
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ServiceStatusResponse": {
+        "properties": {
+          "services": {
+            "items": {
+              "$ref": "#/components/schemas/Service"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "SseEmitter": {
+        "properties": {
+          "timeout": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "State": {
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "terminal": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "StateView": {
+        "properties": {
+          "completions": {
+            "items": {
+              "$ref": "#/components/schemas/Completion"
+            },
+            "type": "array"
+          },
+          "label": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "terminal": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "Ui": {
+        "properties": {
+          "form": {
+            "$ref": "#/components/schemas/FormView"
+          },
+          "hints": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "list": {
+            "$ref": "#/components/schemas/ListView"
+          },
+          "menu": {
+            "$ref": "#/components/schemas/Menu"
+          }
+        },
+        "type": "object"
+      },
+      "Unit": {
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "UnitInfo": {
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "UserDetail": {
+        "properties": {
+          "roles": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "object"
+          },
+          "units": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserView"
+          }
+        },
+        "type": "object"
+      },
+      "UserView": {
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Version": {
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "facts": {
+            "$ref": "#/components/schemas/ModelFacts"
+          },
+          "processes": {
+            "items": {
+              "$ref": "#/components/schemas/ProcessView"
+            },
+            "type": "array"
+          },
+          "version": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "Violation": {
+        "properties": {
+          "entity": {
+            "type": "string"
+          },
+          "field": {
+            "type": "string"
+          },
+          "rows": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "sample": {
+            "items": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "Waiting": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Item"
+            },
+            "type": "array"
+          },
+          "overdue": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "page": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "size": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalElements": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalPages": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "bearerFormat": "JWT",
+        "scheme": "bearer",
+        "type": "http"
+      },
+      "serviceApiKey": {
+        "in": "header",
+        "name": "X-Service-Api-Key",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "DX-OS backend: model-driven records and approval workflow. A user who calls an endpoint too often in one minute gets 429 with a Retry-After header.",
+    "title": "DX-OS API",
+    "version": "v1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/agent-sessions": {
+      "delete": {
+        "description": "Takes back what the user granted agents and ends every agent session at once; no browser is signed out, and a new connection asks for the grant again. user is the caller when left out; another user needs ADMIN.",
+        "operationId": "disconnect",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "user",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseVoid"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Disconnect every agent of a user",
+        "tags": [
+          "Agent sessions"
+        ]
+      },
+      "get": {
+        "description": "Those of the caller, newest use first, or with all=true those of every user (ADMIN), with more=true when there are over 500 and some users may be missing. sharesBrowser is true when the browser that connected the agent is still signed in on the same session; current marks the browser of the caller.",
+        "operationId": "list_9",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "all",
+            "required": false,
+            "schema": {
+              "default": false,
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseAgentSessions"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "The agent sessions",
+        "tags": [
+          "Agent sessions"
+        ]
+      }
+    },
+    "/api/v1/agent-sessions/{id}": {
+      "delete": {
+        "description": "The agent is refused at its next call and cannot renew its token. When the session sharesBrowser, that browser is signed out too. user names its owner, the caller when left out; another user needs ADMIN. 404 when the user has no such agent session.",
+        "operationId": "end",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "user",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseVoid"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "End one agent session",
+        "tags": [
+          "Agent sessions"
+        ]
+      }
+    },
+    "/api/v1/audit-logs": {
+      "get": {
+        "description": "ADMIN only (403 otherwise). actor is a user id or username; action is an upper-case name such as ACCESS_DENIED, AUTH_FAILED, SERVER_ERROR (a 5xx), ADMIN_ACTION_FAILED (an administrator's change refused with 409 or 422), or one of the changes an administrator made to accounts (USER_CREATED, USER_LOCKED, USER_UNLOCKED, USER_PASSWORD_RESET, USER_ROLE_GRANTED, USER_ROLE_REVOKED, USER_UNIT_ADDED, USER_UNIT_REMOVED, with the username and the role or unit in metadata); targetType (such as USER) and targetId (the id of the account for USER) list the records about one object, whoever made the change; outcome is SUCCESS, DENIED or FAILED (400 for another value); from is inclusive and to exclusive, both ISO-8601 instants. size is capped at 200.",
+        "operationId": "search",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "actor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "action",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "targetType",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "targetId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "outcome",
+            "required": false,
+            "schema": {
+              "enum": [
+                "SUCCESS",
+                "DENIED",
+                "FAILED"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "required": false,
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "required": false,
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponsePageResponseAuditLogResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Search the audit log, newest first",
+        "tags": [
+          "Audit"
+        ]
+      }
+    },
+    "/api/v1/clients": {
+      "get": {
+        "description": "Each with the model and role it holds. The secret is not kept, so it is not listed.",
+        "operationId": "list_5",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListAppView"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "The registered outside applications",
+        "tags": [
+          "Clients"
+        ]
+      },
+      "post": {
+        "description": "Creates a client named dxos-app-{name} that signs in with a client secret and holds the role of the model. The answer carries the secret, and this is the only time it is shown. 404 when the model is not applied or has no such role; 409 when the name is taken.",
+        "operationId": "create_4",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewApp"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseCreatedApp"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Register an outside application",
+        "tags": [
+          "Clients"
+        ]
+      }
+    },
+    "/api/v1/clients/{name}": {
+      "delete": {
+        "description": "Deletes the client and its service account; the records it made stay. 404 when the application does not exist.",
+        "operationId": "remove_1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseVoid"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Remove an outside application",
+        "tags": [
+          "Clients"
+        ]
+      },
+      "put": {
+        "description": "Keeps the client id and the secret; the application holds the new role from now on, and a token it got before lasts until it expires with the old role. 404 when the application does not exist or its model has no such role.",
+        "operationId": "changeRole",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangedRole"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseAppView"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Move an outside application to another role of its model",
+        "tags": [
+          "Clients"
+        ]
+      }
+    },
+    "/api/v1/clients/{name}/project": {
+      "put": {
+        "description": "An application belongs to at most one project, whichever project the model it calls is in; a null project makes it unclassified. 404 when the application or the project does not exist.",
+        "operationId": "setClientProject",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Link"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseAppView"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Put an outside application in a project",
+        "tags": [
+          "Projects"
+        ]
+      }
+    },
+    "/api/v1/clients/{name}/secret": {
+      "post": {
+        "description": "The old secret stops working at once. The answer carries the new secret, and this is the only time it is shown. 404 when the application does not exist.",
+        "operationId": "renewSecret",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseRenewedApp"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Give the application a new secret",
+        "tags": [
+          "Clients"
+        ]
+      }
+    },
+    "/api/v1/data/{model}/{entity}": {
+      "get": {
+        "description": "filter.<field>=<value> (also filter.<field>.<op> with op eq, ne, lt, lte, gt, gte, like or in; in takes at least one comma-separated value), q=<words> (every word, ignoring case and diacritics, in a text, code or single-choice field; at most 8 words and 200 characters; stats, report and quality take it too), sort=<field>, order=asc|desc, page (from 0) and size (at most 200). A role sees only the rows its access reaches; 403 when no role of the caller reaches the entity.",
+        "operationId": "list_3",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "params",
+            "required": true,
+            "schema": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponsePageResponseMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "List records",
+        "tags": [
+          "Data"
+        ]
+      },
+      "post": {
+        "description": "400 lists the problem of each field. The status of an entity with a process cannot be sent (403); the process sets it. With an Idempotency-Key header a repeat of the request gets the first answer, marked by the header Idempotent-Replayed: true, and creates nothing; the same key with another body is 409 with data.reason IDEMPOTENCY_KEY_REUSED. A request that fails keeps no key, so it may be sent again. A key is kept for a day.",
+        "operationId": "create_3",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": {},
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Create a record",
+        "tags": [
+          "Data"
+        ]
+      }
+    },
+    "/api/v1/data/{model}/{entity}/quality": {
+      "get": {
+        "description": "Takes the filter.<field> parameters of the list and staleDays (1 to 3650, default 90). sampleSize is the number of records measured and measuredAt the moment; the rows are those the list returns for the same filters, and for an administrator every row of the entity; only counts and rates are returned, never a record. metrics.completeness gives per field how many records hold a value (an empty text or list counts as missing) and the rate, null when sampleSize is 0; metrics.requiredWhen gives per field that is required when a condition holds how many records meet it and how many of those hold no value; metrics.constraints gives per field with choices, bounds or a pattern how many stored values break them; metrics.freshness gives the oldest and newest change and how many records, those of a finished process excluded, have not changed within staleDays days. A query that runs longer than 10 seconds is cut.",
+        "operationId": "quality",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "params",
+            "required": true,
+            "schema": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Measure the quality of the records the caller can see",
+        "tags": [
+          "Data"
+        ]
+      }
+    },
+    "/api/v1/data/{model}/{entity}/report": {
+      "get": {
+        "description": "Takes the filter.<field> parameters of the list, and groupBy, metrics and limit. groupBy is one field: a choice, unit or boolean field (not one with several values), status for an entity with a process, or a date or datetime field and created_at by month as field:month (months are in UTC). metrics is a comma separated list of count, sum(field), avg(field), min(field) and max(field) over number fields, count by default and at most 6. limit is the number of groups, 50 by default and at most 200; truncated is true when there are more. Each group has its key (null for the rows with no value) and a value per metric, ordered by key; totals has the same values over all the rows. A sum, avg, min or max ignores empty values and is null when a group has none; count counts rows. With no groupBy only totals is given. The same rows as the list with the same filters: a role sees figures of the rows its access reaches only, and 403 when no role of the caller reaches the entity. Nothing of the request becomes SQL as written; a field or figure the model does not allow is 400. A query that runs longer than 10 seconds is cut.",
+        "operationId": "report",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "params",
+            "required": true,
+            "schema": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Group the records the caller can see and compute figures over them",
+        "tags": [
+          "Data"
+        ]
+      }
+    },
+    "/api/v1/data/{model}/{entity}/stats": {
+      "get": {
+        "description": "Takes the filter.<field> parameters of the list. total counts the rows; for an entity with a process, byStatus counts them per status and overdue counts those whose handle_by is before computedAt; avgDecisionSeconds is the mean time from creation to the final state over the records that reached one (a withdrawn record counts), avgOpenAgeSeconds and oldestOpenAgeSeconds are the mean and largest age at computedAt of the records that did not, each null when there is no such record; timeInStatus reports the entry count and mean and maximum whole seconds per state, counting open visits up to computedAt, excluding the last visit of closed records, and sorting by mean descending, then by status ascending; an entity with a deadline also has closedOnTime and closedLate, the decided records (a withdrawn one excluded) without and with an overdue line in their history; a record that was overdue and later decided in time still counts as late; byUnit counts them per unit when the entity has a unit field. The same rows as the list with the same filters, so filter.handle_by.lt=<computedAt> lists the overdue ones. A query that runs longer than 10 seconds is cut.",
+        "operationId": "stats",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "params",
+            "required": true,
+            "schema": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Count the records the caller can see",
+        "tags": [
+          "Data"
+        ]
+      }
+    },
+    "/api/v1/data/{model}/{entity}/{id}": {
+      "delete": {
+        "description": "Refused with 409 for an entity with a process: the owner withdraws the record with the withdraw action instead, and it stays in a final state.",
+        "operationId": "delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseVoid"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Delete a record",
+        "tags": [
+          "Data"
+        ]
+      },
+      "get": {
+        "operationId": "get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Get one record",
+        "tags": [
+          "Data"
+        ]
+      },
+      "patch": {
+        "description": "The body may carry version, as read with the record: the change then applies only to that version, and 409 ERR_CONCURRENT_MODIFICATION answers when the record changed in between, including an unchanged value. Optional modelVersion rejects a changed model with 409 and data.reason MODEL_VERSION_CHANGED. Without conditions the change applies to the current record.",
+        "operationId": "update_1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": {},
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Change the given fields of a record",
+        "tags": [
+          "Data"
+        ]
+      },
+      "put": {
+        "description": "The body may carry version, as read with the record: the change then applies only to that version, and 409 ERR_CONCURRENT_MODIFICATION answers when the record changed in between, including an unchanged value. Optional modelVersion rejects a changed model with 409 and data.reason MODEL_VERSION_CHANGED. Without conditions the change applies to the current record.",
+        "operationId": "update",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": {},
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Change the given fields of a record",
+        "tags": [
+          "Data"
+        ]
+      }
+    },
+    "/api/v1/data/{model}/{entity}/{id}/actions/{action}": {
+      "post": {
+        "description": "The metadata lists the actions of an entity, the state each one starts from and who may take it. The body may carry {\"note\": \"...\"}, required by the actions that say so. 403 when the caller may not take it, or when the record is assigned to someone else, with data.reason naming why (for example SELF_DECISION, OWNER_ONLY, HANDLER_ONLY, ASSIGNED_TO_OTHER); 409 when the record is in another state, with data.reason WRONG_STATE or RECORD_CLOSED. An action that names a check target is first sent to that service: 403 with data.reason CHECK_DENIED and the data.code and message of the service when it refuses, 503 ERR_CHECK_UNAVAILABLE when it cannot be asked and the target does not allow the action then, the record left as it was. A terminal state stores decided_by and decided_at. The owner can take the action withdraw from any state that is not final. Optional version and modelVersion reject a changed record or model with 409; a changed model has data.reason MODEL_VERSION_CHANGED. An Idempotency-Key repeat returns the first answer without executing the action again.",
+        "operationId": "act",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "action",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Take an action of the process of a record",
+        "tags": [
+          "Data"
+        ]
+      }
+    },
+    "/api/v1/data/{model}/{entity}/{id}/assign": {
+      "post": {
+        "description": "The body is {\"assignee\": \"<user id>\"}, with null to release it. The handler role and roles writing to all rows or to their units may assign. 400 when that user, the caller included, cannot handle the record. Optional version and modelVersion reject changed snapshots with 409; a changed model has data.reason MODEL_VERSION_CHANGED.",
+        "operationId": "assign",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Assign a record to a user who can handle it",
+        "tags": [
+          "Data"
+        ]
+      }
+    },
+    "/api/v1/data/{model}/{entity}/{id}/documents": {
+      "get": {
+        "description": "Each template with the name of its download and whether the record can be printed in its state now. Allowed to whoever can read the record.",
+        "operationId": "list_8",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "The print templates of a record",
+        "tags": [
+          "Documents"
+        ]
+      }
+    },
+    "/api/v1/data/{model}/{entity}/{id}/documents/{name}": {
+      "get": {
+        "description": "Allowed to whoever can read the record; 404 for a template the entity does not have and 409 when the record is in a state the template excludes.",
+        "operationId": "print",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "format": "byte",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "The PDF of a record made from a template",
+        "tags": [
+          "Documents"
+        ]
+      }
+    },
+    "/api/v1/data/{model}/{entity}/{id}/events": {
+      "get": {
+        "description": "Who did what and when, with the states and the note of each action. The detail of an update is a JSON object with, for each changed field, the value it held and the value it holds now, as text cut at 200 characters, or null; an update written earlier has the names of the changed fields separated by commas.",
+        "operationId": "events_1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "The history of a record, oldest first",
+        "tags": [
+          "Data"
+        ]
+      }
+    },
+    "/api/v1/data/{model}/{entity}/{id}/files": {
+      "get": {
+        "operationId": "list_4",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "The files of a record, oldest first",
+        "tags": [
+          "Files"
+        ]
+      },
+      "post": {
+        "description": "The form carries `field`, a file field of the entity, and `file`. Allowed while the caller may change the record and it is not in a final state (403, 409). A file the virus scan flags is refused when the scan is on, and one over the size limit is refused with 413.",
+        "operationId": "add",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "field",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "file": {
+                    "format": "binary",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "file"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Attach a file to a record",
+        "tags": [
+          "Files"
+        ]
+      }
+    },
+    "/api/v1/data/{model}/{entity}/{id}/files/{fileId}": {
+      "delete": {
+        "description": "Only the user who added the file, while the record is not in a final state.",
+        "operationId": "remove_2",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "fileId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseVoid"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Remove a file from a record",
+        "tags": [
+          "Files"
+        ]
+      }
+    },
+    "/api/v1/data/{model}/{entity}/{id}/files/{fileId}/link": {
+      "get": {
+        "description": "Allowed to whoever can read the record.",
+        "operationId": "link",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "fileId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "A time-limited link to download a file",
+        "tags": [
+          "Files"
+        ]
+      }
+    },
+    "/api/v1/data/{model}/{entity}/{id}/handlers": {
+      "get": {
+        "operationId": "handlers",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListPerson"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "The users a record can be assigned to",
+        "tags": [
+          "Data"
+        ]
+      }
+    },
+    "/api/v1/events": {
+      "get": {
+        "description": "after is the eventId the caller holds (0 from the start); size is at most 500; model keeps one model. The lines are read from the history itself, so a receiver that was down or whose messages stopped catches up whether or not a webhook address is set. next is the eventId to ask for after this page; more is true when lines are left. The changes of administrators, the apply of a model and the changes to accounts, are at /events/admin.",
+        "operationId": "events",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "model",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "The history lines after an eventId, oldest first, in the layout of the webhook",
+        "tags": [
+          "Events"
+        ]
+      }
+    },
+    "/api/v1/events/admin": {
+      "get": {
+        "description": "The apply, roll back, resume and abandon of a model and the changes to accounts. after is the eventId the caller holds (0 from the start); size is at most 500; model keeps one model. The lines are written whether or not a webhook address is set. next is the eventId to ask for after this page; more is true when lines are left.",
+        "operationId": "adminEvents",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "model",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "The changes of administrators after an eventId, oldest first, in the layout of the webhook",
+        "tags": [
+          "Events"
+        ]
+      }
+    },
+    "/api/v1/history/anchor": {
+      "post": {
+        "description": "The service also does this at a set interval. Returns the anchor (id, hash, at), or null when there is no history yet. at is an ISO-8601 instant in UTC; an anchor stored by an earlier release may hold a time without a zone.",
+        "operationId": "anchorNow",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Copy the head of the history chain to the object store now",
+        "tags": [
+          "History"
+        ]
+      }
+    },
+    "/api/v1/history/verify": {
+      "get": {
+        "description": "intact is true when every line matches its hash and the line before it, and every anchor in the object store matches the line it names. firstBreak names the first line that does not match and why; mismatchedAnchors lists the anchors whose line is gone or holds another hash, which is what a chain rewritten as a whole shows. head is the last line (id, hash, at); at is an ISO-8601 instant in UTC.",
+        "operationId": "verify",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Check the history chain against itself and against the anchors",
+        "tags": [
+          "History"
+        ]
+      }
+    },
+    "/api/v1/inbox": {
+      "get": {
+        "description": "Records in a state the handler role of the caller can act on, within the rows it reaches and held by nobody else, and the caller's own records waiting for them, on every applied model. A record that was just created, resubmitted or reopened comes before one that has waited unchanged. page starts at 0 and size is at most 100. overdue counts every waiting record past its deadline, whatever the page.",
+        "operationId": "inbox",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseWaiting"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "The records the caller can act on now, overdue first and then the most recently changed",
+        "tags": [
+          "Inbox"
+        ]
+      }
+    },
+    "/api/v1/inbox/mine": {
+      "get": {
+        "description": "Records of entities with a process that the caller created and can still read, in any state, on every applied model. page starts at 0 and size is at most 100.",
+        "operationId": "mine_1",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponsePageResponseItem"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "The records the caller created, the most recently changed first",
+        "tags": [
+          "Inbox"
+        ]
+      }
+    },
+    "/api/v1/inbox/stream": {
+      "get": {
+        "description": "Server-sent events for any signed-in user. After a change to any record the stream sends the frame \"event: changed\" with the data {}, which holds no content and is the same for everyone; read the inbox again to see what changed. A comment line \": ping\" comes every 20 seconds, and the server closes the stream after 10 minutes, so connect again with a fresh token. A person holds up to 8 streams, and opening another closes the oldest. 503 when the server already holds as many streams as it serves.",
+        "operationId": "stream",
+        "responses": {
+          "200": {
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "$ref": "#/components/schemas/SseEmitter"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "A stream that says when the inboxes changed",
+        "tags": [
+          "Inbox"
+        ]
+      }
+    },
+    "/api/v1/meta/models": {
+      "get": {
+        "description": "An entity no role of the caller reaches is left out, and so is a model with no entity left. A model that is held is listed with held = true and no entities, only when the caller reaches one of its entities. modelVersion is the applied version for conditional actions and assignment; null while the model is held. Completion effects have asynchronous=true because they are queued in the outbox; this is not a delivery receipt.",
+        "operationId": "models",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListModelMeta"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Applied models with the entities the caller can reach",
+        "tags": [
+          "Metadata"
+        ]
+      }
+    },
+    "/api/v1/meta/models/{model}/entities/{entity}": {
+      "get": {
+        "description": "modelVersion identifies the applied model. process.effects maps destination states to queued effects; asynchronous effects may still be pending after an action. handlerActions lists the process actions the roles of the caller may take, so a client shows only the buttons that can work. process.actions[].when, when not null, is {field, op, value}: the action is taken only on a record whose field meets the comparison (op is one of ==, !=, <, <=, >, >=; a field without a value never does), otherwise it is refused with 409 and data.reason CONDITION_NOT_MET.",
+        "operationId": "entity",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseEntityMeta"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Fields, process and permissions of one entity for the caller",
+        "tags": [
+          "Metadata"
+        ]
+      }
+    },
+    "/api/v1/meta/models/{model}/openapi": {
+      "get": {
+        "description": "Written out from the model that runs now, so it follows every change and rollback. It holds the entities the caller reaches (an ADMIN sees them all), with the paths of the data API, the fields with their types, required marks and options, the actions of each process, and the error codes. The document itself is returned, not wrapped in the usual envelope, so a client generator or an API tool can read it from this address. 404 when the model does not exist or the caller reaches none of its entities.",
+        "operationId": "document",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "The OpenAPI document of an applied model",
+        "tags": [
+          "Metadata"
+        ]
+      }
+    },
+    "/api/v1/model-drafts": {
+      "get": {
+        "description": "status is open, applied or discarded, model is the name of a model and search is a draft number, with or without #, or a part of a model name; all are optional. size is 1 to 100. currentVersion is the version the model runs, 0 when it does not; stale is true for an open draft written on another version.",
+        "operationId": "list_2",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "model",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponsePageResponseDraft"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "List the drafts, newest first, without their content",
+        "tags": [
+          "Model drafts"
+        ]
+      },
+      "post": {
+        "description": "content is the model file, which may extend a template; source is console (default) or agent; request is what was asked for, at most 4000 characters; base is the version of the model the file was written on, left out for the version that runs now. A file the reader refuses answers 400 with every problem by line and column and is not saved. Nothing of the model changes.",
+        "operationId": "create_2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewDraft"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseDraft"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Save a model file as a draft",
+        "tags": [
+          "Model drafts"
+        ]
+      }
+    },
+    "/api/v1/model-drafts/{id}": {
+      "delete": {
+        "description": "The draft is kept as discarded. 409 with data.reason DRAFT_CLOSED or DRAFT_BUSY.",
+        "operationId": "discard",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseDraft"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Discard an open draft",
+        "tags": [
+          "Model drafts"
+        ]
+      },
+      "get": {
+        "description": "404 when there is no such draft.",
+        "operationId": "get_1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseDraft"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "A draft with its content",
+        "tags": [
+          "Model drafts"
+        ]
+      },
+      "put": {
+        "description": "revision is the revision that was read; request and base left out keep what the draft has. The content is checked as on saving and stays the same model. 409 with data.reason DRAFT_CLOSED, DRAFT_CHANGED or DRAFT_BUSY.",
+        "operationId": "update_3",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangedDraft"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseDraft"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Change an open draft",
+        "tags": [
+          "Model drafts"
+        ]
+      }
+    },
+    "/api/v1/model-drafts/{id}/ai-review": {
+      "put": {
+        "description": "The core calls no language model; it keeps what is reported. revision is the revision of the draft that was read, comparedWith the version of the model it was read against, 0 for none, and reviewer the name of the language model. findings is a list of at most 30, each with a kind (removed, access, process, request or other), a message and optionally an entity. The draft is not changed and applying it does not depend on them. 409 with data.reason DRAFT_CLOSED, DRAFT_CHANGED or DRAFT_BUSY.",
+        "operationId": "keepAiReview",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewReview"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseAiReview"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Keep the warnings a language model gave on an open draft",
+        "tags": [
+          "Model drafts"
+        ]
+      }
+    },
+    "/api/v1/model-drafts/{id}/apply": {
+      "post": {
+        "description": "Applies the content as POST /api/v1/models/apply does, with the version the draft was written on as base and accept with the level of the plan (SAFE by default). revision is the revision that was read, so what is applied is what was looked at. 409 with data.reason DRAFT_CLOSED, DRAFT_CHANGED, DRAFT_STALE or DRAFT_BUSY, and 409 for every reason an apply is refused; the draft then stays open.",
+        "operationId": "apply_1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "revision",
+            "required": true,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "accept",
+            "required": false,
+            "schema": {
+              "enum": [
+                "SAFE",
+                "MIGRATION",
+                "LOSS"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseApplied"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Apply a draft",
+        "tags": [
+          "Model drafts"
+        ]
+      }
+    },
+    "/api/v1/model-drafts/{id}/review": {
+      "get": {
+        "description": "content is the file with its template merged in; facts are the roles, units, entities, fields and access it declares, and processes the steps, who takes them and the deadlines. previous is the version compared with, in the same form: the one that runs now for an open draft, the one the draft was written on for a closed draft, null when there is none; removed is what it declares and the draft no longer does. plan is what applying an open draft would do; it is null and problems says why when no plan can be made. facts is null for a file that is no longer accepted. aiReview holds the warnings kept by PUT /{id}/ai-review, null when there are none; current is false once the file, the request or the version compared with is another one. Nothing of the model changes. 404 when there is no such draft.",
+        "operationId": "review",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseReview"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "What a person looks at before applying a draft",
+        "tags": [
+          "Model drafts"
+        ]
+      }
+    },
+    "/api/v1/models": {
+      "get": {
+        "description": "applied_by is the user id of who applied the version, applied_by_name the name the token gave then; it is empty for versions saved without one. held is true while an apply of the model runs or stopped before it finished; the model is then closed to its users. A model whose first apply stopped is listed with version 0. project is the project the model belongs to, null while it is unclassified. leftOut is true when the stored version fails the checks of this release, so the model is not running; problems lists why, and its data and stored versions are kept. warnings lists what a running model was read without, for a check made stricter after the version was stored; applying a corrected file clears it.",
+        "operationId": "list_7",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "List the applied models with their current version",
+        "tags": [
+          "Models"
+        ]
+      }
+    },
+    "/api/v1/models/apply": {
+      "post": {
+        "description": "Brings tables, constraints, roles and units to the file and stores a new version. To change a running model pass base, the fromVersion of the plan, and accept with the level of the plan (SAFE by default). The same file again changes nothing, puts right what no longer matches it (action repair, same version) or finishes an apply that stopped midway. 409 when the plan is out of date, the level is above accept, rows break a new rule, the change is refused, dependencies prevent a drop, or the model needs reconciliation.",
+        "operationId": "apply",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "base",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "accept",
+            "required": false,
+            "schema": {
+              "enum": [
+                "SAFE",
+                "MIGRATION",
+                "LOSS"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/yaml": {
+              "schema": {
+                "type": "string"
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseApplied"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Apply a model file",
+        "tags": [
+          "Models"
+        ]
+      }
+    },
+    "/api/v1/models/diagram": {
+      "post": {
+        "description": "The body is the model file; it is only read, never compared with the running model. Answers 200 with valid false and every problem with its line and column (line 0 for a problem without one) when the file is not a model. Otherwise one entry per entity that has a process: the states and actions of its family, the completions of each final state, the handler, the deadline and auto_close in seconds (null when not set), the escalations, the booking, and the states where the deadline runs.",
+        "operationId": "diagram",
+        "requestBody": {
+          "content": {
+            "application/yaml": {
+              "schema": {
+                "type": "string"
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseDiagram"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "The process diagrams of a model file",
+        "tags": [
+          "Model catalog"
+        ]
+      }
+    },
+    "/api/v1/models/families": {
+      "get": {
+        "operationId": "families",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "The process families with their states, actions and parameters",
+        "tags": [
+          "Model catalog"
+        ]
+      }
+    },
+    "/api/v1/models/merge": {
+      "post": {
+        "description": "A file with extends: <template id> is merged with that template of the library and the result is returned without storing it; the plan and apply work on this result. template is null and the content unchanged when the file has no extends. 400 lists an unknown template or a problem of the file; problems found later by the plan carry the line numbers of the merged file.",
+        "operationId": "merge",
+        "requestBody": {
+          "content": {
+            "application/yaml": {
+              "schema": {
+                "type": "string"
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseResolved"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Show a model file that extends a template as the complete file",
+        "tags": [
+          "Models"
+        ]
+      }
+    },
+    "/api/v1/models/plan": {
+      "post": {
+        "description": "The body is the model file. 400 lists every problem with its line and column. The answer compares it with the running version: the changes by level (SAFE, MIGRATION, LOSS), what is refused, existing rows that break a new rule, open records of the touched processes and the statements to run. Changes that collide with another model, affect open process records, or have attachments or executions are refused. impacts names each action that now requires fields and counts the records in its source states that lack one of them; the action refuses those records until the field is filled in, and the plan stays SAFE. A file that did not change but whose tables, client, roles or unit groups no longer match it has action repair, with the changes REPAIR_SCHEMA, REPAIR_CLIENT, REPAIR_ROLE and REPAIR_UNIT. No record or table changes.",
+        "operationId": "plan",
+        "requestBody": {
+          "content": {
+            "application/yaml": {
+              "schema": {
+                "type": "string"
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponsePlan"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Check a model file and show what applying it would do",
+        "tags": [
+          "Models"
+        ]
+      }
+    },
+    "/api/v1/models/schema": {
+      "get": {
+        "operationId": "schema",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "The JSON Schema of the model file",
+        "tags": [
+          "Model catalog"
+        ]
+      }
+    },
+    "/api/v1/models/templates": {
+      "get": {
+        "operationId": "templates",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "The model templates, each with its file content",
+        "tags": [
+          "Model catalog"
+        ]
+      }
+    },
+    "/api/v1/models/upgrade": {
+      "post": {
+        "description": "Runs every format migration in order and returns the upgraded content without storing it. The result is unchanged when the body already uses the current format. 400 lists invalid content, unsupported future formats, or a missing migration step.",
+        "operationId": "upgrade",
+        "requestBody": {
+          "content": {
+            "application/yaml": {
+              "schema": {
+                "type": "string"
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseResult"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Preview a model file upgraded to the current format",
+        "tags": [
+          "Models"
+        ]
+      }
+    },
+    "/api/v1/models/{model}/abandon": {
+      "post": {
+        "description": "Brings the tables back to the running version. What the stopped apply added is dropped with its rows, and what it dropped does not come back. A model whose first apply stopped has no version, so its schema and tables are dropped. 409 when the model has no apply that stopped or another apply runs.",
+        "operationId": "abandon",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseApplied"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Give up the apply of a model that stopped before it finished",
+        "tags": [
+          "Models"
+        ]
+      }
+    },
+    "/api/v1/models/{model}/data-catalog": {
+      "get": {
+        "description": "For each entity: its fields, the roles that reach it and the rows it holds (-1 when the table cannot be read). links are the references between entities. origins are the roles that reach the model and the outside applications registered for it; destinations are the webhook target, the completion actions of the processes, the event feed and the archive. 404 when the model is not applied.",
+        "operationId": "dataCatalog",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseCatalog"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "The data of an applied model, read from the model",
+        "tags": [
+          "Model catalog"
+        ]
+      }
+    },
+    "/api/v1/models/{model}/data-lineage": {
+      "get": {
+        "description": "One entry per field with its version of the model. origins: input (a role that may write the entity, with its scope), default, reference (the entity it points to), unit, file, generated (the pattern of a code field) and renamed_from (the field name in the version before). uses: the rules that read the field: required_when, require and when (a process action), owner and unit_scope. destinations: history (the line written when the value changes), feed, webhook and archive. The core does not transform values, so no entry is a transformation. 404 when the model is not applied.",
+        "operationId": "dataLineage",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseLineage"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Where each field of an applied model comes from and goes to",
+        "tags": [
+          "Model catalog"
+        ]
+      }
+    },
+    "/api/v1/models/{model}/project": {
+      "put": {
+        "description": "A model belongs to at most one project; a null project makes it unclassified. 404 when the model is not applied or the project does not exist.",
+        "operationId": "setModelProject",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Link"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseModelLink"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Put a model in a project",
+        "tags": [
+          "Projects"
+        ]
+      }
+    },
+    "/api/v1/models/{model}/resume": {
+      "post": {
+        "description": "Runs the last apply again, with the file, the renames and the level it was started with, so the file is not needed. 409 when the model has no apply that stopped, the run kept no file, or another apply runs.",
+        "operationId": "resume",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseApplied"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Finish the apply of a model that stopped before it finished",
+        "tags": [
+          "Models"
+        ]
+      }
+    },
+    "/api/v1/models/{model}/rollback": {
+      "post": {
+        "description": "Goes the same way as apply, with base and accept. A field added since then is dropped with its values, so that needs accept=LOSS; a value removed earlier does not come back without a backup.",
+        "operationId": "rollback",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "base",
+            "required": true,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "accept",
+            "required": false,
+            "schema": {
+              "enum": [
+                "SAFE",
+                "MIGRATION",
+                "LOSS"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseApplied"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Return to the version before the running one, as a new version",
+        "tags": [
+          "Models"
+        ]
+      }
+    },
+    "/api/v1/models/{model}/rollback/plan": {
+      "post": {
+        "operationId": "planRollback",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponsePlan"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Show what returning to the version before the running one would do",
+        "tags": [
+          "Models"
+        ]
+      }
+    },
+    "/api/v1/models/{model}/runs": {
+      "get": {
+        "operationId": "runs",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "History of the applies of a model, newest first, with every step",
+        "tags": [
+          "Models"
+        ]
+      }
+    },
+    "/api/v1/models/{model}/versions": {
+      "get": {
+        "description": "applied_by is the user id of who applied the version, applied_by_name the name the token gave then (empty for versions saved without one). 404 when no version of the model was applied.",
+        "operationId": "versions",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "The applied versions of a model, newest first",
+        "tags": [
+          "Model catalog"
+        ]
+      }
+    },
+    "/api/v1/models/{model}/versions/{version}": {
+      "get": {
+        "operationId": "version",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "version",
+            "required": true,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "One applied version of a model with its file content",
+        "tags": [
+          "Model catalog"
+        ]
+      }
+    },
+    "/api/v1/outbox": {
+      "get": {
+        "description": "status is failed (tried and not delivered, the default), stopped (failed messages that used up their tries and wait for a retry), pending (not tried yet) or delivered. A failed message shows its last error, whether it stopped, and when it is tried next (null when it stopped). counts holds the size of each status. page starts at 0 and size is at most 100.",
+        "operationId": "list_6",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "default": "failed",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "The messages of the outbox, newest first, with what is waiting and failing",
+        "tags": [
+          "Outbox"
+        ]
+      }
+    },
+    "/api/v1/outbox/{id}/retry": {
+      "post": {
+        "description": "A message that stopped gets one more try. 404 when there is no such message, 409 when it was delivered already.",
+        "operationId": "retry",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseVoid"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Try a message that has not been delivered again now",
+        "tags": [
+          "Outbox"
+        ]
+      }
+    },
+    "/api/v1/people": {
+      "get": {
+        "description": "q finds up to 20 accounts whose name, username or email contains the text; it is empty for text shorter than 2 characters. ids is a comma-separated list of at most 50 account ids and returns the accounts that exist. Any signed-in user may call it; nothing but id and display name is returned.",
+        "operationId": "people",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "ids",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListPerson"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "People by search text or by id, as id and display name only",
+        "tags": [
+          "People"
+        ]
+      }
+    },
+    "/api/v1/projects": {
+      "get": {
+        "description": "A model or an application that belongs to no project is not listed here; its project is null in the model and application lists.",
+        "operationId": "list_1",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListProjectView"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "The projects with the models and applications in each",
+        "tags": [
+          "Projects"
+        ]
+      },
+      "post": {
+        "description": "The name matches [a-z][a-z0-9_-]* and is at most 40 characters; the label defaults to the name. 409 when the name is taken.",
+        "operationId": "create_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewProject"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseProjectView"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Create a project",
+        "tags": [
+          "Projects"
+        ]
+      }
+    },
+    "/api/v1/projects/mine": {
+      "get": {
+        "description": "global is true for the platform administrator, who reaches every project. projects lists the projects the account is a member of, with its level. Any signed-in account may call it.",
+        "operationId": "mine",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMine"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "What the signed-in account administers",
+        "tags": [
+          "Projects"
+        ]
+      }
+    },
+    "/api/v1/projects/{name}": {
+      "delete": {
+        "description": "409 while the project still holds a model or an application; move them or set their project to null first. 404 when the project does not exist.",
+        "operationId": "remove",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseVoid"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Delete a project",
+        "tags": [
+          "Projects"
+        ]
+      },
+      "put": {
+        "description": "404 when the project does not exist.",
+        "operationId": "update_2",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangedProject"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseProjectView"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Change the label and the description of a project",
+        "tags": [
+          "Projects"
+        ]
+      }
+    },
+    "/api/v1/projects/{name}/members": {
+      "get": {
+        "description": "For the platform administrator and the administrators of that project; 403 for anyone else, 404 when the project does not exist. A member whose account no longer exists is left out.",
+        "operationId": "members",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMemberView"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "The members of a project",
+        "tags": [
+          "Projects"
+        ]
+      }
+    },
+    "/api/v1/projects/{name}/members/{userId}": {
+      "delete": {
+        "description": "The roles the account was given stay. Not being a member changes nothing. 403 when an administrator of the project removes an administrator, 404 when the project does not exist.",
+        "operationId": "removeMember",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseVoid"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Take an account out of a project",
+        "tags": [
+          "Projects"
+        ]
+      },
+      "put": {
+        "description": "Body: {\"level\": \"MEMBER\"|\"ADMIN\"}. A member can be given the roles of the models of the project; an administrator also manages the members. An administrator of the project adds and removes members; only the platform administrator makes or changes an administrator, otherwise 403. 400 when the level is wrong, 404 when the project or the account does not exist.",
+        "operationId": "setMember",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemberLevel"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMemberView"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Add an account to a project or change its level",
+        "tags": [
+          "Projects"
+        ]
+      }
+    },
+    "/api/v1/system/status": {
+      "get": {
+        "description": "Public, no sign-in needed. Each service is UP or DOWN.",
+        "operationId": "status",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseServiceStatusResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Status of the backend and the services it depends on",
+        "tags": [
+          "System"
+        ]
+      }
+    },
+    "/api/v1/users": {
+      "get": {
+        "description": "An administrator of a project sees only the members of their projects.",
+        "operationId": "list",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponsePageResponseUserView"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "A page of the accounts, found by name, username or email",
+        "tags": [
+          "Users"
+        ]
+      },
+      "post": {
+        "description": "ADMIN only. The password is generated when none is given. It is returned once and must be changed at the first sign-in. 400 when the username or the full name is missing, or when the account service refuses an input (the message names the field and the reason), 409 when the username or the email is taken.",
+        "operationId": "create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewUser"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseCreatedUser"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Create an account with a temporary password",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/options": {
+      "get": {
+        "description": "These are the only roles and units the other endpoints give or take. An administrator of a project gets the roles of the models of their projects and no units. A role says whether it is unitScoped (it sees only the rows of the units of the person), and a model lists the units it declares.",
+        "operationId": "options",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOptions"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "The roles and units that running models declare",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/{id}": {
+      "get": {
+        "description": "A role change reaches a user's token at the next sign-in or refresh. 404 when the account does not exist. An administrator of a project sees only a member of their projects, with the roles of the models of those projects and no units; 403 otherwise.",
+        "operationId": "get_2",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseUserDetail"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "One account with the roles it holds in each model and its units",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/{id}/enabled": {
+      "put": {
+        "description": "ADMIN only. Body: {\"enabled\": true|false}. 400 when enabled is missing, 409 when an administrator locks their own account.",
+        "operationId": "setEnabled",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": {
+                  "type": "boolean"
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseVoid"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Lock or unlock an account",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/{id}/password": {
+      "post": {
+        "description": "ADMIN only. The password is returned once and must be changed at the next sign-in.",
+        "operationId": "resetPassword",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringString"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Set a new temporary password",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/{id}/roles/{model}/{role}": {
+      "delete": {
+        "description": "Not holding the role changes nothing; 404 when the account or the role does not exist. The scope is the same as for giving a role.",
+        "operationId": "revokeRole",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "role",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseVoid"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Take a role of a model",
+        "tags": [
+          "Users"
+        ]
+      },
+      "put": {
+        "description": "404 when the account, the model or the role does not exist. The roles of the platform are not reachable here. An administrator of a project gives roles of the models of their projects to members of that project; 403 otherwise.",
+        "operationId": "grantRole",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "role",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseVoid"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Give a role of a model",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/{id}/units/{unit}": {
+      "delete": {
+        "description": "ADMIN only. Not being in the unit changes nothing; 404 when the account or the unit does not exist.",
+        "operationId": "removeUnit",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "unit",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseVoid"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Take the account out of a unit",
+        "tags": [
+          "Users"
+        ]
+      },
+      "put": {
+        "description": "ADMIN only. 404 when the account or the unit does not exist.",
+        "operationId": "addUnit",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "unit",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseVoid"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Add the account to a unit declared by a running model",
+        "tags": [
+          "Users"
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "servers": [
+    {
+      "description": "Generated server url",
+      "url": "http://localhost:9080"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Model files saved to be looked at before they are applied; ADMIN only",
+      "name": "Model drafts"
+    },
+    {
+      "description": "Messages that leave the system after a change; ADMIN only",
+      "name": "Outbox"
+    },
+    {
+      "description": "Files attached to the records of an applied model",
+      "name": "Files"
+    },
+    {
+      "description": "Refused requests and administrative actions",
+      "name": "Audit"
+    },
+    {
+      "description": "Service status for the portal",
+      "name": "System"
+    },
+    {
+      "description": "Group the models and outside applications that one integration uses; ADMIN only, except the members and the scope of the caller. A project is for browsing and judging impact, it grants no access and isolates nothing; its administrators manage its members and the roles of its models.",
+      "name": "Projects"
+    },
+    {
+      "description": "Apply model files and read the apply history; ADMIN only",
+      "name": "Models"
+    },
+    {
+      "description": "Records of any entity of an applied model; the model decides the fields, the roles and the rows each role reaches",
+      "name": "Data"
+    },
+    {
+      "description": "Checks that the history of records was not changed; ADMIN only",
+      "name": "History"
+    },
+    {
+      "description": "Find a person to put in a user field, by name",
+      "name": "People"
+    },
+    {
+      "description": "See and change who holds the roles and units of the models, and keep accounts. ADMIN reaches everything; an administrator of a project sees the members of that project and gives or takes the roles of its models; 403 for anyone else and for anything outside that scope",
+      "name": "Users"
+    },
+    {
+      "description": "PDF print templates of the records of an applied model",
+      "name": "Documents"
+    },
+    {
+      "description": "What the applied models contain, as seen by the caller",
+      "name": "Metadata"
+    },
+    {
+      "description": "The history lines of records and the changes of administrators as webhook messages, pulled by eventId; ADMIN only",
+      "name": "Events"
+    },
+    {
+      "description": "Register an outside application that calls the API with its own secret and one role of one model; ADMIN only",
+      "name": "Clients"
+    },
+    {
+      "description": "The records waiting for the caller, on every applied model",
+      "name": "Inbox"
+    },
+    {
+      "description": "What the control panel reads to help write a model; ADMIN only",
+      "name": "Model catalog"
+    },
+    {
+      "description": "The sessions agents keep to author models; a user sees and ends their own, an ADMIN also those of others",
+      "name": "Agent sessions"
+    }
+  ]
+}

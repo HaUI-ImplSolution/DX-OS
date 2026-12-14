@@ -6,13 +6,13 @@ Mỗi dòng có tên, phiên bản chính xác đang khóa, giấy phép SPDX c�
 Giấy phép đọc từ lockfile của npm và từ POM của Maven; mã mà một gói mang sẵn trong tệp của nó, cùng giấy phép đầy đủ của gói đó, khai ở `authoring/licenses/bundled.json`; gói cho chọn nhiều giấy phép ghi bằng `OR` và chỉ cần một phương án được OSI công nhận.
 Danh sách OSI nằm ở `.github/licenses/osi-approved.json`, đối chiếu với danh sách SPDX và opensource.org.
 Cột Ngoại lệ nêu lý do khi giấy phép chưa nằm trong danh sách OSI, lấy từ `.github/licenses/dependency-exceptions.json`.
-Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](../../DEPENDENCIES.txt); ngoại lệ gộp theo nhóm ở phần "Giấy phép ngoài danh sách OSI" của tệp đó.
+Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](../DEPENDENCIES.txt); ngoại lệ gộp theo nhóm ở phần "Giấy phép ngoài danh sách OSI" của tệp đó.
 `check` ở mỗi pull request báo đỏ khi thiếu gói, thừa gói hoặc có giấy phép ngoài OSI mà chưa có lý do.
 
 | Nhóm | Số gói |
 |---|---|
 | npm: frontend | 290 |
-| npm: website | 1332 |
+| npm: website | 1365 |
 | npm: assistant | 79 |
 | npm: authoring | 95 |
 | npm: e2e/web | 3 |
@@ -542,6 +542,8 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `@docusaurus/utils` | 3.10.2 | MIT | prod |  |
 | `@docusaurus/utils-common` | 3.10.2 | MIT | prod |  |
 | `@docusaurus/utils-validation` | 3.10.2 | MIT | prod |  |
+| `@easyops-cn/autocomplete.js` | 0.38.1 | MIT | prod |  |
+| `@easyops-cn/docusaurus-search-local` | 0.55.3 | MIT | prod |  |
 | `@emnapi/core` | 1.11.3 | MIT | prod |  |
 | `@emnapi/runtime` | 1.11.3 | MIT | prod |  |
 | `@emnapi/wasi-threads` | 1.2.3 | MIT | prod |  |
@@ -587,8 +589,24 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `@module-federation/runtime-tools` | 0.22.0 | MIT | prod |  |
 | `@module-federation/sdk` | 0.22.0 | MIT | prod |  |
 | `@module-federation/webpack-bundler-runtime` | 0.22.0 | MIT | prod |  |
+| `@napi-rs/wasm-runtime` | 0.2.12 | MIT | prod |  |
 | `@napi-rs/wasm-runtime` | 1.0.7 | MIT | prod |  |
 | `@noble/hashes` | 1.8.0 | MIT | prod |  |
+| `@node-rs/jieba` | 1.10.4 | MIT | prod |  |
+| `@node-rs/jieba-android-arm-eabi` | 1.10.4 | MIT | prod |  |
+| `@node-rs/jieba-android-arm64` | 1.10.4 | MIT | prod |  |
+| `@node-rs/jieba-darwin-arm64` | 1.10.4 | MIT | prod |  |
+| `@node-rs/jieba-darwin-x64` | 1.10.4 | MIT | prod |  |
+| `@node-rs/jieba-freebsd-x64` | 1.10.4 | MIT | prod |  |
+| `@node-rs/jieba-linux-arm-gnueabihf` | 1.10.4 | MIT | prod |  |
+| `@node-rs/jieba-linux-arm64-gnu` | 1.10.4 | MIT | prod |  |
+| `@node-rs/jieba-linux-arm64-musl` | 1.10.4 | MIT | prod |  |
+| `@node-rs/jieba-linux-x64-gnu` | 1.10.4 | MIT | prod |  |
+| `@node-rs/jieba-linux-x64-musl` | 1.10.4 | MIT | prod |  |
+| `@node-rs/jieba-wasm32-wasi` | 1.10.4 | MIT | prod |  |
+| `@node-rs/jieba-win32-arm64-msvc` | 1.10.4 | MIT | prod |  |
+| `@node-rs/jieba-win32-ia32-msvc` | 1.10.4 | MIT | prod |  |
+| `@node-rs/jieba-win32-x64-msvc` | 1.10.4 | MIT | prod |  |
 | `@nodelib/fs.scandir` | 2.1.5 | MIT | prod |  |
 | `@nodelib/fs.stat` | 2.0.5 | MIT | prod |  |
 | `@nodelib/fs.walk` | 1.2.8 | MIT | prod |  |
@@ -841,6 +859,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `character-entities-legacy` | 3.0.0 | MIT | prod |  |
 | `character-reference-invalid` | 2.0.1 | MIT | prod |  |
 | `cheerio` | 1.0.0-rc.12 | MIT | prod |  |
+| `cheerio` | 1.2.0 | MIT | prod |  |
 | `cheerio-select` | 2.1.0 | BSD-2-Clause | prod |  |
 | `chevrotain` | 13.2.0 | Apache-2.0 | prod |  |
 | `chokidar` | 3.6.0 | MIT | prod |  |
@@ -858,6 +877,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `colord` | 2.10.0 | MIT | prod |  |
 | `colorette` | 2.0.20 | MIT | prod |  |
 | `combine-promises` | 1.2.0 | MIT | prod |  |
+| `comlink` | 4.4.2 | Apache-2.0 | prod |  |
 | `comma-separated-tokens` | 2.0.3 | MIT | prod |  |
 | `commander` | 10.0.1 | MIT | prod |  |
 | `commander` | 15.1.0 | MIT | prod |  |
@@ -996,10 +1016,12 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `emojis-list` | 3.0.0 | MIT | prod |  |
 | `emoticon` | 4.1.0 | MIT | prod |  |
 | `encodeurl` | 2.0.1 | MIT | prod |  |
+| `encoding-sniffer` | 0.2.1 | MIT | prod |  |
 | `enhanced-resolve` | 5.26.0 | MIT | prod |  |
 | `entities` | 2.2.0 | BSD-2-Clause | prod |  |
 | `entities` | 4.5.0 | BSD-2-Clause | prod |  |
 | `entities` | 6.0.1 | BSD-2-Clause | prod |  |
+| `entities` | 7.0.1 | BSD-2-Clause | prod |  |
 | `error-ex` | 1.3.4 | MIT | prod |  |
 | `es-define-property` | 1.0.1 | MIT | prod |  |
 | `es-errors` | 1.3.0 | MIT | prod |  |
@@ -1051,6 +1073,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `forwarded` | 0.2.0 | MIT | prod |  |
 | `fraction.js` | 5.3.4 | MIT | prod |  |
 | `fresh` | 0.5.2 | MIT | prod |  |
+| `fs-extra` | 10.1.0 | MIT | prod |  |
 | `fs-extra` | 11.4.1 | MIT | prod |  |
 | `fsevents` | 2.3.3 | MIT | prod |  |
 | `function-bind` | 1.1.2 | MIT | prod |  |
@@ -1096,6 +1119,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `html-tags` | 3.3.1 | MIT | prod |  |
 | `html-void-elements` | 3.0.0 | MIT | prod |  |
 | `html-webpack-plugin` | 5.6.8 | MIT | prod |  |
+| `htmlparser2` | 10.1.0 | MIT | prod |  |
 | `htmlparser2` | 6.1.0 | MIT | prod |  |
 | `htmlparser2` | 8.0.2 | MIT | prod |  |
 | `http-cache-semantics` | 4.3.0 | BSD-2-Clause | prod |  |
@@ -1113,6 +1137,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `icss-utils` | 5.1.0 | ISC | prod |  |
 | `ignore` | 5.3.2 | MIT | prod |  |
 | `image-size` | 2.0.4 | MIT | prod |  |
+| `immediate` | 3.3.0 | MIT | prod |  |
 | `import-fresh` | 3.3.1 | MIT | prod |  |
 | `import-lazy` | 4.0.0 | MIT | prod |  |
 | `import-meta-resolve` | 4.2.0 | MIT | prod |  |
@@ -1181,6 +1206,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `keyv` | 4.5.4 | MIT | prod |  |
 | `khroma` | 2.1.0 | (not declared) | prod | MIT text in its license file (Fabio Spampinato, Andrew Maney); the package metadata has no license field. Needed by Docusaurus theme-mermaid (through mermaid). |
 | `kind-of` | 6.0.3 | MIT | prod |  |
+| `klaw-sync` | 6.0.0 | MIT | prod |  |
 | `kleur` | 3.0.3 | MIT | prod |  |
 | `latest-version` | 7.0.0 | MIT | prod |  |
 | `launch-editor` | 2.14.2 | MIT | prod |  |
@@ -1213,6 +1239,9 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `lower-case` | 2.0.2 | MIT | prod |  |
 | `lowercase-keys` | 3.0.0 | MIT | prod |  |
 | `lru-cache` | 5.1.1 | ISC | prod |  |
+| `lunr` | 2.3.9 | MIT | prod |  |
+| `lunr-languages` | 1.24.0 | MPL-1.1 | prod | MPL-1.1, which the OSI approves; the check list holds MPL-2.0 only. File-level copyleft, used as an unmodified library by the docs site search (needed by @easyops-cn/docusaurus-search-local, which requires it for every language). |
+| `mark.js` | 8.11.1 | MIT | prod |  |
 | `markdown-extensions` | 2.0.0 | MIT | prod |  |
 | `markdown-table` | 3.0.4 | MIT | prod |  |
 | `marked` | 16.4.2 | MIT | prod |  |
@@ -1346,6 +1375,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `parse-numeric-range` | 1.3.0 | ISC | prod |  |
 | `parse5` | 7.3.0 | MIT | prod |  |
 | `parse5-htmlparser2-tree-adapter` | 7.1.0 | MIT | prod |  |
+| `parse5-parser-stream` | 7.1.2 | MIT | prod |  |
 | `parseurl` | 1.3.3 | MIT | prod |  |
 | `pascal-case` | 3.1.2 | MIT | prod |  |
 | `path-data-parser` | 0.1.0 | MIT | prod |  |
@@ -1603,6 +1633,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `type-fest` | 2.19.0 | MIT OR CC0-1.0 | prod |  |
 | `type-is` | 1.6.18 | MIT | prod |  |
 | `typedarray-to-buffer` | 3.1.5 | MIT | prod |  |
+| `undici` | 7.30.5 | MIT | prod |  |
 | `undici-types` | 8.9.0 | MIT | prod |  |
 | `unicode-canonical-property-names-ecmascript` | 2.0.1 | MIT | prod |  |
 | `unicode-emoji-modifier-base` | 1.0.0 | MIT | prod |  |
@@ -1646,6 +1677,8 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `webpackbar` | 7.0.0 | MIT | prod |  |
 | `websocket-driver` | 0.8.3 | Apache-2.0 | prod |  |
 | `websocket-extensions` | 0.3.0 | Apache-2.0 | prod |  |
+| `whatwg-encoding` | 3.1.1 | MIT | prod |  |
+| `whatwg-mimetype` | 4.0.0 | MIT | prod |  |
 | `which` | 2.0.2 | ISC | prod |  |
 | `widest-line` | 4.0.1 | MIT | prod |  |
 | `wildcard` | 2.0.1 | MIT | prod |  |

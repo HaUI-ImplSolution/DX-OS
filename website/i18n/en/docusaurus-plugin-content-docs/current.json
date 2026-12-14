@@ -3,18 +3,6 @@
     "message": "Next",
     "description": "The label for version current"
   },
-  "sidebar.docs.category.Bắt đầu": {
-    "message": "Getting started",
-    "description": "The label for category 'Bắt đầu' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Xây dựng và tích hợp": {
-    "message": "Build and integrate",
-    "description": "The label for category 'Xây dựng và tích hợp' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Triển khai và vận hành": {
-    "message": "Deploy and operate",
-    "description": "The label for category 'Triển khai và vận hành' in sidebar 'docs'"
-  },
   "sidebar.docs.category.Kiến trúc": {
     "message": "Architecture",
     "description": "The label for category 'Kiến trúc' in sidebar 'docs'"
@@ -27,20 +15,12 @@
     "message": "Phase document templates",
     "description": "The label for category 'Mẫu tài liệu theo phase' in sidebar 'docs'"
   },
-  "sidebar.developers.category.Bắt đầu": {
-    "message": "Getting started",
-    "description": "The label for category 'Bắt đầu' in sidebar 'developers'"
+  "sidebar.docs.category.Giới thiệu": {
+    "message": "Introduction",
+    "description": "The label for category 'Giới thiệu' in sidebar 'docs'"
   },
-  "sidebar.developers.category.Nối ứng dụng": {
-    "message": "Connecting an application",
-    "description": "The label for category 'Nối ứng dụng' in sidebar 'developers'"
-  },
-  "sidebar.developers.category.Sự kiện và dữ liệu": {
-    "message": "Events and data",
-    "description": "The label for category 'Sự kiện và dữ liệu' in sidebar 'developers'"
-  },
-  "sidebar.developers.category.Tham chiếu": {
-    "message": "Reference",
-    "description": "The label for category 'Tham chiếu' in sidebar 'developers'"
+  "sidebar.docs.category.Hướng dẫn theo vai": {
+    "message": "Guides by role",
+    "description": "The label for category 'Hướng dẫn theo vai' in sidebar 'docs'"
   }
 }

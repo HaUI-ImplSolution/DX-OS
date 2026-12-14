@@ -1746,7 +1746,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `fastq` | 1.20.3 | ISC | prod |  |
 | `find-my-way` | 9.10.0 | MIT | prod |  |
 | `ipaddr.js` | 2.5.0 | MIT | prod |  |
-| `jose` | 6.2.18 | MIT | prod |  |
+| `jose` | 6.2.19 | MIT | prod |  |
 | `json-schema-ref-resolver` | 3.0.1 | MIT | prod |  |
 | `json-schema-resolver` | 3.0.0 | MIT | prod |  |
 | `json-schema-traverse` | 1.0.0 | MIT | prod |  |

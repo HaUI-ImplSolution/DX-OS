@@ -2423,7 +2423,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `actions/checkout` | v7.0.1 | MIT | ci |  |
 | `actions/deploy-pages` | v5.0.1 | MIT | ci |  |
 | `actions/setup-java` | v6.3.0 | MIT | ci |  |
-| `actions/setup-node` | v7.1.0 | MIT | ci |  |
+| `actions/setup-node` | v7.2.0 | MIT | ci |  |
 | `actions/upload-artifact` | v7.0.2 | MIT | ci |  |
 | `actions/upload-pages-artifact` | v5.0.0 | MIT | ci |  |
 | `docker/build-push-action` | v7.4.0 | Apache-2.0 | ci |  |

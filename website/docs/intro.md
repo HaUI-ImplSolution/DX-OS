@@ -34,9 +34,14 @@ Lõi nhận một tệp mô hình khai báo thực thể, trường, vai, quyề
 
 ## Các mục trên trang này
 
-- **Hình ảnh và video:** ảnh các màn hình của sản phẩm và hai đoạn video ngắn.
-- **Tài liệu sản phẩm:** tính năng, viết tệp mô hình, API, cài đặt và vận hành, kho tệp đính kèm, cấu hình và tải đồng thời, giám sát, tích hợp, báo cáo, điểm mở rộng, kiến trúc, tương thích giữa các bản, kịch bản trình diễn và thuật ngữ; các trang này được chép từ `docs/` và `deploy/` mỗi lần dựng trang, nên không có bản thứ hai để sửa.
-- **Hướng dẫn sử dụng:** ba trang theo vai: người nộp hồ sơ, người xử lý hồ sơ và người triển khai.
-- **Đánh giá:** ma trận bằng chứng cho từng tính năng và bảng rà soát PoF theo đề thi.
-- **Cuộc thi:** câu hỏi hội đồng, thành phần được chọn và không chọn.
+Thanh bên của mục **Tài liệu** chia theo hành trình đọc:
+
+- **Bắt đầu:** bắt đầu nhanh, tính năng, thuật ngữ và hướng dẫn cho người nộp và người xử lý hồ sơ.
+- **Xây dựng và tích hợp:** trí tuệ nhân tạo, kèm dòng chỉ sang mục **Nhà phát triển** cho tệp mô hình, nối ứng dụng, API và webhook.
+- **Triển khai và vận hành:** hướng dẫn cho người triển khai, cài đặt và vận hành, triển khai lên máy chủ, kho tệp đính kèm, cấu hình và tải đồng thời, giám sát, tương thích giữa các bản.
+- **Kiến trúc.**
+- **Hồ sơ dự thi:** trang cho giám khảo, kịch bản trình diễn, ma trận bằng chứng, bảng rà soát PoF, câu hỏi hội đồng, thành phần được chọn và không chọn.
 - **Mẫu tài liệu theo phase:** mẫu dùng khi mở một phase làm việc mới.
+
+Các trang sản phẩm được chép từ `docs/` và `deploy/` mỗi lần dựng trang, nên nội dung luôn khớp với repository.
+Mục **Hình ảnh** có ảnh các màn hình của sản phẩm và hai đoạn video ngắn.

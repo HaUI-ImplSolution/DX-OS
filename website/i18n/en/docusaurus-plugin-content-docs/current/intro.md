@@ -36,9 +36,14 @@ Part of the documentation is available in English and part only in Vietnamese; p
 
 ## Sections on this site {#các-mục-trên-trang-này}
 
-- **Images and videos:** screenshots of the product and two short videos.
-- **Product documentation:** features, writing a model file, the API, install and operations, attachment storage, sizing and concurrent load, monitoring, integrations, reporting, extension points, architecture, compatibility between versions, the demo script and the glossary; these pages are copied from `docs/` and `deploy/` each time the site is built, so there is no second copy to edit.
-- **User guides:** three pages by role: the person who submits records, the person who handles them and the person who deploys the system.
-- **Evaluation:** the evidence matrix for each feature and the PoF audit against the contest brief.
-- **Contest:** the questions the jury may ask, and the components chosen and not chosen.
-- **Phase document templates:** templates for opening a new phase of work.
+The sidebar of the **Documentation** section follows the reading journey:
+
+- **Getting started:** the quick start, the features, the glossary and the guides for the people who submit and handle records.
+- **Build and integrate:** artificial intelligence, with a line pointing to **Developers** for the model file, connecting an application, the API and webhooks.
+- **Deploy and operate:** the guide for deployers, install and operations, deploying to a server, attachment storage, sizing and concurrent load, monitoring, and compatibility between versions.
+- **Architecture.**
+- **Contest dossier:** the page for judges, the demo script, the evidence matrix, the PoF audit, the council Q&A, and the components chosen and not chosen.
+- **Phase document templates:** templates to use when opening a new phase of work.
+
+The product pages are copied from `docs/` and `deploy/` every time the site is built, so they always match the repository.
+The **Images** section has screenshots of the product and two short videos.

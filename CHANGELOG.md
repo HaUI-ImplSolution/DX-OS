@@ -15,6 +15,8 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 ### Tài liệu
 
 - Trang tài liệu có thêm khu **Nhà phát triển** với sidebar riêng và trang giới thiệu bằng tiếng Việt và tiếng Anh.
+- Thanh bên của mục Tài liệu chia theo hành trình đọc (Bắt đầu, Xây dựng và tích hợp, Triển khai và vận hành, Kiến trúc) và nhớ nhóm nào đã thu gọn khi chuyển giữa Tài liệu và Nhà phát triển.
+- Trang chủ của site tài liệu và cổng `/portal/` có lối vào **Nhà phát triển**.
 - Thư mục `docs/` chia theo hành trình đọc: `01_start`, `02_build`, `03_integrate`, `04_operate`, `05_reference`, `06_contest`; bản tiếng Anh ở `docs/en/` theo cùng cấu trúc.
 - `docs/01_start/QUICKSTART.md` chỉ còn cách dùng DX-OS; việc nối vào ứng dụng có sẵn ở `docs/01_start/CONNECT.md`, và `docs/03_integrate/README.md` giúp chọn cách nối.
 

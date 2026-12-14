@@ -7,6 +7,12 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-14
+
+Bản đầu tiên phát hành từ `KhuongSpring/DX-OS`: web có hướng dẫn ngắn đi kèm bản cài, site tài liệu chia khu dự án và khu nhà phát triển, và thư mục `docs/` xếp theo hành trình đọc.
+Không có migration mới.
+Địa chỉ image đổi sang `ghcr.io/khuongspring`, nên triển khai bản này là một lần cài mới.
+
 ### Triển khai
 
 - Repository chuyển sang `KhuongSpring/DX-OS`: trang tài liệu ở `khuongspring.github.io/DX-OS`, image ở `ghcr.io/khuongspring/dxos-*`, và `install.sh` mặc định kéo image từ địa chỉ mới.
@@ -27,6 +33,15 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 - `docs/01_start/QUICKSTART.md` chỉ còn cách dùng DX-OS; việc nối vào ứng dụng có sẵn ở `docs/01_start/CONNECT.md`, và `docs/03_integrate/README.md` giúp chọn cách nối.
 - Hai trang chào dạng thẻ cho `/docs/` và `/developers/docs/`; trang tài liệu có tab mã theo ngôn ngữ, hộp ghi chú, nhãn phương thức, tìm kiếm chạy trong trình duyệt (tiếng Việt và tiếng Anh), nút sao chép Markdown, `llms.txt` và `openapi.json`.
 - Bảy trang mới cho người tích hợp, mỗi ví dụ mã đã chạy với bản cài trên máy: Xác thực (lấy token, gọi API bằng curl, Python, Node.js, Java và PHP), API dữ liệu, Mã lỗi và giới hạn tốc độ, Nhận webhook (bên nhận bằng bốn ngôn ngữ), Sinh thư viện client, Câu hỏi thường gặp và Changelog.
+
+### Phát hành
+
+- SBOM và số phiên bản của `backend`, `frontend`, `assistant`, `authoring`, `e2e/web` và `website` theo `2.3.0`.
+- Workflow `Rerun` đọc được log có mã màu terminal, nên job đỏ vì lỗi mạng hay hạn mức được chạy lại.
+
+### Phụ thuộc
+
+- Site tài liệu thêm plugin tìm kiếm chạy tại chỗ (MIT); `lunr-languages` (MPL-1.1) vào bằng một mục ngoại lệ có lý do ở `.github/licenses/dependency-exceptions.json`.
 
 ## [2.2.1] - 2026-12-07
 
@@ -751,7 +766,8 @@ Bản phát hành đầu tiên của DX-OS.
 - Backend, Keycloak và frontend không publish cổng, mọi truy cập đi qua gateway; `deploy/demo/seed_demo.py` tạo tài khoản và dữ liệu demo.
 - Tài liệu và nguồn mở: `LICENSE`, `LICENSES.md`, SBOM CycloneDX, `CONTRIBUTING.md`, mẫu issue và pull request.
 
-[Unreleased]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.2.1...main
+[Unreleased]: https://github.com/KhuongSpring/DX-OS/compare/v2.3.0...main
+[2.3.0]: https://github.com/KhuongSpring/DX-OS/compare/v2.2.1...v2.3.0
 [2.2.1]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.1.2...v2.2.0
 [2.1.2]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.1.1...v2.1.2

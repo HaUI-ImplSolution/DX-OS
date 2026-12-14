@@ -17,7 +17,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | npm: authoring | 95 |
 | npm: e2e/web | 3 |
 | Mã nhúng trong gói npm của authoring | 9 |
-| Maven: backend | 509 |
+| Maven: backend | 507 |
 | GitHub Actions | 14 |
 | Go: pgschema trong image backend | 16 |
 | Keycloak trong image sso | 438 |
@@ -1913,10 +1913,6 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `com.diffplug.spotless:spotless-lib-extra` | 3.3.1 | Apache-2.0 | plugin |  |
 | `com.diffplug.spotless:spotless-maven-plugin` | 2.46.1 | Apache-2.0 | plugin |  |
 | `com.fasterxml.jackson.core:jackson-annotations` | 2.21 | Apache-2.0 | compile,test,plugin |  |
-| `com.fasterxml.jackson.core:jackson-core` | 2.21.8 | Apache-2.0 | compile |  |
-| `com.fasterxml.jackson.core:jackson-databind` | 2.21.8 | Apache-2.0 | compile |  |
-| `com.fasterxml.jackson.dataformat:jackson-dataformat-yaml` | 2.21.8 | Apache-2.0 | compile |  |
-| `com.fasterxml.jackson.datatype:jackson-datatype-jsr310` | 2.21.8 | Apache-2.0 | compile |  |
 | `com.fasterxml.uuid:java-uuid-generator` | 5.1.0 | Apache-2.0 | compile |  |
 | `com.fasterxml:classmate` | 1.7.3 | Apache-2.0 | compile |  |
 | `com.github.cliftonlabs:json-simple` | 3.0.2 | Apache-2.0 | plugin |  |
@@ -2004,9 +2000,9 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `io.prometheus:prometheus-metrics-exposition-textformats` | 1.7.0 | Apache-2.0 | runtime |  |
 | `io.prometheus:prometheus-metrics-model` | 1.7.0 | Apache-2.0 | compile |  |
 | `io.prometheus:prometheus-metrics-tracer-common` | 1.7.0 | Apache-2.0 | compile |  |
-| `io.swagger.core.v3:swagger-annotations-jakarta` | 2.2.55 | Apache-2.0 | compile |  |
-| `io.swagger.core.v3:swagger-core-jakarta` | 2.2.55 | Apache-2.0 | compile |  |
-| `io.swagger.core.v3:swagger-models-jakarta` | 2.2.55 | Apache-2.0 | compile |  |
+| `io.swagger.core.v3:swagger-annotations` | 3.0.0 | Apache-2.0 | compile |  |
+| `io.swagger.core.v3:swagger-core` | 3.0.0 | Apache-2.0 | compile |  |
+| `io.swagger.core.v3:swagger-models` | 3.0.0 | Apache-2.0 | compile |  |
 | `jakarta.activation:jakarta.activation-api` | 2.1.4 | EDL-1.0 | compile,test |  |
 | `jakarta.annotation:jakarta.annotation-api` | 3.0.0 | EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 | compile,test |  |
 | `jakarta.inject:jakarta.inject-api` | 2.0.1 | Apache-2.0 | runtime,test |  |
@@ -2273,9 +2269,10 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `org.slf4j:slf4j-api` | 1.7.36 | MIT | plugin |  |
 | `org.slf4j:slf4j-api` | 2.0.20 | MIT | compile,test,plugin |  |
 | `org.slf4j:slf4j-simple` | 2.0.20 | MIT | plugin |  |
+| `org.snakeyaml:snakeyaml-engine` | 3.0.1 | Apache-2.0 | compile |  |
 | `org.sonatype.plexus:plexus-build-api` | 0.0.7 | Apache-2.0 | plugin |  |
-| `org.springdoc:springdoc-openapi-starter-common` | 3.2.0 | Apache-2.0 | compile |  |
-| `org.springdoc:springdoc-openapi-starter-webmvc-api` | 3.2.0 | Apache-2.0 | compile |  |
+| `org.springdoc:springdoc-openapi-starter-common` | 3.2.1 | Apache-2.0 | compile |  |
+| `org.springdoc:springdoc-openapi-starter-webmvc-api` | 3.2.1 | Apache-2.0 | compile |  |
 | `org.springframework.boot:spring-boot` | 4.1.3 | Apache-2.0 | compile,test |  |
 | `org.springframework.boot:spring-boot-actuator` | 4.1.3 | Apache-2.0 | compile |  |
 | `org.springframework.boot:spring-boot-actuator-autoconfigure` | 4.1.3 | Apache-2.0 | compile |  |
@@ -2380,38 +2377,39 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `org.xmlresolver:xmlresolver` | 5.3.3 | Apache-2.0 | plugin |  |
 | `org.xmlunit:xmlunit-core` | 2.11.0 | Apache-2.0 | test |  |
 | `org.yaml:snakeyaml` | 2.6 | Apache-2.0 | compile,test |  |
-| `software.amazon.awssdk:annotations` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:arns` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:auth` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:aws-core` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:aws-query-protocol` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:aws-xml-protocol` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:checksums` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:checksums-spi` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:crt-core` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:endpoints-spi` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:eventstream` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:http-auth` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:http-auth-aws` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:http-auth-aws-eventstream` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:http-auth-spi` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:http-client-spi` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:identity-spi` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:json-utils` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:metrics-spi` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:profiles` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:protocol-core` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:regions` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:retries` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:retries-spi` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:s3` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:sdk-core` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:third-party-jackson-core` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:url-connection-client` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:utils` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:utils-lite` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:annotations` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:arns` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:auth` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:aws-core` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:aws-query-protocol` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:aws-xml-protocol` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:checksums` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:checksums-spi` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:crt-core` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:endpoints-spi` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:eventstream` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:http-auth` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:http-auth-aws` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:http-auth-aws-eventstream` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:http-auth-spi` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:http-client-spi` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:identity-spi` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:json-utils` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:metrics-spi` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:profiles` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:protocol-core` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:regions` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:retries` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:retries-spi` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:s3` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:sdk-core` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:third-party-jackson-core` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:url-connection-client` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:utils` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:utils-lite` | 2.59.16 | Apache-2.0 | compile |  |
 | `tools.jackson.core:jackson-core` | 3.1.8 | Apache-2.0 | compile,test,plugin |  |
 | `tools.jackson.core:jackson-databind` | 3.1.8 | Apache-2.0 | compile,test,plugin |  |
+| `tools.jackson.dataformat:jackson-dataformat-yaml` | 3.1.8 | Apache-2.0 | compile |  |
 
 ## GitHub Actions
 

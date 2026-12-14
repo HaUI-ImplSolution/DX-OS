@@ -12,13 +12,13 @@ import HaUI.ImplSolution.dxos.model.Model;
 import HaUI.ImplSolution.dxos.model.Model.Entity;
 import HaUI.ImplSolution.dxos.model.Model.Field;
 import HaUI.ImplSolution.dxos.model.ProcessFamily;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 
 // The SQL a model needs.
 public final class DdlGenerator {
@@ -258,7 +258,7 @@ public final class DdlGenerator {
         return "ARRAY["
             + values.stream().map(Sql::literal).collect(Collectors.joining(", "))
             + "]::text[]";
-      } catch (JsonProcessingException e) {
+      } catch (JacksonException e) {
         throw new IllegalStateException("The default of " + field.name() + " is not a list", e);
       }
     }

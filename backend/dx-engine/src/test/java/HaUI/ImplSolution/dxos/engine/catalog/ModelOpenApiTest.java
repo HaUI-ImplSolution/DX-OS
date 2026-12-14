@@ -19,12 +19,12 @@ import HaUI.ImplSolution.dxos.engine.registry.ModelRegistry;
 import HaUI.ImplSolution.dxos.model.Model;
 import HaUI.ImplSolution.dxos.model.ModelParser;
 import HaUI.ImplSolution.dxos.model.Scope;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.swagger.v3.oas.models.OpenAPI;
 import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 class ModelOpenApiTest {
 
@@ -88,17 +88,17 @@ class ModelOpenApiTest {
             .orElseThrow();
     JsonNode tasks = new ObjectMapper().valueToTree(order.aiTasks());
 
-    assertEquals("orders", tasks.at("/classify/classifier").asText());
-    assertEquals("kind", tasks.at("/classify/outputField").asText());
+    assertEquals("orders", tasks.at("/classify/classifier").asString());
+    assertEquals("kind", tasks.at("/classify/outputField").asString());
   }
 
   @Test
   void theDocumentNamesTheModelAndAsksForABearerToken() throws Exception {
     JsonNode document = document();
 
-    assertEquals("DX-OS model shop", document.at("/info/title").asText());
-    assertEquals("v1", document.at("/info/version").asText());
-    assertEquals("bearer", document.at("/components/securitySchemes/bearerAuth/scheme").asText());
+    assertEquals("DX-OS model shop", document.at("/info/title").asString());
+    assertEquals("v1", document.at("/info/version").asString());
+    assertEquals("bearer", document.at("/components/securitySchemes/bearerAuth/scheme").asString());
     assertTrue(document.at("/security/0").has("bearerAuth"));
   }
 
@@ -106,7 +106,7 @@ class ModelOpenApiTest {
   void everyEntityHasItsCollectionAndItsRecordPaths() throws Exception {
     JsonNode paths = document().get("paths");
 
-    assertTrue(paths.has("/api/v1/data/shop/order"), paths.fieldNames().toString());
+    assertTrue(paths.has("/api/v1/data/shop/order"), paths.propertyNames().toString());
     assertTrue(paths.has("/api/v1/data/shop/order/{id}"));
     assertTrue(paths.has("/api/v1/data/shop/note"));
     assertTrue(paths.get("/api/v1/data/shop/order").has("get"));
@@ -119,14 +119,17 @@ class ModelOpenApiTest {
     JsonNode paths = document().get("paths");
 
     assertTrue(
-        paths.fieldNames().hasNext()
+        !paths.propertyNames().isEmpty()
             && java.util.stream.StreamSupport.stream(
-                    java.util.Spliterators.spliteratorUnknownSize(paths.fieldNames(), 0), false)
+                    java.util.Spliterators.spliteratorUnknownSize(
+                        paths.propertyNames().iterator(), 0),
+                    false)
                 .anyMatch(p -> p.contains("/order/{id}/actions/")),
-        paths.fieldNames().toString());
+        paths.propertyNames().toString());
     assertFalse(
         java.util.stream.StreamSupport.stream(
-                java.util.Spliterators.spliteratorUnknownSize(paths.fieldNames(), 0), false)
+                java.util.Spliterators.spliteratorUnknownSize(paths.propertyNames().iterator(), 0),
+                false)
             .anyMatch(p -> p.contains("/note/{id}/actions/")));
   }
 
@@ -135,7 +138,9 @@ class ModelOpenApiTest {
     JsonNode schemas = document().at("/components/schemas");
     String name =
         java.util.stream.StreamSupport.stream(
-                java.util.Spliterators.spliteratorUnknownSize(schemas.fieldNames(), 0), false)
+                java.util.Spliterators.spliteratorUnknownSize(
+                    schemas.propertyNames().iterator(), 0),
+                false)
             .filter(n -> n.toLowerCase().contains("order"))
             .findFirst()
             .orElseThrow();
@@ -144,7 +149,7 @@ class ModelOpenApiTest {
     assertNotNull(properties, name);
     assertTrue(properties.has("title"));
     assertTrue(properties.has("amount"));
-    assertEquals("number", properties.get("amount").get("type").asText());
+    assertEquals("number", properties.get("amount").get("type").asString());
     assertTrue(properties.has("kind"));
   }
 

@@ -1,13 +1,11 @@
 Third-party notices of the dxos-backend image
 
-The dxos-backend image holds 208 libraries in one jar. Each text below is a license or notice file that the jar of a library carries,
+The dxos-backend image holds 206 libraries in one jar. Each text below is a license or notice file that the jar of a library carries,
 given once with the libraries that share it. The license of DX-OS itself is in the LICENSE and NOTICE files next to this one.
 
 ================================================================================
-LICENSE text of 18 packages:
+LICENSE text of 16 packages:
   com.fasterxml.jackson.core:jackson-annotations 2.21
-  com.fasterxml.jackson.core:jackson-core 2.21.8
-  com.fasterxml.jackson.core:jackson-databind 2.21.8
   jakarta.inject:jakarta.inject-api 2.0.1
   joda-time:joda-time 2.14.0
   org.apache.logging.log4j:log4j-api 2.25.5
@@ -18,9 +16,9 @@ LICENSE text of 18 packages:
   org.hibernate.models:hibernate-models 1.1.2
   org.hibernate.orm:hibernate-core 7.4.15.Final
   org.hibernate.validator:hibernate-validator 9.1.6.Final
-  org.springdoc:springdoc-openapi-starter-common 3.2.0
-  org.springdoc:springdoc-openapi-starter-webmvc-api 3.2.0
-  software.amazon.awssdk:third-party-jackson-core 2.59.0
+  org.springdoc:springdoc-openapi-starter-common 3.2.1
+  org.springdoc:springdoc-openapi-starter-webmvc-api 3.2.1
+  software.amazon.awssdk:third-party-jackson-core 2.59.16
   tools.jackson.core:jackson-core 3.1.8
   tools.jackson.core:jackson-databind 3.1.8
 
@@ -225,32 +223,6 @@ Apache License
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
-
-================================================================================
-LICENSE text of 1 packages:
-  com.fasterxml.jackson.dataformat:jackson-dataformat-yaml 2.21.8
-
-This copy of Jackson JSON processor YAML module is licensed under the
-Apache (Software) License, version 2.0 ("the License").
-See the License for details about distribution rights, and the
-specific rights regarding derivative works.
-
-You may obtain a copy of the License at:
-
-http://www.apache.org/licenses/LICENSE-2.0
-
-================================================================================
-LICENSE text of 1 packages:
-  com.fasterxml.jackson.datatype:jackson-datatype-jsr310 2.21.8
-
-This copy of Jackson JSON processor Java 8 Date/Time module is licensed under the
-Apache (Software) License, version 2.0 ("the License").
-See the License for details about distribution rights, and the
-specific rights regarding derivative works.
-
-You may obtain a copy of the License at:
-
-http://www.apache.org/licenses/LICENSE-2.0
 
 ================================================================================
 LICENSE text of 1 packages:
@@ -745,9 +717,9 @@ Apache License
 
 ================================================================================
 LICENSE text of 3 packages:
-  io.swagger.core.v3:swagger-annotations-jakarta 2.2.55
-  io.swagger.core.v3:swagger-core-jakarta 2.2.55
-  io.swagger.core.v3:swagger-models-jakarta 2.2.55
+  io.swagger.core.v3:swagger-annotations 3.0.0
+  io.swagger.core.v3:swagger-core 3.0.0
+  io.swagger.core.v3:swagger-models 3.0.0
 
 Apache License
                            Version 2.0, January 2004
@@ -6439,36 +6411,36 @@ may accompany the Software.
 
 ================================================================================
 LICENSE text of 30 packages:
-  software.amazon.awssdk:annotations 2.59.0
-  software.amazon.awssdk:arns 2.59.0
-  software.amazon.awssdk:auth 2.59.0
-  software.amazon.awssdk:aws-core 2.59.0
-  software.amazon.awssdk:aws-query-protocol 2.59.0
-  software.amazon.awssdk:aws-xml-protocol 2.59.0
-  software.amazon.awssdk:checksums 2.59.0
-  software.amazon.awssdk:checksums-spi 2.59.0
-  software.amazon.awssdk:crt-core 2.59.0
-  software.amazon.awssdk:endpoints-spi 2.59.0
-  software.amazon.awssdk:eventstream 2.59.0
-  software.amazon.awssdk:http-auth 2.59.0
-  software.amazon.awssdk:http-auth-aws 2.59.0
-  software.amazon.awssdk:http-auth-aws-eventstream 2.59.0
-  software.amazon.awssdk:http-auth-spi 2.59.0
-  software.amazon.awssdk:http-client-spi 2.59.0
-  software.amazon.awssdk:identity-spi 2.59.0
-  software.amazon.awssdk:json-utils 2.59.0
-  software.amazon.awssdk:metrics-spi 2.59.0
-  software.amazon.awssdk:profiles 2.59.0
-  software.amazon.awssdk:protocol-core 2.59.0
-  software.amazon.awssdk:regions 2.59.0
-  software.amazon.awssdk:retries 2.59.0
-  software.amazon.awssdk:retries-spi 2.59.0
-  software.amazon.awssdk:s3 2.59.0
-  software.amazon.awssdk:sdk-core 2.59.0
-  software.amazon.awssdk:third-party-jackson-core 2.59.0
-  software.amazon.awssdk:url-connection-client 2.59.0
-  software.amazon.awssdk:utils 2.59.0
-  software.amazon.awssdk:utils-lite 2.59.0
+  software.amazon.awssdk:annotations 2.59.16
+  software.amazon.awssdk:arns 2.59.16
+  software.amazon.awssdk:auth 2.59.16
+  software.amazon.awssdk:aws-core 2.59.16
+  software.amazon.awssdk:aws-query-protocol 2.59.16
+  software.amazon.awssdk:aws-xml-protocol 2.59.16
+  software.amazon.awssdk:checksums 2.59.16
+  software.amazon.awssdk:checksums-spi 2.59.16
+  software.amazon.awssdk:crt-core 2.59.16
+  software.amazon.awssdk:endpoints-spi 2.59.16
+  software.amazon.awssdk:eventstream 2.59.16
+  software.amazon.awssdk:http-auth 2.59.16
+  software.amazon.awssdk:http-auth-aws 2.59.16
+  software.amazon.awssdk:http-auth-aws-eventstream 2.59.16
+  software.amazon.awssdk:http-auth-spi 2.59.16
+  software.amazon.awssdk:http-client-spi 2.59.16
+  software.amazon.awssdk:identity-spi 2.59.16
+  software.amazon.awssdk:json-utils 2.59.16
+  software.amazon.awssdk:metrics-spi 2.59.16
+  software.amazon.awssdk:profiles 2.59.16
+  software.amazon.awssdk:protocol-core 2.59.16
+  software.amazon.awssdk:regions 2.59.16
+  software.amazon.awssdk:retries 2.59.16
+  software.amazon.awssdk:retries-spi 2.59.16
+  software.amazon.awssdk:s3 2.59.16
+  software.amazon.awssdk:sdk-core 2.59.16
+  software.amazon.awssdk:third-party-jackson-core 2.59.16
+  software.amazon.awssdk:url-connection-client 2.59.16
+  software.amazon.awssdk:utils 2.59.16
+  software.amazon.awssdk:utils-lite 2.59.16
 
 Apache License
                            Version 2.0, January 2004
@@ -6677,9 +6649,21 @@ Apache License
    Such other license terms will then apply in lieu of the terms of the software license above.
 
 ================================================================================
-NOTICE text of 2 packages:
+LICENSE text of 1 packages:
+  tools.jackson.dataformat:jackson-dataformat-yaml 3.1.8
+
+This copy of Jackson JSON processor YAML module is licensed under the
+Apache (Software) License, version 2.0 ("the License").
+See the License for details about distribution rights, and the
+specific rights regarding derivative works.
+
+You may obtain a copy of the License at:
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+================================================================================
+NOTICE text of 1 packages:
   com.fasterxml.jackson.core:jackson-annotations 2.21
-  com.fasterxml.jackson.core:jackson-databind 2.21.8
 
 # Jackson JSON processor
 
@@ -6700,102 +6684,6 @@ To find the details that apply to this artifact see the accompanying LICENSE fil
 ## Credits
 
 A list of contributors may be found from CREDITS(-2.x) file, which is included
-in some artifacts (usually source distributions); but is always available
-from the source code management (SCM) system project uses.
-
-================================================================================
-NOTICE text of 2 packages:
-  com.fasterxml.jackson.core:jackson-core 2.21.8
-  software.amazon.awssdk:third-party-jackson-core 2.59.0
-
-# Jackson JSON processor
-
-Jackson is a high-performance, Free/Open Source JSON processing library.
-It was originally written by Tatu Saloranta (tatu.saloranta@iki.fi), and has
-been in development since 2007.
-It is currently developed by a community of developers.
-
-## Copyright
-
-Copyright 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
-
-## Licensing
-
-Jackson 2.x core and extension components are licensed under Apache License 2.0
-To find the details that apply to this artifact see the accompanying LICENSE file.
-
-## Credits
-
-A list of contributors may be found from CREDITS(-2.x) file, which is included
-in some artifacts (usually source distributions); but is always available
-from the source code management (SCM) system project uses.
-
-## FastDoubleParser
-
-jackson-core bundles a shaded copy of FastDoubleParser <https://github.com/wrandelshofer/FastDoubleParser>.
-That code is available under an MIT license <https://github.com/wrandelshofer/FastDoubleParser/blob/main/LICENSE>
-under the following copyright.
-
-Copyright © 2023 Werner Randelshofer, Switzerland. MIT License.
-
-See FastDoubleParser-LICENSE and also FastDoubleParser-ThirdParty-LICENSE for details of other source code
-included in FastDoubleParser and the licenses and copyrights that apply to that code.
-
-## Schubfach
-
-jackson-core bundles a copy of the Schubfach number writing code <https://github.com/c4f7fcce9cb06515/Schubfach>.
-That code is available under an MIT license <https://github.com/c4f7fcce9cb06515/Schubfach/blob/master/todec/LICENSE>
-under the following copyright.
-
-Copyright 2018-2020 Raffaello Giulietti
-
-See Schubfach-LICENSE.
-
-================================================================================
-NOTICE text of 1 packages:
-  com.fasterxml.jackson.dataformat:jackson-dataformat-yaml 2.21.8
-
-# Jackson JSON processor
-
-Jackson is a high-performance, Free/Open Source JSON processing library.
-It was originally written by Tatu Saloranta (tatu.saloranta@iki.fi), and has
-been in development since 2007.
-It is currently developed by a community of developers.
-
-## Copyright
-
-Copyright 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
-
-## Licensing
-
-Jackson components are licensed under Apache (Software) License, version 2.0,
-as per accompanying LICENSE file.
-
-## Credits
-
-A list of contributors may be found from CREDITS file, which is included
-in some artifacts (usually source distributions); but is always available
-from the source code management (SCM) system project uses.
-
-================================================================================
-NOTICE text of 1 packages:
-  com.fasterxml.jackson.datatype:jackson-datatype-jsr310 2.21.8
-
-# Jackson JSON processor
-
-Jackson is a high-performance, Free/Open Source JSON processing library.
-It was originally written by Tatu Saloranta (tatu.saloranta@iki.fi), and has
-been in development since 2007.
-It is currently developed by a community of developers.
-
-## Licensing
-
-Jackson components are licensed under Apache (Software) License, version 2.0,
-as per accompanying LICENSE file.
-
-## Credits
-
-A list of contributors may be found from CREDITS file, which is included
 in some artifacts (usually source distributions); but is always available
 from the source code management (SCM) system project uses.
 
@@ -6910,7 +6798,7 @@ package in the Spring Framework library, distributed by VMware, Inc:
 
 ================================================================================
 NOTICE text of 1 packages:
-  io.swagger.core.v3:swagger-annotations-jakarta 2.2.55
+  io.swagger.core.v3:swagger-annotations 3.0.0
 
 Swagger Core - swagger-annotations
 Copyright (c) 2015. SmartBear Software Inc.
@@ -6919,7 +6807,7 @@ Copy of the Apache 2.0 license can be found in `LICENSE` file.
 
 ================================================================================
 NOTICE text of 1 packages:
-  io.swagger.core.v3:swagger-core-jakarta 2.2.55
+  io.swagger.core.v3:swagger-core 3.0.0
 
 Swagger Core - swagger-core
 Copyright (c) 2015. SmartBear Software Inc.
@@ -6928,7 +6816,7 @@ Copy of the Apache 2.0 license can be found in `LICENSE` file.
 
 ================================================================================
 NOTICE text of 1 packages:
-  io.swagger.core.v3:swagger-models-jakarta 2.2.55
+  io.swagger.core.v3:swagger-models 3.0.0
 
 Swagger Core - swagger-models
 Copyright (c) 2015. SmartBear Software Inc.
@@ -8020,36 +7908,36 @@ subcomponent's license, as noted in the license.txt file.
 
 ================================================================================
 NOTICE text of 30 packages:
-  software.amazon.awssdk:annotations 2.59.0
-  software.amazon.awssdk:arns 2.59.0
-  software.amazon.awssdk:auth 2.59.0
-  software.amazon.awssdk:aws-core 2.59.0
-  software.amazon.awssdk:aws-query-protocol 2.59.0
-  software.amazon.awssdk:aws-xml-protocol 2.59.0
-  software.amazon.awssdk:checksums 2.59.0
-  software.amazon.awssdk:checksums-spi 2.59.0
-  software.amazon.awssdk:crt-core 2.59.0
-  software.amazon.awssdk:endpoints-spi 2.59.0
-  software.amazon.awssdk:eventstream 2.59.0
-  software.amazon.awssdk:http-auth 2.59.0
-  software.amazon.awssdk:http-auth-aws 2.59.0
-  software.amazon.awssdk:http-auth-aws-eventstream 2.59.0
-  software.amazon.awssdk:http-auth-spi 2.59.0
-  software.amazon.awssdk:http-client-spi 2.59.0
-  software.amazon.awssdk:identity-spi 2.59.0
-  software.amazon.awssdk:json-utils 2.59.0
-  software.amazon.awssdk:metrics-spi 2.59.0
-  software.amazon.awssdk:profiles 2.59.0
-  software.amazon.awssdk:protocol-core 2.59.0
-  software.amazon.awssdk:regions 2.59.0
-  software.amazon.awssdk:retries 2.59.0
-  software.amazon.awssdk:retries-spi 2.59.0
-  software.amazon.awssdk:s3 2.59.0
-  software.amazon.awssdk:sdk-core 2.59.0
-  software.amazon.awssdk:third-party-jackson-core 2.59.0
-  software.amazon.awssdk:url-connection-client 2.59.0
-  software.amazon.awssdk:utils 2.59.0
-  software.amazon.awssdk:utils-lite 2.59.0
+  software.amazon.awssdk:annotations 2.59.16
+  software.amazon.awssdk:arns 2.59.16
+  software.amazon.awssdk:auth 2.59.16
+  software.amazon.awssdk:aws-core 2.59.16
+  software.amazon.awssdk:aws-query-protocol 2.59.16
+  software.amazon.awssdk:aws-xml-protocol 2.59.16
+  software.amazon.awssdk:checksums 2.59.16
+  software.amazon.awssdk:checksums-spi 2.59.16
+  software.amazon.awssdk:crt-core 2.59.16
+  software.amazon.awssdk:endpoints-spi 2.59.16
+  software.amazon.awssdk:eventstream 2.59.16
+  software.amazon.awssdk:http-auth 2.59.16
+  software.amazon.awssdk:http-auth-aws 2.59.16
+  software.amazon.awssdk:http-auth-aws-eventstream 2.59.16
+  software.amazon.awssdk:http-auth-spi 2.59.16
+  software.amazon.awssdk:http-client-spi 2.59.16
+  software.amazon.awssdk:identity-spi 2.59.16
+  software.amazon.awssdk:json-utils 2.59.16
+  software.amazon.awssdk:metrics-spi 2.59.16
+  software.amazon.awssdk:profiles 2.59.16
+  software.amazon.awssdk:protocol-core 2.59.16
+  software.amazon.awssdk:regions 2.59.16
+  software.amazon.awssdk:retries 2.59.16
+  software.amazon.awssdk:retries-spi 2.59.16
+  software.amazon.awssdk:s3 2.59.16
+  software.amazon.awssdk:sdk-core 2.59.16
+  software.amazon.awssdk:third-party-jackson-core 2.59.16
+  software.amazon.awssdk:url-connection-client 2.59.16
+  software.amazon.awssdk:utils 2.59.16
+  software.amazon.awssdk:utils-lite 2.59.16
 
 AWS SDK for Java 2.0
 Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
@@ -8076,6 +7964,53 @@ The licenses for these third party components are included in LICENSE.txt
   
   This product includes software developed at
   The Apache Software Foundation (https://www.apache.org/).
+
+================================================================================
+NOTICE text of 1 packages:
+  software.amazon.awssdk:third-party-jackson-core 2.59.16
+
+# Jackson JSON processor
+
+Jackson is a high-performance, Free/Open Source JSON processing library.
+It was originally written by Tatu Saloranta (tatu.saloranta@iki.fi), and has
+been in development since 2007.
+It is currently developed by a community of developers.
+
+## Copyright
+
+Copyright 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
+
+## Licensing
+
+Jackson 2.x core and extension components are licensed under Apache License 2.0
+To find the details that apply to this artifact see the accompanying LICENSE file.
+
+## Credits
+
+A list of contributors may be found from CREDITS(-2.x) file, which is included
+in some artifacts (usually source distributions); but is always available
+from the source code management (SCM) system project uses.
+
+## FastDoubleParser
+
+jackson-core bundles a shaded copy of FastDoubleParser <https://github.com/wrandelshofer/FastDoubleParser>.
+That code is available under an MIT license <https://github.com/wrandelshofer/FastDoubleParser/blob/main/LICENSE>
+under the following copyright.
+
+Copyright © 2023 Werner Randelshofer, Switzerland. MIT License.
+
+See FastDoubleParser-LICENSE and also FastDoubleParser-ThirdParty-LICENSE for details of other source code
+included in FastDoubleParser and the licenses and copyrights that apply to that code.
+
+## Schubfach
+
+jackson-core bundles a copy of the Schubfach number writing code <https://github.com/c4f7fcce9cb06515/Schubfach>.
+That code is available under an MIT license <https://github.com/c4f7fcce9cb06515/Schubfach/blob/master/todec/LICENSE>
+under the following copyright.
+
+Copyright 2018-2020 Raffaello Giulietti
+
+See Schubfach-LICENSE.
 
 ================================================================================
 NOTICE text of 1 packages:
@@ -8151,6 +8086,32 @@ in some artifacts (usually source distributions); but is always available
 from the source code management (SCM) system project uses.
 
 ================================================================================
+NOTICE text of 1 packages:
+  tools.jackson.dataformat:jackson-dataformat-yaml 3.1.8
+
+# Jackson JSON processor
+
+Jackson is a high-performance, Free/Open Source JSON processing library.
+It was originally written by Tatu Saloranta (tatu.saloranta@iki.fi), and has
+been in development since 2007.
+It is currently developed by a community of developers.
+
+## Copyright
+
+Copyright 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
+
+## Licensing
+
+Jackson components are licensed under Apache (Software) License, version 2.0,
+as per accompanying LICENSE file.
+
+## Credits
+
+A list of contributors may be found from CREDITS file, which is included
+in some artifacts (usually source distributions); but is always available
+from the source code management (SCM) system project uses.
+
+================================================================================
 Libraries whose jar carries no license file, with the license their POM declares:
   ch.qos.logback:logback-classic 1.5.38: EPL-2.0 OR LGPL-2.1-only
   ch.qos.logback:logback-core 1.5.38: EPL-2.0 OR LGPL-2.1-only
@@ -8212,6 +8173,7 @@ Libraries whose jar carries no license file, with the license their POM declares
   org.jboss.logging:jboss-logging 3.6.3.Final: Apache-2.0
   org.jspecify:jspecify 1.0.1: Apache-2.0
   org.reactivestreams:reactive-streams 1.0.4: MIT-0
+  org.snakeyaml:snakeyaml-engine 3.0.1: Apache-2.0
   org.yaml:snakeyaml 2.6: Apache-2.0
 
 ================================================================================

@@ -24,14 +24,19 @@ dxos connect order_approval --role REQUESTER --role APPROVER
 The command registers one client for each role and writes three kinds of variable into the `.env` of the current folder: `DXOS_BASE_URL`, `DXOS_<ROLE>_CLIENT_ID` and `DXOS_<ROLE>_CLIENT_SECRET`.
 Then it signs in and calls the API to make sure the client works.
 
-- The secret shows only once, so the command writes it straight into `.env` and does not print it.
-  Keep `.env` out of git.
 - Run it again and the secrets that exist are kept.
-  If you lose a secret, add `--rotate` to issue a new one; the old one stops working.
+- If you lose a secret, add `--rotate` to issue a new one; the old one stops working.
 - `DXOS_BASE_URL` is `http://host.docker.internal:9080` by default; if the application is on another machine, add `--base-url`.
-- In WSL2, keep the application folder on the drive of WSL (for example under `~`), not under `/mnt/c`, because a Windows drive cannot keep the `600` permission of `.env`.
 
-To register from the interface: **Integrations** → **External applications** → **Register an application** in the Console, then copy the `clientId` and the secret into `.env` yourself.
+> [!IMPORTANT]
+> The secret shows only once, so the command writes it straight into `.env` and does not print it.
+> Keep `.env` out of git.
+
+> [!WARNING]
+> In WSL2, keep the application folder on the drive of WSL (for example under `~`), not under `/mnt/c`, because a Windows drive cannot keep the `600` permission of `.env`.
+
+> [!TIP]
+> To register from the interface: **Integrations** → **External applications** → **Register an application** in the Console, then copy the `clientId` and the secret into `.env` yourself.
 
 ## Step 2. Pass the variables to the container
 
@@ -46,8 +51,9 @@ services:
       - "host.docker.internal:host-gateway"
 ```
 
-`env_file` passes the variables to the container, and `extra_hosts` lets a container on Linux call `host.docker.internal`.
-The names of the variables are yours to choose; DX-OS does not read them.
+- `env_file` passes the variables to the container.
+- `extra_hosts` lets a container on Linux call `host.docker.internal`.
+- The names of the variables are yours to choose; DX-OS does not read them.
 
 Check:
 
@@ -61,31 +67,8 @@ dxos client test order_approval-requester
 
 ## Step 3. Call DX-OS from the code of the application
 
-Get a token with the client of the role you need.
-A token lives about 5 minutes; keep it for reuse and get a new one on `401`.
-
-```bash
-curl -fsS \
-  --data-urlencode grant_type=client_credentials \
-  --data-urlencode "client_id=$DXOS_REQUESTER_CLIENT_ID" \
-  --data-urlencode "client_secret=$DXOS_REQUESTER_CLIENT_SECRET" \
-  "$DXOS_BASE_URL/realms/dxos/protocol/openid-connect/token"
-```
-
-Take `access_token` from the JSON that comes back, then call the API with `Authorization: Bearer <token>`.
-
-**Create a record** with the token of `REQUESTER`:
-
-```bash
-curl -fsS -X POST "$DXOS_BASE_URL/api/v1/data/order_approval/order_request" \
-  -H "Authorization: Bearer $REQUESTER_TOKEN" \
-  -H "Idempotency-Key: order-0001" \
-  -H "Content-Type: application/json" \
-  -d '{"title": "Mua 10 màn hình", "amount": 50000000}'
-```
-
-The result has `data.id`, the id of the record, and the status `submitted`.
-`Idempotency-Key` is a key you choose for each business request; send the same key again and no second record is created.
+Get a token with the client of the role you need and create a record as in [Authentication](../03_integrate/AUTH_EN.md#call-the-api): that page has examples in curl, Python, Node.js, Java and PHP.
+The result of the create call has `data.id`, the id of the record, and the status `submitted`.
 
 **Approve** with the token of `APPROVER`:
 
@@ -95,11 +78,15 @@ curl -fsS -X POST "$DXOS_BASE_URL/api/v1/data/order_approval/order_request/<id>/
   -H "Content-Type: application/json" -d '{}'
 ```
 
-To reject or return, call `reject` or `return` with a reason: `-d '{"note": "Thiếu báo giá"}'`.
-The status changes only through `actions`; never edit the `status` field directly.
+| To | Call |
+|---|---|
+| Reject or return | `reject` or `return` with a reason, for example `-d '{"note": "Thiếu báo giá"}'` |
+| Read a record | `GET .../order_request/<id>` |
+| Read its history | `GET .../order_request/<id>/events` |
+| Learn the fields and actions of the model | `GET /api/v1/meta/models/order_approval/openapi`; use it to generate a client instead of writing one by hand |
 
-Read a record: `GET .../order_request/<id>`; its history: `GET .../order_request/<id>/events`.
-The fields and actions of the model are in its own OpenAPI, `GET /api/v1/meta/models/order_approval/openapi`; use it to generate a client instead of writing one by hand.
+> [!NOTE]
+> The status changes only through `actions` ([Data API](../03_integrate/DATA_EN.md#edit-a-record)).
 
 ## Step 4. Know when a record changes (optional)
 
@@ -113,10 +100,8 @@ The fields and actions of the model are in its own OpenAPI, `GET /api/v1/meta/mo
 |---|---|
 | The container cannot reach DX-OS (`curl` prints `000`) | Add `extra_hosts` as in step 2 and use `http://host.docker.internal:9080`; if the application is on another machine, set `PUBLIC_HOST` and change `DXOS_BASE_URL` to `http://<PUBLIC_HOST>:9080` |
 | Sign-in reports `401` or "Invalid client credentials" | `clientId` must look like `dxos-app-<name>`; check it with `dxos client test <name>`; if the secret is lost, `dxos client rotate <name>` |
-| An API call reports `401` | The token has expired: get a new one and call again |
-| An API call reports `400` | A required field is missing, or `reject` and `return` came without `note` |
-| An API call reports `403` | The client of this role may not do that: use the client of the right role, and do not retry the same call |
-| An API call reports `409` | The record is not in a state that allows this action, or the `Idempotency-Key` was used for other content: read the record again, and use a new key for a new request |
+
+Errors of API calls (`400`, `401`, `403`, `409`, `429`) are in [Error codes and rate limits](../03_integrate/ERRORS_EN.md).
 
 The client commands (`dxos client list`, `test`, `rotate`, `remove`) are in [`OPERATIONS.md`](../../04_operate/OPERATIONS.md#cài-đặt-và-lệnh-dxos).
 

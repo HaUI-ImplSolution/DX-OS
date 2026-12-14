@@ -1,63 +1,351 @@
 # API
 
-Bảng dưới liệt kê các đường dẫn chính dưới `/api/v1` và `/assistant-api/v1`; đặc tả đầy đủ ở OpenAPI (`/v3/api-docs`) của backend đang chạy; backend không kèm giao diện thử gọi, đưa đặc tả vào công cụ của bạn (Postman, Insomnia hay trình sinh mã).
-Mọi phản hồi bọc trong `ApiResponse`, và lỗi có `errorCode` ổn định.
-Token cấp cho client của dịch vụ soạn mô hình (`dxos-authoring`) chỉ gọi được `GET /api/v1/models`, `/models/schema`, `/families`, `/templates`, `/{model}/versions`, `/{model}/versions/{version}` `POST /api/v1/models/plan`, `/merge`, `/diagram` và các API bản nháp `/api/v1/model-drafts` trừ áp dụng và bỏ, vẫn theo vai của người dùng; mọi đường khác của Core và mọi đường cần token của trợ lý trả 403.
-Script `e2e/api/check_docs.py` kiểm các đường dẫn của Core trong bảng có trong OpenAPI.
+Trang này liệt kê các đường dẫn chính dưới `/api/v1` và `/assistant-api/v1`, gom theo nhóm việc.
+
+- Đặc tả đầy đủ ở OpenAPI (`/v3/api-docs`) của backend đang chạy.
+- Backend không kèm giao diện thử gọi; đưa đặc tả vào công cụ của bạn (Postman, Insomnia hay trình sinh mã).
+- Mọi phản hồi bọc trong `ApiResponse`, và lỗi có `errorCode` ổn định ([Mã lỗi và giới hạn tốc độ](./ERRORS.md)).
+
+> [!NOTE]
+> Script `e2e/api/check_docs.py` kiểm các đường dẫn của Core trong trang này có trong OpenAPI.
+
+## Token của dịch vụ soạn mô hình
+
+Token cấp cho client của dịch vụ soạn mô hình (`dxos-authoring`) chỉ gọi được các đường sau; mọi đường khác của Core và mọi đường cần token của trợ lý trả 403.
+
+- `GET /api/v1/models`, `/models/schema`, `/families`, `/templates`, `/{model}/versions`, `/{model}/versions/{version}`.
+- `POST /api/v1/models/plan`, `/merge`, `/diagram`.
+- Các API bản nháp `/api/v1/model-drafts`, trừ áp dụng và bỏ; vẫn theo vai của người dùng.
+
+## Mô hình
+
+| Đường dẫn | Việc | Quyền |
+|---|---|---|
+| `POST /api/v1/models/plan`, `/apply` | Xem trước và áp dụng tệp mô hình | ADMIN |
+| `POST /api/v1/models/merge` | Ghép tệp có `extends` với mẫu của thư viện và trả tệp đầy đủ để xem trước, không lưu; `plan` và `apply` ghép theo cùng cách | ADMIN |
+| `POST /api/v1/models/upgrade` | Chạy tuần tự các migration đến format hiện hành và trả nội dung để xem trước, không lưu tệp | ADMIN |
+| `POST /api/v1/models/{model}/rollback/plan`, `/rollback` | Xem trước và quay về phiên bản trước | ADMIN |
+| `POST /api/v1/models/{model}/resume`, `/abandon` | Hoàn tất hoặc hủy bỏ lần áp dụng đã dừng giữa chừng | ADMIN |
+| `GET /api/v1/models`, `/models/{model}/runs` | Mô hình đã áp dụng và lịch sử từng bước | ADMIN |
+| `GET /api/v1/models/schema`, `/families`, `/templates`, `/{model}/versions` | Đặc tả tệp mô hình, họ mẫu kèm trạng thái và hành động, thư viện mẫu và các phiên bản đã áp dụng, cho bảng điều khiển | ADMIN |
+| `POST /api/v1/models/diagram` | Sơ đồ quy trình của một tệp mô hình | ADMIN |
+| `GET /api/v1/models/{model}/data-lineage` | Phả hệ của từng trường | ADMIN |
+| `GET /api/v1/models/{model}/data-catalog` | Danh mục dữ liệu của một mô hình đang chạy | ADMIN |
+
+**Kế hoạch (`plan`)**
+
+- Có mục `impacts`: mỗi hành động mới đòi thêm trường bằng `require` kèm số hồ sơ đang ở trạng thái nguồn còn thiếu trường đó.
+- `CHANGE_ACTIONS` nêu hành động đã đổi.
+
+**Danh sách mô hình (`GET /api/v1/models`)**
+
+- `leftOut`: true khi phiên bản đã lưu không qua bộ kiểm của bản này nên mô hình không chạy.
+- `problems`: lý do.
+- `warnings`: phần mô hình chạy khi đã bỏ vì một luật siết thêm.
+
+**Sơ đồ (`diagram`)**
+
+- Trả trạng thái, hành động (kèm vai riêng và trường bắt buộc), vai xử lý, hạn, các mức leo thang, hành động tự đóng và hành động `after`.
+- Tệp sai thì `valid: false` kèm dòng và cột.
+
+**Phả hệ (`data-lineage`)**
+
+- Dựng lúc gọi từ chính mô hình, kèm phiên bản đang chạy.
+- `origins`: vai được ghi, mặc định, thực thể tham chiếu, đơn vị, tệp, mã sinh khi tạo hồ sơ, tên cũ.
+- `uses`: quy tắc đọc trường (`required_when`, `require` và `when` của hành động, chủ sở hữu, phạm vi đơn vị).
+- `destinations`: lịch sử, dòng sự kiện, webhook, lưu trữ.
+- Không có bước biến đổi vì lõi giữ nguyên giá trị.
+
+**Danh mục dữ liệu (`data-catalog`)**
+
+- Nơi dữ liệu đi vào: vai và ứng dụng ngoài đã đăng ký.
+- Nơi đi ra: webhook, hành động hoàn tất, dòng sự kiện, lưu trữ.
+- Liên kết tham chiếu và chủ sở hữu giữa các thực thể.
+- Mỗi thực thể có số bản ghi, quyền theo vai và danh sách trường.
+
+## Bản nháp mô hình
+
+| Đường dẫn | Việc | Quyền |
+|---|---|---|
+| `GET /api/v1/model-drafts`, `POST /api/v1/model-drafts` | Danh sách và lưu bản nháp | ADMIN |
+| `GET /api/v1/model-drafts/{id}`, `PUT /api/v1/model-drafts/{id}`, `DELETE /api/v1/model-drafts/{id}` | Xem, sửa và bỏ một nháp | ADMIN |
+| `GET /api/v1/model-drafts/{id}/review` | Những gì cần xem trước khi áp dụng | ADMIN |
+| `PUT /api/v1/model-drafts/{id}/ai-review` | Lưu cảnh báo mà một mô hình AI đưa ra cho nháp đang mở | ADMIN |
+| `POST /api/v1/model-drafts/{id}/apply` | Áp dụng nháp như `/models/apply` | ADMIN |
+| `GET /api/v1/agent-sessions` | Phiên Agent soạn mô hình của người gọi | Người đăng nhập; `all=true` cần ADMIN |
+| `DELETE /api/v1/agent-sessions/{id}`, `DELETE /api/v1/agent-sessions` | Thu hồi một phiên Agent, hoặc mọi phiên của một người | Người đăng nhập; của người khác cần ADMIN |
+
+**Danh sách và lưu nháp**
+
+- Danh sách: mới nhất trước, lọc `status` (`open`, `applied`, `discarded`), `model` và `search` (số bản nháp hoặc một phần tên mô hình), phân trang `page`, `size`, không kèm nội dung.
+- Lưu nháp nhận `content`, `source` (`console` mặc định hoặc `agent`), `request` (lời yêu cầu, tối đa 4000 ký tự) và `base` (phiên bản mà tệp được viết trên đó, bỏ trống là phiên bản đang chạy).
+- Tệp lỗi trả 400 theo dòng và cột và không lưu.
+- `stale` là nháp đang mở viết trên phiên bản khác phiên bản đang chạy.
+
+**Xem, sửa và bỏ**
+
+- Sửa nháp đang mở nhận `content`, `revision` đã đọc, `request`, `base`.
+- Bỏ nháp thì bản ghi được giữ ở `discarded`.
+- 409 với `data.reason` là `DRAFT_CLOSED`, `DRAFT_CHANGED` hoặc `DRAFT_BUSY`.
+
+**Xem trước khi áp dụng (`review`)**
+
+- Nội dung đã gộp mẫu, `facts` (vai, đơn vị, thực thể, trường, quyền) và `processes` (các bước, người làm, hạn).
+- `previous` là bản đem so, cùng dạng: bản đang chạy với nháp đang mở, bản mà nháp được viết trên đó với nháp đã đóng.
+- `removed` là những gì bản đó khai mà nháp bỏ.
+- Nháp đang mở thêm `plan`, và `problems` khi không lập được kế hoạch.
+- `aiReview` là cảnh báo của mô hình AI đã lưu, `null` khi chưa có; `current` sai khi tệp, lời yêu cầu hoặc bản đem so đã khác.
+- Không đổi gì của mô hình.
+
+**Cảnh báo của AI (`ai-review`)**
+
+- Nhận `revision` đã đọc, `comparedWith` (phiên bản mô hình đem so, 0 khi chưa chạy), `reviewer` (tên mô hình AI).
+- `findings` tối đa 30 mục, mỗi mục gồm `kind` (`removed`, `access`, `process`, `request`, `other`), `message` và `entity` tùy chọn.
+- Lõi không gọi mô hình nào, nháp không đổi và việc áp dụng không phụ thuộc cảnh báo.
+- 409 như khi sửa nháp.
+
+**Áp dụng nháp (`apply`)**
+
+- Nhận `revision` đã đọc, `base` là phiên bản gốc của nháp và `accept` là mức của kế hoạch.
+- Nháp cũ trả 409 `data.reason=DRAFT_STALE`.
+- Lần áp dụng bị từ chối thì nháp vẫn mở.
+
+**Phiên Agent**
+
+- `GET`: mới dùng trước; `all=true` lấy của mọi người; `more` đúng khi quá 500 phiên và có thể thiếu người.
+- Mỗi phiên có `id`, `userId`, `username`, `connectedAt`, `lastUsedAt`, `sharesBrowser` (trình duyệt đã nối còn đăng nhập trên cùng phiên) và `current` (đó là trình duyệt của người gọi).
+- `DELETE`: `user` là chủ phiên, bỏ trống là người gọi.
+- Thu hồi một phiên `sharesBrowser` đăng xuất luôn trình duyệt đó; thu hồi mọi phiên thì không, và lần nối sau phải cấp quyền lại.
+- 404 khi người đó không có phiên Agent này.
+
+## Metadata và OpenAPI của mô hình
+
+| Đường dẫn | Việc | Quyền |
+|---|---|---|
+| `GET /api/v1/meta/models` | Metadata mà người gọi được xem | Người đăng nhập |
+| `GET /api/v1/meta/models/{model}/openapi` | Tài liệu OpenAPI của một mô hình đang chạy | Người đăng nhập |
+
+**Metadata**
+
+- Kèm `modelVersion` và `aiTasks` của thực thể khi có khai báo.
+- Mô hình đang bị giữ hiện với `held`, `modelVersion=null` và không có thực thể.
+- Mỗi trường có thêm `multiple`, `min`, `max`, `pattern` và `requiredWhen` (`{field, op, value}`) khi tệp mô hình khai báo.
+- Mỗi thực thể có `ui` (`icon`, `menu`, `list`, `form`, `hints`) khi khai báo.
+- `process.effects.asynchronous=true` nghĩa là tác động được đưa vào outbox, chưa xác nhận hoàn tất bên ngoài.
+
+**OpenAPI của mô hình**
+
+- Sinh lúc gọi từ chính mô hình nên đổi theo mỗi lần áp dụng và quay về.
+- Có các đường của API dữ liệu cho từng thực thể mà người gọi chạm tới (ADMIN thấy hết), trường kèm kiểu, bắt buộc và lựa chọn, hành động của quy trình, mã lỗi.
+- Trả chính tài liệu, không bọc khung `ApiResponse`, để trình sinh client hoặc công cụ API đọc được từ địa chỉ này.
+- 404 khi mô hình không có hoặc người gọi không chạm tới thực thể nào.
+
+## Dữ liệu và quy trình
+
+| Đường dẫn | Việc | Quyền |
+|---|---|---|
+| `/api/v1/data/{model}/{entity}` | Danh sách, tạo, xem, sửa, xóa hồ sơ và hành động của quy trình | Theo vai |
+| `GET /api/v1/data/{model}/{entity}/stats` | Đếm trên các dòng người gọi được xem | Theo vai |
+| `GET /api/v1/data/{model}/{entity}/report` | Nhóm các dòng theo một trường rồi tính số liệu | Theo vai |
+| `GET /api/v1/data/{model}/{entity}/quality` | Số đo chất lượng của các dòng | Theo vai |
+| `POST /api/v1/data/{model}/{entity}/{id}/actions/{action}` | Hành động của quy trình | Theo vai |
+| `POST .../{id}/assign`, `GET .../{id}/handlers` | Giao việc; danh sách người giao được | Theo vai |
+| `GET .../{id}/events` | Dòng lịch sử của bản ghi | Theo vai |
+| `.../{id}/files` | Tải lên, liệt kê, lấy link tải có hạn (`/{fileId}/link`) và gỡ tệp đính kèm | Theo vai |
+| `GET .../{id}/documents`, `GET .../{id}/documents/{tên}` | Mẫu in của hồ sơ; tệp PDF của một mẫu | Người đọc được hồ sơ |
+
+Lọc, tìm, sắp xếp, phân trang, sửa có kiểm phiên bản và khóa chống gửi trùng ở [API dữ liệu](./DATA.md).
+Mã lỗi ở [Mã lỗi và giới hạn tốc độ](./ERRORS.md).
+
+**Thống kê (`stats`)**
+
+- Nhận cùng bộ lọc `filter.*` và `q` như danh sách; trả `total`.
+- Thực thể có quy trình thêm `byStatus` (số hồ sơ mỗi trạng thái) và `overdue` (hồ sơ có hạn xử lý trước `computedAt`).
+- `avgDecisionSeconds` là giây trung bình từ lúc tạo đến trạng thái cuối.
+- `avgOpenAgeSeconds` và `oldestOpenAgeSeconds` là tuổi trung bình và lớn nhất của hồ sơ chưa vào trạng thái cuối, tính đến `computedAt`; ba số này là `null` khi không có hồ sơ nào để tính.
+- `timeInStatus` là mảng gồm `status`, `visits`, `avgSeconds`, `maxSeconds`, sắp theo trung bình giảm dần rồi theo mã trạng thái tăng dần, rỗng khi không có lượt.
+  - Mỗi lần vào lại tính riêng.
+  - Lượt đang mở tính đến `computedAt`; bỏ lượt cuối của hồ sơ đã đóng.
+- Thực thể khai hạn xử lý thêm `closedOnTime` và `closedLate`: số hồ sơ đã đóng (không tính hồ sơ rút lại) chưa từng quá hạn và đã từng quá hạn, đếm từ các dòng lịch sử `overdue`.
+  Một hồ sơ từng quá hạn rồi xong đúng hạn ở hạn mới vẫn tính là đã từng quá hạn.
+- Thực thể có trường `unit` thêm `byUnit`.
+- Truy vấn bị cắt sau 10 giây.
+
+**Báo cáo (`report`)**
+
+- Nhận cùng bộ lọc `filter.*` và `q` như danh sách.
+- `groupBy` là một trong:
+  - trường lựa chọn, đơn vị hoặc đúng/sai (không phải trường nhiều giá trị);
+  - `status`, với thực thể có quy trình;
+  - trường ngày hoặc `created_at` theo tháng, dạng `trường:month` (tháng tính theo UTC).
+- `metrics` là danh sách ngăn bởi dấu phẩy, tối đa 6: `count` (mặc định), `sum(trường)`, `avg(trường)`, `min(trường)`, `max(trường)` trên trường số.
+- `limit` là số nhóm, mặc định 50 và tối đa 200.
+- Mỗi nhóm có `key` (null cho các dòng không có giá trị) và một giá trị cho mỗi phép tính, xếp theo `key`.
+- `totals` là cùng các phép tính trên mọi dòng; `truncated` là true khi còn nhóm chưa trả.
+- `sum`, `avg`, `min`, `max` bỏ qua giá trị rỗng và là null khi nhóm không có giá trị nào; `count` đếm dòng; `avg` làm tròn bốn chữ số thập phân.
+- Không có `groupBy` thì chỉ có `totals`.
+- Trường hoặc phép tính mô hình không cho phép là 400, và không phần nào của yêu cầu thành SQL.
+- Truy vấn bị cắt sau 10 giây.
+
+**Chất lượng (`quality`)**
+
+- ADMIN: mọi dòng của thực thể, và chỉ nhận số đếm.
+- Nhận cùng bộ lọc `filter.*` và `q` như danh sách, và `staleDays` (1 đến 3650, mặc định 90).
+- Trả `measuredAt`, `sampleSize` và `metrics`:
+  - `completeness`: mỗi trường có số bản ghi có giá trị (`filled`), `missing` và `rate`; chuỗi rỗng và danh sách rỗng tính là thiếu, và `rate` là `null` khi `sampleSize` là 0.
+  - `requiredWhen`: mỗi trường khai `required_when` có số bản ghi thỏa điều kiện (`applicable`) và số bản ghi trong đó còn trống (`missing`).
+  - `constraints`: mỗi trường có lựa chọn, `min`, `max` hoặc `pattern` có số giá trị đang lưu vi phạm (`violating`).
+  - `freshness`: thời điểm đổi cũ nhất và mới nhất, và số bản ghi không đổi quá `staleDays` ngày, không tính hồ sơ đã vào trạng thái cuối.
+- Vai không chạm thực thể và không phải ADMIN thì 403.
+- Truy vấn bị cắt sau 10 giây.
+
+**Hành động (`actions/{action}`)**
+
+- Nhận `version` và `modelVersion` tùy chọn; bỏ qua thì giữ hành vi client cũ.
+- Sai phiên bản trả 409; đổi mô hình có `data.reason=MODEL_VERSION_CHANGED`.
+- Metadata liệt kê:
+  - các vai xử lý (`handlers`);
+  - hành động kèm `roles`, `require` và `when` (`{field, op, value}`: `op` là `==`, `!=`, `<`, `<=`, `>` hoặc `>=`, `value` là số với trường `number`, và `null` khi không có điều kiện);
+  - trạng thái đầu và người được làm.
+- Metadata của thực thể có `handlerActions`: tên các hành động mà vai của người gọi được thực hiện, để client chỉ hiện nút hợp lệ.
+
+**Giao việc, lịch sử, tệp và mẫu in**
+
+- `assign` nhận điều kiện `version` và `modelVersion` và trả lỗi phiên bản như action.
+- `events`: `detail` của dòng `updated` là JSON `{"trường": ["cũ", "mới"]}` với giá trị dạng chuỗi hoặc `null`, cắt ở 200 ký tự.
+- `files`: tệp lớn hơn giới hạn (mặc định 10 MB) trả 413 `ERR_PAYLOAD_TOO_LARGE`.
+- `documents`: nêu việc in được ở trạng thái hiện tại; 409 `DOCUMENT_NOT_AVAILABLE` khi trạng thái không cho in.
+
+## Hộp việc
+
+| Đường dẫn | Việc | Quyền |
+|---|---|---|
+| `GET /api/v1/inbox` | Hồ sơ đang chờ người gọi, trên mọi mô hình | Người đăng nhập |
+| `GET /api/v1/inbox/mine` | Hồ sơ người gọi đã tạo và còn đọc được | Người đăng nhập |
+| `GET /api/v1/inbox/stream` | Kênh sự kiện `text/event-stream` để client biết khi nào đọc lại hộp việc | Người đăng nhập |
+
+**Hộp việc (`inbox`)**
+
+- Hồ sơ quá hạn trước, rồi hồ sơ thay đổi gần nhất (`updatedAt`) trước; nên hồ sơ vừa tạo, nộp lại hoặc mở lại nằm ở đầu.
+- Phân trang `page`, `size`.
+- `overdue` đếm mọi hồ sơ đang chờ đã quá hạn, không riêng trang đang đọc.
+
+**Hồ sơ của tôi (`inbox/mine`)**
+
+- Ở mọi trạng thái, của mọi thực thể có quy trình trên mọi mô hình; thay đổi gần nhất trước.
+- Phân trang `page`, `size`.
+
+**Kênh sự kiện (`inbox/stream`)**
+
+- Sau khi một dòng lịch sử hồ sơ ghi xong ở bất kỳ mô hình nào, kênh gửi khung `event: changed` với dữ liệu `{}`, không kèm nội dung và giống nhau với mọi người.
+- Dòng chú thích `: ping` mỗi 20 giây.
+- Server đóng kênh sau 10 phút nên client nối lại với token mới.
+- Một người giữ tối đa 8 kênh; mở thêm thì kênh cũ nhất bị đóng.
+- 503 khi server đã giữ hết số kênh phục vụ được.
+- Kênh nằm trong bộ giới hạn 300 lượt mở mỗi phút mỗi người.
+
+## Sự kiện và thông điệp gửi đi
+
+| Đường dẫn | Việc | Quyền |
+|---|---|---|
+| `GET /api/v1/events` | Dòng lịch sử theo đúng dạng của webhook, từ sau một `eventId` (`after`, `size`, `model`) | ADMIN |
+| `GET /api/v1/events/admin` | Việc áp dụng, quay về, tiếp tục, hủy bỏ mô hình và thay đổi tài khoản theo đúng dạng thông điệp `admin.event`, từ sau một `eventId` (`after`, `size`, `model`) | ADMIN |
+| `GET /api/v1/outbox`, `POST /api/v1/outbox/{id}/retry` | Thông điệp gửi đi theo trạng thái (lỗi, chờ gửi, đã gửi) và thử lại thông điệp chưa gửi | ADMIN |
+
+- `eventId` của `/events/admin` đếm riêng, không cùng dãy với `/events`.
+- Dòng của `/events/admin` được ghi dù có đích webhook hay không.
+
+## Người dùng, ứng dụng ngoài và dự án
+
+| Đường dẫn | Việc | Quyền |
+|---|---|---|
+| `GET /api/v1/people` | Tìm người cho trường `user`, chỉ trả id và tên hiển thị | Người đăng nhập |
+| `GET /api/v1/users`, `/users/options`, `/users/{id}` | Tìm và xem người dùng, vai theo từng mô hình và đơn vị; vai và đơn vị có thể gán | ADMIN |
+| `PUT`, `DELETE /api/v1/users/{id}/roles/{model}/{role}`, `/units/{unit}` | Gán và gỡ vai của một mô hình, và đơn vị | ADMIN |
+| `POST /api/v1/users`, `PUT /{id}/enabled`, `POST /{id}/password` | Tạo người dùng với mật khẩu tạm, khóa và mở, đặt lại mật khẩu | ADMIN |
+| `GET /api/v1/clients`, `POST /api/v1/clients`, `PUT /api/v1/clients/{name}`, `POST /api/v1/clients/{name}/secret`, `DELETE /api/v1/clients/{name}` | Ứng dụng ngoài: danh sách, đăng ký, đổi vai, cấp mã bí mật mới và xóa | ADMIN |
+| `GET /api/v1/projects`, `POST /api/v1/projects`, `PUT /api/v1/projects/{name}`, `DELETE /api/v1/projects/{name}` | Dự án gom mô hình và ứng dụng ngoài | ADMIN |
+| `PUT /api/v1/models/{model}/project`, `PUT /api/v1/clients/{name}/project` | Đưa một mô hình hoặc một ứng dụng ngoài vào dự án | ADMIN |
+| `GET /api/v1/projects/mine` | Dự án tài khoản đang đăng nhập là thành viên | Người đăng nhập |
+| `GET`, `PUT`, `DELETE /api/v1/projects/{name}/members/{userId}` | Thành viên của một dự án | ADMIN, hoặc quản trị viên của dự án đó |
+| `GET /api/v1/audit-logs` | Nhật ký lần truy cập bị từ chối, lỗi, thay đổi về tài khoản và việc áp dụng mô hình | ADMIN |
+
+**Tìm người (`people`)**
+
+- `q` tìm tối đa 20 tài khoản theo tên, tên đăng nhập hoặc email; ít hơn 2 ký tự thì trả danh sách rỗng.
+- `ids` là tối đa 50 id cách nhau bởi dấu phẩy và trả những tài khoản có thật.
+
+**Người dùng**
+
+- `/users/options` cho mỗi vai biết `unitScoped` (chỉ thấy hồ sơ của đơn vị mình) và cho mỗi mô hình biết các đơn vị nó khai (`units`).
+- Quản trị viên của một dự án chỉ thấy thành viên các dự án mình, vai của mô hình trong dự án đó và không có đơn vị; 403 khi không có phạm vi nào.
+- Quản trị viên của dự án gán và gỡ vai của mô hình thuộc dự án mình cho thành viên của dự án đó.
+- Đơn vị và mô hình chưa phân loại chỉ ADMIN; ngoài phạm vi trả 403.
+- Tạo người dùng, khóa, mở và đặt lại mật khẩu chỉ ADMIN; đầu vào sai khuôn (tên đăng nhập, email, họ tên, mật khẩu tạm) trả 400 nêu trường và lý do.
+
+**Ứng dụng ngoài (`clients`)**
+
+- Đăng ký nhận `name`, `model`, `role` và tạo client `dxos-app-{name}` giữ đúng một vai của một mô hình.
+- `PUT` đổi sang vai khác của cùng mô hình (`role`), giữ nguyên mã bí mật.
+- Mã bí mật chỉ nằm trong câu trả lời của đăng ký và đổi mã, kèm `Cache-Control: no-store`.
+- `POST /clients` nhận `project` tùy chọn; `GET /clients` trả `project`, `null` khi chưa phân loại.
+
+**Dự án (`projects`)**
+
+- Dự án gom mô hình và ứng dụng ngoài để lọc và xem phạm vi ảnh hưởng; không cấp quyền và không cô lập.
+- Danh sách kèm `models` và `clients` của từng dự án; tạo nhận `name`, `label`, `description`; có thể đổi nhãn và mô tả.
+- Xóa dự án còn mô hình hoặc ứng dụng trả 409.
+- Đưa vào dự án bằng thân `{"project": "tên"}`; `null` đưa ra khỏi dự án; 404 khi dự án, mô hình hoặc ứng dụng không có.
+- `GET /models` trả `project`, `null` khi chưa phân loại.
+- `projects/mine` kèm cấp `MEMBER` hay `ADMIN`, và `global` là true khi là ADMIN toàn hệ thống.
+- Thành viên: thêm hoặc đổi cấp bằng thân `{"level": "MEMBER"|"ADMIN"}`, hoặc bỏ ra.
+  - Quản trị viên dự án chỉ thêm và bỏ cấp `MEMBER`; nâng hoặc hạ quản trị viên là việc của ADMIN, trái lại 403.
+  - Bỏ thành viên không gỡ vai đã gán.
+
+**Nhật ký (`audit-logs`)**
+
+- Lọc theo `actor`, `action`, `targetType`, `targetId`, `outcome`, `from`, `to`.
+
+## Trợ lý
+
+Các đường dưới `/assistant-api/v1`; cần đăng nhập, trừ `features`.
 
 | Đường dẫn | Việc |
 |---|---|
-| `POST /api/v1/models/plan`, `/apply` | Xem trước và áp dụng tệp mô hình (ADMIN); kế hoạch có `impacts`: mỗi hành động mới đòi thêm trường bằng `require` kèm số hồ sơ đang ở trạng thái nguồn còn thiếu trường đó, và `CHANGE_ACTIONS` nêu hành động đã đổi |
-| `POST /api/v1/models/merge` | Ghép tệp có `extends` với mẫu của thư viện và trả tệp đầy đủ để xem trước, không lưu; `plan` và `apply` ghép theo cùng cách (ADMIN) |
-| `POST /api/v1/models/upgrade` | Chạy tuần tự các migration đến format hiện hành và trả nội dung để xem trước, không lưu tệp (ADMIN) |
-| `GET /api/v1/model-drafts`, `POST /api/v1/model-drafts` | Bản nháp mô hình, mới nhất trước, lọc `status` (`open`, `applied`, `discarded`), `model` và `search` (số bản nháp hoặc một phần tên mô hình), phân trang `page`, `size`, không kèm nội dung; lưu nháp nhận `content`, `source` (`console` mặc định hoặc `agent`), `request` (lời yêu cầu, tối đa 4000 ký tự) và `base` (phiên bản mà tệp được viết trên đó, bỏ trống là phiên bản đang chạy); tệp lỗi trả 400 theo dòng và cột và không lưu; `stale` là nháp đang mở viết trên phiên bản khác phiên bản đang chạy (ADMIN) |
-| `GET /api/v1/model-drafts/{id}`, `PUT /api/v1/model-drafts/{id}`, `DELETE /api/v1/model-drafts/{id}` | Xem một nháp kèm nội dung, sửa nháp đang mở (`content`, `revision` đã đọc, `request`, `base`) và bỏ nháp, bản ghi được giữ ở `discarded`; 409 với `data.reason` `DRAFT_CLOSED`, `DRAFT_CHANGED` hoặc `DRAFT_BUSY` (ADMIN) |
-| `GET /api/v1/model-drafts/{id}/review` | Những gì cần xem trước khi áp dụng: nội dung đã gộp mẫu, `facts` (vai, đơn vị, thực thể, trường, quyền) và `processes` (các bước, người làm, hạn); `previous` là bản đem so, cùng dạng (bản đang chạy với nháp đang mở, bản mà nháp được viết trên đó với nháp đã đóng), `removed` là những gì bản đó khai mà nháp bỏ; nháp đang mở thêm `plan`, và `problems` khi không lập được kế hoạch; không đổi gì của mô hình; `aiReview` là cảnh báo của mô hình AI đã lưu, `null` khi chưa có, và `current` sai khi tệp, lời yêu cầu hoặc bản đem so đã khác (ADMIN) |
-| `PUT /api/v1/model-drafts/{id}/ai-review` | Lưu cảnh báo mà một mô hình AI đưa ra cho nháp đang mở: `revision` đã đọc, `comparedWith` là phiên bản mô hình đem so (0 khi chưa chạy), `reviewer` là tên mô hình AI, `findings` tối đa 30 mục gồm `kind` (`removed`, `access`, `process`, `request`, `other`), `message` và `entity` tùy chọn; lõi không gọi mô hình nào, nháp không đổi và việc áp dụng không phụ thuộc cảnh báo; 409 như khi sửa nháp (ADMIN) |
-| `POST /api/v1/model-drafts/{id}/apply` | Áp dụng nháp như `/models/apply`, với `revision` đã đọc, `base` là phiên bản gốc của nháp và `accept` là mức của kế hoạch; nháp cũ trả 409 `data.reason=DRAFT_STALE`, lần áp dụng bị từ chối thì nháp vẫn mở (ADMIN) |
-| `GET /api/v1/agent-sessions` | Phiên Agent soạn mô hình của người gọi, mới dùng trước; `all=true` (ADMIN) lấy của mọi người, `more` đúng khi quá 500 phiên và có thể thiếu người; mỗi phiên có `id`, `userId`, `username`, `connectedAt`, `lastUsedAt`, `sharesBrowser` (trình duyệt đã nối còn đăng nhập trên cùng phiên) và `current` (đó là trình duyệt của người gọi) |
-| `DELETE /api/v1/agent-sessions/{id}`, `DELETE /api/v1/agent-sessions` | Thu hồi một phiên Agent, hoặc mọi phiên Agent của một người; `user` là chủ phiên, bỏ trống là người gọi, người khác cần `ADMIN`; thu hồi một phiên `sharesBrowser` đăng xuất luôn trình duyệt đó, thu hồi mọi phiên thì không và lần nối sau phải cấp quyền lại; 404 khi người đó không có phiên Agent này |
-| `POST /api/v1/models/{model}/rollback/plan`, `/rollback` | Xem trước và quay về phiên bản trước (ADMIN) |
-| `POST /api/v1/models/{model}/resume`, `/abandon` | Hoàn tất hoặc hủy bỏ lần áp dụng đã dừng giữa chừng (ADMIN) |
-| `GET /api/v1/models`, `/models/{model}/runs` | Mô hình đã áp dụng và lịch sử từng bước (ADMIN); mỗi mô hình có `leftOut` (true khi phiên bản đã lưu không qua bộ kiểm của bản này nên mô hình không chạy), `problems` (lý do) và `warnings` (phần mô hình chạy khi đã bỏ vì một luật siết thêm) |
-| `GET /api/v1/models/schema`, `/families`, `/templates`, `/{model}/versions` | Đặc tả tệp mô hình, họ mẫu kèm trạng thái và hành động, thư viện mẫu và các phiên bản đã áp dụng, cho bảng điều khiển (ADMIN) |
-| `GET /api/v1/models/{model}/data-lineage` | Phả hệ của từng trường của một mô hình đang chạy, dựng lúc gọi từ chính mô hình, kèm phiên bản đang chạy: `origins` (vai được ghi, mặc định, thực thể tham chiếu, đơn vị, tệp, mã sinh khi tạo hồ sơ, tên cũ), `uses` (quy tắc đọc trường: `required_when`, `require` và `when` của hành động, chủ sở hữu, phạm vi đơn vị) và `destinations` (lịch sử, dòng sự kiện, webhook, lưu trữ); không có bước biến đổi vì lõi giữ nguyên giá trị (ADMIN) |
-| `GET /api/v1/models/{model}/data-catalog` | Danh mục dữ liệu của một mô hình đang chạy, dựng lúc gọi từ chính mô hình: nơi dữ liệu đi vào (vai và ứng dụng ngoài đã đăng ký), nơi đi ra (webhook, hành động hoàn tất, dòng sự kiện, lưu trữ), liên kết tham chiếu và chủ sở hữu giữa các thực thể, và mỗi thực thể có số bản ghi, quyền theo vai và danh sách trường (ADMIN) |
-| `POST /api/v1/models/diagram` | Sơ đồ quy trình của một tệp mô hình: trạng thái, hành động (kèm vai riêng và trường bắt buộc), vai xử lý, hạn, các mức leo thang, hành động tự đóng và hành động `after`; tệp sai thì `valid: false` kèm dòng và cột (ADMIN) |
-| `GET /api/v1/meta/models` | Metadata mà người gọi được xem, kèm `modelVersion` và `aiTasks` của thực thể khi có khai báo; mô hình đang bị giữ hiện với `held`, `modelVersion=null` và không có thực thể; mỗi trường có thêm `multiple`, `min`, `max`, `pattern` và `requiredWhen` (`{field, op, value}`) khi tệp mô hình khai báo, và mỗi thực thể có `ui` (`icon`, `menu`, `list`, `form`, `hints`) khi khai báo; `process.effects.asynchronous=true` chỉ tác động được đưa vào outbox, chưa xác nhận hoàn tất bên ngoài |
-| `GET /api/v1/meta/models/{model}/openapi` | Tài liệu OpenAPI của một mô hình đang chạy, sinh lúc gọi từ chính mô hình nên đổi theo mỗi lần áp dụng và quay về: các đường của API dữ liệu cho từng thực thể mà người gọi chạm tới (ADMIN thấy hết), trường kèm kiểu, bắt buộc và lựa chọn, hành động của quy trình, mã lỗi; trả chính tài liệu, không bọc khung `ApiResponse`, để trình sinh client hoặc công cụ API đọc được từ địa chỉ này; 404 khi mô hình không có hoặc người gọi không chạm tới thực thể nào |
-| `/api/v1/data/{model}/{entity}` | Danh sách, tạo, xem, sửa, xóa; lọc `filter.<trường>[.<phép>]` (trường `boolean` chỉ so bằng, trường `date` so bằng và `gte`, `lte`, trường nhiều lựa chọn chỉ nhận `contains`), `q` là các từ cần tìm: mỗi từ phải có, không phân biệt hoa thường và dấu, trong ít nhất một trường `text`, `code` hoặc `choice` một lựa chọn của thực thể (tối đa 8 từ và 200 ký tự, lỗi 400 khi thực thể không có trường nào như vậy; chỉ khớp văn bản đã chuẩn hóa NFC; truy vấn có `q` bị cắt sau 10 giây), `sort`, `order`, `page`, `size`; giá trị `boolean` là `true` hoặc `false`, `date` là `YYYY-MM-DD`, trường nhiều lựa chọn là mảng chuỗi; sửa nhận `version` và `modelVersion` đã đọc, hồ sơ đã đổi thì 409 `ERR_CONCURRENT_MODIFICATION` kể cả khi giá trị không đổi; mô hình đã đổi thì 409 với `data.reason=MODEL_VERSION_CHANGED`; 403 `ERR_ACTION_NOT_ALLOWED` và 409 `ERR_INVALID_STATE` có `data.reason`; tạo hồ sơ và hành động nhận header `Idempotency-Key` (1 đến 128 ký tự `A-Za-z0-9._:-`): gửi lại cùng khóa và cùng nội dung thì trả lại câu trả lời lần đầu kèm header `Idempotent-Replayed: true` mà không làm lại, cùng khóa với yêu cầu khác (nội dung hay đích khác) là 409 với `data.reason` `IDEMPOTENCY_KEY_REUSED`, khóa sai khuôn là 400, và yêu cầu bị từ chối không giữ khóa; khóa thuộc về người gửi và giữ 24 giờ; hồ sơ trả về kèm `webUrl`, trang của hồ sơ trên giao diện web (xem [`EXTENSIONS.md`](./EXTENSIONS.md#liên-kết-sang-giao-diện-web-của-dx-os)), không có khi chạy `dxos start --core` |
-| `GET /api/v1/data/{model}/{entity}/stats` | Đếm trên các dòng người gọi được xem, nhận cùng bộ lọc `filter.*` và `q` như danh sách: `total`; với thực thể có quy trình thêm `byStatus` (số hồ sơ mỗi trạng thái) và `overdue` (hồ sơ có hạn xử lý trước `computedAt`), `avgDecisionSeconds` (giây trung bình từ lúc tạo đến trạng thái cuối), `avgOpenAgeSeconds` và `oldestOpenAgeSeconds` (tuổi trung bình và lớn nhất của hồ sơ chưa vào trạng thái cuối, tính đến `computedAt`), ba số này là `null` khi không có hồ sơ nào để tính, và `timeInStatus` (mảng gồm `status`, `visits`, `avgSeconds`, `maxSeconds`, sắp theo trung bình giảm dần rồi theo mã trạng thái tăng dần, rỗng khi không có lượt); mỗi lần vào lại tính riêng, lượt đang mở tính đến `computedAt`, bỏ lượt cuối của hồ sơ đã đóng; với thực thể khai hạn xử lý thêm `closedOnTime` và `closedLate`, số hồ sơ đã đóng (không tính hồ sơ rút lại) chưa từng quá hạn và đã từng quá hạn, đếm từ các dòng lịch sử `overdue`; một hồ sơ từng quá hạn rồi xong đúng hạn ở hạn mới vẫn tính là đã từng quá hạn; với thực thể có trường `unit` thêm `byUnit`; truy vấn bị cắt sau 10 giây |
-| `GET /api/v1/data/{model}/{entity}/report` | Nhóm các dòng người gọi được xem theo một trường rồi tính số liệu, nhận cùng bộ lọc `filter.*` và `q` như danh sách. `groupBy` là một trường lựa chọn, đơn vị hoặc đúng/sai (không phải trường nhiều giá trị), `status` với thực thể có quy trình, hoặc một trường ngày và `created_at` theo tháng dạng `trường:month` (tháng tính theo UTC); `metrics` là danh sách ngăn bởi dấu phẩy gồm `count` (mặc định), `sum(trường)`, `avg(trường)`, `min(trường)`, `max(trường)` trên trường số, tối đa 6; `limit` là số nhóm, mặc định 50 và tối đa 200. Mỗi nhóm có `key` (null cho các dòng không có giá trị) và một giá trị cho mỗi phép tính, xếp theo `key`; `totals` là cùng các phép tính trên mọi dòng; `truncated` là true khi còn nhóm chưa trả. `sum`, `avg`, `min`, `max` bỏ qua giá trị rỗng và là null khi nhóm không có giá trị nào, `count` đếm dòng, và `avg` làm tròn bốn chữ số thập phân. Không có `groupBy` thì chỉ có `totals`. Trường hoặc phép tính mô hình không cho phép là 400, không phần nào của yêu cầu thành SQL; truy vấn bị cắt sau 10 giây |
-| `GET /api/v1/data/{model}/{entity}/quality` | Số đo chất lượng của các dòng người gọi được xem (ADMIN: mọi dòng của thực thể, và chỉ nhận số đếm), nhận cùng bộ lọc `filter.*` và `q` như danh sách và `staleDays` (1 đến 3650, mặc định 90): `measuredAt`, `sampleSize` và `metrics`; `completeness` cho mỗi trường số bản ghi có giá trị (`filled`), `missing` và `rate`, trong đó chuỗi rỗng và danh sách rỗng tính là thiếu và `rate` là `null` khi `sampleSize` là 0; `requiredWhen` cho mỗi trường khai `required_when` số bản ghi thỏa điều kiện (`applicable`) và số bản ghi trong đó còn trống (`missing`); `constraints` cho mỗi trường có lựa chọn, `min`, `max` hoặc `pattern` số giá trị đang lưu vi phạm (`violating`); `freshness` cho thời điểm đổi cũ nhất và mới nhất và số bản ghi không đổi quá `staleDays` ngày, không tính hồ sơ đã vào trạng thái cuối; vai không chạm thực thể và không phải ADMIN thì 403; truy vấn bị cắt sau 10 giây |
-| `POST /api/v1/data/{model}/{entity}/{id}/actions/{action}` | Hành động của quy trình, nhận `version`/`modelVersion` tùy chọn, bỏ qua giữ hành vi client cũ; sai phiên bản trả 409, đổi mô hình có `data.reason=MODEL_VERSION_CHANGED`; metadata liệt kê các vai xử lý (`handlers`), hành động kèm `roles`, `require` và `when` (`{field, op, value}`, `op` là `==`, `!=`, `<`, `<=`, `>` hoặc `>=`, `value` là số với trường `number`; `null` khi không có điều kiện), trạng thái đầu và người được làm; metadata của thực thể có `handlerActions`, tên các hành động mà vai của người gọi được thực hiện, để client chỉ hiện nút hợp lệ |
-| `POST .../{id}/assign`, `GET .../{id}/handlers` | Giao việc nhận điều kiện `version`/`modelVersion` và trả lỗi phiên bản như action; danh sách người giao được |
-| `GET .../{id}/events` | Dòng lịch sử của bản ghi; `detail` của dòng `updated` là JSON `{"trường": ["cũ", "mới"]}` với giá trị dạng chuỗi hoặc `null`, cắt ở 200 ký tự |
-| `.../{id}/files` | Tải lên, liệt kê, lấy link tải có hạn (`/{fileId}/link`) và gỡ tệp đính kèm; tệp lớn hơn giới hạn (mặc định 10 MB) trả 413 `ERR_PAYLOAD_TOO_LARGE` |
-| `GET .../{id}/documents`, `GET .../{id}/documents/{tên}` | Các mẫu in của hồ sơ và việc in được ở trạng thái hiện tại; tệp PDF của một mẫu, cho người đọc được hồ sơ (409 `DOCUMENT_NOT_AVAILABLE` khi trạng thái không cho in) |
-| `GET /api/v1/inbox` | Hồ sơ đang chờ người gọi, trên mọi mô hình: hồ sơ quá hạn trước, rồi hồ sơ thay đổi gần nhất (`updatedAt`) trước, nên hồ sơ vừa tạo, nộp lại hoặc mở lại nằm ở đầu; `page`, `size`; `overdue` đếm mọi hồ sơ đang chờ đã quá hạn, không riêng trang đang đọc |
-| `GET /api/v1/inbox/mine` | Hồ sơ người gọi đã tạo và còn đọc được, ở mọi trạng thái, của mọi thực thể có quy trình trên mọi mô hình, thay đổi gần nhất trước; `page`, `size` |
-| `GET /api/v1/inbox/stream` | Kênh sự kiện `text/event-stream` cho người đã đăng nhập: sau khi một dòng lịch sử hồ sơ ghi xong ở bất kỳ mô hình nào, kênh gửi khung `event: changed` với dữ liệu `{}`, không kèm nội dung và giống nhau với mọi người, để client đọc lại hộp việc; dòng chú thích `: ping` mỗi 20 giây; server đóng kênh sau 10 phút nên client nối lại với token mới; một người giữ tối đa 8 kênh và mở thêm thì kênh cũ nhất bị đóng; 503 khi server đã giữ hết số kênh phục vụ được; kênh nằm trong bộ giới hạn 300 lượt mở mỗi phút mỗi người |
-| `GET /api/v1/events` | Dòng lịch sử theo đúng dạng của webhook, từ sau một `eventId` (`after`, `size`, `model`) (ADMIN) |
-| `GET /api/v1/events/admin` | Việc áp dụng, quay về, tiếp tục, hủy bỏ mô hình và thay đổi tài khoản theo đúng dạng thông điệp `admin.event`, từ sau một `eventId` (`after`, `size`, `model`); `eventId` đếm riêng, không cùng dãy với `/events`; dòng được ghi dù có đích webhook hay không (ADMIN) |
-| `GET /api/v1/outbox`, `POST /api/v1/outbox/{id}/retry` | Thông điệp gửi đi theo trạng thái (lỗi, chờ gửi, đã gửi) và thử lại thông điệp chưa gửi (ADMIN) |
-| `GET /api/v1/people` | Tìm người cho trường `user`, chỉ trả id và tên hiển thị: `q` tìm tối đa 20 tài khoản theo tên, tên đăng nhập hoặc email (ít hơn 2 ký tự thì trả danh sách rỗng), `ids` là tối đa 50 id cách nhau bởi dấu phẩy và trả những tài khoản có thật; người đã đăng nhập nào cũng gọi được |
-| `GET /api/v1/clients`, `POST /api/v1/clients`, `PUT /api/v1/clients/{name}`, `POST /api/v1/clients/{name}/secret`, `DELETE /api/v1/clients/{name}` | Ứng dụng ngoài: danh sách, đăng ký (`name`, `model`, `role`), đổi sang vai khác của cùng mô hình (`role`, giữ nguyên mã bí mật), cấp mã bí mật mới và xóa (ADMIN); đăng ký tạo client `dxos-app-{name}` giữ đúng một vai của một mô hình, và mã bí mật chỉ nằm trong câu trả lời của đăng ký và đổi mã, kèm `Cache-Control: no-store` |
-| `GET /api/v1/projects`, `POST /api/v1/projects`, `PUT /api/v1/projects/{name}`, `DELETE /api/v1/projects/{name}` | Dự án gom mô hình và ứng dụng ngoài để lọc và xem phạm vi ảnh hưởng, không cấp quyền và không cô lập (ADMIN): danh sách kèm `models` và `clients` của từng dự án, tạo (`name`, `label`, `description`), đổi nhãn và mô tả, xóa; xóa dự án còn mô hình hoặc ứng dụng trả 409 |
-| `PUT /api/v1/models/{model}/project`, `PUT /api/v1/clients/{name}/project` | Đưa một mô hình hoặc một ứng dụng ngoài vào dự án, thân `{"project": "tên"}`; `null` đưa ra khỏi dự án; 404 khi dự án, mô hình hoặc ứng dụng không có (ADMIN); `GET /models` và `GET /clients` trả `project`, `null` khi chưa phân loại, và `POST /clients` nhận `project` tùy chọn |
-| `GET /api/v1/projects/mine` | Dự án tài khoản đang đăng nhập là thành viên, kèm cấp `MEMBER` hay `ADMIN`, và `global` là true khi là ADMIN toàn hệ thống; tài khoản nào cũng gọi được |
-| `GET`, `PUT`, `DELETE /api/v1/projects/{name}/members/{userId}` | Thành viên của một dự án: xem, thêm hoặc đổi cấp (thân `{"level": "MEMBER"\|"ADMIN"}`), bỏ ra. ADMIN toàn hệ thống và quản trị viên của dự án đó gọi được; quản trị viên dự án chỉ thêm và bỏ cấp `MEMBER`, còn nâng hoặc hạ quản trị viên là việc của ADMIN, trái lại 403; bỏ thành viên không gỡ vai đã gán |
-| `GET /api/v1/users`, `/users/options`, `/users/{id}` | Tìm và xem người dùng, vai theo từng mô hình và đơn vị; vai và đơn vị có thể gán (ADMIN); `/users/options` cho mỗi vai biết `unitScoped` (chỉ thấy hồ sơ của đơn vị mình) và cho mỗi mô hình biết các đơn vị nó khai (`units`). Quản trị viên của một dự án chỉ thấy thành viên các dự án mình, vai của mô hình trong dự án đó và không có đơn vị; 403 khi không có phạm vi nào |
-| `PUT`, `DELETE /api/v1/users/{id}/roles/{model}/{role}`, `/units/{unit}` | Gán và gỡ vai của một mô hình, và đơn vị (ADMIN). Quản trị viên của dự án gán và gỡ vai của mô hình thuộc dự án mình cho thành viên của dự án đó; đơn vị và mô hình chưa phân loại chỉ ADMIN, ngoài phạm vi trả 403 |
-| `POST /api/v1/users`, `PUT /{id}/enabled`, `POST /{id}/password` | Tạo người dùng với mật khẩu tạm, khóa và mở, đặt lại mật khẩu (chỉ ADMIN); đầu vào sai khuôn (tên đăng nhập, email, họ tên, mật khẩu tạm) trả 400 nêu trường và lý do |
-| `GET /api/v1/audit-logs` | Nhật ký lần truy cập bị từ chối, lỗi, thay đổi về tài khoản và việc áp dụng mô hình; lọc theo `actor`, `action`, `targetType`, `targetId`, `outcome`, `from`, `to` (ADMIN) |
 | `GET /assistant-api/v1/features` | Trạng thái bật dịch vụ, không cần đăng nhập |
-| `GET /assistant-api/v1/openapi.json` | OpenAPI của trợ lý, cần đăng nhập |
+| `GET /assistant-api/v1/openapi.json` | OpenAPI của trợ lý |
 | `GET /assistant-api/v1/me` | Người gọi đã liên kết Core chưa (`linked`), có phải ADMIN không (`admin`) và các bộ phân loại đã nạp (`model.classifiers`) |
-| `POST /assistant-api/v1/me/core/link`, `GET /assistant-api/v1/oauth/callback` | Liên kết với Core bằng SSO: `POST` trả `data.url` để chuyển trình duyệt đi, `callback` nhận `code` và `state` rồi chuyển về trang `/assistant` |
-| `DELETE /assistant-api/v1/me/core/link` | Hủy liên kết: thu hồi refresh token ở Keycloak, xóa token đã lưu và hủy các đề xuất đang chờ; `revoked` cho biết Keycloak có xác nhận không |
-| `POST /assistant-api/v1/me/reviews` | Rà từ 1 đến 25 hồ sơ, thân `{"items": [{"model", "entity", "id"}]}`, chỉ đọc và không tạo đề xuất. `data.items` có một kết quả cho mỗi nhiệm vụ đủ điều kiện: `model`, `entity`, `id`, `task`, `field`, `current`, `suggested`, `evidence` (tối đa 3 cụm chữ), `mismatch`, và `confidence` khi có gợi ý; bộ phân loại từ chối thì `suggested` là `null` và `mismatch` là `false`. `data.skipped` đếm hồ sơ gặp lỗi riêng (không có quyền, không tồn tại, bị giới hạn tốc độ, quá thời gian chờ); lỗi phiên (chưa liên kết, liên kết hết hạn) làm cả lượt trả lỗi |
-| `POST /assistant-api/v1/me/proposals` | Tạo đề xuất cho một hồ sơ, thân `{"model", "entity", "id", "task"}`. `data.proposal.snapshot` có `field`, `previousValue`, `value`, `evidence` và `confidence`; bộ phân loại từ chối thì `data.insufficient` là `true` và `proposal` là `null`. 409 `ERR_CLASSIFIER_UNAVAILABLE` khi thiếu trọng số của nhiệm vụ, 409 `ERR_CLASSIFIER_LABELS` khi lựa chọn của trường đầu ra khác tập nhãn |
-| `GET /assistant-api/v1/me/proposals`, `/me/proposals/{id}` | Lịch sử (phân trang `page` và `size` tối đa 5) và chi tiết đề xuất của chính người gọi, khi người gọi còn quyền đọc hồ sơ |
-| `POST /assistant-api/v1/me/proposals/{id}/revise` | Sửa giá trị, thân `{"value": "..."}`; tạo đề xuất mới và vô hiệu đề xuất cũ |
-| `POST /assistant-api/v1/me/proposals/{id}/confirm`, `/cancel` | Xác nhận hoặc hủy, thân `{}`. Đề xuất hết hạn sau 120 giây. Xác nhận đọc lại hồ sơ và gửi `PATCH` một trường kèm `version` và `modelVersion` tới Core: hồ sơ, mô hình, nhiệm vụ hoặc trọng số đã đổi thì 409 `ERR_PROPOSAL_STALE`, giá trị trùng hồ sơ thì 409 `ERR_PROPOSAL_NO_CHANGE`; thành công trả `coreCommitted`, `changed` và `record` |
+| `POST /assistant-api/v1/me/core/link`, `GET /assistant-api/v1/oauth/callback` | Liên kết với Core bằng SSO |
+| `DELETE /assistant-api/v1/me/core/link` | Hủy liên kết |
+| `POST /assistant-api/v1/me/reviews` | Rà từ 1 đến 25 hồ sơ, chỉ đọc |
+| `POST /assistant-api/v1/me/proposals` | Tạo đề xuất cho một hồ sơ |
+| `GET /assistant-api/v1/me/proposals`, `/me/proposals/{id}` | Lịch sử và chi tiết đề xuất |
+| `POST /assistant-api/v1/me/proposals/{id}/revise` | Sửa giá trị của đề xuất |
+| `POST /assistant-api/v1/me/proposals/{id}/confirm`, `/cancel` | Xác nhận hoặc hủy |
+
+**Liên kết với Core**
+
+- `POST .../me/core/link` trả `data.url` để chuyển trình duyệt đi.
+- `callback` nhận `code` và `state` rồi chuyển về trang `/assistant`.
+- `DELETE` thu hồi refresh token ở Keycloak, xóa token đã lưu và hủy các đề xuất đang chờ; `revoked` cho biết Keycloak có xác nhận không.
+
+**Rà soát (`reviews`)**
+
+- Thân `{"items": [{"model", "entity", "id"}]}`; chỉ đọc và không tạo đề xuất.
+- `data.items` có một kết quả cho mỗi nhiệm vụ đủ điều kiện: `model`, `entity`, `id`, `task`, `field`, `current`, `suggested`, `evidence` (tối đa 3 cụm chữ), `mismatch`, và `confidence` khi có gợi ý.
+- Bộ phân loại từ chối thì `suggested` là `null` và `mismatch` là `false`.
+- `data.skipped` đếm hồ sơ gặp lỗi riêng: không có quyền, không tồn tại, bị giới hạn tốc độ, quá thời gian chờ.
+- Lỗi phiên (chưa liên kết, liên kết hết hạn) làm cả lượt trả lỗi.
+
+**Đề xuất (`proposals`)**
+
+- Tạo: thân `{"model", "entity", "id", "task"}`.
+  - `data.proposal.snapshot` có `field`, `previousValue`, `value`, `evidence` và `confidence`.
+  - Bộ phân loại từ chối thì `data.insufficient` là `true` và `proposal` là `null`.
+  - 409 `ERR_CLASSIFIER_UNAVAILABLE` khi thiếu trọng số của nhiệm vụ; 409 `ERR_CLASSIFIER_LABELS` khi lựa chọn của trường đầu ra khác tập nhãn.
+- Lịch sử: phân trang `page` và `size` tối đa 5; chi tiết đề xuất của chính người gọi, khi người gọi còn quyền đọc hồ sơ.
+- `revise`: thân `{"value": "..."}`; tạo đề xuất mới và vô hiệu đề xuất cũ.
+- `confirm` và `cancel`: thân `{}`; đề xuất hết hạn sau 120 giây.
+  - Xác nhận đọc lại hồ sơ và gửi `PATCH` một trường kèm `version` và `modelVersion` tới Core.
+  - Hồ sơ, mô hình, nhiệm vụ hoặc trọng số đã đổi thì 409 `ERR_PROPOSAL_STALE`; giá trị trùng hồ sơ thì 409 `ERR_PROPOSAL_NO_CHANGE`.
+  - Thành công trả `coreCommitted`, `changed` và `record`.

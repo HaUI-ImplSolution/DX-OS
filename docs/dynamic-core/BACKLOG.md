@@ -13,6 +13,7 @@ Cột Issue ghi số issue trên GitHub; "chưa có" là chưa mở issue.
 | `fast-uri` cũ nằm trong gói MCP | `@modelcontextprotocol/server` 2.4.0 mang sẵn `fast-uri` 3.1.8, có bốn cảnh báo (hai trung bình, hai thấp) đã sửa ở 3.1.9; công cụ quét không thấy mã nhúng. Gói chỉ phân tích URI trong JSON Schema do dịch vụ khai. Nâng khi MCP ra bản mang bản đã sửa, không vá gói; danh sách ở `authoring/licenses/bundled.json` | chưa có |
 | Agent soạn mô hình ngoài bản cài tại máy | Chưa kiểm claude.ai trên web, Agent khác ngoài Claude Code và client MCP mã mở, và bản cài có địa chỉ công khai | chưa có |
 | Cảnh báo Scorecard và huy hiệu | Tab Security có 4 cảnh báo của Scorecard chưa duyệt (Maintained, CodeReview, Vulnerabilities, TokenPermissions); huy hiệu OpenSSF Best Practices mức passing còn ba tiêu chí khuyến nghị chưa đạt (`test_most`, `warnings_strict`, `dynamic_analysis`) | chưa có |
+| Trang tham chiếu API có bộ xem | Trang API trên site tài liệu mới là bảng đường dẫn kèm `openapi.json`; thêm một bộ xem OpenAPI nguồn mở có panel yêu cầu và phản hồi, kiểm giấy phép cả cây phụ thuộc trước khi thêm | #523 |
 
 ## 2. Giới hạn chấp nhận
 
@@ -20,7 +21,7 @@ Cột Issue ghi số issue trên GitHub; "chưa có" là chưa mở issue.
 
 | Việc | Ghi chú | Issue |
 |---|---|---|
-| Tài liệu chỉ có tiếng Việt | `OPERATIONS.md`, `TESTING.md`, `DEPLOY.md`, `DEMO.md` và `AI.md` dài và dùng nội bộ nên không dịch; bản tiếng Anh các tài liệu còn lại nằm ở `docs/en/` | chưa có |
+| Tài liệu chỉ có tiếng Việt | `OPERATIONS.md`, `TESTING.md`, `DEPLOY.md`, `DEMO.md`, `AI.md` và `CHANGELOG.md` dài và dùng nội bộ nên không dịch; bản tiếng Anh các tài liệu còn lại nằm ở `docs/en/` | chưa có |
 | Đóng góp tập trung | Một thành viên giữ khoảng hai phần ba commit; lịch sử commit không sửa được | chưa có |
 | Phỏng vấn khách hàng | Không làm; mục Khách hàng và giá trị của `docs/dynamic-core/README.md` là giả thuyết, chưa kiểm chứng với khách hàng thật | chưa có |
 | Bên thứ ba dùng dữ liệu Claude soạn | Phần do Claude soạn công bố công khai theo CC-BY-4.0, giấy phép này không cho đội cấm bên thứ ba huấn luyện chatbot hoặc mô hình sinh văn bản, điều mà điều khoản của Anthropic cấm; thẻ dữ liệu nêu rõ rủi ro, và mô hình của đội là bộ phân loại nên không vi phạm; chỉ hết khi thay phần do Claude soạn bằng câu đội viết | chưa có |

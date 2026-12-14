@@ -1,37 +1,47 @@
 # Tương thích giữa các bản
 
-Tài liệu này nói bên dùng DX-OS được trông cậy vào điều gì khi lên bản mới: ứng dụng gọi API, bên nhận webhook, tệp mô hình, cơ sở dữ liệu và số đo vận hành.
-Mỗi thay đổi người dùng thấy được ghi ở [`CHANGELOG.md`](../../CHANGELOG.md), theo từng bản.
+Tài liệu này nói bên dùng DX-OS được trông cậy vào điều gì khi lên bản mới.
+
+- Phạm vi: ứng dụng gọi API, bên nhận webhook, tệp mô hình, cơ sở dữ liệu và số đo vận hành.
+- Mỗi thay đổi người dùng thấy được ghi ở [Changelog](../../CHANGELOG.md), theo từng bản.
 
 ## Đánh số bản
 
 Bản đánh số `X.Y.Z` và gắn tag `vX.Y.Z` trên nhánh `main`.
 
-- **Bản vá (`Z`):** sửa lỗi, không đổi cách dùng.
-- **Bản nhỏ (`Y`):** thêm tính năng, thêm đường dẫn, thêm trường; cái đang chạy được vẫn chạy.
-- **Bản chính (`X`):** được bỏ hoặc đổi nghĩa một thứ đã có, và luôn có mục nói rõ cách chuyển ở `CHANGELOG.md`.
+| Bản | Cho phép | Ghi chú |
+|---|---|---|
+| Bản vá (`Z`) | Sửa lỗi | Không đổi cách dùng |
+| Bản nhỏ (`Y`) | Thêm tính năng, đường dẫn, trường | Cái đang chạy được vẫn chạy |
+| Bản chính (`X`) | Bỏ hoặc đổi nghĩa một thứ đã có | Luôn có mục nói rõ cách chuyển ở `CHANGELOG.md` |
 
 ## API
 
 Mọi đường dẫn nằm dưới `/api/v1`; phản hồi có dạng chung gồm `success`, `data`, `message` và `errorCode`.
 
-Trong cùng `v1`, những thay đổi sau được phép và không làm hỏng bên gọi:
+| Ở bản nhỏ trong cùng `v1` (không làm hỏng bên gọi) | Chỉ ở bản chính tiếp theo |
+|---|---|
+| Thêm đường dẫn | Bỏ đường dẫn |
+| Thêm trường vào phản hồi, thêm giá trị vào các trường chọn | Bỏ hoặc đổi tên một trường; đổi kiểu hay đổi nghĩa của một trường |
+| Thêm tham số tùy chọn | |
+| Thêm mã `errorCode` mới cho một lỗi mới | Đổi `errorCode` của một lỗi đã có |
 
-- thêm đường dẫn;
-- thêm trường vào phản hồi, thêm giá trị vào các trường chọn;
-- thêm tham số tùy chọn;
-- thêm mã `errorCode` mới cho một lỗi mới.
+> [!TIP]
+> Bên gọi nên bỏ qua trường mà mình không biết.
 
-Bỏ đường dẫn, bỏ hoặc đổi tên một trường, đổi kiểu hay đổi nghĩa của một trường, và đổi `errorCode` của một lỗi đã có chỉ làm ở bản chính tiếp theo.
-Bên gọi nên bỏ qua trường mà mình không biết.
-
-Đặc tả đầy đủ ở OpenAPI (`/v3/api-docs`) của backend đang chạy.
+Đặc tả đầy đủ ở OpenAPI (`/v3/api-docs`) của backend đang chạy, hoặc bản chụp ở [Tài liệu API](../03_integrate/API.md).
 
 ## Số đo vận hành
 
-Tên, kiểu và nhãn của các số đo `dxos_*` ở `/actuator/prometheus` (bảng ở [`docs/04_operate/MONITORING.md`](MONITORING.md)) được giữ trong cùng bản chính; thêm số đo hoặc thêm giá trị cho một nhãn được phép ở bản nhỏ.
-Bỏ hoặc đổi tên một số đo, đổi kiểu hoặc đổi nghĩa của nó, và thêm nhãn mới cho một số đo đã có chỉ làm ở bản chính tiếp theo.
-Các số đo chuẩn của JVM, cơ sở dữ liệu và HTTP do thư viện sinh ra và theo bản của thư viện, nên bảng của DX-OS không nói tới chúng.
+Tên, kiểu và nhãn của các số đo `dxos_*` ở `/actuator/prometheus` (bảng ở [Giám sát và log](./MONITORING.md)) được giữ trong cùng bản chính.
+
+| Ở bản nhỏ | Chỉ ở bản chính tiếp theo |
+|---|---|
+| Thêm số đo | Bỏ hoặc đổi tên một số đo |
+| Thêm giá trị cho một nhãn | Đổi kiểu hoặc đổi nghĩa của số đo; thêm nhãn mới cho một số đo đã có |
+
+> [!NOTE]
+> Các số đo chuẩn của JVM, cơ sở dữ liệu và HTTP do thư viện sinh ra và theo bản của thư viện, nên bảng của DX-OS không nói tới chúng.
 
 ## Tệp mô hình
 
@@ -40,12 +50,21 @@ Tệp mô hình ghi `format` là số của định dạng; hiện là `1`.
 - Thêm một khóa tùy chọn vào định dạng không đổi `format`.
 - Đổi định dạng theo cách làm tệp cũ không còn hợp lệ thì tăng `format`, và ghi cách chuyển ở `CHANGELOG.md`.
 - Trong cùng bản chính, một tệp hợp lệ ở bản trước vẫn hợp lệ.
-- Khi một luật kiểm được siết thêm, tệp mới vi phạm bị từ chối ngay; phải nói luật đó xử lý ra sao với phiên bản đã lưu, và không để mô hình đang chạy biến mất âm thầm.
-- Phiên bản đã lưu vi phạm luật mà bỏ phần vi phạm vẫn an toàn thì mô hình vẫn chạy với phần đó bị bỏ và có cảnh báo (hiện chỉ có `auto_close` gọi hành động cần ghi chú); không bỏ được thì mô hình bị loại khỏi hoạt động, được liệt kê kèm lý do và đo ở `dxos_models_left_out`.
-- Lõi tự nâng tệp format cũ trong bộ nhớ khi đọc; `dxos model upgrade` xem trước và ghi tệp đã nâng (xem `docs/02_build/MODEL.md`).
-- `dxos lint` đọc tệp bằng cùng bộ đọc nên nhận cùng các format như lõi, và từ chối format mới hơn bản lõi (xem `docs/02_build/MODEL.md`).
+- Lõi tự nâng tệp format cũ trong bộ nhớ khi đọc; `dxos model upgrade` xem trước và ghi tệp đã nâng.
+- `dxos lint` đọc tệp bằng cùng bộ đọc nên nhận cùng các format như lõi, và từ chối format mới hơn bản lõi.
 
-Đổi một mô hình đang chạy đi qua kế hoạch: lõi nói trước thay đổi nào chuyển được dữ liệu, thay đổi nào bị từ chối và vì sao (xem [`docs/02_build/MODEL.md`](../02_build/MODEL.md)).
+### Khi một luật kiểm được siết thêm
+
+- Tệp mới vi phạm bị từ chối ngay.
+- Phải nói luật đó xử lý ra sao với phiên bản đã lưu, và không để mô hình đang chạy biến mất âm thầm.
+
+| Phiên bản đã lưu vi phạm luật | Kết quả |
+|---|---|
+| Bỏ phần vi phạm mà vẫn an toàn | Mô hình vẫn chạy với phần đó bị bỏ và có cảnh báo (hiện chỉ có `auto_close` gọi hành động cần ghi chú) |
+| Không bỏ được | Mô hình bị loại khỏi hoạt động, được liệt kê kèm lý do và đo ở `dxos_models_left_out` |
+
+Đổi một mô hình đang chạy đi qua kế hoạch: lõi nói trước thay đổi nào chuyển được dữ liệu, thay đổi nào bị từ chối và vì sao.
+Xem [Viết tệp mô hình](../02_build/MODEL.md).
 
 ## Webhook và sự kiện
 
@@ -55,7 +74,7 @@ Mỗi thông điệp có `schemaVersion`, hiện là `1`.
 - Bỏ hoặc đổi nghĩa một trường thì tăng `schemaVersion` ở bản chính tiếp theo.
 - Bên nhận nên bỏ qua trường lạ và đọc `schemaVersion` trước khi hiểu nội dung.
 
-Chữ ký `X-Dxos-Signature` và quy ước khử trùng theo `eventId` giữ nguyên trong cùng bản chính; chi tiết ở [`docs/03_integrate/INTEGRATIONS.md`](../03_integrate/INTEGRATIONS.md).
+Chữ ký `X-Dxos-Signature` và quy ước khử trùng theo `eventId` giữ nguyên trong cùng bản chính; chi tiết ở [Nhận webhook](../03_integrate/WEBHOOK.md) và [DX-OS báo ra hệ thống ngoài](../03_integrate/INTEGRATIONS.md).
 
 ## Cơ sở dữ liệu
 

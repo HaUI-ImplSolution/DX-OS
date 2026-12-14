@@ -1,20 +1,39 @@
 # Lưu tệp (SeaweedFS)
 
-Kho object tương thích S3 giữ tệp đính kèm của hồ sơ; phía Backend là `core.storage` (`StorageService`).
-Service `seaweedfs` khai báo trong [`deploy/docker-compose.yml`](../../deploy/docker-compose.yml), dùng image `chrislusf/seaweedfs` ghim theo tag và digest.
+Kho object tương thích S3 giữ tệp đính kèm của hồ sơ.
+
+- Phía Backend là `core.storage` (`StorageService`).
+- Service `seaweedfs` dùng image `chrislusf/seaweedfs` ghim theo tag và digest.
 
 ## Cách hoạt động
 
-- `seaweedfs` chạy `weed server` với S3 gateway; master, volume và filer nằm trong cùng tiến trình, filer không mở HTTP nên object chỉ truy cập được qua API S3 với khóa `S3_ACCESS_KEY` / `S3_SECRET_KEY`.
+### Kho
+
+- `seaweedfs` chạy `weed server` với S3 gateway; master, volume và filer nằm trong cùng tiến trình.
+- Filer không mở HTTP nên object chỉ truy cập được qua API S3 với khóa `S3_ACCESS_KEY` / `S3_SECRET_KEY`.
 - gRPC của filer (quản lý user, policy và STS của S3) chỉ nhận lời gọi ký bằng `S3_SECRET_KEY` (`WEED_JWT_FILER_SIGNING_KEY`), nên container khác trong mạng compose không tự tạo được user S3.
-- Log của `seaweedfs` chỉ gồm cảnh báo và lỗi (`-v=-1` trong compose); đổi thành `-v=0` để xem log thông tin.
 - Bucket `S3_BUCKET` (mặc định `dxos-uploads`) riêng tư, Backend tự tạo lúc khởi động.
 - Khóa object là `<uuid>.<đuôi tệp>`, metadata `uploaded-by` (`sub` của người tải lên) và `source`.
-- Backend quét mã độc tệp bằng ClamAV (`STORAGE_SCAN_HOST`, xem [`docs/04_operate/OPERATIONS.md`](OPERATIONS.md)) trước khi xử lý; tệp nhiễm bị từ chối và không chạm kho.
-- Backend kiểm tên và loại tệp (`engine.files.allowed-extensions`) rồi mới lưu, và từ chối tệp có chữ ký RAR vì ClamAV của dự án không mở được RAR; client không ghi thẳng vào kho.
-- Tệp lớn hơn `spring.servlet.multipart.max-file-size` (mặc định 10 MB) bị từ chối với `413` và `ERR_PAYLOAD_TOO_LARGE`; ứng dụng web kiểm dung lượng trước khi gửi.
-- Client nhận link tải có hạn (mặc định 15 phút, `storage.presign-ttl`), ký theo địa chỉ client dùng gọi API nên tải được qua mọi địa chỉ của gateway.
-- Cổng S3 không publish ra host: link đi qua gateway (route `/<bucket>/*`, chỉ `GET` và `HEAD`, giữ nguyên đường dẫn vì chữ ký phủ cả đường dẫn).
+- Log của `seaweedfs` chỉ gồm cảnh báo và lỗi (`-v=-1` trong compose); đổi thành `-v=0` để xem log thông tin.
+
+### Khi tải tệp lên
+
+Backend kiểm lần lượt trước khi lưu; client không ghi thẳng vào kho:
+
+| Bước | Kiểm | Kết quả khi vi phạm |
+|---|---|---|
+| 1 | Quét mã độc bằng ClamAV (`STORAGE_SCAN_HOST`, xem [Cài đặt và vận hành](OPERATIONS.md)) | Tệp nhiễm bị từ chối và không chạm kho |
+| 2 | Tên và loại tệp (`engine.files.allowed-extensions`) | Từ chối; tệp có chữ ký RAR cũng bị từ chối vì ClamAV của dự án không mở được RAR |
+| 3 | Dung lượng, tối đa `spring.servlet.multipart.max-file-size` (mặc định 10 MB) | `413` và `ERR_PAYLOAD_TOO_LARGE`; ứng dụng web kiểm dung lượng trước khi gửi |
+
+### Khi tải tệp xuống
+
+- Client nhận link tải có hạn (mặc định 15 phút, `storage.presign-ttl`).
+- Link ký theo địa chỉ client dùng gọi API nên tải được qua mọi địa chỉ của gateway.
+- Cổng S3 không publish ra host: link đi qua gateway (route `/<bucket>/*`, chỉ `GET` và `HEAD`).
+
+> [!NOTE]
+> Gateway giữ nguyên đường dẫn của link vì chữ ký phủ cả đường dẫn.
 
 ## Biến môi trường (`deploy/.env`)
 
@@ -26,8 +45,12 @@ Service `seaweedfs` khai báo trong [`deploy/docker-compose.yml`](../../deploy/d
 | `STORAGE_PRESIGN_TTL` | Thời hạn của link tải, mặc định `15m` |
 | `GATEWAY_PUBLIC_URL` | Địa chỉ gateway mà trình duyệt truy cập, dùng ký link khi không có request |
 
-Dữ liệu ở `deploy/data/seaweedfs` (bind mount), mất khi chạy `deploy/reset.sh`.
-`deploy/backup.sh` sao lưu thư mục này cùng cơ sở dữ liệu, xem [`docs/04_operate/OPERATIONS.md`](OPERATIONS.md).
+Dữ liệu ở `deploy/data/seaweedfs` (bind mount).
+
+> [!WARNING]
+> Dữ liệu mất khi chạy `deploy/reset.sh`.
+
+`deploy/backup.sh` sao lưu thư mục này cùng cơ sở dữ liệu, xem [Cài đặt và vận hành](OPERATIONS.md).
 
 ## Giới hạn
 

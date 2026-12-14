@@ -13,27 +13,27 @@ const TOPICS = [
   {
     title: "Cài và áp dụng mô hình",
     text: "Áp dụng một mô hình ở trang Mô hình, rồi tạo người dùng và gán vai ở trang Người dùng.",
-    page: "docs/tai-lieu/bat-dau-nhanh",
+    page: "developers/docs/bat-dau-nhanh",
   },
   {
     title: "Nối ứng dụng của bạn",
     text: "Cấp tài khoản máy bằng `dxos connect`, đưa biến vào Docker Compose rồi gọi API bằng token của tài khoản đó.",
-    page: "docs/tai-lieu/noi-ung-dung",
+    page: "developers/docs/noi-ung-dung",
   },
   {
     title: "Webhook và sự kiện",
     text: "Khai đích webhook để biết khi hồ sơ đổi; mỗi thông điệp có chữ ký và mã sự kiện để bên nhận khử trùng.",
-    page: "docs/tai-lieu/tich-hop",
+    page: "developers/docs/tich-hop",
   },
   {
     title: "Người dùng và vai",
     text: "Gán vai và đơn vị ở trang Người dùng; người dùng đã có hệ đăng nhập riêng thì cấu hình nhà cung cấp ngoài ở Keycloak.",
-    page: "docs/tai-lieu/tich-hop-ung-dung#nối-với-người-dùng-và-hệ-định-danh-sẵn-có",
+    page: "developers/docs/tich-hop-ung-dung#nối-với-người-dùng-và-hệ-định-danh-sẵn-có",
   },
   {
     title: "Lỗi thường gặp",
     text: "401 là token hết hạn, 403 là client không đúng vai, 409 là hồ sơ không ở trạng thái cho hành động đó.",
-    page: "docs/tai-lieu/noi-ung-dung#gặp-lỗi",
+    page: "developers/docs/noi-ung-dung#gặp-lỗi",
   },
 ];
 
@@ -84,7 +84,7 @@ export default function HelpButton() {
             fullWidth
             endIcon={<OpenInNewOutlinedIcon fontSize="small" />}
             component="a"
-            href={docsPage(base, "docs/nha-phat-trien")}
+            href={docsPage(base, "developers/")}
             target="_blank"
             rel="noopener noreferrer"
           >

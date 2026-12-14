@@ -1,0 +1,278 @@
+/* SPDX-FileCopyrightText: 2026 HaUI-ImplSolution */
+/* SPDX-License-Identifier: Apache-2.0 */
+/* The parts of the docs pages: method badges, steps, cards, the page tools and the search box. */
+
+/* The home page of the site keeps its own header, without the search box. */
+html.plugin-pages .navbar__search {
+  display: none;
+}
+
+/* Method badges */
+.dx-endpoint {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.dx-method {
+  display: inline-block;
+  min-width: 3.4rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 4px;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+  background: #6b7280;
+}
+
+.dx-method--get {
+  background: #178a4e;
+}
+
+.dx-method--post {
+  background: #2f55d4;
+}
+
+.dx-method--put {
+  background: #c26a0a;
+}
+
+.dx-method--patch {
+  background: #7c4dd6;
+}
+
+.dx-method--delete {
+  background: #c5313f;
+}
+
+[data-theme='dark'] .dx-method--get {
+  background: #1f9e5c;
+}
+
+[data-theme='dark'] .dx-method--post {
+  background: #4a6ee8;
+}
+
+/* Steps: a numbered list straight under the page body shows its numbers as badges. */
+.theme-doc-markdown.markdown > ol:not(.dx-start) {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: dx-step;
+}
+
+.theme-doc-markdown.markdown > ol:not(.dx-start) > li {
+  position: relative;
+  padding-left: 2.6rem;
+  margin-bottom: 0.9rem;
+  counter-increment: dx-step;
+}
+
+.theme-doc-markdown.markdown > ol:not(.dx-start) > li::before {
+  content: counter(dx-step);
+  position: absolute;
+  top: 0.05rem;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--ifm-color-primary);
+}
+
+[data-theme='dark'] .theme-doc-markdown.markdown > ol:not(.dx-start) > li::before {
+  color: #0b1026;
+}
+
+/* Code tabs */
+.dx-code-tabs {
+  margin-bottom: 1rem;
+}
+
+.dx-code-tabs .tabs__item {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.85rem;
+}
+
+.dx-code-tabs [class*='codeBlockContainer'] {
+  margin-bottom: 0;
+}
+
+/* The tools above a page */
+.dx-page-tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.dx-copy {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ifm-color-emphasis-800);
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.dx-copy:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+/* Cards of the docs home */
+.dx-cards {
+  display: grid;
+  gap: 1rem;
+  margin: 1.2rem 0 2rem;
+}
+
+.dx-cards--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dx-cards--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.dx-cards--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.dx-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--ifm-toc-border-color);
+  border-radius: 12px;
+  color: inherit;
+  background: var(--ifm-card-background-color);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.dx-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 8px 24px rgba(52, 81, 209, 0.12);
+  color: inherit;
+  text-decoration: none;
+}
+
+.dx-card__number {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ifm-color-primary);
+}
+
+.dx-card__kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.dx-card__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.dx-card__text {
+  font-size: 0.9rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+/* Three steps to start */
+.dx-start {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0 2rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: dx-start;
+}
+
+.dx-start li {
+  position: relative;
+  counter-increment: dx-start;
+}
+
+.dx-start li::before {
+  content: counter(dx-start);
+  position: absolute;
+  top: -0.7rem;
+  left: 1rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--ifm-color-primary);
+}
+
+.dx-start li > a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  height: 100%;
+  padding: 1.2rem 1.1rem 1rem;
+  border: 1px dashed var(--ifm-color-primary);
+  border-radius: 12px;
+  color: inherit;
+}
+
+.dx-start li > a:hover {
+  color: inherit;
+  text-decoration: none;
+  background: var(--ifm-color-emphasis-100);
+}
+
+.dx-start li span {
+  font-size: 0.9rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+@media (max-width: 996px) {
+  .dx-cards--3,
+  .dx-cards--4,
+  .dx-start {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .dx-cards--2,
+  .dx-cards--3,
+  .dx-cards--4,
+  .dx-start {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The navbar of the developer section shows its own links; the others show the ones of the site. */
+html[data-dx-section='dev'] .dx-nav-site{display:none}
+html:not([data-dx-section='dev']) .dx-nav-dev{display:none}
+html[data-dx-section='dev'] .navbar__title:after{content:' Developers';font-weight:400;opacity:.7}
+
+/* In a sidebar, the group is told apart from its pages by colour, weight and a line beside the pages. */
+.theme-doc-sidebar-menu .theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link{color:var(--ifm-color-primary);font-weight:700;font-size:.86rem}
+.theme-doc-sidebar-menu .theme-doc-sidebar-item-category-level-1 > .menu__list{margin-left:.85rem;padding-left:.35rem;border-left:1px solid var(--ifm-toc-border-color)}
+.theme-doc-sidebar-menu .menu__list .menu__list .menu__link:not(.menu__link--active){color:var(--ifm-font-color-secondary,var(--ifm-color-emphasis-700));font-weight:400}
+.theme-doc-sidebar-menu .menu__list .menu__list .menu__link--active{font-weight:600}

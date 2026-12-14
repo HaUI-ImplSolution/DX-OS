@@ -1,0 +1,30 @@
+{
+  "version.label": {
+    "message": "Next",
+    "description": "The label for version current"
+  },
+  "sidebar.developers.category.Bắt đầu": {
+    "message": "Getting started",
+    "description": "The label for category 'Bắt đầu' in sidebar 'developers'"
+  },
+  "sidebar.developers.category.Nối ứng dụng": {
+    "message": "Connecting an application",
+    "description": "The label for category 'Nối ứng dụng' in sidebar 'developers'"
+  },
+  "sidebar.developers.category.Triển khai và vận hành": {
+    "message": "Deploy and operate",
+    "description": "The label for category 'Triển khai và vận hành' in sidebar 'developers'"
+  },
+  "sidebar.developers.category.API": {
+    "message": "API",
+    "description": "The label for category 'API' in sidebar 'developers'"
+  },
+  "sidebar.developers.category.Webhook và dữ liệu": {
+    "message": "Webhooks and data",
+    "description": "The label for category 'Webhook và dữ liệu' in sidebar 'developers'"
+  },
+  "sidebar.developers.category.Hỗ trợ": {
+    "message": "Support",
+    "description": "The label for category 'Hỗ trợ' in sidebar 'developers'"
+  }
+}

@@ -178,6 +178,13 @@ ngoại lệ, nếu có, ghi kèm lý do ở .github/licenses/dependency-excepti
 | mermaid (qua theme-mermaid), @mdx-js/react, clsx,            |              | file tĩnh; mermaid vẽ sơ đồ          |
 | prism-react-renderer                                         |              | của trang kiến trúc                  |
 +--------------------------------------------------------------+--------------+--------------------------------------+
+| @easyops-cn/docusaurus-search-local, lunr, mark.js,          | MIT          | Tìm kiếm trên trang tài liệu: chỉ   |
+| comlink, cheerio, fs-extra, htmlparser2 (qua plugin)         |              | mục dựng lúc build, tìm trong trình  |
+|                                                              |              | duyệt, không gọi dịch vụ ngoài       |
++--------------------------------------------------------------+--------------+--------------------------------------+
+| lunr-languages (qua plugin tìm kiếm)                         | MPL-1.1      | Tách từ tiếng Việt cho tìm kiếm;     |
+|                                                              |              | dùng nguyên bản, không sửa [5]       |
++--------------------------------------------------------------+--------------+--------------------------------------+
 | caniuse-lite (qua browserslist, Docusaurus)                  | CC-BY-4.0    | Dữ liệu trình duyệt, chỉ lúc dựng    |
 |                                                              |              | trang tài liệu [4]                   |
 +--------------------------------------------------------------+--------------+--------------------------------------+
@@ -350,6 +357,10 @@ ngoại lệ, nếu có, ghi kèm lý do ở .github/licenses/dependency-excepti
 [4] caniuse-lite (CC-BY-4.0) và mdn-data (CC0-1.0) là dữ liệu, không phải mã.
     Chúng chỉ được đọc lúc dựng trang tài liệu và không có trong trang đã dựng.
     Hai gói được nêu tên kèm lý do ở .github/licenses/dependency-exceptions.json.
+
+[5] lunr-languages (MPL-1.1, OSI công nhận) là copyleft ở mức tệp: bản đóng gói vào trang tài liệu là nguyên bản của gói,
+    không sửa, nên nghĩa vụ chỉ là giữ giấy phép và chỉ ra nơi lấy mã nguồn của nó (https://github.com/MihaiValentin/lunr-languages).
+    Giấy phép đầy đủ nằm trong build/third-party-licenses.txt của trang đã dựng.
 
 [5] Spotless chạy google-java-format; cả hai chỉ dùng lúc dựng và không nằm trong image chạy.
     Thư viện kèm theo: JGit (BSD-3-Clause), Eclipse OSGi và Solstice (EPL-2.0), concurrent-trees, durian, plexus (Apache-2.0).

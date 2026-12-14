@@ -39,7 +39,7 @@ def tracked(pattern: str) -> list[str]:
 
 
 def tracked_markdown() -> list[Path]:
-    return [ROOT / p for p in tracked("*.md") if not p.startswith(("website/docs/templates/", "website/docs/tai-lieu/"))]
+    return [ROOT / p for p in tracked("*.md") if not p.startswith(("website/docs/templates/", "website/docs/tai-lieu/", "website/developers/tai-lieu/"))]
 
 
 def testing_sections(text: str) -> dict[int, str]:

@@ -5,9 +5,11 @@ Tài liệu này hướng dẫn nối dịch vụ, bên nhận sự kiện và g
 
 ## Mức hỗ trợ hiện tại
 
-Trong tài liệu này, **ổn định** nghĩa là hợp đồng đã có tài liệu và kiểm tra trong repository.
-Nó không có nghĩa một mô hình có thể đổi trường mà mã tích hợp không cần kiểm tra lại.
-**Thử nghiệm** nghĩa là cách làm chạy được trong source tree hiện tại nhưng chưa có ranh giới cài đặt hoặc nâng cấp được bảo toàn.
+- **Ổn định:** hợp đồng đã có tài liệu và kiểm tra trong repository.
+- **Thử nghiệm:** cách làm chạy được trong source tree hiện tại nhưng chưa có ranh giới cài đặt hoặc nâng cấp được bảo toàn.
+
+> [!NOTE]
+> "Ổn định" không có nghĩa một mô hình có thể đổi trường mà mã tích hợp không cần kiểm tra lại.
 
 | Nhu cầu | Mức hỗ trợ | Ranh giới nâng cấp |
 |---|---|---|
@@ -25,11 +27,13 @@ Một dịch vụ chỉ gọi API DX-OS không cần thêm route vào APISIX c�
 
 - Giữ mã mở rộng trong repository, image và vòng đời phát hành riêng.
 - Dùng client hẹp nhất: một ứng dụng máy giữ đúng một vai của một mô hình; trình duyệt dùng đăng nhập người dùng với Authorization Code và PKCE.
-- Không đưa secret vào image, repository, biến build frontend, URL, log hoặc lệnh có thể nằm trong shell history.
 - Gửi `Idempotency-Key` cho thao tác tạo hồ sơ và hành động có thể được thử lại.
 - Chấp nhận trường JSON mới, nhưng từ chối `schemaVersion` chưa hỗ trợ và kiểm lại OpenAPI sau mỗi lần đổi mô hình.
 - Ghi và truyền `X-Request-Id` để đối chiếu log gateway, dịch vụ mở rộng và backend.
 - Tách lỗi của phần mở rộng khỏi lõi bằng timeout, hàng đợi hoặc retry có giới hạn; không giữ một request của người dùng để chờ công việc dài.
+
+> [!WARNING]
+> Không đưa secret vào image, repository, biến build frontend, URL, log hoặc lệnh có thể nằm trong shell history.
 
 ## Dịch vụ riêng gọi API
 
@@ -44,14 +48,23 @@ Quản trị viên đăng ký ứng dụng ở **Tích hợp** → **Ứng dụn
 dxos client add equipment-sync --model equipment --role KEEPER
 ```
 
-Kết quả có `clientId` và `secret`; secret chỉ hiện lần này.
-Lưu secret vào trình quản lý secret hoặc một tệp chỉ tiến trình dịch vụ đọc được, không chép vào `.env` của source tree.
+Kết quả có `clientId` và `secret`.
 
-Mỗi client giữ đúng một vai của một mô hình.
-API của mô hình khác, API quản trị và API người dùng trả `403`.
-Đổi sang vai khác của cùng mô hình bằng `dxos client role <tên> --role <vai>` hoặc nút **Đổi vai** ở trang **Ứng dụng ngoài**; client id và secret giữ nguyên, còn token đã cấp giữ vai cũ đến khi hết hạn.
-Đổi sang mô hình khác thì xóa client rồi đăng ký lại; hồ sơ client đã tạo vẫn còn.
-Một bản cài dùng chung cho nhiều hệ thống tích hợp thì gom client và mô hình của từng hệ thống thành một dự án, bằng `--project` khi đăng ký hoặc ở trang **Dự án**; xem [phần Dự án của `OPERATIONS.md`](../04_operate/OPERATIONS.md#dự-án).
+> [!IMPORTANT]
+> Secret chỉ hiện một lần.
+> Lưu vào trình quản lý secret hoặc một tệp chỉ tiến trình dịch vụ đọc được, không chép vào `.env` của source tree.
+
+Quy tắc của client:
+
+- Mỗi client giữ đúng một vai của một mô hình.
+- API của mô hình khác, API quản trị và API người dùng trả `403`.
+- Xóa client thì hồ sơ client đã tạo vẫn còn.
+
+| Muốn | Làm |
+|---|---|
+| Đổi sang vai khác của cùng mô hình | `dxos client role <tên> --role <vai>` hoặc nút **Đổi vai** ở trang **Ứng dụng ngoài**; client id và secret giữ nguyên, token đã cấp giữ vai cũ đến khi hết hạn |
+| Đổi sang mô hình khác | Xóa client rồi đăng ký lại |
+| Gom client và mô hình của từng hệ thống khi một bản cài dùng chung cho nhiều hệ thống | Dùng `--project` khi đăng ký hoặc trang **Dự án**; xem [phần Dự án của `OPERATIONS.md`](../04_operate/OPERATIONS.md#dự-án) |
 
 ### 2. Lấy token và OpenAPI của mô hình
 
@@ -98,21 +111,16 @@ Invoke-RestMethod -Headers @{ Authorization = "Bearer $token" } `
   -Uri "$base/api/v1/meta/models/equipment/openapi" -OutFile equipment.openapi.json
 ```
 
-OpenAPI này được sinh từ phiên bản mô hình đang chạy và chỉ chứa các loại hồ sơ người gọi được đọc.
-Dùng nó để sinh client hoặc làm đầu vào cho kiểm thử hợp đồng; không sao chép một schema cũ vào mã rồi coi đó là nguồn thật.
+OpenAPI này:
 
-Client sinh bằng [OpenAPI Generator](https://openapi-generator.tech) (Apache-2.0), chạy trong Docker trên tệp `equipment.openapi.json` vừa lấy:
+- Được sinh từ phiên bản mô hình đang chạy.
+- Chỉ chứa các loại hồ sơ người gọi được đọc.
+- Dùng để sinh client hoặc làm đầu vào cho kiểm thử hợp đồng.
 
-```bash
-docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/local" \
-  openapitools/openapi-generator-cli:v7.27.0 generate \
-  -i /local/equipment.openapi.json -g typescript-fetch -o /local/client
-```
+> [!WARNING]
+> Đừng sao chép một schema cũ vào mã rồi coi đó là nguồn thật.
 
-`-g` chọn ngôn ngữ, ví dụ `typescript-fetch`, `python` hoặc `java`; `docker run ... openapi-generator-cli:v7.27.0 list` in đủ danh sách.
-Token lấy như trên và đặt vào header `Authorization` của client sinh ra.
-Sinh lại client sau mỗi lần mô hình đổi, và kiểm lại mã gọi nó.
-Công cụ này do ứng dụng ngoài tự chạy; DX-OS không đóng gói nó, giấy phép ở ghi chú về OpenAPI Generator của `DEPENDENCIES.txt`.
+Sinh client từ tệp này ở [Sinh thư viện client](./CLIENT_LIBRARIES.md).
 
 ### 3. Gọi dữ liệu và quy trình
 
@@ -130,24 +138,28 @@ Invoke-RestMethod -Headers @{ Authorization = "Bearer $token" } `
   -Uri "$base/api/v1/data/equipment/loan?page=0&size=20"
 ```
 
-Khi tạo hồ sơ hoặc gọi hành động, sinh một khóa ổn định cho chính yêu cầu nghiệp vụ và gửi ở header `Idempotency-Key`.
-Gửi lại cùng khóa và cùng nội dung nhận lại kết quả đầu; dùng cùng khóa cho nội dung khác trả `409`.
-Khi sửa hồ sơ, gửi `version` đã đọc và xử lý `ERR_CONCURRENT_MODIFICATION` thay vì ghi đè.
-Có sẵn một tệp CSV cần nạp thì dùng `dxos import` ([`OPERATIONS.md`](../04_operate/OPERATIONS.md#nhập-hồ-sơ-từ-tệp-csv)) thay vì tự viết script.
+- Khi tạo hồ sơ hoặc gọi hành động, gửi header `Idempotency-Key` là một khóa ổn định cho chính yêu cầu nghiệp vụ.
+  Gửi lại cùng khóa và cùng nội dung nhận lại kết quả đầu; cùng khóa với nội dung khác trả `409`.
+- Khi sửa hồ sơ, gửi `version` đã đọc và xử lý `ERR_CONCURRENT_MODIFICATION` thay vì ghi đè.
+- Có sẵn một tệp CSV cần nạp thì dùng `dxos import` ([`OPERATIONS.md`](../04_operate/OPERATIONS.md#nhập-hồ-sơ-từ-tệp-csv)) thay vì tự viết script.
 
-Không ghi trực tiếp PostgreSQL và không đổi cột `status` qua API dữ liệu.
-Mọi chuyển trạng thái đi qua `/actions/{action}` để các quy tắc, Flowable, lịch sử và sự kiện cùng được áp dụng.
+> [!WARNING]
+> Không ghi trực tiếp PostgreSQL và không đổi cột `status` qua API dữ liệu.
+> Mọi chuyển trạng thái đi qua `/actions/{action}` để các quy tắc, Flowable, lịch sử và sự kiện cùng được áp dụng.
 
-Cách xử lý lỗi của một lời gọi:
+Việc cần làm khi lời gọi lỗi; bảng mã đầy đủ ở [Mã lỗi và giới hạn tốc độ](./ERRORS.md):
 
-| Mã | Từ đâu | Việc cần làm |
-|---|---|---|
-| `401` | Cổng vào, khi token thiếu hoặc không hợp lệ; thân trả về là HTML, không phải JSON | Lấy token mới rồi gọi lại một lần |
-| `403` | Backend, `ERR_ACTION_NOT_ALLOWED` kèm `data.reason` (ví dụ `OWNER_ONLY`, `ASSIGNED_TO_OTHER`, `CHECK_DENIED`) | Không thử lại; đổi vai hoặc sửa yêu cầu |
-| `409` | Backend, `data.reason` là `WRONG_STATE`, `RECORD_CLOSED`, `IDEMPOTENCY_KEY_REUSED`, `CONDITION_NOT_MET` hoặc `MODEL_VERSION_CHANGED`; sửa hồ sơ trả `ERR_CONCURRENT_MODIFICATION` | Đọc lại hồ sơ rồi quyết định; `IDEMPOTENCY_KEY_REUSED` nghĩa là khóa đã dùng cho nội dung khác; `MODEL_VERSION_CHANGED` nghĩa là mô hình đã đổi sau lần đọc metadata |
-| `413` | Backend, `ERR_PAYLOAD_TOO_LARGE` khi tệp tải lên vượt `spring.servlet.multipart.max-file-size` (mặc định 10 MB) | Không thử lại cùng tệp; gửi tệp nhỏ hơn |
-| `429` | Cổng vào hoặc backend | Chờ rồi gọi lại; chỉ backend (`ERR_TOO_MANY_REQUESTS`) gửi `Retry-After`, cổng vào gửi `X-RateLimit-Reset` là số giây còn lại của cửa sổ |
-| `503` và timeout | Backend, hoặc mạng giữa hai bên | Thử lại có giới hạn số lần và giãn cách tăng dần, giữ nguyên `Idempotency-Key` |
+| Mã | Việc cần làm |
+|---|---|
+| `401` | Lấy token mới rồi gọi lại một lần |
+| `403` | Không thử lại; đổi vai hoặc sửa yêu cầu |
+| `409` | Đọc lại hồ sơ rồi quyết định; `IDEMPOTENCY_KEY_REUSED` là khóa đã dùng cho nội dung khác, `MODEL_VERSION_CHANGED` là mô hình đã đổi sau lần đọc metadata |
+| `413` | Không thử lại cùng tệp; gửi tệp nhỏ hơn |
+| `429` | Chờ rồi gọi lại |
+| `503` và timeout | Thử lại có giới hạn số lần và giãn cách tăng dần, giữ nguyên `Idempotency-Key` |
+
+> [!NOTE]
+> `401` do cổng vào trả khi token thiếu hoặc không hợp lệ, và thân trả về là HTML, không phải JSON.
 
 ### 4. Chạy local và kiểm thử
 
@@ -160,14 +172,23 @@ Kiểm ít nhất các tình huống sau:
 - Mô phỏng token hết hạn, `429`, timeout và `409` mà không retry vô hạn.
 - Đổi tên hoặc bỏ trường trong bản mô hình thử và để kiểm thử hợp đồng chỉ ra chỗ tích hợp phải đổi.
 
-[`examples/itot-simulator`](../../examples/itot-simulator/README.md) minh họa dịch vụ ngoài lấy token máy, tạo hồ sơ, thực hiện hành động và chống gửi trùng; nó chỉ cần Python 3.9 trở lên nên chạy được cả trên Windows.
-Với `--transport mqtt` nó publish số đo lên broker của [cầu nối MQTT](./INTEGRATIONS.md#cầu-nối-mqtt-tùy-chọn), như một thiết bị thật.
-Lệnh `setup` của ví dụ tự gọi Keycloak để ví dụ chạy độc lập; bản triển khai thật dùng `dxos client add` để client xuất hiện trong quản trị và danh mục dữ liệu.
+Ví dụ chạy được: [`examples/itot-simulator`](../../examples/itot-simulator/README.md).
+
+- Nó lấy token máy, tạo hồ sơ, thực hiện hành động và chống gửi trùng.
+- Nó chỉ cần Python 3.9 trở lên nên chạy được cả trên Windows.
+- Với `--transport mqtt` nó publish số đo lên broker của [cầu nối MQTT](./INTEGRATIONS.md#cầu-nối-mqtt-tùy-chọn), như một thiết bị thật.
+
+> [!NOTE]
+> Lệnh `setup` của ví dụ tự gọi Keycloak để ví dụ chạy độc lập.
+> Bản triển khai thật dùng `dxos client add` để client xuất hiện trong quản trị và danh mục dữ liệu.
 
 ### 5. Đóng gói và nâng cấp
 
-Đóng gói dịch vụ thành image riêng, chạy bằng Compose hoặc hệ điều phối riêng và truyền URL, client id, secret bằng cấu hình lúc chạy.
-Không thêm service vào `deploy/docker-compose.yml` của bộ cài nếu muốn `dxos update` không ghi đè phần triển khai riêng.
+- Đóng gói dịch vụ thành image riêng, chạy bằng Compose hoặc hệ điều phối riêng.
+- Truyền URL, client id và secret bằng cấu hình lúc chạy.
+
+> [!TIP]
+> Không thêm service vào `deploy/docker-compose.yml` của bộ cài, để `dxos update` không ghi đè phần triển khai riêng.
 
 Trước khi nâng DX-OS hoặc áp dụng phiên bản mô hình mới:
 
@@ -227,10 +248,12 @@ Trên Docker Desktop có thể dùng `host.docker.internal`; trên Linux, chạy
 - Gửi lại cùng payload để chứng minh `eventId` được khử trùng.
 - Sửa một byte của body và xác nhận chữ ký bị từ chối.
 
-Bên nhận lỡ tin đọc bù từng trang bằng `GET /api/v1/events?after=<eventId>&size=500` và tiếp tục khi `more` là `true`.
-Feed này yêu cầu `ADMIN`; client tạo bằng `dxos client add` không được cấp vai nền tảng này.
-Thay đổi của quản trị đọc bù bằng `GET /api/v1/events/admin` với cùng quy ước `after`, `size`, `next` và `more`.
-Giữ cursor chỉ sau khi toàn bộ trang đã được lưu thành công.
+Bên nhận lỡ tin đọc bù từng trang:
+
+- `GET /api/v1/events?after=<eventId>&size=500`, tiếp tục khi `more` là `true`.
+- Feed này yêu cầu `ADMIN`; client tạo bằng `dxos client add` không được cấp vai nền tảng này.
+- Thay đổi của quản trị đọc bù bằng `GET /api/v1/events/admin` với cùng quy ước `after`, `size`, `next` và `more`.
+- Giữ cursor chỉ sau khi toàn bộ trang đã được lưu thành công.
 
 [`examples/history-witness`](../../examples/history-witness/README.md) minh họa đọc hết các trang, giữ `eventId` cùng `hash` ở ngoài máy chủ và so lại về sau.
 
@@ -263,8 +286,13 @@ dxos client browser add partner-ui \
   --redirect-uri https://partner.example/auth/callback
 ```
 
-Lệnh tạo public client `dxos-browser-partner-ui`, bật Authorization Code với PKCE S256, thêm mapper audience `dxos-api` và claim nhóm, rồi thêm `https://partner.example` vào `CORS_ALLOWED_ORIGINS` trong `deploy/.env`.
-Nếu backend đang chạy, lệnh tạo lại riêng backend và chờ service sẵn sàng.
+Lệnh này:
+
+- Tạo public client `dxos-browser-partner-ui`, bật Authorization Code với PKCE S256.
+- Thêm mapper audience `dxos-api` và claim nhóm.
+- Thêm `https://partner.example` vào `CORS_ALLOWED_ORIGINS` trong `deploy/.env`.
+- Nếu backend đang chạy, tạo lại riêng backend và chờ service sẵn sàng.
+
 Nêu nhiều `--redirect-uri` khi ứng dụng có callback và silent renew riêng; mỗi URI được giữ chính xác, không tự mở rộng bằng wildcard.
 
 Ứng dụng dùng:
@@ -278,18 +306,33 @@ Nêu nhiều `--redirect-uri` khi ứng dụng có callback và silent renew ri�
 | Scope | `openid profile` |
 
 Thay authority bằng địa chỉ gateway thật khi triển khai.
-Không đặt secret trong giao diện; client public không có secret.
 
-Redirect ngoài máy phát triển phải dùng HTTPS; HTTP chỉ nhận `localhost`, `127.0.0.1` hoặc `[::1]`.
-Wildcard, user info, fragment, host hoặc cổng sai bị từ chối trước khi thay Keycloak.
-`CORS_ALLOWED_ORIGINS` chỉ chứa các origin cách nhau bằng dấu phẩy, không có path, query hay dấu `/` cuối; backend kiểm lại khi khởi động và `dxos doctor` báo trước giá trị sai.
+> [!IMPORTANT]
+> Không đặt secret trong giao diện; client public không có secret.
 
-Sau đăng nhập, gửi access token ở `Authorization: Bearer <token>` và đọc `/api/v1/meta/models/{model}/openapi` bằng chính người dùng đó.
-Tài liệu sinh ra chỉ chứa loại hồ sơ người dùng được xem, nên giao diện vẫn phải xử lý `403` khi quyền đổi và không tự suy quyền từ nút đang hiển thị.
+Quy tắc kiểm tra địa chỉ:
 
-Kiểm luồng đăng nhập, callback, refresh hoặc đăng nhập lại khi token hết hạn, single logout, `401`, `403` và việc quay về đúng trang ban đầu.
-Liệt kê bằng `dxos client browser list` và gỡ bằng `dxos client browser remove partner-ui`.
-Lệnh gỡ giữ origin trong `CORS_ALLOWED_ORIGINS` vì client khác có thể dùng chung; quản trị viên xóa origin không còn dùng rồi tạo lại backend.
+- Redirect ngoài máy phát triển phải dùng HTTPS; HTTP chỉ nhận `localhost`, `127.0.0.1` hoặc `[::1]`.
+- Wildcard, user info, fragment, host hoặc cổng sai bị từ chối trước khi thay Keycloak.
+- `CORS_ALLOWED_ORIGINS` chỉ chứa các origin cách nhau bằng dấu phẩy, không có path, query hay dấu `/` cuối.
+- Backend kiểm lại khi khởi động và `dxos doctor` báo trước giá trị sai.
+
+Sau đăng nhập:
+
+- Gửi access token ở `Authorization: Bearer <token>` và đọc `/api/v1/meta/models/{model}/openapi` bằng chính người dùng đó.
+- Tài liệu sinh ra chỉ chứa loại hồ sơ người dùng được xem.
+- Giao diện vẫn phải xử lý `403` khi quyền đổi, và không tự suy quyền từ nút đang hiển thị.
+
+Kiểm các luồng: đăng nhập, callback, refresh hoặc đăng nhập lại khi token hết hạn, single logout, `401`, `403` và việc quay về đúng trang ban đầu.
+
+Quản lý client:
+
+| Lệnh | Làm gì |
+|---|---|
+| `dxos client browser list` | Liệt kê client giao diện |
+| `dxos client browser remove partner-ui` | Gỡ client; giữ origin trong `CORS_ALLOWED_ORIGINS` vì client khác có thể dùng chung |
+
+Quản trị viên xóa origin không còn dùng rồi tạo lại backend.
 
 Phục vụ giao diện dưới cùng gateway vẫn cần route riêng, chịu giới hạn của phần [Route riêng trong APISIX](#route-riêng-trong-apisix).
 
@@ -333,15 +376,20 @@ routes:
     plugin_config_id: bearer-token
 ```
 
-File local nhận `upstreams`, `routes` và tùy chọn `public_routes`, trong một tài liệu YAML tối đa 1 MiB, không khóa trùng, anchor hay alias.
-Route phải có id riêng, tham chiếu hợp lệ và priority lớn hơn `-10` của web fallback (mặc định `0`).
-Đường dẫn của route local không được giao với route lõi hay route local khác, trừ web fallback `/*`; đường có `%`, đoạn `.` hoặc `..`, dấu gạch chéo kép và ký tự điều khiển bị từ chối.
-Host, methods và priority không cho phép ghi đè đường dẫn của lõi, kể cả khi thành phần tương ứng tắt trong chế độ `core`.
+Quy tắc của tệp local:
 
-APISIX chuyển nguyên đường dẫn `/extensions/worker/...` tới dịch vụ.
-`bearer-token` xác thực token; dịch vụ mở rộng vẫn phải kiểm quyền nghiệp vụ.
-Route public khai tường minh `public_routes: {<id>: "lý do công khai"}` trong file local; id phải thuộc một route local không kiểm token.
-Metadata này chỉ phục vụ kiểm cấu hình, không được nạp thành resource APISIX.
+- Nhận `upstreams`, `routes` và tùy chọn `public_routes`, trong một tài liệu YAML tối đa 1 MiB, không khóa trùng, anchor hay alias.
+- Route phải có id riêng, tham chiếu hợp lệ và priority lớn hơn `-10` của web fallback (mặc định `0`).
+- Đường dẫn không được giao với route lõi hay route local khác, trừ web fallback `/*`.
+- Đường có `%`, đoạn `.` hoặc `..`, dấu gạch chéo kép và ký tự điều khiển bị từ chối.
+- Host, methods và priority không cho phép ghi đè đường dẫn của lõi, kể cả khi thành phần tương ứng tắt trong chế độ `core`.
+
+Cách route hoạt động:
+
+- APISIX chuyển nguyên đường dẫn `/extensions/worker/...` tới dịch vụ.
+- `bearer-token` xác thực token; dịch vụ mở rộng vẫn phải kiểm quyền nghiệp vụ.
+- Route public khai tường minh `public_routes: {<id>: "lý do công khai"}` trong file local; id phải thuộc một route local không kiểm token.
+- Metadata này chỉ phục vụ kiểm cấu hình, không được nạp thành resource APISIX.
 
 Kiểm và nạp lại từ thư mục `deploy` của bản cài:
 
@@ -350,13 +398,18 @@ docker compose run --rm --no-deps apisix-config --check
 docker compose run --rm --no-deps apisix-config
 ```
 
-Trình kiểm dùng cùng image APISIX đã ghim với gateway, không cần cài Python trên máy triển khai.
-Trong source tree chạy được `python3 e2e/api/check_routes.py --local <tệp>` (cần Python, PyYAML và Docker; thêm `--mode core` hoặc `--admin-console` để kiểm cấu hình tương ứng).
-Cấu hình hợp lệ được ghép theo thứ tự lõi rồi local và thay tệp đầu ra nguyên tử, APISIX đang chạy tự đọc lại.
-Lỗi schema, plugin, tham chiếu hoặc xung đột giữ tệp đầu ra hợp lệ trước đó và chỉ nêu tệp, resource và loại lỗi.
-Sau khi thay container upstream, chạy `docker compose restart apisix` để làm mới địa chỉ.
+- Trình kiểm dùng cùng image APISIX đã ghim với gateway, không cần cài Python trên máy triển khai.
+- Trong source tree chạy được `python3 e2e/api/check_routes.py --local <tệp>` (cần Python, PyYAML và Docker; thêm `--mode core` hoặc `--admin-console` để kiểm cấu hình tương ứng).
+- Cấu hình hợp lệ được ghép theo thứ tự lõi rồi local và thay tệp đầu ra nguyên tử; APISIX đang chạy tự đọc lại.
+- Lỗi schema, plugin, tham chiếu hoặc xung đột giữ tệp đầu ra hợp lệ trước đó và chỉ nêu tệp, resource và loại lỗi.
+- Sau khi thay container upstream, chạy `docker compose restart apisix` để làm mới địa chỉ.
 
-`dxos update` giữ nguyên tệp local và kiểm nó với `common.yaml` mới trước khi thay container.
-Xung đột với bản lõi mới làm cập nhật dừng để người triển khai sửa local; bước nâng bộ cài có thể đã thay các tệp runtime, nên đây không phải hoàn tác toàn bộ.
-Bỏ tệp local rồi nạp lại để gỡ các route riêng.
-Cất bản sao tệp local cùng cấu hình triển khai, vì sao lưu Postgres và SeaweedFS không chứa tệp này.
+Khi nâng cấp bằng `dxos update`:
+
+- Tệp local được giữ nguyên và được kiểm với `common.yaml` mới trước khi thay container.
+- Xung đột với bản lõi mới làm cập nhật dừng để người triển khai sửa local.
+- Bước nâng bộ cài có thể đã thay các tệp runtime, nên dừng ở đây không phải hoàn tác toàn bộ.
+- Bỏ tệp local rồi nạp lại để gỡ các route riêng.
+
+> [!WARNING]
+> Cất bản sao tệp local cùng cấu hình triển khai, vì sao lưu Postgres và SeaweedFS không chứa tệp này.

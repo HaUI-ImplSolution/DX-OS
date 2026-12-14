@@ -2,9 +2,17 @@
 
 Tài liệu này trả lời hai câu hỏi: lõi chịu được bao nhiêu người dùng đồng thời, và cấu hình nhỏ nhất đáp ứng ngưỡng công bố là bao nhiêu nhân.
 
-**Kết quả chính:** từ 4 nhân trở lên đạt ngưỡng đến 100 người dùng đồng thời, 2 nhân đạt đến 75; ở 200 người dùng đồng thời không cấu hình nào đạt.
-Số liệu do `e2e/api/load_test.py` đo trên một stack tạm, ngày 2026-11-12.
-Mọi số là cận dưới vì bộ tạo tải chạy cùng máy với hệ thống được đo.
+**Kết quả chính:**
+
+| Số nhân | Đạt ngưỡng đến |
+|---|---|
+| 4 nhân trở lên | 100 người dùng đồng thời |
+| 2 nhân | 75 người dùng đồng thời |
+| Mọi cấu hình | Không đạt ở 200 người dùng đồng thời |
+
+> [!NOTE]
+> Số liệu do `e2e/api/load_test.py` đo trên một stack tạm, ngày 2026-11-12.
+> Mọi số là cận dưới vì bộ tạo tải chạy cùng máy với hệ thống được đo.
 
 ## Ngưỡng công bố
 
@@ -16,8 +24,16 @@ p99 chỉ được báo cáo, không dùng để quyết đạt hay không.
 - Máy đo có 12 nhân và 30 GB RAM; bản đo ở mức 12 nhân dùng cả máy.
 - Các mức 8, 4 và 2 nhân ghim mọi container vào dải nhân `0` đến `N-1` bằng `cpuset`, còn bộ tạo tải ghim ngoài dải đó.
 - Riêng mức 12 nhân, bộ tạo tải dùng chung nhân với hệ thống và tiêu 0,04 đến 0,33 nhân.
-- Giới hạn bộ nhớ của mọi cấu hình, tổng khoảng 4,7 GB: PostgreSQL, backend và Keycloak 1 GB; APISIX, monitor và SeaweedFS 512 MB; frontend và portal 64 MB.
-- Một lần đo thêm ở 2 nhân dùng giới hạn nhỏ hơn, tổng khoảng 3,06 GB: backend và Keycloak 768 MB, PostgreSQL 512 MB, APISIX 384 MB, SeaweedFS và monitor 256 MB, frontend và portal 32 MB.
+- Giới hạn bộ nhớ của mọi cấu hình, tổng khoảng 4,7 GB:
+  - PostgreSQL, backend và Keycloak: 1 GB.
+  - APISIX, monitor và SeaweedFS: 512 MB.
+  - Frontend và portal: 64 MB.
+- Một lần đo thêm ở 2 nhân dùng giới hạn nhỏ hơn, tổng khoảng 3,06 GB:
+  - Backend và Keycloak: 768 MB.
+  - PostgreSQL: 512 MB.
+  - APISIX: 384 MB.
+  - SeaweedFS và monitor: 256 MB.
+  - Frontend và portal: 32 MB.
 - Mô hình đo có một thực thể `ticket` với họ quy trình `work_item`, 10 người nộp và 5 người xử lý.
 - Mỗi người dùng ảo lặp: tạo hồ sơ, liệt kê hồ sơ đang mở có lọc, thực hiện hành động đầu tiên của quy trình, đọc lịch sử, liệt kê hồ sơ của mình.
 - Trước mỗi mức đồng thời, dữ liệu được đưa về đúng 10.000 hồ sơ; mỗi mức làm nóng 30 giây rồi đo 60 giây.
@@ -111,9 +127,9 @@ CPU lấy từ `cpu.stat` của cgroup, tính bằng số nhân trung bình dùn
 
 ### Giới hạn bộ nhớ nhỏ hơn, 2 nhân
 
-Cấu hình giới hạn bộ nhớ khoảng 3,06 GB cho cùng kết quả như cấu hình 1 GB ở 2 nhân: đạt đến 75 người dùng đồng thời, gãy ở 100.
-Không container nào bị dừng vì thiếu bộ nhớ hay khởi động lại, và nhật ký backend không có `OutOfMemoryError`.
-RAM đỉnh trong lần đo này: backend 494 MiB, Keycloak 476, APISIX 356, PostgreSQL 242, SeaweedFS 111.
+- Cấu hình giới hạn bộ nhớ khoảng 3,06 GB cho cùng kết quả như cấu hình 1 GB ở 2 nhân: đạt đến 75 người dùng đồng thời, gãy ở 100.
+- Không container nào bị dừng vì thiếu bộ nhớ hay khởi động lại, và nhật ký backend không có `OutOfMemoryError`.
+- RAM đỉnh trong lần đo này: backend 494 MiB, Keycloak 476, APISIX 356, PostgreSQL 242, SeaweedFS 111.
 
 | Đồng thời | Yêu cầu/giây | p50 / p95 / p99 (ms) | Đạt |
 |---|---|---|---|
@@ -122,14 +138,14 @@ RAM đỉnh trong lần đo này: backend 494 MiB, Keycloak 476, APISIX 356, Pos
 | **75** | 326 | 220 / 460 / 611 | có |
 | 100 | 355 | 271 / 571 / 774 | không |
 
-p95 ở 75 người dùng đồng thời là 460 ms, sát ngưỡng hơn 426 ms của cấu hình 1 GB; chưa rõ chênh lệch này có phải nhiễu đo hay không.
-Đăng nhập ở mức 1, 10 và 50: 22, 31 và 34 lượt mỗi giây, p95 lần lượt 49, 341 và 1634 ms, không lỗi.
-Biến đặt giới hạn là `LOAD_MEM_BACKEND`, `LOAD_MEM_KEYCLOAK`, `LOAD_MEM_POSTGRES`, `LOAD_MEM_APISIX`, `LOAD_MEM_SEAWEEDFS`, `LOAD_MEM_MONITOR`, `LOAD_MEM_FRONTEND` và `LOAD_MEM_PORTAL`.
+- p95 ở 75 người dùng đồng thời là 460 ms, sát ngưỡng hơn 426 ms của cấu hình 1 GB; chưa rõ chênh lệch này có phải nhiễu đo hay không.
+- Đăng nhập ở mức 1, 10 và 50: 22, 31 và 34 lượt mỗi giây, p95 lần lượt 49, 341 và 1634 ms, không lỗi.
+- Biến đặt giới hạn: `LOAD_MEM_BACKEND`, `LOAD_MEM_KEYCLOAK`, `LOAD_MEM_POSTGRES`, `LOAD_MEM_APISIX`, `LOAD_MEM_SEAWEEDFS`, `LOAD_MEM_MONITOR`, `LOAD_MEM_FRONTEND` và `LOAD_MEM_PORTAL`.
 
 ### Pool kết nối lớn hơn, 12 nhân
 
-Đặt pool kết nối cơ sở dữ liệu của backend lên 30 (`SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE=30`) và đo lại ở 12 nhân, cùng giới hạn bộ nhớ 1 GB; PostgreSQL thấy 32 kết nối.
-Mỗi ô ghi bản pool 30, kèm thông lượng và p95 của pool 10 mặc định trong ngoặc.
+- Đặt pool kết nối cơ sở dữ liệu của backend lên 30 (`SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE=30`) và đo lại ở 12 nhân, cùng giới hạn bộ nhớ 1 GB; PostgreSQL thấy 32 kết nối.
+- Mỗi hàng ghi bản pool 30, kèm thông lượng và p95 của pool 10 mặc định ở cột cuối.
 
 | Đồng thời | Yêu cầu/giây | p50 / p95 / p99 (ms) | Lỗi | Pool 10: yêu cầu/giây, p95 |
 |---|---|---|---|---|
@@ -143,7 +159,10 @@ Mỗi ô ghi bản pool 30, kèm thông lượng và p95 của pool 10 mặc đ�
 - RAM đỉnh: backend 582 MiB, Keycloak 514, PostgreSQL 376, APISIX 378, SeaweedFS 156.
 - Đăng nhập ở mức 1, 10 và 50: 31, 33 và 35 lượt mỗi giây, p95 lần lượt 35, 335 và 1531 ms.
 - Thông lượng vẫn đứng dưới khoảng 1000 yêu cầu mỗi giây dù chỉ dùng 6 đến 7 trên 12 nhân; nguyên nhân còn lại chưa được kiểm chứng.
-- Giả thuyết: mọi lần ghi dòng lịch sử lấy cùng một khóa tư vấn toàn cục của PostgreSQL (`HistoryChain.lock()`) để xếp hàng chuỗi hash, nên các lần ghi nối tiếp nhau; ghi là ba trên năm bước của vòng đo.
+
+> [!NOTE]
+> Giả thuyết chưa kiểm chứng: mọi lần ghi dòng lịch sử lấy cùng một khóa tư vấn toàn cục của PostgreSQL (`HistoryChain.lock()`) để xếp hàng chuỗi hash, nên các lần ghi nối tiếp nhau.
+> Ghi là ba trên năm bước của vòng đo.
 
 ## Đăng nhập
 
@@ -157,19 +176,27 @@ Keycloak bão hòa ở khoảng 23 đến 34 lượt đăng nhập mỗi giây (
 | 4 | 28 / 32 / 34 | 49 / 326 / 1536 |
 | 2 | 27 / 29 / 34 | 41 / 435 / 1617 |
 
-Vì vậy một lượng lớn người dùng cùng đăng nhập trong vài giây sẽ chậm, còn người dùng đã có token thì không bị ảnh hưởng.
+> [!TIP]
+> Một lượng lớn người dùng cùng đăng nhập trong vài giây sẽ chậm, còn người dùng đã có token thì không bị ảnh hưởng.
 
 ## Độ trễ theo cỡ dữ liệu
 
 Độ trễ phụ thuộc số hồ sơ trong bảng.
-Cùng 12 nhân và 10 người dùng đồng thời: với 10.000 hồ sơ, thông lượng là 800 yêu cầu mỗi giây và p95 là 26 ms; với khoảng 198.000 hồ sơ, thông lượng là 335 yêu cầu mỗi giây và p95 là 43 ms, lúc đó PostgreSQL dùng khoảng 2,8 đến 3 nhân.
-Mọi bảng số ở trên đo trên bảng 10.000 hồ sơ; bảng lớn hơn cần đo lại.
+Cùng 12 nhân và 10 người dùng đồng thời:
+
+| Số hồ sơ | Yêu cầu/giây | p95 (ms) | CPU của PostgreSQL |
+|---|---|---|---|
+| 10.000 | 800 | 26 | |
+| Khoảng 198.000 | 335 | 43 | Khoảng 2,8 đến 3 nhân |
+
+> [!NOTE]
+> Mọi bảng số ở trên đo trên bảng 10.000 hồ sơ; bảng lớn hơn cần đo lại.
 
 ## Lỗi đã tìm thấy và sửa khi đo
 
-Lần đo đầu cho thấy từ 50 người dùng đồng thời trở lên, backend treo 30 giây rồi trả lỗi 500 (lỗi 74% đến 92%), trong khi CPU của backend gần bằng 0.
-Bộ sinh id của Flowable lấy khối id từ cơ sở dữ liệu trong một khối đồng bộ và cần thêm một kết nối; 10 kết nối của pool đều bị các luồng giữ trong lúc chờ khối đồng bộ đó, nên không luồng nào tiến được.
-Flowable nay dùng id UUID sinh trong bộ nhớ, nên không còn cần kết nối để lấy id.
+- Triệu chứng: từ 50 người dùng đồng thời trở lên, backend treo 30 giây rồi trả lỗi 500 (lỗi 74% đến 92%), trong khi CPU của backend gần bằng 0.
+- Nguyên nhân: bộ sinh id của Flowable lấy khối id từ cơ sở dữ liệu trong một khối đồng bộ và cần thêm một kết nối; 10 kết nối của pool đều bị các luồng giữ trong lúc chờ khối đồng bộ đó, nên không luồng nào tiến được.
+- Cách sửa: Flowable nay dùng id UUID sinh trong bộ nhớ, nên không còn cần kết nối để lấy id.
 
 ## Những gì chưa đo
 
@@ -183,27 +210,33 @@ Flowable nay dùng id UUID sinh trong bộ nhớ, nên không còn cần kết n
 
 ## Chạy lại
 
-Chạy trên một bản sao tạm của `deploy/`, không bao giờ trên stack đang dùng: `--reset` xóa dữ liệu của stack.
+> [!WARNING]
+> Chạy trên một bản sao tạm của `deploy/`, không bao giờ trên stack đang dùng: `--reset` xóa dữ liệu của stack.
 
-1. Sao chép `deploy/` (không kèm thư mục `data/`) ra một thư mục tạm và dựng `.env` của bản sao với `COMPOSE_PROJECT_NAME=dxscratch`, `APISIX_HOST_PORT=9180`, `POSTGRES_HOST_PORT=127.0.0.1:5532`, `KEYCLOAK_ADMIN_CONSOLE=true` và `RATE_LIMIT_ENABLED=false`.
+1. Sao chép `deploy/` (không kèm thư mục `data/`) ra một thư mục tạm và dựng `.env` của bản sao với:
+   - `COMPOSE_PROJECT_NAME=dxscratch`
+   - `APISIX_HOST_PORT=9180`
+   - `POSTGRES_HOST_PORT=127.0.0.1:5532`
+   - `KEYCLOAK_ADMIN_CONSOLE=true`
+   - `RATE_LIMIT_ENABLED=false`
 2. Nới các giá trị `limit-count` trong `apisix/common.yaml` của bản sao.
 3. Chuẩn bị sẵn image có cùng `DXOS_IMAGE_TAG`.
 4. Dựng stack với dải nhân của máy giả lập, trong thư mục bản sao của `deploy/`.
    Đổi `LOAD_CPUSET` thì phải tạo lại container vì JVM đọc số nhân lúc khởi động:
 
-```
+```bash
 LOAD_CPUSET=0-3 docker compose -p dxscratch -f docker-compose.yml -f ../e2e/api/load_override.yml up -d --force-recreate
 ```
 
 5. Chạy bộ tạo tải từ gốc repository.
    Từ 8 nhân trở xuống, ghim bộ tạo tải ngoài dải nhân của stack bằng `taskset -c N-11` (N là số nhân):
 
-```
+```bash
 DXOS_ENV_FILE=<.env của bản sao> DXOS_BASE_URL=http://localhost:9180 DXOS_PROJECT=dxscratch \
   taskset -c 4-11 python3 e2e/api/load_test.py --levels 1,10,25,50,75,100,200 --reset \
   --warmup 30 --duration 60 --login-levels 1,10,50 --out result.json
 ```
 
-`LOAD_CPUSET` là dải nhân của máy giả lập, ví dụ `0-3` cho bốn nhân.
-`DXOS_PROJECT` là bắt buộc: `--reset` và số CPU, RAM đều đi qua `docker compose` của dự án đó.
-Số CPU đọc từ `/sys/fs/cgroup` nên cần cgroup v2 và quyền đọc thư mục đó.
+- `LOAD_CPUSET` là dải nhân của máy giả lập, ví dụ `0-3` cho bốn nhân.
+- `DXOS_PROJECT` là bắt buộc: `--reset` và số CPU, RAM đều đi qua `docker compose` của dự án đó.
+- Số CPU đọc từ `/sys/fs/cgroup` nên cần cgroup v2 và quyền đọc thư mục đó.

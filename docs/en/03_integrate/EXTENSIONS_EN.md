@@ -5,9 +5,11 @@ This document shows how to connect your own service, event receiver and interfac
 
 ## Current level of support
 
-In this document, **stable** means the contract is documented and checked in the repository.
-It does not mean a model may change its fields without the integration code being checked again.
-**Experimental** means the approach works in the current source tree but has no installation or upgrade boundary that is preserved.
+- **Stable:** the contract is documented and checked in the repository.
+- **Experimental:** the approach works in the current source tree but has no installation or upgrade boundary that is preserved.
+
+> [!NOTE]
+> "Stable" does not mean a model may change its fields without the integration code being checked again.
 
 | Need | Level of support | Upgrade boundary |
 |---|---|---|
@@ -25,11 +27,13 @@ A service that only calls the DX-OS API does not need a route added to the APISI
 
 - Keep the extension code in its own repository, image and release life cycle.
 - Use the narrowest client: a machine application holds exactly one role of one model; a browser uses a user sign-in with Authorization Code and PKCE.
-- Do not put secrets in an image, a repository, a frontend build variable, a URL, a log or a command that can end up in the shell history.
 - Send an `Idempotency-Key` for operations that create a record and for actions that may be retried.
 - Accept new JSON fields, but refuse an unsupported `schemaVersion` and check the OpenAPI again after every model change.
 - Record and pass on `X-Request-Id` to match the gateway log, the extension service and the backend.
 - Separate the failures of the extension from the core with a timeout, a queue or a bounded retry; do not hold a user's request open to wait for long work.
+
+> [!WARNING]
+> Do not put secrets in an image, a repository, a frontend build variable, a URL, a log or a command that can end up in the shell history.
 
 ## A separate service that calls the API
 
@@ -44,14 +48,23 @@ An administrator registers the application under **Integrations** → **Outside 
 dxos client add equipment-sync --model equipment --role KEEPER
 ```
 
-The result has a `clientId` and a `secret`; the secret is shown only this time.
-Store the secret in a secret manager or in a file that only the service process can read; do not copy it into the `.env` of the source tree.
+The result has a `clientId` and a `secret`.
 
-Each client holds exactly one role of one model.
-The API of another model, the administration API and the user API return `403`.
-Switch to another role of the same model with `dxos client role <name> --role <role>` or the **Change role** button on the **Outside applications** page; the client id and the secret stay the same, and the tokens already issued keep the old role until they expire.
-To switch to another model, delete the client and register it again; the records the client already created remain.
-An install shared by several integrated systems groups the clients and models of each system into a project, with `--project` when registering or on the **Project** page; see [the Projects section of `OPERATIONS.md`](../../04_operate/OPERATIONS.md#dự-án) (Vietnamese).
+> [!IMPORTANT]
+> The secret is shown only once.
+> Store it in a secret manager or in a file that only the service process can read; do not copy it into the `.env` of the source tree.
+
+Rules of a client:
+
+- Each client holds exactly one role of one model.
+- The API of another model, the administration API and the user API return `403`.
+- If you delete a client, the records it already created remain.
+
+| To | Do |
+|---|---|
+| Switch to another role of the same model | `dxos client role <name> --role <role>` or the **Change role** button on the **Outside applications** page; the client id and the secret stay the same, and the tokens already issued keep the old role until they expire |
+| Switch to another model | Delete the client and register it again |
+| Group the clients and models of each system when one install is shared by several systems | Use `--project` when registering or the **Project** page; see [the Projects section of `OPERATIONS.md`](../../04_operate/OPERATIONS.md#dự-án) (Vietnamese) |
 
 ### 2. Get the token and the OpenAPI of the model
 
@@ -98,21 +111,16 @@ Invoke-RestMethod -Headers @{ Authorization = "Bearer $token" } `
   -Uri "$base/api/v1/meta/models/equipment/openapi" -OutFile equipment.openapi.json
 ```
 
-This OpenAPI is generated from the running version of the model and holds only the entities the caller may read.
-Use it to generate a client or as the input of contract tests; do not copy an old schema into the code and treat it as the source of truth.
+This OpenAPI:
 
-A client generated with [OpenAPI Generator](https://openapi-generator.tech) (Apache-2.0), run in Docker on the `equipment.openapi.json` file you just fetched:
+- Is generated from the running version of the model.
+- Holds only the entities the caller may read.
+- Is used to generate a client or as the input of contract tests.
 
-```bash
-docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/local" \
-  openapitools/openapi-generator-cli:v7.27.0 generate \
-  -i /local/equipment.openapi.json -g typescript-fetch -o /local/client
-```
+> [!WARNING]
+> Do not copy an old schema into the code and treat it as the source of truth.
 
-`-g` chooses the language, for example `typescript-fetch`, `python` or `java`; `docker run ... openapi-generator-cli:v7.27.0 list` prints the full list.
-Get a token as above and put it in the `Authorization` header of the generated client.
-Generate the client again after every model change, and check the code that calls it.
-This tool is run by the outside application itself; DX-OS does not package it, and its license is in the note on OpenAPI Generator in `DEPENDENCIES.txt`.
+Generate a client from this file in [Generating client libraries](./CLIENT_LIBRARIES_EN.md).
 
 ### 3. Call the data and the workflow
 
@@ -130,24 +138,28 @@ Invoke-RestMethod -Headers @{ Authorization = "Bearer $token" } `
   -Uri "$base/api/v1/data/equipment/loan?page=0&size=20"
 ```
 
-When you create a record or call an action, generate a stable key for the business request itself and send it in the `Idempotency-Key` header.
-Sending the same key with the same content again returns the first result; using the same key for other content returns `409`.
-When you edit a record, send the `version` you read and handle `ERR_CONCURRENT_MODIFICATION` instead of overwriting.
-If you already have a CSV file to load, use `dxos import` ([Install and operations](../../04_operate/OPERATIONS.md#nhập-hồ-sơ-từ-tệp-csv), Vietnamese) instead of writing a script.
+- When you create a record or call an action, send the `Idempotency-Key` header with a stable key for the business request itself.
+  Sending the same key with the same content again returns the first result; the same key with other content returns `409`.
+- When you edit a record, send the `version` you read and handle `ERR_CONCURRENT_MODIFICATION` instead of overwriting.
+- If you already have a CSV file to load, use `dxos import` ([Install and operations](../../04_operate/OPERATIONS.md#nhập-hồ-sơ-từ-tệp-csv), Vietnamese) instead of writing a script.
 
-Do not write to PostgreSQL directly and do not change the `status` column through the data API.
-Every status change goes through `/actions/{action}` so that the rules, Flowable, the history and the events are all applied together.
+> [!WARNING]
+> Do not write to PostgreSQL directly and do not change the `status` column through the data API.
+> Every status change goes through `/actions/{action}` so that the rules, Flowable, the history and the events are all applied together.
 
-How to handle the errors of a call:
+What to do when a call fails; the full table of codes is in [Error codes and rate limits](./ERRORS_EN.md):
 
-| Code | From where | What to do |
-|---|---|---|
-| `401` | The entry point, when the token is missing or invalid; the body returned is HTML, not JSON | Get a new token and call again once |
-| `403` | The backend, `ERR_ACTION_NOT_ALLOWED` with `data.reason` (for example `OWNER_ONLY`, `ASSIGNED_TO_OTHER`, `CHECK_DENIED`) | Do not retry; change the role or fix the request |
-| `409` | The backend, `data.reason` is `WRONG_STATE`, `RECORD_CLOSED`, `IDEMPOTENCY_KEY_REUSED`, `CONDITION_NOT_MET` or `MODEL_VERSION_CHANGED`; editing a record returns `ERR_CONCURRENT_MODIFICATION` | Read the record again and decide; `IDEMPOTENCY_KEY_REUSED` means the key was used for other content; `MODEL_VERSION_CHANGED` means the model changed after the metadata was read |
-| `413` | The backend, `ERR_PAYLOAD_TOO_LARGE` when an uploaded file is larger than `spring.servlet.multipart.max-file-size` (10 MB by default) | Do not retry the same file; send a smaller one |
-| `429` | The entry point or the backend | Wait and call again; only the backend (`ERR_TOO_MANY_REQUESTS`) sends `Retry-After`, and the entry point sends `X-RateLimit-Reset`, the seconds left in the window |
-| `503` and timeouts | The backend, or the network between the two sides | Retry a limited number of times with growing spacing, keeping the same `Idempotency-Key` |
+| Code | What to do |
+|---|---|
+| `401` | Get a new token and call again once |
+| `403` | Do not retry; change the role or fix the request |
+| `409` | Read the record again and decide; `IDEMPOTENCY_KEY_REUSED` means the key was used for other content, `MODEL_VERSION_CHANGED` means the model changed after the metadata was read |
+| `413` | Do not retry the same file; send a smaller one |
+| `429` | Wait and call again |
+| `503` and timeouts | Retry a limited number of times with growing spacing, keeping the same `Idempotency-Key` |
+
+> [!NOTE]
+> `401` comes from the entry point when the token is missing or invalid, and the body returned is HTML, not JSON.
 
 ### 4. Run locally and test
 
@@ -160,14 +172,23 @@ Test at least these cases:
 - Simulate an expired token, `429`, a timeout and `409` without retrying forever.
 - Rename or remove a field in a trial version of the model and let the contract tests show where the integration must change.
 
-[`examples/itot-simulator`](https://github.com/KhuongSpring/DX-OS/blob/main/examples/itot-simulator/README.md) shows an outside service that gets a machine token, creates a record, performs an action and avoids duplicate sends; it needs only Python 3.9 or later, so it runs on Windows too.
-With `--transport mqtt` it publishes readings to the broker of the [MQTT bridge](./INTEGRATIONS_EN.md#the-mqtt-bridge-optional), like a real device.
-The `setup` command of the example calls Keycloak itself so that the example runs on its own; a real deployment uses `dxos client add` so that the client appears in the administration and the data catalog.
+An example that runs: [`examples/itot-simulator`](https://github.com/KhuongSpring/DX-OS/blob/main/examples/itot-simulator/README.md).
+
+- It gets a machine token, creates a record, performs an action and avoids duplicate sends.
+- It needs only Python 3.9 or later, so it runs on Windows too.
+- With `--transport mqtt` it publishes readings to the broker of the [MQTT bridge](./INTEGRATIONS_EN.md#the-mqtt-bridge-optional), like a real device.
+
+> [!NOTE]
+> The `setup` command of the example calls Keycloak itself so that the example runs on its own.
+> A real deployment uses `dxos client add` so that the client appears in the administration and the data catalog.
 
 ### 5. Package and upgrade
 
-Package the service into its own image, run it with Compose or your own orchestrator and pass the URL, the client id and the secret through runtime configuration.
-Do not add the service to the `deploy/docker-compose.yml` of the installer if you want `dxos update` not to overwrite your own deployment.
+- Package the service into its own image and run it with Compose or your own orchestrator.
+- Pass the URL, the client id and the secret through runtime configuration.
+
+> [!TIP]
+> Do not add the service to the `deploy/docker-compose.yml` of the installer, so that `dxos update` does not overwrite your own deployment.
 
 Before you upgrade DX-OS or apply a new version of the model:
 
@@ -227,10 +248,12 @@ To test:
 - Send the same payload again to show that `eventId` is de-duplicated.
 - Change one byte of the body and confirm that the signature is refused.
 
-A receiver that missed messages catches up page by page with `GET /api/v1/events?after=<eventId>&size=500` and continues while `more` is `true`.
-This feed requires `ADMIN`; a client made with `dxos client add` is not granted this platform role.
-The changes of the administration are caught up with `GET /api/v1/events/admin` with the same conventions `after`, `size`, `next` and `more`.
-Keep the cursor only after the whole page has been stored successfully.
+A receiver that missed messages catches up page by page:
+
+- `GET /api/v1/events?after=<eventId>&size=500`, continuing while `more` is `true`.
+- This feed requires `ADMIN`; a client made with `dxos client add` is not granted this platform role.
+- The changes of the administration are caught up with `GET /api/v1/events/admin` with the same conventions `after`, `size`, `next` and `more`.
+- Keep the cursor only after the whole page has been stored successfully.
 
 [`examples/history-witness`](https://github.com/KhuongSpring/DX-OS/blob/main/examples/history-witness/README.md) shows reading all the pages, keeping the `eventId` with the `hash` outside the server and comparing them again later.
 
@@ -263,8 +286,13 @@ dxos client browser add partner-ui \
   --redirect-uri https://partner.example/auth/callback
 ```
 
-The command creates the public client `dxos-browser-partner-ui`, turns on Authorization Code with PKCE S256, adds the audience mapper `dxos-api` and the group claim, and then adds `https://partner.example` to `CORS_ALLOWED_ORIGINS` in `deploy/.env`.
-If the backend is running, the command recreates only the backend and waits for the service to be ready.
+The command:
+
+- Creates the public client `dxos-browser-partner-ui` and turns on Authorization Code with PKCE S256.
+- Adds the audience mapper `dxos-api` and the group claim.
+- Adds `https://partner.example` to `CORS_ALLOWED_ORIGINS` in `deploy/.env`.
+- If the backend is running, recreates only the backend and waits for the service to be ready.
+
 Give several `--redirect-uri` when the application has its own callback and silent renew; each URI is kept exactly, and is never widened with a wildcard.
 
 The application uses:
@@ -278,18 +306,33 @@ The application uses:
 | Scope | `openid profile` |
 
 Replace the authority with the real gateway address when you deploy.
-Do not put a secret in the interface; a public client has no secret.
 
-A redirect outside the development machine must use HTTPS; HTTP accepts only `localhost`, `127.0.0.1` or `[::1]`.
-A wildcard, user info, a fragment, or a wrong host or port is refused before Keycloak is changed.
-`CORS_ALLOWED_ORIGINS` holds only origins separated by commas, with no path, query or trailing `/`; the backend checks it again at startup and `dxos doctor` reports a wrong value ahead of time.
+> [!IMPORTANT]
+> Do not put a secret in the interface; a public client has no secret.
 
-After sign-in, send the access token in `Authorization: Bearer <token>` and read `/api/v1/meta/models/{model}/openapi` as that same user.
-The generated document holds only the entities the user may see, so the interface must still handle `403` when permissions change and must not infer permissions from the buttons it shows.
+Rules for the addresses:
 
-Test the flow of sign-in, the callback, refresh or sign-in again when the token expires, single logout, `401`, `403` and going back to the original page.
-List clients with `dxos client browser list` and remove one with `dxos client browser remove partner-ui`.
-The remove command keeps the origin in `CORS_ALLOWED_ORIGINS` because another client may share it; the administrator deletes an origin that is no longer used and then recreates the backend.
+- A redirect outside the development machine must use HTTPS; HTTP accepts only `localhost`, `127.0.0.1` or `[::1]`.
+- A wildcard, user info, a fragment, or a wrong host or port is refused before Keycloak is changed.
+- `CORS_ALLOWED_ORIGINS` holds only origins separated by commas, with no path, query or trailing `/`.
+- The backend checks it again at startup and `dxos doctor` reports a wrong value ahead of time.
+
+After sign-in:
+
+- Send the access token in `Authorization: Bearer <token>` and read `/api/v1/meta/models/{model}/openapi` as that same user.
+- The generated document holds only the entities the user may see.
+- The interface must still handle `403` when permissions change, and must not infer permissions from the buttons it shows.
+
+Test these flows: sign-in, the callback, refresh or sign-in again when the token expires, single logout, `401`, `403` and going back to the original page.
+
+Manage the clients:
+
+| Command | What it does |
+|---|---|
+| `dxos client browser list` | Lists the interface clients |
+| `dxos client browser remove partner-ui` | Removes a client; it keeps the origin in `CORS_ALLOWED_ORIGINS` because another client may share it |
+
+The administrator deletes an origin that is no longer used and then recreates the backend.
 
 Serving the interface under the same gateway still needs a route of its own, with the limits of the [Custom routes in APISIX](#custom-routes-in-apisix) section.
 
@@ -333,15 +376,20 @@ routes:
     plugin_config_id: bearer-token
 ```
 
-The local file accepts `upstreams`, `routes` and the optional `public_routes`, in one YAML document of at most 1 MiB, with no duplicate keys, anchors or aliases.
-A route must have its own id, valid references and a priority greater than the `-10` of the web fallback (`0` by default).
-The path of a local route must not overlap a core route or another local route, except the web fallback `/*`; a path with `%`, a `.` or `..` segment, a double slash or a control character is refused.
-Host, methods and priority are not allowed to override a core path, even when the matching component is switched off in `core` mode.
+Rules of the local file:
 
-APISIX forwards the path `/extensions/worker/...` unchanged to the service.
-`bearer-token` authenticates the token; the extension service must still check business permissions.
-A public route is declared explicitly as `public_routes: {<id>: "reason it is public"}` in the local file; the id must belong to a local route that does not check a token.
-This metadata serves only the configuration check and is not loaded as an APISIX resource.
+- It accepts `upstreams`, `routes` and the optional `public_routes`, in one YAML document of at most 1 MiB, with no duplicate keys, anchors or aliases.
+- A route must have its own id, valid references and a priority greater than the `-10` of the web fallback (`0` by default).
+- The path of a local route must not overlap a core route or another local route, except the web fallback `/*`.
+- A path with `%`, a `.` or `..` segment, a double slash or a control character is refused.
+- Host, methods and priority are not allowed to override a core path, even when the matching component is switched off in `core` mode.
+
+How a route works:
+
+- APISIX forwards the path `/extensions/worker/...` unchanged to the service.
+- `bearer-token` authenticates the token; the extension service must still check business permissions.
+- A public route is declared explicitly as `public_routes: {<id>: "reason it is public"}` in the local file; the id must belong to a local route that does not check a token.
+- This metadata serves only the configuration check and is not loaded as an APISIX resource.
 
 Check and reload from the `deploy` folder of the install:
 
@@ -350,13 +398,18 @@ docker compose run --rm --no-deps apisix-config --check
 docker compose run --rm --no-deps apisix-config
 ```
 
-The checker uses the same pinned APISIX image as the gateway, so no Python needs to be installed on the deployment machine.
-In the source tree you can run `python3 e2e/api/check_routes.py --local <file>` (it needs Python, PyYAML and Docker; add `--mode core` or `--admin-console` to check the matching configuration).
-A valid configuration is merged in the order core then local and replaces the output file atomically, and the running APISIX reads it again by itself.
-An error in the schema, a plugin, a reference or a conflict keeps the previous valid output file and names only the file, the resource and the kind of error.
-After you replace the upstream container, run `docker compose restart apisix` to refresh the address.
+- The checker uses the same pinned APISIX image as the gateway, so no Python needs to be installed on the deployment machine.
+- In the source tree you can run `python3 e2e/api/check_routes.py --local <file>` (it needs Python, PyYAML and Docker; add `--mode core` or `--admin-console` to check the matching configuration).
+- A valid configuration is merged in the order core then local and replaces the output file atomically; the running APISIX reads it again by itself.
+- An error in the schema, a plugin, a reference or a conflict keeps the previous valid output file and names only the file, the resource and the kind of error.
+- After you replace the upstream container, run `docker compose restart apisix` to refresh the address.
 
-`dxos update` keeps the local file unchanged and checks it against the new `common.yaml` before it replaces the containers.
-A conflict with the new core version stops the update so the deployer can fix the local file; the step that upgrades the installer may already have replaced the runtime files, so this is not a full undo.
-Remove the local file and reload to remove the custom routes.
-Keep a copy of the local file with the deployment configuration, because the backups of Postgres and SeaweedFS do not hold this file.
+When you upgrade with `dxos update`:
+
+- The local file is kept unchanged and is checked against the new `common.yaml` before the containers are replaced.
+- A conflict with the new core version stops the update so the deployer can fix the local file.
+- The step that upgrades the installer may already have replaced the runtime files, so stopping here is not a full undo.
+- Remove the local file and reload to remove the custom routes.
+
+> [!WARNING]
+> Keep a copy of the local file with the deployment configuration, because the backups of Postgres and SeaweedFS do not hold this file.

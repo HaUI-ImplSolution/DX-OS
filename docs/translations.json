@@ -4,16 +4,20 @@
     "en": "4cdb40653d9e484e"
   },
   "README.md": {
-    "vi": "ca3ead023b4a4f15",
-    "en": "c91b6abcb91801bc"
+    "vi": "d74b4259a542d37e",
+    "en": "848aea67fc845fe3"
   },
   "docs/01_start/CONNECT.md": {
-    "vi": "085c65b6493f017c",
-    "en": "068fc1f404bba803"
+    "vi": "25851330b514ed88",
+    "en": "03037c33caf1010f"
+  },
+  "docs/01_start/FAQ.md": {
+    "vi": "8a5f5f78b7458255",
+    "en": "a8079aaaf4870da4"
   },
   "docs/01_start/FEATURES.md": {
-    "vi": "f2dde7db80b64379",
-    "en": "85f55ab0ba8535ad"
+    "vi": "d7b292982c2b9e1f",
+    "en": "6c42c47aec30a685"
   },
   "docs/01_start/GLOSSARY.md": {
     "vi": "8b87bcf8af657deb",
@@ -24,44 +28,72 @@
     "en": "9ca603e05a620fd8"
   },
   "docs/02_build/MODEL.md": {
-    "vi": "b5d8506650674e0c",
-    "en": "34de4b7794a22d7d"
+    "vi": "407586cef0693a42",
+    "en": "de688510eddccc34"
   },
   "docs/03_integrate/API.md": {
-    "vi": "99009b625836dc05",
-    "en": "099f9ffa3896d9e4"
+    "vi": "25da5ef20fe4f848",
+    "en": "3e8aed183687d512"
+  },
+  "docs/03_integrate/AUTH.md": {
+    "vi": "ccee4002f6887358",
+    "en": "dbef6d5cbf0678d9"
+  },
+  "docs/03_integrate/CLIENT_LIBRARIES.md": {
+    "vi": "c53b7a399230df35",
+    "en": "080adc22b8388b1c"
+  },
+  "docs/03_integrate/DATA.md": {
+    "vi": "14cb02d22c9f4109",
+    "en": "06fbaf794b5ab6d3"
+  },
+  "docs/03_integrate/ERRORS.md": {
+    "vi": "59dd8dc839a2f27d",
+    "en": "a7441438f8d9a585"
   },
   "docs/03_integrate/EXTENSIONS.md": {
-    "vi": "5d6b6234336e1586",
-    "en": "94e4ee883bf206f0"
+    "vi": "785da3b55f23efaf",
+    "en": "3090cbe8992388ec"
   },
   "docs/03_integrate/INTEGRATIONS.md": {
-    "vi": "a4d5d79bb7809657",
-    "en": "d5d3be7aff6ab16f"
+    "vi": "0a234aeabb0b6b5c",
+    "en": "a9a6c24511021c60"
   },
   "docs/03_integrate/README.md": {
-    "vi": "a07625788153f4d8",
-    "en": "c6b8fe46c1d28cde"
+    "vi": "e095c6a49b3ea3ea",
+    "en": "5c8b2f959db8b984"
   },
   "docs/03_integrate/REPORTING.md": {
-    "vi": "eb8ce4a635b12dc4",
-    "en": "e6374b7e4c4e60ee"
+    "vi": "168f777f839460ee",
+    "en": "f053f951908311ea"
+  },
+  "docs/03_integrate/WEBHOOK.md": {
+    "vi": "d6eabe0c221cabd5",
+    "en": "8f3b368d69f19cdb"
   },
   "docs/04_operate/COMPATIBILITY.md": {
-    "vi": "79b12565c359036a",
-    "en": "93835cb7f43bfd12"
+    "vi": "ce058b4bc79e17aa",
+    "en": "e95fd603b8a7da66"
   },
   "docs/04_operate/MONITORING.md": {
-    "vi": "5c36bd248311deec",
-    "en": "d043cb23384df765"
+    "vi": "3822c58fbc416f1b",
+    "en": "5a6fbe61c73ce067"
   },
   "docs/04_operate/SIZING.md": {
-    "vi": "0b71ac8204686d12",
-    "en": "85a63ababb20ccb6"
+    "vi": "6f83e16941383be5",
+    "en": "d4c4e1dac1751a47"
   },
   "docs/04_operate/STORAGE.md": {
-    "vi": "381f800aa311f63b",
-    "en": "d76724df5592523d"
+    "vi": "a31a60a0c40aa7ec",
+    "en": "ab084fe62c8d3dff"
+  },
+  "website/developers/huong-dan/nguoi-trien-khai.md": {
+    "vi": "91a79ea1f4bb6fd5",
+    "en": "4bd11be9174b0d11"
+  },
+  "website/developers/intro.mdx": {
+    "vi": "b599af2bfbf18298",
+    "en": "7676b840240101e9"
   },
   "website/docs/hinh-anh.mdx": {
     "vi": "41edc8a897e53b20",
@@ -71,20 +103,12 @@
     "vi": "52f657f260857224",
     "en": "62956b4b216a149b"
   },
-  "website/docs/huong-dan/nguoi-trien-khai.md": {
-    "vi": "2073c930458da423",
-    "en": "b4473ba6b3c2b65a"
-  },
   "website/docs/huong-dan/nguoi-xu-ly.md": {
     "vi": "0a22e5f7cfb938ac",
     "en": "b8a0a64f8cbe403a"
   },
-  "website/docs/intro.md": {
-    "vi": "fd83295a81bb68ab",
-    "en": "c4c6437841a0cd78"
-  },
-  "website/docs/nha-phat-trien.md": {
-    "vi": "5a7e7fae7d380028",
-    "en": "4bb4258e56a71e33"
+  "website/docs/intro.mdx": {
+    "vi": "0396d8d6b2be8eb4",
+    "en": "d9eae05c6e8ebda2"
   }
 }

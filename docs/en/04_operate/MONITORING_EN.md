@@ -1,9 +1,11 @@
 # Monitoring and logs
 
-A document for the person who watches the system: the gateway log, sign-in events, rate limits, the audit inside the backend, the metrics for Prometheus and the monitoring screen.
-Every request into the stack goes through the APISIX gateway, so the gateway log is the main access record.
-Sign-in events live in Keycloak.
-Installation and the `dxos` commands are in [Install and operations](../../04_operate/OPERATIONS.md) (Vietnamese).
+A document for the person who watches the system.
+
+- Contents: the gateway log, sign-in events, rate limits, the audit inside the backend, the metrics for Prometheus and the monitoring screen.
+- Every request into the stack goes through the APISIX gateway, so the gateway log is the main access record.
+- Sign-in events live in Keycloak.
+- Installation and the `dxos` commands are in [Install and operations](../../04_operate/OPERATIONS.md) (Vietnamese).
 
 ## The gateway log
 
@@ -23,13 +25,14 @@ Each request is one JSON line on the stdout of the `apisix` container.
 
 The backend writes this `request_id` into its own log (inside `[...]` after the log level).
 
-`remote_addr` is the address in the `CF-Connecting-IP` header when a proxy in front sets it, and the IP of the client on the network when the request comes in directly.
-The header is trusted only when the request comes from the Docker network (`172.16.0.0/12`) or loopback.
-On a machine with a different Docker range, edit `real_ip_from` in `apisix/config.yaml`.
+- `remote_addr` is the address in the `CF-Connecting-IP` header when a proxy in front sets it, and the IP of the client on the network when the request comes in directly.
+- The header is trusted only when the request comes from the Docker network (`172.16.0.0/12`) or loopback.
+- On a machine with a different Docker range, edit `real_ip_from` in `apisix/config.yaml`.
 
-The log of the container also holds lines that are not JSON (startup warnings, the nginx error log), so `jq` reads line by line and skips the bad lines with `fromjson?`.
-The health check of the container sends one request from `127.0.0.1` (path `/`, code 400) every 10 seconds.
-The examples below leave these lines out.
+> [!NOTE]
+> The log of the container also holds lines that are not JSON (startup warnings, the nginx error log), so `jq` reads line by line and skips the bad lines with `fromjson?`.
+> The health check of the container sends one request from `127.0.0.1` (path `/`, code 400) every 10 seconds; the examples below leave these lines out.
+
 An example (it needs `jq`; install it with `apt install jq` if the server does not have it):
 
 ```bash
@@ -61,9 +64,9 @@ The IP in the events follows the same rule as `remote_addr` in the gateway log s
 
 ## Rate limits
 
-The gateway counts by the real IP of the client (see the log section) and, over the threshold, returns `429` with `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset`.
-The backend also counts by user (the `sub` of the token) and, over the threshold, returns `429` with `Retry-After`.
-A request with a wrong token gets `401` and is not counted.
+- The gateway counts by the real IP of the client (see the log section) and, over the threshold, returns `429` with `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset`.
+- The backend also counts by user (the `sub` of the token) and, over the threshold, returns `429` with `Retry-After`.
+- A request with a wrong token gets `401` and is not counted.
 
 | Where it counts | Path | Threshold per minute |
 |---|---|---|
@@ -72,11 +75,18 @@ A request with a wrong token gets `401` and is not counted.
 | Gateway, per IP | `/api/v1/system/status` (public) | See `deploy/apisix/common.yaml` |
 | Backend, per user | Every `/api/**` | 300 |
 
-The counter of the backend lives in memory, so it returns to 0 when the backend restarts.
-`RATE_LIMIT_ENABLED=false` in `deploy/.env` switches off the backend part, for load tests.
-To change the gateway thresholds, edit `count` of `limit-count` in `deploy/apisix/common.yaml` and run `docker compose up -d --force-recreate apisix-config && docker compose restart apisix` so the gateway reloads.
-Many users behind one IP (a mobile network) share a counter, so if you see `429` in daily work, raise the threshold.
-Each sign-in costs two requests (the form and the token), so a script that signs in more than 60 accounts in one minute from one machine hits the limit; wait a minute or space them out.
+- The counter of the backend lives in memory, so it returns to 0 when the backend restarts.
+- `RATE_LIMIT_ENABLED=false` in `deploy/.env` switches off the backend part, for load tests.
+- To change the gateway thresholds, edit `count` of `limit-count` in `deploy/apisix/common.yaml`, then let the gateway reload:
+
+```bash
+docker compose up -d --force-recreate apisix-config && docker compose restart apisix
+```
+
+> [!TIP]
+> Many users behind one IP (a mobile network) share a counter, so if you see `429` in daily work, raise the threshold.
+> Each sign-in costs two requests (the form and the token), so a script that signs in more than 60 accounts in one minute from one machine hits the limit; wait a minute or space them out.
+
 This limit only stops a large volume of requests from one address; guessing the password of a single account is handled by the temporary lock of Keycloak.
 
 ## The audit inside the backend
@@ -96,10 +106,18 @@ Each record has the actor (the `sub`, name, roles and client of the token), `ip`
 | `USER_*` (create, lock, unlock, reset password, assign and remove a role, add and remove a unit) | An ADMIN changes an account on the Users page; `target_id` is the user id and `metadata` has the username and the model, role or unit; no password |
 | `AGENT_SESSION_REVOKED`, `AGENT_DISCONNECTED` | One agent session ended, or every agent of a user disconnected; `target_id` is the id of that user, `metadata` holds the session id and whether a browser was signed out, or the number of sessions |
 
-A change to an account made directly in the Keycloak Admin Console does not enter `audit_log`; look it up in the Keycloak admin events (Events, Admin events; kept 90 days), which carry the account of the actor.
+> [!NOTE]
+> A change to an account made directly in the Keycloak Admin Console does not enter `audit_log`.
+> Look it up in the Keycloak admin events (Events, Admin events; kept 90 days), which carry the account of the actor.
 
-The changes to each record are in `engine.record_event`, and the apply history of models is in `engine.apply_run` and `engine.apply_step`.
-Sign-ins and password changes are in the Keycloak events.
+What lives outside `audit_log`:
+
+| Information | Where to look |
+|---|---|
+| The changes to each record | `engine.record_event` |
+| The apply history of models | `engine.apply_run` and `engine.apply_step` |
+| Sign-ins and password changes | The Keycloak events |
+
 Each client address has at most 20 records per minute of each kind `ACCESS_DENIED`, `AUTH_FAILED`, `SERVER_ERROR` or `ADMIN_ACTION_FAILED` (`audit.denied.max-per-minute` in `application.yaml`).
 The number of skipped records is in `metadata.suppressed` of the first record of the next minute.
 
@@ -122,7 +140,8 @@ After a long run, watch the size of the table.
 ## Metrics for Prometheus
 
 The core service exports operational metrics in the Prometheus format at `GET /actuator/prometheus` on port `8081` inside the Docker network, for Prometheus or a similar tool to read.
-An outside monitoring tool is optional: the default stack ships no Prometheus, and the [bundled Prometheus](#the-bundled-prometheus-optional) overlay runs one when you switch it on.
+> [!NOTE]
+> An outside monitoring tool is optional: the default stack ships no Prometheus, and the [bundled Prometheus](#the-bundled-prometheus-optional) overlay runs one when you switch it on.
 
 Access:
 
@@ -130,8 +149,8 @@ Access:
 - The endpoint requires HTTP Basic with the user `metrics` and the password `METRICS_PASSWORD` in `deploy/.env`; `make_env.sh` generates a random password, and when it is left empty the endpoint is closed to everyone.
 - Only this endpoint and `/actuator/health` are open; the other Actuator endpoints are not.
 
-The core service computes the metrics from the database every 30 seconds (change it with `METRICS_REFRESH_MS`, in milliseconds), so a read does not query the data.
-The labels are only model names, entity names, statuses and apply results declared by the model files, never records, users or free text, so the number of series follows the number of models and not the number of records.
+- The core service computes the metrics from the database every 30 seconds (change it with `METRICS_REFRESH_MS`, in milliseconds), so a read does not query the data.
+- The labels are only model names, entity names, statuses and apply results declared by the model files, never records, users or free text, so the number of series follows the number of models and not the number of records.
 
 | Metric | Type | Labels | Meaning |
 |---|---|---|---|
@@ -144,7 +163,9 @@ The labels are only model names, entity names, statuses and apply results declar
 | `dxos_models` | gauge | none | The number of running models |
 | `dxos_models_left_out` | gauge | none | The number of saved models left out of operation because the saved version does not pass the checks of this release; when it is not 0, see the reason in the list of models and apply the corrected file |
 
-The service also exports the standard metrics of the JVM, the database and HTTP (`jvm_*`, `hikaricp_*`, `http_server_requests_*`); their `uri` label is a path pattern such as `/api/v1/data/{model}/{entity}`, which holds no record ids.
+> [!NOTE]
+> The service also exports the standard metrics of the JVM, the database and HTTP (`jvm_*`, `hikaricp_*`, `http_server_requests_*`).
+> Their `uri` label is a path pattern such as `/api/v1/data/{model}/{entity}`, which holds no record ids.
 
 Try a read from the server of the stack:
 
@@ -203,7 +224,9 @@ The default stack does not run it and the core does not change.
 
 ### Switch it on
 
-1. Set `METRICS_PASSWORD` in `deploy/.env` (`make_env.sh` generates it for a new install; on an older install set it yourself, for example with `openssl rand -hex 24`) and restart the core service; when it is empty the endpoint is closed, and `dxos start` stops at the machine check with a FAIL line naming the missing variable.
+1. Set `METRICS_PASSWORD` in `deploy/.env` and restart the core service.
+   - `make_env.sh` generates it for a new install; on an older install set it yourself, for example `openssl rand -hex 24`.
+   - When it is empty the endpoint is closed, and `dxos start` stops at the machine check with a FAIL line naming the missing variable.
 2. Set `COMPOSE_FILE=docker-compose.yml:docker-compose.prometheus.yml` in `deploy/.env`, then run `dxos start`.
 3. Open `http://127.0.0.1:9090` and run the queries above.
 4. To switch it off, remove the `COMPOSE_FILE` line and run `docker compose up -d --remove-orphans`; to delete the stored metrics too, run `docker volume rm <project>_prometheus_data`.
@@ -225,5 +248,6 @@ The default stack does not run it and the core does not change.
 ## The monitoring screen
 
 The `monitor` service gathers the gateway log, `audit_log`, the Keycloak sign-in events and the state of the services into one screen `/monitor/` for ADMINs, with alerts through a webhook when one is configured.
-How to read it, how to trace an incident, the data, the alerts and the configuration are in [`backend/dx-monitor/README.md`](https://github.com/KhuongSpring/DX-OS/blob/main/backend/dx-monitor/README.md) (Vietnamese).
-A request of 10 seconds or more is recorded as `SLOW`, except when its path is in `monitor.gateway.slow-exempt-paths`; the list holds `/inbox/stream` by default, the inbox channel that is held open by design, and operators add other long-lived channels to it.
+- How to read it, how to trace an incident, the data, the alerts and the configuration are in [`backend/dx-monitor/README.md`](https://github.com/KhuongSpring/DX-OS/blob/main/backend/dx-monitor/README.md) (Vietnamese).
+- A request of 10 seconds or more is recorded as `SLOW`, except when its path is in `monitor.gateway.slow-exempt-paths`.
+- The list holds `/inbox/stream` by default, the inbox channel that is held open by design; operators add other long-lived channels to it.

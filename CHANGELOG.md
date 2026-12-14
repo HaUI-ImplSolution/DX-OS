@@ -19,13 +19,14 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ### Tài liệu
 
-- Trang tài liệu có thêm khu **Nhà phát triển** với sidebar riêng và trang giới thiệu bằng tiếng Việt và tiếng Anh.
-- Thanh bên của mục Tài liệu chia theo hành trình đọc (Bắt đầu, Xây dựng và tích hợp, Triển khai và vận hành, Kiến trúc, Tham chiếu) và nhớ nhóm nào đã thu gọn khi chuyển giữa Tài liệu và Nhà phát triển.
+- Site tài liệu có bốn tầng: trang chủ; các trang con Tính năng và Cách hoạt động ở thanh trên; trang giới thiệu **Nhà phát triển** (`/developers/`) với ví dụ gọi API, các nhóm API, ba cách nối và câu hỏi thường gặp; rồi tài liệu (`/docs/` về dự án, `/developers/docs/` về cài, nối, tích hợp và vận hành, mỗi nơi có trang chào và thanh bên riêng). Trong khu nhà phát triển, thanh trên đổi sang thanh trên riêng của khu đó.
 - Trang chủ của site tài liệu và cổng `/portal/` có lối vào **Nhà phát triển**.
 - Thư mục `docs/` chia theo hành trình đọc: `01_start`, `02_build`, `03_integrate`, `04_operate`, `05_reference`; bản tiếng Anh ở `docs/en/` theo cùng cấu trúc.
 - Đã gỡ các tài liệu riêng cho cuộc thi: hồ sơ trình bày, chỉ số mục tiêu, đối chiếu giáo trình, đánh giá, trang dành cho giám khảo, rà soát PoF và câu hỏi hội đồng; mục "Hồ sơ dự thi" ở thanh bên đổi thành "Tham chiếu". Trang chủ không còn nút tới bản chạy công khai mà dẫn tới hướng dẫn chạy thử.
 - Kịch bản trình diễn thành hướng dẫn chạy thử ở `docs/01_start/DEMO.md`, và hướng dẫn kiểm thử chuyển sang `docs/04_operate/TESTING.md`.
 - `docs/01_start/QUICKSTART.md` chỉ còn cách dùng DX-OS; việc nối vào ứng dụng có sẵn ở `docs/01_start/CONNECT.md`, và `docs/03_integrate/README.md` giúp chọn cách nối.
+- Hai trang chào dạng thẻ cho `/docs/` và `/developers/docs/`; trang tài liệu có tab mã theo ngôn ngữ, hộp ghi chú, nhãn phương thức, tìm kiếm chạy trong trình duyệt (tiếng Việt và tiếng Anh), nút sao chép Markdown, `llms.txt` và `openapi.json`.
+- Bảy trang mới cho người tích hợp, mỗi ví dụ mã đã chạy với bản cài trên máy: Xác thực (lấy token, gọi API bằng curl, Python, Node.js, Java và PHP), API dữ liệu, Mã lỗi và giới hạn tốc độ, Nhận webhook (bên nhận bằng bốn ngôn ngữ), Sinh thư viện client, Câu hỏi thường gặp và Changelog.
 
 ## [2.2.1] - 2026-12-07
 

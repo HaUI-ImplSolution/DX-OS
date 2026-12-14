@@ -1,0 +1,56 @@
+---
+slug: /
+---
+
+# Tài liệu cho nhà phát triển
+
+Phần này dành cho người cài DX-OS, viết mô hình, nối phần mềm của mình vào DX-OS và vận hành nó.
+Đi từ một lệnh cài đến lúc ứng dụng của bạn tạo, đọc và duyệt hồ sơ qua API, rồi nhận sự kiện bằng webhook.
+
+## Bắt đầu trong ba bước
+
+<Start>
+  <StartStep to="/developers/docs/bat-dau-nhanh" title="Cài và chạy">Một lệnh dựng cả hệ thống trên máy của bạn.</StartStep>
+  <StartStep to="/developers/docs/viet-mo-hinh" title="Viết mô hình">Khai báo nghiệp vụ của bạn trong một tệp YAML.</StartStep>
+  <StartStep to="/developers/docs/noi-ung-dung" title="Nối ứng dụng">Cấp tài khoản máy, lấy token, gọi API.</StartStep>
+</Start>
+
+## Tích hợp
+
+<Cards columns={3}>
+  <Card to="/developers/docs/tich-hop-ung-dung" kicker="Chọn cách nối" title="Tích hợp ứng dụng của bạn">Gọi API, nhận webhook, giao diện riêng, người dùng sẵn có.</Card>
+  <Card to="/developers/docs/xac-thuc" kicker="Bắt đầu gọi" title="Xác thực">Cấp client, lấy token, gọi API bằng curl, Python, Node.js, Java và PHP.</Card>
+  <Card to="/developers/docs/api" kicker="Tham chiếu" title="API">Bảng đường dẫn; OpenAPI riêng của từng mô hình.</Card>
+  <Card to="/developers/docs/du-lieu" kicker="Tham chiếu" title="API dữ liệu">Danh sách, lọc, tìm, sửa có kiểm phiên bản, khóa chống gửi trùng.</Card>
+  <Card to="/developers/docs/ma-loi" kicker="Tham chiếu" title="Mã lỗi và giới hạn tốc độ">Khung phản hồi, từng mã lỗi và giới hạn tốc độ.</Card>
+  <Card to="/developers/docs/webhook" kicker="Sự kiện" title="Webhook">Bật, kiểm chữ ký, khử trùng; ví dụ bên nhận bằng bốn ngôn ngữ.</Card>
+  <Card to="/developers/docs/thu-vien-client" kicker="Công cụ" title="Sinh thư viện client">Từ OpenAPI của mô hình sang Python, TypeScript, Java.</Card>
+  <Card to="/developers/docs/tich-hop" kicker="Sự kiện" title="DX-OS báo ra hệ thống ngoài">Đích, chat, kiểm tra trước, lịch sử chống sửa, hồ dữ liệu.</Card>
+  <Card to="/developers/docs/mo-rong" kicker="Mở rộng" title="Viết phần mở rộng">Dịch vụ riêng gọi API, bên nhận webhook, giao diện ngoài.</Card>
+  <Card to="/developers/docs/bao-cao" kicker="Báo cáo" title="Kết nối công cụ báo cáo">Vai chỉ đọc `report_ro` cho công cụ phân tích.</Card>
+</Cards>
+
+## Vận hành
+
+<Cards columns={4}>
+  <Card to="/developers/docs/van-hanh" title="Cài đặt và vận hành">Lệnh dxos, sao lưu, nâng cấp, quét mã độc.</Card>
+  <Card to="/developers/docs/trien-khai" title="Triển khai lên máy chủ">Tên miền, HTTPS và các cổng cần mở.</Card>
+  <Card to="/developers/docs/giam-sat" title="Giám sát và nhật ký">Log, giới hạn tốc độ, audit.</Card>
+  <Card to="/developers/docs/cau-hinh-va-tai" title="Cấu hình và tải">Số người dùng và cấu hình nhỏ nhất.</Card>
+</Cards>
+
+## Hỗ trợ
+
+<Cards columns={3}>
+  <Card to="/developers/docs/trinh-dien" kicker="Môi trường thử" title="Chạy thử">Một lệnh dựng bản chạy thử với tài khoản và hồ sơ mẫu.</Card>
+  <Card to="/developers/docs/hoi-dap" title="Câu hỏi thường gặp">Lỗi hay gặp khi cài, nối và gọi API.</Card>
+  <Card to="/developers/docs/changelog" title="Changelog">Những gì đổi ở từng phiên bản.</Card>
+</Cards>
+
+## Cho công cụ đọc tài liệu
+
+Mô tả API ở dạng máy đọc: [openapi.json](https://khuongspring.github.io/DX-OS/openapi.json).
+Danh sách các trang ở dạng Markdown cho công cụ AI: [llms.txt](https://khuongspring.github.io/DX-OS/llms.txt).
+Mỗi trang có nút **Sao chép Markdown** ở đầu trang.
+
+Tổng quan về dự án, tính năng và kiến trúc ở mục [Tài liệu](/docs/).

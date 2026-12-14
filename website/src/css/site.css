@@ -1,0 +1,63 @@
+/* SPDX-FileCopyrightText: 2026 HaUI-ImplSolution */
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Pages that sit beside the home page (src/components/Site): they reuse its styles and add a few parts. */
+.dxl-sub section{padding:64px 0}
+.dxl-sub .hero{padding:64px 0 24px}
+.dxl-sub .hero:not(:has(.hero-grid)) .wrap{max-width:860px}
+.dxl-sub .hero .vis{min-width:0}
+.dxl-sub .hero:has(.hero-grid) .wrap{width:min(1480px,calc(100% - 40px))}
+.dxl-sub .hero-grid{grid-template-columns:minmax(500px,560px) minmax(0,1fr);gap:40px}
+.dxl-sub .hero-grid .cta{flex-wrap:nowrap;gap:10px}
+.dxl-sub .hero-grid .cta .btn{white-space:nowrap;padding-inline:18px}
+@media(max-width:1100px){.dxl-sub .hero-grid{grid-template-columns:minmax(0,1fr)}.dxl-sub .hero-grid .cta{flex-wrap:wrap}}
+.dxl-sub .bento--2{grid-template-columns:repeat(2,1fr)}
+.dxl-sub .bento--2 .tile,.dxl-sub .bento--3 .tile,.dxl-sub .bento--4 .tile{grid-column:auto}
+.dxl-sub .bento--3{grid-template-columns:repeat(3,1fr)}
+.dxl-sub .bento--4{grid-template-columns:repeat(4,1fr)}
+.dxl-sub .tile--link{display:block;color:inherit}
+.dxl-sub .tile--link:hover{color:inherit}
+.dxl-sub .tile-tag{display:inline-block;margin-top:12px;padding:2px 9px;border-radius:8px;background:var(--card2);border:1px solid var(--border);font-family:var(--mono);font-size:.74rem;color:var(--accent)}
+.dxl-sub .steps--4{grid-template-columns:repeat(4,1fr)}
+.dxl-sub .step-code{display:inline-block;margin-top:10px;padding:5px 10px;border-radius:9px;background:var(--code);color:#d7dcff;font-family:var(--mono);font-size:.78rem;max-width:100%;overflow-x:auto}
+.dxl-sub .group{margin-top:34px}
+.dxl-sub .group h3{margin:0 0 14px;font-size:1.25rem}
+.dxl-sub .codewin{width:100%}
+.dxl-sub .codewin .win-bar{position:relative}
+.dxl-sub .codewin-copy{margin-left:auto;border:1px solid rgba(160,175,255,.3);background:transparent;color:#c9d3ff;border-radius:8px;padding:2px 10px;font-size:.72rem}
+.dxl-sub .codewin-tabs{display:flex;gap:2px;padding:8px 10px 0;background:#0a0e27;border-bottom:1px solid rgba(160,175,255,.15)}
+.dxl-sub .codewin-tabs button{border:0;background:transparent;color:#8d97cf;padding:6px 12px;font-size:.78rem;font-family:var(--mono);border-bottom:2px solid transparent}
+.dxl-sub .codewin-tabs button.on{color:#fff;border-bottom-color:#8da2fb}
+.dxl-sub pre.codewin-code{overflow:auto;white-space:pre;min-height:300px;max-height:520px;background:#0a0e27;font-size:.88rem;line-height:1.6}
+.dxl-sub .faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.dxl-sub .faq details{border:1px solid var(--border);background:var(--card);border-radius:14px;padding:16px 20px}
+.dxl-sub .faq summary{cursor:pointer;font-weight:700}
+.dxl-sub .faq p{margin-top:10px;color:var(--muted)}
+.dxl-sub .example{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center;margin-bottom:46px}
+.dxl-sub .example h3{margin:0 0 10px;font-size:1.4rem}
+.dxl-sub .example p{color:var(--muted);margin-bottom:14px}
+.dxl-sub .layers{display:grid;gap:14px;max-width:900px;margin:0 auto}
+.dxl-sub .layer{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:20px 24px;border:1px solid var(--border);background:var(--card);border-radius:16px}
+.dxl-sub .layer b{font-size:1.05rem;color:var(--accent)}
+.dxl-sub .layer p{color:var(--muted)}
+@media (max-width:980px){
+  .dxl-sub .bento--3,.dxl-sub .bento--4,.dxl-sub .steps--4{grid-template-columns:repeat(2,1fr)}
+  .dxl-sub .example{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .dxl-sub .bento--2,.dxl-sub .bento--3,.dxl-sub .bento--4,.dxl-sub .steps--4{grid-template-columns:minmax(0,1fr)}
+  .dxl-sub .layer{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Groups of features: compact cards with short items; they take the hover of .tile. */
+.dxl-sub .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dxl-sub .fgrid .tile{grid-column:auto;display:block;color:inherit;padding:24px}
+.dxl-sub .fgrid .tile:hover{text-decoration:none}
+.dxl-sub .fcard .fno{font-family:var(--mono);font-size:.78rem;color:var(--accent)}
+.dxl-sub .fcard h3{margin:8px 0 6px;font-size:1.18rem}
+.dxl-sub .fcard p{margin:0 0 16px;color:var(--muted);font-size:.94rem;line-height:1.55}
+.dxl-sub .fcard .go{display:inline-block;margin-top:14px;font-size:.84rem;color:var(--accent);font-weight:600}
+.dxl-sub .fpills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.dxl-sub .fpills li{padding:5px 11px;border-radius:999px;border:1px solid var(--border);background:var(--bg);font-size:.8rem}
+.dxl-sub .fpills--wide{justify-content:center;gap:10px}
+.dxl-sub .fpills--wide li{padding:8px 16px;font-size:.9rem}
+@media(max-width:900px){.dxl-sub .fgrid{grid-template-columns:1fr}}

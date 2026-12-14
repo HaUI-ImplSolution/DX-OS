@@ -1,0 +1,56 @@
+---
+slug: /
+---
+
+# Developer documentation
+
+This part is for the people who install DX-OS, write models, connect their own software to DX-OS and run it.
+It goes from one install command to your application creating, reading and approving records through the API, and then receiving events by webhook.
+
+## Start in three steps
+
+<Start>
+  <StartStep to="/developers/docs/bat-dau-nhanh" title="Install and run">One command builds the whole system on your machine.</StartStep>
+  <StartStep to="/developers/docs/viet-mo-hinh" title="Write a model">Declare your business in one YAML file.</StartStep>
+  <StartStep to="/developers/docs/noi-ung-dung" title="Connect your application">Get a machine account, a token, and call the API.</StartStep>
+</Start>
+
+## Integrate
+
+<Cards columns={3}>
+  <Card to="/developers/docs/tich-hop-ung-dung" kicker="Choose a way" title="Integrating your application">Call the API, receive webhooks, a separate interface, existing users.</Card>
+  <Card to="/developers/docs/xac-thuc" kicker="Start calling" title="Authentication">Give a client, get a token, call the API with curl, Python, Node.js, Java and PHP.</Card>
+  <Card to="/developers/docs/api" kicker="Reference" title="API">The table of paths; the OpenAPI of each model.</Card>
+  <Card to="/developers/docs/du-lieu" kicker="Reference" title="Data API">List, filter, search, edits that check the version, the key against duplicates.</Card>
+  <Card to="/developers/docs/ma-loi" kicker="Reference" title="Error codes and rate limits">The response frame, each error code and the rate limit.</Card>
+  <Card to="/developers/docs/webhook" kicker="Events" title="Webhooks">Turn on, check the signature, drop repeats; receivers in four languages.</Card>
+  <Card to="/developers/docs/thu-vien-client" kicker="Tools" title="Generate a client library">From the OpenAPI of a model to Python, TypeScript, Java.</Card>
+  <Card to="/developers/docs/tich-hop" kicker="Events" title="DX-OS reports to outside systems">Targets, chat, checks before a change, tamper-evident history, the data lake.</Card>
+  <Card to="/developers/docs/mo-rong" kicker="Extend" title="Writing extensions">A service that calls the API, a webhook receiver, an outside interface.</Card>
+  <Card to="/developers/docs/bao-cao" kicker="Reporting" title="Connecting a reporting tool">The read-only role report_ro for analysis tools.</Card>
+</Cards>
+
+## Operate
+
+<Cards columns={4}>
+  <Card to="/developers/docs/van-hanh" title="Install and operations">The dxos commands, backup, upgrade, virus scanning.</Card>
+  <Card to="/developers/docs/trien-khai" title="Deploy to a server">Domain name, HTTPS and the ports to open.</Card>
+  <Card to="/developers/docs/giam-sat" title="Monitoring and logs">Logs, rate limits, audit.</Card>
+  <Card to="/developers/docs/cau-hinh-va-tai" title="Sizing and load">Concurrent users and the smallest configuration.</Card>
+</Cards>
+
+## Support
+
+<Cards columns={3}>
+  <Card to="/developers/docs/trinh-dien" kicker="Sandbox" title="Try it">One command builds a trial with sample accounts and records.</Card>
+  <Card to="/developers/docs/hoi-dap" title="Frequently asked questions">Common problems when installing, connecting and calling the API.</Card>
+  <Card to="/developers/docs/changelog" title="Changelog">What changed in each version.</Card>
+</Cards>
+
+## For tools that read documentation
+
+The API in a machine-readable form: [openapi.json](https://khuongspring.github.io/DX-OS/openapi.json).
+The pages as a Markdown list for AI tools: [llms.txt](https://khuongspring.github.io/DX-OS/llms.txt).
+Each page has a **Copy Markdown** button at the top.
+
+For the project, its features and its architecture, see [Docs](/docs/).

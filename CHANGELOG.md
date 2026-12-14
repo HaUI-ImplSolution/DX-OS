@@ -7,6 +7,12 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ## [Unreleased]
 
+### Triển khai
+
+- Repository chuyển sang `KhuongSpring/DX-OS`: trang tài liệu ở `khuongspring.github.io/DX-OS`, image ở `ghcr.io/khuongspring/dxos-*`.
+  `install.sh` mặc định kéo image từ địa chỉ mới, và `dxos update` đổi `DXOS_IMAGE_PREFIX` cũ trong `deploy/.env` sang địa chỉ mới.
+  Link cũ tới repository, issue và PR tự chuyển hướng; trang tài liệu cũ chuyển sang địa chỉ mới.
+
 ### Giao diện
 
 - Thanh trên của web có dấu "?" mở một hướng dẫn ngắn đi kèm bản cài, đọc được khi không có mạng, mỗi mục dẫn tới trang đầy đủ của tài liệu.

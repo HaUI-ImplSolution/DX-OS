@@ -29,7 +29,7 @@ Làm lần lượt sáu bước trên máy chủ, thay `ten-mien.example` bằng
 ### 1. Cài DX-OS
 
 ```bash
-curl -fsSL https://github.com/HaUI-ImplSolution/DX-OS/releases/latest/download/dxos-install.sh | bash
+curl -fsSL https://github.com/KhuongSpring/DX-OS/releases/latest/download/dxos-install.sh | bash
 ```
 
 Bộ cài chép tệp vào `~/.dxos` và chưa khởi động gì.

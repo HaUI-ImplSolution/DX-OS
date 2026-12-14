@@ -220,10 +220,10 @@ The default stack does not run it and the core does not change.
 - One Prometheus, with no replicas; the metrics exist only from the moment the overlay is switched on.
 - No dashboard is bundled; for your own dashboard connect your tool to Prometheus or read the endpoint directly.
 - There is no Alertmanager; the suggested alert rules above must be added by the operator to their own Prometheus.
-- The licenses of the image and the components that come with it are in the note on Prometheus in [`DEPENDENCIES.txt`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/DEPENDENCIES.txt).
+- The licenses of the image and the components that come with it are in the note on Prometheus in [`DEPENDENCIES.txt`](https://github.com/KhuongSpring/DX-OS/blob/main/DEPENDENCIES.txt).
 
 ## The monitoring screen
 
 The `monitor` service gathers the gateway log, `audit_log`, the Keycloak sign-in events and the state of the services into one screen `/monitor/` for ADMINs, with alerts through a webhook when one is configured.
-How to read it, how to trace an incident, the data, the alerts and the configuration are in [`backend/dx-monitor/README.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/backend/dx-monitor/README.md) (Vietnamese).
+How to read it, how to trace an incident, the data, the alerts and the configuration are in [`backend/dx-monitor/README.md`](https://github.com/KhuongSpring/DX-OS/blob/main/backend/dx-monitor/README.md) (Vietnamese).
 A request of 10 seconds or more is recorded as `SLOW`, except when its path is in `monitor.gateway.slow-exempt-paths`; the list holds `/inbox/stream` by default, the inbox channel that is held open by design, and operators add other long-lived channels to it.

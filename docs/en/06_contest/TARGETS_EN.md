@@ -26,7 +26,7 @@ To run it: `python3 tools/count_own_code.py <folder>` (add `--json` for the mach
 
 ## Own code
 
-The ten bundled model templates ([`templates/`](https://github.com/HaUI-ImplSolution/DX-OS/tree/main/backend/dx-engine/src/main/resources/templates)) hold 285 lines of declaration and 0 lines of own code.
+The ten bundled model templates ([`templates/`](https://github.com/KhuongSpring/DX-OS/tree/main/backend/dx-engine/src/main/resources/templates)) hold 285 lines of declaration and 0 lines of own code.
 Seven templates are at level 1 and three at level 2.
 
 | Template | Level | Declaration lines |

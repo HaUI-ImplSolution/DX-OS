@@ -12,7 +12,7 @@
 	<artifactId>dx-model</artifactId>
 	<name>dx-model</name>
 	<description>Model file format: reader and validator, no Spring</description>
-	<url>https://github.com/HaUI-ImplSolution/DX-OS/tree/main/backend/dx-model</url>
+	<url>https://github.com/KhuongSpring/DX-OS/tree/main/backend/dx-model</url>
 	<dependencies>
 		<dependency>
 			<groupId>org.yaml</groupId>

@@ -181,7 +181,7 @@ Mọi mục "Hướng thiết kế gợi ý" và "Thứ tự hiện gợi ý" ch
   - Bước tiếp theo: "**Một sandbox nhỏ để thử tính khả thi và nhu cầu. Mời một đơn vị chạy thử một quy trình thật**, ví dụ duyệt hoàn tiền hay duyệt chi."
   - Câu kết: "**Lõi chạy được hôm nay → kho kỹ năng → mạng tri thức.**"
   - Dải chốt: "**Đổi nghiệp vụ là đổi tệp, không đổi mã.**"
-  - Mã QR và địa chỉ: <https://github.com/HaUI-ImplSolution/DX-OS>
+  - Mã QR và địa chỉ: <https://github.com/KhuongSpring/DX-OS>
 - **Hướng thiết kế gợi ý:** Lời mời vào sandbox là thứ nổi nhất; câu chốt là thứ cuối cùng người nghe thấy.
 - **Thứ tự hiện gợi ý:** 1) dòng thật; 2) bước tiếp theo; 3) câu kết; 4) dải chốt và mã QR.
 
@@ -210,7 +210,7 @@ Mọi mục "Hướng thiết kế gợi ý" và "Thứ tự hiện gợi ý" ch
 | Bộ biểu tượng đơn giản | Slide 3, 6, 8 | Dấu hỏi trên lịch sử, ổ khóa, hòn đảo, người, bản đồ |
 | Thang năm bậc | Slide 4, 5, 6, 7, 8 | Phân biệt đã chạy, một phần và hướng phát triển |
 | Sơ đồ mạng tri thức | Slide 8 | Nhiều kho, bản đồ ở giữa, ba bước |
-| Mã QR tới kho mã | Slide 10 | Tạo từ <https://github.com/HaUI-ImplSolution/DX-OS> |
+| Mã QR tới kho mã | Slide 10 | Tạo từ <https://github.com/KhuongSpring/DX-OS> |
 | Ảnh động kiến trúc (tùy chọn) | Slide 9 | `website/docs/images/video/architecture.gif` |
 
 ## Kiểm khớp với lời nói

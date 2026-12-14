@@ -1,31 +1,31 @@
 {
   "ARCHITECTURE.md": {
-    "vi": "b6dabc70341012bc",
-    "en": "114e73340ef5f0a9"
+    "vi": "202125950ca4f0e0",
+    "en": "3b3ea6364a77838a"
   },
   "README.md": {
-    "vi": "3a5d834ea192f364",
-    "en": "9bb259dc098db25b"
+    "vi": "2766a27186eafa3e",
+    "en": "dbed7cc224f75331"
   },
   "docs/01_start/CONNECT.md": {
     "vi": "085c65b6493f017c",
-    "en": "2a8df7ebf79fe534"
+    "en": "068fc1f404bba803"
   },
   "docs/01_start/FEATURES.md": {
-    "vi": "6e9e5cbb217b9ba1",
-    "en": "43bdfa3420ffbf78"
+    "vi": "f2dde7db80b64379",
+    "en": "85f55ab0ba8535ad"
   },
   "docs/01_start/GLOSSARY.md": {
-    "vi": "0b405d3fe5595105",
-    "en": "33c89b5bfa916614"
+    "vi": "4e5e6391229355af",
+    "en": "aba05d6c537231d9"
   },
   "docs/01_start/QUICKSTART.md": {
-    "vi": "8aeb77eca6fb6fae",
-    "en": "4197d6bfa780467c"
+    "vi": "2d9c8df877f110f5",
+    "en": "9ca603e05a620fd8"
   },
   "docs/02_build/MODEL.md": {
     "vi": "b5d8506650674e0c",
-    "en": "61892ad1897b8f7f"
+    "en": "34de4b7794a22d7d"
   },
   "docs/03_integrate/API.md": {
     "vi": "99009b625836dc05",
@@ -33,15 +33,15 @@
   },
   "docs/03_integrate/EXTENSIONS.md": {
     "vi": "5d6b6234336e1586",
-    "en": "ec9004b0ccaaf3e8"
+    "en": "94e4ee883bf206f0"
   },
   "docs/03_integrate/INTEGRATIONS.md": {
     "vi": "a4d5d79bb7809657",
-    "en": "ea912262d75e4acb"
+    "en": "d5d3be7aff6ab16f"
   },
   "docs/03_integrate/README.md": {
     "vi": "a07625788153f4d8",
-    "en": "83a38968b18d7e0c"
+    "en": "c6b8fe46c1d28cde"
   },
   "docs/03_integrate/REPORTING.md": {
     "vi": "eb8ce4a635b12dc4",
@@ -49,11 +49,11 @@
   },
   "docs/04_operate/COMPATIBILITY.md": {
     "vi": "79b12565c359036a",
-    "en": "57debac2022d6a3f"
+    "en": "93835cb7f43bfd12"
   },
   "docs/04_operate/MONITORING.md": {
     "vi": "5c36bd248311deec",
-    "en": "351c4fd5e6bb1e4c"
+    "en": "d043cb23384df765"
   },
   "docs/04_operate/SIZING.md": {
     "vi": "0b71ac8204686d12",
@@ -61,11 +61,11 @@
   },
   "docs/04_operate/STORAGE.md": {
     "vi": "381f800aa311f63b",
-    "en": "e735efe6e76c9664"
+    "en": "d76724df5592523d"
   },
   "docs/06_contest/TARGETS.md": {
     "vi": "1e671d999bac9460",
-    "en": "e268b1952d3ca9c5"
+    "en": "a2137ff946de20c6"
   },
   "website/docs/hinh-anh.mdx": {
     "vi": "41edc8a897e53b20",
@@ -76,16 +76,16 @@
     "en": "62956b4b216a149b"
   },
   "website/docs/huong-dan/nguoi-trien-khai.md": {
-    "vi": "61a3dac2ce417006",
-    "en": "af30110d506237fe"
+    "vi": "2073c930458da423",
+    "en": "b4473ba6b3c2b65a"
   },
   "website/docs/huong-dan/nguoi-xu-ly.md": {
     "vi": "0a22e5f7cfb938ac",
     "en": "b8a0a64f8cbe403a"
   },
   "website/docs/intro.md": {
-    "vi": "cc55dc6fa6cfe59a",
-    "en": "5661b49fb68473b7"
+    "vi": "9f53ebaa42934bf8",
+    "en": "cc5dbae8e1f17740"
   },
   "website/docs/nha-phat-trien.md": {
     "vi": "5a7e7fae7d380028",

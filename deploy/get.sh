@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Downloads a DX-OS release, checks its SHA-256 and installs it; published with each release as dxos-install.sh.
 #
-#   curl -fsSL https://github.com/HaUI-ImplSolution/DX-OS/releases/latest/download/dxos-install.sh | bash
+#   curl -fsSL https://github.com/KhuongSpring/DX-OS/releases/latest/download/dxos-install.sh | bash
 #   bash get.sh [--version vX.Y.Z] [--prefix DIR] [--file dx-os-X.Y.Z.tar.gz] [--upgrade]
 #
 # --version picks a release (default: the latest), --prefix the install directory (default $DXOS_HOME or ~/.dxos),
@@ -12,7 +12,7 @@
 # Needs Docker with Compose v2, curl, tar and sha256sum or shasum.
 set -euo pipefail
 
-REPO="HaUI-ImplSolution/DX-OS"
+REPO="KhuongSpring/DX-OS"
 VERSION=""
 PREFIX="${DXOS_HOME:-$HOME/.dxos}"
 FILE=""

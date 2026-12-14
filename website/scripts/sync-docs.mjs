@@ -16,7 +16,7 @@ import {fileURLToPath} from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const out = join(root, 'website', 'docs', 'tai-lieu');
 const outEnglish = join(root, 'website', 'i18n', 'en', 'docusaurus-plugin-content-docs', 'current', 'tai-lieu');
-const github = 'https://github.com/HaUI-ImplSolution/DX-OS';
+const github = 'https://github.com/KhuongSpring/DX-OS';
 const branch = 'main';
 
 // Repository path -> name of the page, its label in the sidebar and its label in the English sidebar.

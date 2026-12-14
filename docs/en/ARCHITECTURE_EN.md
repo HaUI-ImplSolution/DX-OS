@@ -1,7 +1,7 @@
 # Architecture
 
 The core takes a model file and serves the business that the file declares.
-The design direction and the full scope are in [`docs/dynamic-core/README.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/README.md) (Vietnamese); this document describes what already runs.
+The design direction and the full scope are in [`docs/dynamic-core/README.md`](https://github.com/KhuongSpring/DX-OS/blob/main/docs/dynamic-core/README.md) (Vietnamese); this document describes what already runs.
 
 ## 1. Three tiers
 
@@ -26,7 +26,7 @@ The design direction and the full scope are in [`docs/dynamic-core/README.md`](h
 
 ## 3. Identity and tokens
 
-Keycloak keeps the accounts, the passwords and the roles; the realm `dxos` is imported once from [`sso/realm-dxos.json`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/sso/realm-dxos.json).
+Keycloak keeps the accounts, the passwords and the roles; the realm `dxos` is imported once from [`sso/realm-dxos.json`](https://github.com/KhuongSpring/DX-OS/blob/main/sso/realm-dxos.json).
 
 | Client | Used for |
 |---|---|
@@ -43,7 +43,7 @@ Keycloak keeps the accounts, the passwords and the roles; the realm `dxos` is im
 - The platform role `ADMIN` is in `realm_access`, the roles of a model in `resource_access.dxos-m-<model>.roles`, and the unit in the claim `groups`.
 - APISIX checks the token at the edge; the backend checks the signature, the expiry and the audience `dxos-api` again.
 - Roles and units are read from the signed token, so a change of role or unit takes effect after at most about 5 minutes (a token lives for 300 seconds).
-- The Admin API of Keycloak 26.8 accepts only a token whose audience is its own, so `dxos-backend-admin` carries the scope `kc-admin-api`; see [`sso/README.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/sso/README.md) (Vietnamese).
+- The Admin API of Keycloak 26.8 accepts only a token whose audience is its own, so `dxos-backend-admin` carries the scope `kc-admin-api`; see [`sso/README.md`](https://github.com/KhuongSpring/DX-OS/blob/main/sso/README.md) (Vietnamese).
 - Projects (`engine.project`, `engine.model_project`, `engine.client_project`) group models and outside applications for administration; tokens and the permission to read and write data know nothing about projects, so a project is not an isolation boundary.
 - Members (`engine.project_member`, level `MEMBER` or `ADMIN`) divide the administration of users: the backend reads the scope of the caller from the database on every request (`UserScope`), so a project administrator sees and assigns only the roles of the models in their own project, and a change of level takes effect at once, without waiting for the token to expire.
 
@@ -203,8 +203,8 @@ Flowable sets the `search_path` of the connection it uses to `engine` and does n
   The Keycloak Admin Console is not opened to the gateway by default.
 - The gateway checks the token for every API route; the routes that do not check a token are in a public list checked by `e2e/api/check_routes.py`.
 - `dxos start <file>...` brings model files in through `deploy/model/` and prints the result of `ModelBootstrap` for each file.
-- The service [`assistant/`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/assistant/README.md) (Vietnamese) suggests the value of a field, reading and writing through the Core API with the sign-in session of the user.
-  Its model is a Vietnamese record classifier that the team trained ([`tools/classifier/`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/tools/classifier/README.md), Vietnamese), running inside the process on the CPU with the weights packaged in the image.
+- The service [`assistant/`](https://github.com/KhuongSpring/DX-OS/blob/main/assistant/README.md) (Vietnamese) suggests the value of a field, reading and writing through the Core API with the sign-in session of the user.
+  Its model is a Vietnamese record classifier that the team trained ([`tools/classifier/`](https://github.com/KhuongSpring/DX-OS/blob/main/tools/classifier/README.md), Vietnamese), running inside the process on the CPU with the weights packaged in the image.
   It has its own SQLite and does not access the business database.
   It runs on an internal network with no route to the Internet.
   The Core checks the permissions together with `modelVersion` and `version` in the write transaction.
@@ -240,7 +240,7 @@ The path of a model draft authored with AI:
 ## 14. Decisions made
 
 Each decision is recorded in a template: context, options, decision, consequence.
-The reasons for choosing each tool are on the [components page](https://haui-implsolution.github.io/DX-OS/docs/dependencies) (Vietnamese); this section records only the decisions about structure.
+The reasons for choosing each tool are on the [components page](https://khuongspring.github.io/DX-OS/docs/dependencies) (Vietnamese); this section records only the decisions about structure.
 
 ### QĐ-1: The common API reads the model at run time
 
@@ -318,4 +318,4 @@ The reasons for choosing each tool are on the [components page](https://haui-imp
 - **Consequences:** with the service off the platform runs as before.
   The AI service is chosen by whoever runs the install and is not part of the product.
   Whoever hands a terminal or an administrator password to an agent lets it go around this boundary.
-  [The authoring service](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/authoring/README.md) (Vietnamese)
+  [The authoring service](https://github.com/KhuongSpring/DX-OS/blob/main/authoring/README.md) (Vietnamese)

@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: Apache-2.0
 // Text of the landing page in both languages. A part between asterisks is shown with the gradient.
 
-export const REPO = 'https://github.com/HaUI-ImplSolution/DX-OS';
+export const REPO = 'https://github.com/KhuongSpring/DX-OS';
 export const DEMO_APP = 'https://khuongdev.io.vn/';
 export const DEMO_PORTAL = 'https://khuongdev.io.vn/portal';
 export const PASSWORD_DOC = '/docs/tai-lieu/trinh-dien#phương-án-dự-phòng-bản-công-khai';
 export const INSTALL_COMMAND =
-  'curl -fsSL https://github.com/HaUI-ImplSolution/DX-OS/releases/latest/download/dxos-install.sh | bash';
+  'curl -fsSL https://github.com/KhuongSpring/DX-OS/releases/latest/download/dxos-install.sh | bash';
 
 export const content = {
   vi: {

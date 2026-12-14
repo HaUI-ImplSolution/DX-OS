@@ -9,7 +9,7 @@ To connect DX-OS to an application you already have, see [`CONNECT_EN.md`](./CON
 You need a Linux machine (or Windows with WSL2) with Docker and Docker Compose v2.
 
 ```bash
-curl -fsSL https://github.com/HaUI-ImplSolution/DX-OS/releases/latest/download/dxos-install.sh | bash
+curl -fsSL https://github.com/KhuongSpring/DX-OS/releases/latest/download/dxos-install.sh | bash
 dxos start
 ```
 
@@ -19,7 +19,7 @@ Open `http://localhost:9080/console`, sign in as `admin` and change the password
 ## Step 2. Apply the model
 
 The model is a YAML file that describes which fields a record has, who may do what, and how the approval goes.
-Save the text below as `dxos.yaml` in a working folder of your own (or download the sample file: `curl -fsSLO https://raw.githubusercontent.com/HaUI-ImplSolution/DX-OS/main/examples/order_approval/dxos.yaml`):
+Save the text below as `dxos.yaml` in a working folder of your own (or download the sample file: `curl -fsSLO https://raw.githubusercontent.com/KhuongSpring/DX-OS/main/examples/order_approval/dxos.yaml`):
 
 ```yaml
 format: 1

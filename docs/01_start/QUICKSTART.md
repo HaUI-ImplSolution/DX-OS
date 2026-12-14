@@ -9,7 +9,7 @@ Nối DX-OS vào ứng dụng bạn đã có thì xem [`CONNECT.md`](./CONNECT.m
 Cần máy Linux (hoặc Windows có WSL2) đã cài Docker và Docker Compose v2.
 
 ```bash
-curl -fsSL https://github.com/HaUI-ImplSolution/DX-OS/releases/latest/download/dxos-install.sh | bash
+curl -fsSL https://github.com/KhuongSpring/DX-OS/releases/latest/download/dxos-install.sh | bash
 dxos start
 ```
 
@@ -19,7 +19,7 @@ Mở `http://localhost:9080/console`, đăng nhập bằng `admin` và đổi m�
 ## Bước 2. Áp dụng mô hình
 
 Mô hình là một tệp YAML mô tả hồ sơ có những trường nào, ai được làm gì và quy trình duyệt ra sao.
-Lưu đoạn sau thành `dxos.yaml` trong một thư mục làm việc của bạn (hoặc tải tệp mẫu: `curl -fsSLO https://raw.githubusercontent.com/HaUI-ImplSolution/DX-OS/main/examples/order_approval/dxos.yaml`):
+Lưu đoạn sau thành `dxos.yaml` trong một thư mục làm việc của bạn (hoặc tải tệp mẫu: `curl -fsSLO https://raw.githubusercontent.com/KhuongSpring/DX-OS/main/examples/order_approval/dxos.yaml`):
 
 ```yaml
 format: 1

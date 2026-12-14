@@ -7,8 +7,8 @@ Mọi người tham gia theo [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md).
 
 ## Báo lỗi và đề xuất
 
-- **Lỗi:** [tạo bug report](https://github.com/HaUI-ImplSolution/DX-OS/issues/new?template=bug_report.yml), ghi các bước tái hiện và phiên bản.
-- **Tính năng:** [tạo feature request](https://github.com/HaUI-ImplSolution/DX-OS/issues/new?template=feature_request.yml).
+- **Lỗi:** [tạo bug report](https://github.com/KhuongSpring/DX-OS/issues/new?template=bug_report.yml), ghi các bước tái hiện và phiên bản.
+- **Tính năng:** [tạo feature request](https://github.com/KhuongSpring/DX-OS/issues/new?template=feature_request.yml).
 - **Lỗ hổng bảo mật:** không đăng công khai, làm theo [`SECURITY.md`](./SECURITY.md).
 
 ## Dựng môi trường

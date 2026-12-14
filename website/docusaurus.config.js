@@ -13,9 +13,9 @@ const config = {
     v4: true,
   },
 
-  url: 'https://haui-implsolution.github.io',
+  url: 'https://khuongspring.github.io',
   baseUrl: '/DX-OS/',
-  organizationName: 'HaUI-ImplSolution',
+  organizationName: 'KhuongSpring',
   projectName: 'DX-OS',
 
   onBrokenLinks: 'throw',
@@ -47,7 +47,7 @@ const config = {
         docs: {
           sidebarPath: './sidebars.js',
           routeBasePath: 'docs',
-          editUrl: 'https://github.com/HaUI-ImplSolution/DX-OS/edit/Khuong/main/website/',
+          editUrl: 'https://github.com/KhuongSpring/DX-OS/edit/Khuong/main/website/',
         },
         blog: false,
         theme: {
@@ -71,8 +71,8 @@ const config = {
           {type: 'docSidebar', sidebarId: 'docs', position: 'left', label: 'Tài liệu'},
           {type: 'docSidebar', sidebarId: 'developers', position: 'left', label: 'Nhà phát triển'},
           {type: 'custom-localeSwitch', position: 'right'},
-          {href: 'https://github.com/HaUI-ImplSolution/DX-OS', label: 'Mã nguồn', position: 'right'},
-          {href: 'https://github.com/HaUI-ImplSolution/DX-OS/releases', label: 'Releases', position: 'right'},
+          {href: 'https://github.com/KhuongSpring/DX-OS', label: 'Mã nguồn', position: 'right'},
+          {href: 'https://github.com/KhuongSpring/DX-OS/releases', label: 'Releases', position: 'right'},
         ],
       },
       footer: {
@@ -81,20 +81,20 @@ const config = {
           {
             title: 'Dự án',
             items: [
-              {label: 'Repository', href: 'https://github.com/HaUI-ImplSolution/DX-OS'},
-              {label: 'Releases', href: 'https://github.com/HaUI-ImplSolution/DX-OS/releases'},
-              {label: 'Issues', href: 'https://github.com/HaUI-ImplSolution/DX-OS/issues'},
+              {label: 'Repository', href: 'https://github.com/KhuongSpring/DX-OS'},
+              {label: 'Releases', href: 'https://github.com/KhuongSpring/DX-OS/releases'},
+              {label: 'Issues', href: 'https://github.com/KhuongSpring/DX-OS/issues'},
             ],
           },
           {
             title: 'Trong repository',
             items: [
-              {label: 'README', href: 'https://github.com/HaUI-ImplSolution/DX-OS#readme'},
-              {label: 'ARCHITECTURE', href: 'https://github.com/HaUI-ImplSolution/DX-OS/blob/main/ARCHITECTURE.md'},
-              {label: 'CHANGELOG', href: 'https://github.com/HaUI-ImplSolution/DX-OS/blob/main/CHANGELOG.md'},
-              {label: 'LICENSE (Apache-2.0)', href: 'https://github.com/HaUI-ImplSolution/DX-OS/blob/main/LICENSE'},
-              {label: 'NOTICE', href: 'https://github.com/HaUI-ImplSolution/DX-OS/blob/main/NOTICE'},
-              {label: 'DEPENDENCIES', href: 'https://github.com/HaUI-ImplSolution/DX-OS/blob/main/DEPENDENCIES.txt'},
+              {label: 'README', href: 'https://github.com/KhuongSpring/DX-OS#readme'},
+              {label: 'ARCHITECTURE', href: 'https://github.com/KhuongSpring/DX-OS/blob/main/ARCHITECTURE.md'},
+              {label: 'CHANGELOG', href: 'https://github.com/KhuongSpring/DX-OS/blob/main/CHANGELOG.md'},
+              {label: 'LICENSE (Apache-2.0)', href: 'https://github.com/KhuongSpring/DX-OS/blob/main/LICENSE'},
+              {label: 'NOTICE', href: 'https://github.com/KhuongSpring/DX-OS/blob/main/NOTICE'},
+              {label: 'DEPENDENCIES', href: 'https://github.com/KhuongSpring/DX-OS/blob/main/DEPENDENCIES.txt'},
             ],
           },
         ],

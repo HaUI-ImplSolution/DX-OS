@@ -2,8 +2,8 @@
 
 Tài liệu này trả lời một câu hỏi: tính năng nào của lõi đã xong thật, căn cứ vào đâu.
 Mỗi yêu cầu của đề và mỗi tính năng của lõi được xếp một mức, kèm cách kiểm, bước CI, lệnh chạy lại và giới hạn đã biết.
-Cách chạy từng bài kiểm ở [`docs/06_contest/TESTING.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/06_contest/TESTING.md); tài liệu này không chép lại kết quả của từng lượt CI, xem tab Actions của repository.
-Việc chưa làm và giới hạn chấp nhận ở [Việc tồn đọng](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md).
+Cách chạy từng bài kiểm ở [`docs/06_contest/TESTING.md`](https://github.com/KhuongSpring/DX-OS/blob/main/docs/06_contest/TESTING.md); tài liệu này không chép lại kết quả của từng lượt CI, xem tab Actions của repository.
+Việc chưa làm và giới hạn chấp nhận ở [Việc tồn đọng](https://github.com/KhuongSpring/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md).
 
 ## Các mức
 
@@ -125,9 +125,9 @@ Mỗi script in `N/M passed` và thoát với mã 1 khi có kiểm hỏng; số 
 
 | Nội dung | Mức | Ghi chú |
 |---|---|---|
-| Hỏi đáp sinh câu trả lời và tác tử AI nghe sự kiện | Chưa làm | Chỉ có trợ lý đề xuất giá trị một trường; xem [Việc tồn đọng](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md), mục 4 |
-| Lớp truy vấn riêng trên kho Parquet | Chưa làm | Xem [Việc tồn đọng](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md), mục 3 |
-| Bản sao số | Chưa làm | Giới hạn chấp nhận, xem [Việc tồn đọng](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md), mục 4 |
+| Hỏi đáp sinh câu trả lời và tác tử AI nghe sự kiện | Chưa làm | Chỉ có trợ lý đề xuất giá trị một trường; xem [Việc tồn đọng](https://github.com/KhuongSpring/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md), mục 4 |
+| Lớp truy vấn riêng trên kho Parquet | Chưa làm | Xem [Việc tồn đọng](https://github.com/KhuongSpring/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md), mục 3 |
+| Bản sao số | Chưa làm | Giới hạn chấp nhận, xem [Việc tồn đọng](https://github.com/KhuongSpring/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md), mục 4 |
 | Nhiều bản backend sau gateway | Chưa làm | Chạy một bản; hai bản thì danh sách mô hình giữ lệch nhau sau một lần áp dụng |
 | Thao tác hoàn tất gọi ra hệ thống ngoài | Chưa làm | Ghi ở giới hạn chấp nhận của Việc tồn đọng: webhook của mô hình đã gửi trạng thái cũ, mới và hành động |
 | Người thật thử dựng hệ thống đầu tiên | Chưa làm | Bài thử và bản mô phỏng ở `docs/06_contest/TARGETS.md`; chưa có người quan sát |

@@ -29,7 +29,7 @@ Không có lỗi loại trừ: repository công khai, có `LICENSE`, đã có re
 
 | # | Điều kiện | Kết quả | Bằng chứng |
 |---|---|---|---|
-| 1 | Repository công khai, có web viewer | ✅ | `HaUI-ImplSolution/DX-OS`, `visibility: public`, API trả 200 không đăng nhập |
+| 1 | Repository công khai, có web viewer | ✅ | `KhuongSpring/DX-OS`, `visibility: public`, API trả 200 không đăng nhập |
 | 2 | Giấy phép OSI, có `LICENSE` toàn văn, có thông báo | ✅ | `LICENSE` Apache-2.0, GitHub nhận đúng `Apache-2.0`; `NOTICE`; `DEPENDENCIES.txt` |
 | 3 | Có release hoặc tag trước hạn nộp, không dùng định dạng độc quyền | ✅ | 14 release `v1.0.0` đến `v2.2.1`, trong đó 13 bản trước hạn nộp, mỗi release có `.tar.gz` |
 | 4 | Có hướng dẫn build và cài, chạy lại được | ✅ | `README.md` mục Bắt đầu nhanh; trên container Ubuntu 24.04 mới, Docker chưa có image nào: dựng từ bản clone và cài từ bản phát hành đều chạy được (tiêu chí 4) |
@@ -102,13 +102,13 @@ Bài kiểm tra bắt buộc làm trước ngày chấm, giả lập thao tác c
 
 ```bash
 cd /tmp && rm -rf pof-test && mkdir pof-test && cd pof-test
-git clone https://github.com/HaUI-ImplSolution/DX-OS.git && cd DX-OS
+git clone https://github.com/KhuongSpring/DX-OS.git && cd DX-OS
 deploy/make_env.sh
 cd deploy && docker compose up -d --build
 # Hệ thống phải lên đủ dịch vụ mà không sửa tệp mã nào.
 
 # Cài từ bản phát hành, ngoài thư mục mã nguồn
-curl -fsSL https://github.com/HaUI-ImplSolution/DX-OS/releases/latest/download/dxos-install.sh | bash
+curl -fsSL https://github.com/KhuongSpring/DX-OS/releases/latest/download/dxos-install.sh | bash
 dxos start
 ```
 
@@ -137,7 +137,7 @@ git ls-files | grep -E '(^|/)(vendor|third_party|node_modules)/|\.patch$' && ech
 | ✅ | Hướng dẫn đóng góp | `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, mẫu pull request | |
 | ✅ | Chính sách bảo mật | `SECURITY.md` | |
 | ✅ | Bảo vệ nhánh và tag | Hai ruleset đang `active` (API GitHub): `main` (cấm xóa, cấm ghi đè lịch sử, bắt buộc pull request, 16 check phải xanh; một đối tượng được bỏ qua) và `tags-v-immutable` (cấm sửa và xóa tag `v*`); khớp với `.github/rulesets/main.json` và `tags.json` | |
-| ✅ | Private vulnerability reporting | Đang bật: `GET /repos/HaUI-ImplSolution/DX-OS/private-vulnerability-reporting` trả `enabled: true`; cách báo ở `SECURITY.md` | |
+| ✅ | Private vulnerability reporting | Đang bật: `GET /repos/KhuongSpring/DX-OS/private-vulnerability-reporting` trả `enabled: true`; cách báo ở `SECURITY.md` | |
 
 ## 9. Lộ bí mật và dữ liệu cá nhân
 
@@ -163,7 +163,7 @@ git ls-files | grep -E '(^|/)(vendor|third_party|node_modules)/|\.patch$' && ech
 
 ## 11. Rà soát cuối cùng
 
-Danh sách việc làm trên bản phát hành cuối nằm ở [Việc tồn đọng](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md), mục 2.
+Danh sách việc làm trên bản phát hành cuối nằm ở [Việc tồn đọng](https://github.com/KhuongSpring/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md), mục 2.
 Lần kiểm ở các bảng trên không thay cho lần rà soát đó.
 
 ## 12. Phạm vi kiểm tra

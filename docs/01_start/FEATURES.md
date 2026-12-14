@@ -1,7 +1,7 @@
 # Tính năng
 
 Danh sách đầy đủ những gì DX-OS làm được, viết bằng lời thường.
-Mỗi tính năng đối chiếu với bài kiểm của nó ở [ma trận bằng chứng](https://haui-implsolution.github.io/DX-OS/docs/evidence-matrix); giới hạn đã biết ở [`BACKLOG.md`](../dynamic-core/BACKLOG.md).
+Mỗi tính năng đối chiếu với bài kiểm của nó ở [ma trận bằng chứng](https://khuongspring.github.io/DX-OS/docs/evidence-matrix); giới hạn đã biết ở [`BACKLOG.md`](../dynamic-core/BACKLOG.md).
 
 ## Khai báo mô hình
 

@@ -160,7 +160,7 @@ Test at least these cases:
 - Simulate an expired token, `429`, a timeout and `409` without retrying forever.
 - Rename or remove a field in a trial version of the model and let the contract tests show where the integration must change.
 
-[`examples/itot-simulator`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/examples/itot-simulator/README.md) shows an outside service that gets a machine token, creates a record, performs an action and avoids duplicate sends; it needs only Python 3.9 or later, so it runs on Windows too.
+[`examples/itot-simulator`](https://github.com/KhuongSpring/DX-OS/blob/main/examples/itot-simulator/README.md) shows an outside service that gets a machine token, creates a record, performs an action and avoids duplicate sends; it needs only Python 3.9 or later, so it runs on Windows too.
 With `--transport mqtt` it publishes readings to the broker of the [MQTT bridge](./INTEGRATIONS_EN.md#the-mqtt-bridge-optional), like a real device.
 The `setup` command of the example calls Keycloak itself so that the example runs on its own; a real deployment uses `dxos client add` so that the client appears in the administration and the data catalog.
 
@@ -232,7 +232,7 @@ This feed requires `ADMIN`; a client made with `dxos client add` is not granted 
 The changes of the administration are caught up with `GET /api/v1/events/admin` with the same conventions `after`, `size`, `next` and `more`.
 Keep the cursor only after the whole page has been stored successfully.
 
-[`examples/history-witness`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/examples/history-witness/README.md) shows reading all the pages, keeping the `eventId` with the `hash` outside the server and comparing them again later.
+[`examples/history-witness`](https://github.com/KhuongSpring/DX-OS/blob/main/examples/history-witness/README.md) shows reading all the pages, keeping the `eventId` with the `hash` outside the server and comparing them again later.
 
 ### 4. Package and upgrade
 
@@ -317,7 +317,7 @@ Do not load arbitrary JavaScript from a model or from a URL that a user typed.
 A service that only calls DX-OS does not need this route.
 Add a route only when users or other systems must call the extension service through the same entry point.
 
-Create `deploy/apisix/local.yaml` in the install from [`local.example.yaml`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/deploy/apisix/local.example.yaml); this file holds only the additions, and `common.yaml` is managed by the core.
+Create `deploy/apisix/local.yaml` in the install from [`local.example.yaml`](https://github.com/KhuongSpring/DX-OS/blob/main/deploy/apisix/local.example.yaml); this file holds only the additions, and `common.yaml` is managed by the core.
 The following example assumes the container `extension-worker` is in the same Docker network as APISIX:
 
 ```yaml

@@ -90,10 +90,10 @@ The full list is in [General principles](./EXTENSIONS_EN.md#general-principles).
 
 | Example | Shows |
 |---|---|
-| [`examples/order_approval`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/examples/order_approval/README.md) | A small application in Docker Compose: get a token, create a record, approve it |
-| [`examples/appliance-store`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/examples/appliance-store/README.md) | A real sales application, most steps done in the Console |
-| [`examples/itot-simulator`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/examples/itot-simulator/README.md) | An outside service that creates records from readings, through the API or MQTT |
-| [`examples/history-witness`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/examples/history-witness/README.md) | An outside party reads the event stream and checks the tamper-evident history |
+| [`examples/order_approval`](https://github.com/KhuongSpring/DX-OS/blob/main/examples/order_approval/README.md) | A small application in Docker Compose: get a token, create a record, approve it |
+| [`examples/appliance-store`](https://github.com/KhuongSpring/DX-OS/blob/main/examples/appliance-store/README.md) | A real sales application, most steps done in the Console |
+| [`examples/itot-simulator`](https://github.com/KhuongSpring/DX-OS/blob/main/examples/itot-simulator/README.md) | An outside service that creates records from readings, through the API or MQTT |
+| [`examples/history-witness`](https://github.com/KhuongSpring/DX-OS/blob/main/examples/history-witness/README.md) | An outside party reads the event stream and checks the tamper-evident history |
 
 ## Current limits
 

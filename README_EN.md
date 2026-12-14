@@ -9,17 +9,17 @@
 > Changing the business means changing the file, not the code.
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
-[![Release](https://img.shields.io/github/v/release/HaUI-ImplSolution/DX-OS)](https://github.com/HaUI-ImplSolution/DX-OS/releases)
+[![Release](https://img.shields.io/github/v/release/KhuongSpring/DX-OS)](https://github.com/KhuongSpring/DX-OS/releases)
 [![SBOM](https://img.shields.io/badge/SBOM-CycloneDX-informational.svg)](./sbom/README.md)
-[![REUSE status](https://api.reuse.software/badge/github.com/HaUI-ImplSolution/DX-OS)](https://api.reuse.software/info/github.com/HaUI-ImplSolution/DX-OS)
+[![REUSE status](https://api.reuse.software/badge/github.com/KhuongSpring/DX-OS)](https://api.reuse.software/info/github.com/KhuongSpring/DX-OS)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16682/badge)](https://www.bestpractices.dev/projects/16682)
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/HaUI-ImplSolution/DX-OS/badge)](https://scorecard.dev/viewer/?uri=github.com/HaUI-ImplSolution/DX-OS)<br>
-[![Platform](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-platform.yml/badge.svg)](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-platform.yml)
-[![Backend](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-backend.yml/badge.svg)](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-backend.yml)
-[![Frontend](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-frontend.yml/badge.svg)](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-frontend.yml)
-[![Compliance](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-compliance.yml/badge.svg)](https://github.com/HaUI-ImplSolution/DX-OS/actions/workflows/ci-compliance.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/KhuongSpring/DX-OS/badge)](https://scorecard.dev/viewer/?uri=github.com/KhuongSpring/DX-OS)<br>
+[![Platform](https://github.com/KhuongSpring/DX-OS/actions/workflows/ci-platform.yml/badge.svg)](https://github.com/KhuongSpring/DX-OS/actions/workflows/ci-platform.yml)
+[![Backend](https://github.com/KhuongSpring/DX-OS/actions/workflows/ci-backend.yml/badge.svg)](https://github.com/KhuongSpring/DX-OS/actions/workflows/ci-backend.yml)
+[![Frontend](https://github.com/KhuongSpring/DX-OS/actions/workflows/ci-frontend.yml/badge.svg)](https://github.com/KhuongSpring/DX-OS/actions/workflows/ci-frontend.yml)
+[![Compliance](https://github.com/KhuongSpring/DX-OS/actions/workflows/ci-compliance.yml/badge.svg)](https://github.com/KhuongSpring/DX-OS/actions/workflows/ci-compliance.yml)
 
-**[Try it](#try-it)** · **[Quick start](./docs/en/01_start/QUICKSTART_EN.md)** · **[Docs](https://haui-implsolution.github.io/DX-OS/en/)** · **[Features](./docs/en/01_start/FEATURES_EN.md)** · **[Changelog](./CHANGELOG.md)**
+**[Try it](#try-it)** · **[Quick start](./docs/en/01_start/QUICKSTART_EN.md)** · **[Docs](https://khuongspring.github.io/DX-OS/en/)** · **[Features](./docs/en/01_start/FEATURES_EN.md)** · **[Changelog](./CHANGELOG.md)**
 
 Entry of the **OLP Open Source Software 2026** contest, DX-OS track (VFOSSA), by team **HaUI-ImplSolution**, School of Information and Communication Technology, Hanoi University of Industry.
 
@@ -58,7 +58,7 @@ Details are in [`ROADMAP.md`](./ROADMAP.md) (Vietnamese).
 - **A business assistant that runs on site:** an AI model trained by the team suggests how to fill in a record, with the evidence; the user confirms before anything is saved.
 - **Installs with two commands, with the everyday tools included:** it runs on one machine with Docker and the data never leaves it; Vietnamese PDF documents, spreadsheet import, archiving, virus scanning and encrypted backup come ready.
 
-The full list is in [`docs/en/01_start/FEATURES_EN.md`](./docs/en/01_start/FEATURES_EN.md); each feature is matched with its test in the [evidence matrix](https://haui-implsolution.github.io/DX-OS/docs/evidence-matrix).
+The full list is in [`docs/en/01_start/FEATURES_EN.md`](./docs/en/01_start/FEATURES_EN.md); each feature is matched with its test in the [evidence matrix](https://khuongspring.github.io/DX-OS/docs/evidence-matrix).
 
 ## How it works
 
@@ -91,7 +91,7 @@ The detailed diagrams are in [`docs/en/ARCHITECTURE_EN.md`](./docs/en/ARCHITECTU
 You need a Linux machine (or WSL2 on Windows) with Docker and Compose v2; no source code is needed.
 
 ```bash
-curl -fsSL https://github.com/HaUI-ImplSolution/DX-OS/releases/latest/download/dxos-install.sh | bash
+curl -fsSL https://github.com/KhuongSpring/DX-OS/releases/latest/download/dxos-install.sh | bash
 dxos start
 ```
 
@@ -122,12 +122,12 @@ On a self-hosted install, `dxos demo` creates the same four accounts with 40 sam
 
 ## For judges
 
-The [For judges](https://haui-implsolution.github.io/DX-OS/docs/danh-cho-giam-khao) page (Vietnamese) gathers three ways to check for yourself, a table matching each requirement of the brief with its evidence, and the automated checks that run.
+The [For judges](https://khuongspring.github.io/DX-OS/docs/danh-cho-giam-khao) page (Vietnamese) gathers three ways to check for yourself, a table matching each requirement of the brief with its evidence, and the automated checks that run.
 The shortest way to check DX-OS:
 
 1. Open the running instance at <https://khuongdev.io.vn/>, sign in as described in [Try it](#try-it), then follow the [15-minute demo script](./docs/06_contest/DEMO.md) (Vietnamese).
 2. Or install it yourself with the two commands in [Quick start](#quick-start).
-3. Match each feature with its test in the [evidence matrix](https://haui-implsolution.github.io/DX-OS/docs/evidence-matrix), and the repository against the scoring scale in the [PoF audit](https://haui-implsolution.github.io/DX-OS/docs/pof-audit) (both Vietnamese).
+3. Match each feature with its test in the [evidence matrix](https://khuongspring.github.io/DX-OS/docs/evidence-matrix), and the repository against the scoring scale in the [PoF audit](https://khuongspring.github.io/DX-OS/docs/pof-audit) (both Vietnamese).
 
 ## Known limits
 
@@ -151,13 +151,13 @@ The full list and the reasons are in [`BACKLOG.md`](./docs/dynamic-core/BACKLOG.
 
 ## Documentation
 
-Docs site: <https://haui-implsolution.github.io/DX-OS/en/>, in English for the features, the quick start, the model file, the API, the architecture, monitoring, integrations, extension points, reporting, storage, sizing, the glossary and the guides by role; each of these has an English file with the suffix `_EN` in `docs/en/`, in the same folders as the Vietnamese one; the other documents are in Vietnamese only, and the full table of contents by folder is in [`docs/README.md`](./docs/README.md).
+Docs site: <https://khuongspring.github.io/DX-OS/en/>, in English for the features, the quick start, the model file, the API, the architecture, monitoring, integrations, extension points, reporting, storage, sizing, the glossary and the guides by role; each of these has an English file with the suffix `_EN` in `docs/en/`, in the same folders as the Vietnamese one; the other documents are in Vietnamese only, and the full table of contents by folder is in [`docs/README.md`](./docs/README.md).
 
 | You need | See |
 |---|---|
 | From a clean machine to a working process | [`docs/en/01_start/QUICKSTART_EN.md`](./docs/en/01_start/QUICKSTART_EN.md) |
-| Connecting your own application: machine accounts, the API, webhooks, existing users | [`docs/en/01_start/CONNECT_EN.md`](./docs/en/01_start/CONNECT_EN.md), [`docs/en/03_integrate/README_EN.md`](./docs/en/03_integrate/README_EN.md), [the Developers area](https://haui-implsolution.github.io/DX-OS/en/docs/nha-phat-trien) |
-| Using the system by role, screenshots and videos | [submitters](https://haui-implsolution.github.io/DX-OS/en/docs/huong-dan/nguoi-nop), [handlers](https://haui-implsolution.github.io/DX-OS/en/docs/huong-dan/nguoi-xu-ly), [deployers](https://haui-implsolution.github.io/DX-OS/en/docs/huong-dan/nguoi-trien-khai), [the gallery page](https://haui-implsolution.github.io/DX-OS/en/docs/hinh-anh) |
+| Connecting your own application: machine accounts, the API, webhooks, existing users | [`docs/en/01_start/CONNECT_EN.md`](./docs/en/01_start/CONNECT_EN.md), [`docs/en/03_integrate/README_EN.md`](./docs/en/03_integrate/README_EN.md), [the Developers area](https://khuongspring.github.io/DX-OS/en/docs/nha-phat-trien) |
+| Using the system by role, screenshots and videos | [submitters](https://khuongspring.github.io/DX-OS/en/docs/huong-dan/nguoi-nop), [handlers](https://khuongspring.github.io/DX-OS/en/docs/huong-dan/nguoi-xu-ly), [deployers](https://khuongspring.github.io/DX-OS/en/docs/huong-dan/nguoi-trien-khai), [the gallery page](https://khuongspring.github.io/DX-OS/en/docs/hinh-anh) |
 | Writing a model file | [`docs/en/02_build/MODEL_EN.md`](./docs/en/02_build/MODEL_EN.md) |
 | AI in DX-OS: the business assistant and AI model authoring | [`docs/02_build/AI.md`](./docs/02_build/AI.md), [`authoring/README.md`](./authoring/README.md) (both Vietnamese) |
 | Calling the API, building extension services and webhooks | [`docs/en/03_integrate/API_EN.md`](./docs/en/03_integrate/API_EN.md), [`docs/en/03_integrate/EXTENSIONS_EN.md`](./docs/en/03_integrate/EXTENSIONS_EN.md); and the OpenAPI specification (`/v3/api-docs`) of the running backend |
@@ -167,8 +167,8 @@ Docs site: <https://haui-implsolution.github.io/DX-OS/en/>, in English for the f
 
 ## Contributing
 
-- **Report a bug:** [open a bug report](https://github.com/HaUI-ImplSolution/DX-OS/issues/new?template=bug_report.yml).
-- **Suggest a feature:** [open a feature request](https://github.com/HaUI-ImplSolution/DX-OS/issues/new?template=feature_request.yml).
+- **Report a bug:** [open a bug report](https://github.com/KhuongSpring/DX-OS/issues/new?template=bug_report.yml).
+- **Suggest a feature:** [open a feature request](https://github.com/KhuongSpring/DX-OS/issues/new?template=feature_request.yml).
 - **Send code:** read [`CONTRIBUTING.md`](./CONTRIBUTING.md), which also holds the structure of the repository, and follow [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md).
 - **Security vulnerability:** do not post it in public, follow [`SECURITY.md`](./SECURITY.md).
 

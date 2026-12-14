@@ -52,7 +52,7 @@ Bạn chọn hoặc mô tả quy trình, DX-OS dựng ra kho dữ liệu, tài k
 Trên máy chạy ứng dụng (Linux hoặc WSL2, có Docker Compose v2):
 
 ```bash
-curl -fsSL https://github.com/HaUI-ImplSolution/DX-OS/releases/latest/download/dxos-install.sh | bash
+curl -fsSL https://github.com/KhuongSpring/DX-OS/releases/latest/download/dxos-install.sh | bash
 dxos start
 ```
 

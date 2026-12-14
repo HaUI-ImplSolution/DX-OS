@@ -7,7 +7,7 @@ Sách được xuất bản trên [GitBook Open Digital Transform](https://opend
 Vì vậy, giáo trình được chọn làm nguồn khái niệm gắn trực tiếp với chủ đề cuộc thi; bài VFOSSA chứng minh tính liên quan và nguồn gốc chính thức trong bối cảnh OLP, không phải một phản biện học thuật độc lập về mọi nhận định của giáo trình.
 Nội dung được đọc tại commit [`a955d4ab`](https://github.com/tanhtanhvn/DX-OS/tree/a955d4ab3ca58b350e3f5eea9790e8c6f3575dc7), gồm toàn bộ 11 chương, phần mở đầu, Hộp cát DX-Lab và phần chia sẻ tri thức.
 Tác giả công bố tài nguyên theo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.vi); tài liệu này ghi công nguồn, chọn lọc và diễn giải lại nội dung để đối chiếu với sản phẩm, không phải bản sao hay tài liệu được tác giả chứng thực.
-Lõi được đối chiếu tại commit [`abc07089`](https://github.com/HaUI-ImplSolution/DX-OS/tree/abc07089135b08e1c33adc6bf740852b275d74bb) của `Khuong/main`.
+Lõi được đối chiếu tại commit [`abc07089`](https://github.com/KhuongSpring/DX-OS/tree/abc07089135b08e1c33adc6bf740852b275d74bb) của `Khuong/main`.
 
 Giáo trình là nguồn cho khái niệm và ví dụ DX-Ticket.
 [Đề thi chính thức](https://vfossa.vn/tin-tuc/de-thi-phan-mem-nguon-mo-olp-2026-798.html) và [thể lệ](https://vfossa.vn/tin-tuc/the-le-olp-phan-mem-nguon-mo-nam-2026-760.html) mới là nguồn cho yêu cầu bắt buộc và tiêu chí chấm; phần đánh giá đó nằm ở [`DANH_GIA.md`](../dynamic-core/DANH_GIA.md).

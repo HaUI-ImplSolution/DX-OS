@@ -1,13 +1,13 @@
 # Guide for the person who deploys
 
 This page is for the person who installs DX-OS on a server, picks or writes the model file of a business, gives out accounts and runs the system.
-Each command and option is in [`docs/04_operate/OPERATIONS.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/04_operate/OPERATIONS.md) (Vietnamese); this page only shows the way.
+Each command and option is in [`docs/04_operate/OPERATIONS.md`](https://github.com/KhuongSpring/DX-OS/blob/main/docs/04_operate/OPERATIONS.md) (Vietnamese); this page only shows the way.
 To go from a clean machine to a working process, or to connect DX-OS to your own application, follow the [Quick start](/docs/tai-lieu/bat-dau-nhanh) and [Connect your application](/docs/tai-lieu/noi-ung-dung).
 
 ## Install and run {#cài-và-chạy}
 
 ```bash
-curl -fsSL https://github.com/HaUI-ImplSolution/DX-OS/releases/latest/download/dxos-install.sh | bash
+curl -fsSL https://github.com/KhuongSpring/DX-OS/releases/latest/download/dxos-install.sh | bash
 dxos start
 ```
 
@@ -48,7 +48,7 @@ To keep the model files in git and have them compared with the running system au
 - **With your own agent:** the **Integrations** → **Agent (MCP)** page shows the commands that connect it, and is where a connection is ended.
 - **Applying:** every draft is on the **Drafts** page; read its review screen before applying.
 
-Settings are in [`docs/04_operate/OPERATIONS.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/04_operate/OPERATIONS.md#kết-nối-agent-soạn-mô-hình) (Vietnamese).
+Settings are in [`docs/04_operate/OPERATIONS.md`](https://github.com/KhuongSpring/DX-OS/blob/main/docs/04_operate/OPERATIONS.md#kết-nối-agent-soạn-mô-hình) (Vietnamese).
 
 ## Users and roles {#người-dùng-và-vai}
 
@@ -60,7 +60,7 @@ The platform role `ADMIN` is not granted on this page but in the Keycloak Admin 
 
 - **Webhooks:** every change of a record is reported to a web address or a chat channel, signed so the receiver can verify it; details are in [Integrating with outside systems](/docs/tai-lieu/tich-hop).
 - **Outside applications:** **Integrations** → **Outside applications**, `dxos client add` or `dxos connect` (one command for every role, which also writes the `.env` of the application) registers an application that calls the API with exactly one role of one model.
-- **Projects:** the **Project** page or `dxos project add` groups the models and outside applications of one integrated system so you can filter and see the reach of a change; a project grants no permission and splits no data, and a project administrator (`dxos project member add --admin`) assigns the roles of the models in the project to their own members; details are in the Projects section of [`docs/04_operate/OPERATIONS.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/docs/04_operate/OPERATIONS.md#dự-án) (Vietnamese).
+- **Projects:** the **Project** page or `dxos project add` groups the models and outside applications of one integrated system so you can filter and see the reach of a change; a project grants no permission and splits no data, and a project administrator (`dxos project member add --admin`) assigns the roles of the models in the project to their own members; details are in the Projects section of [`docs/04_operate/OPERATIONS.md`](https://github.com/KhuongSpring/DX-OS/blob/main/docs/04_operate/OPERATIONS.md#dự-án) (Vietnamese).
 - **Event queue:** under **Integrations**, it shows the work waiting to be sent and retries it on error.
 - **Reporting tools:** connect through the read-only role `report_ro`; see [Connecting a reporting tool](/docs/tai-lieu/bao-cao).
 

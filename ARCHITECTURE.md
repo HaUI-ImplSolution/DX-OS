@@ -240,7 +240,7 @@ Flowable đặt `search_path` của kết nối nó dùng về `engine` và khô
 ## 14. Quyết định đã chốt
 
 Mỗi quyết định ghi theo mẫu: bối cảnh, phương án, quyết định, hệ quả.
-Lý do chọn từng công cụ ở [trang thành phần](https://haui-implsolution.github.io/DX-OS/docs/dependencies); mục này chỉ ghi các quyết định về cấu trúc.
+Lý do chọn từng công cụ ở [trang thành phần](https://khuongspring.github.io/DX-OS/docs/dependencies); mục này chỉ ghi các quyết định về cấu trúc.
 
 ### QĐ-1: API chung đọc mô hình lúc chạy
 

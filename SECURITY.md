@@ -4,7 +4,7 @@
 
 | Phiên bản | Nhận bản vá bảo mật |
 |---|---|
-| Bản phát hành mới nhất ở trang [Releases](https://github.com/HaUI-ImplSolution/DX-OS/releases) | Có |
+| Bản phát hành mới nhất ở trang [Releases](https://github.com/KhuongSpring/DX-OS/releases) | Có |
 | Nhánh `main` | Có |
 | Các bản cũ hơn | Không; hãy nâng lên bản mới nhất |
 
@@ -13,7 +13,7 @@ Thay đổi của từng bản ở [`CHANGELOG.md`](./CHANGELOG.md).
 ## Báo lỗ hổng bảo mật
 
 Không mở issue, pull request hay thảo luận công khai về lỗ hổng.
-Báo qua tính năng báo cáo riêng của GitHub: tab **Security**, rồi **Report a vulnerability** ở [trang bảo mật của repository](https://github.com/HaUI-ImplSolution/DX-OS/security/advisories/new).
+Báo qua tính năng báo cáo riêng của GitHub: tab **Security**, rồi **Report a vulnerability** ở [trang bảo mật của repository](https://github.com/KhuongSpring/DX-OS/security/advisories/new).
 Chỉ người báo và nhóm phát triển đọc được báo cáo, và mọi trao đổi sau đó diễn ra ngay trong báo cáo.
 
 Không thấy nút **Report a vulnerability** nghĩa là tính năng chưa được bật.

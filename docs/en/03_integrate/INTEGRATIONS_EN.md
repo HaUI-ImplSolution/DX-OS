@@ -139,7 +139,7 @@ The chain detects an edit of the immutable part, a deletion or an insertion of a
 The name of the actor and the free content of a version 2 event are outside the integrity commitment: `dxos history verify` does not detect an edit of them.
 The id of the actor is still in the hash.
 Someone who rewrites the whole chain and also the anchor object on the server is not detected, unless compared with the hash that a webhook receiver has kept.
-[`examples/history-witness/witness.py`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/examples/history-witness/witness.py) does that comparison: `save` writes the pairs of `eventId` and `hash` to a file somewhere out of reach of the person who edits the server, and `compare` reports which row has changed its hash or is gone.
+[`examples/history-witness/witness.py`](https://github.com/KhuongSpring/DX-OS/blob/main/examples/history-witness/witness.py) does that comparison: `save` writes the pairs of `eventId` and `hash` to a file somewhere out of reach of the person who edits the server, and `compare` reports which row has changed its hash or is gone.
 
 ## The data lake
 
@@ -235,7 +235,7 @@ For example, the message `{"metric": "Nhiệt độ (°C)", "reading": 91.5, "ob
 
 ### Try it
 
-`python3 examples/itot-simulator/simulator.py run --transport mqtt` publishes the readings of a simulated device; how to run the whole path is in [`examples/itot-simulator/README.md`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/examples/itot-simulator/README.md).
+`python3 examples/itot-simulator/simulator.py run --transport mqtt` publishes the readings of a simulated device; how to run the whole path is in [`examples/itot-simulator/README.md`](https://github.com/KhuongSpring/DX-OS/blob/main/examples/itot-simulator/README.md).
 Send one message by hand:
 
 ```
@@ -248,4 +248,4 @@ docker compose exec mosquitto sh -c 'mosquitto_pub -h 127.0.0.1 -u "$MQTT_USER" 
 - The bridge only creates records; confirming or reopening an incident is the job of the handler or of the monitoring system through the API.
 - The `when` condition compares one field of the payload with one value; more complex formulas belong in the device or in the monitoring system.
 - The core keeps no real-time state of a device, so the bridge creates no digital twin.
-- The licenses of the components of the two images (Mosquitto, Python) and of what comes with them are in the note on the MQTT bridge in [`DEPENDENCIES.txt`](https://github.com/HaUI-ImplSolution/DX-OS/blob/main/DEPENDENCIES.txt).
+- The licenses of the components of the two images (Mosquitto, Python) and of what comes with them are in the note on the MQTT bridge in [`DEPENDENCIES.txt`](https://github.com/KhuongSpring/DX-OS/blob/main/DEPENDENCIES.txt).

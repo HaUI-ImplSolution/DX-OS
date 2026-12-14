@@ -35,7 +35,7 @@ Việc còn lại trước hạn nằm ở mục 2.
 | Việc | Ghi chú | Issue |
 |---|---|---|
 | Tài liệu chỉ có tiếng Việt | `OPERATIONS.md`, `TESTING.md`, `DEPLOY.md`, `DEMO.md` và `AI.md` dài và dùng nội bộ nên không dịch; bản tiếng Anh các tài liệu còn lại nằm ở `docs/en/` | chưa có |
-| Đóng góp tập trung | Một thành viên giữ khoảng hai phần ba commit; lịch sử commit không sửa được, và `CODEOWNERS` đã nêu ba thành viên cho mọi đường dẫn | chưa có |
+| Đóng góp tập trung | Một thành viên giữ khoảng hai phần ba commit; lịch sử commit không sửa được | chưa có |
 | Phỏng vấn khách hàng | Không làm; mục Khách hàng và giá trị của `docs/dynamic-core/README.md` là giả thuyết, chưa kiểm chứng với khách hàng thật | chưa có |
 | Bên thứ ba dùng dữ liệu Claude soạn | Phần do Claude soạn công bố công khai theo CC-BY-4.0, giấy phép này không cho đội cấm bên thứ ba huấn luyện chatbot hoặc mô hình sinh văn bản, điều mà điều khoản của Anthropic cấm; thẻ dữ liệu nêu rõ rủi ro, và mô hình của đội là bộ phân loại nên không vi phạm; chỉ hết khi thay phần do Claude soạn bằng câu đội viết | chưa có |
 | Phạm vi AI | AI trên hồ sơ chỉ có trợ lý đề xuất giá trị một trường có người duyệt, bằng bộ phân loại tự huấn luyện; AI soạn mô hình là tùy chọn, dùng Agent của người dùng hoặc dịch vụ AI do người triển khai chọn; không có hỏi đáp RAG, tác tử theo sự kiện, embedding và reranker; đề không nêu số thành phần của nhóm I phải làm, và ứng dụng minh họa không cần có AI | chưa có |

@@ -4,7 +4,7 @@ import { getLocale } from "./locale";
 
 // The address of the documentation site. The web server reports its own at /config.json (from DOCS_URL),
 // so an install can point to its own copy of the documents without building the web app again.
-export const DEFAULT_DOCS_URL = "https://haui-implsolution.github.io/DX-OS/";
+export const DEFAULT_DOCS_URL = "https://khuongspring.github.io/DX-OS/";
 
 const withSlash = (url: string) => (url.endsWith("/") ? url : `${url}/`);
 

@@ -152,7 +152,7 @@ python3 e2e/api/check_bootstrap.py
 | `check_codes.py` | Mã hồ sơ: mã đầu năm, đếm riêng theo loại hồ sơ, tạo đồng thời, từ chối ghi và sửa mã, tra theo mã, chuyển năm, đổi khuôn, hết số |
 | `check_booking.py` | Họ `reservation`, danh mục của bảng điều khiển, mọi mẫu áp dụng được |
 | `check_documents.py` | Mẫu in: PDF, tên tệp, trạng thái cho in, quyền đọc hồ sơ, audit, OpenAPI và metadata |
-| `check_demo.py` | Tám tiêu chí của kịch bản trình diễn |
+| `check_demo.py` | Tám tiêu chí của kịch bản chạy thử |
 | `check_guards.py` | Người giữ vai, vai của nền tảng, xóa loại hồ sơ còn hồ sơ đang chạy, lần áp dụng dừng giữa chừng (tiếp tục và hủy bỏ) |
 | `check_users.py` | Quản trị người dùng: gán và gỡ vai và đơn vị, tạo, khóa, đặt lại mật khẩu, audit; quản trị viên dự án chỉ thấy và gán vai trong dự án của mình, 403 ngoài phạm vi, người ở hai dự án, mô hình chưa có dự án |
 | `check_authoring.py` | Token của dịch vụ soạn mô hình (đổi từ token của `ADMIN`): chỉ đọc và kiểm được tệp mô hình, mọi đường khác của Core 403 và vào audit, trợ lý cũng từ chối; token web và dòng lệnh không đổi |

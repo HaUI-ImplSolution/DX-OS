@@ -230,7 +230,7 @@ Mở Admin Console khi cần vận hành:
 3. Mở `<địa chỉ>/admin/` và đăng nhập bằng `KEYCLOAK_ADMIN_USERNAME` và `KEYCLOAK_ADMIN_PASSWORD`; `dxos status` in địa chỉ này khi cờ đang bật.
 
 Đặt lại `false` rồi làm lại bước 2 để đóng.
-Các script kiểm ở `e2e/api` gọi Keycloak Admin API qua gateway nên cần cờ này bật (xem [`docs/06_contest/TESTING.md`](../06_contest/TESTING.md)).
+Các script kiểm ở `e2e/api` gọi Keycloak Admin API qua gateway nên cần cờ này bật (xem [`docs/04_operate/TESTING.md`](../04_operate/TESTING.md)).
 
 ### Quét mã độc tệp tải lên
 

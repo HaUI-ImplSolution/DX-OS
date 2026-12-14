@@ -1,8 +1,7 @@
 DX-OS
 Copyright 2026 HaUI-ImplSolution
 
-Sản phẩm dự thi OLP Phần mềm nguồn mở 2026 (khối thi DX-OS, VFOSSA),
-phát triển tại Trường Công nghệ Thông tin và Truyền thông, Đại học Công nghiệp Hà Nội.
+Phát triển tại Trường Công nghệ Thông tin và Truyền thông, Đại học Công nghiệp Hà Nội.
 
 XEM NHANH
 - Phiên bản: từng gói ở docs/05_reference/DEPENDENCY_INVENTORY.md; phiên bản image và công cụ ghi cạnh tên ở mục 4.
@@ -327,7 +326,7 @@ ngoại lệ, nếu có, ghi kèm lý do ở .github/licenses/dependency-excepti
 5. GHI CHÚ
 ==========
 
-[1] ClamAV được giữ vì đề thi yêu cầu kiểm dịch mã độc ngay tại cửa ngõ (nguyên lý Zero-Trust), và ClamAV là bộ quét mã độc nguồn mở được dùng rộng rãi.
+[1] ClamAV được giữ vì lõi cần kiểm dịch mã độc ngay tại cửa ngõ (nguyên lý Zero-Trust), và ClamAV là bộ quét mã độc nguồn mở được dùng rộng rãi.
     Quét mã độc bật trong cấu hình mặc định, tắt bằng `dxos av off`.
     Image của dự án (clamav/Dockerfile) dựng trên image chính thức clamav/clamav:1.5.4 ghim digest và chỉ xóa libclamunrar, thư viện giải nén RAR có giấy phép UnRAR không phải OSI.
     Thiếu thư viện đó thì ClamAV không mở được tệp RAR, nên backend từ chối tệp có chữ ký RAR dù tên tệp đổi đuôi.

@@ -328,7 +328,7 @@ jobs:
           # ClamAV loads its signatures after the backend is up, and uploads are refused until it answers.
           if [ -n "$(docker compose ps -q clamav)" ]; then docker compose up -d --wait --wait-timeout 300 clamav; fi
 
-      - name: Run the checks in the order of docs/06_contest/TESTING.md
+      - name: Run the checks in the order of docs/04_operate/TESTING.md
         env:
           # The core mode run keeps the virus scan, so its stack must have it.
           DXOS_REQUIRE_SCAN: ${{ matrix.mode == 'core' && '1' || '' }}

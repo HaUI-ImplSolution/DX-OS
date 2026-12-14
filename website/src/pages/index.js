@@ -4,7 +4,7 @@ import {useEffect, useRef, useState} from 'react';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
-import {content, DEMO_APP, DEMO_PORTAL, INSTALL_COMMAND, PASSWORD_DOC, REPO} from '../components/Landing/content';
+import {content, INSTALL_COMMAND, REPO} from '../components/Landing/content';
 import {version} from '../../package.json';
 import '../css/landing.css';
 
@@ -89,7 +89,7 @@ function Hero({t}) {
           <h1><Rich text={t.title} /></h1>
           <p className="lead">{t.lead}</p>
           <div className="cta">
-            <a className="btn primary" href={DEMO_PORTAL} target="_blank" rel="noopener noreferrer"><span>{t.demo}</span><Arrow /></a>
+            <Link className="btn primary" to="/docs/tai-lieu/trinh-dien"><span>{t.demo}</span><Arrow /></Link>
             <Link className="btn ghost" to="/docs/tai-lieu/bat-dau-nhanh">{t.start}</Link>
           </div>
           <div className="install">
@@ -235,18 +235,10 @@ function Landing({t, numbersLabels}) {
               <h3>{t.demo.h}</h3>
               <p>{t.demo.p}</p>
               <div className="cta">
-                <a className="btn primary" href={DEMO_APP} target="_blank" rel="noopener noreferrer"><span>{t.demo.open}</span><Arrow /></a>
-                <Link className="btn ghost" to="/docs/tai-lieu/trinh-dien">{t.demo.script}</Link>
+                <Link className="btn primary" to="/docs/tai-lieu/trinh-dien"><span>{t.demo.script}</span><Arrow /></Link>
               </div>
             </div>
             <div className="roles reveal" style={{'--d': '0.12s'}}>
-              <Link className="role pin" to={PASSWORD_DOC}>
-                <span className="av key">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4" /><path d="M11 12l9-9M16 7l3 3M14 9l2 2" /></svg>
-                </span>
-                <span><b>{t.demo.passwordTitle}</b><small>{t.demo.passwordText}</small></span>
-                <em>{t.demo.passwordCta} →</em>
-              </Link>
               {t.demo.roles.map((r) => (
                 <div key={r.u} className="role">
                   <span className="av">{r.a}</span>

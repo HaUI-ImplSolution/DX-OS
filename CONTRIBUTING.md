@@ -40,7 +40,7 @@ cd ../frontend && npm install && npm run dev
 | `tools` | Công cụ | Công cụ của người phát triển, như đếm mã tự viết và huấn luyện bộ phân loại hồ sơ ([`classifier`](./tools/classifier/README.md)) |
 | `e2e` | Kiểm thử | Kiểm tự động trên stack đang chạy: API (`api/`), giao diện web bằng Playwright (`web/`) và tệp mô hình sai mẫu (`fixtures/`) |
 | `website` | Tài liệu | Trang tài liệu (Docusaurus), đăng lên GitHub Pages |
-| `docs` | Tài liệu | Chia thành các thư mục đánh số theo hành trình đọc (`01_start` đến `06_contest`): hướng dẫn kiểm thử, tệp mô hình, API, vận hành, giám sát, tích hợp, báo cáo, lưu trữ tệp; hướng thiết kế ở `dynamic-core/` |
+| `docs` | Tài liệu | Chia thành các thư mục đánh số theo hành trình đọc (`01_start` đến `05_reference`): hướng dẫn kiểm thử, tệp mô hình, API, vận hành, giám sát, tích hợp, báo cáo, lưu trữ tệp; hướng thiết kế ở `dynamic-core/` |
 | `sbom` | Giấy phép | Danh mục thành phần CycloneDX của backend, web, trợ lý và trang tài liệu |
 | `LICENSES` | Giấy phép | Toàn văn giấy phép của kho theo chuẩn REUSE |
 | `.github` | Dùng chung | Workflow CI, mẫu issue và pull request, quy tắc nhánh, script kiểm tra |
@@ -65,9 +65,9 @@ cd ../frontend && npm install && npm run dev
 
 | Phần đổi | Lệnh kiểm |
 |---|---|
-| Backend | `./mvnw spotless:check` rồi `./mvnw verify` trong `backend/`; các nhóm test và cách đo độ phủ ở [`docs/06_contest/TESTING.md`](./docs/06_contest/TESTING.md), «Test của backend» |
+| Backend | `./mvnw spotless:check` rồi `./mvnw verify` trong `backend/`; các nhóm test và cách đo độ phủ ở [`docs/04_operate/TESTING.md`](./docs/04_operate/TESTING.md), «Test của backend» |
 | Frontend | `npx tsc --noEmit`, `npm run lint` rồi `npm test` trong `frontend/` |
-| Toàn stack | Các script `e2e/api/check_*.py` theo thứ tự ở [`docs/06_contest/TESTING.md`](./docs/06_contest/TESTING.md), mục 4, trên stack mới dựng |
+| Toàn stack | Các script `e2e/api/check_*.py` theo thứ tự ở [`docs/04_operate/TESTING.md`](./docs/04_operate/TESTING.md), mục 4, trên stack mới dựng |
 | Giấy phép | `python3 .github/scripts/check_licenses.py`; `python3 .github/scripts/check_license_inventory.py check`; `python3 .github/scripts/check_license_texts.py` (cần mạng) |
 | Header giấy phép | `pipx run --spec reuse==6.3.0 reuse lint` |
 | Mã lõi không có từ của một lĩnh vực | `python3 .github/scripts/check_core_vocabulary.py` |

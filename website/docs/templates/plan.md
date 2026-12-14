@@ -10,7 +10,7 @@ Thứ tự làm: Spec → Swagger → Code.
 
 ## WP{N}-01: {Tên work package}
 
-- Mục tham chiếu: {mục X của `docs/dynamic-core/BACKLOG.md`, mục Y của đề thi, hoặc quyết định Dz}.
+- Mục tham chiếu: {mục X của `docs/dynamic-core/BACKLOG.md`, issue Y trên GitHub, hoặc quyết định Dz}.
 - Mục tiêu: {1-2 câu}.
 
 **Hành vi thay đổi**
@@ -36,7 +36,7 @@ Thứ tự làm: Spec → Swagger → Code.
 
 - {điều kiện đúng/sai để coi WP này xong}.
 
-**Phụ thuộc, lưu ý**: {WP khác, quyết định ở `00` mục 9, rủi ro ở `04`}.
+**Phụ thuộc, lưu ý**: {WP khác, quyết định ở `00` mục 8, rủi ro ở `04`}.
 
 ## WP{N}-02: {…}
 

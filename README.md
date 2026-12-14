@@ -21,8 +21,6 @@
 
 **[Dùng thử](#dùng-thử)** · **[Bắt đầu nhanh](./docs/01_start/QUICKSTART.md)** · **[Tài liệu](https://khuongspring.github.io/DX-OS/)** · **[Tính năng](./docs/01_start/FEATURES.md)** · **[Thay đổi theo bản](./CHANGELOG.md)**
 
-Bài dự thi **OLP Phần mềm nguồn mở 2026**, khối thi DX-OS (VFOSSA), của đội **HaUI-ImplSolution**, Trường Công nghệ Thông tin và Truyền thông, Đại học Công nghiệp Hà Nội.
-
 ## Giới thiệu
 
 Trường học, khoa, doanh nghiệp nhỏ nào cũng có quy trình giống nhau: một người gửi yêu cầu, một người khác xem xét, duyệt hoặc trả lại, và mọi bước phải để lại dấu vết.
@@ -109,25 +107,14 @@ Bộ cài tải bản phát hành mới nhất, kiểm SHA-256 rồi cài vào `
 
 ## Dùng thử
 
-Bản chạy công khai tại <https://khuongdev.io.vn/> với mô hình Một cửa sinh viên và hồ sơ mẫu ở nhiều trạng thái.
-Chọn một vai để đăng nhập; mật khẩu chung và kịch bản trình diễn 15 phút ở [`docs/06_contest/DEMO.md`](./docs/06_contest/DEMO.md#phương-án-dự-phòng-bản-công-khai).
+Sau khi cài, `dxos demo` áp dụng mô hình Một cửa sinh viên kèm bốn tài khoản thử và 40 hồ sơ mẫu ở nhiều trạng thái; mật khẩu in ra lúc chạy lệnh.
+Cách đi qua một vòng nộp, xử lý và duyệt ở [`docs/01_start/DEMO.md`](./docs/01_start/DEMO.md).
 
 | Muốn xem | Đăng nhập |
 |---|---|
 | Sinh viên nộp hồ sơ | `judge_student` |
 | Cán bộ xử lý hồ sơ của một phòng | `judge_officer` hoặc `judge_officer2` |
 | Người giám sát đọc mọi hồ sơ, thống kê | `judge_supervisor` |
-
-Trên bản tự cài, `dxos demo` tạo cùng bốn tài khoản cùng 40 hồ sơ mẫu.
-
-## Dành cho giám khảo
-
-Trang [Dành cho giám khảo](https://khuongspring.github.io/DX-OS/docs/danh-cho-giam-khao) gom ba cách tự kiểm, bảng đối chiếu từng yêu cầu của đề với bằng chứng và các kiểm tra tự động đang chạy.
-Đường ngắn nhất để kiểm DX-OS:
-
-1. Mở bản chạy sẵn ở <https://khuongdev.io.vn/>, đăng nhập theo mục [Dùng thử](#dùng-thử), rồi làm theo [kịch bản trình diễn 15 phút](./docs/06_contest/DEMO.md).
-2. Hoặc tự cài bằng hai lệnh ở mục [Bắt đầu nhanh](#bắt-đầu-nhanh).
-3. Đối chiếu từng tính năng với bài kiểm của nó ở [ma trận bằng chứng](https://khuongspring.github.io/DX-OS/docs/evidence-matrix), và với thang chấm kho mã ở [bảng rà soát PoF](https://khuongspring.github.io/DX-OS/docs/pof-audit).
 
 ## Giới hạn đã biết
 
@@ -144,7 +131,7 @@ Trang [Dành cho giám khảo](https://khuongspring.github.io/DX-OS/docs/danh-ch
 
 **Chủ động không làm**
 
-- Chữ ký số, két bí mật, che dữ liệu theo trường và đa thuê giữa các tổ chức: nằm ngoài bốn dịch vụ bắt buộc của đề, và người triển khai gắn chúng ở biên của lõi; cách ly hiện theo từng mô hình.
+- Chữ ký số, két bí mật, che dữ liệu theo trường và đa thuê giữa các tổ chức: nằm ngoài bốn dịch vụ nền của lõi, và người triển khai gắn chúng ở biên của lõi; cách ly hiện theo từng mô hình.
 - Bản sao số của thiết bị: số đo thành hồ sơ sự cố có quy trình và quyền như hồ sơ khác, lõi không giữ trạng thái thời gian thực.
 
 Danh sách đầy đủ và lý do ở [`BACKLOG.md`](./docs/dynamic-core/BACKLOG.md); hướng đi tiếp ở [`ROADMAP.md`](./ROADMAP.md).
@@ -162,7 +149,7 @@ Trang tài liệu: <https://khuongspring.github.io/DX-OS/>; mục lục đầy �
 | AI trong DX-OS: trợ lý nghiệp vụ và soạn mô hình bằng AI | [`docs/02_build/AI.md`](./docs/02_build/AI.md), [`authoring/README.md`](./authoring/README.md) |
 | Gọi API, viết dịch vụ và webhook | [`docs/03_integrate/API.md`](./docs/03_integrate/API.md), [`docs/03_integrate/EXTENSIONS.md`](./docs/03_integrate/EXTENSIONS.md) |
 | Triển khai, lệnh `dxos`, sao lưu, sự cố, giám sát | [`docs/04_operate/DEPLOY.md`](./docs/04_operate/DEPLOY.md), [`docs/04_operate/OPERATIONS.md`](./docs/04_operate/OPERATIONS.md), [`docs/04_operate/MONITORING.md`](./docs/04_operate/MONITORING.md) |
-| Kiến trúc, kiểm thử và thuật ngữ | [`ARCHITECTURE.md`](./ARCHITECTURE.md), [`docs/06_contest/TESTING.md`](./docs/06_contest/TESTING.md), [`docs/01_start/GLOSSARY.md`](./docs/01_start/GLOSSARY.md) |
+| Kiến trúc, kiểm thử và thuật ngữ | [`ARCHITECTURE.md`](./ARCHITECTURE.md), [`docs/04_operate/TESTING.md`](./docs/04_operate/TESTING.md), [`docs/01_start/GLOSSARY.md`](./docs/01_start/GLOSSARY.md) |
 | Thành phần bên thứ ba và giấy phép | [`DEPENDENCIES.txt`](./DEPENDENCIES.txt), [`NOTICE`](./NOTICE), [`sbom/`](./sbom/README.md) |
 
 ## Đóng góp
@@ -188,4 +175,4 @@ ClamAV (GPL-2.0) chạy thành dịch vụ riêng, giao tiếp qua mạng, khôn
 
 ## Tham khảo
 
-[Chủ đề cuộc thi](https://vfossa.vn/tin-tuc/gioi-thieu-mo-hinh-dx-os-va-chu-de-cuoc-thi-phan-mem-nguon-mo-olp-2026-761.html) · [Giáo trình DX-OS](https://opendigitransform.gitbook.io/dx-os)
+[Giáo trình DX-OS](https://opendigitransform.gitbook.io/dx-os)

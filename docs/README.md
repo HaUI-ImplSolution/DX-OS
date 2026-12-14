@@ -1,22 +1,20 @@
 # Tài liệu
 
-Trang này giúp xem nhanh DX-OS trong 5 phút và biết tìm từng phần ở đâu.
+Trang này giúp xem nhanh DX-OS và biết tìm từng phần ở đâu.
 Giới thiệu đầy đủ ở [`README.md`](../README.md).
 Một số tài liệu có bản tiếng Anh, nằm ở [`en/`](./en) với tên có hậu tố `_EN` (ví dụ `en/API_EN.md`); trang docs có nút đổi sang bộ tài liệu tiếng Anh.
 
-## Xem nhanh trong 5 phút
+## Xem nhanh
 
 Không cần cài gì:
 
 1. **Hệ thống là gì (1 phút):** [`README.md`](../README.md), mục Giới thiệu và sơ đồ ở mục Cách hoạt động; từ nào lạ thì tra ở [`GLOSSARY.md`](./01_start/GLOSSARY.md).
-2. **Dùng thử (2 phút):** <https://khuongdev.io.vn/>.
-   Tài khoản thử và mật khẩu ở [`DEMO.md`](./06_contest/DEMO.md#phương-án-dự-phòng-bản-công-khai), mục Phương án dự phòng.
-   Bấm gì ở từng bước, theo vai: [người nộp](https://khuongspring.github.io/DX-OS/docs/huong-dan/nguoi-nop), [người xử lý](https://khuongspring.github.io/DX-OS/docs/huong-dan/nguoi-xu-ly) và [người triển khai](https://khuongspring.github.io/DX-OS/docs/huong-dan/nguoi-trien-khai).
+2. **Bấm gì theo vai (2 phút):** [người nộp](https://khuongspring.github.io/DX-OS/docs/huong-dan/nguoi-nop), [người xử lý](https://khuongspring.github.io/DX-OS/docs/huong-dan/nguoi-xu-ly) và [người triển khai](https://khuongspring.github.io/DX-OS/docs/huong-dan/nguoi-trien-khai).
 3. **Đổi nghiệp vụ bằng tệp (1 phút):** hai đoạn video ở [trang hình ảnh](https://khuongspring.github.io/DX-OS/docs/hinh-anh): một hồ sơ đi từ nộp đến duyệt, và một lần sửa tệp mô hình rồi áp dụng mà dữ liệu cũ vẫn còn.
 4. **Mức hoàn thiện (30 giây):** [ma trận bằng chứng](https://khuongspring.github.io/DX-OS/docs/evidence-matrix) cho từng tính năng: cách kiểm, bước CI, lệnh chạy lại và giới hạn đã biết.
 5. **Kiểm tự động (30 giây):** tab [Actions](https://github.com/KhuongSpring/DX-OS/actions), workflow `Platform` và `Compliance`.
 
-Tự cài thì theo [`QUICKSTART.md`](./01_start/QUICKSTART.md), nối vào ứng dụng của bạn thì theo [`CONNECT.md`](./01_start/CONNECT.md) và [`03_integrate/README.md`](./03_integrate/README.md); hướng dẫn kiểm tay ở [`TESTING.md`](./06_contest/TESTING.md).
+Tự cài thì theo [`QUICKSTART.md`](./01_start/QUICKSTART.md), cài xong thì chạy thử theo [`DEMO.md`](./01_start/DEMO.md), nối vào ứng dụng của bạn thì theo [`CONNECT.md`](./01_start/CONNECT.md) và [`03_integrate/README.md`](./03_integrate/README.md); hướng dẫn kiểm tay ở [`TESTING.md`](./04_operate/TESTING.md).
 
 ## Tài liệu trong thư mục này
 
@@ -29,6 +27,7 @@ Tài liệu chia theo hành trình đọc; số ở đầu tên thư mục là t
 | [`FEATURES.md`](./01_start/FEATURES.md) | Danh sách đầy đủ những gì DX-OS làm được, viết bằng lời thường |
 | [`QUICKSTART.md`](./01_start/QUICKSTART.md) | Từ máy sạch đến một quy trình chạy được trên giao diện web của DX-OS |
 | [`CONNECT.md`](./01_start/CONNECT.md) | Nối DX-OS vào ứng dụng bạn đã có: cấp tài khoản máy, đưa biến vào Docker Compose, gọi API |
+| [`DEMO.md`](./01_start/DEMO.md) | Chạy thử và trình diễn: bản có dữ liệu mẫu, gắn vào ứng dụng có sẵn, soạn mô hình bằng AI, phép thử lan can |
 | [`GLOSSARY.md`](./01_start/GLOSSARY.md) | Thuật ngữ dùng trong tài liệu và giao diện |
 
 ### Xây dựng nghiệp vụ: [`02_build/`](./02_build)
@@ -60,6 +59,7 @@ Trang tài liệu có khu [Nhà phát triển](https://khuongspring.github.io/DX
 | [`SIZING.md`](./04_operate/SIZING.md) | Số người dùng đồng thời và cấu hình nhỏ nhất, kèm cách đo lại |
 | [`MONITORING.md`](./04_operate/MONITORING.md) | Số đo, nhật ký, màn hình giám sát, Prometheus tùy chọn |
 | [`COMPATIBILITY.md`](./04_operate/COMPATIBILITY.md) | Những gì giữ nguyên giữa các bản: API, số đo, tệp mô hình, webhook, cơ sở dữ liệu |
+| [`TESTING.md`](./04_operate/TESTING.md) | Các loại kiểm, độ phủ, cách dựng stack, các script kiểm API và danh sách kiểm tay trước khi phát hành |
 
 ### Tham chiếu: [`05_reference/`](./05_reference)
 
@@ -69,16 +69,12 @@ Trang tài liệu có khu [Nhà phát triển](https://khuongspring.github.io/DX
 | [`IMAGE_PACKAGES.md`](./05_reference/IMAGE_PACKAGES.md) | Gói bên trong các image bên thứ ba mà stack chạy, kèm giấy phép (tệp sinh tự động) |
 | [`diagrams/`](./diagrams) | Nguồn draw.io của sơ đồ kiến trúc |
 
-### Hồ sơ dự thi: [`06_contest/`](./06_contest) và [`dynamic-core/`](./dynamic-core/README.md)
+### Hướng thiết kế: [`dynamic-core/`](./dynamic-core/README.md)
 
 | Tệp | Nội dung |
 |---|---|
-| [`DEMO.md`](./06_contest/DEMO.md) | Kịch bản trình diễn 15 phút và cách xử lý khi sự cố |
-| [`TRINH_BAY.md`](./06_contest/TRINH_BAY.md) | Đặc tả từng slide của bài trình bày chung kết 15 phút |
-| [`TARGETS.md`](./06_contest/TARGETS.md) | Kiểm chứng các chỉ số mục tiêu: mã tự viết, thời gian dựng, chi phí tự cài |
-| [`TESTING.md`](./06_contest/TESTING.md) | Các loại kiểm, độ phủ, cách dựng stack, các script kiểm API và danh sách kiểm tay trước khi phát hành |
-| [`DX_OS_TEXTBOOK.md`](./06_contest/DX_OS_TEXTBOOK.md) | Đối chiếu giáo trình DX-OS, H-P-D-I và dự án DX-Ticket với lõi hiện tại |
-| [`dynamic-core/`](./dynamic-core/README.md) | Hướng thiết kế của lõi, [đối chiếu với đề thi](./dynamic-core/DANH_GIA.md) và [việc còn lại](./dynamic-core/BACKLOG.md) |
+| [`README.md`](./dynamic-core/README.md) | Hướng thiết kế và phạm vi của lõi |
+| [`BACKLOG.md`](./dynamic-core/BACKLOG.md) | Việc chưa làm, chưa kiểm và giới hạn đã biết |
 
 Kiến trúc ở [`ARCHITECTURE.md`](../ARCHITECTURE.md) và các liên kết chính ở [`README.md`](../README.md#tài-liệu), mục Tài liệu.
 Các tài liệu sản phẩm cũng đọc được trên [trang docs](https://khuongspring.github.io/DX-OS/), có mục lục và liên kết giữa các trang.
@@ -87,4 +83,4 @@ Các tài liệu sản phẩm cũng đọc được trên [trang docs](https://k
 
 Việc chưa làm và giới hạn chấp nhận ở [`BACKLOG.md`](./dynamic-core/BACKLOG.md).
 Giới hạn của từng tính năng ở [ma trận bằng chứng](https://khuongspring.github.io/DX-OS/docs/evidence-matrix).
-AI soạn mô hình là tùy chọn, xem [`authoring/README.md`](../authoring/README.md); phần trí tuệ nhân tạo trên hồ sơ (chữ I của H-P-D-I) mới có trợ lý đề xuất giá trị một trường bằng bộ phân loại tự huấn luyện, xem [`assistant/README.md`](../assistant/README.md) và bảng bốn không gian ở trang [Dành cho giám khảo](https://khuongspring.github.io/DX-OS/docs/danh-cho-giam-khao#bốn-không-gian-h-p-d-i).
+AI soạn mô hình là tùy chọn, xem [`authoring/README.md`](../authoring/README.md); phần trí tuệ nhân tạo trên hồ sơ mới có trợ lý đề xuất giá trị một trường bằng bộ phân loại tự huấn luyện, xem [`assistant/README.md`](../assistant/README.md).

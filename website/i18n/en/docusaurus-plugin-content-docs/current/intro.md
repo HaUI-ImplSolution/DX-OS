@@ -30,19 +30,19 @@ Part of the documentation is available in English and part only in Vietnamese; p
 | What DX-OS can do, in plain words | [Features](/docs/tai-lieu/tinh-nang) |
 | Writing a model file | [Writing a model file](/docs/tai-lieu/viet-mo-hinh) |
 | Hard words and terms | [Glossary](/docs/tai-lieu/thuat-ngu) |
-| Testing guide | [docs/06_contest/TESTING.md](https://github.com/KhuongSpring/DX-OS/blob/main/docs/06_contest/TESTING.md) (Vietnamese) |
+| Testing guide | [docs/04_operate/TESTING.md](https://github.com/KhuongSpring/DX-OS/blob/main/docs/04_operate/TESTING.md) (Vietnamese) |
 | Contributing, security, code of conduct | [CONTRIBUTING.md](https://github.com/KhuongSpring/DX-OS/blob/main/CONTRIBUTING.md), [SECURITY.md](https://github.com/KhuongSpring/DX-OS/blob/main/SECURITY.md) (Vietnamese) |
-| Evaluation and the contest dossier | The sections in the sidebar of this site (Vietnamese) |
+| Trying it out and demonstrating it | [Try it and demo](/docs/tai-lieu/trinh-dien) (Vietnamese) |
 
 ## Sections on this site {#các-mục-trên-trang-này}
 
 The sidebar of the **Documentation** section follows the reading journey:
 
-- **Getting started:** the quick start, the features, the glossary and the guides for the people who submit and handle records.
+- **Getting started:** the quick start, trying it out and demonstrating it, the features, the glossary and the guides for the people who submit and handle records.
 - **Build and integrate:** artificial intelligence, with a line pointing to **Developers** for the model file, connecting an application, the API and webhooks.
 - **Deploy and operate:** the guide for deployers, install and operations, deploying to a server, attachment storage, sizing and concurrent load, monitoring, and compatibility between versions.
 - **Architecture.**
-- **Contest dossier:** the page for judges, the demo script, the evidence matrix, the PoF audit, the council Q&A, and the components chosen and not chosen.
+- **Reference:** the evidence matrix, and the components chosen and not chosen.
 - **Phase document templates:** templates to use when opening a new phase of work.
 
 The product pages are copied from `docs/` and `deploy/` every time the site is built, so they always match the repository.

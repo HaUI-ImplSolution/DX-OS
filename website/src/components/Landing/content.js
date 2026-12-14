@@ -3,9 +3,6 @@
 // Text of the landing page in both languages. A part between asterisks is shown with the gradient.
 
 export const REPO = 'https://github.com/KhuongSpring/DX-OS';
-export const DEMO_APP = 'https://khuongdev.io.vn/';
-export const DEMO_PORTAL = 'https://khuongdev.io.vn/portal';
-export const PASSWORD_DOC = '/docs/tai-lieu/trinh-dien#phương-án-dự-phòng-bản-công-khai';
 export const INSTALL_COMMAND =
   'curl -fsSL https://github.com/KhuongSpring/DX-OS/releases/latest/download/dxos-install.sh | bash';
 
@@ -17,11 +14,11 @@ export const content = {
         'DX-OS là lõi nguồn mở dựng cơ sở dữ liệu, tài khoản, API, quy trình duyệt và giao diện từ một tệp mô hình.',
     },
     hero: {
-      eyebrow: 'Lõi nguồn mở · Apache-2.0 · OLP PMNM 2026',
+      eyebrow: 'Lõi nguồn mở · Apache-2.0',
       title: 'Đổi nghiệp vụ là *đổi một tệp*, không đổi mã.',
       lead:
         'Khai báo nghiệp vụ trong một tệp mô hình. DX-OS dựng cơ sở dữ liệu, tài khoản và vai, API có phân quyền, quy trình duyệt và giao diện. Phần dùng chung làm một lần, mọi nghiệp vụ dùng lại.',
-      demo: 'Dùng thử trực tiếp',
+      demo: 'Chạy thử',
       start: 'Bắt đầu nhanh',
       copy: 'Chép',
       copied: 'Đã chép',
@@ -90,14 +87,10 @@ export const content = {
     numbers: ['bản phát hành', 'mẫu nghiệp vụ có sẵn', 'dịch vụ nguồn mở nguyên bản', 'hồ sơ mẫu chỉ bằng một lệnh'],
     demo: {
       kicker: 'Dùng thử',
-      title: 'Một bản đang chạy, *đăng nhập là thấy*',
+      title: 'Một lệnh chạy thử, *đăng nhập là thấy*',
       h: 'Một cửa sinh viên',
-      p: 'Hồ sơ mẫu ở nhiều trạng thái, đã có việc đang chạy. Làm theo kịch bản trình diễn 15 phút để đi hết một vòng nộp, xử lý, duyệt và in.',
-      open: 'Mở bản chạy',
-      script: 'Kịch bản 15 phút',
-      passwordTitle: 'Mật khẩu chung',
-      passwordText: 'Một mật khẩu cho cả ba tài khoản, ghi ở kịch bản trình diễn.',
-      passwordCta: 'Xem mật khẩu',
+      p: 'Hồ sơ mẫu ở nhiều trạng thái, đã có việc đang chạy. Làm theo hướng dẫn chạy thử để đi hết một vòng nộp, xử lý, duyệt và in.',
+      script: 'Hướng dẫn chạy thử',
       roles: [
         {n: 'Sinh viên', s: 'Nộp hồ sơ', u: 'judge_student', a: 'S'},
         {n: 'Cán bộ', s: 'Xử lý hồ sơ của một phòng', u: 'judge_officer', a: 'O'},
@@ -109,10 +102,10 @@ export const content = {
       title: 'Không chỉ nói: *tự kiểm* từng điều',
       lead: 'Mỗi tính năng đối chiếu với bài kiểm của nó, kèm lệnh chạy lại và giới hạn đã biết.',
       cards: [
-        {h: 'Dành cho giám khảo', p: 'Cửa vào ngắn nhất để kiểm DX-OS.', to: '/docs/danh-cho-giam-khao'},
         {h: 'Ma trận bằng chứng', p: 'Mức hoàn thiện, bài kiểm và lệnh chạy lại.', to: '/docs/evidence-matrix'},
-        {h: 'Rà soát PoF', p: 'Đối chiếu từng tiêu chí chấm kho mã.', to: '/docs/pof-audit'},
-        {h: 'Câu hỏi hội đồng', p: 'Bộ trả lời theo ba hướng.', to: '/docs/council-qa'},
+        {h: 'Thành phần nguồn mở', p: 'Từng thành phần được chọn, giấy phép và lý do.', to: '/docs/dependencies'},
+        {h: 'Việc tồn đọng', p: 'Việc chưa làm và giới hạn đã biết.', to: 'https://github.com/KhuongSpring/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md'},
+        {h: 'Kiểm tự động', p: 'Kết quả các lượt kiểm trên mỗi pull request.', to: 'https://github.com/KhuongSpring/DX-OS/actions'},
       ],
     },
     band: {
@@ -130,11 +123,11 @@ export const content = {
         'DX-OS is an open-source core that builds the database, accounts, API, approval workflow and interface from one model file.',
     },
     hero: {
-      eyebrow: 'Open-source core · Apache-2.0 · OLP 2026',
+      eyebrow: 'Open-source core · Apache-2.0',
       title: 'Change the business by *changing a file*, not the code.',
       lead:
         'Declare the business in one model file. DX-OS builds the database, accounts and roles, a permissioned API, the approval workflow and the interface. The shared part is built once and reused by every business.',
-      demo: 'Try it live',
+      demo: 'Try it out',
       start: 'Quick start',
       copy: 'Copy',
       copied: 'Copied',
@@ -205,12 +198,8 @@ export const content = {
       kicker: 'Try it',
       title: 'A live instance, *sign in and see*',
       h: 'Student one-stop service',
-      p: 'Sample records in many states, work already running. Follow the 15-minute demo script to go through one full round of submit, process, approve and print.',
-      open: 'Open the live instance',
-      script: '15-minute script',
-      passwordTitle: 'Shared password',
-      passwordText: 'One password for all three accounts, written in the demo script.',
-      passwordCta: 'See the password',
+      p: 'Sample records in many states, work already running. Follow the demo guide to go through one full round of submit, process, approve and print.',
+      script: 'Demo guide',
       roles: [
         {n: 'Student', s: 'Submits a record', u: 'judge_student', a: 'S'},
         {n: 'Officer', s: 'Processes the records of one department', u: 'judge_officer', a: 'O'},
@@ -222,10 +211,10 @@ export const content = {
       title: 'Not just words: *check each claim*',
       lead: 'Each feature is matched with its test, with the command to run it again and its known limits.',
       cards: [
-        {h: 'For judges', p: 'The shortest way to check DX-OS.', to: '/docs/danh-cho-giam-khao'},
         {h: 'Evidence matrix', p: 'Maturity, tests and the command to rerun them.', to: '/docs/evidence-matrix'},
-        {h: 'PoF audit', p: 'Each criterion of the repository scoring scale.', to: '/docs/pof-audit'},
-        {h: 'Council Q&A', p: 'Answers in three directions.', to: '/docs/council-qa'},
+        {h: 'Open-source components', p: 'Each component chosen, its licence and the reason.', to: '/docs/dependencies'},
+        {h: 'Backlog', p: 'What is not done yet and the known limits.', to: 'https://github.com/KhuongSpring/DX-OS/blob/main/docs/dynamic-core/BACKLOG.md'},
+        {h: 'Automated checks', p: 'The result of the checks on every pull request.', to: 'https://github.com/KhuongSpring/DX-OS/actions'},
       ],
     },
     band: {

@@ -21,8 +21,6 @@
 
 **[Try it](#try-it)** · **[Quick start](./docs/en/01_start/QUICKSTART_EN.md)** · **[Docs](https://khuongspring.github.io/DX-OS/en/)** · **[Features](./docs/en/01_start/FEATURES_EN.md)** · **[Changelog](./CHANGELOG.md)**
 
-Entry of the **OLP Open Source Software 2026** contest, DX-OS track (VFOSSA), by team **HaUI-ImplSolution**, School of Information and Communication Technology, Hanoi University of Industry.
-
 ## Overview
 
 Every school, department and small business has the same kind of process: one person sends a request, another reviews it, approves or returns it, and every step must leave a trace.
@@ -109,25 +107,14 @@ The installer downloads the latest release, checks its SHA-256 and installs it i
 
 ## Try it
 
-A public instance runs at <https://khuongdev.io.vn/> with the student one-stop model and sample records in several states.
-Pick a role to sign in; the shared password and the 15-minute demo script are in [`docs/06_contest/DEMO.md`](./docs/06_contest/DEMO.md#phương-án-dự-phòng-bản-công-khai) (Vietnamese).
+After installing, `dxos demo` applies the student one-stop model with four test accounts and 40 sample records in several states; the password is printed when the command runs.
+How to walk through one round of filing, handling and approving is in [`docs/01_start/DEMO.md`](./docs/01_start/DEMO.md) (Vietnamese).
 
 | To see | Sign in as |
 |---|---|
 | A student filing a record | `judge_student` |
 | An officer handling the records of one office | `judge_officer` or `judge_officer2` |
 | A supervisor reading every record, with statistics | `judge_supervisor` |
-
-On a self-hosted install, `dxos demo` creates the same four accounts with 40 sample records.
-
-## For judges
-
-The [For judges](https://khuongspring.github.io/DX-OS/docs/danh-cho-giam-khao) page (Vietnamese) gathers three ways to check for yourself, a table matching each requirement of the brief with its evidence, and the automated checks that run.
-The shortest way to check DX-OS:
-
-1. Open the running instance at <https://khuongdev.io.vn/>, sign in as described in [Try it](#try-it), then follow the [15-minute demo script](./docs/06_contest/DEMO.md) (Vietnamese).
-2. Or install it yourself with the two commands in [Quick start](#quick-start).
-3. Match each feature with its test in the [evidence matrix](https://khuongspring.github.io/DX-OS/docs/evidence-matrix), and the repository against the scoring scale in the [PoF audit](https://khuongspring.github.io/DX-OS/docs/pof-audit) (both Vietnamese).
 
 ## Known limits
 
@@ -144,7 +131,7 @@ The shortest way to check DX-OS:
 
 **Left out on purpose**
 
-- Digital signatures, a secret vault, masking of single fields and multi-tenancy across organizations: they lie outside the four services the brief requires, and the deployer attaches them at the edge of the core; isolation today is per model.
+- Digital signatures, a secret vault, masking of single fields and multi-tenancy across organizations: they lie outside the four base services of the core, and the deployer attaches them at the edge of the core; isolation today is per model.
 - A digital twin of devices: a reading becomes an incident case with the same process and permissions as any other case, and the core keeps no real-time state.
 
 The full list and the reasons are in [`BACKLOG.md`](./docs/dynamic-core/BACKLOG.md) (Vietnamese); where the project goes next is in [`ROADMAP.md`](./ROADMAP.md) (Vietnamese).
@@ -162,7 +149,7 @@ Docs site: <https://khuongspring.github.io/DX-OS/en/>, in English for the featur
 | AI in DX-OS: the business assistant and AI model authoring | [`docs/02_build/AI.md`](./docs/02_build/AI.md), [`authoring/README.md`](./authoring/README.md) (both Vietnamese) |
 | Calling the API, building extension services and webhooks | [`docs/en/03_integrate/API_EN.md`](./docs/en/03_integrate/API_EN.md), [`docs/en/03_integrate/EXTENSIONS_EN.md`](./docs/en/03_integrate/EXTENSIONS_EN.md); and the OpenAPI specification (`/v3/api-docs`) of the running backend |
 | Deploy, the `dxos` commands, backup, troubleshooting, monitoring | [`docs/04_operate/DEPLOY.md`](./docs/04_operate/DEPLOY.md) (Vietnamese), [`docs/04_operate/OPERATIONS.md`](./docs/04_operate/OPERATIONS.md) (Vietnamese), [`docs/en/04_operate/MONITORING_EN.md`](./docs/en/04_operate/MONITORING_EN.md) |
-| Architecture, testing and the glossary | [`docs/en/ARCHITECTURE_EN.md`](./docs/en/ARCHITECTURE_EN.md), [`docs/06_contest/TESTING.md`](./docs/06_contest/TESTING.md) (Vietnamese), [`docs/en/01_start/GLOSSARY_EN.md`](./docs/en/01_start/GLOSSARY_EN.md) |
+| Architecture, testing and the glossary | [`docs/en/ARCHITECTURE_EN.md`](./docs/en/ARCHITECTURE_EN.md), [`docs/04_operate/TESTING.md`](./docs/04_operate/TESTING.md) (Vietnamese), [`docs/en/01_start/GLOSSARY_EN.md`](./docs/en/01_start/GLOSSARY_EN.md) |
 | Third-party components and licenses | [`DEPENDENCIES.txt`](./DEPENDENCIES.txt), [`NOTICE`](./NOTICE), [`sbom/`](./sbom/README.md) |
 
 ## Contributing
@@ -188,4 +175,4 @@ ClamAV (GPL-2.0) runs as a separate service and talks over the network, with no 
 
 ## References
 
-[Contest topic](https://vfossa.vn/tin-tuc/gioi-thieu-mo-hinh-dx-os-va-chu-de-cuoc-thi-phan-mem-nguon-mo-olp-2026-761.html) · [DX-OS textbook](https://opendigitransform.gitbook.io/dx-os)
+[DX-OS textbook](https://opendigitransform.gitbook.io/dx-os)

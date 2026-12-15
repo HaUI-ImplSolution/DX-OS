@@ -67,11 +67,28 @@ public class OverdueSweep {
         continue;
       }
       for (Entity entity : model.entities().values()) {
-        if (entity.process() != null && entity.process().deadline() != null) {
-          report(model, entity);
+        Entity timed = withDeadline(model, entity);
+        if (timed != null) {
+          report(model, timed);
         }
       }
     }
+  }
+
+  // The entity as its newest rules that have a deadline run it; null when no record has one.
+  private Entity withDeadline(Model model, Entity entity) {
+    if (entity.process() == null) {
+      return null;
+    }
+    if (entity.process().deadline() != null) {
+      return entity;
+    }
+    return registry.versionsOf(model, entity).stream()
+        .sorted(Comparator.reverseOrder())
+        .map(version -> entity.withProcess(registry.rulesOf(model, entity, version).process()))
+        .filter(ruled -> ruled.process().deadline() != null)
+        .findFirst()
+        .orElse(null);
   }
 
   private void report(Model model, Entity entity) {

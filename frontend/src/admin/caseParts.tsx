@@ -31,7 +31,7 @@ import { conditionMet, conditionText } from "./condition";
 import { useNames } from "./people";
 import { MAX_UPLOAD_BYTES, assignRecord, fileLink, listEvents, listFiles, listHandlers, removeFile, takeAction, uploadFile } from "./api";
 import type { EscalationLevel } from "../console/api";
-import type { AttachmentItem, EntityMeta, FieldMeta, Person, ProcessAction, RecordEvent } from "./types";
+import { type AttachmentItem, type EntityMeta, type FieldMeta, isClosed, type Person, type ProcessAction, processOf, type RecordEvent } from "./types";
 import { t, ta } from "../shell/t";
 
 interface Props {
@@ -78,7 +78,7 @@ export function ActionButtons({ model, entity }: Props) {
   const [busy, setBusy] = useState(false);
   const [noteFor, setNoteFor] = useState<ProcessAction | null>(null);
   const [note, setNote] = useState("");
-  const process = entity.process;
+  const process = processOf(entity, record);
   if (!record || !process) return null;
 
   const me = identity?.id;
@@ -181,7 +181,7 @@ export function AssignPanel({ model, entity }: Props) {
   const notify = useNotify();
   const refresh = useRefresh();
   const [people, setPeople] = useState<Person[]>([]);
-  const closed = entity.process?.states.find((state) => state.name === record?.status)?.terminal ?? false;
+  const closed = isClosed(entity, record);
   const id = record?.id;
 
   useEffect(() => {
@@ -342,7 +342,7 @@ export function HistoryPanel({ model, entity }: Props) {
     listEvents(model, entity.name, id).then(setEvents, () => setFailed(true));
   }, [model, entity.name, id, version, attempt]);
 
-  const process = entity.process;
+  const process = processOf(entity, record);
   const actionLabel = (name: string) =>
     EVENT_LABELS[name] ?? ta(process?.actions.find((action) => action.name === name)?.label ?? name);
   const fieldLabel = (name: string) => entity.fields.find((field) => field.name === name)?.label ?? name;
@@ -432,7 +432,7 @@ export function FilesPanel({ model, entity }: Props) {
   useEffect(load, [model, entity.name, id, version]);
 
   if (fileFields.length === 0 || id === undefined) return null;
-  const closed = entity.process?.states.find((state) => state.name === record?.status)?.terminal ?? false;
+  const closed = isClosed(entity, record);
   const canAdd = entity.canWrite && !closed;
 
   const run = async (work: () => Promise<unknown>) => {

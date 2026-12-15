@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 // SPDX-License-Identifier: Apache-2.0
 import { describe, expect, it } from "vitest";
-import { resourceName, splitResource } from "./types";
+import { type EntityMeta, isClosed, type ProcessInfo, processOf, resourceName, splitResource } from "./types";
 
 describe("resource names", () => {
   it("joins the model and the entity with a hyphen and splits them back", () => {
@@ -11,5 +11,35 @@ describe("resource names", () => {
 
   it("splits at the first hyphen only", () => {
     expect(splitResource("a-b-c")).toEqual({ model: "a", entity: "b-c" });
+  });
+});
+
+describe("the rules of a record", () => {
+  const rules = (terminal: string): ProcessInfo =>
+    ({
+      states: [
+        { name: "open", label: "Open", terminal: false },
+        { name: terminal, label: terminal, terminal: true },
+      ],
+      actions: [],
+    }) as unknown as ProcessInfo;
+  const entity = {
+    name: "order",
+    process: rules("done"),
+    processVersion: 3,
+    processVersions: { "1": rules("old_done") },
+  } as unknown as EntityMeta;
+
+  it("takes the rules of the version a record carries, and the latest ones otherwise", () => {
+    expect(processOf(entity, { process_version: 1 })).toBe(entity.processVersions?.["1"]);
+    expect(processOf(entity, { process_version: 3 })).toBe(entity.process);
+    expect(processOf(entity, { process_version: 2 })).toBe(entity.process);
+    expect(processOf(entity, null)).toBe(entity.process);
+  });
+
+  it("judges a final state by the rules the record runs", () => {
+    expect(isClosed(entity, { process_version: 1, status: "old_done" })).toBe(true);
+    expect(isClosed(entity, { process_version: 3, status: "old_done" })).toBe(false);
+    expect(isClosed(entity, { process_version: 3, status: "done" })).toBe(true);
   });
 });

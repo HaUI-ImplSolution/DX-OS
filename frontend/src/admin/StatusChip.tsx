@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 // SPDX-License-Identifier: Apache-2.0
 import { Chip, type ChipProps } from "@mui/material";
-import type { EntityMeta } from "./types";
+import { allStates, type EntityMeta } from "./types";
 import { t } from "../shell/t";
 
 // How a state of any process family reads at a glance: the tone follows the meaning of the state.
@@ -22,7 +22,7 @@ export const TONES: Record<string, ChipProps["color"]> = {
 };
 
 export function StatusChip({ entity, status, overdue }: { entity: EntityMeta; status: string; overdue?: boolean }) {
-  const state = entity.process?.states.find((candidate) => candidate.name === status);
+  const state = allStates(entity).find((candidate) => candidate.name === status);
   return (
     <>
       <Chip size="small" variant="outlined" color={TONES[status] ?? "default"} label={state ? t(state.label) : status} />

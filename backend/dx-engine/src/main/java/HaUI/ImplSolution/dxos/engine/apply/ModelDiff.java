@@ -567,35 +567,15 @@ public final class ModelDiff {
     }
   }
 
-  // The states and actions of a process. A change of the steps cannot reach records that are
-  // still moving through it, so it is refused while there are any; labels, the roles of an action
-  // and the fields it requires apply at once. A record that is finished stays finished, so a final
-  // state that stops being final cannot hold rows: their process has ended and no action could
-  // move them again.
+  // The states and actions of a process. A change of the steps reaches the records created after
+  // it; the records that are open finish the steps they started with. Labels, the roles of an
+  // action and the fields it requires apply at once.
   private void compareFlow(Entity entity, Process before, Process after) {
     ProcessFamily was = before.definition();
     ProcessFamily now = after.definition();
     if (!was.sameFlowAs(now)) {
       changes.add(
           new Change(Level.SAFE, "CHANGE_FLOW", entity.name(), null, flowSummary(was, now)));
-      Set<String> reopened =
-          was.states().stream()
-              .filter(ProcessFamily.State::terminal)
-              .map(ProcessFamily.State::name)
-              .collect(Collectors.toCollection(LinkedHashSet::new));
-      now.states().stream()
-          .filter(ProcessFamily.State::terminal)
-          .forEach(state -> reopened.remove(state.name()));
-      checks.add(
-          new RowCheck(
-              entity.name(),
-              "status",
-              "status",
-              Rule.OPTIONS,
-              now.states().stream()
-                  .map(ProcessFamily.State::name)
-                  .filter(name -> !reopened.contains(name))
-                  .toList()));
     } else if (!was.equals(now)) {
       List<String> details = new ArrayList<>();
       for (ProcessFamily.Action action : now.actions()) {

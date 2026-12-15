@@ -234,7 +234,7 @@ entities:
     v9 = v8.replace("process: {family: approval, handler: SELLER}", "process: {family: approval, handler: SELLER, allow_self_decision: true}")
     the_plan = plan(admin, v9)
     rt.check("T7-08 open records reported", the_plan["openRecords"].get("order") == 4, str(the_plan["openRecords"]))
-    rt.check("T7-08 process rule change with open records is refused", the_plan["action"] == "rejected" and any("CHANGE_SELF_DECISION" in rejection for rejection in the_plan["rejections"]), str(the_plan["rejections"]))
+    rt.check("T7-08 a process rule change with open records is allowed and the open records keep their rules", the_plan["action"] != "rejected" and not the_plan["rejections"] and any(c["kind"] == "CHANGE_SELF_DECISION" for c in the_plan["changes"]), str(the_plan["rejections"]))
     untouched = v8.replace("  category:\n    fields:\n      title: {type: text, required: true}", "  category:\n    label: Danh mục\n    fields:\n      title: {type: text, required: true}")
     other_plan = plan(admin, untouched)
     rt.check("T7-08 a change elsewhere reports no open records", other_plan["openRecords"] == {}, str(other_plan["openRecords"]))

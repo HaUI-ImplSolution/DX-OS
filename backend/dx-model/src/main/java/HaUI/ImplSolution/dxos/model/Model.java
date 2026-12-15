@@ -69,6 +69,11 @@ public record Model(
       this(name, label, fields, access, process, ownerVia, ui, documents, Map.of());
     }
 
+    // The entity with another process, as a record created under earlier rules runs it.
+    public Entity withProcess(Process other) {
+      return new Entity(name, label, fields, access, other, ownerVia, ui, documents, aiTasks);
+    }
+
     // An entity without a ui block and without documents.
     public Entity(
         String name,
@@ -267,6 +272,28 @@ public record Model(
           || !ProcessFamily.find(family)
               .map(template -> template.sameFlowAs(definition))
               .orElse(false);
+    }
+
+    // The process a record created under these rules runs now: the steps, the deadline, the
+    // calendar, the completion and the self decision stay, and what applies at once to every
+    // record (the handlers, the escalations, the auto close that still fits, the labels and the
+    // roles of the actions) comes from the latest process.
+    public Process withAtOnceFrom(Process latest) {
+      boolean closes =
+          latest.autoCloseAction == null || definition.action(latest.autoCloseAction).isPresent();
+      return new Process(
+          family,
+          latest.handlers,
+          allowSelfDecision,
+          deadline,
+          deadlineInDays,
+          calendar,
+          latest.escalations,
+          closes ? latest.autoClose : autoClose,
+          closes ? latest.autoCloseAction : autoCloseAction,
+          after,
+          booking,
+          definition.withAtOnceFrom(latest.definition));
     }
 
     // The key of the BPMN process the records of the entity run.

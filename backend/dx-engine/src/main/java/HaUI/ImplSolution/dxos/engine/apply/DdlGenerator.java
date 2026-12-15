@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import tools.jackson.core.JacksonException;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
@@ -45,9 +46,20 @@ public final class DdlGenerator {
   // A renamed field keeps the column name given in names, which is how a preview sees it before
   // the rename has run.
   public static String desiredState(Model model, Map<String, Map<String, String>> names) {
+    return desiredState(model, names, Map.of());
+  }
+
+  // kept holds, per entity, the statuses that rows still carry from earlier rules of its process;
+  // the status constraint accepts them besides the states of the process.
+  public static String desiredState(
+      Model model, Map<String, Map<String, String>> names, Map<String, List<String>> kept) {
     List<String> statements = new ArrayList<>();
     for (Entity entity : model.entities().values()) {
-      statements.add(createTable(entity, names.getOrDefault(entity.name(), Map.of())));
+      statements.add(
+          createTable(
+              entity,
+              names.getOrDefault(entity.name(), Map.of()),
+              kept.getOrDefault(entity.name(), List.of())));
     }
     for (Entity entity : model.entities().values()) {
       statements.addAll(links(entity, names.getOrDefault(entity.name(), Map.of())));
@@ -56,7 +68,7 @@ public final class DdlGenerator {
     return String.join(";\n", statements) + ";\n";
   }
 
-  private static String createTable(Entity entity, Map<String, String> names) {
+  private static String createTable(Entity entity, Map<String, String> names, List<String> kept) {
     List<String> columns = new ArrayList<>();
     columns.add("id BIGSERIAL PRIMARY KEY");
     columns.add("created_by TEXT NOT NULL");
@@ -66,8 +78,9 @@ public final class DdlGenerator {
     if (entity.process() != null) {
       ProcessFamily template = entity.process().definition();
       String values =
-          template.states().stream()
-              .map(state -> literal(state.name()))
+          Stream.concat(template.states().stream().map(ProcessFamily.State::name), kept.stream())
+              .distinct()
+              .map(Sql::literal)
               .collect(Collectors.joining(", "));
       columns.add(
           "status TEXT NOT NULL DEFAULT "
@@ -79,6 +92,7 @@ public final class DdlGenerator {
       columns.add("decided_by TEXT");
       columns.add("decided_at TIMESTAMPTZ");
       columns.add("handle_by TIMESTAMPTZ");
+      columns.add("process_version INTEGER NOT NULL");
     }
     for (Field field : entity.fields().values()) {
       String name = names.getOrDefault(field.name(), field.name());

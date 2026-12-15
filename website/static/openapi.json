@@ -1685,6 +1685,16 @@
           "process": {
             "$ref": "#/components/schemas/ProcessInfo"
           },
+          "processVersion": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "processVersions": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ProcessInfo"
+            },
+            "type": "object"
+          },
           "ui": {
             "$ref": "#/components/schemas/Ui"
           },

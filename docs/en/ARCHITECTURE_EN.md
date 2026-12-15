@@ -80,7 +80,9 @@ The guarantees:
 - An unchanged file is still compared with the real tables and Keycloak: what was lost becomes a `REPAIR_*` change (action `repair`), run by the same steps and not raising the version; an extra table or column is refused.
   This check runs only when you preview the plan or apply, not at backend startup.
 - `POST /api/v1/models/{model}/rollback` goes through this very path with the content of the previous version and is recorded as a new version.
-- The core refuses the platform role `ADMIN`, a change of handler, deadline, authority to decide, completion action or booking while the entity still has records being handled, and deleting an entity that still has records running a workflow.
+- The core refuses the platform role `ADMIN`, a change of `booking` or removing the workflow while the entity still has records being handled, and deleting an entity that still has records running a workflow.
+- The other workflow rules can change while records are being handled: those records finish under the rules they were submitted with, and new records follow the new rules.
+- Removing a field, role or unit that the old rules of open records still use is refused.
 
 ### Holding a model and an interrupted apply
 

@@ -30,6 +30,13 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 - API mới: `/model-drafts/{id}/trials`, `/model-trials/{id}/calls`, `/models/scenario/check`, `/models/scenario/run`, `/model-drafts/{id}/scenario/run`.
 - Tên mô hình bắt đầu bằng `dxtrial_` bị từ chối.
 - Migration `V16` thêm bảng cho bản chạy thử và cột kịch bản của bản nháp.
+- Đổi luật quy trình khi còn hồ sơ đang mở được áp dụng ngay.
+  Hồ sơ đang mở chạy nốt theo luật lúc được nộp, hồ sơ mới theo luật mới.
+  Bản ghi có thêm `process_version`; metadata thực thể có thêm `processVersion` và `processVersions`.
+  Hộp việc, danh sách, trang chi tiết và thao tác hàng loạt dựng nút theo luật của từng hồ sơ.
+  Đổi `booking` hoặc bỏ quy trình khi còn hồ sơ mở vẫn bị từ chối.
+  Bỏ trường, vai hay đơn vị mà luật cũ của hồ sơ đang mở còn dùng bị từ chối, kèm số hồ sơ.
+- Migration `V17` thêm bảng `engine.process_version`; lần khởi động đầu thêm cột `process_version` cho các bảng hồ sơ có sẵn.
 
 ### Tài liệu
 

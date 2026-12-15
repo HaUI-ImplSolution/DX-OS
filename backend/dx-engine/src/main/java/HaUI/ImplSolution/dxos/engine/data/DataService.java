@@ -22,6 +22,7 @@ import HaUI.ImplSolution.dxos.engine.process.Deadlines;
 import HaUI.ImplSolution.dxos.engine.process.ProcessRules;
 import HaUI.ImplSolution.dxos.engine.process.ProcessService;
 import HaUI.ImplSolution.dxos.engine.registry.ModelClient;
+import HaUI.ImplSolution.dxos.engine.registry.ModelRegistry;
 import HaUI.ImplSolution.dxos.model.FieldType;
 import HaUI.ImplSolution.dxos.model.Model;
 import HaUI.ImplSolution.dxos.model.Model.Entity;
@@ -40,6 +41,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -90,6 +92,7 @@ public class DataService {
           "decided_by",
           "decided_at",
           "handle_by",
+          "process_version",
           "overdue");
   private static final Map<String, String> OPERATORS =
       Map.of("eq", "=", "ne", "<>", "lt", "<", "lte", "<=", "gt", ">", "gte", ">=");
@@ -107,6 +110,7 @@ public class DataService {
   private final RecordCodes codes;
   private final Deadlines deadlines;
   private final WebLinks links;
+  private final ModelRegistry registry;
 
   public DataService(
       NamedParameterJdbcTemplate jdbc,
@@ -121,6 +125,7 @@ public class DataService {
       RecordCodes codes,
       Deadlines deadlines,
       WebLinks links,
+      ModelRegistry registry,
       PlatformTransactionManager transactions) {
     this.jdbc = jdbc;
     this.user = user;
@@ -133,6 +138,7 @@ public class DataService {
     this.checks = checks;
     this.codes = codes;
     this.deadlines = deadlines;
+    this.registry = registry;
     this.links = links;
     this.separate = new TransactionTemplate(transactions);
     this.separate.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
@@ -156,7 +162,46 @@ public class DataService {
   public boolean canHandle(Model model, Entity entity) {
     return entity.process() != null
         && !Collections.disjoint(
-            user.clientRoles(ModelClient.of(model.name())), entity.process().allRoles());
+            user.clientRoles(ModelClient.of(model.name())), handlerRoles(model, entity));
+  }
+
+  // Every role that handles records of the entity under any version of its rules.
+  private Set<String> handlerRoles(Model model, Entity entity) {
+    Set<String> roles = new LinkedHashSet<>();
+    for (int version : registry.versionsOf(model, entity)) {
+      roles.addAll(ruled(model, entity, version).process().allRoles());
+    }
+    return roles;
+  }
+
+  // The entity as a record runs it: with the process rules of the version the record carries.
+  private Entity ruled(Model model, Entity entity, int version) {
+    if (entity.process() == null) {
+      return entity;
+    }
+    return entity.withProcess(registry.rulesOf(model, entity, version).process());
+  }
+
+  private Entity ruled(Model model, Entity entity, Map<String, Object> row) {
+    return row.get("process_version") instanceof Number version
+        ? ruled(model, entity, version.intValue())
+        : entity;
+  }
+
+  // The entity with the rules of the record, found before the record is locked.
+  private Entity ruledOf(Model model, Entity entity, long id) {
+    if (entity.process() == null) {
+      return entity;
+    }
+    List<Integer> versions =
+        jdbc.queryForList(
+            "SELECT process_version FROM " + table(model, entity) + " WHERE id = :id",
+            new MapSqlParameterSource("id", id),
+            Integer.class);
+    if (versions.isEmpty()) {
+      throw notFound(entity, id);
+    }
+    return ruled(model, entity, versions.get(0));
   }
 
   // The handler role assigns records, and so does a role that coordinates by writing to all rows
@@ -445,6 +490,11 @@ public class DataService {
           markers.add(marker(entity, name));
           params.addValue(name, value);
         });
+    if (entity.process() != null) {
+      names.add("process_version");
+      markers.add(":process_version");
+      params.addValue("process_version", registry.processVersion(model, entity));
+    }
     if (entity.process() != null && entity.process().deadline() != null) {
       names.add("handle_by");
       Timestamp due = deadlines.dueNow(model, entity.process());
@@ -585,21 +635,19 @@ public class DataService {
     requireWrite(access);
     MapSqlParameterSource values = new MapSqlParameterSource("id", id);
     String scope = scope(model, entity, access.writes(), values);
-    String status = entity.process() == null ? "NULL" : "status";
+    String status = entity.process() == null ? "NULL" : "status, process_version";
     List<Map<String, Object>> rows =
         jdbc.queryForList(
-            "SELECT "
-                + status
-                + " AS status FROM "
-                + table(model, entity)
-                + " WHERE id = :id AND "
-                + scope,
+            "SELECT " + status + " FROM " + table(model, entity) + " WHERE id = :id AND " + scope,
             values);
     if (rows.isEmpty()) {
       throw notFound(entity, id);
     }
     if (entity.process() != null
-        && entity.process().definition().isTerminal((String) rows.get(0).get("status"))) {
+        && ruled(model, entity, rows.get(0))
+            .process()
+            .definition()
+            .isTerminal((String) rows.get(0).get("status"))) {
       throw new InvalidStateException("The record is closed", "RECORD_CLOSED");
     }
   }
@@ -642,7 +690,8 @@ public class DataService {
 
   @Transactional
   public Map<String, Object> act(
-      Model model, Entity entity, long id, String actionName, String note, Long version) {
+      Model model, Entity base, long id, String actionName, String note, Long version) {
+    Entity entity = ruledOf(model, base, id);
     Action action =
         processOf(entity)
             .definition()
@@ -735,7 +784,8 @@ public class DataService {
 
   @Transactional
   public Map<String, Object> assign(
-      Model model, Entity entity, long id, String assignee, Long version) {
+      Model model, Entity base, long id, String assignee, Long version) {
+    Entity entity = ruledOf(model, base, id);
     processOf(entity);
     Access access = access(model, entity);
     Map<String, Object> current = get(model, entity, id);
@@ -776,7 +826,8 @@ public class DataService {
   // Who a record can be given to: the users with the handler role, of its unit when that role
   // reaches records by unit, except the creator unless the process allows it.
   @Transactional(readOnly = true)
-  public List<Person> handlers(Model model, Entity entity, long id) {
+  public List<Person> handlers(Model model, Entity base, long id) {
+    Entity entity = ruledOf(model, base, id);
     processOf(entity);
     Map<String, Object> record = get(model, entity, id);
     requireAssigner(model, entity, (String) record.get("status"));
@@ -914,7 +965,8 @@ public class DataService {
     return count == null ? 0 : count;
   }
 
-  // The condition of the records waiting for the caller; null when nothing can wait.
+  // The condition of the records waiting for the caller; null when nothing can wait. Each version
+  // of the rules that rows carry says in which states its records wait.
   private String waitingCondition(Model model, Entity entity, MapSqlParameterSource values) {
     Access access = access(model, entity);
     if (entity.process() == null || !access.read()) {
@@ -922,18 +974,32 @@ public class DataService {
     }
     values.addValue("me", user.currentUserId());
     String reach = scope(model, entity, access.reads(), values);
+    List<String> versions = new ArrayList<>();
+    for (int version : registry.versionsOf(model, entity)) {
+      String waiting = waitingUnder(model, ruled(model, entity, version), reach, values, version);
+      if (waiting != null) {
+        versions.add("(process_version = " + version + " AND " + waiting + ")");
+      }
+    }
+    return versions.isEmpty() ? null : "(" + String.join(" OR ", versions) + ")";
+  }
+
+  private String waitingUnder(
+      Model model, Entity entity, String reach, MapSqlParameterSource values, int version) {
     List<String> any = new ArrayList<>();
     Set<String> owner = fromStates(entity, Actor.OWNER);
     if (!owner.isEmpty()) {
-      values.addValue("ownerStates", owner);
-      any.add("(status IN (:ownerStates) AND created_by = :me AND " + reach + ")");
+      values.addValue("ownerStates" + version, owner);
+      any.add("(status IN (:ownerStates" + version + ") AND created_by = :me AND " + reach + ")");
     }
     Set<String> handler = handlerStates(model, entity);
     if (!handler.isEmpty()) {
-      values.addValue("handlerStates", handler);
+      values.addValue("handlerStates" + version, handler);
       String notMine = entity.process().allowSelfDecision() ? "" : " AND created_by <> :me";
       any.add(
-          "(status IN (:handlerStates) AND (assignee IS NULL OR assignee = :me)"
+          "(status IN (:handlerStates"
+              + version
+              + ") AND (assignee IS NULL OR assignee = :me)"
               + notMine
               + " AND "
               + reach
@@ -1134,22 +1200,22 @@ public class DataService {
     }
     MapSqlParameterSource values = new MapSqlParameterSource("id", id);
     String scope = scope(model, entity, access.writes(), values);
-    List<String> statuses =
+    List<Map<String, Object>> rows =
         jdbc.queryForList(
-            "SELECT status FROM "
+            "SELECT status, process_version FROM "
                 + table(model, entity)
                 + " WHERE id = :id AND "
                 + scope
                 + " FOR UPDATE",
-            values,
-            String.class);
-    if (statuses.isEmpty()) {
+            values);
+    if (rows.isEmpty()) {
       throw notFound(entity, id);
     }
-    if (entity.process().definition().isTerminal(statuses.get(0))) {
+    String status = (String) rows.get(0).get("status");
+    if (ruled(model, entity, rows.get(0)).process().definition().isTerminal(status)) {
       throw new InvalidStateException("The record is closed", "RECORD_CLOSED");
     }
-    return statuses.get(0);
+    return status;
   }
 
   // A user field holds the id of a Keycloak user. Only the values being written are looked up, each
@@ -1370,7 +1436,8 @@ public class DataService {
                 .toList());
     if (entity.process() != null) {
       columns.addAll(
-          List.of("status", "assignee", "decided_by", "decided_at", "handle_by").stream()
+          List.of("status", "assignee", "decided_by", "decided_at", "handle_by", "process_version")
+              .stream()
               .map(name -> ident(name))
               .toList());
       columns.add("(handle_by IS NOT NULL AND handle_by < now()) AS " + ident("overdue"));

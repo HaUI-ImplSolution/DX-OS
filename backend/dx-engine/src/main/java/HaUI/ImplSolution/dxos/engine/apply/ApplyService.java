@@ -14,6 +14,7 @@ import HaUI.ImplSolution.dxos.engine.data.RecordCodes;
 import HaUI.ImplSolution.dxos.engine.event.AdminEventPublisher;
 import HaUI.ImplSolution.dxos.engine.event.WebhookTargets;
 import HaUI.ImplSolution.dxos.engine.files.AttachmentCleaner;
+import HaUI.ImplSolution.dxos.engine.process.OpenRecords;
 import HaUI.ImplSolution.dxos.engine.process.ProcessDeployer;
 import HaUI.ImplSolution.dxos.engine.process.ProcessRules;
 import HaUI.ImplSolution.dxos.engine.projects.ProjectLinks;
@@ -22,6 +23,7 @@ import HaUI.ImplSolution.dxos.engine.registry.ModelRegistry;
 import HaUI.ImplSolution.dxos.model.FieldType;
 import HaUI.ImplSolution.dxos.model.Model;
 import HaUI.ImplSolution.dxos.model.Model.Entity;
+import HaUI.ImplSolution.dxos.model.Model.Process;
 import HaUI.ImplSolution.dxos.model.Model.Role;
 import HaUI.ImplSolution.dxos.model.ModelParser;
 import HaUI.ImplSolution.dxos.model.ProcessFamily.Comparison;
@@ -39,6 +41,7 @@ import java.util.Comparator;
 import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -137,6 +140,11 @@ public class ApplyService {
           "CHANGE_CALENDAR",
           "CHANGE_FLOW");
 
+  // Changes that still wait for the records that are open: the booking cannot count two rules
+  // together, and a record cannot lose its process.
+  private static final Set<String> FROZEN_RULES = Set.of("CHANGE_BOOKING", "DROP_PROCESS");
+
+  private final OpenRecords open;
   private final JdbcTemplate jdbc;
   private final KeycloakAdminClient keycloak;
   private final ModelRegistry registry;
@@ -172,6 +180,7 @@ public class ApplyService {
       @Value("${engine.report-db-password:}") String reportPassword,
       @Value("${engine.fault.apply-step:}") String faultStep) {
     this.jdbc = jdbc;
+    this.open = new OpenRecords(jdbc, registry);
     this.keycloak = keycloak;
     this.registry = registry;
     this.schemaTool = schemaTool;
@@ -301,6 +310,7 @@ public class ApplyService {
     Map<String, Long> openRecords = openRecords(running, diff);
     List<Impact> impacts = impacts(running, diff);
     rejections.addAll(processRuleChangesWithOpenRecords(diff, openRecords));
+    rejections.addAll(oldRuleRejections(model, running, diff));
     rejections.addAll(dropDependencyRejections(model, diff));
     List<Violation> violations = List.of();
     List<String> statements = List.of();
@@ -310,7 +320,9 @@ public class ApplyService {
     }
     if (rejections.isEmpty()) {
       SchemaTool.Plan schemaPlan =
-          schemaTool.plan(model, DdlGenerator.desiredState(model, pendingRenames(model, diff)));
+          schemaTool.plan(
+              model,
+              DdlGenerator.desiredState(model, pendingRenames(model, diff), keptStatuses(model)));
       rejections.addAll(unexpectedDrops(diff.allowedDrops, schemaPlan));
       statements = new ArrayList<>();
       for (Map.Entry<String, Map<String, String>> entity : diff.renames.entrySet()) {
@@ -455,7 +467,8 @@ public class ApplyService {
   private Drift drift(Model model) {
     List<Change> found = new ArrayList<>();
     prepareSchema(model);
-    SchemaTool.Plan plan = schemaTool.plan(model, DdlGenerator.desiredState(model, Map.of()));
+    SchemaTool.Plan plan =
+        schemaTool.plan(model, DdlGenerator.desiredState(model, Map.of(), keptStatuses(model)));
     for (SchemaTool.Statement statement : plan.statements()) {
       String[] path = statement.path().split("\\.");
       Level level = "create".equals(statement.operation()) ? Level.SAFE : Level.MIGRATION;
@@ -487,8 +500,9 @@ public class ApplyService {
     if (!dropRejections.isEmpty()) {
       throw new InvalidStateException(String.join("; ", dropRejections));
     }
-    List<String> processRejections =
-        processRuleChangesWithOpenRecords(diff, openRecords(running, diff));
+    List<String> processRejections = new ArrayList<>();
+    processRejections.addAll(processRuleChangesWithOpenRecords(diff, openRecords(running, diff)));
+    processRejections.addAll(oldRuleRejections(model, running, diff));
     if (!processRejections.isEmpty()) {
       throw new InvalidStateException(String.join("; ", processRejections));
     }
@@ -704,7 +718,7 @@ public class ApplyService {
   private static List<String> processRuleChangesWithOpenRecords(
       ModelDiff diff, Map<String, Long> openRecords) {
     return diff.changes.stream()
-        .filter(change -> PROCESS_RULE_CHANGES.contains(change.kind()))
+        .filter(change -> FROZEN_RULES.contains(change.kind()))
         .filter(change -> openRecords.containsKey(change.entity()))
         .map(
             change ->
@@ -717,6 +731,83 @@ public class ApplyService {
                     + " records are still open")
         .distinct()
         .toList();
+  }
+
+  // The statuses that rows hold beyond the states of the current process, so that the status
+  // constraint keeps accepting them while records still carry them.
+  private Map<String, List<String>> keptStatuses(Model model) {
+    Map<String, List<String>> kept = new LinkedHashMap<>();
+    for (Entity entity : model.entities().values()) {
+      Boolean exists =
+          entity.process() == null
+              ? Boolean.FALSE
+              : jdbc.queryForObject(
+                  "SELECT to_regclass(?) IS NOT NULL", Boolean.class, Sql.table(model, entity));
+      if (Boolean.TRUE.equals(exists)) {
+        kept.put(entity.name(), open.statusesInUse(model, entity));
+      }
+    }
+    return kept;
+  }
+
+  // The rules of records that are open and keep running after this apply must still find the
+  // fields and roles they use.
+  private List<String> oldRuleRejections(Model model, Running running, ModelDiff diff) {
+    List<String> rejections = new ArrayList<>();
+    if (running == null) {
+      return rejections;
+    }
+    Set<String> roleNames = new LinkedHashSet<>();
+    model.roles().forEach(role -> roleNames.add(role.name()));
+    Set<String> changed = new LinkedHashSet<>();
+    diff.changes.stream()
+        .filter(change -> PROCESS_RULE_CHANGES.contains(change.kind()))
+        .forEach(change -> changed.add(change.entity()));
+    for (Entity before : running.model().entities().values()) {
+      Entity after = model.entities().get(before.name());
+      if (before.process() == null || after == null || after.process() == null) {
+        continue;
+      }
+      int current = registry.processVersion(running.model(), before);
+      for (Map.Entry<Integer, Long> group : open.byVersion(running.model(), before).entrySet()) {
+        if (group.getKey() == current && !changed.contains(before.name())) {
+          continue;
+        }
+        Process kept =
+            registry
+                .rulesOf(running.model(), before, group.getKey())
+                .process()
+                .withAtOnceFrom(after.process());
+        Set<String> missing = new LinkedHashSet<>();
+        kept.definition()
+            .actions()
+            .forEach(
+                action -> {
+                  action.require().stream()
+                      .filter(field -> !after.fields().containsKey(field))
+                      .forEach(missing::add);
+                  if (action.when() != null) {
+                    action.when().fields().stream()
+                        .filter(field -> !after.fields().containsKey(field))
+                        .forEach(missing::add);
+                  }
+                  kept.rolesFor(action).stream()
+                      .filter(role -> !roleNames.contains(role))
+                      .forEach(missing::add);
+                });
+        if (!missing.isEmpty()) {
+          rejections.add(
+              "Cannot drop "
+                  + String.join(", ", missing)
+                  + " while "
+                  + group.getValue()
+                  + " open "
+                  + before.name()
+                  + " records still run rules that use it");
+        }
+      }
+    }
+    return rejections;
   }
 
   private List<String> dropDependencyRejections(Model model, ModelDiff diff) {
@@ -1042,6 +1133,7 @@ public class ApplyService {
   }
 
   private void archiveVersions(String modelName) {
+    jdbc.update("DELETE FROM engine.process_version WHERE model = ?", modelName);
     jdbc.update(
         "WITH moved AS (DELETE FROM engine.model_version WHERE model = ? RETURNING model, "
             + "version, hash, content, applied_by, applied_by_name, applied_at) "
@@ -1516,23 +1608,7 @@ public class ApplyService {
 
   // Records of an entity that are still moving through its process.
   private long openIn(Model model, Entity entity) {
-    if (entity.process() == null) {
-      return 0;
-    }
-    String states =
-        entity.process().definition().states().stream()
-            .filter(state -> !state.terminal())
-            .map(state -> Sql.literal(state.name()))
-            .collect(Collectors.joining(", "));
-    Long rows =
-        jdbc.queryForObject(
-            "SELECT count(*) FROM "
-                + Sql.table(model, entity)
-                + " WHERE status IN ("
-                + states
-                + ")",
-            Long.class);
-    return rows == null ? 0 : rows;
+    return open.count(model, entity);
   }
 
   private List<Step> steps(
@@ -1554,7 +1630,8 @@ public class ApplyService {
             new PlannedStep("CHANGE_SCHEMA", model.schema()),
             () -> {
               SchemaTool.Plan plan =
-                  schemaTool.plan(model, DdlGenerator.desiredState(model, Map.of()));
+                  schemaTool.plan(
+                      model, DdlGenerator.desiredState(model, Map.of(), keptStatuses(model)));
               List<String> unexpected = unexpectedDrops(diff.allowedDrops, plan);
               if (!unexpected.isEmpty()) {
                 throw new InvalidStateException(String.join("; ", unexpected));
@@ -1616,7 +1693,40 @@ public class ApplyService {
                     content,
                     actor.id(),
                     actor.name())));
+    steps.add(
+        new Step(
+            new PlannedStep("SAVE_PROCESS_VERSION", model.name()),
+            () -> saveProcessVersions(model, diff, version)));
     return steps;
+  }
+
+  // Records the version in which the process rules of each entity last changed: every entity whose
+  // rules changed in this apply, and every entity that has no version yet. An entity that lost
+  // its process loses its version.
+  private void saveProcessVersions(Model model, ModelDiff diff, int version) {
+    Set<String> changed =
+        diff.changes.stream()
+            .filter(change -> PROCESS_RULE_CHANGES.contains(change.kind()))
+            .map(ModelDiff.Change::entity)
+            .collect(Collectors.toSet());
+    List<String> names =
+        model.entities().values().stream()
+            .filter(entity -> entity.process() != null)
+            .map(Entity::name)
+            .toList();
+    jdbc.update(
+        "DELETE FROM engine.process_version WHERE model = ? AND NOT (entity = ANY (?))",
+        model.name(),
+        (Object) names.toArray(new String[0]));
+    for (String name : names) {
+      jdbc.update(
+          "INSERT INTO engine.process_version (model, entity, version) VALUES (?, ?, ?) "
+              + "ON CONFLICT (model, entity) DO "
+              + (changed.contains(name) ? "UPDATE SET version = excluded.version" : "NOTHING"),
+          model.name(),
+          name,
+          version);
+    }
   }
 
   private Step sql(String kind, String target, String statement) {

@@ -340,6 +340,44 @@ public record ProcessFamily(String name, String initial, List<State> states, Lis
     return actions.stream().filter(action -> action.name().equals(actionName)).findFirst();
   }
 
+  // These steps with what applies at once to every record taken from the latest definition: the
+  // labels, the roles of an action, the fields and the note it needs, and the webhook it asks.
+  // An action or state the latest definition no longer has keeps what it had.
+  public ProcessFamily withAtOnceFrom(ProcessFamily latest) {
+    List<State> nextStates =
+        states.stream()
+            .map(
+                state ->
+                    latest.states.stream()
+                        .filter(other -> other.name().equals(state.name()))
+                        .findFirst()
+                        .map(other -> new State(state.name(), other.label(), state.terminal()))
+                        .orElse(state))
+            .toList();
+    List<Action> nextActions =
+        actions.stream()
+            .map(
+                action ->
+                    latest
+                        .action(action.name())
+                        .map(
+                            other ->
+                                new Action(
+                                    action.name(),
+                                    other.label(),
+                                    action.from(),
+                                    action.to(),
+                                    action.by(),
+                                    other.needsNote(),
+                                    other.roles(),
+                                    other.require(),
+                                    action.when(),
+                                    other.check()))
+                        .orElse(action))
+            .toList();
+    return new ProcessFamily(name, initial, nextStates, nextActions);
+  }
+
   public boolean isTerminal(String stateName) {
     return states.stream().anyMatch(state -> state.name().equals(stateName) && state.terminal());
   }

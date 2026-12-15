@@ -122,9 +122,8 @@ Cách đi qua một vòng nộp, xử lý và duyệt ở [`docs/01_start/DEMO.m
 **Sản phẩm**
 
 - Trợ lý nghiệp vụ chỉ đề xuất giá trị một trường, người dùng xác nhận trước khi lưu; mới dùng được cho vài mẫu có sẵn, nghiệp vụ mới cần dữ liệu và huấn luyện riêng; độ chính xác đo trên câu do đội viết, chưa đo trên hồ sơ thật; chưa có hỏi đáp trên tri thức nội bộ.
-- AI soạn mô hình cần một dịch vụ AI hoặc trợ lý của người dùng, nền tảng không kèm sẵn; bản nháp có thể sai ý nên người áp dụng phải đọc lại, và chưa chạy thử được trước khi áp dụng.
+- AI soạn mô hình cần một dịch vụ AI hoặc trợ lý của người dùng, nền tảng không kèm sẵn; bản nháp có thể sai ý nên người áp dụng phải đọc lại, và nên chạy thử bản nháp trước khi áp dụng.
 - Một bản cài chạy trên một máy bằng Docker Compose, chưa chạy nhiều bản sao của lõi; người dùng Windows chạy bản Linux trong WSL2 với Docker Desktop.
-- Một số thay đổi mô hình, như hạn xử lý, trạng thái và hành động, chỉ làm được khi loại hồ sơ không còn hồ sơ đang xử lý; kế hoạch báo trước và từ chối nếu chưa đủ điều kiện.
 - Lịch sử chống sửa là cơ chế phát hiện, không ngăn việc sửa; người sửa được cả cơ sở dữ liệu lẫn kho tệp chỉ bị lộ khi đối chiếu với giá trị mà bên nhận webhook đã giữ.
 - Tìm kiếm chỉ trong các trường chữ của hồ sơ, không tìm trong nội dung tệp đính kèm.
 - Đổi vai của người đang đăng nhập có hiệu lực sau tối đa khoảng 5 phút.

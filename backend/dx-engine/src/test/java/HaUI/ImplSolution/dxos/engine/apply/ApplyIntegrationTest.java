@@ -26,6 +26,7 @@ import HaUI.ImplSolution.dxos.engine.files.AttachmentCleaner;
 import HaUI.ImplSolution.dxos.engine.process.ProcessDeployer;
 import HaUI.ImplSolution.dxos.engine.projects.ProjectLinks;
 import HaUI.ImplSolution.dxos.engine.registry.ModelRegistry;
+import HaUI.ImplSolution.dxos.engine.registry.ModelUseFilter;
 import HaUI.ImplSolution.dxos.model.Model;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -33,6 +34,10 @@ import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -41,6 +46,8 @@ import org.junit.jupiter.api.io.TempDir;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
+import org.springframework.mock.web.MockHttpServletRequest;
+import org.springframework.mock.web.MockHttpServletResponse;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
@@ -79,6 +86,30 @@ class ApplyIntegrationTest {
 
   private static final String NOTE_DROPPED =
       FIRST.replace("      note: {type: text, label: Ghi chú}\n", "");
+
+  private static final String CALENDAR =
+      "calendars:\n  office:\n    days: [mon]\n    hours: ['08:00-12:00']\n";
+
+  private static final String PROCESS =
+      "process: {family: approval, handler: CLERK, deadline: 48h}";
+
+  // A model whose process uses a calendar and a field the completion step can read.
+  private static final String RICH =
+      CALENDAR
+          + FIRST
+              .replace("entities:", "entities:")
+              .replace(
+                  "      note: {type: text, label: Ghi chú}\n",
+                  "      note: {type: text, label: Ghi chú}\n"
+                      + "      team: {type: choice, label: Nhóm, options: [A, B]}\n")
+              .replace(
+                  PROCESS,
+                  "process: {family: approval, handler: CLERK, deadline: 8h, calendar: office}");
+
+  private static String richWith(String process) {
+    return RICH.replace(
+        "process: {family: approval, handler: CLERK, deadline: 8h, calendar: office}", process);
+  }
 
   private static final ApplyService.Actor ADMIN = new ApplyService.Actor("admin", "Admin");
 
@@ -120,7 +151,7 @@ class ApplyIntegrationTest {
   void freshStart() {
     jdbc.execute("DROP SCHEMA IF EXISTS m_stock CASCADE");
     jdbc.execute(
-        "TRUNCATE engine.apply_step, engine.apply_run, engine.model_version, engine.record_event,"
+        "TRUNCATE engine.apply_step, engine.apply_run, engine.model_version, engine.process_version, engine.record_event,"
             + " engine.record_counter, engine.model_retired, engine.model_removal,"
             + " engine.model_version_removed RESTART IDENTITY CASCADE");
     registry = new ModelRegistry(jdbc);
@@ -201,10 +232,15 @@ class ApplyIntegrationTest {
     service.apply(FIRST, ADMIN, null, null);
   }
 
+  private void applyRich() {
+    service.apply(RICH, ADMIN, null, null);
+  }
+
   private static void order(String note) {
     jdbc.update(
-        "INSERT INTO m_stock.\"order\" (title, note, status, created_by) "
-            + "VALUES ('A', ?, 'submitted', 'buyer')",
+        "INSERT INTO m_stock.\"order\" (title, note, status, created_by, process_version) "
+            + "VALUES ('A', ?, 'submitted', 'buyer', coalesce((SELECT version FROM engine.process_version "
+            + "WHERE model = 'stock' AND entity = 'order'), 1))",
         note);
   }
 
@@ -309,17 +345,215 @@ class ApplyIntegrationTest {
   }
 
   @Test
-  void processRulesStayWhileRecordsAreOpen() {
+  void aProcessRuleChangeAppliesWhileRecordsAreOpenAndTheyKeepTheirRules() {
+    String ownFlow =
+        "process: {family: approval, handler: CLERK, deadline: 8h, calendar: office, states:"
+            + " {extra: {label: Extra}}, actions: {go: {label: Go, from: [submitted], to: extra},"
+            + " back: {label: Back, from: [extra], to: submitted}}}";
+    java.util.Map<String, String> changes = new java.util.LinkedHashMap<>();
+    changes.put(
+        "CHANGE_DEADLINE",
+        richWith("process: {family: approval, handler: CLERK, deadline: 72h, calendar: office}"));
+    changes.put(
+        "CHANGE_SELF_DECISION",
+        richWith(
+            "process: {family: approval, handler: CLERK, deadline: 8h, calendar: office,"
+                + " allow_self_decision: true}"));
+    changes.put("CHANGE_FLOW", richWith(ownFlow));
+    changes.put(
+        "CHANGE_COMPLETION",
+        richWith(
+            "process: {family: approval, handler: CLERK, deadline: 8h, calendar: office, after:"
+                + " {approved: [{do: add_to_group, user: created_by, group_from: team}]}}"));
+    changes.put("CHANGE_CALENDAR", RICH.replace("days: [mon]", "days: [tue]"));
+    changes.forEach(
+        (kind, file) -> {
+          freshStart();
+          service.apply(RICH, ADMIN, null, null);
+          order("x");
+
+          ApplyService.Plan plan = service.plan(file);
+          assertFalse("rejected".equals(plan.action()), kind + ": " + plan.rejections());
+          assertEquals(1L, plan.openRecords().get("order"), kind);
+
+          service.apply(file, ADMIN, 1, ModelDiff.Level.SAFE);
+
+          assertEquals(2, processVersion(), kind);
+          assertEquals(
+              1,
+              jdbc.queryForObject("SELECT process_version FROM m_stock.\"order\"", Integer.class),
+              kind);
+        });
+  }
+
+  @Test
+  void aRecordCannotLoseItsProcessWhileItIsOpen() {
+    String without = RICH.replaceAll("    process: .*\n", "");
+
+    applyRich();
+    assertFalse("rejected".equals(service.plan(without).action()));
+
+    order("x");
+    ApplyService.Plan plan = service.plan(without);
+    assertEquals("rejected", plan.action());
+    assertTrue(plan.rejections().toString().contains("Cannot change DROP_PROCESS"));
+  }
+
+  @Test
+  void rulesThatOpenRecordsStillRunKeepTheirFieldsAndRoles() {
+    String own =
+        FIRST.replace(
+            PROCESS,
+            "process: {family: approval, handler: CLERK, deadline: 48h, states: {extra: {label:"
+                + " Extra}}, actions: {go: {label: Go, from: [submitted], to: extra, require:"
+                + " [note]}, back: {label: Back, from: [extra], to: submitted}}}");
+    service.apply(own, ADMIN, null, null);
+
+    assertFalse(service.plan(NOTE_DROPPED).rejections().toString().contains("Cannot drop note"));
+
+    order("x");
+    ApplyService.Plan plan = service.plan(NOTE_DROPPED);
+
+    assertTrue(
+        plan.rejections().toString().contains("Cannot drop note"), plan.rejections().toString());
+  }
+
+  @Test
+  void aRollbackLeavesEveryRecordOnTheRulesItStartedWith() {
+    applyFirst();
+    order("first");
+    service.apply(MORE_ROLES.replace("48h", "72h"), ADMIN, 1, ModelDiff.Level.SAFE);
+    order("second");
+
+    service.rollback("stock", ADMIN, 2, ModelDiff.Level.SAFE);
+
+    Model model = registry.require("stock");
+    Model.Entity entity = model.entities().get("order");
+    assertEquals(3, registry.processVersion(model, entity));
+    assertEquals(
+        java.time.Duration.ofHours(48), registry.rulesOf(model, entity, 1).process().deadline());
+    assertEquals(
+        java.time.Duration.ofHours(72), registry.rulesOf(model, entity, 2).process().deadline());
+    assertEquals(
+        java.time.Duration.ofHours(48), registry.rulesOf(model, entity, 3).process().deadline());
+    assertEquals(
+        List.of(1, 2),
+        jdbc.queryForList(
+            "SELECT process_version FROM m_stock.\"order\" ORDER BY id", Integer.class));
+  }
+
+  @Test
+  void whatAppliesAtOnceStillReachesRecordsThatAreOpen() {
     applyFirst();
     order("x");
+    String changed =
+        FIRST
+            .replace("deadline: 48h}", "deadline: 48h, actions: {approve: {label: Duyệt nhanh}}}")
+            .replace("label: Đơn hàng", "label: Phiếu mua");
 
-    ApplyService.Plan plan = service.plan(LONGER_DEADLINE);
+    ApplyService.Plan plan = service.plan(changed);
 
-    assertEquals("rejected", plan.action());
-    assertEquals(1L, plan.openRecords().get("order"));
-    assertThrows(
-        InvalidStateException.class,
-        () -> service.apply(LONGER_DEADLINE, ADMIN, 1, ModelDiff.Level.LOSS));
+    assertFalse("rejected".equals(plan.action()));
+    service.apply(changed, ADMIN, 1, ModelDiff.Level.SAFE);
+    assertEquals(2, versions());
+    assertEquals(
+        "submitted", jdbc.queryForObject("SELECT status FROM m_stock.\"order\"", String.class));
+  }
+
+  @Test
+  void anApplyWaitsForTheRequestsThatWriteRecordsAndTheirRecordsStay() throws Exception {
+    applyFirst();
+    CountDownLatch inside = new CountDownLatch(1);
+    CountDownLatch leave = new CountDownLatch(1);
+    AtomicBoolean applied = new AtomicBoolean();
+    ModelUseFilter filter = new ModelUseFilter(registry);
+
+    CompletableFuture<Void> request =
+        CompletableFuture.runAsync(
+            () -> {
+              try {
+                filter.doFilter(
+                    new MockHttpServletRequest(),
+                    new MockHttpServletResponse(),
+                    (req, res) -> {
+                      registry.require("stock");
+                      order("written during the apply");
+                      inside.countDown();
+                      try {
+                        leave.await(20, TimeUnit.SECONDS);
+                      } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                      }
+                    });
+              } catch (Exception e) {
+                throw new IllegalStateException(e);
+              }
+            });
+    assertTrue(inside.await(20, TimeUnit.SECONDS));
+
+    CompletableFuture<Void> apply =
+        CompletableFuture.runAsync(
+            () -> {
+              service.apply(MORE_ROLES, ADMIN, 1, ModelDiff.Level.SAFE);
+              applied.set(true);
+            });
+    Thread.sleep(500);
+    assertFalse(applied.get(), "the apply goes on only after the request ended");
+    assertEquals(1, versions());
+
+    leave.countDown();
+    request.get(20, TimeUnit.SECONDS);
+    apply.get(20, TimeUnit.SECONDS);
+
+    assertEquals(2, versions());
+    assertEquals(1L, jdbc.queryForObject("SELECT count(*) FROM m_stock.\"order\"", Long.class));
+  }
+
+  @Test
+  void anEntityKeepsTheVersionInWhichItsProcessRulesLastChanged() {
+    applyFirst();
+    assertEquals(1, processVersion());
+
+    service.apply(MORE_ROLES, ADMIN, 1, ModelDiff.Level.SAFE);
+    assertEquals(1, processVersion(), "a change that leaves the process rules keeps the version");
+
+    String longer = MORE_ROLES.replace("48h", "72h");
+    service.apply(longer, ADMIN, 2, ModelDiff.Level.SAFE);
+    assertEquals(3, processVersion());
+
+    Model model = registry.require("stock");
+    Model.Entity order = model.entities().get("order");
+    assertEquals(3, registry.processVersion(model, order));
+    assertEquals(
+        java.time.Duration.ofHours(72), registry.rulesOf(model, order, 3).process().deadline());
+    assertEquals(
+        java.time.Duration.ofHours(48), registry.rulesOf(model, order, 1).process().deadline());
+  }
+
+  @Test
+  void aTableFromBeforeTheVersionColumnTakesTheVersionThatRuns() {
+    applyFirst();
+    order("x");
+    jdbc.execute("ALTER TABLE m_stock.\"order\" DROP COLUMN process_version");
+    jdbc.execute("DELETE FROM engine.process_version");
+
+    ModelRegistry fresh = new ModelRegistry(jdbc);
+    fresh.start();
+    fresh.start();
+
+    assertEquals(
+        1, jdbc.queryForObject("SELECT process_version FROM m_stock.\"order\"", Integer.class));
+    assertEquals(1, processVersion());
+    assertEquals(
+        1,
+        fresh.processVersion(
+            fresh.require("stock"), fresh.require("stock").entities().get("order")));
+  }
+
+  private static int processVersion() {
+    return jdbc.queryForObject(
+        "SELECT version FROM engine.process_version WHERE model = 'stock' AND entity = 'order'",
+        Integer.class);
   }
 
   @Test

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { Box, Button, Card, Chip, Skeleton, Typography } from "@mui/material";
 import { Link, useCreatePath, useGetList, useResourceContext } from "react-admin";
-import type { EntityMeta } from "./types";
+import { allStates, type EntityMeta } from "./types";
 import { timeAgo } from "../shell/format";
 import { t } from "../shell/t";
 
@@ -73,7 +73,7 @@ function Column({
 // The records of an entity with a process laid out by state, read only: a card opens the record.
 export default function KanbanBoard({ entity, titleField, onAll }: { entity: EntityMeta; titleField: string; onAll: (status: string) => void }) {
   const resource = useResourceContext() ?? "";
-  const states = entity.process?.states ?? [];
+  const states = allStates(entity);
   return (
     // A zero width with a full minimum width lets the columns scroll inside the page instead of widening it.
     <Box sx={{ width: 0, minWidth: "100%", overflowX: "auto" }}>

@@ -659,6 +659,68 @@ dxos model reopen <mô hình>
 dxos model remove <mô hình>
 ```
 
+## Chạy thử và kịch bản kiểm
+
+Chạy thử dựng một bản nháp thành bản tạm để gọi các thao tác của nó với một vai trước khi áp dụng.
+
+| Việc | Kết quả |
+|---|---|
+| Chạy thử | Dựng bản tạm không có tài khoản, vai Keycloak hay webhook; tự xóa sau 30 phút không dùng, khi kết thúc hoặc khi backend khởi động lại |
+| Gọi như một vai | Chọn vai, loại hồ sơ và thao tác; hồ sơ nằm ở bản tạm |
+| Chạy kịch bản | Chạy các bước của kịch bản rồi xóa bản tạm; báo từng bước đạt hay hỏng |
+
+- Chỉ quản trị viên chạy thử; tối đa ba bản tạm mở cùng lúc.
+- Hồ sơ, lịch sử, hàng đợi sự kiện, webhook và audit thật không bị chạm tới.
+- Tên mô hình bắt đầu bằng `dxtrial_` bị từ chối.
+
+### Kịch bản kiểm
+
+Kịch bản là tệp [Arazzo](https://spec.openapis.org/arazzo/v1.0.1.html) 1.0 (Apache-2.0) tên `<mô hình>.arazzo.yaml`.
+Lưu cùng bản nháp ở Console hoặc API, hoặc chạy từ tệp bằng `dxos model test`.
+Bản nháp có kịch bản thì Console chạy kịch bản trước khi áp dụng và dừng nếu hỏng (bỏ chọn được).
+Các mẫu có quy trình kèm một kịch bản ở thư mục `scenarios` của thư viện mẫu.
+
+```yaml
+arazzo: 1.0.1
+info: {title: Luồng yêu cầu, version: 1.0.0}
+sourceDescriptions:
+  - {name: api, url: ./openapi.json, type: openapi}
+workflows:
+  - workflowId: duoc-xu-ly
+    steps:
+      - stepId: nop
+        operationId: createTicket
+        x-dxos-role: REQUESTER
+        requestBody: {payload: {title: Máy in kẹt giấy}}
+        successCriteria:
+          - condition: $statusCode == 201
+        outputs: {id: $response.body#/data/id}
+      - stepId: nhan
+        operationId: actionTicketStart
+        x-dxos-role: AGENT
+        parameters:
+          - {name: id, in: path, value: $steps.nop.outputs.id}
+        successCriteria:
+          - condition: $response.body#/data/status == 'in_progress'
+```
+
+| Dùng được | Ghi chú |
+|---|---|
+| `operationId` | Mã thao tác của API do mô hình sinh ra (xem `/api/v1/meta/models/{model}/openapi`) |
+| `x-dxos-role` | Vai đóng ở bước hoặc cả luồng; bắt buộc |
+| `parameters` | `in: path` cho `id`, `in: query` cho bộ lọc của danh sách |
+| `requestBody.payload` | JSON, giá trị có thể là biểu thức |
+| `successCriteria` | `type: simple`: so sánh với `==`, `!=`, `<`, `<=`, `>`, `>=`, nối bằng `&&` và `\|\|`; bước không khai thì cần mã `2xx` |
+| `outputs` | Giá trị lấy từ câu trả lời để các bước sau dùng |
+| Biểu thức | `$inputs.<tên>`, `$steps.<bước>.outputs.<tên>`, `$statusCode`, `$response.body#/<con trỏ JSON>` |
+
+> [!NOTE]
+> Khai báo ngoài bảng (`operationPath`, `onSuccess`, `onFailure`, `workflowId` trong bước, `jsonpath`, `regex`, nguồn `asyncapi`) bị từ chối kèm dòng và cột, không bị bỏ qua.
+
+```bash
+dxos model test <tệp mô hình> <tệp kịch bản>
+dxos apply <tệp mô hình> --scenario <tệp kịch bản>
+```
 ## Nhiệm vụ trợ lý nghiệp vụ
 
 Mỗi loại hồ sơ khai báo từ một đến tám nhiệm vụ dưới `ai.tasks`; khóa là tên nhiệm vụ.

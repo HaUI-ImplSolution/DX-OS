@@ -31,6 +31,11 @@ public final class DdlGenerator {
     return "CREATE SCHEMA IF NOT EXISTS " + ident(model.schema());
   }
 
+  // Removes the schema with everything in it.
+  public static String dropSchemaCascade(String schema) {
+    return "DROP SCHEMA IF EXISTS " + ident(schema) + " CASCADE";
+  }
+
   // Refused by PostgreSQL while the schema holds a table, so it never removes data.
   public static String dropEmptySchema(Model model) {
     return "DROP SCHEMA IF EXISTS " + ident(model.schema());

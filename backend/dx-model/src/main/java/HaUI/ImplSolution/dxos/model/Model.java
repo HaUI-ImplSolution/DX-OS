@@ -296,6 +296,23 @@ public record Model(
     }
   }
 
+  // The start of the name of a trial model; a model file cannot be named this way.
+  public static final String TRIAL_PREFIX = "dxtrial_";
+
+  // The account id of a role played in a trial run; there is no user behind it.
+  public static String trialActor(String role) {
+    return "trial:" + role;
+  }
+
+  public boolean isTrial() {
+    return name.startsWith(TRIAL_PREFIX);
+  }
+
+  // The same model under another name, the webhook target left out.
+  public Model renamed(String newName) {
+    return new Model(format, newName, null, roles, units, calendars, entities);
+  }
+
   // Name of the PostgreSQL schema that holds the tables of this model.
   public String schema() {
     return "m_" + name;

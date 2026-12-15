@@ -503,6 +503,8 @@ export interface Draft {
   closedAt: string | null;
   appliedVersion: number | null;
   content: string | null;
+  // The Arazzo file that tests the model, null when there is none.
+  scenario: string | null;
 }
 
 export interface DraftPage {
@@ -599,8 +601,8 @@ export const reviewDraft = async (id: number) => {
 export const createDraft = (content: string, base?: number) =>
   request<Draft>("/model-drafts", json("POST", { content, source: "console", base }));
 // base left out keeps the version the draft was written on.
-export const saveDraft = (id: number, content: string, revision: number, base?: number) =>
-  request<Draft>(`/model-drafts/${id}`, json("PUT", { content, revision, base }));
+export const saveDraft = (id: number, content: string, revision: number, base?: number, scenario?: string) =>
+  request<Draft>(`/model-drafts/${id}`, json("PUT", { content, revision, base, scenario }));
 export const discardDraft = (id: number) => request<Draft>(`/model-drafts/${id}`, { method: "DELETE" });
 export const applyDraft = (id: number, revision: number, accept?: string) =>
   request<Applied>(`/model-drafts/${id}/apply${query({ revision, accept })}`, { method: "POST" });
@@ -641,3 +643,42 @@ export const endAgentSession = (session: AgentSession) =>
   request<void>(`/agent-sessions/${encodeURIComponent(session.id)}?user=${encodeURIComponent(session.userId)}`, { method: "DELETE" });
 
 export const disconnectAgents = (userId: string) => request<void>(`/agent-sessions?user=${encodeURIComponent(userId)}`, { method: "DELETE" });
+
+// A trial run of a draft: the draft built under a temporary name, thrown away when it ends.
+export interface Trial {
+  id: string;
+  model: string;
+  expiresAt: string;
+  roles: string[];
+  // The operationId of each entity.
+  operations: Record<string, string[]>;
+}
+
+export interface TrialCall {
+  status: number;
+  success: boolean;
+  message: string | null;
+  reason: string | null;
+  data: unknown;
+}
+
+export interface ScenarioStep {
+  id: string;
+  operationId: string;
+  role: string;
+  status: number;
+  ok: boolean;
+  problem: string | null;
+}
+
+export interface ScenarioReport {
+  ok: boolean;
+  workflows: { id: string; ok: boolean; steps: ScenarioStep[] }[];
+}
+
+export const startTrial = (draftId: number) => request<Trial>(`/model-drafts/${draftId}/trials`, { method: "POST" });
+export const closeTrial = (id: string) => request<null>(`/model-trials/${id}`, { method: "DELETE" });
+export const callTrial = (id: string, role: string, operationId: string, parameters: Record<string, string>, body: unknown) =>
+  request<TrialCall>(`/model-trials/${id}/calls`, json("POST", { role, operationId, parameters, body }));
+export const runDraftScenario = (draftId: number) =>
+  request<ScenarioReport>(`/model-drafts/${draftId}/scenario/run`, { method: "POST" });

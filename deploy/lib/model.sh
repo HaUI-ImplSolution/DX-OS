@@ -139,18 +139,23 @@ cmd_plan() {
 # Plans, then applies with the version of that plan as base. The level is never raised on its own:
 # a plan above SAFE is refused unless --accept names its level.
 cmd_apply() {
-  local file="" accept="" form=text query text
+  local file="" accept="" form=text query text scenario=""
   while (( $# )); do
     case "$1" in
       --accept) accept="${2:?--accept needs SAFE, MIGRATION or LOSS}"; shift 2 ;;
       --accept=*) accept="${1#--accept=}"; shift ;;
+      --scenario) scenario="${2:?--scenario needs a scenario file}"; shift 2 ;;
+      --scenario=*) scenario="${1#--scenario=}"; shift ;;
       --json) form=json; shift ;;
       -*) die "unknown option: $1" ;;
-      *) [[ -z "$file" ]] || die "usage: dxos apply <model-file> [--accept SAFE|MIGRATION|LOSS] [--json]"; file="$1"; shift ;;
+      *) [[ -z "$file" ]] || die "usage: dxos apply <model-file> [--accept SAFE|MIGRATION|LOSS] [--scenario FILE] [--json]"; file="$1"; shift ;;
     esac
   done
   [[ -z "$file" ]] || file="$(from_caller "$file")"
   model_file_arg "$file" apply
+  if [[ -n "$scenario" ]]; then
+    cmd_model_test "$file" "$scenario" || die "the scenario failed; nothing was applied"
+  fi
   [[ -z "$accept" || "$accept" =~ ^(SAFE|MIGRATION|LOSS)$ ]] || die "--accept takes SAFE, MIGRATION or LOSS"
   api POST /models/plan "$file"
   if [[ "$API_STATUS" != 200 ]]; then print_plan "$API_BODY" "$file" "$form"; return 1; fi
@@ -456,8 +461,48 @@ cmd_model_remove() {
   echo "$model: $(json_field status "$API_BODY")"
 }
 
+# Prints the report of a scenario run as text.
+scenario_text() {
+  jq -er '
+    .data.workflows[] | "Workflow \(.id): \(if .ok then "passed" else "failed" end)",
+      (.steps[] | "  \(if .ok then "ok  " else "FAIL" end) \(.id) (\(.operationId) as \(.role), \(.status))"
+        + (if .problem then ": \(.problem)" else "" end))' <<<"$1"
+}
+
+# dxos model test <model-file> <scenario-file> [--json]
+# Builds the model in a trial run, runs the scenario and removes it; nothing is applied.
+cmd_model_test() {
+  local model="" scenario="" form=text arg usage="usage: dxos model test <model-file> <scenario-file> [--json]" work text
+  for arg in "$@"; do
+    case "$arg" in
+      --json) form=json ;;
+      -*) die "$usage" ;;
+      *) if [[ -z "$model" ]]; then model="$arg"; elif [[ -z "$scenario" ]]; then scenario="$arg"; else die "$usage"; fi ;;
+    esac
+  done
+  [[ -n "$model" && -n "$scenario" ]] || die "$usage"
+  model="$(from_caller "$model")"
+  scenario="$(from_caller "$scenario")"
+  model_file_arg "$model" "model test"
+  [[ -f "$scenario" && -r "$scenario" ]] || die "scenario file not found or not readable: $scenario"
+  command -v jq >/dev/null 2>&1 || die "jq is required to read the files"
+  work="$(mktemp)"
+  # shellcheck disable=SC2064 # expand now: the file is local
+  trap "rm -f '$work'" RETURN
+  jq -n --rawfile model "$model" --rawfile scenario "$scenario" '{model: $model, scenario: $scenario}' >"$work"
+  api POST /models/scenario/run "$work" application/json
+  if [[ "$API_STATUS" != 200 ]]; then pretty "$API_BODY"; return 1; fi
+  if [[ "$form" != json ]] && text="$(scenario_text "$API_BODY")"; then
+    printf '%s\n' "$text"
+  else
+    pretty "$API_BODY"
+  fi
+  [[ "$(json_field ok "$(jq -c .data <<<"$API_BODY")")" == true ]]
+}
+
 cmd_model() {
   case "${1:-}" in
+    test) shift; cmd_model_test "$@" ;;
     draft) shift; cmd_model_draft "$@" ;;
     upgrade) shift; cmd_model_upgrade "$@" ;;
     merge) shift; cmd_model_merge "$@" ;;
@@ -468,6 +513,6 @@ cmd_model() {
       [[ "$2" =~ ^[a-z][a-z0-9_]*$ ]] || die "not a model name: $2"
       set_project "/models/$2/project" "$3"
       project_text "$3" "the model $2" ;;
-    *) die "usage: dxos model upgrade [--write] <model-file> | dxos model merge <model-file> | dxos model draft list|show|apply | dxos model project <model> <project|-> | dxos model retire|reopen|remove <model>" ;;
+    *) die "usage: dxos model upgrade [--write] <model-file> | dxos model merge <model-file> | dxos model draft list|show|apply | dxos model project <model> <project|-> | dxos model retire|reopen|remove <model> | dxos model test <model-file> <scenario-file>" ;;
   esac
 }

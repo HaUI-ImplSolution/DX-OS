@@ -29,6 +29,8 @@ Where a term appears in the Vietnamese documents or interface, the Vietnamese wo
 |---|---|---|
 | Model file (tệp mô hình) | A YAML file that declares the entities, fields, roles, permissions and workflow of a business | [Writing a model file](../02_build/MODEL_EN.md) |
 | Model draft (bản nháp mô hình) | A model file saved for a person to review before applying it | [API](../03_integrate/API_EN.md) |
+| Trial run (chạy thử) | A draft built as a temporary copy so that its operations can be called as a role before applying; the copy removes itself | [Model file](../02_build/MODEL_EN.md#trial-runs-and-test-scenarios) |
+| Test scenario (kịch bản kiểm) | An Arazzo file that lists the calls to the API of a model and the condition each step must meet | [Model file](../02_build/MODEL_EN.md#test-scenarios) |
 | Authoring agent (Agent soạn mô hình) | An AI agent on the machine of an administrator, connected over the MCP standard to write and save drafts | [Install and operations](../../04_operate/OPERATIONS.md#kết-nối-agent-soạn-mô-hình) (Vietnamese) |
 | Format (`format`) | The version number of the syntax of the model file; the core upgrades an old file in memory, and `dxos model upgrade` writes a new file | [Writing a model file](../02_build/MODEL_EN.md#upgrading-the-format) |
 | Entity, record type in the interface | A kind of record of the business, such as a request or a device; each entity becomes a data table | [Writing a model file](../02_build/MODEL_EN.md#fields-and-units) |

@@ -559,4 +559,30 @@ class DataServiceIntegrationTest {
     assertEquals("updated", events.get(1).get("action"));
     assertEquals("u-staff", events.get(1).get("actor"));
   }
+
+  @Test
+  void aTrialModelKeepsItsHistoryApartFromTheChain() {
+    Model trial = model.renamed(Model.TRIAL_PREFIX + "ab12cd34");
+    jdbc.execute(DdlGenerator.createSchema(trial));
+    new JdbcTemplate(
+            new DriverManagerDataSource(
+                POSTGRES.getJdbcUrl() + "&currentSchema=" + trial.schema(),
+                POSTGRES.getUsername(),
+                POSTGRES.getPassword()))
+        .execute(DdlGenerator.desiredState(trial, Map.of()));
+    Model.Entity entity = trial.entities().get("order");
+    try {
+      long id = ((Number) data.create(trial, entity, body("title", "T")).get("id")).longValue();
+
+      assertEquals(
+          0, jdbc.queryForObject("SELECT count(*) FROM engine.record_event", Integer.class));
+      List<Map<String, Object>> events = data.events(trial, entity, id);
+      assertEquals(1, events.size());
+      assertEquals("created", events.get(0).get("action"));
+    } finally {
+      jdbc.execute("DROP SCHEMA \"" + trial.schema() + "\" CASCADE");
+      jdbc.update("DELETE FROM engine.trial_event WHERE model = ?", trial.name());
+      jdbc.update("DELETE FROM engine.record_counter WHERE model = ?", trial.name());
+    }
+  }
 }

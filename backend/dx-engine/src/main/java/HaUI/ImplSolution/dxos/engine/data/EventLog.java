@@ -91,6 +91,22 @@ public class EventLog {
       String detail) {
     String actor = user.currentUserId();
     String actorName = user.currentFullName();
+    if (model.isTrial()) {
+      jdbc.update(
+          "INSERT INTO engine.trial_event (model, entity, record_id, action, actor, actor_name, "
+              + "from_status, to_status, note, detail) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+          model.name(),
+          entity.name(),
+          id,
+          action,
+          actor,
+          actorName,
+          fromStatus,
+          toStatus,
+          note,
+          detail);
+      return;
+    }
     chain.lock();
     Map<String, Object> row =
         jdbc.queryForMap(
@@ -132,7 +148,9 @@ public class EventLog {
   public List<Map<String, Object>> of(Model model, Entity entity, long id) {
     return jdbc.queryForList(
         "SELECT id, action, actor, actor_name, at, from_status, to_status, note, detail "
-            + "FROM engine.record_event WHERE model = ? AND entity = ? AND record_id = ? "
+            + "FROM engine."
+            + (model.isTrial() ? "trial_event" : "record_event")
+            + " WHERE model = ? AND entity = ? AND record_id = ? "
             + "ORDER BY id",
         model.name(),
         entity.name(),

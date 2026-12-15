@@ -808,7 +808,7 @@ public class ApplyService {
     for (Entity entity : model.entities().values()) {
       Long rows =
           jdbc.queryForObject("SELECT count(*) FROM " + Sql.table(model, entity), Long.class);
-      records.put(entity.name(), rows == null ? 0 : rows);
+      records.put(entity.name(), Objects.requireNonNullElse(rows, 0L));
     }
     Map<String, Long> open = openRecordsOf(model);
     Long files =

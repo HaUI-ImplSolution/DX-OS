@@ -70,6 +70,10 @@ const consoleCalls: [() => Promise<unknown>, string, string][] = [
   [() => console_.getSchema(), "GET", "/models/schema"],
   [() => console_.getDataCatalog("m"), "GET", "/models/m/data-catalog"],
   [() => console_.getDataLineage("m"), "GET", "/models/m/data-lineage"],
+  [() => console_.startTrial(4), "POST", "/model-drafts/4/trials"],
+  [() => console_.closeTrial("t1"), "DELETE", "/model-trials/t1"],
+  [() => console_.callTrial("t1", "AGENT", "listTicket", {}, undefined), "POST", "/model-trials/t1/calls"],
+  [() => console_.runDraftScenario(4), "POST", "/model-drafts/4/scenario/run"],
   [() => console_.getDataQuality("m", "e", 30), "GET", "/data/m/e/quality?staleDays=30"],
   [() => console_.listFamilies(), "GET", "/models/families"],
   [() => console_.listTemplates(), "GET", "/models/templates"],
@@ -139,6 +143,17 @@ describe("the calls of the console and of the records", () => {
   it.each([...consoleCalls, ...adminCalls])("%s uses %s %s", async (call, method, path) => {
     await call();
     expect(sent()).toMatchObject({ method, path });
+  });
+
+  it("sends the role, the operation, the parameters and the body of a trial call", async () => {
+    await console_.callTrial("t1", "REQUESTER", "getTicket", { id: "7" }, { title: "x" });
+    expect(JSON.parse(String(sent().body))).toEqual({ role: "REQUESTER", operationId: "getTicket", parameters: { id: "7" }, body: { title: "x" } });
+  });
+
+  it("sends the scenario with a saved draft", async () => {
+    await console_.saveDraft(4, "format: 1", 2, undefined, "arazzo: 1.0.1");
+    expect(sent()).toMatchObject({ method: "PUT", path: "/model-drafts/4" });
+    expect(JSON.parse(String(sent().body))).toMatchObject({ content: "format: 1", revision: 2, scenario: "arazzo: 1.0.1" });
   });
 
   it("sends the version the caller saw with an action", async () => {

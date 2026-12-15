@@ -159,6 +159,7 @@ python3 e2e/api/check_bootstrap.py
 | `check_drafts.py` | Bản nháp mô hình: lưu, xem, xem lại (mục bị bỏ, kế hoạch, dữ kiện), áp dụng bằng API và bằng `dxos model draft`, lưu cảnh báo của lượt rà và báo đã cũ khi nháp hoặc bản đang chạy đổi; từ chối tệp lỗi theo dòng và cột, nháp cũ, lần sửa đã khác, nháp đã đóng và người không phải `ADMIN` |
 | `check_agent.py` | Agent nối qua MCP: tìm nơi đăng nhập từ lời từ chối, đăng nhập PKCE bằng client `dxos-agent` kèm màn hình đồng ý, giữ phiên offline, lưu bản nháp kèm đường dẫn màn xem lại, ở chế độ lõi kèm lệnh xem; token của Agent bị lõi và API tài khoản từ chối, token đổi không gọi được API tài khoản; client khác, trang khác nguồn, người không phải `ADMIN` và đăng nhập bằng mật khẩu bị từ chối; liệt kê và thu hồi phiên Agent của mình và của người khác, phiên chung trình duyệt, Agent bị thu hồi nhận 401 và không làm mới được token, ghi audit |
 | `check_chat.py` | Ô hội thoại của Console: token web mang audience của dịch vụ soạn và vẫn gọi được lõi; hội thoại và lượt rà bản nháp chỉ chạy khi đã cấu hình dịch vụ AI, khóa không lộ, người không phải `ADMIN` bị từ chối; không gọi mô hình nào |
+| `check_trial.py` | Chạy thử bản nháp và kịch bản kiểm: kịch bản đạt và hỏng đúng như viết, bản tạm không để lại dấu vết và không ghi vào lịch sử thật, mỗi vai chỉ có quyền của vai, giới hạn ba bản mở, tài khoản khác không dùng được |
 | `check_docs.py` | Mọi endpoint các tài liệu nêu có trong OpenAPI của backend đang chạy, đúng phương thức; `website/static/openapi.json` khớp OpenAPI đang phục vụ |
 | `check_conformance.py` | Rào chắn của lõi giữ với mọi mô hình đã áp dụng (hoặc các mô hình nêu tên): không ghi được `status`, không token thì 401, không đọc được dữ liệu mô hình khác |
 | `check_cli.py` | Lệnh `dxos`: `lint`, `conformance`, `plan`, `apply --accept`, `model upgrade`, `archive` (kể cả `--store`, `check`, `query`, `list`, `auto`), `project` và `--project` của `client add`, lịch sử ghi tài khoản của lệnh, bộ mô phỏng IT/OT gửi lại không thêm hồ sơ; cần Docker và tự áp dụng một mô hình riêng |
@@ -405,6 +406,13 @@ Kiểm bằng đúng các lệnh và thao tác trong tài liệu.
     Kiểm nâng cấp giữ liên kết SSO và lịch sử, không thực thi lại đề xuất cũ; sau khôi phục từ sao lưu, người dùng liên kết lại tài khoản.
 
 56. Kiểm container `assistant-control` không ra được Internet, và tắt trợ lý bằng bước 4 của `assistant/README.md` không để lại container hay route.
+
+57. **Chạy thử bản nháp** (trang Bản nháp): mở phần xem lại một bản nháp có quy trình và bấm Chạy thử.
+    Gọi thao tác tạo hồ sơ với vai người nộp: mã 201; với vai không có quyền: mã 403.
+    Dán kịch bản vào ô Kịch bản kiểm, Lưu rồi Chạy kịch bản: báo đúng và liệt kê từng bước; sửa một điều kiện cho sai thì bước đó hiện ✗ cùng lý do.
+    Ô "Chạy kịch bản kiểm trước khi áp dụng" đang chọn: kịch bản sai thì Áp dụng báo lỗi và chưa áp dụng gì; bỏ chọn thì áp dụng bình thường.
+    Sau khi kết thúc chạy thử, lịch sử và hàng đợi sự kiện của mô hình thật không có dòng mới và `GET /api/v1/history/verify` vẫn đạt; khởi động lại backend thì bản tạm biến mất.
+    `dxos model test <tệp mô hình> <tệp kịch bản>` in từng bước và thoát `0`; kịch bản sai thì thoát `1`, `dxos apply --scenario` không áp dụng gì.
 
 ## 7. Hồi quy
 

@@ -143,6 +143,9 @@ public final class ModelParser {
 
     int format = readFormat(top, keys.get("format"));
     String name = readName(top, keys.get("name"), "model name");
+    if (name != null && name.startsWith(Model.TRIAL_PREFIX)) {
+      problem(keys.get("name"), "model name must not start with " + Model.TRIAL_PREFIX);
+    }
     String webhook =
         keys.get("webhook") == null ? null : readName(top, keys.get("webhook"), "webhook");
     List<Role> roles = readRoles(top, keys.get("roles"));

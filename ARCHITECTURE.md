@@ -93,6 +93,10 @@ Các bảo đảm:
 - `POST /api/v1/models/{model}/remove` chạy như một lần áp dụng loại `remove`, nên bước lỗi thì `resume` được.
   Lịch sử thay đổi và audit giữ nguyên.
   Áp dụng lại cùng tên thì mã hồ sơ và phiên bản đếm tiếp.
+- Chạy thử một bản nháp dựng mô hình tạm `dxtrial_<mã>` ở schema riêng, không có client, vai hay tài khoản Keycloak.
+  Registry tìm thấy nó theo tên nhưng không liệt kê, nên tác vụ nền và webhook bỏ qua.
+  Lệnh gọi đóng một vai đi thẳng vào `DataService` với người dùng giả lập chỉ có vai đó; lịch sử ghi vào bảng riêng, không vào chuỗi hash.
+  Bản tạm bị xóa khi kết thúc, hết hạn hoặc khi backend khởi động lại.
 - Lúc khởi động và sau mỗi lần áp dụng, registry đọc phiên bản mới nhất của từng mô hình bằng bộ kiểm hiện hành.
   Phiên bản vi phạm một luật được siết thêm mà bỏ phần vi phạm vẫn an toàn thì mô hình chạy với phần đó bị bỏ và `GET /api/v1/models` ghi `warnings`; không bỏ được thì mô hình bị loại khỏi hoạt động, ghi `leftOut` kèm `problems`, các yêu cầu dữ liệu của nó trả 409 và số đo `dxos_models_left_out` đếm nó.
 

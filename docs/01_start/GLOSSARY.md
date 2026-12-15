@@ -28,6 +28,8 @@ Mỗi từ được giải thích trong một hoặc hai dòng, kèm tài liệu
 |---|---|---|
 | Tệp mô hình | Một tệp YAML khai báo thực thể, trường, vai, quyền và quy trình của một nghiệp vụ | [`MODEL.md`](../02_build/MODEL.md) |
 | Bản nháp mô hình | Tệp mô hình đã lưu để người xem lại rồi mới áp dụng | [`API.md`](../03_integrate/API.md) |
+| Chạy thử | Dựng bản nháp thành bản tạm để gọi các thao tác của nó với một vai trước khi áp dụng; bản tạm tự xóa | [`MODEL.md`](../02_build/MODEL.md#chạy-thử-và-kịch-bản-kiểm) |
+| Kịch bản kiểm | Tệp Arazzo mô tả các bước gọi API của mô hình và điều kiện đạt của từng bước | [`MODEL.md`](../02_build/MODEL.md#kịch-bản-kiểm) |
 | Agent soạn mô hình | Trợ lý AI trên máy của quản trị viên, nối qua chuẩn MCP để soạn và lưu bản nháp | [`OPERATIONS.md`](../04_operate/OPERATIONS.md#kết-nối-agent-soạn-mô-hình) |
 | Định dạng (`format`) | Số phiên bản của cú pháp tệp mô hình; lõi tự nâng tệp cũ trong bộ nhớ, và `dxos model upgrade` ghi ra tệp mới | [`MODEL.md`](../02_build/MODEL.md#nâng-định-dạng) |
 | Loại hồ sơ (thực thể, khóa `entities`) | Một thứ nghiệp vụ cần lưu, như đề xuất mua sắm hay thiết bị; mỗi loại hồ sơ thành một bảng dữ liệu | [`MODEL.md`](../02_build/MODEL.md#trường-và-đơn-vị) |

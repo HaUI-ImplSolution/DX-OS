@@ -24,6 +24,12 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
   Gỡ hẳn cần gõ tên mô hình và bị từ chối khi còn hồ sơ đang xử lý; lịch sử và audit được giữ.
 - Thông điệp quản trị có thêm `MODEL_RETIRED`, `MODEL_REOPENED`, `MODEL_REMOVED`.
 - Migration `V15` thêm bảng cho việc ngừng dùng và gỡ mô hình.
+- Quản trị viên **chạy thử** một bản nháp trước khi áp dụng: Console dựng bản tạm, chọn vai và gọi các thao tác của mô hình; hồ sơ, lịch sử, webhook và audit thật không bị đổi.
+- Bản nháp mang theo **kịch bản kiểm** là tệp Arazzo 1.0; `dxos model test` chạy kịch bản trên một tệp mô hình, `dxos apply --scenario` chạy trước khi áp dụng và dừng nếu hỏng.
+  Tám mẫu có quy trình kèm kịch bản.
+- API mới: `/model-drafts/{id}/trials`, `/model-trials/{id}/calls`, `/models/scenario/check`, `/models/scenario/run`, `/model-drafts/{id}/scenario/run`.
+- Tên mô hình bắt đầu bằng `dxtrial_` bị từ chối.
+- Migration `V16` thêm bảng cho bản chạy thử và cột kịch bản của bản nháp.
 
 ### Tài liệu
 

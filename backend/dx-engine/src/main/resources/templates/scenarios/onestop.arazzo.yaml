@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
+# SPDX-License-Identifier: Apache-2.0
+arazzo: 1.0.1
+info:
+  title: One-stop request flow
+  version: 1.0.0
+sourceDescriptions:
+  - {name: api, url: ./openapi.json, type: openapi}
+workflows:
+  - workflowId: request-approved
+    summary: A request is approved by an officer of its unit
+    steps:
+      - stepId: file
+        operationId: createRequest
+        x-dxos-role: STUDENT
+        requestBody:
+          payload: {reason: Need a certificate, kind: Giấy xác nhận, department: DAO_TAO}
+        successCriteria:
+          - condition: $statusCode == 201
+          - condition: $response.body#/data/status == 'submitted'
+        outputs:
+          id: $response.body#/data/id
+      - stepId: approve
+        operationId: actionRequestApprove
+        x-dxos-role: OFFICER
+        parameters:
+          - {name: id, in: path, value: $steps.file.outputs.id}
+        successCriteria:
+          - condition: $response.body#/data/status == 'approved'

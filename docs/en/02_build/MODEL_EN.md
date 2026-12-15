@@ -659,6 +659,68 @@ dxos model reopen <model>
 dxos model remove <model>
 ```
 
+## Trial runs and test scenarios
+
+A trial run builds a draft as a temporary copy so that you can call its operations as a role before applying.
+
+| Action | Result |
+|---|---|
+| Trial run | Builds the copy with no account, Keycloak role or webhook; removed after 30 idle minutes, when ended, or when the backend restarts |
+| Call as a role | Pick the role, record type and operation; the records live in the copy |
+| Run a scenario | Runs the steps of the scenario, then removes the copy; reports each step as passed or failed |
+
+- Only an administrator runs a trial; at most three copies are open at once.
+- The real records, history, event queue, webhooks and audit are not touched.
+- A model name that starts with `dxtrial_` is refused.
+
+### Test scenarios
+
+A scenario is an [Arazzo](https://spec.openapis.org/arazzo/v1.0.1.html) 1.0 file (Apache-2.0) named `<model>.arazzo.yaml`.
+Save it with a draft in the Console or the API, or run it from a file with `dxos model test`.
+For a draft with a scenario the Console runs it before applying and stops when it fails (can be unticked).
+The templates that have a process come with one in the `scenarios` folder of the template library.
+
+```yaml
+arazzo: 1.0.1
+info: {title: Ticket flow, version: 1.0.0}
+sourceDescriptions:
+  - {name: api, url: ./openapi.json, type: openapi}
+workflows:
+  - workflowId: handled
+    steps:
+      - stepId: open
+        operationId: createTicket
+        x-dxos-role: REQUESTER
+        requestBody: {payload: {title: Printer jammed}}
+        successCriteria:
+          - condition: $statusCode == 201
+        outputs: {id: $response.body#/data/id}
+      - stepId: start
+        operationId: actionTicketStart
+        x-dxos-role: AGENT
+        parameters:
+          - {name: id, in: path, value: $steps.open.outputs.id}
+        successCriteria:
+          - condition: $response.body#/data/status == 'in_progress'
+```
+
+| Supported | Note |
+|---|---|
+| `operationId` | An operation id of the API the model generates (see `/api/v1/meta/models/{model}/openapi`) |
+| `x-dxos-role` | The role played at a step or for the whole workflow; required |
+| `parameters` | `in: path` for `id`, `in: query` for the filters of a list |
+| `requestBody.payload` | JSON; a value may be an expression |
+| `successCriteria` | `type: simple`: compare with `==`, `!=`, `<`, `<=`, `>`, `>=`, joined by `&&` and `\|\|`; a step with none needs a `2xx` status |
+| `outputs` | Values taken from the answer for later steps |
+| Expressions | `$inputs.<name>`, `$steps.<step>.outputs.<name>`, `$statusCode`, `$response.body#/<JSON pointer>` |
+
+> [!NOTE]
+> Anything outside the table (`operationPath`, `onSuccess`, `onFailure`, `workflowId` in a step, `jsonpath`, `regex`, an `asyncapi` source) is refused with its line and column, never skipped.
+
+```bash
+dxos model test <model file> <scenario file>
+dxos apply <model file> --scenario <scenario file>
+```
 ## Business assistant tasks
 
 Each entity declares one to eight tasks under `ai.tasks`; the key is the task name.

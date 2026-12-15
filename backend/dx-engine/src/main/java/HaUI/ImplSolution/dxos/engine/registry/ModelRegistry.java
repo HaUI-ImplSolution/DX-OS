@@ -51,6 +51,8 @@ public class ModelRegistry {
   private final JdbcTemplate jdbc;
   private final Map<String, ReentrantReadWriteLock> locks = new ConcurrentHashMap<>();
   private volatile Map<String, Model> models = Map.of();
+  // Models built for a trial run: found by name, never listed.
+  private final Map<String, Model> trials = new ConcurrentHashMap<>();
   private volatile Set<String> maintenance = Set.of();
   private volatile Set<String> retired = Set.of();
   private volatile Map<String, List<String>> leftOut = Map.of();
@@ -173,7 +175,20 @@ public class ModelRegistry {
   }
 
   public Optional<Model> find(String name) {
-    return Optional.ofNullable(models.get(name));
+    Model model = models.get(name);
+    return Optional.ofNullable(model != null ? model : trials.get(name));
+  }
+
+  public void addTrial(Model model) {
+    trials.put(model.name(), model);
+  }
+
+  public void removeTrial(String name) {
+    trials.remove(name);
+  }
+
+  public boolean isTrial(String name) {
+    return trials.containsKey(name);
   }
 
   public Model require(String name) {

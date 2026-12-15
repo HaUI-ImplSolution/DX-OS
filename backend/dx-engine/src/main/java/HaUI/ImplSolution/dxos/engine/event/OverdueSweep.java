@@ -108,7 +108,7 @@ public class OverdueSweep {
   // deadline yet, in the transaction of the caller. A change of the record calls it before it
   // replaces or clears the deadline, so the line comes before the line of the change.
   public void reportBeforeLeaving(Model model, Entity entity, long recordId) {
-    if (entity.process().deadline() == null) {
+    if (model.isTrial() || entity.process().deadline() == null) {
       return;
     }
     chain.lock();

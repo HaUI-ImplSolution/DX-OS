@@ -794,6 +794,10 @@ public class DataService {
     Set<String> roles = rolesHandling(entity, (String) record.get("status"));
     Map<String, Person> people = new LinkedHashMap<>();
     for (String role : roles) {
+      if (model.isTrial()) {
+        people.putIfAbsent(Model.trialActor(role), new Person(Model.trialActor(role), role));
+        continue;
+      }
       List<Person> holders =
           keycloak.enabledUsersWithClientRole(ModelClient.of(model.name()), role);
       if (entity.access().get(role) == Scope.UNIT) {
@@ -1665,7 +1669,7 @@ public class DataService {
   // A record as the API shows it: the row, and webUrl when there is a web app to open it.
   private Map<String, Object> presentRecord(Model model, Entity entity, Map<String, Object> row) {
     Map<String, Object> shown = present(row);
-    if (row.get("id") instanceof Number id) {
+    if (!model.isTrial() && row.get("id") instanceof Number id) {
       String url = links.record(model.name(), entity.name(), id.longValue());
       if (url != null) {
         shown.put("webUrl", url);

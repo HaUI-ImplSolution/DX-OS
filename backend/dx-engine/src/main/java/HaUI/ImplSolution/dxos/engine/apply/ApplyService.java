@@ -147,6 +147,7 @@ public class ApplyService {
   private final AdminEventPublisher events;
   private final AuditRecorder audit;
   private final ProcessDeployer processes;
+  private final ModelTeardown teardown;
   private final RecordCodes codes;
   private final TemplateResolver templates;
   private final ProjectLinks projects;
@@ -180,6 +181,7 @@ public class ApplyService {
     this.events = events;
     this.audit = audit;
     this.processes = processes;
+    this.teardown = new ModelTeardown(jdbc, processes, attachments);
     this.codes = codes;
     this.templates = templates;
     this.projects = projects;
@@ -912,18 +914,12 @@ public class ApplyService {
     String client = ModelClient.of(name);
     List<Step> steps = new ArrayList<>();
     steps.add(new Step(new PlannedStep("RECORD_FLOORS", name), () -> saveFloors(model, actor)));
-    steps.add(new Step(new PlannedStep("UNDEPLOY_PROCESS", name), () -> processes.undeploy(name)));
-    for (Entity entity : model.entities().values()) {
-      steps.add(
-          new Step(
-              new PlannedStep("DROP_FILES", entity.name()),
-              () -> attachments.purgeEntity(name, entity.name())));
+    for (ModelTeardown.Action action : teardown.actions(model)) {
+      steps.add(new Step(new PlannedStep(action.kind(), action.target()), action.run()::run));
     }
     steps.add(new Step(new PlannedStep("DELETE_APP_CLIENTS", name), () -> deleteAppClients(name)));
-    steps.add(
-        new Step(
-            new PlannedStep("DROP_SCHEMA", model.schema()),
-            () -> jdbc.execute("DROP SCHEMA IF EXISTS " + Sql.ident(model.schema()) + " CASCADE")));
+    ModelTeardown.Action schema = teardown.dropSchema(model);
+    steps.add(new Step(new PlannedStep(schema.kind(), schema.target()), schema.run()::run));
     steps.add(
         new Step(new PlannedStep("DROP_CLIENT", client), () -> keycloak.deleteClient(client)));
     steps.add(new Step(new PlannedStep("ARCHIVE_VERSIONS", name), () -> archiveVersions(name)));

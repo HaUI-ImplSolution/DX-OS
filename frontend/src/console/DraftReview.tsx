@@ -6,12 +6,14 @@ import {
   Box,
   Button,
   Card,
+  Checkbox,
   Chip,
   Dialog,
   DialogActions,
   DialogContent,
   DialogContentText,
   DialogTitle,
+  FormControlLabel,
   IconButton,
   Skeleton,
   Tooltip,
@@ -22,12 +24,14 @@ import CloseIcon from "@mui/icons-material/Close";
 import OpenInFullIcon from "@mui/icons-material/OpenInFull";
 import { formatDateTime } from "../shell/format";
 import { t } from "../shell/t";
-import { applyDraft, discardDraft, reviewDraft, type Draft, type DraftReview as Review, type Plan } from "./api";
+import { applyDraft, discardDraft, reviewDraft, runDraftScenario, type Draft, type DraftReview as Review, type Plan } from "./api";
 import AiReviewPanel from "./AiReviewPanel";
 import ChangeSummary from "./ChangeSummary";
 import { DRAFT_SOURCE, DraftChips } from "./DraftsTab";
 import { CHANGE_KIND, label } from "./labels";
 import PlanPanel from "./PlanPanel";
+import TrialPanel from "./TrialPanel";
+import { failedSteps } from "./trialModel";
 import { removalText } from "./removalText";
 import { summarize } from "./reviewSummary";
 import YamlDiff from "./YamlDiff";
@@ -92,6 +96,8 @@ export default function DraftReview({ id, onBack, onEdit, onApplied, onDiscarded
   const [problem, setProblem] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [asking, setAsking] = useState(false);
+  // Run the scenario of the draft first and apply only when it passes.
+  const [testFirst, setTestFirst] = useState(true);
   // Counts the reads, so that a review read again asks for its confirmation again.
   const [reading, setReading] = useState(0);
 
@@ -144,6 +150,13 @@ export default function DraftReview({ id, onBack, onEdit, onApplied, onDiscarded
     setBusy(true);
     setProblem(null);
     try {
+      if (draft.scenario && testFirst) {
+        const report = await runDraftScenario(draft.id);
+        if (!report.ok) {
+          setProblem(t("Kịch bản kiểm không đạt, chưa áp dụng gì: {steps}", { steps: failedSteps(report).join("; ") }));
+          return;
+        }
+      }
       const done = await applyDraft(draft.id, draft.revision, accept);
       onApplied(draft.id, t("Đã áp dụng {model} phiên bản {version}", { model: done.model, version: done.version }));
     } catch (error) {
@@ -238,11 +251,18 @@ export default function DraftReview({ id, onBack, onEdit, onApplied, onDiscarded
         saved={review.aiReview}
         onReviewed={(aiReview) => setReview((current) => current && { ...current, aiReview })}
       />
+      {open && <TrialPanel key={`${draft.id}-${draft.revision}`} draft={draft} onSaved={() => setReading((value) => value + 1)} />}
       <Box sx={{ display: "grid", gap: 2, alignItems: "start", gridTemplateColumns: { xs: "minmax(0, 1fr)", lg: plan ? "minmax(0, 3fr) minmax(0, 2fr)" : "minmax(0, 1fr)" } }}>
         {/* On a narrow window the plan and its apply button come before the long file. */}
         <ModelFile before={previous?.content ?? null} after={review.content} version={previous?.version ?? null} />
         {plan && (
           <Card sx={{ p: 2.5, minWidth: 0, overflowX: "auto", order: { xs: -1, lg: 0 } }}>
+            {open && draft.scenario && (
+              <FormControlLabel
+                control={<Checkbox checked={testFirst} onChange={(e) => setTestFirst(e.target.checked)} />}
+                label={t("Chạy kịch bản kiểm trước khi áp dụng")}
+              />
+            )}
             <PlanPanel key={reading} actionFirst plan={plan} busy={busy} applyLabel={t("Áp dụng bản nháp")} onApply={draft.stale ? undefined : apply} />
           </Card>
         )}

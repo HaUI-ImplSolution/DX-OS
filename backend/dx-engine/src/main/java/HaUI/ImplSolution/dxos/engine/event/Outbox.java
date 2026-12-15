@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 package HaUI.ImplSolution.dxos.engine.event;
 
+import HaUI.ImplSolution.dxos.model.Model;
 import java.time.Duration;
 import java.util.Map;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -40,6 +41,9 @@ public class Outbox {
       long recordId,
       Map<String, Object> payload,
       Duration delay) {
+    if (model.startsWith(Model.TRIAL_PREFIX)) {
+      return;
+    }
     jdbc.update(
         "INSERT INTO engine.outbox (topic, idempotency_key, model, entity, record_id, payload, "
             + "next_attempt_at) VALUES (?, ?, ?, ?, ?, ?::jsonb, now() + make_interval(secs => ?)) "

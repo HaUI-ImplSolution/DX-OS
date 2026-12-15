@@ -124,7 +124,7 @@ entities:
     rt.check("T7-01 data exists", len(ids) == 5 and status == 200, str(ids))
     status, body = kc.api(seller, "POST", f"{BASE}/{ids[0]}/actions/approve", {})
     rt.check("T7-01 one record decided", status == 200)
-    rt.psql("insert into m_shop.order (created_by, item, code) select 'seed', 'bulk ' || g, 'b' || g from generate_series(1, 1000) g")
+    rt.psql("insert into m_shop.order (created_by, process_version, item, code) select 'seed', (select version from engine.process_version where model = 'shop' and entity = 'order'), 'bulk ' || g, 'b' || g from generate_series(1, 1000) g")
 
     # T7-02: a safe change needs no confirmation and no rebuild.
     v2 = V1.replace("      memo: {type: text}\n", "      memo: {type: text}\n      priority: {type: number}\n")

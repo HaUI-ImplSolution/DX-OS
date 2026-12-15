@@ -78,8 +78,8 @@ class OperationalMetricsTest {
     JdbcTemplate jdbc = new JdbcTemplate(session);
     jdbc.execute(DdlGenerator.desiredState(model, Map.of()));
     jdbc.execute(
-        "INSERT INTO ticket (created_by, handle_by) VALUES ('a', now() - interval '2 hours'),"
-            + " ('b', now() + interval '2 hours'), ('c', now() + interval '3 hours')");
+        "INSERT INTO ticket (created_by, process_version, handle_by) VALUES ('a', 1, now() - interval '2 hours'),"
+            + " ('b', 1, now() + interval '2 hours'), ('c', 1, now() + interval '3 hours')");
     jdbc.execute(
         "CREATE SCHEMA engine; "
             + "CREATE TABLE engine.outbox (id BIGSERIAL, attempts INT NOT NULL DEFAULT 0,"

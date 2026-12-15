@@ -3,11 +3,23 @@
 Trang này liệt kê các đường dẫn chính dưới `/api/v1` và `/assistant-api/v1`, gom theo nhóm việc.
 
 - Đặc tả đầy đủ ở OpenAPI (`/v3/api-docs`) của backend đang chạy.
-- Backend không kèm giao diện thử gọi; đưa đặc tả vào công cụ của bạn (Postman, Insomnia hay trình sinh mã).
+- Xem tham số và gửi thử ở trang [Thử gọi API](https://khuongspring.github.io/DX-OS/developers/api), hoặc đưa đặc tả vào công cụ của bạn (Postman, Insomnia hay trình sinh mã).
 - Mọi phản hồi bọc trong `ApiResponse`, và lỗi có `errorCode` ổn định ([Mã lỗi và giới hạn tốc độ](./ERRORS.md)).
 
 > [!NOTE]
 > Script `e2e/api/check_docs.py` kiểm các đường dẫn của Core trong trang này có trong OpenAPI.
+
+## Gọi thử trên trang tài liệu
+
+Trang [Thử gọi API](https://khuongspring.github.io/DX-OS/developers/api) đọc đặc tả của lõi và gửi request thẳng từ trình duyệt của bạn tới bản cài bạn nhập.
+
+1. Thêm `https://khuongspring.github.io` vào `CORS_ALLOWED_ORIGINS` trong `deploy/.env`, giữ các origin đang có, rồi chạy `dxos start`.
+2. Mở trang, nhập địa chỉ bản cài (mặc định `http://localhost:9080`).
+3. Lấy token như ở [Xác thực](./AUTH.md), dán vào mục Authentication rồi gửi thử.
+
+> [!WARNING]
+> Request gửi đi là request thật: ghi, sửa, xóa đều có hiệu lực.
+> Dùng bản chạy thử, và gỡ origin khỏi `CORS_ALLOWED_ORIGINS` khi không cần nữa.
 
 ## Token của dịch vụ soạn mô hình
 

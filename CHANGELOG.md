@@ -11,6 +11,10 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 - Dịch vụ soạn mô hình dùng SDK MCP 2.5.0, gói này mang sẵn `fast-uri` 3.1.9 đã sửa bốn cảnh báo.
 
+### Tài liệu
+
+- Site tài liệu có trang **Thử gọi API** (`/developers/api`): xem đặc tả OpenAPI của lõi và gửi thử tới bản cài của bạn, bằng RapiDoc phục vụ từ chính site.
+
 ## [2.3.0] - 2026-12-14
 
 Bản đầu tiên phát hành từ `KhuongSpring/DX-OS`: web có hướng dẫn ngắn đi kèm bản cài, site tài liệu chia khu dự án và khu nhà phát triển, và thư mục `docs/` xếp theo hành trình đọc.

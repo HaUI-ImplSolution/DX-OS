@@ -29,6 +29,8 @@ npm run build      # ra build/, báo lỗi khi có link hỏng
 | `src/components/Docs/` | Tab mã, nhãn phương thức, thẻ của trang chào, nút sao chép Markdown |
 | `scripts/export-docs.mjs` | Ghi Markdown của từng trang vào `static/md/` và `static/llms.txt` trước mỗi lần dựng, không commit |
 | `static/openapi.json` | Bản chụp OpenAPI của backend, đi kèm trang docs |
+| `src/pages/developers/api.js` | Trang Thử gọi API: hiển thị `openapi.json` bằng RapiDoc |
+| `scripts/api-viewer.mjs`, `licenses/bundled.json` | Chép RapiDoc vào `static/rapidoc/` trước mỗi lần dựng (không commit) và khai các thư viện nó mang sẵn |
 
 Thêm một tài liệu: tạo tệp `.md` trong `docs/` (tài liệu chung) hoặc `developers/` (tài liệu cho nhà phát triển), rồi thêm id của nó vào `sidebars.js` hoặc `sidebars-developers.js`; bước `Docs` của CI báo khi một tài liệu chưa có trong thanh bên.
 Tài liệu sản phẩm (`docs/02_build/MODEL.md`, `docs/04_operate/OPERATIONS.md` và các tệp khác ở danh sách đầu `scripts/sync-docs.mjs`) viết ở `docs/` và `deploy/` của repository; `npm run build` và `npm start` chép chúng vào `docs/tai-lieu/` (không commit), đổi liên kết giữa các tệp thành liên kết trong trang và liên kết sang các tệp khác thành liên kết GitHub.

@@ -90,6 +90,11 @@ jobs:
           for app in frontend website; do
             (cd "$app" && npm ci --no-audit --no-fund --ignore-scripts \
               && npx --yes @cyclonedx/cyclonedx-npm@6.0.1 --omit dev --output-format JSON --output-file "$RUNNER_TEMP/$app.cdx.json")
+            # The docs site serves a viewer that carries libraries no lockfile lists.
+            if [ "$app" = website ]; then
+              node website/scripts/api-viewer.mjs check
+              node website/scripts/api-viewer.mjs sbom "$RUNNER_TEMP/$app.cdx.json"
+            fi
             python3 .github/scripts/check_sbom_fresh.py sbom "sbom/$app.cdx.json" "$RUNNER_TEMP/$app.cdx.json"
             # The SBOM the pull request would have, which a bot has not generated again, so a new version is read.
             python3 .github/scripts/check_licenses.py sbom "$RUNNER_TEMP/$app.cdx.json"

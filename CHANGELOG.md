@@ -7,6 +7,10 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ## [Unreleased]
 
+### Bảo mật
+
+- Dịch vụ soạn mô hình dùng SDK MCP 2.5.0, gói này mang sẵn `fast-uri` 3.1.9 đã sửa bốn cảnh báo.
+
 ## [2.3.0] - 2026-12-14
 
 Bản đầu tiên phát hành từ `KhuongSpring/DX-OS`: web có hướng dẫn ngắn đi kèm bản cài, site tài liệu chia khu dự án và khu nhà phát triển, và thư mục `docs/` xếp theo hành trình đọc.

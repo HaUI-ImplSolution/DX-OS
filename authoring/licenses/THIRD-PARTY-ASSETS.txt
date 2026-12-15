@@ -1,4 +1,4 @@
-Libraries carried inside the files of @modelcontextprotocol/server 2.4.0
+Libraries carried inside the files of @modelcontextprotocol/server 2.5.0
 
 The package ships their code in its dist/ folder without their notices, which follow as each library publishes them.
 
@@ -125,7 +125,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-fast-uri@3.1.8
+fast-uri@3.1.9
 License: BSD-3-Clause
 Source: git+https://github.com/fastify/fast-uri.git
 

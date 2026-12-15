@@ -26,7 +26,7 @@ Rồi nó đăng nhập thử và gọi API để chắc client dùng được.
 
 - Chạy lại lệnh thì secret đã có được giữ nguyên.
 - Mất secret thì thêm `--rotate` để cấp secret mới; secret cũ ngừng dùng được.
-- `DXOS_BASE_URL` mặc định là `http://host.docker.internal:9080`; ứng dụng ở máy khác thì thêm `--base-url`.
+- `DXOS_BASE_URL` mặc định là `http://host.docker.internal:9080`; ứng dụng ở máy khác thì thêm `--base-url` là địa chỉ đặt ở `PUBLIC_HOST`.
 
 > [!IMPORTANT]
 > Secret chỉ hiện một lần nên lệnh ghi thẳng vào `.env`, không in ra màn hình.

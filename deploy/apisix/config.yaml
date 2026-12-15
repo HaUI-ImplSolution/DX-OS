@@ -10,6 +10,14 @@ apisix:
   node_listen:
     - 9080
   enable_ipv6: false
+  # X-Forwarded-Proto, -Host and -Port of a reverse proxy are kept when it reaches the gateway from a
+  # private address; from any other address the gateway writes its own values.
+  trusted_addresses:
+    - 127.0.0.0/8
+    - 10.0.0.0/8
+    - 172.16.0.0/12
+    - 192.168.0.0/16
+    - 100.64.0.0/10
   router:
     # Routes with path parameters such as /records/:id.
     http: radixtree_uri_with_parameter

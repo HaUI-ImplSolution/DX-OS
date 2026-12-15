@@ -79,6 +79,7 @@ Keycloak khi đó tin các header `X-Forwarded-*` đi qua gateway, nên chỉ pr
 
 Trình duyệt gọi Keycloak qua gateway, dịch vụ lõi trong mạng docker gọi `http://keycloak:8080`, nên claim `iss` của token mang hostname trình duyệt.
 Vì vậy dịch vụ lõi dùng `jwk-set-uri` (chỉ lấy public key) thay cho `issuer-uri` và không kiểm `iss`.
+Gateway kiểm `iss` theo danh sách do `apisix-config` dựng: `KEYCLOAK_HOSTNAME`, `GATEWAY_PUBLIC_URL`, `localhost`, `127.0.0.1`, `host.docker.internal` và `apisix:9080`.
 Triển khai thật cần reverse proxy để hai bên dùng cùng một hostname, khi đó bật lại `issuer-uri`.
 
 ## Đăng xuất

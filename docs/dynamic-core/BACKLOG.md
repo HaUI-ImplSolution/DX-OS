@@ -9,7 +9,7 @@ Cột Issue ghi số issue trên GitHub; "chưa có" là chưa mở issue.
 
 | Việc | Ghi chú | Issue |
 |---|---|---|
-| Nâng thành phần lên dòng mới | APISIX 3.11 và Spring Boot 4.1 đang ở dòng cũ; Dependabot chỉ mở bản vá của hai thành phần này, nên nâng làm tay: đọc ghi chú phát hành rồi chạy các kiểm của `docs/04_operate/TESTING.md` (kiểm cổng và e2e) | chưa có |
+| Nâng Spring Boot lên dòng mới | Spring Boot 4.1 được hỗ trợ nguồn mở đến 2027-07-31, còn Dependabot chỉ mở bản vá, nên trước hạn đó nâng làm tay: đọc ghi chú phát hành rồi chạy các kiểm của `docs/04_operate/TESTING.md` | chưa có |
 | Agent soạn mô hình ngoài bản cài tại máy | Chưa kiểm claude.ai trên web, Agent khác ngoài Claude Code và client MCP mã mở, và bản cài có địa chỉ công khai | chưa có |
 | Cảnh báo Scorecard và huy hiệu | Tab Security có 2 cảnh báo của Scorecard chưa duyệt (CodeReview, Vulnerabilities); huy hiệu OpenSSF Best Practices mức passing còn ba tiêu chí khuyến nghị chưa đạt (`test_most`, `warnings_strict`, `dynamic_analysis`) | chưa có |
 

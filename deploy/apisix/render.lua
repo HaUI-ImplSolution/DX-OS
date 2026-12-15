@@ -250,6 +250,43 @@ local function select_blocks(content)
     return table.concat(lines, "\n")
 end
 
+-- APISIX accepts only tokens of the listed issuers. Keycloak puts the address the caller used in the
+-- token, so the list holds the public addresses and the names that reach the gateway from this machine.
+local discovery = "http://keycloak:8080/realms/dxos/.well-known/openid-configuration"
+
+local function token_issuers(check_only)
+    local result, seen = {}, {}
+    local function add(issuer)
+        if not seen[issuer] then seen[issuer] = true; result[#result + 1] = issuer end
+    end
+    for _, name in ipairs({"KEYCLOAK_HOSTNAME", "GATEWAY_PUBLIC_URL"}) do
+        local url = (os.getenv(name) or ""):gsub("/+$", "")
+        local scheme, host, rest = url:match("^(https?)://([^/:]+)(.*)$")
+        if scheme then
+            -- Browsers leave the default port out of the address
+            local default = scheme == "http" and ":80" or ":443"
+            if rest == default or rest:sub(1, #default + 1) == default .. "/" then rest = rest:sub(#default + 1) end
+            for _, alias in ipairs({host, "localhost", "127.0.0.1", "host.docker.internal"}) do
+                add(scheme .. "://" .. alias .. rest .. "/realms/dxos")
+            end
+        end
+    end
+    if #result == 0 and not check_only then fail("GATEWAY_PUBLIC_URL must be an http or https address") end
+    -- Services of the stack network
+    add("http://apisix:9080/realms/dxos")
+    return result
+end
+
+local function trust_issuers(resources, issuers)
+    for _, resource in ipairs(resources or {}) do
+        local auth = resource.plugins and resource.plugins["openid-connect"]
+        if auth and auth.discovery == discovery and not (auth.claim_validator and auth.claim_validator.issuer) then
+            auth.claim_validator = auth.claim_validator or {}
+            auth.claim_validator.issuer = {valid_issuers = issuers}
+        end
+    end
+end
+
 local function build(source, local_path, check_only)
     local reserved, reserved_shape = parse(source .. "/common.yaml")
     local core, core_shape = parse(source .. "/common.yaml", false, select_blocks)
@@ -348,6 +385,9 @@ local function build(source, local_path, check_only)
     for key in pairs(exceptions) do if not local_ids[tostring(key)] then fail("public_routes: unknown local route id") end end
     for _, item in ipairs(upstream_lists[2]) do core.upstreams[#core.upstreams + 1] = item end
     for _, item in ipairs(route_lists[2]) do core.routes[#core.routes + 1] = item end
+    local issuers = token_issuers(check_only)
+    trust_issuers(core.plugin_configs, issuers)
+    trust_issuers(core.routes, issuers)
     local key = check_only and "route-check" or os.getenv("MONITOR_INGEST_KEY")
     if not key or key == "" or key:find("[%c]") then fail("MONITOR_INGEST_KEY is missing or invalid") end
     for _, rule in ipairs(core.global_rules or {}) do

@@ -10,6 +10,12 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 ### Bảo mật
 
 - Dịch vụ soạn mô hình dùng SDK MCP 2.5.0, gói này mang sẵn `fast-uri` 3.1.9 đã sửa bốn cảnh báo.
+- Gateway nâng từ APISIX 3.11 lên 3.21 (Debian 12): có các bản vá của `openid-connect` và của việc so khớp đường dẫn.
+  Gateway chỉ nhận token lấy qua địa chỉ công khai của bản cài (`GATEWAY_PUBLIC_URL`, `KEYCLOAK_HOSTNAME`), `localhost`, `127.0.0.1`, `host.docker.internal` hoặc `apisix:9080` trong mạng Docker.
+  Trên máy 12 nhân, gateway cần giới hạn bộ nhớ từ 512 MB nếu có đặt giới hạn.
+  Header `X-Forwarded-Proto`, `Host`, `Port` chỉ được giữ khi proxy gọi tới từ địa chỉ riêng.
+
+  Khi nâng cấp bản có `deploy/apisix/local.yaml`, `update.sh` kiểm tệp đó theo schema của 3.21 trước khi đổi gateway.
 
 ### Tài liệu
 

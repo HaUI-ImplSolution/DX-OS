@@ -2931,7 +2931,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | Tên | Phiên bản | Giấy phép | Phạm vi | Ngoại lệ |
 |---|---|---|---|---|
 | `alpine` | 3.24 | MIT | image |  |
-| `apache/apisix` | 3.11.0-debian | Apache-2.0 | image |  |
+| `apache/apisix` | 3.21.0-debian | Apache-2.0 | image |  |
 | `aquasec/trivy` | 0.58.1 | Apache-2.0 | image |  |
 | `chrislusf/seaweedfs` | 4.51 | Apache-2.0 | image |  |
 | `clamav/clamav` | 1.5.4 | GPL-2.0-only | image |  |

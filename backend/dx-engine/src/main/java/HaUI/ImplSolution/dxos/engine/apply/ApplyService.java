@@ -5,7 +5,9 @@ package HaUI.ImplSolution.dxos.engine.apply;
 import HaUI.ImplSolution.dxos.core.api.audit.AuditEvent;
 import HaUI.ImplSolution.dxos.core.api.audit.AuditRecorder;
 import HaUI.ImplSolution.dxos.core.api.exception.InvalidStateException;
+import HaUI.ImplSolution.dxos.core.api.exception.ResourceNotFoundException;
 import HaUI.ImplSolution.dxos.core.identity.KeycloakAdminClient;
+import HaUI.ImplSolution.dxos.core.identity.KeycloakAdminClient.AppClient;
 import HaUI.ImplSolution.dxos.engine.apply.ModelDiff.Change;
 import HaUI.ImplSolution.dxos.engine.apply.ModelDiff.Level;
 import HaUI.ImplSolution.dxos.engine.data.RecordCodes;
@@ -14,6 +16,7 @@ import HaUI.ImplSolution.dxos.engine.event.WebhookTargets;
 import HaUI.ImplSolution.dxos.engine.files.AttachmentCleaner;
 import HaUI.ImplSolution.dxos.engine.process.ProcessDeployer;
 import HaUI.ImplSolution.dxos.engine.process.ProcessRules;
+import HaUI.ImplSolution.dxos.engine.projects.ProjectLinks;
 import HaUI.ImplSolution.dxos.engine.registry.ModelClient;
 import HaUI.ImplSolution.dxos.engine.registry.ModelRegistry;
 import HaUI.ImplSolution.dxos.model.FieldType;
@@ -87,6 +90,20 @@ public class ApplyService {
   public record Applied(
       String model, int version, String status, long runId, List<PlannedStep> steps) {}
 
+  // What removing a model would take away and what stands in the way. records counts every row,
+  // openRecords the ones still moving through their process.
+  public record RemovalPlan(
+      String model,
+      int version,
+      boolean retired,
+      Map<String, Long> records,
+      Map<String, Long> openRecords,
+      long files,
+      List<String> clients,
+      int holders,
+      long drafts,
+      List<String> rejections) {}
+
   private interface Action {
     void run();
   }
@@ -100,12 +117,15 @@ public class ApplyService {
   private record Drift(List<Change> changes, List<String> rejections) {}
 
   // The last apply of a model, which stopped before it finished, with what it was asked to do.
-  private record Stalled(String content, Map<String, Map<String, String>> renames, Level accept) {}
+  private record Stalled(
+      String kind, String content, Map<String, Map<String, String>> renames, Level accept) {}
 
   private static final Logger log = LoggerFactory.getLogger(ApplyService.class);
   private static final int ERROR_LENGTH = 500;
   private static final int SAMPLE_SIZE = 20;
   private static final String RENAME_STEP = "RENAME_FIELD";
+  private static final String APPLY = "apply";
+  private static final String REMOVE = "remove";
   private static final Set<String> PROCESS_RULE_CHANGES =
       Set.of(
           "ADD_PROCESS",
@@ -129,6 +149,7 @@ public class ApplyService {
   private final ProcessDeployer processes;
   private final RecordCodes codes;
   private final TemplateResolver templates;
+  private final ProjectLinks projects;
   private final String reportPassword;
   // Kind of step that fails on purpose, so that a stopped apply can be produced in tests.
   private final String faultStep;
@@ -146,6 +167,7 @@ public class ApplyService {
       ProcessDeployer processes,
       RecordCodes codes,
       TemplateResolver templates,
+      ProjectLinks projects,
       @Value("${engine.report-db-password:}") String reportPassword,
       @Value("${engine.fault.apply-step:}") String faultStep) {
     this.jdbc = jdbc;
@@ -160,6 +182,7 @@ public class ApplyService {
     this.processes = processes;
     this.codes = codes;
     this.templates = templates;
+    this.projects = projects;
     this.reportPassword = reportPassword;
     this.faultStep = faultStep.strip();
   }
@@ -268,6 +291,9 @@ public class ApplyService {
     ModelDiff diff = compare(running, model, renames);
     diff.changes.addAll(repairs);
     List<String> rejections = new ArrayList<>(diff.rejections);
+    if (registry.isRetired(model.name())) {
+      rejections.add("Model " + model.name() + " is retired; reopen it before applying");
+    }
     webhooks.missing(model).ifPresent(rejections::add);
     rejections.addAll(processes.problems(model));
     Map<String, Long> openRecords = openRecords(running, diff);
@@ -302,7 +328,7 @@ public class ApplyService {
     return new Plan(
         model.name(),
         from,
-        nextVersion(hash, running),
+        nextVersion(model.name(), hash, running),
         action,
         diff.level(),
         diff.changes,
@@ -353,6 +379,10 @@ public class ApplyService {
       Integer base,
       Level accept,
       Map<String, Map<String, String>> renames) {
+    if (registry.isRetired(model.name())) {
+      throw new InvalidStateException(
+          "Model " + model.name() + " is retired; reopen it to apply", "MODEL_RETIRED");
+    }
     String hash = hash(content);
     Running running = running(model.name());
     requireResumable(model, hash);
@@ -412,8 +442,9 @@ public class ApplyService {
       }
       throw e;
     }
-    int version = nextVersion(hash, running);
-    return execute(model.name(), runId, version, steps(model, diff, content, hash, actor, version));
+    int version = nextVersion(model.name(), hash, running);
+    List<Step> steps = steps(model, diff, content, hash, actor, version);
+    return execute(model.name(), runId, version, withRestoredIds(model, running, steps));
   }
 
   // What the running tables and the Keycloak client no longer match of a model whose file did not
@@ -482,16 +513,28 @@ public class ApplyService {
       String content,
       Map<String, Map<String, String>> renames,
       Level accept) {
+    return startRun(APPLY, model, hash, actor, content, renames, accept);
+  }
+
+  private long startRun(
+      String kind,
+      String model,
+      String hash,
+      Actor actor,
+      String content,
+      Map<String, Map<String, String>> renames,
+      Level accept) {
     return jdbc.queryForObject(
-        "INSERT INTO engine.apply_run (model, hash, status, actor, content, renames, accept) "
-            + "VALUES (?, ?, 'running', ?, ?, ?, ?) RETURNING id",
+        "INSERT INTO engine.apply_run (model, hash, status, actor, content, renames, accept, kind) "
+            + "VALUES (?, ?, 'running', ?, ?, ?, ?, ?) RETURNING id",
         Long.class,
         model,
         hash,
         actor.id(),
         content,
         json.writeValueAsString(renames),
-        accept.name());
+        accept.name(),
+        kind);
   }
 
   // Runs the steps of an apply one after the other. The model is held from the first step on and
@@ -531,6 +574,12 @@ public class ApplyService {
   public Applied resume(String modelName, Actor actor) {
     Stalled stalled = stalled(modelName);
     Model model = ModelParser.parseStored(stalled.content()).model();
+    if (REMOVE.equals(stalled.kind())) {
+      return announced(
+          "MODEL_REMOVED",
+          actor,
+          exclusively(model, () -> removing(model, stalled.content(), actor)));
+    }
     return announced(
         "MODEL_RESUMED",
         actor,
@@ -553,6 +602,10 @@ public class ApplyService {
   public Applied abandon(String modelName, Actor actor) {
     Running running = running(modelName);
     Stalled stalled = stalled(modelName);
+    if (REMOVE.equals(stalled.kind())) {
+      throw new InvalidStateException(
+          "The removal of model " + modelName + " cannot be given up; finish it with resume");
+    }
     Model stopped = ModelParser.parseStored(stalled.content()).model();
     if (running == null) {
       return announced(
@@ -625,7 +678,7 @@ public class ApplyService {
   private Stalled stalled(String modelName) {
     List<Map<String, Object>> rows =
         jdbc.queryForList(
-            "SELECT status, content, renames, accept FROM engine.apply_run WHERE model = ? "
+            "SELECT status, kind, content, renames, accept FROM engine.apply_run WHERE model = ? "
                 + "ORDER BY id DESC LIMIT 1",
             modelName);
     if (rows.isEmpty() || "done".equals(rows.get(0).get("status"))) {
@@ -640,7 +693,10 @@ public class ApplyService {
         json.readValue(
             (String) row.get("renames"), new TypeReference<Map<String, Map<String, String>>>() {});
     return new Stalled(
-        (String) row.get("content"), renames, Level.valueOf((String) row.get("accept")));
+        (String) row.get("kind"),
+        (String) row.get("content"),
+        renames,
+        Level.valueOf((String) row.get("accept")));
   }
 
   private static List<String> processRuleChangesWithOpenRecords(
@@ -687,6 +743,328 @@ public class ApplyService {
     return rejections;
   }
 
+  // Stops the writes to a model; its data, process and client stay as they are.
+  public Applied retire(String modelName, Actor actor) {
+    Running running = requireRunning(modelName);
+    return announced(
+        "MODEL_RETIRED",
+        actor,
+        exclusively(
+            running.model(),
+            () -> {
+              requireNotHeld(modelName);
+              if (registry.isRetired(modelName)) {
+                return new Applied(modelName, running.version(), "unchanged", 0, List.of());
+              }
+              jdbc.update(
+                  "INSERT INTO engine.model_retired (model, retired_by, retired_by_name) "
+                      + "VALUES (?, ?, ?) ON CONFLICT (model) DO NOTHING",
+                  modelName,
+                  actor.id(),
+                  actor.name());
+              registry.reload();
+              return new Applied(modelName, running.version(), "retired", 0, List.of());
+            }));
+  }
+
+  public Applied reopen(String modelName, Actor actor) {
+    Running running = requireRunning(modelName);
+    return announced(
+        "MODEL_REOPENED",
+        actor,
+        exclusively(
+            running.model(),
+            () -> {
+              requireNotHeld(modelName);
+              if (!registry.isRetired(modelName)) {
+                return new Applied(modelName, running.version(), "unchanged", 0, List.of());
+              }
+              jdbc.update("DELETE FROM engine.model_retired WHERE model = ?", modelName);
+              registry.reload();
+              return new Applied(modelName, running.version(), "reopened", 0, List.of());
+            }));
+  }
+
+  private Running requireRunning(String modelName) {
+    Running running = running(modelName);
+    if (running == null) {
+      throw new ResourceNotFoundException("Model " + modelName + " is not applied");
+    }
+    return running;
+  }
+
+  private void requireNotHeld(String modelName) {
+    if (registry.isHeld(modelName)) {
+      throw new InvalidStateException(
+          "Model " + modelName + " is being applied or needs reconciliation");
+    }
+  }
+
+  // What removing the model would take away; nothing is changed.
+  public RemovalPlan planRemove(String modelName) {
+    Running running = requireRunning(modelName);
+    Model model = running.model();
+    Map<String, Long> records = new LinkedHashMap<>();
+    for (Entity entity : model.entities().values()) {
+      Long rows =
+          jdbc.queryForObject("SELECT count(*) FROM " + Sql.table(model, entity), Long.class);
+      records.put(entity.name(), rows == null ? 0 : rows);
+    }
+    Map<String, Long> open = openRecordsOf(model);
+    Long files =
+        jdbc.queryForObject(
+            "SELECT count(*) FROM engine.attachment WHERE model = ?", Long.class, modelName);
+    Long drafts =
+        jdbc.queryForObject(
+            "SELECT count(*) FROM engine.model_draft WHERE model = ? AND status = 'open'",
+            Long.class,
+            modelName);
+    String client = ModelClient.of(modelName);
+    Set<String> holders = new HashSet<>();
+    for (Role role : model.roles()) {
+      keycloak.usersWithClientRole(client, role.name()).forEach(person -> holders.add(person.id()));
+    }
+    return new RemovalPlan(
+        modelName,
+        running.version(),
+        registry.isRetired(modelName),
+        records,
+        open,
+        files == null ? 0 : files,
+        appClientsOf(modelName).stream().map(ApplyService::appName).toList(),
+        holders.size(),
+        drafts == null ? 0 : drafts,
+        removalRejections(modelName, open));
+  }
+
+  // What stops a removal: an apply that holds the model, and records still moving through a
+  // process.
+  private List<String> removalRejections(String modelName, Map<String, Long> open) {
+    List<String> rejections = new ArrayList<>();
+    if (registry.isHeld(modelName)) {
+      rejections.add("Model " + modelName + " is being applied or needs reconciliation");
+    }
+    open.forEach(
+        (entity, rows) ->
+            rejections.add(
+                "Cannot remove "
+                    + modelName
+                    + " while "
+                    + rows
+                    + " records of "
+                    + entity
+                    + " are still open"));
+    return rejections;
+  }
+
+  private Map<String, Long> openRecordsOf(Model model) {
+    Map<String, Long> open = new LinkedHashMap<>();
+    for (Entity entity : model.entities().values()) {
+      long moving = openIn(model, entity);
+      if (moving > 0) {
+        open.put(entity.name(), moving);
+      }
+    }
+    return open;
+  }
+
+  // Removes the data of a model: its tables, process, files, client and the applications that use
+  // it. The history lines, the stored versions and the audit log stay; a model of the same name
+  // goes on counting from the last record id and version.
+  public Applied remove(String modelName, String confirm, Actor actor) {
+    Running running = requireRunning(modelName);
+    if (!modelName.equals(confirm)) {
+      throw new IllegalArgumentException("confirm must be the name of the model: " + modelName);
+    }
+    return announced(
+        "MODEL_REMOVED",
+        actor,
+        exclusively(
+            running.model(),
+            () -> {
+              List<String> rejections =
+                  removalRejections(modelName, openRecordsOf(running.model()));
+              if (!rejections.isEmpty()) {
+                throw new InvalidStateException(String.join("; ", rejections));
+              }
+              return removing(running.model(), contentOf(modelName, running.version()), actor);
+            }));
+  }
+
+  private String contentOf(String modelName, int version) {
+    return jdbc.queryForObject(
+        "SELECT content FROM engine.model_version WHERE model = ? AND version = ?",
+        String.class,
+        modelName,
+        version);
+  }
+
+  private Applied removing(Model model, String content, Actor actor) {
+    long runId =
+        startRun(REMOVE, model.name(), hash(content), actor, content, Map.of(), Level.LOSS);
+    Applied done = execute(model.name(), runId, 0, removalSteps(model, actor));
+    return new Applied(done.model(), done.version(), "removed", done.runId(), done.steps());
+  }
+
+  // Every step can run again, so a removal that stopped is finished by running them once more.
+  private List<Step> removalSteps(Model model, Actor actor) {
+    String name = model.name();
+    String client = ModelClient.of(name);
+    List<Step> steps = new ArrayList<>();
+    steps.add(new Step(new PlannedStep("RECORD_FLOORS", name), () -> saveFloors(model, actor)));
+    steps.add(new Step(new PlannedStep("UNDEPLOY_PROCESS", name), () -> processes.undeploy(name)));
+    for (Entity entity : model.entities().values()) {
+      steps.add(
+          new Step(
+              new PlannedStep("DROP_FILES", entity.name()),
+              () -> attachments.purgeEntity(name, entity.name())));
+    }
+    steps.add(new Step(new PlannedStep("DELETE_APP_CLIENTS", name), () -> deleteAppClients(name)));
+    steps.add(
+        new Step(
+            new PlannedStep("DROP_SCHEMA", model.schema()),
+            () -> jdbc.execute("DROP SCHEMA IF EXISTS " + Sql.ident(model.schema()) + " CASCADE")));
+    steps.add(
+        new Step(new PlannedStep("DROP_CLIENT", client), () -> keycloak.deleteClient(client)));
+    steps.add(new Step(new PlannedStep("ARCHIVE_VERSIONS", name), () -> archiveVersions(name)));
+    steps.add(
+        new Step(new PlannedStep("CLOSE_BOOKKEEPING", name), () -> closeBookkeeping(name, actor)));
+    return steps;
+  }
+
+  private List<AppClient> appClientsOf(String modelName) {
+    return keycloak.appClients().stream().filter(app -> modelName.equals(app.model())).toList();
+  }
+
+  private static String appName(AppClient app) {
+    return app.clientId().substring(KeycloakAdminClient.APP_CLIENT_PREFIX.length());
+  }
+
+  private void deleteAppClients(String modelName) {
+    for (AppClient app : appClientsOf(modelName)) {
+      keycloak.deleteAppClient(app.clientId());
+      projects.dropClient(app.clientId());
+      audit.record(
+          AuditEvent.success(
+              "CLIENT_DELETED",
+              "CLIENT",
+              app.clientId(),
+              Map.of("client", app.clientId(), "model", modelName, "role", app.role())));
+    }
+  }
+
+  // Keeps the last record id of each table and the last version, so that a model of the same name
+  // never gives a new record the number of a record whose history stays.
+  private void saveFloors(Model model, Actor actor) {
+    Map<String, Long> ids = new LinkedHashMap<>(removedIds(model.name()));
+    if (schemaExists(model)) {
+      for (Entity entity : model.entities().values()) {
+        ids.merge(entity.name(), lastId(model, entity), Math::max);
+      }
+    }
+    jdbc.update(
+        "INSERT INTO engine.model_removal (model, last_version, last_ids, removed_at, removed_by, "
+            + "removed_by_name) VALUES (?, (SELECT coalesce(max(version), 0) FROM "
+            + "engine.model_version WHERE model = ?), ?::jsonb, now(), ?, ?) "
+            + "ON CONFLICT (model) DO UPDATE SET last_version = GREATEST(model_removal.last_version, "
+            + "EXCLUDED.last_version), last_ids = EXCLUDED.last_ids, removed_at = now(), "
+            + "removed_by = EXCLUDED.removed_by, removed_by_name = EXCLUDED.removed_by_name",
+        model.name(),
+        model.name(),
+        json.writeValueAsString(ids),
+        actor.id(),
+        actor.name());
+  }
+
+  private Map<String, Long> removedIds(String modelName) {
+    List<String> rows =
+        jdbc.queryForList(
+            "SELECT last_ids::text FROM engine.model_removal WHERE model = ?",
+            String.class,
+            modelName);
+    if (rows.isEmpty()) {
+      return Map.of();
+    }
+    return json.readValue(rows.get(0), new TypeReference<Map<String, Long>>() {});
+  }
+
+  private String sequenceOf(Model model, Entity entity) {
+    return jdbc.queryForObject(
+        "SELECT pg_get_serial_sequence(?, 'id')", String.class, Sql.table(model, entity));
+  }
+
+  // The highest id a record of the table has had: the sequence value, or the highest row.
+  private long lastId(Model model, Entity entity) {
+    Long highest =
+        jdbc.queryForObject(
+            "SELECT coalesce(max(id), 0) FROM " + Sql.table(model, entity), Long.class);
+    String sequence = sequenceOf(model, entity);
+    Long issued =
+        sequence == null
+            ? Long.valueOf(0)
+            : jdbc.queryForObject(
+                "SELECT CASE WHEN is_called THEN last_value ELSE 0 END FROM " + sequence,
+                Long.class);
+    return Math.max(highest == null ? 0 : highest, issued == null ? 0 : issued);
+  }
+
+  // The steps of a model that comes back after a removal: its tables go on from the last id.
+  private List<Step> withRestoredIds(Model model, Running running, List<Step> steps) {
+    Map<String, Long> floors = running == null ? removedIds(model.name()) : Map.of();
+    if (floors.isEmpty()) {
+      return steps;
+    }
+    List<Step> all = new ArrayList<>(steps);
+    int at = 0;
+    for (int i = 0; i < all.size(); i++) {
+      if ("CHANGE_SCHEMA".equals(all.get(i).info().kind())) {
+        at = i + 1;
+      }
+    }
+    all.add(
+        at,
+        new Step(new PlannedStep("RESTORE_IDS", model.name()), () -> restoreIds(model, floors)));
+    return all;
+  }
+
+  private void restoreIds(Model model, Map<String, Long> floors) {
+    floors.forEach(
+        (name, floor) -> {
+          Entity entity = model.entities().get(name);
+          String sequence = entity == null ? null : sequenceOf(model, entity);
+          if (sequence != null && floor > lastIssued(sequence)) {
+            jdbc.queryForObject("SELECT setval(?::regclass, ?)", Long.class, sequence, floor);
+          }
+        });
+  }
+
+  private long lastIssued(String sequence) {
+    Long issued =
+        jdbc.queryForObject(
+            "SELECT CASE WHEN is_called THEN last_value ELSE 0 END FROM " + sequence, Long.class);
+    return issued == null ? 0 : issued;
+  }
+
+  private void archiveVersions(String modelName) {
+    jdbc.update(
+        "WITH moved AS (DELETE FROM engine.model_version WHERE model = ? RETURNING model, "
+            + "version, hash, content, applied_by, applied_by_name, applied_at) "
+            + "INSERT INTO engine.model_version_removed (model, version, hash, content, applied_by, "
+            + "applied_by_name, applied_at) SELECT model, version, hash, content, applied_by, "
+            + "applied_by_name, applied_at FROM moved",
+        modelName);
+  }
+
+  private void closeBookkeeping(String modelName, Actor actor) {
+    jdbc.update(
+        "UPDATE engine.model_draft SET status = 'discarded', closed_by_name = ?, closed_at = now(), "
+            + "updated_at = now() WHERE model = ? AND status = 'open'",
+        actor.name(),
+        modelName);
+    projects.setModel(modelName, null);
+    jdbc.update("DELETE FROM engine.model_retired WHERE model = ?", modelName);
+  }
+
   public List<Map<String, Object>> models() {
     List<Map<String, Object>> models =
         jdbc.queryForList(
@@ -704,6 +1082,7 @@ public class ApplyService {
         model -> {
           String name = (String) model.get("model");
           model.put("held", registry.isHeld(name));
+          model.put("retired", registry.isRetired(name));
           List<String> problems = registry.leftOut().get(name);
           model.put("leftOut", problems != null);
           if (problems != null) {
@@ -868,9 +1247,15 @@ public class ApplyService {
     return running != null && settled && hash.equals(running.hash());
   }
 
-  private static int nextVersion(String hash, Running running) {
+  // A model that was removed goes on from the last version it had.
+  private int nextVersion(String modelName, String hash, Running running) {
     if (running == null) {
-      return 1;
+      Integer last =
+          jdbc.queryForObject(
+              "SELECT coalesce(max(last_version), 0) FROM engine.model_removal WHERE model = ?",
+              Integer.class,
+              modelName);
+      return (last == null ? 0 : last) + 1;
     }
     return hash.equals(running.hash()) ? running.version() : running.version() + 1;
   }
@@ -1125,27 +1510,33 @@ public class ApplyService {
     }
     for (String name : diff.touchedProcesses) {
       Entity entity = running.model().entities().get(name);
-      if (entity == null || entity.process() == null) {
-        continue;
-      }
-      String states =
-          entity.process().definition().states().stream()
-              .filter(state -> !state.terminal())
-              .map(state -> Sql.literal(state.name()))
-              .collect(Collectors.joining(", "));
-      Long rows =
-          jdbc.queryForObject(
-              "SELECT count(*) FROM "
-                  + Sql.table(running.model(), entity)
-                  + " WHERE status IN ("
-                  + states
-                  + ")",
-              Long.class);
-      if (rows != null && rows > 0) {
+      long rows = entity == null ? 0 : openIn(running.model(), entity);
+      if (rows > 0) {
         open.put(name, rows);
       }
     }
     return open;
+  }
+
+  // Records of an entity that are still moving through its process.
+  private long openIn(Model model, Entity entity) {
+    if (entity.process() == null) {
+      return 0;
+    }
+    String states =
+        entity.process().definition().states().stream()
+            .filter(state -> !state.terminal())
+            .map(state -> Sql.literal(state.name()))
+            .collect(Collectors.joining(", "));
+    Long rows =
+        jdbc.queryForObject(
+            "SELECT count(*) FROM "
+                + Sql.table(model, entity)
+                + " WHERE status IN ("
+                + states
+                + ")",
+            Long.class);
+    return rows == null ? 0 : rows;
   }
 
   private List<Step> steps(

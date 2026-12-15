@@ -17,6 +17,14 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
   Khi nâng cấp bản có `deploy/apisix/local.yaml`, `update.sh` kiểm tệp đó theo schema của 3.21 trước khi đổi gateway.
 
+### Mô hình
+
+- Quản trị viên **ngừng dùng**, **mở lại** và **gỡ hẳn** một mô hình ở tab Mô hình của Console, qua API (`/retire`, `/reopen`, `/remove`) hoặc bằng `dxos model retire|reopen|remove`.
+  Mô hình ngừng dùng vẫn đọc được, từ chối ghi `409` (`MODEL_RETIRED`) và không nhận phiên bản mới.
+  Gỡ hẳn cần gõ tên mô hình và bị từ chối khi còn hồ sơ đang xử lý; lịch sử và audit được giữ.
+- Thông điệp quản trị có thêm `MODEL_RETIRED`, `MODEL_REOPENED`, `MODEL_REMOVED`.
+- Migration `V15` thêm bảng cho việc ngừng dùng và gỡ mô hình.
+
 ### Tài liệu
 
 - Site tài liệu có trang **Thử gọi API** (`/developers/api`): xem đặc tả OpenAPI của lõi và gửi thử tới bản cài của bạn, bằng RapiDoc phục vụ từ chính site.

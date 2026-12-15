@@ -89,6 +89,10 @@ The guarantees:
 - A failing step stops the apply and the model stays held, even after the backend restarts, because the state is derived from `engine.apply_run`, where the file, the renames and the confirmed level are stored.
 - `POST /api/v1/models/{model}/resume` finishes the interrupted run without needing the file.
 - `POST /api/v1/models/{model}/abandon` brings the tables back to the running version; the columns and tables that the interrupted run added are deleted together with their data.
+- `POST /api/v1/models/{model}/retire` makes the model read only: writes are refused with `409` (`MODEL_RETIRED`); `reopen` opens it again.
+- `POST /api/v1/models/{model}/remove` runs as an apply of kind `remove`, so a failing step can be resumed.
+  The record history and audit stay.
+  Applying the same name again goes on counting record codes and versions.
 - At startup and after each apply, the registry reads the latest version of each model with the current checks.
   A version that violates a rule that was tightened, when dropping the violating part is still safe, runs with that part dropped and `GET /api/v1/models` records `warnings`; when it cannot be dropped, the model is left out of operation, recorded as `leftOut` with `problems`, the data requests of it return 409 and the metric `dxos_models_left_out` counts it.
 

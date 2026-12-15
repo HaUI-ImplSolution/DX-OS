@@ -631,6 +631,34 @@ A field with `type: file`.
 
 Preview, apply, rollback and the related commands are in [Install and operations](../../04_operate/OPERATIONS.md#cài-đặt-và-lệnh-dxos) (Vietnamese) and [API](../03_integrate/API_EN.md).
 
+## Retiring and removing a model
+
+Two steps, both done by an administrator in the Models tab of the Console, through the API or with `dxos`.
+
+| Action | Result |
+|---|---|
+| Retire (`retire`) | Stays readable; writes and new versions are refused with `409` (`MODEL_RETIRED`); background jobs skip the model |
+| Reopen (`reopen`) | Takes writes again |
+| Remove (`remove`) | Deletes the data, workflow, attachments, client, roles, external applications and open drafts |
+
+Removing:
+
+- Works from a running or a retired model; the model name must be typed.
+- Is refused while records are still open; the answer counts them per entity.
+- Keeps the record history, the audit log and the stored versions.
+- A failing step stops the removal; `resume` finishes it, `abandon` is refused.
+- Applying the same name again goes on counting versions, record codes and ids.
+- The `MODEL_REMOVED` message goes to the default webhook target.
+
+> [!WARNING]
+> Removing cannot be undone; export what you need with `dxos archive` first.
+
+```bash
+dxos model retire <model>
+dxos model reopen <model>
+dxos model remove <model>
+```
+
 ## Business assistant tasks
 
 Each entity declares one to eight tasks under `ai.tasks`; the key is the task name.

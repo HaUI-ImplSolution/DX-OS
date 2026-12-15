@@ -173,6 +173,56 @@ public class ModelController {
     return ApiResponse.success(service.abandon(model, actor()));
   }
 
+  @PostMapping("/{model}/retire")
+  @Operation(
+      summary = "Retire a model: its records can be read but not written",
+      description =
+          "Every write to the model (create, change or delete a record, take an action, assign,"
+              + " attach or delete a file, apply a new version) is then 409 with data.reason"
+              + " MODEL_RETIRED, and the checks of due dates, escalation and automatic closing skip"
+              + " it. Data, process and client stay as they are. retired in the list of models"
+              + " tells it. 409 when the model is held by an apply. The answer has status"
+              + " unchanged when the model was retired already.")
+  public ApiResponse<ApplyService.Applied> retire(@PathVariable String model) {
+    return ApiResponse.success(service.retire(model, actor()));
+  }
+
+  @PostMapping("/{model}/reopen")
+  @Operation(
+      summary = "Let a retired model be written again",
+      description = "The answer has status unchanged when the model was not retired.")
+  public ApiResponse<ApplyService.Applied> reopen(@PathVariable String model) {
+    return ApiResponse.success(service.reopen(model, actor()));
+  }
+
+  @PostMapping("/{model}/remove/plan")
+  @Operation(
+      summary = "Show what removing a model would take away",
+      description =
+          "records counts the rows of each entity and openRecords those still moving through"
+              + " their process; files, clients (applications of the model), holders (people with a"
+              + " role of the model) and drafts (open drafts) are counted too. rejections lists what"
+              + " stops the removal, such as open records. Nothing changes.")
+  public ApiResponse<ApplyService.RemovalPlan> planRemove(@PathVariable String model) {
+    return ApiResponse.success(service.planRemove(model));
+  }
+
+  @PostMapping("/{model}/remove")
+  @Operation(
+      summary = "Remove a model with its data",
+      description =
+          "confirm must be the name of the model, else 400. Takes away the process, the tables,"
+              + " the files (the objects go after the delay of file deletion), the client with its"
+              + " roles, the applications of the model and its open drafts. The history lines, the"
+              + " stored versions and the audit log stay, and a model of the same name that is"
+              + " applied later goes on from the last record id, code and version. Cannot be undone;"
+              + " export what is needed first. 409 when records are still open, or an apply runs."
+              + " A removal that stopped is finished by resume; abandon refuses it.")
+  public ApiResponse<ApplyService.Applied> remove(
+      @PathVariable String model, @RequestParam String confirm) {
+    return ApiResponse.success(service.remove(model, confirm, actor()));
+  }
+
   @GetMapping("/{model}/runs")
   @Operation(summary = "History of the applies of a model, newest first, with every step")
   public ApiResponse<List<Map<String, Object>>> runs(@PathVariable String model) {

@@ -42,7 +42,7 @@ import {
   type Validator,
   useRecordContext,
 } from "react-admin";
-import { Box, Card, ToggleButton, ToggleButtonGroup, Tooltip, Typography, useMediaQuery, type Theme } from "@mui/material";
+import { Alert, Box, Card, ToggleButton, ToggleButtonGroup, Tooltip, Typography, useMediaQuery, type Theme } from "@mui/material";
 import ViewKanbanOutlinedIcon from "@mui/icons-material/ViewKanbanOutlined";
 import ViewListOutlinedIcon from "@mui/icons-material/ViewListOutlined";
 import EventIcon from "@mui/icons-material/Event";
@@ -602,6 +602,11 @@ export function screens(model: ModelMeta, entity: EntityMeta) {
     return (
       <Box sx={{ pt: 1 }}>
         <PageHeader title={entity.label} subtitle={modelTitle(model.name)} actions={entity.canWrite ? <CreateButton variant="contained" /> : undefined} />
+        {model.retired && (
+          <Alert severity="info" sx={{ mb: 2 }}>
+            {t("Mô hình này đã ngừng dùng: xem được hồ sơ nhưng không tạo, sửa hay xử lý được. Quản trị viên mở lại thì ghi được.")}
+          </Alert>
+        )}
         <List
           filters={view === "board" && entity.hasProcess ? undefined : filters}
           actions={<ListActions />}

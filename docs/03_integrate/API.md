@@ -38,6 +38,8 @@ Token cấp cho client của dịch vụ soạn mô hình (`dxos-authoring`) ch�
 | `POST /api/v1/models/upgrade` | Chạy tuần tự các migration đến format hiện hành và trả nội dung để xem trước, không lưu tệp | ADMIN |
 | `POST /api/v1/models/{model}/rollback/plan`, `/rollback` | Xem trước và quay về phiên bản trước | ADMIN |
 | `POST /api/v1/models/{model}/resume`, `/abandon` | Hoàn tất hoặc hủy bỏ lần áp dụng đã dừng giữa chừng | ADMIN |
+| `POST /api/v1/models/{model}/retire`, `/reopen` | Ngừng dùng một mô hình (đọc được, không ghi được, không nhận phiên bản mới) hoặc mở lại; lặp lại thì trả `unchanged` | ADMIN |
+| `POST /api/v1/models/{model}/remove/plan`, `/remove?confirm={model}` | Xem trước và gỡ hẳn một mô hình; `confirm` phải đúng tên mô hình, còn hồ sơ đang xử lý thì trả `409` | ADMIN |
 | `GET /api/v1/models`, `/models/{model}/runs` | Mô hình đã áp dụng và lịch sử từng bước | ADMIN |
 | `GET /api/v1/models/schema`, `/families`, `/templates`, `/{model}/versions` | Đặc tả tệp mô hình, họ mẫu kèm trạng thái và hành động, thư viện mẫu và các phiên bản đã áp dụng, cho bảng điều khiển | ADMIN |
 | `POST /api/v1/models/diagram` | Sơ đồ quy trình của một tệp mô hình | ADMIN |

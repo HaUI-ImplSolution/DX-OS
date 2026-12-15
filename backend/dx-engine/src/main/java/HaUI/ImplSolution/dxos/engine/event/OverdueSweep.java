@@ -63,6 +63,9 @@ public class OverdueSweep {
 
   void sweep() {
     for (Model model : registry.all()) {
+      if (registry.isRetired(model.name())) {
+        continue;
+      }
       for (Entity entity : model.entities().values()) {
         if (entity.process() != null && entity.process().deadline() != null) {
           report(model, entity);

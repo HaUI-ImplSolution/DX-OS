@@ -1,11 +1,11 @@
 {
   "ARCHITECTURE.md": {
-    "vi": "ee5603fdd77b609b",
-    "en": "4cdb40653d9e484e"
+    "vi": "5efafc9ddcf4bab5",
+    "en": "44c4f000cddd5699"
   },
   "README.md": {
-    "vi": "d74b4259a542d37e",
-    "en": "848aea67fc845fe3"
+    "vi": "7bf407c339fa1bee",
+    "en": "9c60bef3baec291e"
   },
   "docs/01_start/CONNECT.md": {
     "vi": "969e42e9e224ce4f",
@@ -20,20 +20,20 @@
     "en": "6c42c47aec30a685"
   },
   "docs/01_start/GLOSSARY.md": {
-    "vi": "8b87bcf8af657deb",
-    "en": "d9c19ef6661dd418"
+    "vi": "4f80f7703f2dd82b",
+    "en": "f44211e1f6b096b2"
   },
   "docs/01_start/QUICKSTART.md": {
     "vi": "2d9c8df877f110f5",
     "en": "9ca603e05a620fd8"
   },
   "docs/02_build/MODEL.md": {
-    "vi": "407586cef0693a42",
-    "en": "de688510eddccc34"
+    "vi": "a88fa06abe1b3246",
+    "en": "f976c79890ec0084"
   },
   "docs/03_integrate/API.md": {
-    "vi": "668f50eeb660f53e",
-    "en": "3a623c7873924ff1"
+    "vi": "b79583c6ba3693ca",
+    "en": "00b6e2f8650597d7"
   },
   "docs/03_integrate/AUTH.md": {
     "vi": "71cce2a6d4e18912",
@@ -56,8 +56,8 @@
     "en": "3090cbe8992388ec"
   },
   "docs/03_integrate/INTEGRATIONS.md": {
-    "vi": "0a234aeabb0b6b5c",
-    "en": "a9a6c24511021c60"
+    "vi": "131a127701d7e420",
+    "en": "2762ef14bc599bb7"
   },
   "docs/03_integrate/README.md": {
     "vi": "e095c6a49b3ea3ea",
@@ -76,8 +76,8 @@
     "en": "e95fd603b8a7da66"
   },
   "docs/04_operate/MONITORING.md": {
-    "vi": "3822c58fbc416f1b",
-    "en": "5a6fbe61c73ce067"
+    "vi": "24c29cb22c2ad98b",
+    "en": "072275271f06b526"
   },
   "docs/04_operate/SIZING.md": {
     "vi": "ba84ef73fd80e54a",

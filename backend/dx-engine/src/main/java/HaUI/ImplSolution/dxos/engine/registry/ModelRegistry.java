@@ -52,6 +52,7 @@ public class ModelRegistry {
   private final Map<String, ReentrantReadWriteLock> locks = new ConcurrentHashMap<>();
   private volatile Map<String, Model> models = Map.of();
   private volatile Set<String> maintenance = Set.of();
+  private volatile Set<String> retired = Set.of();
   private volatile Map<String, List<String>> leftOut = Map.of();
   private volatile Map<String, List<String>> warnings = Map.of();
 
@@ -68,6 +69,7 @@ public class ModelRegistry {
                     + "FROM engine.apply_run ORDER BY model, id DESC) latest "
                     + "WHERE status IN ('running', 'failed')",
                 String.class));
+    retired = Set.copyOf(jdbc.queryForList("SELECT model FROM engine.model_retired", String.class));
     List<Map<String, Object>> stored =
         jdbc.queryForList(
             "SELECT DISTINCT ON (model) model, content FROM engine.model_version "
@@ -153,6 +155,21 @@ public class ModelRegistry {
   // A model is held while an apply of it runs and after one stopped before it finished.
   public boolean isHeld(String name) {
     return maintenance.contains(name);
+  }
+
+  // A retired model can be read but not written, until it is reopened.
+  public boolean isRetired(String name) {
+    return retired.contains(name);
+  }
+
+  // The model for a request that writes: a retired model refuses it.
+  public Model requireWritable(String name) {
+    Model model = require(name);
+    if (isRetired(name)) {
+      throw new InvalidStateException(
+          "Model " + name + " is retired; reopen it to write", "MODEL_RETIRED");
+    }
+    return model;
   }
 
   public Optional<Model> find(String name) {

@@ -275,4 +275,6 @@ export const app: Record<string, string> = {
   "Gán vai và đơn vị ở trang Người dùng; người dùng đã có hệ đăng nhập riêng thì cấu hình nhà cung cấp ngoài ở Keycloak.": "Give roles and units on the Users page; if people already sign in with another system, configure an outside provider in Keycloak.",
   "Lỗi thường gặp": "Common errors",
   "401 là token hết hạn, 403 là client không đúng vai, 409 là hồ sơ không ở trạng thái cho hành động đó.": "401 means the token has expired, 403 that the client is not of the right role, 409 that the record is not in a state that allows the action.",
+  "Mô hình đã ngừng dùng, chỉ đọc được; quản trị viên mở lại thì mới ghi được": "The model is retired and can only be read; an administrator must reopen it before it can be written",
+  "Mô hình này đã ngừng dùng: xem được hồ sơ nhưng không tạo, sửa hay xử lý được. Quản trị viên mở lại thì ghi được.": "This model is retired: records can be viewed but not created, changed or handled. An administrator can reopen it.",
 };

@@ -85,6 +85,11 @@ export const STEP_KIND: Record<string, string> = {
   RENAME_FIELD: t("Đổi tên trường, giữ nguyên dữ liệu"),
   DROP_SCHEMA: t("Xóa vĩnh viễn toàn bộ dữ liệu của mô hình"),
   DROP_CLIENT: t("Xóa các vai của mô hình, người đang giữ vai mất quyền"),
+  RECORD_FLOORS: t("Ghi nhớ số hồ sơ và phiên bản đã dùng"),
+  DELETE_APP_CLIENTS: t("Xóa các ứng dụng ngoài của mô hình"),
+  ARCHIVE_VERSIONS: t("Chuyển các phiên bản đã lưu vào kho lưu trữ"),
+  CLOSE_BOOKKEEPING: t("Đóng bản nháp và bỏ liên kết dự án của mô hình"),
+  RESTORE_IDS: t("Đặt số hồ sơ tiếp theo sau số đã dùng"),
 };
 
 export const RUN_STATUS: Record<string, string> = {
@@ -93,6 +98,9 @@ export const RUN_STATUS: Record<string, string> = {
   failed: t("Lỗi"),
   applied: t("Đã áp dụng"),
   unchanged: t("Không đổi"),
+  retired: t("Đã ngừng"),
+  reopened: t("Đã mở lại"),
+  removed: t("Đã gỡ"),
 };
 
 export const label = (map: Record<string, string>, key: string) => map[key] ?? key;

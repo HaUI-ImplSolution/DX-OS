@@ -24,6 +24,7 @@ import HaUI.ImplSolution.dxos.engine.event.AdminEventPublisher;
 import HaUI.ImplSolution.dxos.engine.event.WebhookTargets;
 import HaUI.ImplSolution.dxos.engine.files.AttachmentCleaner;
 import HaUI.ImplSolution.dxos.engine.process.ProcessDeployer;
+import HaUI.ImplSolution.dxos.engine.projects.ProjectLinks;
 import HaUI.ImplSolution.dxos.engine.registry.ModelRegistry;
 import HaUI.ImplSolution.dxos.model.Model;
 import java.nio.file.Files;
@@ -120,7 +121,8 @@ class ApplyIntegrationTest {
     jdbc.execute("DROP SCHEMA IF EXISTS m_stock CASCADE");
     jdbc.execute(
         "TRUNCATE engine.apply_step, engine.apply_run, engine.model_version, engine.record_event,"
-            + " engine.record_counter RESTART IDENTITY CASCADE");
+            + " engine.record_counter, engine.model_retired, engine.model_removal,"
+            + " engine.model_version_removed RESTART IDENTITY CASCADE");
     registry = new ModelRegistry(jdbc);
     registry.reload();
     when(keycloak.clientRoleNames(anyString()))
@@ -147,6 +149,7 @@ class ApplyIntegrationTest {
             new NamedParameterJdbcTemplate(jdbc),
             Clock.fixed(Instant.parse("2026-06-15T03:00:00Z"), BusinessTime.ZONE)),
         new TemplateResolver(mock(CatalogService.class)),
+        mock(ProjectLinks.class),
         "",
         faultStep);
   }
@@ -377,6 +380,55 @@ class ApplyIntegrationTest {
 
     assertThrows(InvalidStateException.class, () -> service.resume("stock", ADMIN));
     assertThrows(InvalidStateException.class, () -> service.planRollback("stock"));
+  }
+
+  @Test
+  void aRetiredModelTakesNoNewVersionUntilItIsReopened() {
+    applyFirst();
+
+    assertEquals("retired", service.retire("stock", ADMIN).status());
+    assertEquals("unchanged", service.retire("stock", ADMIN).status());
+    assertTrue(registry.isRetired("stock"));
+    assertThrows(InvalidStateException.class, () -> service.apply(MORE_ROLES, ADMIN, 1, null));
+
+    assertEquals("reopened", service.reopen("stock", ADMIN).status());
+    assertFalse(registry.isRetired("stock"));
+    assertEquals(
+        "applied", service.apply(MORE_ROLES, ADMIN, 1, ModelDiff.Level.MIGRATION).status());
+  }
+
+  @Test
+  void aRemovalNeedsTheNameAndNoOpenRecords() {
+    applyFirst();
+    order("x");
+
+    assertThrows(IllegalArgumentException.class, () -> service.remove("stock", "other", ADMIN));
+    assertThrows(InvalidStateException.class, () -> service.remove("stock", "stock", ADMIN));
+    assertEquals(1L, service.planRemove("stock").openRecords().get("order"));
+    assertEquals(1, versions());
+  }
+
+  @Test
+  void aRemovedModelComesBackWithTheNextVersionAndTheNextIds() {
+    applyFirst();
+    order("x");
+    order("y");
+    jdbc.update("UPDATE m_stock.\"order\" SET status = 'approved'");
+
+    assertEquals("removed", service.remove("stock", "stock", ADMIN).status());
+
+    assertTrue(registry.find("stock").isEmpty());
+    assertEquals(0L, versions());
+    assertEquals(
+        1L, jdbc.queryForObject("SELECT count(*) FROM engine.model_version_removed", Long.class));
+    assertFalse(
+        jdbc.queryForObject(
+            "SELECT count(*) > 0 FROM information_schema.schemata WHERE schema_name = 'm_stock'",
+            Boolean.class));
+
+    assertEquals(2, service.apply(FIRST, ADMIN, null, null).version());
+    order("z");
+    assertEquals(3L, jdbc.queryForObject("SELECT max(id) FROM m_stock.\"order\"", Long.class));
   }
 
   @Test

@@ -291,6 +291,13 @@ Mỗi mục nêu điều phải thấy; lệnh và biến cấu hình chi tiết
     Mục chất lượng: số đo kèm thời điểm; độ điền, thiếu theo điều kiện và vi phạm ràng buộc khác 0 được tô nổi bật; độ mới theo ô "Không cập nhật quá (ngày)" (30, 90, 180, 365; mặc định 90).
     Bỏ một dòng khỏi điều kiện bằng SQL (`update <bảng> set <trường> = null`) thì "thiếu theo điều kiện" tăng 1; đặt `updated_at` lùi 120 ngày thì số bản ghi chưa đổi tăng 1 với `staleDays=90` và về lại với `staleDays=200`.
     `data-catalog` và `data-lineage` bằng vai không phải ADMIN trả 403; `quality` bằng ADMIN có `sampleSize` bằng số dòng của bảng, bằng vai chỉ thấy dòng của mình thì bằng số dòng của họ, `staleDays=0` thì 400.
+30. **Ngừng dùng và gỡ mô hình** (trang Mô hình): tạo một mô hình thử có một hồ sơ đang xử lý.
+    Bấm Ngừng dùng và xác nhận: thẻ hiện nhãn "Đã ngừng" và dòng báo chỉ đọc; ở web nghiệp vụ, danh sách của mô hình có dòng báo ngừng dùng, không có nút tạo, sửa hay xử lý.
+    Bấm Mở lại thì nhãn và dòng báo mất, web ghi được trở lại.
+    Bấm Gỡ hẳn: hộp thoại nêu số hồ sơ theo từng loại, báo lý do từ chối bằng tiếng Việt và nút Gỡ hẳn tắt dù đã gõ tên.
+    Rút hồ sơ, bấm Gỡ hẳn, gõ đúng tên mô hình: nút bật, gỡ xong thẻ biến mất; áp dụng lại tệp cùng tên thì phiên bản và mã hồ sơ đếm tiếp.
+    `dxos model retire|reopen|remove <mô hình>` cho kết quả tương tự; `remove` bắt gõ lại tên, `--yes` bỏ bước hỏi.
+
 ### API và tích hợp
 
 30. **Khóa chống chạy lặp:** `POST /api/v1/data/{model}/{entity}` hai lần với cùng `Idempotency-Key` và nội dung thì cùng `id`, lần hai có `Idempotent-Replayed: true` và không thêm hồ sơ; cùng khóa với nội dung hoặc hành động khác thì 409 `IDEMPOTENCY_KEY_REUSED`; khóa sai khuôn thì 400; yêu cầu lỗi không giữ khóa.

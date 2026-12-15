@@ -177,7 +177,7 @@ public class DataController {
       @RequestBody Map<String, Object> body,
       @RequestHeader(value = IdempotencyService.HEADER, required = false) String key,
       HttpServletResponse response) {
-    Model m = registry.require(model);
+    Model m = registry.requireWritable(model);
     return answer(
         idempotency.once(
             key,
@@ -204,7 +204,7 @@ public class DataController {
       @PathVariable String entity,
       @PathVariable long id,
       @RequestBody Map<String, Object> body) {
-    Model m = registry.require(model);
+    Model m = registry.requireWritable(model);
     RecordPreconditions conditions = RecordPreconditions.from(body);
     registry.checkVersion(model, conditions.modelVersion());
     Map<String, Object> fields = new LinkedHashMap<>(body);
@@ -220,7 +220,7 @@ public class DataController {
               + " with the withdraw action instead, and it stays in a final state.")
   public ApiResponse<Void> delete(
       @PathVariable String model, @PathVariable String entity, @PathVariable long id) {
-    Model m = registry.require(model);
+    Model m = registry.requireWritable(model);
     service.delete(m, entity(m, entity), id);
     return ApiResponse.success(null);
   }
@@ -252,7 +252,7 @@ public class DataController {
       @RequestBody(required = false) Map<String, String> body,
       @RequestHeader(value = IdempotencyService.HEADER, required = false) String key,
       HttpServletResponse response) {
-    Model m = registry.require(model);
+    Model m = registry.requireWritable(model);
     String note = body == null ? null : body.get("note");
     RecordPreconditions conditions = RecordPreconditions.from(body);
     return answer(
@@ -291,7 +291,7 @@ public class DataController {
       @PathVariable String entity,
       @PathVariable long id,
       @RequestBody Map<String, String> body) {
-    Model m = registry.require(model);
+    Model m = registry.requireWritable(model);
     RecordPreconditions conditions = RecordPreconditions.from(body);
     registry.checkVersion(model, conditions.modelVersion());
     return ApiResponse.success(

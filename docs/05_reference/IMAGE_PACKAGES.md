@@ -734,8 +734,8 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `libblkid1` | 2.37.2-4ubuntu3.6 | BSD-2-Clause, BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, public-domain | BSD-4-Clause, public-domain |
 | `libbrotli1` | 1.0.9-2ubuntu0.1 | MIT |  |
 | `libbz2-1.0` | 1.0.8-5ubuntu0.1 | BSD-3-Clause, GPL-2.0-only |  |
-| `libc-bin` | 2.35-0ubuntu3.15 | GFDL-1.3-only, GPL-2.0-only, LGPL-2.1-only | GFDL-1.3-only |
-| `libc6` | 2.35-0ubuntu3.15 | GFDL-1.3-only, GPL-2.0-only, LGPL-2.1-only | GFDL-1.3-only |
+| `libc-bin` | 2.35-0ubuntu3.18 | GFDL-1.3-only, GPL-2.0-only, LGPL-2.1-only | GFDL-1.3-only |
+| `libc6` | 2.35-0ubuntu3.18 | GFDL-1.3-only, GPL-2.0-only, LGPL-2.1-only | GFDL-1.3-only |
 | `libcap-ng0` | 0.7.9-2.2build3 | GPL-2.0-only, GPL-3.0-only, LGPL-2.1-only |  |
 | `libcap2` | 1:2.44-1ubuntu0.22.04.3 | BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later |  |
 | `libcom-err2` | 1.46.5-2ubuntu1.2 | (not recorded) |  |
@@ -743,7 +743,7 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `libcurl4` | 7.81.0-1ubuntu1.30 | BSD-3-Clause, BSD-4-Clause, ISC, curl, other, public-domain | BSD-4-Clause, other, public-domain |
 | `libdb5.3` | 5.3.28+dfsg1-0.8ubuntu3 | (not recorded) |  |
 | `libdebconfclient0` | 0.261ubuntu1 | (not recorded) |  |
-| `libexpat1` | 2.4.7-1ubuntu0.9 | MIT |  |
+| `libexpat1` | 2.4.7-1ubuntu0.10 | MIT |  |
 | `libext2fs2` | 1.46.5-2ubuntu1.2 | GPL-2.0-only, LGPL-2.0-only |  |
 | `libffi8` | 3.4.2-4 | GPL-2.0-or-later |  |
 | `libfontconfig1` | 2.13.1-4.2ubuntu5 | (not recorded) |  |
@@ -793,7 +793,7 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `libsmartcols1` | 2.37.2-4ubuntu3.6 | BSD-2-Clause, BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, public-domain | BSD-4-Clause, public-domain |
 | `libsqlite3-0` | 3.37.2-2ubuntu0.8 | GPL-2.0-only, GPL-2.0-or-later, public-domain | public-domain |
 | `libss2` | 1.46.5-2ubuntu1.2 | (not recorded) |  |
-| `libssh-4` | 0.9.6-2ubuntu0.22.04.8 | BSD-2-Clause, BSD-3-Clause, LGPL-2.1+~OpenSSL, LGPL-2.1-only, public-domain | LGPL-2.1+~OpenSSL, public-domain |
+| `libssh-4` | 0.9.6-2ubuntu0.22.04.9 | BSD-2-Clause, BSD-3-Clause, LGPL-2.1+~OpenSSL, LGPL-2.1-only, public-domain | LGPL-2.1+~OpenSSL, public-domain |
 | `libssl3` | 3.0.2-0ubuntu1.30 | Apache-2.0, Artistic-2.0, GPL-1.0-only, GPL-1.0-or-later | GPL-1.0-only, GPL-1.0-or-later |
 | `libstdc++6` | 12.3.0-1ubuntu1~22.04.3 | (not recorded) |  |
 | `libsystemd0` | 249.11-0ubuntu3.23 | CC0-1.0, GPL-2 with Linux-syscall-note exception, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, MIT, public-domain | CC0-1.0, GPL-2 with Linux-syscall-note exception, public-domain |
@@ -806,7 +806,7 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `libuuid1` | 2.37.2-4ubuntu3.6 | BSD-2-Clause, BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, public-domain | BSD-4-Clause, public-domain |
 | `libxxhash0` | 0.8.1-1 | BSD-2-Clause, GPL-2.0-only |  |
 | `libzstd1` | 1.4.8+dfsg-3build1 | BSD-3-Clause, GPL-2.0-only, MIT, Zlib |  |
-| `locales` | 2.35-0ubuntu3.15 | GFDL-1.3-only, GPL-2.0-only, LGPL-2.1-only | GFDL-1.3-only |
+| `locales` | 2.35-0ubuntu3.18 | GFDL-1.3-only, GPL-2.0-only, LGPL-2.1-only | GFDL-1.3-only |
 | `login` | 1:4.8.1-2ubuntu2.2 | GPL-2.0-only |  |
 | `logsave` | 1.46.5-2ubuntu1.2 | GPL-2.0-only, LGPL-2.0-only |  |
 | `lsb-base` | 11.1.0ubuntu4 | BSD-3-Clause, GPL-2.0-only |  |
@@ -826,7 +826,7 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `sensible-utils` | 0.0.17 | All-permissive, GPL-2.0-only, GPL-2.0-or-later, configure, installsh | All-permissive, configure, installsh |
 | `sysvinit-utils` | 3.01-1ubuntu1 | GPL-2.0-only, GPL-2.0-or-later |  |
 | `tar` | 1.34+dfsg-1ubuntu0.1.22.04.6 | GPL-2.0-only, GPL-3.0-only |  |
-| `tzdata` | 2026e-0ubuntu0.22.04.1 | ICU |  |
+| `tzdata` | 2026f-0ubuntu0.22.04.1 | ICU |  |
 | `ubuntu-keyring` | 2021.03.26 | GPL-2.0-or-later |  |
 | `ucf` | 3.0043 | GPL-2.0-only |  |
 | `usrmerge` | 25ubuntu2 | GPL-2.0-or-later |  |

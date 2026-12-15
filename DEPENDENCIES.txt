@@ -185,6 +185,17 @@ ngoại lệ, nếu có, ghi kèm lý do ở .github/licenses/dependency-excepti
 | lunr-languages (qua plugin tìm kiếm)                         | MPL-1.1      | Tách từ tiếng Việt cho tìm kiếm;     |
 |                                                              |              | dùng nguyên bản, không sửa [5]       |
 +--------------------------------------------------------------+--------------+--------------------------------------+
+| RapiDoc                                                      | MIT          | Trang Thử gọi API của trang tài liệu |
++--------------------------------------------------------------+--------------+--------------------------------------+
+| lit, lit-element, lit-html, @lit/reactive-element (mang sẵn  | BSD-3-Clause | Dựng giao diện của RapiDoc           |
+| trong rapidoc)                                               |              |                                      |
++--------------------------------------------------------------+--------------+--------------------------------------+
+| @scalar/helpers, @scalar/json-magic, @scalar/openapi-parser,  | MIT          | Đọc đặc tả OpenAPI, Markdown và tô   |
+| @scalar/openapi-upgrader, marked, microlighter (mang sẵn     |              | màu trong RapiDoc                    |
+| trong rapidoc)                                               |              |                                      |
++--------------------------------------------------------------+--------------+--------------------------------------+
+| github-slugger, yaml (mang sẵn trong rapidoc)                | ISC          | Neo tiêu đề và YAML trong RapiDoc    |
++--------------------------------------------------------------+--------------+--------------------------------------+
 | caniuse-lite (qua browserslist, Docusaurus)                  | CC-BY-4.0    | Dữ liệu trình duyệt, chỉ lúc dựng    |
 |                                                              |              | trang tài liệu [4]                   |
 +--------------------------------------------------------------+--------------+--------------------------------------+

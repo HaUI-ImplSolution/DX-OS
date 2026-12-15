@@ -28,7 +28,8 @@ DEPENDENCIES = ROOT / "DEPENDENCIES.txt"
 INVENTORY = ROOT / "docs/05_reference/DEPENDENCY_INVENTORY.md"
 NPM_PROJECTS = ["frontend", "website", "assistant", "authoring", "e2e/web"]
 # Packages whose lockfile entry does not tell their license in full, and the libraries they carry inside their own files.
-BUNDLED = "authoring/licenses/bundled.json"
+# Project -> the libraries that its packages carry inside their files.
+BUNDLED = {project: f"{project}/licenses/bundled.json" for project in ("authoring", "website")}
 OWN_GROUP = "HaUI.ImplSolution"
 SCOPE_ORDER = ["compile", "runtime", "provided", "test", "bom", "plugin"]
 
@@ -92,7 +93,7 @@ def exception_for(name: str, version: str) -> str | None:
 
 def npm_rows(project: str) -> list[Row]:
     packages = load(f"{project}/package-lock.json").get("packages", {})
-    full = load(BUNDLED)["packages"] if project == "authoring" else {}
+    full = load(BUNDLED[project])["packages"] if project == "authoring" else {}
     rows = set()
     for path, meta in packages.items():
         if not path or meta.get("link"):
@@ -108,12 +109,13 @@ def npm_rows(project: str) -> list[Row]:
 
 
 def bundled_rows() -> list[Row]:
-    """The libraries that packages of authoring carry inside their files, which no lockfile lists."""
-    packages = load("authoring/package-lock.json")["packages"]
-    rows = []
-    for item in load(BUNDLED)["bundled"]:
-        shipped = any(not packages.get(f"node_modules/{holder}", {}).get("dev") for holder in item["in"])
-        rows.append((item["name"], item["version"], item["license"], "prod" if shipped else "dev"))
+    """The libraries that npm packages carry inside their files, which no lockfile lists."""
+    rows = set()
+    for project, path in BUNDLED.items():
+        packages = load(f"{project}/package-lock.json")["packages"]
+        for item in load(path)["bundled"]:
+            shipped = any(not packages.get(f"node_modules/{holder}", {}).get("dev") for holder in item["in"])
+            rows.add((item["name"], item["version"], item["license"], "prod" if shipped else "dev"))
     return sorted(rows)
 
 
@@ -274,7 +276,7 @@ def extra_rows(kind: str) -> list[Row]:
 
 def sections(maven: bool, existing: dict[str, list[Row]]) -> dict[str, list[Row]]:
     found = {f"npm: {project}": npm_rows(project) for project in NPM_PROJECTS}
-    found["Mã nhúng trong gói npm của authoring"] = bundled_rows()
+    found["Mã nhúng trong gói npm"] = bundled_rows()
     found["Maven: backend"] = maven_rows() if maven else existing.get("Maven: backend", [])
     found["GitHub Actions"] = action_rows()
     found["Go: pgschema trong image backend"] = pgschema_rows()
@@ -297,7 +299,7 @@ INTRO = """# Danh mục đầy đủ từng gói
 Tệp này do `.github/scripts/check_license_inventory.py generate` sinh, không sửa tay.
 Nó liệt kê mọi gói dự án dùng ở bất kỳ bước nào: chạy thật, dựng, kiểm thử, CI, kể cả gói dev, gói test, plugin Maven và gói kéo theo.
 Mỗi dòng có tên, phiên bản chính xác đang khóa, giấy phép SPDX của đúng phiên bản đó và phạm vi (`prod`, `dev`, `compile`, `runtime`, `test`, `plugin`, `bom`, `ci`, `build`, `image`...).
-Giấy phép đọc từ lockfile của npm và từ POM của Maven; mã mà một gói mang sẵn trong tệp của nó, cùng giấy phép đầy đủ của gói đó, khai ở `authoring/licenses/bundled.json`; gói cho chọn nhiều giấy phép ghi bằng `OR` và chỉ cần một phương án được OSI công nhận.
+Giấy phép đọc từ lockfile của npm và từ POM của Maven; mã mà một gói mang sẵn trong tệp của nó, cùng giấy phép đầy đủ của gói đó, khai ở `licenses/bundled.json` của `authoring` và `website`; gói cho chọn nhiều giấy phép ghi bằng `OR` và chỉ cần một phương án được OSI công nhận.
 Danh sách OSI nằm ở `.github/licenses/osi-approved.json`, đối chiếu với danh sách SPDX và opensource.org.
 Cột Ngoại lệ nêu lý do khi giấy phép chưa nằm trong danh sách OSI, lấy từ `.github/licenses/dependency-exceptions.json`.
 Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](../DEPENDENCIES.txt); ngoại lệ gộp theo nhóm ở phần "Giấy phép ngoài danh sách OSI" của tệp đó.

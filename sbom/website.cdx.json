@@ -3,15 +3,15 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
   "version": 1,
-  "serialNumber": "urn:uuid:c2f72d61-9493-49dd-890a-71ecd5930eb0",
+  "serialNumber": "urn:uuid:11a93db6-ab30-4937-8126-8a829999c20d",
   "metadata": {
-    "timestamp": "2026-12-14T13:10:52.478Z",
+    "timestamp": "2026-12-15T01:50:19.869Z",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "npm",
-          "version": "9.2.0"
+          "version": "11.16.0"
         },
         {
           "type": "application",
@@ -59,7 +59,7 @@
           "type": "library",
           "name": "cyclonedx-library",
           "group": "@cyclonedx",
-          "version": "10.5.1",
+          "version": "10.4.0",
           "author": "Jan Kowalleck",
           "description": "Core functionality of CycloneDX for JavaScript (Node.js or WebBrowser).",
           "licenses": [
@@ -773,6 +773,57 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/prism-react-renderer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rapidoc",
+      "version": "15.0.0",
+      "bom-ref": "dx-os-docs@2.3.0|rapidoc@15.0.0",
+      "author": "Mrinmoy Majumdar",
+      "description": "RapiDoc: interactive API reference web components for OpenAPI and Arazzo (<rapi-doc>, <rapi-doc-mini>, <rapi-flow>), with Try, an in-browser mock and MCP server export",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/rapidoc@15.0.0",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/rapi-doc/RapiDoc.git#packages/rapidoc",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://rapidocui.com",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/rapi-doc/RapiDoc/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/rapidoc/-/rapidoc-15.0.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "0208eeaa3e5d1a37ecbf6f4e32e5791e93bf4000234ad63327fa6a7e5593d8d9586e63f86ad5ccf71cf41233814716fffbf11d9a2220f8ad384d7a8fdf51b94b"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/rapidoc"
         }
       ]
     },
@@ -76683,6 +76734,251 @@
           "value": "node_modules/yocto-queue"
         }
       ]
+    },
+    {
+      "type": "library",
+      "name": "reactive-element",
+      "group": "@lit",
+      "version": "2.1.2",
+      "bom-ref": "bundled:@lit/reactive-element@2.1.2",
+      "purl": "pkg:npm/%40lit/reactive-element@2.1.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "dxos:bundled-in",
+          "value": "rapidoc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "helpers",
+      "group": "@scalar",
+      "version": "0.17.1",
+      "bom-ref": "bundled:@scalar/helpers@0.17.1",
+      "purl": "pkg:npm/%40scalar/helpers@0.17.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "dxos:bundled-in",
+          "value": "rapidoc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "json-magic",
+      "group": "@scalar",
+      "version": "0.19.0",
+      "bom-ref": "bundled:@scalar/json-magic@0.19.0",
+      "purl": "pkg:npm/%40scalar/json-magic@0.19.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "dxos:bundled-in",
+          "value": "rapidoc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "openapi-parser",
+      "group": "@scalar",
+      "version": "0.29.21",
+      "bom-ref": "bundled:@scalar/openapi-parser@0.29.21",
+      "purl": "pkg:npm/%40scalar/openapi-parser@0.29.21",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "dxos:bundled-in",
+          "value": "rapidoc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "openapi-upgrader",
+      "group": "@scalar",
+      "version": "0.4.8",
+      "bom-ref": "bundled:@scalar/openapi-upgrader@0.4.8",
+      "purl": "pkg:npm/%40scalar/openapi-upgrader@0.4.8",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "dxos:bundled-in",
+          "value": "rapidoc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github-slugger",
+      "version": "2.0.0",
+      "bom-ref": "bundled:github-slugger@2.0.0",
+      "purl": "pkg:npm/github-slugger@2.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "dxos:bundled-in",
+          "value": "rapidoc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lit",
+      "version": "3.3.3",
+      "bom-ref": "bundled:lit@3.3.3",
+      "purl": "pkg:npm/lit@3.3.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "dxos:bundled-in",
+          "value": "rapidoc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lit-element",
+      "version": "4.2.2",
+      "bom-ref": "bundled:lit-element@4.2.2",
+      "purl": "pkg:npm/lit-element@4.2.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "dxos:bundled-in",
+          "value": "rapidoc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lit-html",
+      "version": "3.3.3",
+      "bom-ref": "bundled:lit-html@3.3.3",
+      "purl": "pkg:npm/lit-html@3.3.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "dxos:bundled-in",
+          "value": "rapidoc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "marked",
+      "version": "18.2.0",
+      "bom-ref": "bundled:marked@18.2.0",
+      "purl": "pkg:npm/marked@18.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "dxos:bundled-in",
+          "value": "rapidoc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "microlighter",
+      "version": "2.2.0",
+      "bom-ref": "bundled:microlighter@2.2.0",
+      "purl": "pkg:npm/microlighter@2.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "dxos:bundled-in",
+          "value": "rapidoc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "yaml",
+      "version": "2.9.1",
+      "bom-ref": "bundled:yaml@2.9.1",
+      "purl": "pkg:npm/yaml@2.9.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "dxos:bundled-in",
+          "value": "rapidoc"
+        }
+      ]
     }
   ],
   "dependencies": [
@@ -76697,6 +76993,7 @@
         "dx-os-docs@2.3.0|@mdx-js/react@3.1.1",
         "dx-os-docs@2.3.0|clsx@2.1.1",
         "dx-os-docs@2.3.0|prism-react-renderer@2.4.1",
+        "dx-os-docs@2.3.0|rapidoc@15.0.0",
         "dx-os-docs@2.3.0|react-dom@19.3.1",
         "dx-os-docs@2.3.0|react@19.3.1"
       ]
@@ -76882,6 +77179,9 @@
         "dx-os-docs@2.3.0|clsx@2.1.1",
         "dx-os-docs@2.3.0|react@19.3.1"
       ]
+    },
+    {
+      "ref": "dx-os-docs@2.3.0|rapidoc@15.0.0"
     },
     {
       "ref": "dx-os-docs@2.3.0|react-dom@19.3.1",

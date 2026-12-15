@@ -3,7 +3,7 @@
 Tệp này do `.github/scripts/check_license_inventory.py generate` sinh, không sửa tay.
 Nó liệt kê mọi gói dự án dùng ở bất kỳ bước nào: chạy thật, dựng, kiểm thử, CI, kể cả gói dev, gói test, plugin Maven và gói kéo theo.
 Mỗi dòng có tên, phiên bản chính xác đang khóa, giấy phép SPDX của đúng phiên bản đó và phạm vi (`prod`, `dev`, `compile`, `runtime`, `test`, `plugin`, `bom`, `ci`, `build`, `image`...).
-Giấy phép đọc từ lockfile của npm và từ POM của Maven; mã mà một gói mang sẵn trong tệp của nó, cùng giấy phép đầy đủ của gói đó, khai ở `authoring/licenses/bundled.json`; gói cho chọn nhiều giấy phép ghi bằng `OR` và chỉ cần một phương án được OSI công nhận.
+Giấy phép đọc từ lockfile của npm và từ POM của Maven; mã mà một gói mang sẵn trong tệp của nó, cùng giấy phép đầy đủ của gói đó, khai ở `licenses/bundled.json` của `authoring` và `website`; gói cho chọn nhiều giấy phép ghi bằng `OR` và chỉ cần một phương án được OSI công nhận.
 Danh sách OSI nằm ở `.github/licenses/osi-approved.json`, đối chiếu với danh sách SPDX và opensource.org.
 Cột Ngoại lệ nêu lý do khi giấy phép chưa nằm trong danh sách OSI, lấy từ `.github/licenses/dependency-exceptions.json`.
 Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](../DEPENDENCIES.txt); ngoại lệ gộp theo nhóm ở phần "Giấy phép ngoài danh sách OSI" của tệp đó.
@@ -12,11 +12,11 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | Nhóm | Số gói |
 |---|---|
 | npm: frontend | 290 |
-| npm: website | 1365 |
+| npm: website | 1366 |
 | npm: assistant | 79 |
 | npm: authoring | 95 |
 | npm: e2e/web | 3 |
-| Mã nhúng trong gói npm của authoring | 9 |
+| Mã nhúng trong gói npm | 21 |
 | Maven: backend | 507 |
 | GitHub Actions | 14 |
 | Go: pgschema trong image backend | 16 |
@@ -1480,6 +1480,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `range-parser` | 1.2.0 | MIT | prod |  |
 | `range-parser` | 1.2.1 | MIT | prod |  |
 | `range-parser` | 1.3.0 | MIT | prod |  |
+| `rapidoc` | 15.0.0 | MIT | prod |  |
 | `raw-body` | 2.5.3 | MIT | prod |  |
 | `rc` | 1.2.8 | BSD-2-Clause OR MIT OR Apache-2.0 | prod |  |
 | `react` | 19.3.1 | MIT | prod |  |
@@ -1885,19 +1886,31 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `playwright` | 1.65.2 | Apache-2.0 | dev |  |
 | `playwright-core` | 1.65.2 | Apache-2.0 | dev |  |
 
-## Mã nhúng trong gói npm của authoring
+## Mã nhúng trong gói npm
 
 | Tên | Phiên bản | Giấy phép | Phạm vi | Ngoại lệ |
 |---|---|---|---|---|
 | `@cfworker/json-schema` | 4.1.1 | MIT | prod |  |
+| `@lit/reactive-element` | 2.1.2 | BSD-3-Clause | prod |  |
+| `@scalar/helpers` | 0.17.1 | MIT | prod |  |
+| `@scalar/json-magic` | 0.19.0 | MIT | prod |  |
+| `@scalar/openapi-parser` | 0.29.21 | MIT | prod |  |
+| `@scalar/openapi-upgrader` | 0.4.8 | MIT | prod |  |
 | `ajv` | 8.18.0 | MIT | prod |  |
 | `ajv-formats` | 3.0.1 | MIT | prod |  |
 | `content-type` | 1.0.5 | MIT | prod |  |
 | `fast-deep-equal` | 3.1.3 | MIT | prod |  |
 | `fast-uri` | 3.1.8 | BSD-3-Clause | prod |  |
+| `github-slugger` | 2.0.0 | ISC | prod |  |
 | `jose` | 6.2.2 | MIT | dev |  |
 | `json-schema-traverse` | 1.0.0 | MIT | prod |  |
 | `json-schema-typed` | 8.0.2 | BSD-2-Clause | prod |  |
+| `lit` | 3.3.3 | BSD-3-Clause | prod |  |
+| `lit-element` | 4.2.2 | BSD-3-Clause | prod |  |
+| `lit-html` | 3.3.3 | BSD-3-Clause | prod |  |
+| `marked` | 18.2.0 | MIT | prod |  |
+| `microlighter` | 2.2.0 | MIT | prod |  |
+| `yaml` | 2.9.1 | ISC | prod |  |
 
 ## Maven: backend
 

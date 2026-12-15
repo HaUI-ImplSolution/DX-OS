@@ -3,11 +3,23 @@
 This page lists the main paths under `/api/v1` and `/assistant-api/v1`, grouped by what they do.
 
 - The full specification is in the OpenAPI (`/v3/api-docs`) of the running backend.
-- The backend ships no interface for trying calls; feed the specification to your own tool (Postman, Insomnia or a code generator).
+- See the parameters and send requests on the [Try the API](https://khuongspring.github.io/DX-OS/en/developers/api) page, or load the specification into your own tool (Postman, Insomnia or a code generator).
 - Every response is wrapped in `ApiResponse`, and errors carry a stable `errorCode` ([Error codes and rate limits](./ERRORS_EN.md)).
 
 > [!NOTE]
 > The script `e2e/api/check_docs.py` checks that the Core paths on this page are in the OpenAPI.
+
+## Try calls from the documentation site
+
+The [Try the API](https://khuongspring.github.io/DX-OS/en/developers/api) page reads the specification of the core and sends requests from your browser straight to the installation you enter.
+
+1. Add `https://khuongspring.github.io` to `CORS_ALLOWED_ORIGINS` in `deploy/.env`, keep the origins already there, then run `dxos start`.
+2. Open the page and enter the address of your installation (`http://localhost:9080` by default).
+3. Get a token as in [Authentication](./AUTH_EN.md), paste it under Authentication and send a request.
+
+> [!WARNING]
+> The requests are real: creating, changing and deleting take effect.
+> Use a trial installation, and remove the origin from `CORS_ALLOWED_ORIGINS` when you no longer need it.
 
 ## The token of the model authoring service
 

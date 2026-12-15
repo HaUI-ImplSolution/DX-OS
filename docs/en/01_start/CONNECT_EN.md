@@ -26,7 +26,7 @@ Then it signs in and calls the API to make sure the client works.
 
 - Run it again and the secrets that exist are kept.
 - If you lose a secret, add `--rotate` to issue a new one; the old one stops working.
-- `DXOS_BASE_URL` is `http://host.docker.internal:9080` by default; if the application is on another machine, add `--base-url`.
+- `DXOS_BASE_URL` is `http://host.docker.internal:9080` by default; if the application is on another machine, add `--base-url` with the address set in `PUBLIC_HOST`.
 
 > [!IMPORTANT]
 > The secret shows only once, so the command writes it straight into `.env` and does not print it.

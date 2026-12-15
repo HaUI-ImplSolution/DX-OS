@@ -27,6 +27,10 @@ Cách đưa biến vào Docker Compose ở [Nối ứng dụng vào DX-OS](../01
 | Kiểu cấp | `client_credentials` |
 | Phản hồi | `access_token`, `expires_in` (300 giây), `token_type` là `Bearer` |
 
+> [!IMPORTANT]
+> `DXOS_BASE_URL` phải là địa chỉ công khai (`GATEWAY_PUBLIC_URL`); ứng dụng cùng máy dùng được cả `localhost` và `host.docker.internal`.
+> Token lấy qua địa chỉ khác bị gateway trả `401`.
+
 > [!TIP]
 > Token sống 300 giây.
 > Lấy token mới khi sắp hết hạn, hoặc khi nhận `401`, rồi gọi lại.

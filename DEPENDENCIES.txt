@@ -247,7 +247,7 @@ ngoại lệ, nếu có, ghi kèm lý do ở .github/licenses/dependency-excepti
 +--------------------------------------+--------------------------------------+--------------------------------------+
 | Keycloak 26.8.2                      | Apache-2.0                           | Định danh, SSO                       |
 +--------------------------------------+--------------------------------------+--------------------------------------+
-| Apache APISIX 3.11.0 (standalone)    | Apache-2.0                           | API Gateway: route, kiểm JWT, giới   |
+| Apache APISIX 3.21.0 (standalone)    | Apache-2.0                           | API Gateway: route, kiểm JWT, giới   |
 |                                      |                                      | hạn tốc độ                           |
 +--------------------------------------+--------------------------------------+--------------------------------------+
 | SeaweedFS (image                     | Apache-2.0                           | Lưu tệp đính kèm; chạy nguyên bản,   |

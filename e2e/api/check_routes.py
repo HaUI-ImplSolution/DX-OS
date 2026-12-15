@@ -27,7 +27,7 @@ def main():
             parser.error("--local must name an existing file")
         command += ["-v", f"{args.local.resolve()}:/local.yaml:ro"]
     command += ["--entrypoint", "/usr/local/openresty/bin/resty", compose["services"]["apisix"]["image"],
-                "--errlog-level", "error", "-I", "/usr/local/apisix", "-I", "/usr/local/apisix/deps/share/lua/5.1",
+                "--http-conf", "lua_shared_dict prometheus-cache 1m;", "--errlog-level", "error", "-I", "/usr/local/apisix", "-I", "/usr/local/apisix/deps/share/lua/5.1",
                 "-I", "/usr/local/apisix/deps/lib/lua/5.1", "/src/render.lua", "--check"]
     if args.local:
         command += ["--local", "/local.yaml"]

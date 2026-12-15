@@ -1003,12 +1003,12 @@ Số đo trên máy 12 CPU, 31 GB RAM, với stack tám service (không bật `c
 | `keycloak` | 624 |
 | `backend` | 494 |
 | `monitor` | 287 |
-| `apisix` | 221 |
+| `apisix` | 275 |
 | `postgres` | 117 |
 | `seaweedfs` | 75 |
 | `frontend`, `portal` | 11 mỗi service |
 
-Cả stack dùng khoảng 1,8 GiB RAM, CPU gần 0 lúc rảnh; số này chưa gồm `clamav` (khoảng 1 GB RAM, bật sẵn, `dxos av off` để bỏ) `assistant-control` và `authoring` (mỗi dịch vụ giới hạn 256 MB RAM và 0,5 CPU trong `docker-compose.yml`).
+Cả stack dùng khoảng 1,9 GiB RAM, CPU gần 0 lúc rảnh; số này chưa gồm `clamav` (khoảng 1 GB RAM, bật sẵn, `dxos av off` để bỏ) `assistant-control` và `authoring` (mỗi dịch vụ giới hạn 256 MB RAM và 0,5 CPU trong `docker-compose.yml`).
 Số nhân và RAM cần cho một số người dùng đồng thời nhất định, và cách đo lại trên máy của bạn, ở [`docs/04_operate/SIZING.md`](SIZING.md).
 Image chiếm khoảng 3,5 GiB đĩa (kích thước `docker images` của tám service); cơ sở dữ liệu 12 MB.
 

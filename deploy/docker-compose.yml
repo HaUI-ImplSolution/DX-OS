@@ -548,14 +548,18 @@ services:
   # ---------------------------------------------------------------------------
   # Validates and merges the core routes and optional installation routes.
   apisix-config:
-    image: apache/apisix:3.11.0-debian@sha256:178d1f79c2c39834f50213bf6ace90284f6b985dc8189cc50f3666d9fb1037ad
+    image: apache/apisix:3.21.0-debian@sha256:1741a8e1186e5c39ea10e6b4fb3e682534d1705efb8328195de5b41ad0657380
     user: root
     network_mode: none
     environment:
       MONITOR_INGEST_KEY: ${MONITOR_INGEST_KEY:?}
       DXOS_MODE: ${DXOS_MODE:-full}
       KEYCLOAK_ADMIN_CONSOLE: ${KEYCLOAK_ADMIN_CONSOLE:-false}
-    entrypoint: ["/usr/local/openresty/bin/resty", "--errlog-level", "error", "-I", "/usr/local/apisix", "-I", "/usr/local/apisix/deps/share/lua/5.1", "-I", "/usr/local/apisix/deps/lib/lua/5.1", "/src/render.lua"]
+      # The issuers of the tokens the gateway accepts are built from these two addresses
+      GATEWAY_PUBLIC_URL: ${GATEWAY_PUBLIC_URL:?}
+      KEYCLOAK_HOSTNAME: ${KEYCLOAK_HOSTNAME:-}
+    # http-logger loads only when this shared memory of APISIX is declared
+    entrypoint: ["/usr/local/openresty/bin/resty", "--http-conf", "lua_shared_dict prometheus-cache 1m;", "--errlog-level", "error", "-I", "/usr/local/apisix", "-I", "/usr/local/apisix/deps/share/lua/5.1", "-I", "/usr/local/apisix/deps/lib/lua/5.1", "/src/render.lua"]
     command:
       - --output
       - /out/apisix.yaml
@@ -570,7 +574,7 @@ services:
       options:
         max-size: "100m"
         max-file: "10"
-    image: apache/apisix:3.11.0-debian@sha256:178d1f79c2c39834f50213bf6ace90284f6b985dc8189cc50f3666d9fb1037ad
+    image: apache/apisix:3.21.0-debian@sha256:1741a8e1186e5c39ea10e6b4fb3e682534d1705efb8328195de5b41ad0657380
     entrypoint: ["/bin/sh", "/dxos-apisix-entrypoint.sh"]
     command: ["docker-start"]
     restart: unless-stopped

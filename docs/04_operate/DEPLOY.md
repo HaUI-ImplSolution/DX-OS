@@ -99,6 +99,7 @@ ten-mien.example {
 > [!WARNING]
 > Gateway tin các header này, nên chỉ proxy được gọi tới nó (`APISIX_HOST_PORT=127.0.0.1:9080`).
 > Proxy khác Caddy phải ghi đè cả `X-Forwarded-Proto`, `X-Forwarded-Host`, `X-Forwarded-Port` và `CF-Connecting-IP`, không chuyển tiếp giá trị client gửi.
+> Proxy gọi tới gateway từ địa chỉ riêng (máy này, mạng nội bộ, VPN); gọi từ địa chỉ công khai thì ba header `X-Forwarded-*` đó bị ghi đè.
 
 Nạp cấu hình khi DNS đã trỏ đúng, vì Let's Encrypt kiểm tên miền ngay lúc đó:
 

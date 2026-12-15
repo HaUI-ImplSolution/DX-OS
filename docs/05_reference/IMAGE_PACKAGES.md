@@ -13,7 +13,7 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | Image | Gói | Gói có giấy phép ngoài OSI |
 |---|---|---|
 | `alpine:3.24` | 16 | 0 |
-| `apache/apisix:3.11.0-debian` | 106 | 41 |
+| `apache/apisix:3.21.0-debian` | 104 | 67 |
 | `chrislusf/seaweedfs:4.51` | 274 | 1 |
 | `clamav/clamav:1.5.4` | 41 | 10 |
 | `duckdb/duckdb:1.4.1` | 10 | 4 |
@@ -52,116 +52,114 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `ssl_client` | 1.37.0-r31 | GPL-2.0-only |  |
 | `zlib` | 1.3.2-r1 | Zlib |  |
 
-## apache/apisix:3.11.0-debian
+## apache/apisix:3.21.0-debian
 
 | Gói | Phiên bản | Giấy phép | Ngoài OSI |
 |---|---|---|---|
-| `adduser` | 3.118+deb11u1 | GPL-2.0-only |  |
-| `apisix` | 3.11.0-0 | (not recorded) |  |
-| `apt` | 2.2.4 | GPL-2.0-only, GPL-2.0-or-later |  |
-| `base-files` | 11.1+deb11u11 | GPL-2.0-or-later |  |
-| `base-passwd` | 3.5.51 | GPL-2.0-only, public-domain | public-domain |
-| `bash` | 5.1-2+deb11u1 | GPL-3.0-only |  |
-| `bsdutils` | 1:2.36.1-8+deb11u2 | BSD-2-Clause, BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, public-domain | BSD-4-Clause, public-domain |
-| `ca-certificates` | 20210119 | GPL-2.0-only, GPL-2.0-or-later, MPL-2.0 |  |
-| `coreutils` | 8.32-4+b1 | GPL-3.0-only |  |
-| `dash` | 0.5.11+git20200708+dd9ef66-5 | BSD-3-Clause, FSFUL, FSFULLR, GPL-2.0-only, GPL-2.0-or-later, MIT, public-domain | FSFUL, FSFULLR, public-domain |
-| `debconf` | 1.5.77 | BSD-2-Clause |  |
-| `debian-archive-keyring` | 2021.1.1+deb11u1 | GPL-2.0-or-later |  |
-| `debianutils` | 4.11.2 | GPL-2.0-only |  |
-| `diffutils` | 1:3.7-5 | GFDL-1.3-or-later, GPL-2.0-or-later | GFDL-1.3-or-later |
-| `dpkg` | 1.20.13 | BSD-2-Clause, GPL-2.0-only, GPL-2.0-or-later, public-domain-md5, public-domain-s-s-d | public-domain-md5, public-domain-s-s-d |
-| `e2fsprogs` | 1.46.2-2+deb11u1 | GPL-2.0-only, LGPL-2.0-only |  |
-| `findutils` | 4.8.0-1 | GFDL-1.3-only, GPL-3.0-only | GFDL-1.3-only |
-| `gcc-10-base` | 10.2.1-6 | Artistic-2.0, GFDL-1.2-only, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, LGPL-2.0-or-later | GFDL-1.2-only |
-| `gcc-9-base` | 9.3.0-22 | Artistic-2.0, GFDL-1.2-only, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, LGPL-2.0-or-later, LGPL-2.1-or-later | GFDL-1.2-only |
-| `gpgv` | 2.2.27-2+deb11u2 | BSD-3-Clause, CC0-1.0, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, RFC-Reference, TinySCHEME, permissive | CC0-1.0, RFC-Reference, TinySCHEME, permissive |
-| `grep` | 3.6-1+deb11u1 | GPL-3.0-only, GPL-3.0-or-later |  |
-| `gzip` | 1.10-4+deb11u1 | FSF-manpages, GFDL-1.3+-no-invariant, GFDL-3, GPL-3.0-only, GPL-3.0-or-later | FSF-manpages, GFDL-1.3+-no-invariant, GFDL-3 |
-| `hostname` | 3.23 | GPL-2.0-only |  |
-| `init-system-helpers` | 1.60 | BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later |  |
-| `libacl1` | 2.2.53-10 | GPL-2.0-only, GPL-2.0-or-later, LGPL-2.0-or-later, LGPL-2.1-only |  |
-| `libapt-pkg6.0` | 2.2.4 | GPL-2.0-only, GPL-2.0-or-later |  |
-| `libattr1` | 1:2.4.48-6 | GPL-2.0-only, GPL-2.0-or-later, LGPL-2.0-or-later, LGPL-2.1-only |  |
-| `libaudit-common` | 1:3.0-2 | GPL-1.0-only, GPL-2.0-only, LGPL-2.1-only | GPL-1.0-only |
-| `libaudit1` | 1:3.0-2 | GPL-1.0-only, GPL-2.0-only, LGPL-2.1-only | GPL-1.0-only |
-| `libblkid1` | 2.36.1-8+deb11u2 | BSD-2-Clause, BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, public-domain | BSD-4-Clause, public-domain |
-| `libbz2-1.0` | 1.0.8-4 | BSD-3-Clause, GPL-2.0-only |  |
-| `libc-bin` | 2.31-13+deb11u11 | GPL-2.0-only, LGPL-2.1-only |  |
-| `libc6` | 2.31-13+deb11u11 | GPL-2.0-only, LGPL-2.1-only |  |
-| `libcap-ng0` | 0.7.9-2.2+b1 | GPL-2.0-only, GPL-3.0-only, LGPL-2.1-only |  |
-| `libcom-err2` | 1.46.2-2+deb11u1 | (not recorded) |  |
-| `libcrypt1` | 1:4.4.18-4 | (not recorded) |  |
-| `libdb5.3` | 5.3.28+dfsg1-0.8 | (not recorded) |  |
-| `libdebconfclient0` | 0.260 | (not recorded) |  |
-| `libext2fs2` | 1.46.2-2+deb11u1 | GPL-2.0-only, LGPL-2.0-only |  |
-| `libffi7` | 3.3-6 | GPL-2.0-or-later |  |
-| `libgcc-s1` | 10.2.1-6 | (not recorded) |  |
-| `libgcrypt20` | 1.8.7-6 | GPL-2.0-only, LGPL-2.0-or-later |  |
-| `libgmp10` | 2:6.2.1+dfsg-1+deb11u1 | GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, LGPL-3.0-only |  |
-| `libgnutls30` | 3.7.1-5+deb11u6 | Apache-2.0, BSD-3-Clause, CC0-1.0, GFDL-1.3-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT | CC0-1.0, GFDL-1.3-only |
-| `libgpg-error0` | 1.38-2 | BSD-3-Clause, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, g10-permissive | g10-permissive |
-| `libgssapi-krb5-2` | 1.18.3-6+deb11u5 | GPL-2.0-only |  |
-| `libhogweed6` | 3.7.3-1 | GAP, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-or-later, GPL-3.0-with-autoconf-exception+, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-3.0-or-later, MIT, public-domain | GAP, GPL-3.0-with-autoconf-exception+, public-domain |
-| `libidn2-0` | 2.3.0-5 | GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-3.0-only, LGPL-3.0-or-later, Unicode | Unicode |
-| `libk5crypto3` | 1.18.3-6+deb11u5 | GPL-2.0-only |  |
-| `libkeyutils1` | 1.6.1-2 | GPL-2.0-only, GPL-2.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later |  |
-| `libkrb5-3` | 1.18.3-6+deb11u5 | GPL-2.0-only |  |
-| `libkrb5support0` | 1.18.3-6+deb11u5 | GPL-2.0-only |  |
-| `libldap-2.4-2` | 2.4.57+dfsg-3+deb11u1 | (not recorded) |  |
-| `libldap2-dev` | 2.4.57+dfsg-3+deb11u1 | (not recorded) |  |
-| `liblz4-1` | 1.9.3-2 | BSD-2-Clause, GPL-2.0-only, GPL-2.0-or-later |  |
-| `liblzma5` | 5.2.5-2.1~deb11u1 | Autoconf, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, LGPL-2.0-only, LGPL-2.1-only, LGPL-2.1-or-later, PD, PD-debian, config-h, noderivs, none, permissive-fsf, permissive-nowarranty, probably-PD | Autoconf, PD, PD-debian, config-h, noderivs, none, permissive-fsf, permissive-nowarranty, probably-PD |
-| `libmount1` | 2.36.1-8+deb11u2 | BSD-2-Clause, BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, public-domain | BSD-4-Clause, public-domain |
-| `libnettle8` | 3.7.3-1 | GAP, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-or-later, GPL-3.0-with-autoconf-exception+, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-3.0-or-later, MIT, public-domain | GAP, GPL-3.0-with-autoconf-exception+, public-domain |
-| `libnsl2` | 1.3.0-2 | BSD-3-Clause, GPL-2+-autoconf-exception, GPL-2+-libtool-exception, GPL-2.0-only, GPL-3+-autoconf-exception, GPL-3.0-only, LGPL-2.1-only, LGPL-2.1-or-later, MIT, permissive-autoconf-m4, permissive-autoconf-m4-no-warranty, permissive-configure, permissive-fsf, permissive-makefile-in | GPL-2+-autoconf-exception, GPL-2+-libtool-exception, GPL-3+-autoconf-exception, permissive-autoconf-m4, permissive-autoconf-m4-no-warranty, permissive-configure, permissive-fsf, permissive-makefile-in |
-| `libp11-kit0` | 0.23.22-1 | BSD-3-Clause, ISC, ISC+IBM, permissive-like-automake-output, same-as-rest-of-p11kit | ISC+IBM, permissive-like-automake-output, same-as-rest-of-p11kit |
-| `libpam-modules` | 1.4.0-9+deb11u1 | GPL-2.0-or-later |  |
-| `libpam-modules-bin` | 1.4.0-9+deb11u1 | GPL-2.0-or-later |  |
-| `libpam-runtime` | 1.4.0-9+deb11u1 | GPL-2.0-or-later |  |
-| `libpam0g` | 1.4.0-9+deb11u1 | GPL-2.0-or-later |  |
-| `libpcre2-8-0` | 10.36-2+deb11u1 | (not recorded) |  |
-| `libpcre3` | 2:8.39-13 | (not recorded) |  |
-| `libsasl2-2` | 2.1.27+dfsg-2.1+deb11u1 | BSD-4-Clause, GPL-3.0-only, GPL-3.0-or-later | BSD-4-Clause |
-| `libsasl2-modules-db` | 2.1.27+dfsg-2.1+deb11u1 | BSD-4-Clause, GPL-3.0-only, GPL-3.0-or-later | BSD-4-Clause |
-| `libseccomp2` | 2.5.1-1+deb11u1 | LGPL-2.1-only |  |
-| `libselinux1` | 3.1-3 | GPL-2.0-only, LGPL-2.1-only |  |
-| `libsemanage-common` | 3.1-1 | GPL-2.0-or-later, LGPL-2.0-or-later |  |
-| `libsemanage1` | 3.1-1+b2 | GPL-2.0-or-later, LGPL-2.0-or-later |  |
-| `libsepol1` | 3.1-1 | GPL-2.0-or-later, LGPL-2.0-or-later |  |
-| `libsmartcols1` | 2.36.1-8+deb11u2 | BSD-2-Clause, BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, public-domain | BSD-4-Clause, public-domain |
-| `libss2` | 1.46.2-2+deb11u1 | (not recorded) |  |
-| `libssl1.1` | 1.1.1w-0+deb11u1 | (not recorded) |  |
-| `libstdc++6` | 10.2.1-6 | (not recorded) |  |
-| `libsystemd0` | 247.3-7+deb11u6 | CC0-1.0, GPL-2 with Linux-syscall-note exception, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, MIT, public-domain | CC0-1.0, GPL-2 with Linux-syscall-note exception, public-domain |
-| `libtasn1-6` | 4.16.0-2+deb11u1 | GFDL-1.3-only, GPL-3.0-only, LGPL-2.0-or-later, LGPL-2.1-only | GFDL-1.3-only |
-| `libtinfo6` | 6.2+20201114-2+deb11u2 | BSD-3-Clause, MIT/X11, X11 | MIT/X11, X11 |
-| `libtirpc-common` | 1.3.1-1+deb11u1 | BSD-2-Clause, BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, LGPL-2.1-only, LGPL-2.1-or-later, PERMISSIVE, __AUTO_PERMISSIVE__ | BSD-4-Clause, PERMISSIVE, __AUTO_PERMISSIVE__ |
-| `libtirpc3` | 1.3.1-1+deb11u1 | BSD-2-Clause, BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, LGPL-2.1-only, LGPL-2.1-or-later, PERMISSIVE, __AUTO_PERMISSIVE__ | BSD-4-Clause, PERMISSIVE, __AUTO_PERMISSIVE__ |
-| `libudev1` | 247.3-7+deb11u6 | CC0-1.0, GPL-2 with Linux-syscall-note exception, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, MIT, public-domain | CC0-1.0, GPL-2 with Linux-syscall-note exception, public-domain |
-| `libunistring2` | 0.9.10-4 | FreeSoftware, GFDL-1.2-only, GFDL-1.2-or-later, GPL-2+ with distribution exception, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT | FreeSoftware, GFDL-1.2-only, GFDL-1.2-or-later, GPL-2+ with distribution exception |
-| `libuuid1` | 2.36.1-8+deb11u2 | BSD-2-Clause, BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, public-domain | BSD-4-Clause, public-domain |
-| `libxxhash0` | 0.8.0-2 | BSD-2-Clause, GPL-2.0-only |  |
-| `libyaml-0-2` | 0.2.2-1 | MIT, permissive | permissive |
-| `libyaml-dev` | 0.2.2-1 | MIT, permissive | permissive |
-| `libzstd1` | 1.4.8+dfsg-2.1 | BSD-3-Clause, GPL-2.0-only, MIT, Zlib |  |
-| `login` | 1:4.8.1-1 | GPL-2.0-only |  |
-| `logsave` | 1.46.2-2+deb11u1 | GPL-2.0-only, LGPL-2.0-only |  |
-| `lsb-base` | 11.1.0 | BSD-3-Clause, GPL-2.0-only |  |
-| `manpages` | 5.10-1 | BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, LDPv1, MIT, freely-redistributable, henry-spencer-regex, public-domain, verbatim | BSD-4-Clause, LDPv1, freely-redistributable, henry-spencer-regex, public-domain, verbatim |
-| `mawk` | 1.3.4.20200120-2 | GPL-2.0-only |  |
-| `mount` | 2.36.1-8+deb11u2 | BSD-2-Clause, BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, public-domain | BSD-4-Clause, public-domain |
-| `ncurses-base` | 6.2+20201114-2+deb11u2 | BSD-3-Clause, MIT/X11, X11 | MIT/X11, X11 |
-| `ncurses-bin` | 6.2+20201114-2+deb11u2 | BSD-3-Clause, MIT/X11, X11 | MIT/X11, X11 |
-| `openssl` | 1.1.1w-0+deb11u1 | (not recorded) |  |
-| `passwd` | 1:4.8.1-1 | GPL-2.0-only |  |
-| `perl-base` | 5.32.1-4+deb11u3 | Artistic-2, Artistic-2.0, Artistic-dist, BSD-3-Clause, BSD-3-clause-GENERIC, BSD-3-clause-with-weird-numbering, BSD-4-clause-POWERDOG, BZIP, CC0-1.0, DONT-CHANGE-THE-GPL, GPL-1.0-only, GPL-1.0-or-later, GPL-2.0-only, GPL-2.0-or-later, GPL-2.0-with-bison-exception+, HSIEH-BSD, HSIEH-DERIVATIVE, LGPL-2.1-only, MIT, REGCOMP, RRA-KEEP-THIS-NOTICE, SDBM-PUBLIC-DOMAIN, TEXT-TABS, Unicode, Zlib | Artistic-2, Artistic-dist, BSD-3-clause-GENERIC, BSD-3-clause-with-weird-numbering, BSD-4-clause-POWERDOG, BZIP, CC0-1.0, DONT-CHANGE-THE-GPL, GPL-1.0-only, GPL-1.0-or-later, GPL-2.0-with-bison-exception+, HSIEH-BSD, HSIEH-DERIVATIVE, REGCOMP, RRA-KEEP-THIS-NOTICE, SDBM-PUBLIC-DOMAIN, TEXT-TABS, Unicode |
-| `sed` | 4.7-1 | GPL-3.0-only |  |
-| `sysvinit-utils` | 2.96-7+deb11u1 | GPL-2.0-only, GPL-2.0-or-later |  |
-| `tar` | 1.34+dfsg-1+deb11u1 | GPL-2.0-only, GPL-3.0-only |  |
-| `tzdata` | 2024a-0+deb11u1 | (not recorded) |  |
-| `util-linux` | 2.36.1-8+deb11u2 | BSD-2-Clause, BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, public-domain | BSD-4-Clause, public-domain |
-| `zlib1g` | 1:1.2.11.dfsg-2+deb11u2 | Zlib |  |
+| `adduser` | 3.134 | GPL-2.0-only, GPL-2.0-or-later |  |
+| `apisix` | 3.21.0-0 | (not recorded) |  |
+| `apt` | 2.6.2 | BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later, MIT |  |
+| `base-files` | 12.4+deb12u15 | GPL-2.0-or-later |  |
+| `base-passwd` | 3.6.1 | GPL-2.0-only, public-domain | public-domain |
+| `bash` | 5.2.15-2+b13 | BSD-4-Clause-UC, GFDL-1.3-no-invariants-only, GFDL-1.3-only, GPL-2.0-only, GPL-2.0-or-later, GPL-3+ with Bison exception, GPL-3.0-only, GPL-3.0-or-later, Latex2e, MIT, permissive | BSD-4-Clause-UC, GFDL-1.3-no-invariants-only, GFDL-1.3-only, GPL-3+ with Bison exception, Latex2e, permissive |
+| `bsdutils` | 1:2.38.1-5+deb12u3 | BSD-3-Clause, BSD-4-Clause, BSLA, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, public-domain | BSD-4-Clause, BSLA, public-domain |
+| `ca-certificates` | 20250419~deb12u2 | GPL-2.0-only, GPL-2.0-or-later, MPL-2.0 |  |
+| `coreutils` | 9.1-1 | BSD-4-Clause-UC, FSFULLR, GFDL-1.3-no-invariants-only, GFDL-1.3-only, GPL-3.0-only, GPL-3.0-or-later, ISC | BSD-4-Clause-UC, FSFULLR, GFDL-1.3-no-invariants-only, GFDL-1.3-only |
+| `dash` | 0.5.12-2 | BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later, public-domain | public-domain |
+| `debconf` | 1.5.82 | BSD-2-Clause |  |
+| `debian-archive-keyring` | 2023.3+deb12u2 | GPL-2.0-or-later |  |
+| `debianutils` | 5.7-0.5~deb12u1 | GPL-2.0-only, GPL-2.0-or-later, SMAIL-GPL, public-domain | SMAIL-GPL, public-domain |
+| `diffutils` | 1:3.8-4 | FSFAP, FSFULLR, GFDL-1.3-no-invariants-only, GFDL-1.3-only, GPL-2.0-only, GPL-2.0-or-later, GPL-3+ with texinfo exception, GPL-3.0-only, GPL-3.0-or-later, GPL-3.0-with-autoconf-exception+, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, X11, public-domain | FSFAP, FSFULLR, GFDL-1.3-no-invariants-only, GFDL-1.3-only, GPL-3+ with texinfo exception, GPL-3.0-with-autoconf-exception+, X11, public-domain |
+| `dpkg` | 1.21.23 | BSD-2-Clause, GPL-2.0-only, GPL-2.0-or-later, public-domain-s-s-d | public-domain-s-s-d |
+| `e2fsprogs` | 1.47.0-2+b2 | Apache-2.0, BSD-3-Clause, GPL-2+ with Texinfo exception, GPL-2.0-only, GPL-2.0-or-later, ISC, Kazlib, LGPL-2.0-only, Latex2e, MIT-US-export | GPL-2+ with Texinfo exception, Kazlib, Latex2e, MIT-US-export |
+| `findutils` | 4.9.0-4 | BSD-3-Clause, BSD-3-clause and/or GPL-3+, FSFAP, FSFULLR, GFDL-1.3-no-invariants-or-later, GFDL-1.3-only, GPL with automake exception, GPL-2+ with Autoconf-data exception, GPL-2.0-only, GPL-2.0-or-later, GPL-3+ with Autoconf-data exception, GPL-3+ with Bison-2.2 exception, GPL-3.0-only, GPL-3.0-or-later, ISC, ISC and/or LGPL-2.1+, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, X11, public-domain | BSD-3-clause and/or GPL-3+, FSFAP, FSFULLR, GFDL-1.3-no-invariants-or-later, GFDL-1.3-only, GPL with automake exception, GPL-2+ with Autoconf-data exception, GPL-3+ with Autoconf-data exception, GPL-3+ with Bison-2.2 exception, ISC and/or LGPL-2.1+, X11, public-domain |
+| `gcc-12-base` | 12.2.0-14+deb12u1 | Artistic-2.0, GFDL-1.2-only, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, LGPL-2.0-or-later | GFDL-1.2-only |
+| `gpgv` | 2.2.40-1.1+deb12u2 | BSD-3-Clause, CC0-1.0, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, RFC-Reference, TinySCHEME, permissive | CC0-1.0, RFC-Reference, TinySCHEME, permissive |
+| `grep` | 3.8-5 | GPL-3.0-only, GPL-3.0-or-later |  |
+| `gzip` | 1.12-1 | FSF-manpages, GFDL-1.3+-no-invariant, GFDL-3, GPL-3.0-only, GPL-3.0-or-later | FSF-manpages, GFDL-1.3+-no-invariant, GFDL-3 |
+| `hostname` | 3.23+nmu1 | GPL-2.0-only |  |
+| `init-system-helpers` | 1.65.2+deb12u1 | BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later |  |
+| `libacl1` | 2.3.1-3 | GPL-2.0-only, GPL-2.0-or-later, LGPL-2.0-or-later, LGPL-2.1-only |  |
+| `libapt-pkg6.0` | 2.6.2 | BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later, MIT |  |
+| `libattr1` | 1:2.5.1-4 | GPL-2.0-only, GPL-2.0-or-later, LGPL-2.0-or-later, LGPL-2.1-only |  |
+| `libaudit-common` | 1:3.0.9-1 | GPL-1.0-only, GPL-2.0-only, LGPL-2.1-only | GPL-1.0-only |
+| `libaudit1` | 1:3.0.9-1 | GPL-1.0-only, GPL-2.0-only, LGPL-2.1-only | GPL-1.0-only |
+| `libblkid1` | 2.38.1-5+deb12u3 | BSD-3-Clause, BSD-4-Clause, BSLA, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, public-domain | BSD-4-Clause, BSLA, public-domain |
+| `libbz2-1.0` | 1.0.8-5+b1 | BSD-3-Clause, GPL-2.0-only |  |
+| `libc-bin` | 2.36-9+deb12u14 | GPL-2.0-only, LGPL-2.1-only |  |
+| `libc6` | 2.36-9+deb12u14 | GPL-2.0-only, LGPL-2.1-only |  |
+| `libcap-ng0` | 0.8.3-1+b3 | GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, LGPL-2.1-only, LGPL-2.1-or-later |  |
+| `libcap2` | 1:2.66-4+deb12u3+b1 | BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later |  |
+| `libcom-err2` | 1.47.0-2+b2 | Apache-2.0, BSD-3-Clause, GPL-2+ with Texinfo exception, GPL-2.0-only, GPL-2.0-or-later, ISC, Kazlib, LGPL-2.0-only, Latex2e, MIT-US-export | GPL-2+ with Texinfo exception, Kazlib, Latex2e, MIT-US-export |
+| `libcrypt1` | 1:4.4.33-2 | (not recorded) |  |
+| `libdb5.3` | 5.3.28+dfsg2-1 | Artistic-2.0, BSD-3-Clause, BSD-3-clause-fjord, GPL-2.0-or-later, GPL-3.0-only, MIT-old, MS-PL, Sleepycat, TCL-like, X11, Zlib | BSD-3-clause-fjord, MIT-old, TCL-like, X11 |
+| `libdebconfclient0` | 0.270 | BSD-2-Clause, GPL-2.0-only, GPL-2.0-or-later |  |
+| `libext2fs2` | 1.47.0-2+b2 | Apache-2.0, BSD-3-Clause, GPL-2+ with Texinfo exception, GPL-2.0-only, GPL-2.0-or-later, ISC, Kazlib, LGPL-2.0-only, Latex2e, MIT-US-export | GPL-2+ with Texinfo exception, Kazlib, Latex2e, MIT-US-export |
+| `libffi8` | 3.4.4-1 | GPL-2.0-or-later, GPL-3.0-or-later, LGPL-2.1-or-later, MIT, MPL-1.1, X11, public-domain | X11, public-domain |
+| `libgcc-s1` | 12.2.0-14+deb12u1 | (not recorded) |  |
+| `libgcrypt20` | 1.10.1-3+deb12u1 | GPL-2.0-only, LGPL-2.0-or-later |  |
+| `libgmp10` | 2:6.2.1+dfsg1-1.1 | GPL-2.0-only, GPL-2.0-or-later, GPL-3+ with Bison exception, GPL-3.0-only, GPL-3.0-or-later, LGPL-3.0-only, LGPL-3.0-or-later | GPL-3+ with Bison exception |
+| `libgnutls30` | 3.7.9-2+deb12u7 | Apache-2.0, BSD-3-Clause, CC0-1.0, GFDL-1.3-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT | CC0-1.0, GFDL-1.3-only |
+| `libgpg-error0` | 1.46-1 | BSD-3-Clause, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, g10-permissive | g10-permissive |
+| `libhogweed6` | 3.8.1-2 | GAP, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-or-later, GPL-3.0-with-autoconf-exception+, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-3.0-or-later, MIT, public-domain | GAP, GPL-3.0-with-autoconf-exception+, public-domain |
+| `libicu72` | 72.1-3+deb12u1 | GPL-3.0-only, MIT |  |
+| `libidn2-0` | 2.3.3-1+b1 | GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-3.0-only, LGPL-3.0-or-later, Unicode | Unicode |
+| `libldap-2.5-0` | 2.5.13+dfsg-5 | BSD-3-Clause, BSD-3-clause-California, BSD-3-clause-variant, BSD-4-clause-California, Beerware, Expat-ISC, Expat-UNM, F5, FSF-unlimited, GPL-2+ with Libtool exception, GPL-2.0-only, GPL-2.0-or-later, GPL-2.0-with-autoconf-exception+, GPL-3+ with Libtool exception, GPL-3.0-only, GPL-3.0-or-later, GPL-3.0-with-autoconf-exception+, JCG, MIT, MIT-XC, NeoSoft-permissive, OpenLDAP-2.8, UMich, public-domain | BSD-3-clause-California, BSD-3-clause-variant, BSD-4-clause-California, Beerware, Expat-ISC, Expat-UNM, F5, FSF-unlimited, GPL-2+ with Libtool exception, GPL-2.0-with-autoconf-exception+, GPL-3+ with Libtool exception, GPL-3.0-with-autoconf-exception+, JCG, MIT-XC, NeoSoft-permissive, OpenLDAP-2.8, UMich, public-domain |
+| `libldap-dev` | 2.5.13+dfsg-5 | BSD-3-Clause, BSD-3-clause-California, BSD-3-clause-variant, BSD-4-clause-California, Beerware, Expat-ISC, Expat-UNM, F5, FSF-unlimited, GPL-2+ with Libtool exception, GPL-2.0-only, GPL-2.0-or-later, GPL-2.0-with-autoconf-exception+, GPL-3+ with Libtool exception, GPL-3.0-only, GPL-3.0-or-later, GPL-3.0-with-autoconf-exception+, JCG, MIT, MIT-XC, NeoSoft-permissive, OpenLDAP-2.8, UMich, public-domain | BSD-3-clause-California, BSD-3-clause-variant, BSD-4-clause-California, Beerware, Expat-ISC, Expat-UNM, F5, FSF-unlimited, GPL-2+ with Libtool exception, GPL-2.0-with-autoconf-exception+, GPL-3+ with Libtool exception, GPL-3.0-with-autoconf-exception+, JCG, MIT-XC, NeoSoft-permissive, OpenLDAP-2.8, UMich, public-domain |
+| `libldap2-dev` | 2.5.13+dfsg-5 | BSD-3-Clause, BSD-3-clause-California, BSD-3-clause-variant, BSD-4-clause-California, Beerware, Expat-ISC, Expat-UNM, F5, FSF-unlimited, GPL-2+ with Libtool exception, GPL-2.0-only, GPL-2.0-or-later, GPL-2.0-with-autoconf-exception+, GPL-3+ with Libtool exception, GPL-3.0-only, GPL-3.0-or-later, GPL-3.0-with-autoconf-exception+, JCG, MIT, MIT-XC, NeoSoft-permissive, OpenLDAP-2.8, UMich, public-domain | BSD-3-clause-California, BSD-3-clause-variant, BSD-4-clause-California, Beerware, Expat-ISC, Expat-UNM, F5, FSF-unlimited, GPL-2+ with Libtool exception, GPL-2.0-with-autoconf-exception+, GPL-3+ with Libtool exception, GPL-3.0-with-autoconf-exception+, JCG, MIT-XC, NeoSoft-permissive, OpenLDAP-2.8, UMich, public-domain |
+| `liblz4-1` | 1.9.4-1 | BSD-2-Clause, GPL-2.0-only, GPL-2.0-or-later |  |
+| `liblzma5` | 5.4.1-1+deb12u2 | Autoconf, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, LGPL-2.0-only, LGPL-2.1-only, LGPL-2.1-or-later, PD, PD-debian, config-h, noderivs, none, permissive-fsf, permissive-nowarranty, probably-PD | Autoconf, PD, PD-debian, config-h, noderivs, none, permissive-fsf, permissive-nowarranty, probably-PD |
+| `libmd0` | 1.0.4-2 | BSD-2-Clause, BSD-2-Clause-NetBSD, BSD-3-Clause, BSD-3-clause-Aaron-D-Gifford, Beerware, ISC, public-domain-md4, public-domain-md5, public-domain-sha1 | BSD-2-Clause-NetBSD, BSD-3-clause-Aaron-D-Gifford, Beerware, public-domain-md4, public-domain-md5, public-domain-sha1 |
+| `libmount1` | 2.38.1-5+deb12u3 | BSD-3-Clause, BSD-4-Clause, BSLA, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, public-domain | BSD-4-Clause, BSLA, public-domain |
+| `libnettle8` | 3.8.1-2 | GAP, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-or-later, GPL-3.0-with-autoconf-exception+, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-3.0-or-later, MIT, public-domain | GAP, GPL-3.0-with-autoconf-exception+, public-domain |
+| `libp11-kit0` | 0.24.1-2 | Apache-2.0, BSD-3-Clause, ISC, ISC+IBM, LGPL-2.1-only, LGPL-2.1-or-later, permissive-like-automake-output, same-as-rest-of-p11kit | ISC+IBM, permissive-like-automake-output, same-as-rest-of-p11kit |
+| `libpam-modules` | 1.5.2-6+deb12u2 | BSD-3-Clause, BSD-tcp_wrappers, Beerware, GPL-2.0-only, GPL-2.0-or-later, GPL-3+ with Bison exception, GPL-3.0-only, LGPL-2.0-only, LGPL-2.0-or-later, public-domain | BSD-tcp_wrappers, Beerware, GPL-3+ with Bison exception, public-domain |
+| `libpam-modules-bin` | 1.5.2-6+deb12u2 | BSD-3-Clause, BSD-tcp_wrappers, Beerware, GPL-2.0-only, GPL-2.0-or-later, GPL-3+ with Bison exception, GPL-3.0-only, LGPL-2.0-only, LGPL-2.0-or-later, public-domain | BSD-tcp_wrappers, Beerware, GPL-3+ with Bison exception, public-domain |
+| `libpam-runtime` | 1.5.2-6+deb12u2 | BSD-3-Clause, BSD-tcp_wrappers, Beerware, GPL-2.0-only, GPL-2.0-or-later, GPL-3+ with Bison exception, GPL-3.0-only, LGPL-2.0-only, LGPL-2.0-or-later, public-domain | BSD-tcp_wrappers, Beerware, GPL-3+ with Bison exception, public-domain |
+| `libpam0g` | 1.5.2-6+deb12u2 | BSD-3-Clause, BSD-tcp_wrappers, Beerware, GPL-2.0-only, GPL-2.0-or-later, GPL-3+ with Bison exception, GPL-3.0-only, LGPL-2.0-only, LGPL-2.0-or-later, public-domain | BSD-tcp_wrappers, Beerware, GPL-3+ with Bison exception, public-domain |
+| `libpcre2-8-0` | 10.42-1+deb12u2 | BSD-2-Clause, BSD-3-Clause, BSD-3-clause-Cambridge with BINARY LIBRARY-LIKE PACKAGES exception, X11, public-domain | BSD-3-clause-Cambridge with BINARY LIBRARY-LIKE PACKAGES exception, X11, public-domain |
+| `libpcre3` | 2:8.39-15 | (not recorded) |  |
+| `libsasl2-2` | 2.1.28+dfsg-10+deb12u1 | BSD-2-Clause, BSD-2.2-clause, BSD-3-Clause, BSD-3-clause-JANET, BSD-3-clause-PADL, BSD-4-Clause, BSD-4-Clause-UC, BSD-4-clause-KTH, FSFULLR, GPL-3.0-only, GPL-3.0-or-later, MIT-CMU, MIT-Export, MIT-OpenVision, OpenLDAP, OpenSSL, RSA-MD, SSLeay, text://BSD-4-clause and IBM-as-is, text://IBM-as-is | BSD-2.2-clause, BSD-3-clause-JANET, BSD-3-clause-PADL, BSD-4-Clause, BSD-4-Clause-UC, BSD-4-clause-KTH, FSFULLR, MIT-CMU, MIT-Export, MIT-OpenVision, OpenLDAP, OpenSSL, RSA-MD, SSLeay, text://BSD-4-clause and IBM-as-is, text://IBM-as-is |
+| `libsasl2-modules-db` | 2.1.28+dfsg-10+deb12u1 | BSD-2-Clause, BSD-2.2-clause, BSD-3-Clause, BSD-3-clause-JANET, BSD-3-clause-PADL, BSD-4-Clause, BSD-4-Clause-UC, BSD-4-clause-KTH, FSFULLR, GPL-3.0-only, GPL-3.0-or-later, MIT-CMU, MIT-Export, MIT-OpenVision, OpenLDAP, OpenSSL, RSA-MD, SSLeay, text://BSD-4-clause and IBM-as-is, text://IBM-as-is | BSD-2.2-clause, BSD-3-clause-JANET, BSD-3-clause-PADL, BSD-4-Clause, BSD-4-Clause-UC, BSD-4-clause-KTH, FSFULLR, MIT-CMU, MIT-Export, MIT-OpenVision, OpenLDAP, OpenSSL, RSA-MD, SSLeay, text://BSD-4-clause and IBM-as-is, text://IBM-as-is |
+| `libseccomp2` | 2.5.4-1+deb12u1 | LGPL-2.1-only |  |
+| `libselinux1` | 3.4-1+b6 | GPL-2.0-only, LGPL-2.1-only |  |
+| `libsemanage-common` | 3.4-1 | GPL-2.0-or-later, LGPL-2.0-or-later |  |
+| `libsemanage2` | 3.4-1+b5 | GPL-2.0-or-later, LGPL-2.0-or-later |  |
+| `libsepol2` | 3.4-2.1 | GPL-2.0-only, GPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, Zlib |  |
+| `libsmartcols1` | 2.38.1-5+deb12u3 | BSD-3-Clause, BSD-4-Clause, BSLA, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, public-domain | BSD-4-Clause, BSLA, public-domain |
+| `libss2` | 1.47.0-2+b2 | Apache-2.0, BSD-3-Clause, GPL-2+ with Texinfo exception, GPL-2.0-only, GPL-2.0-or-later, ISC, Kazlib, LGPL-2.0-only, Latex2e, MIT-US-export | GPL-2+ with Texinfo exception, Kazlib, Latex2e, MIT-US-export |
+| `libssl3` | 3.0.22-1~deb12u2 | Apache-2.0, Artistic-2.0, GPL-1.0-only, GPL-1.0-or-later | GPL-1.0-only, GPL-1.0-or-later |
+| `libstdc++6` | 12.2.0-14+deb12u1 | (not recorded) |  |
+| `libsystemd0` | 252.39-1~deb12u2 | CC0-1.0, GPL-2 with Linux-syscall-note exception, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, MIT, public-domain | CC0-1.0, GPL-2 with Linux-syscall-note exception, public-domain |
+| `libtasn1-6` | 4.19.0-2+deb12u1 | GFDL-1.3-only, GPL-3.0-only, LGPL-2.0-or-later, LGPL-2.1-only | GFDL-1.3-only |
+| `libtinfo6` | 6.4-4 | BSD-3-Clause, MIT/X11, X11 | MIT/X11, X11 |
+| `libudev1` | 252.39-1~deb12u2 | CC0-1.0, GPL-2 with Linux-syscall-note exception, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, MIT, public-domain | CC0-1.0, GPL-2 with Linux-syscall-note exception, public-domain |
+| `libunistring2` | 1.0-2 | FreeSoftware, GFDL-1.2-only, GFDL-1.2-or-later, GPL-2+ with distribution exception, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT | FreeSoftware, GFDL-1.2-only, GFDL-1.2-or-later, GPL-2+ with distribution exception |
+| `libuuid1` | 2.38.1-5+deb12u3 | BSD-3-Clause, BSD-4-Clause, BSLA, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, public-domain | BSD-4-Clause, BSLA, public-domain |
+| `libxml2` | 2.9.14+dfsg-1.3~deb12u6 | ISC, MIT-1 | MIT-1 |
+| `libxslt1.1` | 1.1.35-1+deb12u4 | (not recorded) |  |
+| `libxxhash0` | 0.8.1-1 | BSD-2-Clause, GPL-2.0-only |  |
+| `libyaml-0-2` | 0.2.5-1 | MIT, permissive | permissive |
+| `libyaml-dev` | 0.2.5-1 | MIT, permissive | permissive |
+| `libzstd1` | 1.5.4+dfsg2-5 | BSD-3-Clause, GPL-2.0-only, MIT, Zlib |  |
+| `login` | 1:4.13+dfsg1-1+deb12u2 | BSD-3-Clause, GPL-1.0-only, GPL-2.0-only, GPL-2.0-or-later, public-domain | GPL-1.0-only, public-domain |
+| `logsave` | 1.47.0-2+b2 | Apache-2.0, BSD-3-Clause, GPL-2+ with Texinfo exception, GPL-2.0-only, GPL-2.0-or-later, ISC, Kazlib, LGPL-2.0-only, Latex2e, MIT-US-export | GPL-2+ with Texinfo exception, Kazlib, Latex2e, MIT-US-export |
+| `manpages` | 6.03-2 | BSD-2-Clause, BSD-3-Clause, BSD-4-Clause, GPL-1.0-or-later, GPL-2.0-only, GPL-2.0-or-later, Linux-man-pages-copyleft, MIT | BSD-4-Clause, GPL-1.0-or-later, Linux-man-pages-copyleft |
+| `mawk` | 1.3.4.20200120-3.1 | CC-BY-3.0, GPL-2.0-only, X11 | CC-BY-3.0, X11 |
+| `mount` | 2.38.1-5+deb12u3 | BSD-3-Clause, BSD-4-Clause, BSLA, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, public-domain | BSD-4-Clause, BSLA, public-domain |
+| `ncurses-base` | 6.4-4 | BSD-3-Clause, MIT/X11, X11 | MIT/X11, X11 |
+| `ncurses-bin` | 6.4-4 | BSD-3-Clause, MIT/X11, X11 | MIT/X11, X11 |
+| `openssl` | 3.0.22-1~deb12u2 | Apache-2.0, Artistic-2.0, GPL-1.0-only, GPL-1.0-or-later | GPL-1.0-only, GPL-1.0-or-later |
+| `passwd` | 1:4.13+dfsg1-1+deb12u2 | BSD-3-Clause, GPL-1.0-only, GPL-2.0-only, GPL-2.0-or-later, public-domain | GPL-1.0-only, public-domain |
+| `perl-base` | 5.36.0-7+deb12u4 | Artistic-2, Artistic-2.0, Artistic-dist, BSD-3-Clause, BSD-3-clause-GENERIC, BSD-3-clause-with-weird-numbering, BSD-4-clause-POWERDOG, BZIP, CC0-1.0, DONT-CHANGE-THE-GPL, GPL-1.0-only, GPL-1.0-or-later, GPL-2.0-only, GPL-2.0-or-later, GPL-2.0-with-bison-exception+, HSIEH-BSD, HSIEH-DERIVATIVE, LGPL-2.1-only, MIT, REGCOMP, RRA-KEEP-THIS-NOTICE, SDBM-PUBLIC-DOMAIN, TEXT-TABS, Unicode, Zlib | Artistic-2, Artistic-dist, BSD-3-clause-GENERIC, BSD-3-clause-with-weird-numbering, BSD-4-clause-POWERDOG, BZIP, CC0-1.0, DONT-CHANGE-THE-GPL, GPL-1.0-only, GPL-1.0-or-later, GPL-2.0-with-bison-exception+, HSIEH-BSD, HSIEH-DERIVATIVE, REGCOMP, RRA-KEEP-THIS-NOTICE, SDBM-PUBLIC-DOMAIN, TEXT-TABS, Unicode |
+| `sed` | 4.9-1+deb12u1 | BSD-4-Clause-UC, BSL-1, GFDL-1.3-no-invariants-or-later, GFDL-1.3-only, GPL-3.0-only, GPL-3.0-or-later, ISC, X11, pcre | BSD-4-Clause-UC, BSL-1, GFDL-1.3-no-invariants-or-later, GFDL-1.3-only, X11, pcre |
+| `sysvinit-utils` | 3.06-4 | GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only |  |
+| `tar` | 1.34+dfsg-1.2+deb12u1 | GPL-2.0-only, GPL-2.0-or-later, GPL-3+ with Bison exception, GPL-3.0-only, GPL-3.0-or-later, LGPL-3.0-only, LGPL-3.0-or-later | GPL-3+ with Bison exception |
+| `tzdata` | 2026f-0+deb12u1 | public-domain | public-domain |
+| `usr-is-merged` | 37~deb12u1 | GPL-2.0-only, GPL-2.0-or-later |  |
+| `util-linux` | 2.38.1-5+deb12u3 | BSD-3-Clause, BSD-4-Clause, BSLA, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, public-domain | BSD-4-Clause, BSLA, public-domain |
+| `util-linux-extra` | 2.38.1-5+deb12u3 | BSD-3-Clause, BSD-4-Clause, BSLA, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, public-domain | BSD-4-Clause, BSLA, public-domain |
+| `zlib1g` | 1:1.2.13.dfsg-1 | Zlib |  |
 
 ## chrislusf/seaweedfs:4.51
 

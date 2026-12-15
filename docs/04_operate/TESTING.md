@@ -395,7 +395,14 @@ Kiểm bằng đúng các lệnh và thao tác trong tài liệu.
 
 ### Trợ lý
 
-55. Theo [`assistant/README.md`](../../assistant/README.md), chạy stack ở chế độ full, áp dụng một mẫu có nhiệm vụ phân loại, rồi liên kết tài khoản cán bộ.
+55. **Chạy thử bản nháp** (trang Bản nháp): mở phần xem lại một bản nháp có quy trình và bấm Chạy thử.
+    Gọi thao tác tạo hồ sơ với vai người nộp: mã 201; với vai không có quyền: mã 403.
+    Dán kịch bản vào ô Kịch bản kiểm, Lưu rồi Chạy kịch bản: báo đúng và liệt kê từng bước; sửa một điều kiện cho sai thì bước đó hiện ✗ cùng lý do.
+    Ô "Chạy kịch bản kiểm trước khi áp dụng" đang chọn: kịch bản sai thì Áp dụng báo lỗi và chưa áp dụng gì; bỏ chọn thì áp dụng bình thường.
+    Sau khi kết thúc chạy thử, lịch sử và hàng đợi sự kiện của mô hình thật không có dòng mới và `GET /api/v1/history/verify` vẫn đạt; khởi động lại backend thì bản tạm biến mất.
+    `dxos model test <tệp mô hình> <tệp kịch bản>` in từng bước và thoát `0`; kịch bản sai thì thoát `1`, `dxos apply --scenario` không áp dụng gì.
+
+56. Theo [`assistant/README.md`](../../assistant/README.md), chạy stack ở chế độ full, áp dụng một mẫu có nhiệm vụ phân loại, rồi liên kết tài khoản cán bộ.
     Bấm "Rà loại hồ sơ" ở Hộp việc (nút chỉ có khi có hồ sơ đang chờ) và kiểm hồ sơ cần rà lên đầu, có màu nổi bật.
     Kiểm mỗi hồ sơ cần rà có độ tự tin theo phần trăm, và tài khoản chưa liên kết bấm rà thì được nhắc liên kết.
     Bấm "Cần rà" để mở hồ sơ, xem "Căn cứ trong hồ sơ" và xác nhận lưu đề xuất.
@@ -405,14 +412,8 @@ Kiểm bằng đúng các lệnh và thao tác trong tài liệu.
     Kiểm "Hủy liên kết" làm trợ lý không đọc được hồ sơ nữa và xóa phiên của Keycloak; `dist/rotate.js` giữ nguyên liên kết sau khi thay master key.
     Kiểm nâng cấp giữ liên kết SSO và lịch sử, không thực thi lại đề xuất cũ; sau khôi phục từ sao lưu, người dùng liên kết lại tài khoản.
 
-56. Kiểm container `assistant-control` không ra được Internet, và tắt trợ lý bằng bước 4 của `assistant/README.md` không để lại container hay route.
+57. Kiểm container `assistant-control` không ra được Internet, và tắt trợ lý bằng bước 4 của `assistant/README.md` không để lại container hay route.
 
-57. **Chạy thử bản nháp** (trang Bản nháp): mở phần xem lại một bản nháp có quy trình và bấm Chạy thử.
-    Gọi thao tác tạo hồ sơ với vai người nộp: mã 201; với vai không có quyền: mã 403.
-    Dán kịch bản vào ô Kịch bản kiểm, Lưu rồi Chạy kịch bản: báo đúng và liệt kê từng bước; sửa một điều kiện cho sai thì bước đó hiện ✗ cùng lý do.
-    Ô "Chạy kịch bản kiểm trước khi áp dụng" đang chọn: kịch bản sai thì Áp dụng báo lỗi và chưa áp dụng gì; bỏ chọn thì áp dụng bình thường.
-    Sau khi kết thúc chạy thử, lịch sử và hàng đợi sự kiện của mô hình thật không có dòng mới và `GET /api/v1/history/verify` vẫn đạt; khởi động lại backend thì bản tạm biến mất.
-    `dxos model test <tệp mô hình> <tệp kịch bản>` in từng bước và thoát `0`; kịch bản sai thì thoát `1`, `dxos apply --scenario` không áp dụng gì.
 
 ## 7. Hồi quy
 

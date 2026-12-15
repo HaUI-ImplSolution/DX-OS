@@ -60,6 +60,8 @@ export interface AppliedModel {
   applied_at: string;
   // An apply of the model runs or stopped before it finished, so its users cannot use it.
   held: boolean;
+  // The model can be read but not written until it is reopened.
+  retired: boolean;
   // The project the model belongs to; null while it is unclassified.
   project: string | null;
   // The stored version fails the checks of this release, so the model is not running; problems says why.
@@ -304,6 +306,29 @@ export const applyModel = (text: string, base?: number, accept?: string) =>
 
 export const resumeModel = (model: string) => request<Applied>(`/models/${model}/resume`, { method: "POST" });
 export const abandonModel = (model: string) => request<Applied>(`/models/${model}/abandon`, { method: "POST" });
+
+// What removing a model would take away; rejections lists what stands in the way.
+export interface RemovalPlan {
+  model: string;
+  version: number;
+  retired: boolean;
+  records: Record<string, number>;
+  openRecords: Record<string, number>;
+  files: number;
+  clients: string[];
+  holders: number;
+  drafts: number;
+  rejections: string[];
+}
+
+export const retireModel = (model: string) => request<Applied>(`/models/${model}/retire`, { method: "POST" });
+export const reopenModel = (model: string) => request<Applied>(`/models/${model}/reopen`, { method: "POST" });
+export const planRemove = async (model: string): Promise<RemovalPlan> => {
+  const plan = await request<RemovalPlan>(`/models/${model}/remove/plan`, { method: "POST" });
+  return { ...plan, rejections: plan.rejections.map((text) => translateBackend(text)) };
+};
+export const removeModel = (model: string) =>
+  request<Applied>(`/models/${model}/remove${query({ confirm: model })}`, { method: "POST" });
 
 export const planRollback = async (model: string) =>
   readable(await request<Plan>(`/models/${model}/rollback/plan`, { method: "POST" }));

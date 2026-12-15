@@ -60,6 +60,9 @@ public class EscalationSweep {
 
   void sweep() {
     for (Model model : registry.all()) {
+      if (registry.isRetired(model.name())) {
+        continue;
+      }
       for (Entity entity : model.entities().values()) {
         if (entity.process() != null && !entity.process().escalations().isEmpty()) {
           report(model, entity, Escalation.slots(entity.process().escalations()));

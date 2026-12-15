@@ -234,6 +234,12 @@ const VI: Rule[] = [
   pattern("Cannot change CHANGE_BOOKING for ([^;]+) while (\\d+) records are still open", "Không đổi được khối đặt chỗ của $1 khi còn $2 hồ sơ đang xử lý"),
   pattern("Cannot change CHANGE_DEADLINE for ([^;]+) while (\\d+) records are still open", "Không đổi được hạn xử lý của $1 khi còn $2 hồ sơ đang xử lý"),
   pattern("Cannot change ([A-Z_]+) for ([^;]+) while (\\d+) records are still open", "Không đổi được quy tắc quy trình của $2 khi còn $3 hồ sơ đang xử lý"),
+  pattern("Cannot remove ([^;]+) while (\\d+) records of ([^;]+) are still open", "Không gỡ được $1 khi còn $2 hồ sơ của $3 đang xử lý; hãy hoàn tất hoặc rút các hồ sơ đó trước"),
+  pattern("confirm must be the name of the model: (.+)", "Phải gõ đúng tên mô hình: $1"),
+  pattern("Model (.+) is retired; reopen it to write", "Mô hình $1 đã ngừng dùng; mở lại thì mới ghi được"),
+  pattern("Model (.+) is retired; reopen it to apply", "Mô hình $1 đã ngừng dùng; mở lại thì mới áp dụng được"),
+  pattern("Model (.+) is retired; reopen it before applying", "Mô hình $1 đã ngừng dùng; hãy mở lại trước khi áp dụng"),
+  pattern("The removal of model (.+) cannot be given up; finish it with resume", "Không hủy bỏ được việc gỡ mô hình $1; hãy tiếp tục để hoàn tất"),
   pattern("Cannot drop ([^;]+) while it has (\\d+) process instances running", "Không xóa được loại hồ sơ $1 khi còn $2 hồ sơ đang chạy quy trình; hãy hoàn tất hoặc rút các hồ sơ đó trước"),
   pattern("Model (.+) is being applied or needs reconciliation", "Mô hình $1 đang được áp dụng hoặc đã dừng dở, cần áp dụng lại đúng tệp đó để hoàn tất"),
 

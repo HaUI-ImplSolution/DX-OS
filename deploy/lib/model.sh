@@ -422,16 +422,52 @@ cmd_model_draft() {
   esac
 }
 
+# dxos model retire|reopen <model>
+cmd_model_state() {
+  local action="$1" model="${2:-}"
+  (( $# == 2 )) && [[ "$model" =~ ^[a-z][a-z0-9_]*$ ]] || die "usage: dxos model $action <model>"
+  api POST "/models/$model/$action"
+  if [[ "$API_STATUS" != 200 ]]; then pretty "$API_BODY"; return 1; fi
+  echo "$model: $(json_field status "$API_BODY")"
+}
+
+# dxos model remove <model> [--yes]
+cmd_model_remove() {
+  local model="" yes=false arg answer usage="usage: dxos model remove <model> [--yes]"
+  for arg in "$@"; do
+    case "$arg" in
+      --yes) yes=true ;;
+      -*) die "$usage" ;;
+      *) [[ -z "$model" ]] || die "$usage"; model="$arg" ;;
+    esac
+  done
+  [[ "$model" =~ ^[a-z][a-z0-9_]*$ ]] || die "$usage"
+  api POST "/models/$model/remove/plan"
+  if [[ "$API_STATUS" != 200 ]]; then pretty "$API_BODY"; return 1; fi
+  pretty "$API_BODY"
+  if [[ "$yes" != true ]]; then
+    echo "This deletes the records, files, roles and applications of $model; its history stays." >&2
+    echo "It cannot be undone; export what you need first with dxos archive." >&2
+    read -r -p "Type the name of the model to continue: " answer
+    [[ "$answer" == "$model" ]] || die "aborted"
+  fi
+  api POST "/models/$model/remove?confirm=$model"
+  if [[ "$API_STATUS" != 200 ]]; then pretty "$API_BODY"; return 1; fi
+  echo "$model: $(json_field status "$API_BODY")"
+}
+
 cmd_model() {
   case "${1:-}" in
     draft) shift; cmd_model_draft "$@" ;;
     upgrade) shift; cmd_model_upgrade "$@" ;;
     merge) shift; cmd_model_merge "$@" ;;
+    retire|reopen) cmd_model_state "$@" ;;
+    remove) shift; cmd_model_remove "$@" ;;
     project)
       (( $# == 3 )) || die "usage: dxos model project <model> <project|->"
       [[ "$2" =~ ^[a-z][a-z0-9_]*$ ]] || die "not a model name: $2"
       set_project "/models/$2/project" "$3"
       project_text "$3" "the model $2" ;;
-    *) die "usage: dxos model upgrade [--write] <model-file> | dxos model merge <model-file> | dxos model draft list|show|apply | dxos model project <model> <project|->" ;;
+    *) die "usage: dxos model upgrade [--write] <model-file> | dxos model merge <model-file> | dxos model draft list|show|apply | dxos model project <model> <project|-> | dxos model retire|reopen|remove <model>" ;;
   esac
 }

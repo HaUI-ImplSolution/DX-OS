@@ -72,12 +72,13 @@ public class MetaController {
   public record DocumentMeta(String name, String label, List<String> when) {}
 
   // held is true for a model that is being applied or needs reconciliation; it has no entities
-  // then.
+  // then. retired is true for a model that can be read but not written.
   public record ModelMeta(
       String name,
       List<Model.Unit> units,
       List<EntityMeta> entities,
       boolean held,
+      boolean retired,
       Long modelVersion) {}
 
   private final ModelRegistry registry;
@@ -96,7 +97,8 @@ public class MetaController {
       description =
           "An entity no role of the caller reaches is left out, and so is a model with no"
               + " entity left. A model that is held is listed with held = true and no entities, only"
-              + " when the caller reaches one of its entities. modelVersion is the applied version"
+              + " when the caller reaches one of its entities. retired is true for a model that"
+              + " can be read but not written; every write to it is 409 MODEL_RETIRED. modelVersion is the applied version"
               + " for conditional actions and assignment; null while the model is held. Completion"
               + " effects have asynchronous=true because they are queued in the outbox; this is not"
               + " a delivery receipt.")
@@ -115,6 +117,7 @@ public class MetaController {
                               .map(entity -> describe(model, entity, version))
                               .toList(),
                           false,
+                          registry.isRetired(model.name()),
                           version);
                     })
                 .filter(model -> !model.entities().isEmpty())
@@ -125,7 +128,9 @@ public class MetaController {
                 model.entities().values().stream()
                     .anyMatch(entity -> data.access(model, entity).read()))
         .forEach(
-            model -> models.add(new ModelMeta(model.name(), model.units(), List.of(), true, null)));
+            model ->
+                models.add(
+                    new ModelMeta(model.name(), model.units(), List.of(), true, false, null)));
     return ApiResponse.success(models);
   }
 
@@ -133,7 +138,8 @@ public class MetaController {
   @Operation(
       summary = "Fields, process and permissions of one entity for the caller",
       description =
-          "modelVersion identifies the applied model. process.effects maps destination states to"
+          "modelVersion identifies the applied model. In a retired model canWrite, canHandle and"
+              + " canAssign are false and handlerActions is empty. process.effects maps destination states to"
               + " queued effects; asynchronous effects may still be pending after an action."
               + " handlerActions lists the process actions the roles of the caller may take,"
               + " so a client shows only the buttons that can work. process.actions[].when, when not"
@@ -150,6 +156,7 @@ public class MetaController {
 
   private EntityMeta describe(Model model, Entity entity, long modelVersion) {
     Access access = data.access(model, entity);
+    boolean retired = registry.isRetired(model.name());
     List<FieldMeta> fields =
         entity.fields().values().stream()
             .map(
@@ -193,11 +200,11 @@ public class MetaController {
         process,
         unitField,
         access.read(),
-        access.write(),
-        data.canHandle(model, entity),
-        data.canAssign(model, entity),
+        !retired && access.write(),
+        !retired && data.canHandle(model, entity),
+        !retired && data.canAssign(model, entity),
         modelVersion,
-        handlerActions(model, entity),
+        retired ? List.of() : handlerActions(model, entity),
         entity.ui(),
         entity.documents().stream()
             .map(d -> new DocumentMeta(d.name(), d.label(), d.when()))

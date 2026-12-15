@@ -188,7 +188,7 @@ Các thay đổi này gửi thông điệp chủ đề `admin.event` với `even
 
 - `eventId` là số của dòng trong nhật ký thay đổi của quản trị, tăng dần, và cũng nằm ở header `X-Dxos-Event-Id`.
 - Số này đếm riêng, không cùng dãy với `eventId` của dòng lịch sử hồ sơ, nên bên nhận khử trùng theo cặp loại thông điệp và `eventId`.
-- `kind` là `MODEL_APPLIED`, `MODEL_ROLLED_BACK`, `MODEL_RESUMED`, `MODEL_ABANDONED`, hoặc tên hành động của audit như `USER_ROLE_GRANTED`.
+- `kind` là `MODEL_APPLIED`, `MODEL_ROLLED_BACK`, `MODEL_RESUMED`, `MODEL_ABANDONED`, `MODEL_RETIRED`, `MODEL_REOPENED`, `MODEL_REMOVED`, hoặc tên hành động của audit như `USER_ROLE_GRANTED`.
 - Thông điệp của một mô hình vào đích của mô hình đó; thay đổi tài khoản và mô hình đã gỡ vào đích mặc định.
 - Mỗi thay đổi được ghi thành một dòng dù có đích hay không; có đích thì dòng đó mới vào hàng đợi gửi.
 

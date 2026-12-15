@@ -108,6 +108,7 @@ Gateway ở cổng `APISIX_HOST_PORT` (mặc định 9080); từ trình duyệt 
 | `dxos conformance <mô hình> [--allow-test-users]` | Kiểm các rào chắn của lõi cho một mô hình đã áp dụng ([Kiểm tệp mô hình](#kiểm-tệp-mô-hình-và-rào-chắn-của-lõi)) |
 | `dxos model upgrade [--write] <tệp>` | Xem diff nâng tuần tự tệp lên format hiện hành; `--write` thay tệp nguyên tử sau khi in diff ([Nâng format](#nâng-format-tệp-mô-hình)) |
 | `dxos model draft list`, `show <số>`, `apply <số> --revision N [--accept MỨC]` | Liệt kê, đọc kèm kế hoạch và áp dụng bản nháp mô hình ([Bản nháp mô hình](#bản-nháp-mô-hình)) |
+| `dxos model retire <mô hình>`, `reopen <mô hình>`, `remove <mô hình> [--yes]` | Ngừng dùng, mở lại và gỡ hẳn một mô hình; `remove` in kế hoạch rồi bắt gõ lại tên mô hình, `--yes` bỏ bước hỏi ([Ngừng dùng và gỡ](#ngừng-dùng-và-gỡ-mô-hình)) |
 | `dxos model merge <tệp>` | In tệp mô hình đầy đủ của một tệp có `extends` (xem [`MODEL.md`](../02_build/MODEL.md#mở-rộng-từ-mẫu)) |
 | `dxos gitops sync [models\|infra]`, `status [models\|infra]`, `approve [infra] <commit> [--accept MỨC]`, `install`, `uninstall` | Kéo hạ tầng và tệp mô hình từ git, so với bản cài và mô hình đang chạy; `install` chạy mỗi 5 phút bằng systemd user timer ([Kéo từ git](#kéo-từ-git-gitops)) |
 
@@ -594,6 +595,14 @@ Mô hình có lần áp dụng dừng giữa chừng bị đóng với người 
 Chọn Tiếp tục để hoàn tất, hoặc Hủy bỏ để đưa các bảng về phiên bản đang chạy; chạy `deploy/backup.sh` trước khi Hủy bỏ nếu cần giữ dữ liệu.
 Nhóm đơn vị mà lần dở đã tạo ở Keycloak không bị xóa, vì các mô hình dùng chung nhóm theo tên; quản trị viên xóa nhóm rỗng ở Keycloak nếu muốn.
 Trước khi áp dụng thay đổi mức mất dữ liệu (`accept=LOSS`), chạy `deploy/backup.sh`.
+
+### Ngừng dùng và gỡ mô hình
+
+Tab Mô hình của Console có nút Ngừng dùng, Mở lại và Gỡ hẳn; `dxos model retire|reopen|remove` làm cùng việc.
+Quy tắc và những gì còn lại sau khi gỡ nằm ở [`MODEL.md`](../02_build/MODEL.md#ngừng-dùng-và-gỡ-mô-hình).
+
+- Chạy `deploy/backup.sh` hoặc `dxos archive` trước khi gỡ hẳn nếu cần giữ dữ liệu.
+- Lần gỡ dừng giữa chừng làm mô hình hiện nhãn "Đang dừng dở"; chọn Tiếp tục để hoàn tất.
 
 ### Mô hình đã lưu không còn qua bộ kiểm
 

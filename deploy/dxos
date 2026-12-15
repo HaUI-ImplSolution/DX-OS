@@ -41,6 +41,9 @@
 #                              with its plan, apply the revision that was read
 #   dxos model project <model> <project|->
 #                              put an applied model in a project, - takes it out
+#   dxos model retire <model> | reopen <model> | remove <model> [--yes]
+#                              retire a model (readable, not writable) or reopen it; remove one with its data,
+#                              files, roles and applications, keeping the history of its records
 #   dxos history verify|anchor check that the history of records was not changed, or anchor it now
 #   dxos gitops sync [models|infra] | status [models|infra] | approve [infra] <commit> [--accept LEVEL] | install | uninstall
 #                              keep the models equal to the model files of a git repository, and this install

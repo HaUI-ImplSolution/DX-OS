@@ -49,7 +49,7 @@ Chi tiết ở [`ROADMAP.md`](./ROADMAP.md).
 
 - **Một tệp dựng cả hệ thống:** bảng dữ liệu, tài khoản, vai, quy trình, màn hình và tài liệu API đều sinh từ tệp mô hình.
 - **AI soạn, người quyết định:** kể nhu cầu bằng lời hoặc nối trợ lý AI của mình để soạn bản nháp; AI chỉ lưu được bản nháp, quyền áp dụng luôn thuộc về người.
-- **Đổi nghiệp vụ khi đang chạy:** xem trước tác động và mức rủi ro, giữ nguyên dữ liệu cũ, quay về được phiên bản trước.
+- **Đổi nghiệp vụ khi đang chạy:** xem trước tác động và mức rủi ro, giữ nguyên dữ liệu cũ, quay về được phiên bản trước, ngừng dùng hoặc gỡ hẳn một mô hình khi không cần nữa.
 - **Quy trình và quyền không lách được:** trạng thái chỉ đổi qua quy trình, không ai tự duyệt hồ sơ của mình, quá hạn thì tự báo và leo thang; mỗi người chỉ thấy những dòng thuộc phần việc của mình.
 - **Lịch sử không sửa được lén:** ai sửa, xóa hoặc chèn một dòng thì một lệnh chỉ ra đúng dòng đó.
 - **Nối với hệ thống khác:** mọi thay đổi báo ra ngoài kèm chữ ký, mỗi mô hình có tài liệu API riêng.

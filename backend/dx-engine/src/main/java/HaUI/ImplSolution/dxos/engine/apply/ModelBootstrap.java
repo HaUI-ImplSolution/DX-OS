@@ -155,6 +155,17 @@ public class ModelBootstrap {
     }
   }
 
+  // A model that an administrator removed stays removed when the system starts again.
+  private boolean removed(String name) {
+    Integer found =
+        jdbc.queryForObject(
+            "SELECT count(*) FROM engine.model_removal r WHERE r.model = ? AND r.removed_at IS NOT "
+                + "NULL AND NOT EXISTS (SELECT 1 FROM engine.model_version v WHERE v.model = r.model)",
+            Integer.class,
+            name);
+    return found != null && found > 0;
+  }
+
   void consider(String file, String source, Set<String> seen) {
     String content;
     Model model;
@@ -173,6 +184,16 @@ public class ModelBootstrap {
               + "model; {} is not applied",
           name,
           file);
+      return;
+    }
+    if (registry.isRetired(name)) {
+      log.warn("Model bootstrap: skipped {} the model is retired; reopen it to apply", name);
+      return;
+    }
+    if (removed(name)) {
+      log.warn(
+          "Model bootstrap: skipped {} the model was removed; apply its file to bring it back",
+          name);
       return;
     }
     if (registry.isHeld(name)) {

@@ -38,6 +38,8 @@ A token issued to the client of the model authoring service (`dxos-authoring`) m
 | `POST /api/v1/models/upgrade` | Run the migrations in sequence up to the current format and return the content for preview, without saving the file | ADMIN |
 | `POST /api/v1/models/{model}/rollback/plan`, `/rollback` | Preview and go back to the previous version | ADMIN |
 | `POST /api/v1/models/{model}/resume`, `/abandon` | Finish or abandon an apply that stopped halfway | ADMIN |
+| `POST /api/v1/models/{model}/retire`, `/reopen` | Retire a model (readable, not writable, no new versions) or reopen it; repeating answers `unchanged` | ADMIN |
+| `POST /api/v1/models/{model}/remove/plan`, `/remove?confirm={model}` | Preview and remove a model for good; `confirm` must be the model name, and open records answer `409` | ADMIN |
 | `GET /api/v1/models`, `/models/{model}/runs` | The models that were applied and the history of each step | ADMIN |
 | `GET /api/v1/models/schema`, `/families`, `/templates`, `/{model}/versions` | The specification of the model file, the workflow families with their statuses and actions, the template library and the applied versions, for the control panel | ADMIN |
 | `POST /api/v1/models/diagram` | The workflow diagram of a model file | ADMIN |

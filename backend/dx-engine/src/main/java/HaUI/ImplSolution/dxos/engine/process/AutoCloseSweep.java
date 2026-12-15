@@ -68,6 +68,9 @@ public class AutoCloseSweep {
 
   void sweep() {
     for (Model model : registry.all()) {
+      if (registry.isRetired(model.name())) {
+        continue;
+      }
       for (Entity entity : model.entities().values()) {
         if (entity.process() != null && entity.process().autoClose() != null) {
           close(model, entity);

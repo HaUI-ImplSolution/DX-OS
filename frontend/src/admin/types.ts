@@ -109,6 +109,8 @@ export interface ModelMeta {
   entities: EntityMeta[];
   // True while the model is being applied or needs reconciliation; it has no entities then.
   held?: boolean;
+  // True for a model that can be read but not written.
+  retired?: boolean;
 }
 
 export interface Person {

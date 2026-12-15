@@ -49,7 +49,7 @@ Details are in [`ROADMAP.md`](./ROADMAP.md) (Vietnamese).
 
 - **One file builds the whole system:** data tables, accounts, roles, workflow, screens and API documentation are all generated from the model file.
 - **AI drafts, people decide:** describe the need in words or connect your own AI assistant to write a draft; the AI can only save a draft, and the right to apply always stays with a person.
-- **Change the business while it runs:** preview the impact and the risk level, keep the existing data, go back to the previous version.
+- **Change the business while it runs:** preview the impact and the risk level, keep the existing data, go back to the previous version, retire or remove a model when it is no longer needed.
 - **A workflow and permissions that cannot be bypassed:** a status changes only through the workflow, nobody approves their own record, an overdue record is reported and escalated; each person sees only the rows that belong to their own work.
 - **History that cannot be edited quietly:** if anyone edits, deletes or inserts a row, one command points to that exact row.
 - **Connect to other systems:** every change is reported outside with a signature, and each model has its own API documentation.

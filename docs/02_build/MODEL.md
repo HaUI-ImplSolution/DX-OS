@@ -631,6 +631,34 @@ Trường `type: file`.
 
 Xem trước, áp dụng, quay về và các lệnh liên quan ở [`OPERATIONS.md`](../04_operate/OPERATIONS.md#cài-đặt-và-lệnh-dxos) và [`API.md`](../03_integrate/API.md).
 
+## Ngừng dùng và gỡ mô hình
+
+Hai bước, đều do quản trị viên làm ở tab Mô hình của Console, qua API hoặc bằng `dxos`.
+
+| Việc | Kết quả |
+|---|---|
+| Ngừng dùng (`retire`) | Vẫn đọc được; ghi và phiên bản mới bị từ chối `409` (`MODEL_RETIRED`); tác vụ nền bỏ qua mô hình |
+| Mở lại (`reopen`) | Ghi được trở lại |
+| Gỡ hẳn (`remove`) | Xóa dữ liệu, quy trình, tệp đính kèm, client, vai, ứng dụng ngoài và bản nháp đang mở |
+
+Gỡ hẳn:
+
+- Làm được từ mô hình đang chạy hoặc đã ngừng dùng; phải gõ đúng tên mô hình.
+- Bị từ chối khi còn hồ sơ đang xử lý; kết quả đếm theo từng loại hồ sơ.
+- Giữ lịch sử thay đổi của hồ sơ, nhật ký audit và các phiên bản đã lưu.
+- Bước lỗi làm lần gỡ dừng, rồi `resume` để hoàn tất; không `abandon` được.
+- Áp dụng lại tệp cùng tên thì phiên bản, mã hồ sơ và id đếm tiếp.
+- Thông điệp `MODEL_REMOVED` đi tới đích webhook mặc định.
+
+> [!WARNING]
+> Gỡ hẳn không hoàn tác được; xuất dữ liệu cần giữ bằng `dxos archive` trước.
+
+```bash
+dxos model retire <mô hình>
+dxos model reopen <mô hình>
+dxos model remove <mô hình>
+```
+
 ## Nhiệm vụ trợ lý nghiệp vụ
 
 Mỗi loại hồ sơ khai báo từ một đến tám nhiệm vụ dưới `ai.tasks`; khóa là tên nhiệm vụ.

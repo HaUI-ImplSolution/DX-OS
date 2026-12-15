@@ -795,6 +795,27 @@
         },
         "type": "object"
       },
+      "ApiResponseRemovalPlan": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/RemovalPlan"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "ApiResponseRenewedApp": {
         "properties": {
           "data": {
@@ -2009,6 +2030,9 @@
           "name": {
             "type": "string"
           },
+          "retired": {
+            "type": "boolean"
+          },
           "units": {
             "items": {
               "$ref": "#/components/schemas/Unit"
@@ -2591,6 +2615,59 @@
           },
           "name": {
             "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "RemovalPlan": {
+        "properties": {
+          "clients": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "drafts": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "files": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "holders": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "model": {
+            "type": "string"
+          },
+          "openRecords": {
+            "additionalProperties": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "records": {
+            "additionalProperties": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "rejections": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "retired": {
+            "type": "boolean"
+          },
+          "version": {
+            "format": "int32",
+            "type": "integer"
           }
         },
         "type": "object"
@@ -4261,7 +4338,7 @@
     "/api/v1/data/{model}/{entity}/{id}/files/{fileId}": {
       "delete": {
         "description": "Only the user who added the file, while the record is not in a final state.",
-        "operationId": "remove_2",
+        "operationId": "remove_3",
         "parameters": [
           {
             "in": "path",
@@ -4682,7 +4759,7 @@
     },
     "/api/v1/meta/models": {
       "get": {
-        "description": "An entity no role of the caller reaches is left out, and so is a model with no entity left. A model that is held is listed with held = true and no entities, only when the caller reaches one of its entities. modelVersion is the applied version for conditional actions and assignment; null while the model is held. Completion effects have asynchronous=true because they are queued in the outbox; this is not a delivery receipt.",
+        "description": "An entity no role of the caller reaches is left out, and so is a model with no entity left. A model that is held is listed with held = true and no entities, only when the caller reaches one of its entities. retired is true for a model that can be read but not written; every write to it is 409 MODEL_RETIRED. modelVersion is the applied version for conditional actions and assignment; null while the model is held. Completion effects have asynchronous=true because they are queued in the outbox; this is not a delivery receipt.",
         "operationId": "models",
         "responses": {
           "200": {
@@ -4704,7 +4781,7 @@
     },
     "/api/v1/meta/models/{model}/entities/{entity}": {
       "get": {
-        "description": "modelVersion identifies the applied model. process.effects maps destination states to queued effects; asynchronous effects may still be pending after an action. handlerActions lists the process actions the roles of the caller may take, so a client shows only the buttons that can work. process.actions[].when, when not null, is {field, op, value}: the action is taken only on a record whose field meets the comparison (op is one of ==, !=, <, <=, >, >=; a field without a value never does), otherwise it is refused with 409 and data.reason CONDITION_NOT_MET.",
+        "description": "modelVersion identifies the applied model. In a retired model canWrite, canHandle and canAssign are false and handlerActions is empty. process.effects maps destination states to queued effects; asynchronous effects may still be pending after an action. handlerActions lists the process actions the roles of the caller may take, so a client shows only the buttons that can work. process.actions[].when, when not null, is {field, op, value}: the action is taken only on a record whose field meets the comparison (op is one of ==, !=, <, <=, >, >=; a field without a value never does), otherwise it is refused with 409 and data.reason CONDITION_NOT_MET.",
         "operationId": "entity",
         "parameters": [
           {
@@ -5540,6 +5617,110 @@
         ]
       }
     },
+    "/api/v1/models/{model}/remove": {
+      "post": {
+        "description": "confirm must be the name of the model, else 400. Takes away the process, the tables, the files (the objects go after the delay of file deletion), the client with its roles, the applications of the model and its open drafts. The history lines, the stored versions and the audit log stay, and a model of the same name that is applied later goes on from the last record id, code and version. Cannot be undone; export what is needed first. 409 when records are still open, or an apply runs. A removal that stopped is finished by resume; abandon refuses it.",
+        "operationId": "remove_2",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "confirm",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseApplied"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Remove a model with its data",
+        "tags": [
+          "Models"
+        ]
+      }
+    },
+    "/api/v1/models/{model}/remove/plan": {
+      "post": {
+        "description": "records counts the rows of each entity and openRecords those still moving through their process; files, clients (applications of the model), holders (people with a role of the model) and drafts (open drafts) are counted too. rejections lists what stops the removal, such as open records. Nothing changes.",
+        "operationId": "planRemove",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseRemovalPlan"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Show what removing a model would take away",
+        "tags": [
+          "Models"
+        ]
+      }
+    },
+    "/api/v1/models/{model}/reopen": {
+      "post": {
+        "description": "The answer has status unchanged when the model was not retired.",
+        "operationId": "reopen",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseApplied"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Let a retired model be written again",
+        "tags": [
+          "Models"
+        ]
+      }
+    },
     "/api/v1/models/{model}/resume": {
       "post": {
         "description": "Runs the last apply again, with the file, the renames and the level it was started with, so the file is not needed. 409 when the model has no apply that stopped, the run kept no file, or another apply runs.",
@@ -5567,6 +5748,38 @@
           }
         },
         "summary": "Finish the apply of a model that stopped before it finished",
+        "tags": [
+          "Models"
+        ]
+      }
+    },
+    "/api/v1/models/{model}/retire": {
+      "post": {
+        "description": "Every write to the model (create, change or delete a record, take an action, assign, attach or delete a file, apply a new version) is then 409 with data.reason MODEL_RETIRED, and the checks of due dates, escalation and automatic closing skip it. Data, process and client stay as they are. retired in the list of models tells it. 409 when the model is held by an apply. The answer has status unchanged when the model was retired already.",
+        "operationId": "retire",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseApplied"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Retire a model: its records can be read but not written",
         "tags": [
           "Models"
         ]

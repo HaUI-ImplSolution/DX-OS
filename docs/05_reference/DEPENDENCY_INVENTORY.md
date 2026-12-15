@@ -14,7 +14,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | npm: frontend | 290 |
 | npm: website | 1366 |
 | npm: assistant | 79 |
-| npm: authoring | 95 |
+| npm: authoring | 96 |
 | npm: e2e/web | 3 |
 | Mã nhúng trong gói npm | 21 |
 | Maven: backend | 507 |
@@ -1791,10 +1791,11 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `@fastify/proxy-addr` | 5.1.2 | MIT | prod |  |
 | `@fastify/swagger` | 9.9.5 | MIT | prod |  |
 | `@hono/node-server` | 2.1.11 | MIT | prod |  |
-| `@modelcontextprotocol/client` | 2.4.0 | MIT AND Apache-2.0 | dev |  |
-| `@modelcontextprotocol/core` | 2.4.0 | MIT AND Apache-2.0 | prod |  |
+| `@modelcontextprotocol/client` | 2.5.0 | MIT AND Apache-2.0 | dev |  |
+| `@modelcontextprotocol/core` | 2.5.0 | MIT AND Apache-2.0 | prod |  |
 | `@modelcontextprotocol/node` | 2.1.2 | MIT AND Apache-2.0 | prod |  |
-| `@modelcontextprotocol/server` | 2.4.0 | MIT AND Apache-2.0 | prod |  |
+| `@modelcontextprotocol/server` | 2.5.0 | MIT AND Apache-2.0 | prod |  |
+| `@opentelemetry/api` | 1.9.1 | Apache-2.0 | prod |  |
 | `@pinojs/redact` | 0.4.0 | MIT | prod |  |
 | `@types/node` | 24.19.4 | MIT | dev |  |
 | `@typescript/typescript-aix-ppc64` | 7.0.2 | Apache-2.0 | dev |  |
@@ -1900,7 +1901,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `ajv-formats` | 3.0.1 | MIT | prod |  |
 | `content-type` | 1.0.5 | MIT | prod |  |
 | `fast-deep-equal` | 3.1.3 | MIT | prod |  |
-| `fast-uri` | 3.1.8 | BSD-3-Clause | prod |  |
+| `fast-uri` | 3.1.9 | BSD-3-Clause | prod |  |
 | `github-slugger` | 2.0.0 | ISC | prod |  |
 | `jose` | 6.2.2 | MIT | dev |  |
 | `json-schema-traverse` | 1.0.0 | MIT | prod |  |

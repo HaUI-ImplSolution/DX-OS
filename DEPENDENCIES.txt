@@ -221,11 +221,13 @@ ngoại lệ, nếu có, ghi kèm lý do ở .github/licenses/dependency-excepti
 +--------------------------------------------------------------+--------------+--------------------------------------+
 | hono, @hono/node-server, zod (qua các gói MCP)               | MIT          | HTTP và kiểm dữ liệu của SDK MCP     |
 +--------------------------------------------------------------+--------------+--------------------------------------+
+| @opentelemetry/api (qua các gói MCP)                         | Apache-2.0   | API truy vết mà SDK MCP khai         |
++--------------------------------------------------------------+--------------+--------------------------------------+
 | ajv, ajv-formats, content-type, fast-deep-equal,             | MIT          | Kiểm JSON Schema và header [14]      |
 | json-schema-traverse, @cfworker/json-schema (mang sẵn trong  |              |                                      |
 | @modelcontextprotocol/server)                                |              |                                      |
 +--------------------------------------------------------------+--------------+--------------------------------------+
-| fast-uri 3.1.8 (mang sẵn trong @modelcontextprotocol/server) | BSD-3-Clause | Phân tích URI trong JSON Schema [14] |
+| fast-uri 3.1.9 (mang sẵn trong @modelcontextprotocol/server) | BSD-3-Clause | Phân tích URI trong JSON Schema [14] |
 +--------------------------------------------------------------+--------------+--------------------------------------+
 | json-schema-typed 8.0.2 (mang sẵn trong                      | BSD-2-Clause | Kiểu của JSON Schema [14]            |
 | @modelcontextprotocol/server)                                |              |                                      |

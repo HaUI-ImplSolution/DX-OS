@@ -7,6 +7,10 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ## [Unreleased]
 
+### Bảo mật
+
+- Dịch vụ soạn mô hình dùng SDK MCP 2.5.0, gói này mang sẵn `fast-uri` 3.1.9 đã sửa bốn cảnh báo.
+
 ### Tài liệu
 
 - Site tài liệu có trang **Thử gọi API** (`/developers/api`): xem đặc tả OpenAPI của lõi và gửi thử tới bản cài của bạn, bằng RapiDoc phục vụ từ chính site.

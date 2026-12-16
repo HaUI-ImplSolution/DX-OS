@@ -46,16 +46,19 @@ public class RecordWriter {
     Map<String, Lines> lines = read(model, entity, fields.remove(LINES));
     Map<String, List<MultipartFile>> left = new LinkedHashMap<>(files);
     Map<String, List<MultipartFile>> own = take(entity, "", left);
-    return data.create(
-        model,
+    return data.oneEntryForNew(
         entity,
-        fields,
-        names(own),
-        id -> {
-          store(model, entity, id, own);
-          lines.forEach((name, change) -> write(model, id, change, left));
-          requireAllTaken(left);
-        });
+        () ->
+            data.create(
+                model,
+                entity,
+                fields,
+                names(own),
+                id -> {
+                  store(model, entity, id, own);
+                  lines.forEach((name, change) -> write(model, id, change, left));
+                  requireAllTaken(left);
+                }));
   }
 
   @Transactional
@@ -75,10 +78,14 @@ public class RecordWriter {
     } else {
       data.requireVersion(model, entity, id, fields);
     }
-    own.forEach(
-        (field, uploads) ->
-            uploads.forEach(upload -> attachments.add(model, entity, id, field, upload)));
-    lines.forEach((name, change) -> write(model, id, change, left));
+    data.oneEntry(
+        () -> {
+          own.forEach(
+              (field, uploads) ->
+                  uploads.forEach(upload -> attachments.add(model, entity, id, field, upload)));
+          lines.forEach((name, change) -> write(model, id, change, left));
+          return null;
+        });
     requireAllTaken(left);
     return data.get(model, entity, id);
   }
@@ -89,15 +96,18 @@ public class RecordWriter {
     Map<String, List<MultipartFile>> none = Map.of();
     Map<String, Object> fields = new LinkedHashMap<>(body);
     Map<String, Lines> lines = read(model, entity, fields.remove(LINES));
-    return data.create(
-        model,
+    return data.oneEntryForNew(
         entity,
-        fields,
-        data.trialFiles(entity),
-        id -> {
-          data.fillTrialFiles(model, entity, id);
-          lines.forEach((name, change) -> write(model, id, change, none));
-        });
+        () ->
+            data.create(
+                model,
+                entity,
+                fields,
+                data.trialFiles(entity),
+                id -> {
+                  data.fillTrialFiles(model, entity, id);
+                  lines.forEach((name, change) -> write(model, id, change, none));
+                }));
   }
 
   private record Lines(

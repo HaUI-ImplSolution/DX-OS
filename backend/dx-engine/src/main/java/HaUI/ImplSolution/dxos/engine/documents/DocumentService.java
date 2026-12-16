@@ -153,7 +153,7 @@ public class DocumentService {
   }
 
   // The text a placeholder or table row shows for a field or column of the record.
-  private static java.util.function.Function<String, String> valueOf(
+  private java.util.function.Function<String, String> valueOf(
       Model model, Entity entity, Map<String, Object> record) {
     return key -> {
       Object raw = record.get(key);
@@ -172,7 +172,11 @@ public class DocumentService {
     };
   }
 
-  private static String show(Model model, Field field, Object raw) {
+  private String show(Model model, Field field, Object raw) {
+    // A printed paper names the record or the person, not the number that is stored.
+    if (field.type() == FieldType.REFERENCE || field.type() == FieldType.USER) {
+      return data.shownName(model, field, raw).orElse(String.valueOf(raw));
+    }
     if (field.type() == FieldType.UNIT) {
       return model.units().stream()
           .filter(unit -> unit.name().equals(raw))

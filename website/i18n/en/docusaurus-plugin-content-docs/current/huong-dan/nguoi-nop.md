@@ -49,6 +49,7 @@ Type part of the code in the **Search by words** box of the list and only the re
 
 - The status of the record shows in the list and at the top of the detail page.
 - **History** on the detail page tells who did what and when, with the reason when the handler rejects or returns the record and the file name when someone adds or removes a file.
+  For records with lines it also lists the lines added, changed and removed.
   The history cannot be edited.
 - An open page refreshes itself when the record changes, so you do not need to reload.
 - If the record has a handling deadline, the deadline shows on the detail page.

@@ -741,6 +741,14 @@ class DataServiceIntegrationTest {
                 + "\".purchase_line WHERE purchase = ? ORDER BY id",
             String.class,
             id));
+    // Creation covers the first lines; one save makes one entry that says what happened to them.
+    List<Map<String, Object>> history = data.events(model, purchase, id);
+    assertEquals(
+        List.of("created", "lines_changed"),
+        history.stream().map(event -> event.get("action")).toList());
+    String detail = history.get(1).get("detail").toString();
+    assertTrue(detail.contains("\"added\"") && detail.contains("\"removed\""), detail);
+    assertTrue(detail.contains("[\"A\",\"A2\"]"), detail);
   }
 
   private static Map<String, Object> line(String item) {

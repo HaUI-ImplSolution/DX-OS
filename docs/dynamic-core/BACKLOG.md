@@ -18,7 +18,6 @@ Cột Issue ghi số issue trên GitHub; "chưa có" là chưa mở issue.
 | Báo trước trường còn thiếu của hành động | Meta trả `require` của hành động nhưng web không dùng, nên người xử lý thấy lỗi nêu tên trường sau khi bấm | #558 |
 | Người xử lý theo trường của hồ sơ, nhiều bên đồng ý | Người xử lý chỉ chọn theo vai và một bước chỉ cần một người | #559 |
 | Giá trị mặc định, khóa ghép, tham chiếu nhiều | `default` chỉ nhận giá trị cố định, `unique` chỉ một trường, `reference` chỉ chọn một hồ sơ | #560 |
-| Dòng con trong xuất CSV và lịch sử, tên trong bản in | Xuất CSV và lịch sử của phiếu chưa có dòng con; bản in ghi id cho trường `reference` và `user` | #562 |
 
 ## 2. Giới hạn chấp nhận
 

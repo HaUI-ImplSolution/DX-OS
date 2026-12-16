@@ -61,7 +61,7 @@ import KanbanBoard from "./KanbanBoard";
 import PrintButton from "./PrintButton";
 import RecordAssistant from "../assistant/RecordAssistant";
 import { MAX_TEXT_LENGTH, MAX_UPLOAD_BYTES } from "./api";
-import { ChildPanels, LineFileInput, LineInputs, lineEntities, lineSource, prepareWrite, useLines, useParentClosed } from "./lines";
+import { ChildPanels, childEntities, LineFileInput, LineInputs, lineEntities, lineSource, prepareWrite, useLines, useParentClosed } from "./lines";
 import { conditionMet, conditionText } from "./condition";
 import { PersonField, PersonInput } from "./people";
 import { StatusChip } from "./StatusChip";
@@ -444,7 +444,7 @@ function ShowBody({ meta, entity, catalog }: { meta: ModelMeta; entity: EntityMe
             </Box>
           </Card>
           <ChildPanels model={meta} entity={entity} columns={(child) => lineColumns(child, catalog)} />
-          <HistoryPanel model={model} entity={entity} />
+          <HistoryPanel model={model} entity={entity} lines={childEntities(meta, entity)} />
         </Box>
         <Box sx={{ display: "grid", gap: 2 }}>
           {entity.hasProcess && <AssignPanel model={model} entity={entity} />}
@@ -586,7 +586,7 @@ export function screens(model: ModelMeta, entity: EntityMeta) {
       )}
       {!board && <FilterButton />}
       {!board && <SelectColumnsButton />}
-      {!board && <ExportCsvButton entity={entity} units={catalog.units} />}
+      {!board && <ExportCsvButton entity={entity} units={catalog.units} lines={childEntities(model, entity).filter((child) => !child.hasProcess)} titleOf={(name) => displayField(catalog.entities[name])} />}
       {calendar && (
         <Button component={Link} to={`/calendar/${resourceName(model.name, entity.name)}`} label={t("Lịch")}>
           <EventIcon />

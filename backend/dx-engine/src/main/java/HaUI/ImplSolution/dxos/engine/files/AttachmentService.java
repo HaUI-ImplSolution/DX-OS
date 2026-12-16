@@ -65,8 +65,10 @@ public class AttachmentService {
       Model model, Entity entity, long id, String field, MultipartFile upload) {
     requireFileField(entity, field);
     data.requireChangeable(model, entity, id);
+    String before = current(model, entity, id, field);
     Map<String, Object> added = addWithRecord(model, entity, id, field, upload);
     record(model, entity, id, "file_added", (String) added.get("name"));
+    data.lineFileChanged(model, entity, id, field, before, (String) added.get("name"));
     return added;
   }
 
@@ -183,6 +185,8 @@ public class AttachmentService {
         latest,
         id);
     record(model, entity, id, "file_removed", (String) row.get("filename"));
+    data.lineFileChanged(
+        model, entity, id, (String) row.get("field"), (String) row.get("filename"), latest);
   }
 
   private Map<String, Object> find(Model model, Entity entity, long id, long fileId) {
@@ -212,6 +216,14 @@ public class AttachmentService {
           "The field " + name + " is required: add another file before removing this one",
           "FILE_REQUIRED");
     }
+  }
+
+  // The name a file field holds now.
+  private String current(Model model, Entity entity, long id, String field) {
+    return jdbc.queryForObject(
+        "SELECT " + Sql.ident(field) + " FROM " + Sql.table(model, entity) + " WHERE id = ?",
+        String.class,
+        id);
   }
 
   private static void requireFileField(Entity entity, String field) {

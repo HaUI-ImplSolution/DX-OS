@@ -231,6 +231,9 @@ Mã lỗi ở [Mã lỗi và giới hạn tốc độ](./ERRORS.md).
 
 - `assign` nhận điều kiện `version` và `modelVersion` và trả lỗi phiên bản như action.
 - `events`: `detail` của dòng `updated` là JSON `{"trường": ["cũ", "mới"]}` với giá trị dạng chuỗi hoặc `null`, cắt ở 200 ký tự.
+- `events`: `detail` của dòng `lines_changed` là JSON `{"loại dòng": {"added": [...], "changed": [...], "removed": [...]}}`.
+  Mỗi phần tử có `id`, `name` khi gọi tên được, và với dòng đổi thì `changes` cùng dạng như trên.
+  Loại dòng người gọi không đọc được bị bỏ khỏi `detail`.
 - `files`: tệp lớn hơn giới hạn (mặc định 10 MB) trả 413 `ERR_PAYLOAD_TOO_LARGE`.
 - `documents`: nêu việc in được ở trạng thái hiện tại; 409 `DOCUMENT_NOT_AVAILABLE` khi trạng thái không cho in.
 

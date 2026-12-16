@@ -51,7 +51,7 @@ The backend sends a JSON `POST` with these fields:
 | `eventId` | The number of the history row, increasing; also in the header `X-Dxos-Event-Id` |
 | `model`, `entity`, `recordId` | Which record |
 | `webUrl` | The page of the record in the web interface, see [Links to the web interface](./EXTENSIONS_EN.md#links-to-the-dx-os-web-interface); absent when you run `dxos start --core` |
-| `action` | The action, for example `created`, `updated`, `deleted`, `assigned`, `due_soon`, `overdue`, `file_added`, `completion_skipped`, `auto_closed`, or the name of a workflow action |
+| `action` | The action, for example `created`, `updated`, `deleted`, `assigned`, `due_soon`, `overdue`, `file_added`, `lines_changed`, `completion_skipped`, `auto_closed`, or the name of a workflow action |
 | `fromStatus`, `toStatus` | The status before and after |
 | `actor`, `actorName` | The user id and the name of the person who acted, sent outside the system; `system` for an overdue row |
 | `at` | The time, in UTC |

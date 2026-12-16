@@ -13,6 +13,8 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 - Hồ sơ con không có quy trình không còn mục riêng trên menu; mở từ trang hồ sơ cha.
 - Gửi tệp cùng lúc tạo hồ sơ (`multipart/form-data`); trường tệp nhận `required` và `require`.
 - Mẫu in có khối `lines` in bảng dòng.
+- Lịch sử của hồ sơ ghi các dòng thêm, đổi, xóa (`lines_changed`).
+- Xuất CSV cho chọn kèm dòng; cột tham chiếu trong CSV và bản in PDF ghi tên, cột người dùng trong bản in ghi họ tên.
 
 ### Sửa lỗi
 

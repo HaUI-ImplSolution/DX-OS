@@ -228,6 +228,12 @@ export const app: Record<string, string> = {
   "Chưa có tệp nào.": "No files yet.",
   "Chưa có dòng nào.": "No lines yet.",
   "Thêm dòng": "Add a line",
+  "Sửa dòng": "Lines changed",
+  "thêm": "added",
+  "đổi": "changed",
+  "xóa": "removed",
+  "Chỉ hồ sơ": "Records only",
+  "Kèm {what}": "With {what}",
   "Thêm": "Add",
   // Sign-in
   "Đăng nhập thất bại": "Sign-in failed",

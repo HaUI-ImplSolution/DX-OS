@@ -253,6 +253,7 @@ const EVENT_LABELS: Record<string, string> = {
   completion_skipped: t("Bỏ qua hành động hoàn tất"),
   auto_closed: t("Tự đóng do người nộp chưa xác nhận"),
   escalated: t("Báo leo thang do quá hạn"),
+  lines_changed: t("Sửa dòng"),
 };
 
 const OPERATION_LABEL: Record<string, string> = {
@@ -313,21 +314,69 @@ export function updatedDetail(
     .join("\n");
 }
 
-// The account ids an "updated" event moved between in user fields.
-export function userIdsOf(event: RecordEvent, userFields: Set<string>): string[] {
+interface LineHistory {
+  id: number;
+  name?: string;
+  changes?: Record<string, [string | null, string | null]>;
+}
+
+type LinesHistory = Record<string, { added?: LineHistory[]; changed?: LineHistory[]; removed?: LineHistory[] }>;
+
+function parsedLines(detail: string | null): LinesHistory {
+  try {
+    return detail ? (JSON.parse(detail) as LinesHistory) : {};
+  } catch {
+    return {};
+  }
+}
+
+// A "lines_changed" event, one row of text for what was added, changed and removed of each kind of line.
+export function linesDetail(detail: string | null, lines: EntityMeta[], personNames: Record<string, string>): string | null {
+  const written = Object.entries(parsedLines(detail)).flatMap(([name, kinds]) => {
+    const child = lines.find((candidate) => candidate.name === name);
+    const fields = child?.fields ?? [];
+    const label = (field: string) => fields.find((candidate) => candidate.name === field)?.label ?? field;
+    const title = (line: LineHistory) => line.name ?? `#${line.id}`;
+    const row = (verb: string, items: string[]) => (items.length > 0 ? `${child?.label ?? name}: ${verb} ${items.join("; ")}` : null);
+    return [
+      row(t("thêm"), (kinds.added ?? []).map(title)),
+      row(
+        t("đổi"),
+        (kinds.changed ?? []).map((line) => {
+          const changes = updatedDetail(JSON.stringify(line.changes ?? {}), fields, label, personNames);
+          return changes ? `${title(line)} (${changes.split("\n").join(", ")})` : title(line);
+        }),
+      ),
+      row(t("xóa"), (kinds.removed ?? []).map(title)),
+    ].filter((text): text is string => text !== null);
+  });
+  return written.length > 0 ? written.join("\n") : null;
+}
+
+// The account ids an "updated" event, or a change of lines, moved between in user fields.
+export function userIdsOf(event: RecordEvent, userFields: Set<string>, lines: EntityMeta[] = []): string[] {
+  const ids = (changes: Record<string, [string | null, string | null]>, fields: Set<string>) =>
+    Object.entries(changes)
+      .filter(([name]) => fields.has(name))
+      .flatMap(([, pair]) => pair.filter((value): value is string => typeof value === "string" && value !== ""));
+  if (event.action === "lines_changed") {
+    return Object.entries(parsedLines(event.detail)).flatMap(([name, kinds]) => {
+      const fields = new Set(
+        lines.find((child) => child.name === name)?.fields.filter((field) => field.type === "user").map((field) => field.name),
+      );
+      return (kinds.changed ?? []).flatMap((line) => ids(line.changes ?? {}, fields));
+    });
+  }
   if (event.action !== "updated" || !event.detail?.startsWith("{") || userFields.size === 0) return [];
   try {
-    const changes: Record<string, [string | null, string | null]> = JSON.parse(event.detail);
-    return Object.entries(changes)
-      .filter(([name]) => userFields.has(name))
-      .flatMap(([, pair]) => pair.filter((value): value is string => typeof value === "string" && value !== ""));
+    return ids(JSON.parse(event.detail), userFields);
   } catch {
     return [];
   }
 }
 
 // What happened to this record, newest first, as a timeline.
-export function HistoryPanel({ model, entity }: Props) {
+export function HistoryPanel({ model, entity, lines = [] }: Props & { lines?: EntityMeta[] }) {
   const record = useRecordContext();
   // null while the first load runs; a failed load says so instead of looking like an empty history.
   const [events, setEvents] = useState<RecordEvent[] | null>(null);
@@ -348,7 +397,7 @@ export function HistoryPanel({ model, entity }: Props) {
   const fieldLabel = (name: string) => entity.fields.find((field) => field.name === name)?.label ?? name;
   const ordered = [...(events ?? [])].reverse();
   const userFields = new Set(entity.fields.filter((field) => field.type === "user").map((field) => field.name));
-  const personNames = useNames(ordered.flatMap((event) => userIdsOf(event, userFields)));
+  const personNames = useNames(ordered.flatMap((event) => userIdsOf(event, userFields, lines)));
 
   return (
     <Section title={t("Lịch sử xử lý")}>
@@ -375,7 +424,9 @@ export function HistoryPanel({ model, entity }: Props) {
             event.note ??
             (event.action === "updated"
               ? updatedDetail(event.detail, entity.fields, fieldLabel, personNames)
-              : event.action === "completion_skipped" && event.detail
+              : event.action === "lines_changed"
+                ? linesDetail(event.detail, lines, personNames)
+                : event.action === "completion_skipped" && event.detail
                 ? skippedReason(event.detail, fieldLabel)
                 : event.action === "escalated" && event.detail
                   ? escalatedDetail(event.detail, process?.escalations ?? [])

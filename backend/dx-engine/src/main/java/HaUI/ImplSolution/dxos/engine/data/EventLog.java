@@ -9,10 +9,14 @@ import HaUI.ImplSolution.dxos.model.Model.Entity;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.ObjectMapper;
@@ -48,10 +52,97 @@ public class EventLog {
   // The detail of an update: a JSON object with, for each changed field, the value it held and the
   // value it holds now, both as text or null.
   public String changesOf(Map<String, Object> after, Map<String, Object> before) {
+    return json.writeValueAsString(changedValues(after, before));
+  }
+
+  public static Map<String, List<String>> changedValues(
+      Map<String, Object> after, Map<String, Object> before) {
     Map<String, List<String>> changed = new LinkedHashMap<>();
     after.forEach(
         (name, value) -> changed.put(name, Arrays.asList(shown(before.get(name)), shown(value))));
-    return json.writeValueAsString(changed);
+    return changed;
+  }
+
+  // The history of a record also says what happened to its lines: added, changed, removed.
+  public static final String LINES_CHANGED = "lines_changed";
+
+  private record Owner(Model model, Entity entity, long id) {}
+
+  private static final class Lines {
+    private String status;
+    private final Map<String, Map<String, List<Object>>> byEntity = new LinkedHashMap<>();
+  }
+
+  private final ThreadLocal<Map<Owner, Lines>> gathering = new ThreadLocal<>();
+
+  // The lines written by the work make one entry on each record they belong to. without names a
+  // record that gets none, such as one the work creates, whose first entry covers its lines.
+  public <T> T together(Supplier<T> work, Function<T, Long> without, Entity withoutEntity) {
+    if (gathering.get() != null) {
+      return work.get();
+    }
+    Map<Owner, Lines> gathered = new LinkedHashMap<>();
+    gathering.set(gathered);
+    T result;
+    try {
+      result = work.get();
+    } finally {
+      gathering.remove();
+    }
+    Long left = without == null ? null : without.apply(result);
+    gathered.forEach(
+        (owner, lines) -> {
+          if (left == null
+              || owner.id() != left
+              || !owner.entity().name().equals(withoutEntity.name())) {
+            write(owner, lines);
+          }
+        });
+    return result;
+  }
+
+  // kind is added, changed or removed.
+  public void line(
+      Model model,
+      Entity parent,
+      long parentId,
+      String status,
+      String child,
+      String kind,
+      Map<String, Object> line) {
+    Owner owner = new Owner(model, parent, parentId);
+    Map<Owner, Lines> gathered = gathering.get();
+    Lines lines =
+        gathered == null ? new Lines() : gathered.computeIfAbsent(owner, o -> new Lines());
+    lines.status = status;
+    lines
+        .byEntity
+        .computeIfAbsent(child, c -> new LinkedHashMap<>())
+        .computeIfAbsent(kind, k -> new ArrayList<>())
+        .add(line);
+    if (gathered == null) {
+      write(owner, lines);
+    }
+  }
+
+  private void write(Owner owner, Lines lines) {
+    record(
+        owner.model(),
+        owner.entity(),
+        owner.id(),
+        LINES_CHANGED,
+        lines.status,
+        lines.status,
+        null,
+        json.writeValueAsString(lines.byEntity));
+  }
+
+  // The detail of a lines_changed entry with only the entities the reader may see, or null.
+  @SuppressWarnings("unchecked")
+  public String linesOf(String detail, Predicate<String> entity) {
+    Map<String, Object> lines = new LinkedHashMap<>(json.readValue(detail, Map.class));
+    lines.keySet().removeIf(entity.negate());
+    return lines.isEmpty() ? null : json.writeValueAsString(lines);
   }
 
   private static String shown(Object value) {

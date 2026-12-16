@@ -432,7 +432,7 @@ The `process` block of an entity declares how a record is handled.
 **Reserved names**
 
 - `withdraw` and the status `withdrawn`: declaring `withdraw: {from: [...]}` makes the platform add the status `withdrawn` by itself, and this action is always performed by the submitter.
-- The action names `created`, `updated`, `deleted`, `assigned`, `file_added`, `file_removed`, `completion_skipped`, `auto_closed`, `overdue`, `due_soon`, `escalated`, `check_denied`, `check_unavailable` and `check_skipped`, because the record history uses them for the rows the platform writes.
+- The action names `created`, `updated`, `deleted`, `assigned`, `file_added`, `file_removed`, `lines_changed`, `completion_skipped`, `auto_closed`, `overdue`, `due_soon`, `escalated`, `check_denied`, `check_unavailable` and `check_skipped`, because the record history uses them for the rows the platform writes.
 
 **A valid graph of states**
 
@@ -617,7 +617,8 @@ documents:
 - `boolean`: `Có` or `Không`.
 - A status: by its label; a unit: by the unit label.
 - A multiple-choice field: separated by commas.
-- A reference field and a user field: print the value stored.
+- A reference field: the name of the record, as the screens show it; a user field: the full name.
+  A record the person printing cannot read prints as its id.
 - The labels of the columns `id`, `status`, `created_at`, `updated_at` and `decided_at` in a table are `Mã`, `Trạng thái`, `Ngày tạo`, `Cập nhật lần cuối` and `Ngày quyết định`.
 
 **Limits**
@@ -672,6 +673,13 @@ Create and change requests take lines in `_lines`:
 - Each line follows the access, rules and locking of its entity.
 - `update` and `delete` apply to a change only; a line not named stays as it is.
 - One level of lines, at most 200 in one request.
+
+**History and export**
+
+- Each save that changes lines writes one `lines_changed` entry to the history of the parent record: the lines added, changed (old and new values) and removed, also when a line is edited from its own page.
+- Someone who cannot read the line entity gets the entry without its content.
+- Creating a record writes no extra entry for the lines that come with it.
+- **Export CSV** of the parent list can include one kind of line: one row per line, with the record columns repeated.
 
 **With files**, send `multipart/form-data` to the same address:
 

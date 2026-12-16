@@ -231,6 +231,9 @@ The error codes are in [Error codes and rate limits](./ERRORS_EN.md).
 
 - `assign` takes the `version` and `modelVersion` condition and returns version errors like an action.
 - `events`: the `detail` of an `updated` row is JSON `{"field": ["old", "new"]}` with string or `null` values, cut at 200 characters.
+- `events`: the `detail` of a `lines_changed` row is JSON `{"line entity": {"added": [...], "changed": [...], "removed": [...]}}`.
+  Each item has an `id`, a `name` when the line can be named, and for a changed line `changes` in the same form as above.
+  A line entity the caller cannot read is left out of `detail`.
 - `files`: a file larger than the limit (10 MB by default) gets 413 `ERR_PAYLOAD_TOO_LARGE`.
 - `documents`: says which can be printed in the current status; 409 `DOCUMENT_NOT_AVAILABLE` when the status does not allow printing.
 

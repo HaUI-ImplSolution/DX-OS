@@ -432,7 +432,7 @@ Khối `process` của một loại hồ sơ khai báo cách hồ sơ được x
 **Tên dành riêng**
 
 - `withdraw` và trạng thái `withdrawn`: khai `withdraw: {from: [...]}` thì nền tảng tự thêm trạng thái `withdrawn`, và hành động này luôn do người nộp thực hiện.
-- Tên hành động `created`, `updated`, `deleted`, `assigned`, `file_added`, `file_removed`, `completion_skipped`, `auto_closed`, `overdue`, `due_soon`, `escalated`, `check_denied`, `check_unavailable` và `check_skipped`, vì lịch sử hồ sơ dùng chúng cho các dòng do nền tảng ghi.
+- Tên hành động `created`, `updated`, `deleted`, `assigned`, `file_added`, `file_removed`, `lines_changed`, `completion_skipped`, `auto_closed`, `overdue`, `due_soon`, `escalated`, `check_denied`, `check_unavailable` và `check_skipped`, vì lịch sử hồ sơ dùng chúng cho các dòng do nền tảng ghi.
 
 **Điều kiện hợp lệ của đồ thị trạng thái**
 
@@ -617,7 +617,8 @@ documents:
 - `boolean`: `Có` hoặc `Không`.
 - Trạng thái: bằng nhãn của nó; đơn vị: bằng nhãn đơn vị.
 - Trường nhiều lựa chọn: cách nhau bằng dấu phẩy.
-- Trường tham chiếu và trường người dùng: in giá trị lưu của chúng.
+- Trường tham chiếu: tên bản ghi như màn hình hiện; trường người dùng: họ tên.
+  Bản ghi người in không đọc được thì in id.
 - Nhãn của cột `id`, `status`, `created_at`, `updated_at` và `decided_at` trong bảng là `Mã`, `Trạng thái`, `Ngày tạo`, `Cập nhật lần cuối` và `Ngày quyết định`.
 
 **Giới hạn**
@@ -672,6 +673,13 @@ API tạo và sửa nhận dòng ở `_lines`:
 - Mỗi dòng theo quyền, ràng buộc và luật khóa của loại hồ sơ con.
 - `update` và `delete` chỉ dùng khi sửa; dòng không nêu thì giữ nguyên.
 - Một cấp dòng, tối đa 200 dòng một lần gửi.
+
+**Lịch sử và xuất tệp**
+
+- Mỗi lần lưu làm dòng đổi ghi một mục `lines_changed` vào lịch sử của hồ sơ cha: dòng thêm, đổi (giá trị cũ và mới) và xóa, kể cả khi sửa từ trang riêng của dòng.
+- Người không đọc được loại dòng thì mục đó không kèm nội dung.
+- Tạo hồ sơ không ghi thêm mục cho các dòng đi cùng.
+- **Xuất CSV** của danh sách hồ sơ cha cho chọn kèm một loại dòng: mỗi dòng con một hàng, các cột của hồ sơ lặp lại.
 
 **Gửi kèm tệp** bằng `multipart/form-data` vào cùng địa chỉ:
 

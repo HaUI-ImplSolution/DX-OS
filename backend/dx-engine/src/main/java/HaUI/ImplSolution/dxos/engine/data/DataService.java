@@ -12,6 +12,7 @@ import HaUI.ImplSolution.dxos.core.api.exception.InvalidStateException;
 import HaUI.ImplSolution.dxos.core.api.exception.ResourceNotFoundException;
 import HaUI.ImplSolution.dxos.core.api.user.UserContext;
 import HaUI.ImplSolution.dxos.core.identity.KeycloakAdminClient;
+import HaUI.ImplSolution.dxos.core.identity.KeycloakAdminClient.Account;
 import HaUI.ImplSolution.dxos.core.identity.KeycloakAdminClient.Person;
 import HaUI.ImplSolution.dxos.engine.apply.DdlGenerator;
 import HaUI.ImplSolution.dxos.engine.event.ActionCheck;
@@ -38,16 +39,21 @@ import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.function.LongConsumer;
+import java.util.function.Supplier;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import org.postgresql.util.PSQLException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -552,6 +558,7 @@ public class DataService {
               new MapSqlParameterSource("id", id));
     }
     events.record(model, entity, id, "created", null, (String) row.get("status"), null, null);
+    lineEvent(model, entity, "added", row, null);
     return presentRecord(model, entity, row);
   }
 
@@ -627,6 +634,7 @@ public class DataService {
         status,
         null,
         events.changesOf(historyValues(entity, changes), changed.before()));
+    updatedLine(model, entity, rows.get(0), historyValues(entity, changes), changed.before());
     return presentRecord(model, entity, rows.get(0));
   }
 
@@ -697,6 +705,7 @@ public class DataService {
           "A record with a process is kept; its owner withdraws it instead", "KEPT_BY_PROCESS");
     }
     String status = requireOpen(model, entity, access, id);
+    Map<String, Object> removed = isLine(entity) ? row(model, entity, id) : null;
     MapSqlParameterSource params = new MapSqlParameterSource("id", id);
     String scope = scope(model, entity, access.writes(), params);
     int deleted;
@@ -713,6 +722,9 @@ public class DataService {
     }
     attachments.purge(model, entity, id);
     events.record(model, entity, id, "deleted", status, null, null, null);
+    if (removed != null) {
+      lineEvent(model, entity, "removed", removed, null);
+    }
   }
 
   // Takes an action of the process of a record. The row stays locked until the transaction ends,
@@ -909,7 +921,155 @@ public class DataService {
   @Transactional(readOnly = true)
   public List<Map<String, Object>> events(Model model, Entity entity, long id) {
     get(model, entity, id);
-    return events.of(model, entity, id).stream().map(DataService::present).toList();
+    return events.of(model, entity, id).stream()
+        .map(DataService::present)
+        .map(event -> readableLines(model, event))
+        .toList();
+  }
+
+  // The lines of an entity the caller does not read stay out of the history of the record above.
+  private Map<String, Object> readableLines(Model model, Map<String, Object> event) {
+    if (EventLog.LINES_CHANGED.equals(event.get("action")) && event.get("detail") != null) {
+      event.put(
+          "detail",
+          events.linesOf(
+              (String) event.get("detail"),
+              name -> model.entity(name).map(line -> access(model, line).read()).orElse(false)));
+    }
+    return event;
+  }
+
+  // The lines written by the work make one history entry on the record above them.
+  public <T> T oneEntry(Supplier<T> work) {
+    return events.together(work, null, null);
+  }
+
+  // The same for work that creates a record: its creation already covers its lines.
+  public Map<String, Object> oneEntryForNew(Entity entity, Supplier<Map<String, Object>> work) {
+    return events.together(work, made -> ((Number) made.get("id")).longValue(), entity);
+  }
+
+  private static boolean isLine(Entity entity) {
+    return entity.process() == null && entity.ownerVia() != null;
+  }
+
+  private Map<String, Object> row(Model model, Entity entity, long id) {
+    return jdbc.queryForMap(
+        "SELECT " + columns(entity) + " FROM " + table(model, entity) + " WHERE id = :id",
+        new MapSqlParameterSource("id", id));
+  }
+
+  // What happened to a line goes to the history of the record it belongs to.
+  private void lineEvent(
+      Model model,
+      Entity entity,
+      String kind,
+      Map<String, Object> line,
+      Map<String, List<String>> changes) {
+    if (!isLine(entity) || !(line.get(entity.ownerVia()) instanceof Number above)) {
+      return;
+    }
+    Entity parent = model.entities().get(entity.fields().get(entity.ownerVia()).to());
+    String status =
+        parent.process() == null
+            ? null
+            : (String) row(model, parent, above.longValue()).get("status");
+    Map<String, Object> shown = new LinkedHashMap<>();
+    shown.put("id", line.get("id"));
+    nameOfLine(model, entity, line).ifPresent(name -> shown.put("name", name));
+    if (changes != null) {
+      shown.put("changes", changes);
+    }
+    events.line(model, parent, above.longValue(), status, entity.name(), kind, shown);
+  }
+
+  // Its own text, or without one the record it refers to, such as the item of an order line.
+  private Optional<String> nameOfLine(Model model, Entity entity, Map<String, Object> line) {
+    String title = displayField(entity);
+    if (title != null) {
+      return Optional.ofNullable(line.get(title)).map(String::valueOf);
+    }
+    return entity.fields().values().stream()
+        .filter(field -> field.type() == FieldType.REFERENCE)
+        .filter(field -> !field.name().equals(entity.ownerVia()) && line.get(field.name()) != null)
+        .findFirst()
+        .flatMap(field -> shownName(model, field, line.get(field.name())));
+  }
+
+  // A line moved to another record is removed from one and added to the other.
+  private void updatedLine(
+      Model model,
+      Entity entity,
+      Map<String, Object> row,
+      Map<String, Object> changes,
+      Map<String, Object> before) {
+    if (!isLine(entity)) {
+      return;
+    }
+    if (changes.containsKey(entity.ownerVia())) {
+      Map<String, Object> left = new LinkedHashMap<>(row);
+      left.put(entity.ownerVia(), before.get(entity.ownerVia()));
+      lineEvent(model, entity, "removed", left, null);
+      lineEvent(model, entity, "added", row, null);
+    } else {
+      lineEvent(model, entity, "changed", row, EventLog.changedValues(changes, before));
+    }
+  }
+
+  // A file added to or removed from a line changes the line.
+  @Transactional
+  public void lineFileChanged(
+      Model model, Entity entity, long id, String field, String before, String after) {
+    if (isLine(entity)) {
+      lineEvent(
+          model,
+          entity,
+          "changed",
+          row(model, entity, id),
+          Map.of(field, Arrays.asList(before, after)));
+    }
+  }
+
+  // The field that names a record to a person, as the screens pick it; null when it has no text.
+  private static String displayField(Entity entity) {
+    List<String> texts =
+        entity.fields().values().stream()
+            .filter(field -> field.type() == FieldType.TEXT)
+            .map(Field::name)
+            .toList();
+    return Stream.of("name", "title", "code")
+        .filter(texts::contains)
+        .findFirst()
+        .orElse(texts.isEmpty() ? null : texts.get(0));
+  }
+
+  // The name a person reads for a referenced record or an account; empty when there is none the
+  // caller may see.
+  public Optional<String> shownName(Model model, Field field, Object value) {
+    if (field.type() == FieldType.USER) {
+      return keycloak.findAccount(String.valueOf(value)).map(Account::name);
+    }
+    Entity target = model.entities().get(field.to());
+    String title = displayField(target);
+    Access access = access(model, target);
+    if (title == null || !access.read()) {
+      return Optional.empty();
+    }
+    MapSqlParameterSource params = new MapSqlParameterSource("id", value);
+    String scope = scope(model, target, access.reads(), params);
+    return jdbc
+        .queryForList(
+            "SELECT "
+                + ident(title)
+                + " FROM "
+                + table(model, target)
+                + " WHERE id = :id AND "
+                + scope,
+            params,
+            String.class)
+        .stream()
+        .filter(Objects::nonNull)
+        .findFirst();
   }
 
   // The records of an entity waiting for the caller: those its handler role can act on and nobody

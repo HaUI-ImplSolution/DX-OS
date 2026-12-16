@@ -43,6 +43,7 @@ public final class ProcessSyntax {
           "assigned",
           "file_added",
           "file_removed",
+          "lines_changed",
           "completion_skipped",
           "auto_closed",
           "overdue",

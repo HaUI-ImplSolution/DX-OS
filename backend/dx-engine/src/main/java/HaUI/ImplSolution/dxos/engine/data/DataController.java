@@ -420,7 +420,9 @@ public class DataController {
           "Who did what and when, with the states and the note of each action. The"
               + " detail of an update is a JSON object with, for each changed field, the value it held"
               + " and the value it holds now, as text cut at 200 characters, or null; an update"
-              + " written earlier has the names of the changed fields separated by commas.")
+              + " written earlier has the names of the changed fields separated by commas. The detail of"
+              + " lines_changed is a JSON object with, for each line entity the caller reads, the lines"
+              + " added, changed and removed.")
   public ApiResponse<List<Map<String, Object>>> events(
       @PathVariable String model, @PathVariable String entity, @PathVariable long id) {
     Model m = registry.require(model);

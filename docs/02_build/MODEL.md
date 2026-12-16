@@ -689,6 +689,25 @@ Chạy thử dựng một bản nháp thành bản tạm để gọi các thao t
 
 Kịch bản là tệp [Arazzo](https://spec.openapis.org/arazzo/v1.0.1.html) 1.0 (Apache-2.0) tên `<mô hình>.arazzo.yaml`.
 Lưu cùng bản nháp ở Console hoặc API, hoặc chạy từ tệp bằng `dxos model test`.
+Kịch bản được giữ theo từng phiên bản của mô hình:
+
+| Việc | Kịch bản |
+|---|---|
+| Áp dụng bản nháp | Đi vào phiên bản mới; xóa trống kịch bản trong bản nháp thì phiên bản mới không có |
+| Áp dụng tệp bằng CLI hoặc API | Giữ của phiên bản đang chạy; `--scenario` thay bằng tệp khác |
+| Chỉ đổi kịch bản | Ghi vào phiên bản đang chạy, không tăng phiên bản |
+| Soạn bản nháp mới của mô hình đang chạy | Lấy sẵn của phiên bản đang chạy |
+| Quay về phiên bản trước | Lấy lại kịch bản của phiên bản đó |
+| Dùng một mẫu | Đi theo vào bản nháp |
+
+Console có ba cách soạn, không cần viết Arazzo:
+
+| Cách | Kết quả |
+|---|---|
+| **Tạo kịch bản từ quy trình** | Luồng đi đến cùng, các luồng qua mọi hành động còn lại (cả rút lại, nộp lại) và một vai bị từ chối; chỗ không tự điền được thì được nêu tên |
+| Danh sách bước | Chọn vai, việc làm, kết quả mong đợi và trạng thái sau đó |
+| **Lưu lần thử này thành kịch bản** | Các thao tác đã bấm khi chạy thử, gồm cả lần bị từ chối |
+
 Bản nháp có kịch bản thì Console chạy kịch bản trước khi áp dụng và dừng nếu hỏng (bỏ chọn được).
 Các mẫu có quy trình kèm một kịch bản ở thư mục `scenarios` của thư viện mẫu.
 
@@ -732,7 +751,12 @@ workflows:
 ```bash
 dxos model test <tệp mô hình> <tệp kịch bản>
 dxos apply <tệp mô hình> --scenario <tệp kịch bản>
+dxos model export <mô hình> --out <thư mục>
 ```
+
+`dxos model export` ghi `<mô hình>.yaml` và `<mô hình>.arazzo.yaml` của phiên bản đang chạy.
+
+
 ## Nhiệm vụ trợ lý nghiệp vụ
 
 Mỗi loại hồ sơ khai báo từ một đến tám nhiệm vụ dưới `ai.tasks`; khóa là tên nhiệm vụ.

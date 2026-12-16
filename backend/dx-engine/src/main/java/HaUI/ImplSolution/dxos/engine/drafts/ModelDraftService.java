@@ -169,7 +169,9 @@ public class ModelDraftService {
                 actor.id(),
                 actor.name(),
                 actor.name(),
-                scenario(draft.content(), draft.scenario())));
+                draft.scenario() == null
+                    ? inherited(model, current)
+                    : scenario(draft.content(), draft.scenario())));
     return audited("MODEL_DRAFT_CREATED", get(id));
   }
 
@@ -235,7 +237,7 @@ public class ModelDraftService {
                 "DRAFT_STALE");
           }
           ApplyService.Applied applied =
-              models.apply(draft.content(), actor, draft.baseVersion(), accept);
+              models.apply(draft.content(), actor, draft.baseVersion(), accept, draft.scenario());
           close(id, "applied", applied.version(), actor);
           audited("MODEL_DRAFT_APPLIED", get(id));
           return applied;
@@ -294,6 +296,21 @@ public class ModelDraftService {
             "SELECT COALESCE(max(version), 0) FROM engine.model_version WHERE model = ?",
             Integer.class,
             model));
+  }
+
+  // The scenario of the running version, taken over by a new draft that brings none. It is taken as
+  // it is: one that no longer fits the draft shows when it is run.
+  private String inherited(String model, int version) {
+    return jdbc
+        .queryForList(
+            "SELECT scenario FROM engine.model_version WHERE model = ? AND version = ?",
+            String.class,
+            model,
+            version)
+        .stream()
+        .filter(Objects::nonNull)
+        .findFirst()
+        .orElse(null);
   }
 
   private static int base(Integer asked, int current) {
@@ -358,8 +375,9 @@ public class ModelDraftService {
   // The scenario to keep: null when there is none, and refused when it cannot be read or does
   // not fit the model.
   private static String scenario(String content, String scenario) {
+    // Empty is kept apart from none: applying such a draft removes the scenario of the model.
     if (scenario == null || scenario.isBlank()) {
-      return null;
+      return scenario == null ? null : "";
     }
     try {
       List<String> problems =

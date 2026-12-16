@@ -6427,6 +6427,52 @@
         ]
       }
     },
+    "/api/v1/models/{model}/scenario": {
+      "put": {
+        "description": "The body is the Arazzo file; an empty one removes the scenario. No version is added. 400 when the file holds what the runner does not support.",
+        "operationId": "saveScenario",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/yaml": {
+              "schema": {
+                "type": "string"
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseVoid"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Save the test scenario of the running version",
+        "tags": [
+          "Models"
+        ]
+      }
+    },
     "/api/v1/models/{model}/versions": {
       "get": {
         "description": "applied_by is the user id of who applied the version, applied_by_name the name the token gave then (empty for versions saved without one). 404 when no version of the model was applied.",

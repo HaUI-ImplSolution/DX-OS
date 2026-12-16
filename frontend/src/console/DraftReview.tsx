@@ -26,7 +26,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import OpenInFullIcon from "@mui/icons-material/OpenInFull";
 import { formatDateTime } from "../shell/format";
 import { t } from "../shell/t";
-import { applyDraft, discardDraft, reviewDraft, runDraftScenario, type Draft, type DraftReview as Review, type Plan, type ScenarioReport } from "./api";
+import { applyDraft, getVersion, discardDraft, reviewDraft, runDraftScenario, type Draft, type DraftReview as Review, type Plan, type ScenarioReport } from "./api";
 import AiReviewPanel from "./AiReviewPanel";
 import ChangeSummary from "./ChangeSummary";
 import { DRAFT_SOURCE, DraftChips } from "./DraftsTab";
@@ -35,6 +35,7 @@ import PlanPanel, { ChangeTable } from "./PlanPanel";
 import RetiredNotice, { useRetired } from "./RetiredNotice";
 import ScenarioPanel from "./ScenarioPanel";
 import TrialPanel from "./TrialPanel";
+import { appendFlow } from "./scenarioModel";
 import { failedSteps } from "./trialModel";
 import { removalText } from "./removalText";
 import { summarize } from "./reviewSummary";
@@ -121,11 +122,14 @@ export default function DraftReview({ id, onBack, onEdit, onApplied, onDiscarded
   const [reading, setReading] = useState(0);
   const [tab, setTab] = useState<TabName>("changes");
   const [report, setReport] = useState<ScenarioReport | null>(null);
+  // The scenario while it is edited; null until it is touched.
+  const [edited, setEdited] = useState<string | null>(null);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: another draft starts from nothing
   useEffect(() => {
     setReview(null);
     setReport(null);
+    setEdited(null);
     setTab("changes");
   }, [id]);
 
@@ -147,6 +151,22 @@ export default function DraftReview({ id, onBack, onEdit, onApplied, onDiscarded
     if (!review?.facts) return null;
     const { previous } = review;
     return summarize(previous, { facts: review.facts, processes: review.processes });
+  }, [review]);
+
+  // The scenario of the running version, read when the file of the draft changes nothing else.
+  const [running, setRunning] = useState<string | null>(null);
+  useEffect(() => {
+    let current = true;
+    setRunning(null);
+    if (review?.plan?.action === "unchanged" && review.draft.status === "open") {
+      getVersion(review.draft.model, review.draft.currentVersion).then(
+        (version) => current && setRunning(version.scenario ?? ""),
+        () => undefined,
+      );
+    }
+    return () => {
+      current = false;
+    };
   }, [review]);
 
   const back = (
@@ -175,6 +195,7 @@ export default function DraftReview({ id, onBack, onEdit, onApplied, onDiscarded
   const { draft, plan, facts, previous, removed } = review;
   const open = draft.status === "open";
   const context = { entities: facts?.entities ?? [], processes: review.processes };
+  const scenario = edited ?? draft.scenario ?? "";
   const failed = report ? failedSteps(report, context).length : 0;
   const findings = review.aiReview?.findings.length ?? 0;
   const count = (name: string, n: number) => (n > 0 ? `${name} (${n})` : name);
@@ -201,7 +222,12 @@ export default function DraftReview({ id, onBack, onEdit, onApplied, onDiscarded
         }
       }
       const done = await applyDraft(draft.id, draft.revision, accept);
-      onApplied(draft.id, t("Đã áp dụng {model} phiên bản {version}", { model: done.model, version: done.version }));
+      const applied = { model: done.model, version: done.version };
+      const said = {
+        scenario: t("Đã lưu kịch bản vào {model} phiên bản {version}", applied),
+        unchanged: t("{model} phiên bản {version} đã giống bản nháp, không có gì thay đổi", applied),
+      }[done.status];
+      onApplied(draft.id, said ?? t("Đã áp dụng {model} phiên bản {version}", applied));
     } catch (error) {
       // The draft or the model may have moved on, so the review is read again.
       setProblem(message(error));
@@ -318,12 +344,23 @@ export default function DraftReview({ id, onBack, onEdit, onApplied, onDiscarded
           </Box>
           {open && facts && (
             <Box hidden={tab !== "trial"}>
-              <TrialPanel key={`${draft.id}-${draft.content}`} draft={draft} context={context} roles={facts.roles} units={facts.units} />
+              <TrialPanel
+                key={`${draft.id}-${draft.content}`}
+                draft={draft}
+                context={context}
+                roles={facts.roles}
+                units={facts.units}
+                onRecord={(flow) => {
+                  setEdited(appendFlow(scenario, flow, context));
+                  setReport(null);
+                  setTab("scenario");
+                }}
+              />
             </Box>
           )}
           {facts && (
             <Box hidden={tab !== "scenario"}>
-              <ScenarioPanel key={draft.id} draft={draft} context={context} report={report} onReport={setReport} onSaved={() => setReading((value) => value + 1)} />
+              <ScenarioPanel key={draft.id} draft={draft} context={context} roles={facts.roles} units={facts.units} scenario={scenario} onScenario={setEdited} report={report} onReport={setReport} onSaved={() => setReading((value) => value + 1)} />
             </Box>
           )}
           <Box hidden={tab !== "ai"}>
@@ -345,6 +382,11 @@ export default function DraftReview({ id, onBack, onEdit, onApplied, onDiscarded
               control={<Checkbox checked={testFirst} onChange={(e) => setTestFirst(e.target.checked)} />}
               label={t("Chạy kịch bản kiểm trước khi áp dụng")}
             />
+          )}
+          {open && running !== null && draft.scenario !== null && draft.scenario !== running && !draft.stale && !retired && (
+            <Button variant="contained" disabled={busy || scenario !== (draft.scenario ?? "")} onClick={() => void apply()}>
+              {t("Lưu kịch bản vào mô hình")}
+            </Button>
           )}
           {plan ? (
             <PlanPanel key={reading} brief actionFirst plan={plan} busy={busy} applyLabel={t("Áp dụng bản nháp")} onApply={!open || draft.stale || retired ? undefined : apply} />

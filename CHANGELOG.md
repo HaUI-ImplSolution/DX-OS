@@ -30,6 +30,9 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
   Chạy thử có các bước gợi ý, biểu mẫu theo trường và nút hành động; kịch bản hỏng được báo bằng một câu dễ đọc, câu kỹ thuật nằm trong **Chi tiết**.
 - Bản nháp mang theo **kịch bản kiểm** là tệp Arazzo 1.0; `dxos model test` chạy kịch bản trên một tệp mô hình, `dxos apply --scenario` chạy trước khi áp dụng và dừng nếu hỏng.
   Tám mẫu có quy trình kèm kịch bản.
+- Kịch bản kiểm đi theo mô hình: giữ theo từng phiên bản, quay về phiên bản trước lấy lại đúng kịch bản, mẫu mang kịch bản vào bản nháp, `dxos model export` ghi ra hai tệp.
+  Console tạo kịch bản từ quy trình, sửa theo danh sách bước hoặc ghi lại lần chạy thử; agent soạn mô hình lưu và chạy kịch bản của bản nháp.
+  API mới `PUT /models/{model}/scenario`; migration `V18`.
 - API mới: `/model-drafts/{id}/trials`, `/model-trials/{id}/calls`, `/models/scenario/check`, `/models/scenario/run`, `/model-drafts/{id}/scenario/run`.
 - Tên mô hình bắt đầu bằng `dxtrial_` bị từ chối.
 - Migration `V16` thêm bảng cho bản chạy thử và cột kịch bản của bản nháp.

@@ -15,6 +15,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -128,6 +129,20 @@ public class ModelController {
       @RequestParam(required = false) Integer base,
       @RequestParam(required = false) ModelDiff.Level accept) {
     return ApiResponse.success(service.apply(content, actor(), base, accept));
+  }
+
+  @PutMapping(
+      value = "/{model}/scenario",
+      consumes = {YAML, "text/plain"})
+  @Operation(
+      summary = "Save the test scenario of the running version",
+      description =
+          "The body is the Arazzo file; an empty one removes the scenario. No version is added."
+              + " 400 when the file holds what the runner does not support.")
+  public ApiResponse<Void> saveScenario(
+      @PathVariable String model, @RequestBody(required = false) String scenario) {
+    service.saveScenario(model, scenario == null ? "" : scenario, actor());
+    return ApiResponse.success(null);
   }
 
   @PostMapping("/{model}/rollback/plan")

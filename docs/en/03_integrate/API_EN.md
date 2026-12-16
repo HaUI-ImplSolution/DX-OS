@@ -27,7 +27,7 @@ A token issued to the client of the model authoring service (`dxos-authoring`) m
 
 - `GET /api/v1/models`, `/models/schema`, `/families`, `/templates`, `/{model}/versions`, `/{model}/versions/{version}`.
 - `POST /api/v1/models/plan`, `/merge`, `/diagram`.
-- The draft APIs `/api/v1/model-drafts`, except applying and discarding; still according to the roles of the user.
+- The draft APIs `/api/v1/model-drafts`, except applying and discarding, running the scenario of a draft included; still according to the roles of the user.
 
 ## Models
 
@@ -37,6 +37,7 @@ A token issued to the client of the model authoring service (`dxos-authoring`) m
 | `POST /api/v1/models/merge` | Merge a file that has `extends` with a template of the library and return the complete file for preview, without saving; `plan` and `apply` merge the same way | ADMIN |
 | `POST /api/v1/models/upgrade` | Run the migrations in sequence up to the current format and return the content for preview, without saving the file | ADMIN |
 | `POST /api/v1/models/{model}/rollback/plan`, `/rollback` | Preview and go back to the previous version | ADMIN |
+| `PUT /api/v1/models/{model}/scenario` | Keep the test scenario of the running version, the body being the Arazzo file; an empty body removes it; no new version. A version and the template library answer with `scenario` | ADMIN |
 | `POST /api/v1/models/{model}/resume`, `/abandon` | Finish or abandon an apply that stopped halfway | ADMIN |
 | `POST /api/v1/models/{model}/retire`, `/reopen` | Retire a model (readable, not writable, no new versions) or reopen it; repeating answers `unchanged` | ADMIN |
 | `POST /api/v1/models/{model}/remove/plan`, `/remove?confirm={model}` | Preview and remove a model for good; `confirm` must be the model name, and open records answer `409` | ADMIN |

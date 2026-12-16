@@ -22,7 +22,7 @@ import {
 import { useGetIdentity, useListContext, useRefresh, useUnselectAll } from "react-admin";
 import { takeAction } from "./api";
 import { TONES } from "./StatusChip";
-import type { EntityMeta, ProcessAction } from "./types";
+import { type EntityMeta, type ProcessAction, processOf } from "./types";
 import { t, ta } from "../shell/t";
 
 // A batch is capped and sent a few at a time, so it stays inside the rate limit of the gateway.
@@ -50,24 +50,28 @@ export default function BulkActions({ model, entity }: Props) {
   const [note, setNote] = useState("");
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const [outcomes, setOutcomes] = useState<Outcome[] | null>(null);
-  const process = entity.process;
-  if (!process) return null;
+  if (!entity.process) return null;
 
   const me = identity?.id;
   const selected = (data ?? []).filter((record) => selectedIds.includes(record.id));
   const tooMany = selectedIds.length > MAX_BATCH;
 
-  // An action is offered when it fits every selected record this page shows.
-  const offered = process.actions.filter(
+  // An action is offered when it fits every selected record this page shows, as the rules each of
+  // them runs set it: records of different versions of the rules are offered what they share.
+  const offered = entity.process.actions.filter(
     (action) =>
       action.by === "HANDLER" &&
       entity.handlerActions?.includes(action.name) === true &&
-      selected.every(
-        (record) =>
-          action.from.includes(record.status) &&
-          (process.allowSelfDecision || record.created_by !== me) &&
-          (!record.assignee || record.assignee === me),
-      ),
+      selected.every((record) => {
+        const rules = processOf(entity, record);
+        const theirs = rules?.actions.find((candidate) => candidate.name === action.name);
+        return (
+          theirs?.by === "HANDLER" &&
+          theirs.from.includes(record.status) &&
+          (rules?.allowSelfDecision || record.created_by !== me) &&
+          (!record.assignee || record.assignee === me)
+        );
+      }),
   );
 
   const openNote = (action: ProcessAction) => {

@@ -503,7 +503,7 @@ class ModelDiffTest {
   }
 
   @Test
-  void stepsOfTheProcessThatChangeAreReportedAndCheckTheStatusOfTheRows() {
+  void stepsOfTheProcessThatChangeAreReportedAndLeaveTheRowsToTheirOwnRules() {
     String own =
         "{family: approval, handler: A, states: {extra: {label: Extra}}, actions: {go: {label:"
             + " Go, from: [submitted], to: extra}, back: {label: Back, from: [extra], to:"
@@ -512,21 +512,19 @@ class ModelDiffTest {
     ModelDiff diff = diff(process(PROCESS), process(own));
 
     assertEquals(Level.SAFE, change(diff, "CHANGE_FLOW").level());
-    assertEquals("status", diff.checks.get(0).column());
-    assertEquals(Rule.OPTIONS, diff.checks.get(0).rule());
-    assertTrue(diff.checks.get(0).options().contains("extra"));
+    assertTrue(diff.checks.isEmpty());
   }
 
   @Test
-  void aFinalStateThatStopsBeingFinalCannotHoldRows() {
+  void aFinalStateThatStopsBeingFinalIsAFlowChangeAndNothingMore() {
     String reopen =
         "{family: approval, handler: A, states: {rejected: {terminal: false}},"
             + " actions: {again: {label: Again, from: [rejected], to: submitted}}}";
 
     ModelDiff diff = diff(process(PROCESS), process(reopen));
 
-    assertFalse(diff.checks.get(0).options().contains("rejected"));
-    assertTrue(diff.checks.get(0).options().contains("approved"));
+    assertEquals(Level.SAFE, change(diff, "CHANGE_FLOW").level());
+    assertTrue(diff.checks.isEmpty());
   }
 
   @Test

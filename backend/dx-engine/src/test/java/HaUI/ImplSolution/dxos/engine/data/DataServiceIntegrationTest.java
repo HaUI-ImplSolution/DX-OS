@@ -8,7 +8,10 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 import HaUI.ImplSolution.dxos.core.api.dto.PageResponse;
 import HaUI.ImplSolution.dxos.core.api.exception.ActionNotAllowedException;
@@ -25,6 +28,8 @@ import HaUI.ImplSolution.dxos.engine.process.BookingGuard;
 import HaUI.ImplSolution.dxos.engine.process.Deadlines;
 import HaUI.ImplSolution.dxos.engine.process.ProcessRules;
 import HaUI.ImplSolution.dxos.engine.process.ProcessService;
+import HaUI.ImplSolution.dxos.engine.registry.ModelRegistry;
+import HaUI.ImplSolution.dxos.engine.registry.RecordRules;
 import HaUI.ImplSolution.dxos.model.Model;
 import HaUI.ImplSolution.dxos.model.ModelParser;
 import java.time.Clock;
@@ -155,6 +160,13 @@ class DataServiceIntegrationTest {
             POSTGRES.getUsername(),
             POSTGRES.getPassword());
     new JdbcTemplate(inSchema).execute(DdlGenerator.desiredState(model, Map.of()));
+    ModelRegistry registry = mock(ModelRegistry.class);
+    when(registry.rulesOf(any(), any(), anyInt()))
+        .thenAnswer(
+            call ->
+                new RecordRules(
+                    call.getArgument(0), ((Model.Entity) call.getArgument(1)).process()));
+    when(registry.versionsOf(any(), any())).thenReturn(Set.of(0));
     DataSourceTransactionManager transactions = new DataSourceTransactionManager(source);
     chain = new HistoryChain(jdbc, transactions);
     EventLog events =
@@ -174,6 +186,7 @@ class DataServiceIntegrationTest {
             new RecordCodes(new NamedParameterJdbcTemplate(source), clock),
             new Deadlines(clock),
             new WebLinks("", "core"),
+            registry,
             transactions);
   }
 

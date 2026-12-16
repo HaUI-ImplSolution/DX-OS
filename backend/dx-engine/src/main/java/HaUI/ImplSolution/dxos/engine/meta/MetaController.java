@@ -65,6 +65,10 @@ public class MetaController {
       List<String> handlerActions,
       Model.Ui ui,
       List<DocumentMeta> documents,
+      // The version of the process rules that new records carry, and the earlier versions that
+      // records still carry, each with the rules as those records run them.
+      Integer processVersion,
+      Map<Integer, ProcessInfo> processVersions,
       // The parsed tasks expose their resolved engine and classifier name to assistant clients.
       Map<String, Model.AiTask> aiTasks) {}
 
@@ -176,21 +180,18 @@ public class MetaController {
                         f.requiredWhen(),
                         f.format()))
             .toList();
-    ProcessInfo process =
-        entity.process() == null
-            ? null
-            : new ProcessInfo(
-                entity.process().family(),
-                entity.process().handlers(),
-                entity.process().allowSelfDecision(),
-                entity.process().deadline() == null
-                    ? null
-                    : entity.process().deadline().toSeconds(),
-                ProcessInfo.EscalationInfo.of(entity.process().escalations()),
-                entity.process().booking(),
-                entity.process().definition().states(),
-                entity.process().definition().actions(),
-                effects(entity));
+    ProcessInfo process = entity.process() == null ? null : processInfo(entity);
+    Integer current = entity.process() == null ? null : registry.processVersion(model, entity);
+    Map<Integer, ProcessInfo> older = new LinkedHashMap<>();
+    if (entity.process() != null) {
+      for (int version : registry.versionsOf(model, entity)) {
+        if (version != current) {
+          older.put(
+              version,
+              processInfo(entity.withProcess(registry.rulesOf(model, entity, version).process())));
+        }
+      }
+    }
     String unitField = entity.unitField().map(Model.Field::name).orElse(null);
     return new EntityMeta(
         entity.name(),
@@ -209,7 +210,22 @@ public class MetaController {
         entity.documents().stream()
             .map(d -> new DocumentMeta(d.name(), d.label(), d.when()))
             .toList(),
+        current,
+        older,
         entity.aiTasks());
+  }
+
+  private ProcessInfo processInfo(Entity entity) {
+    return new ProcessInfo(
+        entity.process().family(),
+        entity.process().handlers(),
+        entity.process().allowSelfDecision(),
+        entity.process().deadline() == null ? null : entity.process().deadline().toSeconds(),
+        ProcessInfo.EscalationInfo.of(entity.process().escalations()),
+        entity.process().booking(),
+        entity.process().definition().states(),
+        entity.process().definition().actions(),
+        effects(entity));
   }
 
   private Map<String, List<ProcessInfo.Effect>> effects(Entity entity) {
@@ -235,18 +251,24 @@ public class MetaController {
                 LinkedHashMap::new));
   }
 
-  // The actions the roles of the caller may take on a record, as the process rules decide them.
+  // The actions the roles of the caller may take on a record, as the process rules decide them,
+  // under every version of the rules that records carry.
   private List<String> handlerActions(Model model, Entity entity) {
     if (entity.process() == null) {
       return List.of();
     }
     var roles = user.clientRoles(ModelClient.of(model.name()));
-    return entity.process().definition().actions().stream()
-        .filter(
-            action ->
-                action.by() == Actor.HANDLER
-                    && !Collections.disjoint(roles, entity.process().rolesFor(action)))
-        .map(action -> action.name())
+    return registry.versionsOf(model, entity).stream()
+        .map(version -> entity.withProcess(registry.rulesOf(model, entity, version).process()))
+        .flatMap(
+            ruled ->
+                ruled.process().definition().actions().stream()
+                    .filter(
+                        action ->
+                            action.by() == Actor.HANDLER
+                                && !Collections.disjoint(roles, ruled.process().rolesFor(action)))
+                    .map(action -> action.name()))
+        .distinct()
         .toList();
   }
 }

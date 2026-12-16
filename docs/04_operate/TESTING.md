@@ -159,6 +159,7 @@ python3 e2e/api/check_bootstrap.py
 | `check_drafts.py` | Bản nháp mô hình: lưu, xem, xem lại (mục bị bỏ, kế hoạch, dữ kiện), áp dụng bằng API và bằng `dxos model draft`, lưu cảnh báo của lượt rà và báo đã cũ khi nháp hoặc bản đang chạy đổi; từ chối tệp lỗi theo dòng và cột, nháp cũ, lần sửa đã khác, nháp đã đóng và người không phải `ADMIN` |
 | `check_agent.py` | Agent nối qua MCP: tìm nơi đăng nhập từ lời từ chối, đăng nhập PKCE bằng client `dxos-agent` kèm màn hình đồng ý, giữ phiên offline, lưu bản nháp kèm đường dẫn màn xem lại, ở chế độ lõi kèm lệnh xem; token của Agent bị lõi và API tài khoản từ chối, token đổi không gọi được API tài khoản; client khác, trang khác nguồn, người không phải `ADMIN` và đăng nhập bằng mật khẩu bị từ chối; liệt kê và thu hồi phiên Agent của mình và của người khác, phiên chung trình duyệt, Agent bị thu hồi nhận 401 và không làm mới được token, ghi audit |
 | `check_chat.py` | Ô hội thoại của Console: token web mang audience của dịch vụ soạn và vẫn gọi được lõi; hội thoại và lượt rà bản nháp chỉ chạy khi đã cấu hình dịch vụ AI, khóa không lộ, người không phải `ADMIN` bị từ chối; không gọi mô hình nào |
+| `check_rules.py` | Đổi quy trình khi còn hồ sơ mở: hồ sơ cũ chạy nốt theo luật cũ, hồ sơ mới theo luật mới, bản ghi và metadata nêu phiên bản, bỏ quy trình bị từ chối |
 | `check_trial.py` | Chạy thử bản nháp và kịch bản kiểm: kịch bản đạt và hỏng đúng như viết, bản tạm không để lại dấu vết và không ghi vào lịch sử thật, mỗi vai chỉ có quyền của vai, giới hạn ba bản mở, tài khoản khác không dùng được |
 | `check_docs.py` | Mọi endpoint các tài liệu nêu có trong OpenAPI của backend đang chạy, đúng phương thức; `website/static/openapi.json` khớp OpenAPI đang phục vụ |
 | `check_conformance.py` | Rào chắn của lõi giữ với mọi mô hình đã áp dụng (hoặc các mô hình nêu tên): không ghi được `status`, không token thì 401, không đọc được dữ liệu mô hình khác |
@@ -267,10 +268,18 @@ Mỗi mục nêu điều phải thấy; lệnh và biến cấu hình chi tiết
     Sửa một chữ thì cạnh tên tệp hiện "Có thay đổi chưa áp dụng"; áp dụng xong mở lại thì hiện "Chưa sửa gì".
     Thêm hành động, đổi mã trạng thái, bỏ hoặc khôi phục một hành động của mẫu, chọn "Tự khai báo, không dùng mẫu": sơ đồ vẽ lại và YAML giữ nguyên dòng chú thích.
 23. **Hướng dẫn trong trình soạn:** nút "Phạm vi có thể làm" ở mỗi phần của form và bảng "Viết được gì trong tệp" (ở chế độ form chỉ nêu phần đang sửa) nêu hệ thống chấp nhận gì, mở rộng được gì, tự tạo được gì, tên trạng thái và hành động của từng mẫu quy trình; rê chuột lên một khóa trong YAML hiện giải thích tiếng Việt; trình soạn không gạch chân `when`.
-24. **Đổi quy trình khi còn hồ sơ đang mở:** thêm hoặc bỏ trạng thái, đổi `from`, `to`, `by`, `when`, `initial` hay hạn xử lý thì "Xem kế hoạch" báo không đổi được kèm câu tiếng Việt nêu số hồ sơ và không có nút Áp dụng; rút hết hồ sơ rồi xem lại thì có nút Áp dụng.
-    Đổi nhãn, `role` hoặc `handler` thì áp dụng được: vai cũ không thực hiện được nữa, vai mới thực hiện được hồ sơ đang mở.
-    Bỏ `terminal` của trạng thái cuối còn hồ sơ đã đóng thì bị từ chối kèm số dòng vi phạm ở `status`.
-    Thêm `require` vào một hành động (thêm cả trường mới cũng được) thì kế hoạch vẫn `SAFE`, `CHANGE_ACTIONS` nêu hành động và trường, và một dải cảnh báo nêu số hồ sơ đang ở trạng thái nguồn còn thiếu trường; hồ sơ đã đủ trường hoặc đã đóng không được đếm, bỏ `require` thì không có dải cảnh báo.
+24. **Đổi quy trình khi còn hồ sơ đang mở:** áp dụng một mô hình có loại hồ sơ duyệt (`approval`, hạn `48h`) và nộp một hồ sơ.
+    Áp dụng bản mới: thêm trạng thái `checked`, hành động `check` (từ `submitted` sang `checked`), `approve` chỉ từ `checked`, hạn `8h`.
+    - Kế hoạch ở mức SAFE, nêu số hồ sơ đang xử lý và áp dụng được.
+    - Hồ sơ nộp trước vẫn `approve` thẳng được và giữ hạn `48h`.
+    - Hồ sơ nộp sau phải `check` rồi mới `approve`, hạn `8h`.
+    - Bản ghi có `process_version`; danh sách, trang chi tiết và thao tác hàng loạt hiện nút theo luật của từng hồ sơ.
+    - Trạng thái chỉ luật cũ có vẫn hiện đúng tên.
+    - Đổi nhãn, `role`, `handler` hay `require` áp dụng ngay cho cả hồ sơ đang mở.
+    - Thêm `require` vào một hành động: kế hoạch vẫn `SAFE`, `CHANGE_ACTIONS` nêu hành động và trường, dải cảnh báo nêu số hồ sơ ở trạng thái nguồn còn thiếu trường; hồ sơ đã đủ trường hoặc đã đóng không được đếm, bỏ `require` thì không có dải cảnh báo.
+    - Đổi `booking`, hoặc bỏ quy trình khi còn hồ sơ mở, bị từ chối với lý do.
+    - Bỏ một trường mà luật cũ của hồ sơ đang mở còn dùng bị từ chối, kèm số hồ sơ.
+    - Khởi động lại backend: hồ sơ cũ vẫn chạy nốt theo luật lúc nộp.
 25. **Áp dụng dừng dở:** dừng Keycloak (`docker compose stop keycloak`), áp dụng một thay đổi rồi bật lại thì thẻ mô hình hiện "Đang dừng dở" kèm Tiếp tục áp dụng và Hủy bỏ; Tiếp tục thì phiên bản tăng, Hủy bỏ hỏi xác nhận rồi về phiên bản đang chạy.
     Với lần áp dụng đầu dừng dở (`ENGINE_FAULT_APPLY_STEP=ENSURE_CLIENT`) thẻ hiện "Chưa có phiên bản" và Hủy bỏ làm thẻ biến mất.
     Mô hình đã lưu vi phạm luật kiểm: thêm vào `engine.model_version` một phiên bản có `auto_close` gọi hành động `needs_note: true` rồi khởi động lại backend; thẻ của mô hình ở trang **Mô hình** có dải cảnh báo, mô hình vẫn chạy, và áp dụng tệp đã sửa (kèm `base`) xóa cảnh báo.
@@ -365,7 +374,7 @@ Kiểm bằng đúng các lệnh và thao tác trong tài liệu.
     - Hồ sơ tạo 15:00 thứ Hai ở loại hồ sơ `4h` có `handle_by` 10:00 thứ Ba; loại hồ sơ `1d` có `handle_by` 15:00 thứ Ba; hồ sơ tạo chiều thứ Sáu hoặc ngày nghỉ tính từ lần mở cửa kế tiếp; loại hồ sơ không có lịch có `handle_by` đúng bằng lúc tạo cộng hạn.
     - Hành động đưa hồ sơ vào trạng thái chờ xử lý (như `start`) đặt lại `handle_by` theo lịch.
     - `dxos lint` và Xem kế hoạch báo lỗi theo dòng và cột cho lịch không khai, giờ chồng nhau, giờ kết thúc trước giờ bắt đầu, `days` rỗng, ngày nghỉ sai dạng hoặc trùng, và `calendar` không có `deadline`.
-    - Đổi giờ của lịch đang dùng, hoặc bỏ `calendar` khỏi quy trình, ra `CHANGE_CALENDAR` ở mức `SAFE` và bị từ chối khi loại hồ sơ còn hồ sơ đang xử lý; một lịch không quy trình nào dùng mà đổi vẫn ra một dòng `CHANGE_CALENDAR`.
+    - Đổi giờ của lịch đang dùng, hoặc bỏ `calendar` khỏi quy trình, ra `CHANGE_CALENDAR` ở mức `SAFE` và áp dụng được khi loại hồ sơ còn hồ sơ đang xử lý (hồ sơ mở giữ lịch cũ); một lịch không quy trình nào dùng mà đổi vẫn ra một dòng `CHANGE_CALENDAR`.
     - Một tệp `extends` khai lại `office` chỉ với `hours` giữ `days` của mẫu và thêm lịch mới theo tên.
     - Form quy trình (bước Thời hạn) ở trình soạn có ô Lịch làm việc với các lịch đã khai, báo đỏ khi tên lịch chưa khai, và đủ ở tiếng Việt và tiếng Anh.
 51. **Điều kiện nối nhiều phép:** áp dụng một mô hình có loại hồ sơ `loan` với `amount` (number), `kind` (choice `book`, `pen`, `Phần mềm`) và `note` (text), một hành động có `when: "amount > 100 and (kind == book or kind == pen)"` và `note` có `required_when: "amount > 100 and not kind == \"Phần mềm\""`:

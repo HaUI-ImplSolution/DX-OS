@@ -93,6 +93,10 @@ export interface EntityMeta {
   modelVersion?: number | null;
   // Names of the process actions the roles of the user may take.
   handlerActions?: string[];
+  // The version of the process rules that new records carry, and the earlier versions that records
+  // still carry, by version number.
+  processVersion?: number | null;
+  processVersions?: Record<string, ProcessInfo>;
   ui?: EntityUi | null;
   // The print templates of the entity; when lists the states a template is limited to.
   documents?: { name: string; label: string; when: string[] }[];
@@ -181,3 +185,29 @@ export const modelTitle = (name: string) => name.replace(/_/g, " ").replace(/^./
 // The entities a person can see counts of: those with a process that they may read.
 export const statsTargets = (models: ModelMeta[]) =>
   models.flatMap((model) => model.entities.filter((entity) => entity.canRead && entity.hasProcess).map((entity) => ({ model: model.name, entity })));
+
+// A record as the list and the show page hold it; the process rules it runs follow its version.
+type RuledRecord = Record<string, unknown> | null | undefined;
+
+// The process rules a record runs: those of the version it carries, or the latest ones.
+export function processOf(entity: EntityMeta, record?: RuledRecord): ProcessInfo | null {
+  const version = record?.process_version;
+  const earlier = typeof version === "number" ? entity.processVersions?.[String(version)] : undefined;
+  return earlier ?? entity.process;
+}
+
+// Whether the state is final in the rules the record runs.
+export function isClosed(entity: EntityMeta, record?: RuledRecord): boolean {
+  return processOf(entity, record)?.states.find((state) => state.name === record?.status)?.terminal ?? false;
+}
+
+// Every state records can be in: those of the latest rules, then those only an earlier version has.
+export function allStates(entity: EntityMeta): ProcessState[] {
+  const states = [...(entity.process?.states ?? [])];
+  for (const rules of Object.values(entity.processVersions ?? {})) {
+    for (const state of rules.states) {
+      if (!states.some((known) => known.name === state.name)) states.push(state);
+    }
+  }
+  return states;
+}

@@ -134,7 +134,9 @@ Tham số của từng họ mẫu và cách tự khai báo quy trình ở [`docs
 - Một lần áp dụng sinh cả phần mềm lẫn quy trình từ cùng một tệp mô hình: lược đồ, vai Keycloak, quy trình và phiên bản mô hình nằm chung một kế hoạch.
   Lược đồ và Keycloak nằm ngoài giao dịch của Flowable, nên "một lần" nghĩa là một kế hoạch có thứ tự, chạy lại được hoặc quay lui, không phải một giao dịch duy nhất.
 - Kế hoạch cho xem khác biệt của quy trình, kiểm tra không có trạng thái cụt và vai có thật, và báo số bản ghi đang chạy bị ảnh hưởng.
-- Luật của quy trình (người xử lý, hạn xử lý, lịch làm việc của hạn, quyền tự quyết, hành động hoàn tất, đặt chỗ) chỉ đổi được khi thực thể không còn hồ sơ đang xử lý, nên mỗi hồ sơ chỉ chịu một bộ luật từ lúc nộp đến lúc đóng.
+- Luật của quy trình có phiên bản: mỗi hồ sơ có `process_version` và chạy nốt theo luật lúc được nộp, hồ sơ mới theo luật mới.
+  Phiên bản gồm trạng thái, hành động, hạn, lịch, quyền tự quyết và hành động hoàn tất.
+  Nhãn, vai, `require`, người xử lý, `escalate` và `auto_close` áp dụng ngay cho mọi hồ sơ.
   Đổi họ mẫu của một thực thể bị từ chối; muốn đổi hình dạng quy trình thì thêm thực thể mới.
 
 **Họ mẫu tùy biến:**
@@ -342,7 +344,7 @@ Những chỗ khó:
 
 **Phạm vi thay đổi:** lõi làm thêm, đổi tên, xóa trường; thêm quy tắc và báo dữ liệu vi phạm; quay lui cho thay đổi an toàn.
 Đổi kiểu trường bị từ chối kèm giải thích.
-Đổi quy trình khi còn hồ sơ đang chờ bị từ chối; phải hoàn tất hoặc rút hết hồ sơ trước.
+Đổi luật quy trình khi còn hồ sơ đang chờ được áp dụng ngay: hồ sơ đang chờ chạy nốt theo luật cũ, hồ sơ mới theo luật mới.
 
 ### 2. Quy trình không lách được
 

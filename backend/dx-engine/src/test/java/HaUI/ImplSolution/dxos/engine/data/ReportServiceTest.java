@@ -203,8 +203,8 @@ class ReportServiceTest {
         .execute(
             "INSERT INTO "
                 + ticketTable
-                + " (created_by, kind, status) VALUES ('u', 'a', 'submitted'), ('u', 'a', 'submitted'),"
-                + " ('u', 'b', 'approved')");
+                + " (created_by, process_version, kind, status) VALUES ('u', 1, 'a', 'submitted'),"
+                + " ('u', 1, 'a', 'submitted'), ('u', 1, 'b', 'approved')");
 
     List<Map<String, Object>> groups =
         groups(run(ticket, ticketTable, "TRUE", "groupBy", "status"));

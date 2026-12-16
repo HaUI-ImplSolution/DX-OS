@@ -80,7 +80,9 @@ Các bảo đảm:
 - Tệp không đổi vẫn được so với bảng và Keycloak thật: thứ bị mất thành thay đổi `REPAIR_*` (action `repair`), chạy bằng chính các bước trên và không tăng phiên bản; bảng hoặc cột thừa bị từ chối.
   Việc kiểm chỉ chạy khi xem kế hoạch hoặc áp dụng, không chạy lúc backend khởi động.
 - `POST /api/v1/models/{model}/rollback` đi qua đúng đường này với nội dung phiên bản trước và ghi thành phiên bản mới.
-- Lõi từ chối vai `ADMIN` của nền tảng, thay đổi người xử lý, hạn xử lý, quyền tự quyết, hành động hoàn tất hay đặt chỗ khi thực thể còn hồ sơ đang xử lý, và xóa thực thể còn hồ sơ đang chạy quy trình.
+- Lõi từ chối vai `ADMIN` của nền tảng, đổi `booking` hoặc bỏ quy trình khi thực thể còn hồ sơ đang xử lý, và xóa thực thể còn hồ sơ đang chạy quy trình.
+- Các luật khác của quy trình đổi được khi còn hồ sơ đang xử lý: hồ sơ đó chạy nốt theo luật lúc được nộp, hồ sơ mới theo luật mới.
+- Bỏ trường, vai hay đơn vị mà luật cũ của hồ sơ đang mở còn dùng bị từ chối.
 
 ### Giữ mô hình và áp dụng dở
 

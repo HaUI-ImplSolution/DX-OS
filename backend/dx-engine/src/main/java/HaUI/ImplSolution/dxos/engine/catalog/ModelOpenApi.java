@@ -515,12 +515,27 @@ public class ModelOpenApi {
             .readOnly(true)
             .description("Page of the record on the web app; absent when there is no web app"));
     if (entity.hasProcess()) {
-      List<String> states = entity.process().states().stream().map(state -> state.name()).toList();
+      // A record that still runs earlier rules can be in a state only those rules have.
+      List<String> states =
+          java.util.stream.Stream.concat(
+                  entity.process().states().stream(),
+                  entity.processVersions().values().stream()
+                      .flatMap(rules -> rules.states().stream()))
+              .map(state -> state.name())
+              .distinct()
+              .toList();
       schema.addProperty("status", new StringSchema()._enum(states).readOnly(true));
       schema.addProperty("assignee", new StringSchema().nullable(true).readOnly(true));
       schema.addProperty("decided_by", new StringSchema().nullable(true).readOnly(true));
       schema.addProperty("decided_at", new DateTimeSchema().nullable(true).readOnly(true));
       schema.addProperty("handle_by", new DateTimeSchema().nullable(true).readOnly(true));
+      schema.addProperty(
+          "process_version",
+          new IntegerSchema()
+              .readOnly(true)
+              .description(
+                  "Version of the model whose process rules the record runs; see processVersions"
+                      + " of the entity metadata"));
       schema.addProperty("overdue", new BooleanSchema().readOnly(true));
       schema.addExtension(
           "x-dxos-process", Json.mapper().convertValue(entity.process(), Object.class));

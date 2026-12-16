@@ -62,7 +62,7 @@ import { MAX_TEXT_LENGTH } from "./api";
 import { conditionMet, conditionText } from "./condition";
 import { PersonField, PersonInput } from "./people";
 import { StatusChip } from "./StatusChip";
-import { modelTitle, resourceName, type EntityMeta, type FieldMeta, type ModelMeta } from "./types";
+import { isClosed, modelTitle, resourceName, type EntityMeta, type FieldMeta, type ModelMeta } from "./types";
 import PageHeader, { BackLink } from "../shell/PageHeader";
 import { useLeave } from "../shell/back";
 import { t } from "../shell/t";
@@ -331,7 +331,7 @@ function codeOf(entity: EntityMeta, record: Record<string, unknown>): string | n
 
 function ShowActions({ model, entity }: { model: string; entity: EntityMeta }) {
   const record = useRecordContext();
-  const closed = entity.process?.states.find((state) => state.name === record?.status)?.terminal ?? false;
+  const closed = isClosed(entity, record);
   return (
     <Box sx={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 0.5 }}>
       {entity.canWrite && !closed && <EditButton label={t("Sửa")} />}

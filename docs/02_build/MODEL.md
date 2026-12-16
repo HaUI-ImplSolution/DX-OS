@@ -442,10 +442,20 @@ Khối `process` của một loại hồ sơ khai báo cách hồ sơ được x
 
 | Thay đổi | Kết quả |
 |---|---|
-| Đổi trạng thái đầu, thêm hoặc bỏ trạng thái, đổi `from`, `to`, `by` hay `when` của một hành động, khi còn hồ sơ chưa ở trạng thái cuối | Kế hoạch bị từ chối |
-| Bỏ một trạng thái còn hồ sơ nằm ở đó, hoặc bỏ `terminal` của trạng thái còn hồ sơ đã đóng | Bị từ chối, vì hồ sơ đã đóng không chạy tiếp được |
-| Đổi nhãn, `role`, `require`, các trạng thái của `withdraw` hay danh sách `handler` | An toàn, có hiệu lực ngay, kể cả với hồ sơ đang mở |
+| Trạng thái, hành động (`from`, `to`, `by`, `when`), `deadline`, `calendar`, `allow_self_decision`, hành động hoàn tất | An toàn; hồ sơ đang mở giữ luật cũ |
+| Bỏ trường, vai hay đơn vị mà luật cũ của hồ sơ đang mở còn dùng | Bị từ chối, kèm số hồ sơ |
+| Nhãn, `role`, `require`, `needs_note`, `check`, `withdraw`, `handler`, `escalate`, `auto_close` | An toàn; áp dụng ngay cho cả hồ sơ đang mở |
+| `booking`, hoặc bỏ cả quy trình của thực thể | Bị từ chối khi còn hồ sơ đang mở |
 | Thêm `require` cho một hành động | An toàn, nhưng hồ sơ đang chờ ở trạng thái nguồn mà còn thiếu trường đó (trống hoặc chỉ có khoảng trắng cũng là thiếu) bị hành động từ chối cho đến khi bổ sung; kế hoạch nêu hành động, trường và số hồ sơ như vậy ở `impacts` |
+
+**Hồ sơ đang mở chạy nốt theo luật cũ**
+
+- Mỗi hồ sơ có trường `process_version`: phiên bản mô hình mà luật quy trình đổi lần cuối trước khi hồ sơ được nộp.
+- Hồ sơ đang mở chạy nốt theo luật của phiên bản đó.
+- Hồ sơ nộp sau khi đổi theo luật mới.
+- Nhãn, vai, `require` và các mục áp dụng ngay lấy từ phiên bản mới nhất, nên mọi hồ sơ đều thấy.
+- Trạng thái chỉ luật cũ có vẫn hiện đúng tên, và hồ sơ ở đó vẫn xử lý được.
+- Metadata của thực thể (`GET /api/v1/meta/models/{model}/entities/{entity}`) trả `processVersion` cho hồ sơ mới và `processVersions` cho luật của các phiên bản còn hồ sơ.
 
 **Ví dụ**
 
@@ -507,7 +517,7 @@ entities:
 
 **Đổi lịch**
 
-- Đổi lịch của quy trình, hoặc đổi giờ, ngày làm, ngày nghỉ của một lịch, là thay đổi `SAFE` (`CHANGE_CALENDAR`) và bị từ chối khi còn hồ sơ mở, như đổi `deadline`.
+- Đổi lịch của quy trình, hoặc đổi giờ, ngày làm, ngày nghỉ của một lịch, là thay đổi `SAFE` (`CHANGE_CALENDAR`) và áp dụng được khi còn hồ sơ mở, như đổi `deadline`: hồ sơ mở giữ lịch của luật cũ.
 - Một lịch không quy trình nào dùng vẫn được lưu.
 - `extends` ghép `calendars` theo tên lịch.
 

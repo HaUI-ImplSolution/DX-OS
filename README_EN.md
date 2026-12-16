@@ -122,9 +122,8 @@ How to walk through one round of filing, handling and approving is in [`docs/01_
 **Product**
 
 - The business assistant only suggests a value for one field, and the user confirms before saving; it works for a few of the shipped templates, a new business needs its own data and training, its accuracy was measured on sentences the team wrote and not on real cases, and there is no question answering over internal knowledge.
-- Authoring a model with AI needs an AI service or the agent of the user, and the platform ships neither; a draft can miss the intent, so whoever applies it has to read it, and a draft cannot be tried out before applying.
+- Authoring a model with AI needs an AI service or the agent of the user, and the platform ships neither; a draft can miss the intent, so whoever applies it has to read it and should try the draft out before applying.
 - An install runs on one machine with Docker Compose and the core does not run as several replicas; Windows users run the Linux version in WSL2 with Docker Desktop.
-- Some model changes, such as deadlines, states and actions, can be applied only when the entity has no case in progress; the plan says so beforehand and refuses the change otherwise.
 - The tamper-evident history detects edits and does not prevent them; someone who can edit both the database and the file store is exposed only by comparing with the hash a webhook receiver has kept.
 - Search covers the text fields of a case only, not the content of attached files.
 - A change to the role of a signed-in user takes effect after about 5 minutes at most.

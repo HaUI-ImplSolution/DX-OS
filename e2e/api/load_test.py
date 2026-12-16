@@ -321,10 +321,13 @@ def prepare(seed):
         code, out = psql(f"select count(*) from m_{MODEL_NAME}.ticket")
         have = int(out) if code == 0 and out.isdigit() else 0
         if have < seed:
-            code, out = psql(f"insert into m_{MODEL_NAME}.ticket (created_by, title, status) "
-                             f"select 'seed-' || (g % 50), 'seed ' || g, 'submitted' "
+            code, out = psql(f"insert into m_{MODEL_NAME}.ticket (created_by, process_version, title, status) "
+                             f"select 'seed-' || (g % 50), {STAMP}, 'seed ' || g, 'submitted' "
                              f"from generate_series(1, {seed - have}) g")
             assert code == 0, out
+
+
+STAMP = f"(select version from engine.process_version where model = '{MODEL_NAME}' and entity = 'ticket')"
 
 
 def reset_data(seed):
@@ -339,8 +342,8 @@ def reset_data(seed):
         "OR table_name LIKE 'act\\_hi\\_%' OR table_name IN ('record_event', 'outbox', 'idempotency')) "
         "LOOP EXECUTE 'TRUNCATE ' || t || ' CASCADE'; END LOOP; END $$")
     assert code == 0, out
-    code, out = psql(f"insert into m_{MODEL_NAME}.ticket (created_by, title, status) "
-                     f"select 'seed-' || (g % 50), 'seed ' || g, 'submitted' from generate_series(1, {seed}) g")
+    code, out = psql(f"insert into m_{MODEL_NAME}.ticket (created_by, process_version, title, status) "
+                     f"select 'seed-' || (g % 50), {STAMP}, 'seed ' || g, 'submitted' from generate_series(1, {seed}) g")
     assert code == 0, out
     code, out = psql("analyze")
     assert code == 0, out

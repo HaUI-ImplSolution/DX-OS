@@ -442,10 +442,20 @@ The `process` block of an entity declares how a record is handled.
 
 | Change | Result |
 |---|---|
-| Changing the initial state, adding or removing a state, or changing `from`, `to`, `by` or `when` of an action, while records are not yet in a final state | The plan is refused |
-| Removing a state that still has records in it, or removing `terminal` from a state that has closed records | Refused, because a closed record cannot continue |
-| Changing a label, `role`, `require`, the states of `withdraw` or the `handler` list | Safe and takes effect at once, even for open records |
+| States, actions (`from`, `to`, `by`, `when`), `deadline`, `calendar`, `allow_self_decision`, completion action | Safe; open records keep the old rules |
+| Removing a field, role or unit that the old rules of open records still use | Refused, with the number of records |
+| Labels, `role`, `require`, `needs_note`, `check`, `withdraw`, `handler`, `escalate`, `auto_close` | Safe; applies at once, even to open records |
+| `booking`, or removing the whole workflow of an entity | Refused while records are open |
 | Adding `require` to an action | Safe, but a record waiting in the source state of the action that still lacks that field (empty or only spaces counts as lacking) is refused by the action until it is filled in; the plan names the action, the field and the number of such records in `impacts` |
+
+**Open records finish under the old rules**
+
+- Each record has a `process_version` field: the model version in which the workflow rules last changed before the record was submitted.
+- An open record finishes under the rules of that version.
+- A record submitted after the change follows the new rules.
+- Labels, roles, `require` and the other items that apply at once come from the newest version, so every record sees them.
+- A state that only the old rules have still shows with its name, and records in it can still be handled.
+- The entity metadata (`GET /api/v1/meta/models/{model}/entities/{entity}`) returns `processVersion` for new records and `processVersions` for the rules of the versions that still have records.
 
 **Examples**
 
@@ -507,7 +517,7 @@ entities:
 
 **Changing a calendar**
 
-- Changing the calendar of a workflow, or the hours, working days or days off of a calendar, is a `SAFE` change (`CHANGE_CALENDAR`) and is refused while records are open, like changing `deadline`.
+- Changing the calendar of a workflow, or the hours, working days or days off of a calendar, is a `SAFE` change (`CHANGE_CALENDAR`) and is applied while records are open, like changing `deadline`: open records keep the calendar of their old rules.
 - A calendar that no workflow uses is still stored.
 - `extends` merges `calendars` by calendar name.
 

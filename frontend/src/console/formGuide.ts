@@ -94,7 +94,7 @@ export const GUIDE: Record<Section, Guide> = {
       t("Đặt hạn xử lý, tự đóng hồ sơ bằng một hành động của người nộp, cho phép người tạo tự quyết định, thêm hành động hoàn tất."),
       t("Gắn lịch làm việc đã khai ở đầu tệp (calendars) để hạn xử lý chỉ đếm trong giờ làm và bỏ qua ngày nghỉ; báo leo thang và nhắc sắp đến hạn vẫn tính theo giờ thường."),
       t("Báo thêm vai khác khi hồ sơ quá hạn mà chưa ai xử lý: tối đa 5 cấp, mỗi cấp nhắc lại được; chỉ ghi lịch sử và gửi thông báo, không đổi trạng thái hay người giữ hồ sơ."),
-      t("Đổi trạng thái hoặc hành động khi còn hồ sơ đang xử lý thì bị từ chối; đổi nhãn, vai, trường bắt buộc, các cấp báo leo thang thì áp dụng ngay; đổi hạn hoặc lịch làm việc khi còn hồ sơ đang xử lý cũng bị từ chối."),
+      t("Đổi trạng thái, hành động, hạn hoặc lịch làm việc: hồ sơ đang xử lý chạy nốt theo luật cũ, hồ sơ mới theo luật mới; đổi nhãn, vai, trường bắt buộc, các cấp báo leo thang thì áp dụng ngay cho mọi hồ sơ."),
     ],
     creates: [
       t("Quy trình hoàn toàn mới, không dựa mẫu nào: tự khai báo states, actions và trạng thái ban đầu (initial)."),
@@ -225,7 +225,7 @@ export const SCHEMA_HELP: Record<string, string> = {
   "entities.process.actions.require": t("Trường bắt buộc điền trước khi thực hiện hành động: một trường hoặc danh sách trường (không phải trường file)."),
   "entities.process.allow_self_decision": t("true nếu người tạo hồ sơ được tự xử lý hồ sơ của mình."),
   "entities.process.deadline": t("Thời gian vai xử lý có để xử lý, quá hạn thì bị đánh dấu. Số kèm m (phút), h (giờ) hoặc d (ngày), ví dụ 90m, 72h, 3d. Khi quy trình có calendar, m và h đếm giờ làm còn d là số ngày làm."),
-  "entities.process.calendar": t("Tên một lịch đã khai ở calendars. Hạn xử lý chỉ đếm trong giờ làm của lịch và bỏ qua ngày nghỉ; không khai thì đếm liên tục. Đổi khi còn hồ sơ đang xử lý bị từ chối."),
+  "entities.process.calendar": t("Tên một lịch đã khai ở calendars. Hạn xử lý chỉ đếm trong giờ làm của lịch và bỏ qua ngày nghỉ; không khai thì đếm liên tục. Hồ sơ đang xử lý giữ lịch cũ."),
   "entities.ui": t("Cách loại hồ sơ hiện trên màn hình: icon, menu, list, form và hints. Không khai thì giao diện dựng theo thứ tự các trường. Chỉ chọn trong những gì giao diện đã có, không đổi quyền."),
   "entities.ui.icon": t("Biểu tượng của loại hồ sơ trong menu, chọn trong danh sách có sẵn."),
   "entities.ui.menu": t("Chỗ của loại hồ sơ trong menu: group gom loại hồ sơ thành một nhóm, order là thứ tự."),

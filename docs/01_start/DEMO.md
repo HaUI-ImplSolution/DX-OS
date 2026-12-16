@@ -139,7 +139,7 @@ Cách chặn bằng bên nhận giữ hash ở [`examples/history-witness`](../.
 |---|---|---|
 | Thêm một trường, ví dụ `branch: {type: text, label: Chi nhánh}` | `SAFE` | Áp dụng được, không build lại |
 | Bỏ trường đó | `LOSS` | `dxos apply` từ chối; chỉ làm khi gõ rõ `--accept LOSS` |
-| Đổi hạn xử lý `deadline: 2m` thành `8h` khi còn phiếu chưa đóng | Bị từ chối | "Cannot change CHANGE_DEADLINE for ticket while 1 records are still open" |
+| Đổi hạn xử lý `deadline: 2m` thành `8h` khi còn phiếu chưa đóng | `SAFE` | Áp dụng được; phiếu đang mở giữ hạn cũ |
 
 Kế hoạch báo lỗi ở một dòng: đọc lỗi (nó chỉ đúng dòng và cột), sửa rồi bấm lại.
 Không áp dụng khi chưa rõ kế hoạch.

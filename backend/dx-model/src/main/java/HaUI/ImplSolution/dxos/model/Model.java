@@ -114,6 +114,7 @@ public record Model(
     public static final int MAX_BLOCKS = 60;
     public static final int MAX_TEXT = 2000;
     public static final int MAX_FILE = 80;
+    public static final int MAX_COLUMNS = 8;
     public static final int MAX_SIGNATURES = 4;
     public static final Pattern PLACEHOLDER = Pattern.compile("\\{\\{([a-z][a-z0-9_]*)}}");
 
@@ -123,7 +124,7 @@ public record Model(
     }
 
     // One part of the page, written as a mapping with one key: heading, text, fields or signatures.
-    public sealed interface Block permits Heading, Text, Fields, Signatures {}
+    public sealed interface Block permits Heading, Text, Fields, Lines, Signatures {}
 
     public record Heading(String text) implements Block {}
 
@@ -133,6 +134,13 @@ public record Model(
     // A table of label and value for each named field.
     public record Fields(List<String> fields) implements Block {
       public Fields {
+        fields = List.copyOf(fields);
+      }
+    }
+
+    // A table of the records of a child entity that belong to the printed one, a column per field.
+    public record Lines(String entity, List<String> fields) implements Block {
+      public Lines {
         fields = List.copyOf(fields);
       }
     }

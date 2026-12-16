@@ -6,15 +6,24 @@ import HaUI.ImplSolution.dxos.core.api.dto.ApiResponse;
 import HaUI.ImplSolution.dxos.core.api.dto.PageResponse;
 import HaUI.ImplSolution.dxos.core.api.exception.ResourceNotFoundException;
 import HaUI.ImplSolution.dxos.core.identity.KeycloakAdminClient.Person;
+import HaUI.ImplSolution.dxos.engine.exception.ModelValidationException;
 import HaUI.ImplSolution.dxos.engine.registry.ModelRegistry;
+import HaUI.ImplSolution.dxos.engine.write.RecordWriter;
 import HaUI.ImplSolution.dxos.model.Model;
 import HaUI.ImplSolution.dxos.model.Model.Entity;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -25,6 +34,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.multipart.MultipartHttpServletRequest;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 @RestController
 @RequestMapping("/api/v1/data/{model}/{entity}")
@@ -42,18 +55,24 @@ public class DataController {
   private final IdempotencyService idempotency;
   private final DataQualityService quality;
   private final ReportService report;
+  private final RecordWriter writer;
+  private final ObjectMapper json;
 
   public DataController(
       ModelRegistry registry,
       DataService service,
       IdempotencyService idempotency,
       DataQualityService quality,
-      ReportService report) {
+      ReportService report,
+      RecordWriter writer,
+      ObjectMapper json) {
     this.registry = registry;
     this.service = service;
     this.idempotency = idempotency;
     this.quality = quality;
     this.report = report;
+    this.writer = writer;
+    this.json = json;
   }
 
   @GetMapping
@@ -184,7 +203,34 @@ public class DataController {
             "create",
             model + "/" + entity,
             body,
-            () -> service.create(m, entity(m, entity), body)),
+            () -> writer.create(m, entity(m, entity), body, Map.of())),
+        response);
+  }
+
+  @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+  @Operation(
+      summary = "Create a record with its files",
+      description =
+          "The form carries `record`, the JSON body of a create, and the files: a part named"
+              + " after a file field of the entity, or entity.index.field for a line of"
+              + " `_lines`. Everything is written or nothing is.")
+  public ApiResponse<Map<String, Object>> createWithFiles(
+      @PathVariable String model,
+      @PathVariable String entity,
+      @RequestParam String record,
+      MultipartHttpServletRequest request,
+      @RequestHeader(value = IdempotencyService.HEADER, required = false) String key,
+      HttpServletResponse response) {
+    Model m = registry.requireWritable(model);
+    Map<String, Object> body = parse(record);
+    Map<String, List<MultipartFile>> files = request.getMultiFileMap();
+    return answer(
+        idempotency.once(
+            key,
+            "create",
+            model + "/" + entity,
+            Map.of("record", body, "files", digests(files)),
+            () -> writer.create(m, entity(m, entity), body, files)),
         response);
   }
 
@@ -204,12 +250,73 @@ public class DataController {
       @PathVariable String entity,
       @PathVariable long id,
       @RequestBody Map<String, Object> body) {
+    return change(model, entity, id, body, Map.of());
+  }
+
+  @RequestMapping(
+      value = "/{id}",
+      method = {RequestMethod.PUT, RequestMethod.PATCH},
+      consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+  @Operation(
+      summary = "Change a record and attach files",
+      description =
+          "The form carries `record`, the JSON body of a change, and the files, named as for a"
+              + " create with files.")
+  public ApiResponse<Map<String, Object>> updateWithFiles(
+      @PathVariable String model,
+      @PathVariable String entity,
+      @PathVariable long id,
+      @RequestParam String record,
+      MultipartHttpServletRequest request) {
+    return change(model, entity, id, parse(record), request.getMultiFileMap());
+  }
+
+  private ApiResponse<Map<String, Object>> change(
+      String model,
+      String entity,
+      long id,
+      Map<String, Object> body,
+      Map<String, List<MultipartFile>> files) {
     Model m = registry.requireWritable(model);
     RecordPreconditions conditions = RecordPreconditions.from(body);
     registry.checkVersion(model, conditions.modelVersion());
     Map<String, Object> fields = new LinkedHashMap<>(body);
     fields.remove("modelVersion");
-    return ApiResponse.success(service.update(m, entity(m, entity), id, fields));
+    return ApiResponse.success(writer.update(m, entity(m, entity), id, fields, files));
+  }
+
+  @SuppressWarnings("unchecked")
+  private Map<String, Object> parse(String record) {
+    try {
+      return json.readValue(record, Map.class);
+    } catch (JacksonException e) {
+      throw new ModelValidationException("record", "is not a JSON object");
+    }
+  }
+
+  // The files of a request as they enter the hash of its Idempotency-Key.
+  private static List<String> digests(Map<String, List<MultipartFile>> files) {
+    List<String> digests = new ArrayList<>();
+    new TreeMap<>(files)
+        .forEach(
+            (part, uploads) ->
+                uploads.forEach(
+                    upload -> {
+                      try {
+                        digests.add(
+                            part
+                                + " "
+                                + upload.getOriginalFilename()
+                                + " "
+                                + HexFormat.of()
+                                    .formatHex(
+                                        MessageDigest.getInstance("SHA-256")
+                                            .digest(upload.getBytes())));
+                      } catch (IOException | NoSuchAlgorithmException e) {
+                        throw new ModelValidationException(part, "cannot be read");
+                      }
+                    }));
+    return digests;
   }
 
   @DeleteMapping("/{id}")

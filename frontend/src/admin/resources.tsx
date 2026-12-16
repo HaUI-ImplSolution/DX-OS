@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 // SPDX-License-Identifier: Apache-2.0
-import { Fragment } from "react";
+import { Fragment, useRef } from "react";
 import {
   AutocompleteInput,
   BooleanField,
@@ -14,6 +14,8 @@ import {
   FormDataConsumer,
   Edit,
   EditButton,
+  FileField,
+  FileInput,
   FilterButton,
   FunctionField,
   List,
@@ -58,7 +60,8 @@ import ExportCsvButton from "./ExportCsvButton";
 import KanbanBoard from "./KanbanBoard";
 import PrintButton from "./PrintButton";
 import RecordAssistant from "../assistant/RecordAssistant";
-import { MAX_TEXT_LENGTH } from "./api";
+import { MAX_TEXT_LENGTH, MAX_UPLOAD_BYTES } from "./api";
+import { ChildPanels, LineFileInput, LineInputs, lineEntities, lineSource, prepareWrite, useLines, useParentClosed } from "./lines";
 import { conditionMet, conditionText } from "./condition";
 import { PersonField, PersonInput } from "./people";
 import { StatusChip } from "./StatusChip";
@@ -185,12 +188,50 @@ function outputField(field: FieldMeta, catalog: Catalog) {
 // Columns a list has but hides until the model file or the person asks for them.
 const EXTRA_COLUMNS = ["assignee", "created_at", "updated_at"];
 
+// A file chosen on the form is sent with the record.
+function fileInput(field: FieldMeta, hint: string | undefined) {
+  return (
+    <FileInput
+      key={field.name}
+      source={field.name}
+      label={field.label}
+      maxSize={MAX_UPLOAD_BYTES}
+      validate={field.required ? required() : undefined}
+      helperText={hint}
+    >
+      <FileField source="src" title="title" />
+    </FileInput>
+  );
+}
+
+// Which file fields a form takes: all of them on a new record, none on an edit, where files have
+// their own panel, and on a line only while the line is new.
+type FileMode = "all" | "none" | "line";
+
 // The inputs of a form: in the groups the model file declares, with the fields it did not list last.
-function formInputs(entity: EntityMeta, catalog: Catalog) {
-  // A code is made when the record is created and cannot be typed or changed.
-  const fields = entity.fields.filter((field) => field.type !== "code");
+function formInputs(entity: EntityMeta, catalog: Catalog, files: FileMode = "none") {
+  // A code is made when the record is created and cannot be typed or changed. The record a line
+  // belongs to is the one of the form.
+  const fields = entity.fields.filter((field) => field.type !== "code" && !(files === "line" && field.name === entity.ownerVia));
   const input = (field: FieldMeta) =>
-    field.requiredWhen ? (
+    field.type === "file" ? (
+      files === "all" ? (
+        fileInput(field, entity.ui?.hints?.[field.name])
+      ) : files === "line" ? (
+        <FormDataConsumer key={field.name}>
+          {({ scopedFormData }) =>
+            scopedFormData?.id ? null : (
+              <LineFileInput
+                source={field.name}
+                label={field.label}
+                hint={entity.ui?.hints?.[field.name]}
+                validate={field.required ? required() : undefined}
+              />
+            )
+          }
+        </FormDataConsumer>
+      ) : null
+    ) : field.requiredWhen ? (
       <RequiredWhenInput
         key={field.name}
         field={field}
@@ -199,7 +240,7 @@ function formInputs(entity: EntityMeta, catalog: Catalog) {
     ) : (
       inputField(field, catalog, entity.fields, entity.ui?.hints?.[field.name])
     );
-  const groups = entity.ui?.form?.groups;
+  const groups = files === "line" ? undefined : entity.ui?.form?.groups;
   if (!groups || groups.length === 0) return fields.map(input);
   const listed = new Set(groups.flatMap((group) => group.fields));
   const rest = fields.filter((field) => !listed.has(field.name));
@@ -269,7 +310,11 @@ function limitHint(field: FieldMeta, fields: FieldMeta[]): string | undefined {
 
 // A field whose requirement depends on another one is marked required while its condition holds.
 function RequiredWhenInput({ field, build }: { field: FieldMeta; build: (required: boolean) => JSX.Element | null }) {
-  return <FormDataConsumer>{({ formData }) => build(field.requiredWhen != null && conditionMet(field.requiredWhen, formData))}</FormDataConsumer>;
+  return (
+    <FormDataConsumer>
+      {({ formData, scopedFormData }) => build(field.requiredWhen != null && conditionMet(field.requiredWhen, scopedFormData ?? formData))}
+    </FormDataConsumer>
+  );
 }
 
 function inputField(field: FieldMeta, catalog: Catalog, fields: FieldMeta[], hint?: string, required = field.required) {
@@ -329,9 +374,9 @@ function codeOf(entity: EntityMeta, record: Record<string, unknown>): string | n
   return typeof value === "string" && value !== "" ? value : null;
 }
 
-function ShowActions({ model, entity }: { model: string; entity: EntityMeta }) {
+function ShowActions({ model, entity, parentClosed }: { model: string; entity: EntityMeta; parentClosed: boolean }) {
   const record = useRecordContext();
-  const closed = isClosed(entity, record);
+  const closed = isClosed(entity, record) || parentClosed;
   return (
     <Box sx={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 0.5 }}>
       {entity.canWrite && !closed && <EditButton label={t("Sửa")} />}
@@ -342,8 +387,11 @@ function ShowActions({ model, entity }: { model: string; entity: EntityMeta }) {
 }
 
 // The record as a page: who and what it is on top, its details and history beside the people and files.
-function ShowBody({ model, entity, catalog }: { model: string; entity: EntityMeta; catalog: Catalog }) {
+function ShowBody({ meta, entity, catalog }: { meta: ModelMeta; entity: EntityMeta; catalog: Catalog }) {
   const record = useRecordContext();
+  // Hidden until it is known, so a button of a closed record never shows up first.
+  const parentClosed = useParentClosed(meta, entity, record) !== false;
+  const model = meta.name;
   if (!record) return null;
   const title = record[displayField(entity)] ?? `#${record.id}`;
   const hasDeadline = entity.process?.deadlineSeconds != null;
@@ -364,7 +412,7 @@ function ShowBody({ model, entity, catalog }: { model: string; entity: EntityMet
             </Typography>
           </Box>
         </Box>
-        <ShowActions model={model} entity={entity} />
+        <ShowActions model={model} entity={entity} parentClosed={parentClosed} />
       </Card>
       <Box sx={{ display: "grid", gap: 2, alignItems: "start", gridTemplateColumns: { xs: "1fr", md: "minmax(0, 2fr) minmax(0, 1fr)" } }}>
         <Box sx={{ display: "grid", gap: 2 }}>
@@ -395,15 +443,47 @@ function ShowBody({ model, entity, catalog }: { model: string; entity: EntityMet
               )}
             </Box>
           </Card>
+          <ChildPanels model={meta} entity={entity} columns={(child) => lineColumns(child, catalog)} />
           <HistoryPanel model={model} entity={entity} />
         </Box>
         <Box sx={{ display: "grid", gap: 2 }}>
           {entity.hasProcess && <AssignPanel model={model} entity={entity} />}
           <RecordAssistant key={`${model}/${entity.name}/${record.id}`} model={model} entity={entity} />
-          <FilesPanel model={model} entity={entity} />
+          <FilesPanel model={model} entity={entity} parentClosed={parentClosed} />
         </Box>
       </Box>
     </Box>
+  );
+}
+
+// The columns of the list of child records on the page of their parent.
+function lineColumns(child: EntityMeta, catalog: Catalog) {
+  return [
+    ...child.fields.filter((field) => field.name !== child.ownerVia).map((field) => outputField(field, catalog)),
+    ...(child.hasProcess ? [statusField(child)] : []),
+  ];
+}
+
+// The inputs of the lines of a record, for each entity whose records belong to it.
+function lineInputs(lines: EntityMeta[], catalog: Catalog) {
+  return lines.map((child) => <LineInputs key={child.name} child={child} inputs={formInputs(child, catalog, "line")} />);
+}
+
+// The form of an existing record, shown once its lines are read.
+function EditForm({ entity, catalog, lines, loaded }: { entity: EntityMeta; catalog: Catalog; lines: EntityMeta[]; loaded: { current: Record<string, Record<string, unknown>[]> } }) {
+  const record = useRecordContext();
+  const found = useLines(catalog.model, lines, record?.id);
+  if (lines.length > 0 && !found) return null;
+  loaded.current = found ?? {};
+  return (
+    <SimpleForm
+      sx={FORM_SX}
+      toolbar={entity.hasProcess ? SAVE_ONLY : undefined}
+      defaultValues={Object.fromEntries(Object.entries(loaded.current).map(([name, rows]) => [lineSource(name), rows]))}
+    >
+      {formInputs(entity, catalog)}
+      {lineInputs(lines, catalog)}
+    </SimpleForm>
   );
 }
 
@@ -630,12 +710,14 @@ export function screens(model: ModelMeta, entity: EntityMeta) {
       <BackLink to={back} />
       {retiredNote}
       <Show actions={false} component="div">
-        <ShowBody model={model.name} entity={entity} catalog={catalog} />
+        <ShowBody meta={model} entity={entity} catalog={catalog} />
       </Show>
     </Box>
   );
 
   // A saved form leaves the history, so the way back from the record does not open the form again.
+  const lines = lineEntities(model, entity);
+
   const EntityCreate = () => {
     const leave = useLeave();
     const notify = useNotify();
@@ -643,6 +725,7 @@ export function screens(model: ModelMeta, entity: EntityMeta) {
       <Box sx={FORM_PAGE}>
         <PageHeader title={t("Tạo {what}", { what: entity.label })} back={back} />
         <Create
+          transform={(data: Record<string, unknown>) => prepareWrite(entity, lines, data)}
           mutationOptions={{
             onSuccess: (record: { id: unknown }) => {
               notify("ra.notification.created", { type: "info", messageArgs: { smart_count: 1 } });
@@ -650,7 +733,10 @@ export function screens(model: ModelMeta, entity: EntityMeta) {
             },
           }}
         >
-          <SimpleForm sx={FORM_SX}>{formInputs(entity, catalog)}</SimpleForm>
+          <SimpleForm sx={FORM_SX}>
+            {formInputs(entity, catalog, "all")}
+            {lineInputs(lines, catalog)}
+          </SimpleForm>
         </Create>
       </Box>
     );
@@ -659,12 +745,15 @@ export function screens(model: ModelMeta, entity: EntityMeta) {
   const EntityEdit = () => {
     const leave = useLeave();
     const notify = useNotify();
+    // The lines the form was opened with, to tell which ones were changed or removed.
+    const loaded = useRef<Record<string, Record<string, unknown>[]>>({});
     return (
       <Box sx={FORM_PAGE}>
         <PageHeader title={t("Sửa {what}", { what: entity.label })} back={back} />
         <Edit
           mutationMode="pessimistic"
           actions={false}
+          transform={(data: Record<string, unknown>) => prepareWrite(entity, lines, data, loaded.current)}
           mutationOptions={{
             onSuccess: (record: { id: unknown }) => {
               notify("ra.notification.updated", { type: "info", messageArgs: { smart_count: 1 } });
@@ -672,9 +761,7 @@ export function screens(model: ModelMeta, entity: EntityMeta) {
             },
           }}
         >
-          <SimpleForm sx={FORM_SX} toolbar={entity.hasProcess ? SAVE_ONLY : undefined}>
-            {formInputs(entity, catalog)}
-          </SimpleForm>
+          <EditForm entity={entity} catalog={catalog} lines={lines} loaded={loaded} />
         </Edit>
       </Box>
     );

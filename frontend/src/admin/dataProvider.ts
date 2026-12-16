@@ -50,8 +50,13 @@ export function body(meta: EntityMeta | undefined, data: Row) {
 }
 
 // The names of the fields of an entity, or undefined while its description is not loaded.
-function namesOf(meta: EntityMeta | undefined) {
-  return meta ? new Set(meta.fields.map((field) => field.name)) : undefined;
+function namesOf(meta: EntityMeta | undefined, write?: WriteRequest) {
+  if (!meta) return undefined;
+  const names = new Set(meta.fields.map((field) => field.name));
+  for (const [entity, at] of Object.entries(write?.rows ?? {})) {
+    for (const row of [...at.create, ...at.update]) names.add(`_lines_${entity}.${row}`);
+  }
+  return names;
 }
 
 // The version of the record the form was opened on; the API refuses the save with 409 when someone else
@@ -69,7 +74,9 @@ async function call<T>(action: () => Promise<T>, fields?: Set<string>): Promise<
   } catch (error) {
     if (error instanceof ApiError) {
       const errors = error.data && typeof error.data === "object" ? error.data : undefined;
-      const shown = errors && fields ? Object.keys(errors).some((name) => fields.has(name)) : errors !== undefined;
+      // A problem of a line is named _lines_entity.row.field, and the form knows its row.
+      const known = (name: string) => fields?.has(name.startsWith("_lines_") ? name.split(".").slice(0, 2).join(".") : name);
+      const shown = errors && fields ? Object.keys(errors).some(known) : errors !== undefined;
       throw new HttpError(error.message, error.status, shown ? { errors } : undefined);
     }
     throw error;
@@ -96,6 +103,38 @@ function filterParams(filter: Row | undefined, extra: Row = {}) {
     addFilter(params, name, value);
   });
   return params;
+}
+
+// What one request writes besides the fields of the record.
+export interface WriteRequest {
+  lines: Record<string, { create: Row[]; update: Row[]; delete: unknown[] }>;
+  // Each file with the name of its part: the field, or entity.index.field for a new line.
+  files: [string, File][];
+  // The row of the form behind each line sent, so a problem is shown on it.
+  rows: Record<string, { create: number[]; update: number[] }>;
+}
+
+function writeInit(method: string, payload: Row, write: WriteRequest | undefined): RequestInit {
+  const full = write && Object.keys(write.lines).length > 0 ? { ...payload, _lines: write.lines } : payload;
+  if (!write || write.files.length === 0) return json(method, full);
+  const form = new FormData();
+  form.append("record", JSON.stringify(full));
+  for (const [part, file] of write.files) form.append(part, file);
+  return { method, body: form };
+}
+
+// The API names a problem of a line _lines.entity.create.0.field; the form holds it at
+// _lines_entity.row.field.
+function onRows(error: unknown, write: WriteRequest | undefined) {
+  if (!write || !(error instanceof ApiError) || !error.data || typeof error.data !== "object") return error;
+  const errors = Object.fromEntries(
+    Object.entries(error.data as Record<string, unknown>).map(([name, message]) => {
+      const [, entity, kind, index, ...field] = name.startsWith("_lines.") ? name.split(".") : [];
+      const row = write.rows[entity]?.[kind as "create" | "update"]?.[Number(index)];
+      return [row === undefined ? name : [`_lines_${entity}`, row, ...field].join("."), message];
+    }),
+  );
+  return new ApiError(error.message, error.status, errors);
 }
 
 export function createDataProvider(metaOf: (resource: string) => EntityMeta | undefined): DataProvider {
@@ -125,22 +164,31 @@ export function createDataProvider(metaOf: (resource: string) => EntityMeta | un
         order: sort?.order.toLowerCase(),
         ...filterParams(filter, { [target]: id }),
       }),
-    create: async (resource, { data }) => ({
-      data: (await call(
-        () => request<Row>(path(resource), json("POST", body(metaOf(resource), data))),
-        namesOf(metaOf(resource)),
-      )) as never,
-    }),
-    update: async (resource, { id, data, previousData }) => ({
-      data: (await call(
-        () =>
-          request<Row>(
-            `${path(resource)}/${id}`,
-            json("PATCH", { ...body(metaOf(resource), data), ...versionOf(previousData) }),
-          ),
-        namesOf(metaOf(resource)),
-      )) as never,
-    }),
+    create: async (resource, { data }) => {
+      const { _write: write, ...values } = data as Row & { _write?: WriteRequest };
+      return {
+        data: (await call(
+          () =>
+            request<Row>(path(resource), writeInit("POST", body(metaOf(resource), values), write)).catch((error) => {
+              throw onRows(error, write);
+            }),
+          namesOf(metaOf(resource), write),
+        )) as never,
+      };
+    },
+    update: async (resource, { id, data, previousData }) => {
+      const { _write: write, ...values } = data as Row & { _write?: WriteRequest };
+      const payload = { ...body(metaOf(resource), values), ...versionOf(previousData) };
+      return {
+        data: (await call(
+          () =>
+            request<Row>(`${path(resource)}/${id}`, writeInit("PATCH", payload, write)).catch((error) => {
+              throw onRows(error, write);
+            }),
+          namesOf(metaOf(resource), write),
+        )) as never,
+      };
+    },
     updateMany: async (resource, { ids, data }) => {
       await Promise.all(
         ids.map((id) =>

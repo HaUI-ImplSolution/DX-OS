@@ -78,6 +78,10 @@ export interface AiTask {
 }
 
 export interface EntityMeta {
+  // The field that points to the record this one belongs to.
+  ownerVia?: string | null;
+  // New records are still taken once that record is closed.
+  addsAfterClose?: boolean;
   aiTasks?: Record<string, AiTask>;
   name: string;
   label: string;

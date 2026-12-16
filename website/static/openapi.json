@@ -1636,6 +1636,9 @@
       },
       "EntityMeta": {
         "properties": {
+          "addsAfterClose": {
+            "type": "boolean"
+          },
           "aiTasks": {
             "additionalProperties": {
               "$ref": "#/components/schemas/AiTask"
@@ -1683,6 +1686,9 @@
             "type": "integer"
           },
           "name": {
+            "type": "string"
+          },
+          "ownerVia": {
             "type": "string"
           },
           "process": {
@@ -3794,7 +3800,7 @@
         ]
       },
       "post": {
-        "description": "400 lists the problem of each field. The status of an entity with a process cannot be sent (403); the process sets it. With an Idempotency-Key header a repeat of the request gets the first answer, marked by the header Idempotent-Replayed: true, and creates nothing; the same key with another body is 409 with data.reason IDEMPOTENCY_KEY_REUSED. A request that fails keeps no key, so it may be sent again. A key is kept for a day.",
+        "description": "The form carries `record`, the JSON body of a create, and the files: a part named after a file field of the entity, or entity.index.field for a line of `_lines`. Everything is written or nothing is.",
         "operationId": "create_3",
         "parameters": [
           {
@@ -3817,6 +3823,14 @@
             "in": "header",
             "name": "Idempotency-Key",
             "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "record",
+            "required": true,
             "schema": {
               "type": "string"
             }
@@ -3845,7 +3859,7 @@
             "description": "OK"
           }
         },
-        "summary": "Create a record",
+        "summary": "Create a record with its files",
         "tags": [
           "Data"
         ]
@@ -4099,7 +4113,7 @@
         ]
       },
       "patch": {
-        "description": "The body may carry version, as read with the record: the change then applies only to that version, and 409 ERR_CONCURRENT_MODIFICATION answers when the record changed in between, including an unchanged value. Optional modelVersion rejects a changed model with 409 and data.reason MODEL_VERSION_CHANGED. Without conditions the change applies to the current record.",
+        "description": "The form carries `record`, the JSON body of a change, and the files, named as for a create with files.",
         "operationId": "update_1",
         "parameters": [
           {
@@ -4126,6 +4140,14 @@
               "format": "int64",
               "type": "integer"
             }
+          },
+          {
+            "in": "query",
+            "name": "record",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -4151,13 +4173,13 @@
             "description": "OK"
           }
         },
-        "summary": "Change the given fields of a record",
+        "summary": "Change a record and attach files",
         "tags": [
           "Data"
         ]
       },
       "put": {
-        "description": "The body may carry version, as read with the record: the change then applies only to that version, and 409 ERR_CONCURRENT_MODIFICATION answers when the record changed in between, including an unchanged value. Optional modelVersion rejects a changed model with 409 and data.reason MODEL_VERSION_CHANGED. Without conditions the change applies to the current record.",
+        "description": "The form carries `record`, the JSON body of a change, and the files, named as for a create with files.",
         "operationId": "update",
         "parameters": [
           {
@@ -4184,6 +4206,14 @@
               "format": "int64",
               "type": "integer"
             }
+          },
+          {
+            "in": "query",
+            "name": "record",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -4209,7 +4239,7 @@
             "description": "OK"
           }
         },
-        "summary": "Change the given fields of a record",
+        "summary": "Change a record and attach files",
         "tags": [
           "Data"
         ]

@@ -303,12 +303,14 @@ function FieldDetail({
               control={<Checkbox size="small" checked={field.required === true} onChange={(event) => onChange({ required: event.target.checked })} />}
               label={<Typography variant="body2">{t("Bắt buộc nhập")}</Typography>}
             />
-            <Tooltip title={t("Hai hồ sơ không được có cùng giá trị ở trường này")}>
-              <FormControlLabel
-                control={<Checkbox size="small" checked={field.unique === true} onChange={(event) => onChange({ unique: event.target.checked })} />}
-                label={<Typography variant="body2">{t("Không trùng")}</Typography>}
-              />
-            </Tooltip>
+            {type !== "file" && (
+              <Tooltip title={t("Hai hồ sơ không được có cùng giá trị ở trường này")}>
+                <FormControlLabel
+                  control={<Checkbox size="small" checked={field.unique === true} onChange={(event) => onChange({ unique: event.target.checked })} />}
+                  label={<Typography variant="body2">{t("Không trùng")}</Typography>}
+                />
+              </Tooltip>
+            )}
             {(type === "choice" || type === "unit") && (
               <FormControlLabel
                 control={<Checkbox size="small" checked={field.multiple === true} onChange={(event) => onChange({ multiple: event.target.checked ? true : undefined, default: undefined })} />}

@@ -45,6 +45,7 @@ import { createDataProvider } from "./dataProvider";
 import InboxPage from "./InboxPage";
 import LiveRefresh from "./LiveRefresh";
 import { uiIcon } from "./uiIcons";
+import { inMenu } from "./lines";
 import { screens } from "./resources";
 import { statsTargets, modelTitle, resourceName, type EntityMeta, type ModelMeta } from "./types";
 import { useAssistantEnabled } from "../assistant/api";
@@ -207,7 +208,7 @@ const makeMenu = (models: ModelMeta[], assistantEnabled: boolean) =>
       model,
       // The model file may order the entities and put some of them under a heading of their own.
       entities: model.entities
-        .filter((entity) => entity.canRead)
+        .filter((entity) => entity.canRead && inMenu(model, entity))
         .map((entity, position) => ({ entity, position }))
         .sort((a, b) => (a.entity.ui?.menu?.order ?? 0) - (b.entity.ui?.menu?.order ?? 0) || a.position - b.position)
         .map(({ entity }) => entity),

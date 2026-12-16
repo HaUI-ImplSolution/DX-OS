@@ -3,6 +3,7 @@
 package HaUI.ImplSolution.dxos.engine.documents;
 
 import HaUI.ImplSolution.dxos.model.Model.Document;
+import java.util.List;
 import java.util.function.Function;
 import java.util.regex.Matcher;
 
@@ -15,10 +16,21 @@ final class DocumentRenderer {
 
   private DocumentRenderer() {}
 
+  // The lines of the record as a table of texts, one heading and one column per field.
+  record Table(List<String> headings, List<List<String>> rows) {}
+
+  static byte[] render(
+      Document document, Function<String, String> value, Function<String, String> label) {
+    return render(document, value, label, lines -> new Table(lines.fields(), List.of()));
+  }
+
   // value gives the text of a field or column of the record, empty when it has none; label gives
   // the heading of a field in a table.
   static byte[] render(
-      Document document, Function<String, String> value, Function<String, String> label) {
+      Document document,
+      Function<String, String> value,
+      Function<String, String> label,
+      Function<Document.Lines, Table> tables) {
     try (PdfPages pages = new PdfPages(document.label())) {
       if (document.title() != null && !document.title().isBlank()) {
         pages.title(fill(document.title(), value));
@@ -35,6 +47,10 @@ final class DocumentRenderer {
                         String shown = value.apply(field);
                         pages.row(label.apply(field), shown.isBlank() ? EMPTY : shown);
                       });
+          case Document.Lines lines -> {
+            Table table = tables.apply(lines);
+            pages.table(table.headings(), table.rows(), EMPTY);
+          }
           case Document.Signatures signatures ->
               pages.signatures(signatures.captions().stream().map(c -> fill(c, value)).toList());
         }

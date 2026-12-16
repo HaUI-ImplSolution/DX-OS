@@ -70,7 +70,11 @@ public class MetaController {
       Integer processVersion,
       Map<Integer, ProcessInfo> processVersions,
       // The parsed tasks expose their resolved engine and classifier name to assistant clients.
-      Map<String, Model.AiTask> aiTasks) {}
+      Map<String, Model.AiTask> aiTasks,
+      // The field that points to the record this one belongs to, and whether new records are still
+      // taken once that one is closed.
+      String ownerVia,
+      boolean addsAfterClose) {}
 
   // A print template as the screens need it: when is empty for a template of any state.
   public record DocumentMeta(String name, String label, List<String> when) {}
@@ -212,7 +216,9 @@ public class MetaController {
             .toList(),
         current,
         older,
-        entity.aiTasks());
+        entity.aiTasks(),
+        entity.ownerVia(),
+        entity.addsAfterClose());
   }
 
   private ProcessInfo processInfo(Entity entity) {

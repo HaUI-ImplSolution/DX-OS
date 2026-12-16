@@ -45,6 +45,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.LongConsumer;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import org.postgresql.util.PSQLException;
@@ -468,10 +469,22 @@ public class DataService {
 
   @Transactional
   public Map<String, Object> create(Model model, Entity entity, Map<String, Object> body) {
+    return create(model, entity, body, Map.of(), null);
+  }
+
+  // The files that come with the record count for the fields they fill. withRecord writes them and
+  // the lines of the record once it has an id and before its process starts.
+  @Transactional
+  public Map<String, Object> create(
+      Model model,
+      Entity entity,
+      Map<String, Object> body,
+      Map<String, String> files,
+      LongConsumer withRecord) {
     Access access = access(model, entity);
     requireRead(access);
     requireWrite(access);
-    Map<String, Object> values = coerce(entity, body, true);
+    Map<String, Object> values = coerce(entity, body, true, files);
     requireExistingUsers(entity, values);
     requireReachableParent(model, entity, access, values);
     if (!entity.addsAfterClose()) {
@@ -526,8 +539,13 @@ public class DataService {
       throw translate(entity, e);
     }
     long id = ((Number) row.get("id")).longValue();
+    if (withRecord != null) {
+      withRecord.accept(id);
+    }
     if (entity.process() != null) {
       process.start(model, entity, id, user.currentUserId());
+    }
+    if (entity.process() != null || withRecord != null) {
       row =
           jdbc.queryForMap(
               "SELECT " + columns(entity) + " FROM " + table(model, entity) + " WHERE id = :id",
@@ -543,7 +561,7 @@ public class DataService {
     requireRead(access);
     requireWrite(access);
     Long baseVersion = baseVersion(body);
-    Map<String, Object> values = coerce(entity, withoutVersion(body), false);
+    Map<String, Object> values = coerce(entity, withoutVersion(body), false, Map.of());
     if (values.isEmpty()) {
       throw new ModelValidationException("body", "no field to update");
     }
@@ -610,6 +628,35 @@ public class DataService {
         null,
         events.changesOf(historyValues(entity, changes), changed.before()));
     return presentRecord(model, entity, rows.get(0));
+  }
+
+  // Passes when the caller reads the record and it is still at the version of the body.
+  @Transactional
+  public void requireVersion(Model model, Entity entity, long id, Map<String, Object> body) {
+    RecordPreconditions.check(entity.name(), baseVersion(body), get(model, entity, id));
+  }
+
+  // The names a trial gives to the file fields of an entity.
+  public Map<String, String> trialFiles(Entity entity) {
+    Map<String, String> files = new LinkedHashMap<>();
+    entity.fields().values().stream()
+        .filter(field -> field.type() == FieldType.FILE)
+        .forEach(field -> files.put(field.name(), "sample.pdf"));
+    return files;
+  }
+
+  @Transactional
+  public void fillTrialFiles(Model model, Entity entity, long id) {
+    trialFiles(entity)
+        .forEach(
+            (field, name) ->
+                jdbc.update(
+                    "UPDATE "
+                        + table(model, entity)
+                        + " SET "
+                        + ident(field)
+                        + " = :name WHERE id = :id",
+                    new MapSqlParameterSource("id", id).addValue("name", name)));
   }
 
   // The version the caller read the record at; an update with one only applies to that version.
@@ -1477,7 +1524,8 @@ public class DataService {
   }
 
   // Checks and converts the values of a request body to the types of the columns.
-  private Map<String, Object> coerce(Entity entity, Map<String, Object> body, boolean creating) {
+  private Map<String, Object> coerce(
+      Entity entity, Map<String, Object> body, boolean creating, Map<String, String> files) {
     Map<String, String> errors = new LinkedHashMap<>();
     Map<String, Object> values = new LinkedHashMap<>();
     for (Map.Entry<String, Object> item : body.entrySet()) {
@@ -1519,6 +1567,7 @@ public class DataService {
         if (field.required()
             && field.defaultValue() == null
             && !values.containsKey(field.name())
+            && !files.containsKey(field.name())
             && !errors.containsKey(field.name())) {
           errors.put(field.name(), "is required");
         }
@@ -1529,6 +1578,7 @@ public class DataService {
             field.name(),
             values.containsKey(field.name()) ? values.get(field.name()) : field.defaultValue());
       }
+      record.putAll(files);
       conditionalErrors(entity, record).forEach(errors::putIfAbsent);
     }
     if (!errors.isEmpty()) {

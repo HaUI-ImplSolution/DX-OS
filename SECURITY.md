@@ -76,6 +76,7 @@ Ngoài phạm vi:
 ## Cơ chế đã có trong repository
 
 - Quét secret trong mã và lịch sử bằng gitleaks ở mỗi pull request.
+- Quét mã tĩnh bằng CodeQL (Java, TypeScript, Python, workflow) ở mỗi pull request và mỗi tuần; kết quả nằm ở tab Security.
 - Quét lỗ hổng của dependency và image bên thứ ba bằng Trivy khi file khai báo đổi và mỗi tuần.
 - Dependabot đề xuất cập nhật dependency.
 - Mỗi bản phát hành kèm gói `.tar.gz`, `.sha256` và SBOM; bộ cài kiểm SHA-256 trước khi cài.

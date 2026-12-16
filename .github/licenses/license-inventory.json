@@ -307,6 +307,8 @@
     "docker/build-push-action": "Apache-2.0",
     "docker/login-action": "Apache-2.0",
     "docker/setup-buildx-action": "Apache-2.0",
+    "github/codeql-action/analyze": "MIT",
+    "github/codeql-action/init": "MIT",
     "github/codeql-action/upload-sarif": "MIT",
     "ossf/scorecard-action": "Apache-2.0"
   },

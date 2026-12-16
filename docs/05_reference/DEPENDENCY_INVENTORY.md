@@ -18,7 +18,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | npm: e2e/web | 3 |
 | Mã nhúng trong gói npm | 21 |
 | Maven: backend | 507 |
-| GitHub Actions | 14 |
+| GitHub Actions | 16 |
 | Go: pgschema trong image backend | 16 |
 | Keycloak trong image sso | 438 |
 | ClamAV: phần nhúng trong image clamav | 13 |
@@ -2441,6 +2441,8 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `docker/build-push-action` | v7.4.0 | Apache-2.0 | ci |  |
 | `docker/login-action` | v4.8.0 | Apache-2.0 | ci |  |
 | `docker/setup-buildx-action` | v4.4.1 | Apache-2.0 | ci |  |
+| `github/codeql-action/analyze` | v4.39.5 | MIT | ci |  |
+| `github/codeql-action/init` | v4.39.5 | MIT | ci |  |
 | `github/codeql-action/upload-sarif` | v4.39.5 | MIT | ci |  |
 | `ossf/scorecard-action` | v2.6.0 | Apache-2.0 | ci |  |
 

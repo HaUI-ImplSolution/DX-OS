@@ -11,6 +11,7 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  IconButton,
   MenuItem,
   Skeleton,
   Table,
@@ -329,25 +330,29 @@ export default function ModelsTab({ refresh, onBrowse, onOpen, onChanged }: Prop
                 )}
                 {model.version > 0 && (
                   <Button variant={model.held ? "outlined" : "contained"} onClick={() => open(model)}>
-                    {t("Sửa mô hình")}
+                    {model.retired ? t("Xem mô hình") : t("Sửa mô hình")}
                   </Button>
                 )}
-                <Button startIcon={<HistoryIcon />} onClick={() => setHistory(model.model)}>
-                  {t("Lịch sử")}
-                </Button>
+                <Tooltip title={t("Lịch sử")}>
+                  <IconButton aria-label={t("Lịch sử")} onClick={() => setHistory(model.model)}>
+                    <HistoryIcon fontSize="small" />
+                  </IconButton>
+                </Tooltip>
                 {model.version > 0 && !model.held && !model.leftOut && (
-                  <>
+                  <Box sx={{ ml: "auto", display: "flex", gap: 0.5, whiteSpace: "nowrap" }}>
                     {model.retired ? (
-                      <Button disabled={working === model.model} onClick={() => settle(model, reopenModel, t("Đã mở lại {model}", { model: model.model }))}>
-                        {t("Mở lại")}
-                      </Button>
+                      <>
+                        <Button disabled={working === model.model} onClick={() => settle(model, reopenModel, t("Đã mở lại {model}", { model: model.model }))}>
+                          {t("Mở lại")}
+                        </Button>
+                        <Button color="error" onClick={() => void startRemoval(model)}>
+                          {t("Gỡ hẳn")}
+                        </Button>
+                      </>
                     ) : (
                       <Button onClick={() => setRetiring(model)}>{t("Ngừng dùng")}</Button>
                     )}
-                    <Button color="error" onClick={() => void startRemoval(model)}>
-                      {t("Gỡ hẳn")}
-                    </Button>
-                  </>
+                  </Box>
                 )}
               </Box>
             </Card>

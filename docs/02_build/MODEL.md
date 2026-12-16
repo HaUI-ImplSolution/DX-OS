@@ -647,13 +647,14 @@ Hai bước, đều do quản trị viên làm ở tab Mô hình của Console, 
 
 | Việc | Kết quả |
 |---|---|
-| Ngừng dùng (`retire`) | Vẫn đọc được; ghi và phiên bản mới bị từ chối `409` (`MODEL_RETIRED`); tác vụ nền bỏ qua mô hình; hồ sơ không nằm trong việc đang chờ ở Hộp việc |
+| Ngừng dùng (`retire`) | Vẫn đọc được; ghi và phiên bản mới bị từ chối `409` (`MODEL_RETIRED`); tác vụ nền bỏ qua mô hình; hồ sơ không nằm trong việc đang chờ ở Hộp việc; Console mở tệp ở chế độ chỉ đọc |
 | Mở lại (`reopen`) | Ghi được trở lại |
 | Gỡ hẳn (`remove`) | Xóa dữ liệu, quy trình, tệp đính kèm, client, vai, ứng dụng ngoài và bản nháp đang mở |
 
 Gỡ hẳn:
 
 - Làm được từ mô hình đang chạy hoặc đã ngừng dùng; phải gõ đúng tên mô hình.
+- Trên Console, nút Gỡ hẳn chỉ có ở thẻ của mô hình đã ngừng dùng.
 - Bị từ chối khi còn hồ sơ đang xử lý; kết quả đếm theo từng loại hồ sơ.
 - Giữ lịch sử thay đổi của hồ sơ, nhật ký audit và các phiên bản đã lưu.
 - Bước lỗi làm lần gỡ dừng, rồi `resume` để hoàn tất; không `abandon` được.
@@ -676,8 +677,8 @@ Chạy thử dựng một bản nháp thành bản tạm để gọi các thao t
 | Việc | Kết quả |
 |---|---|
 | Chạy thử | Dựng bản tạm không có tài khoản, vai Keycloak hay webhook; tự xóa sau 30 phút không dùng, khi kết thúc hoặc khi backend khởi động lại |
-| Gọi như một vai | Chọn vai, loại hồ sơ và thao tác; hồ sơ nằm ở bản tạm |
-| Chạy kịch bản | Chạy các bước của kịch bản rồi xóa bản tạm; báo từng bước đạt hay hỏng |
+| Thử như một vai | Chọn vai, tạo hồ sơ bằng biểu mẫu và bấm hành động; các bước gợi ý lấy từ kịch bản, chưa có thì từ quy trình; gọi bằng JSON ở mục nâng cao |
+| Chạy kịch bản | Chạy các bước của kịch bản rồi xóa bản tạm; báo từng bước đạt, hoặc bước hỏng cùng kết quả mong đợi và thực tế |
 
 - Chỉ quản trị viên chạy thử; tối đa ba bản tạm mở cùng lúc.
 - Mở thêm khi đã đủ thì bản cũ nhất của cùng người đóng lại.

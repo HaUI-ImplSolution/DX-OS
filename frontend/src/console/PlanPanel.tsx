@@ -73,6 +73,8 @@ interface Props {
   onApply?: (accept?: string) => void;
   // Puts the confirmation and the button above the list of changes.
   actionFirst?: boolean;
+  // Leaves out the table of changes and the statements, which are shown elsewhere.
+  brief?: boolean;
 }
 
 // What applying a model would do, and the button that does it once the risk is accepted.
@@ -109,7 +111,62 @@ export function openRecordNotes(plan: Plan): string[] {
   });
 }
 
-export default function PlanPanel({ plan, busy, applyLabel = t("Áp dụng"), onApply, actionFirst }: Props) {
+// The changes of a plan one by one, and the statements it runs.
+export function ChangeTable({ plan }: { plan: Plan }) {
+  return (
+    <>
+      {plan.changes.length > 0 && (
+        <Table size="small" sx={{ mt: 1.5 }}>
+          <TableHead>
+            <TableRow>
+              <TableCell>{t("Thay đổi")}</TableCell>
+              <TableCell>{t("Loại hồ sơ")}</TableCell>
+              <TableCell>{t("Trường")}</TableCell>
+              <TableCell>{t("Mức")}</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {plan.changes.map((change, index) => {
+              const changeLevel =
+                change.level === "MIGRATION" && change.kind === "ADD_ROLE"
+                  ? REGRANT
+                  : change.level === "MIGRATION" && WIDENS.includes(change.kind)
+                    ? WIDEN
+                    : change.level === "MIGRATION" && change.kind === "REPAIR_SCHEMA"
+                      ? REPAIR
+                      : (LEVELS[change.level] ?? LEVELS.SAFE);
+              return (
+                <TableRow key={`${change.kind}-${change.entity}-${change.field}-${index}`}>
+                  <TableCell>
+                    {label(CHANGE_KIND, change.kind)}
+                    {change.detail && (
+                      <Typography variant="caption" color="text.secondary" display="block">
+                        {change.kind === "CHANGE_FLOW" ? flowDetail(change.detail) : change.detail}
+                      </Typography>
+                    )}
+                  </TableCell>
+                  <TableCell>{plan.labels[change.entity] ?? change.entity}</TableCell>
+                  <TableCell>{change.field ?? "—"}</TableCell>
+                  <TableCell>
+                    <Chip size="small" variant="outlined" color={changeLevel.color} label={changeLevel.label} />
+                  </TableCell>
+                </TableRow>
+              );
+            })}
+          </TableBody>
+        </Table>
+      )}
+      {plan.statements.length > 0 && (
+        <details style={{ marginTop: 12 }}>
+          <summary style={{ cursor: "pointer" }}>{t("Câu lệnh SQL sẽ chạy ({n})", { n: plan.statements.length })}</summary>
+          <pre style={{ overflow: "auto", maxHeight: 220, fontSize: 12 }}>{plan.statements.join(";\n")}</pre>
+        </details>
+      )}
+    </>
+  );
+}
+
+export default function PlanPanel({ plan, busy, applyLabel = t("Áp dụng"), onApply, actionFirst, brief }: Props) {
   const [accepted, setAccepted] = useState(false);
   const confirmed = plan.changes.filter((change) => change.level === "MIGRATION");
   const regrants = confirmed.some((change) => change.kind === "ADD_ROLE");
@@ -212,53 +269,7 @@ export default function PlanPanel({ plan, busy, applyLabel = t("Áp dụng"), on
         </Alert>
       ))}
       {actionFirst && action}
-      {plan.changes.length > 0 && (
-        <Table size="small" sx={{ mt: 1.5 }}>
-          <TableHead>
-            <TableRow>
-              <TableCell>{t("Thay đổi")}</TableCell>
-              <TableCell>{t("Loại hồ sơ")}</TableCell>
-              <TableCell>{t("Trường")}</TableCell>
-              <TableCell>{t("Mức")}</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {plan.changes.map((change, index) => {
-              const changeLevel =
-                change.level === "MIGRATION" && change.kind === "ADD_ROLE"
-                  ? REGRANT
-                  : change.level === "MIGRATION" && WIDENS.includes(change.kind)
-                    ? WIDEN
-                    : change.level === "MIGRATION" && change.kind === "REPAIR_SCHEMA"
-                      ? REPAIR
-                      : (LEVELS[change.level] ?? LEVELS.SAFE);
-              return (
-                <TableRow key={`${change.kind}-${change.entity}-${change.field}-${index}`}>
-                  <TableCell>
-                    {label(CHANGE_KIND, change.kind)}
-                    {change.detail && (
-                      <Typography variant="caption" color="text.secondary" display="block">
-                        {change.kind === "CHANGE_FLOW" ? flowDetail(change.detail) : change.detail}
-                      </Typography>
-                    )}
-                  </TableCell>
-                  <TableCell>{plan.labels[change.entity] ?? change.entity}</TableCell>
-                  <TableCell>{change.field ?? "—"}</TableCell>
-                  <TableCell>
-                    <Chip size="small" variant="outlined" color={changeLevel.color} label={changeLevel.label} />
-                  </TableCell>
-                </TableRow>
-              );
-            })}
-          </TableBody>
-        </Table>
-      )}
-      {plan.statements.length > 0 && (
-        <details style={{ marginTop: 12 }}>
-          <summary style={{ cursor: "pointer" }}>{t("Câu lệnh SQL sẽ chạy ({n})", { n: plan.statements.length })}</summary>
-          <pre style={{ overflow: "auto", maxHeight: 220, fontSize: 12 }}>{plan.statements.join(";\n")}</pre>
-        </details>
-      )}
+      {!brief && <ChangeTable plan={plan} />}
       {!actionFirst && action}
     </Box>
   );

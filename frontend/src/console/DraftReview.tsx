@@ -16,6 +16,8 @@ import {
   FormControlLabel,
   IconButton,
   Skeleton,
+  Tab,
+  Tabs,
   Tooltip,
   Typography,
 } from "@mui/material";
@@ -24,12 +26,14 @@ import CloseIcon from "@mui/icons-material/Close";
 import OpenInFullIcon from "@mui/icons-material/OpenInFull";
 import { formatDateTime } from "../shell/format";
 import { t } from "../shell/t";
-import { applyDraft, discardDraft, reviewDraft, runDraftScenario, type Draft, type DraftReview as Review, type Plan } from "./api";
+import { applyDraft, discardDraft, reviewDraft, runDraftScenario, type Draft, type DraftReview as Review, type Plan, type ScenarioReport } from "./api";
 import AiReviewPanel from "./AiReviewPanel";
 import ChangeSummary from "./ChangeSummary";
 import { DRAFT_SOURCE, DraftChips } from "./DraftsTab";
 import { CHANGE_KIND, label } from "./labels";
-import PlanPanel from "./PlanPanel";
+import PlanPanel, { ChangeTable } from "./PlanPanel";
+import RetiredNotice, { useRetired } from "./RetiredNotice";
+import ScenarioPanel from "./ScenarioPanel";
 import TrialPanel from "./TrialPanel";
 import { failedSteps } from "./trialModel";
 import { removalText } from "./removalText";
@@ -88,8 +92,23 @@ function ModelFile({ before, after, version }: { before: string | null; after: s
   );
 }
 
-// Everything to check before a draft is applied: what it drops, what applying would do with the
-// apply, discard and edit actions, the model file, and what changes in words.
+type TabName = "changes" | "trial" | "scenario" | "ai";
+
+function CheckLine({ name, value, color }: { name: string; value: string; color?: "success" | "error" | "warning" }) {
+  return (
+    <Box sx={{ display: "flex", justifyContent: "space-between", gap: 1 }}>
+      <Typography variant="body2" color="text.secondary">
+        {name}
+      </Typography>
+      <Typography variant="body2" color={color ? `${color}.main` : "text.primary"}>
+        {value}
+      </Typography>
+    </Box>
+  );
+}
+
+// Everything to check before a draft is applied, in tabs: what changes, a trial, the scenario and
+// the review of a model. The plan and the apply button stay beside them.
 export default function DraftReview({ id, onBack, onEdit, onApplied, onDiscarded }: Props) {
   const [review, setReview] = useState<Review | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
@@ -100,10 +119,18 @@ export default function DraftReview({ id, onBack, onEdit, onApplied, onDiscarded
   const [testFirst, setTestFirst] = useState(true);
   // Counts the reads, so that a review read again asks for its confirmation again.
   const [reading, setReading] = useState(0);
+  const [tab, setTab] = useState<TabName>("changes");
+  const [report, setReport] = useState<ScenarioReport | null>(null);
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: another draft starts from nothing
+  useEffect(() => {
+    setReview(null);
+    setReport(null);
+    setTab("changes");
+  }, [id]);
 
   useEffect(() => {
     let current = true;
-    setReview(null);
     setFailure(null);
     reviewDraft(id).then(
       (result) => current && setReview(result),
@@ -113,6 +140,8 @@ export default function DraftReview({ id, onBack, onEdit, onApplied, onDiscarded
       current = false;
     };
   }, [id, reading]);
+
+  const { retired, reopen, problem: reopenProblem } = useRetired(review?.draft.status === "open" ? review.draft.model : null);
 
   const summary = useMemo(() => {
     if (!review?.facts) return null;
@@ -145,15 +174,29 @@ export default function DraftReview({ id, onBack, onEdit, onApplied, onDiscarded
 
   const { draft, plan, facts, previous, removed } = review;
   const open = draft.status === "open";
+  const context = { entities: facts?.entities ?? [], processes: review.processes };
+  const failed = report ? failedSteps(report, context).length : 0;
+  const findings = review.aiReview?.findings.length ?? 0;
+  const count = (name: string, n: number) => (n > 0 ? `${name} (${n})` : name);
+  const scenarioState = !draft.scenario ? t("Chưa có") : !report ? t("Chưa chạy") : report.ok ? t("Đạt") : t("Không đạt");
+  const aiState = !review.aiReview
+    ? t("Chưa rà")
+    : !review.aiReview.current
+      ? t("Đã cũ")
+      : findings > 0
+        ? t("{n} cảnh báo", { n: findings })
+        : t("Không có cảnh báo");
 
   const apply = async (accept?: string) => {
     setBusy(true);
     setProblem(null);
     try {
       if (draft.scenario && testFirst) {
-        const report = await runDraftScenario(draft.id);
-        if (!report.ok) {
-          setProblem(t("Kịch bản kiểm không đạt, chưa áp dụng gì: {steps}", { steps: failedSteps(report).join("; ") }));
+        const result = await runDraftScenario(draft.id);
+        setReport(result);
+        if (!result.ok) {
+          setTab("scenario");
+          setProblem(t("Kịch bản kiểm không đạt, chưa áp dụng gì: {steps}", { steps: failedSteps(result, context).join(" ") }));
           return;
         }
       }
@@ -214,6 +257,16 @@ export default function DraftReview({ id, onBack, onEdit, onApplied, onDiscarded
           </Typography>
         )}
       </Card>
+      {retired && (
+        <RetiredNotice
+          problem={reopenProblem}
+          onReopen={() =>
+            void reopen().then((done) => {
+              if (done) setReading((value) => value + 1);
+            })
+          }
+        />
+      )}
       {problem && <Alert severity="error">{problem}</Alert>}
       {review.problems.length > 0 && (
         <Alert severity="error">
@@ -231,43 +284,75 @@ export default function DraftReview({ id, onBack, onEdit, onApplied, onDiscarded
           })}
         </Alert>
       )}
-      {removed.length > 0 && (
-        <Alert severity={removed.some((item) => item.losesData) ? "error" : "warning"} data-testid="draft-removed">
-          <strong>{t("Bản nháp bỏ {n} mục so với bản đang chạy:", { n: removed.length })}</strong>
-          <Box component="ul" sx={{ m: 0, pl: 2.5, columns: { md: removed.length > 3 ? 2 : 1 } }}>
-            {removed.map((item) => (
-              <li key={`${item.kind}-${item.entity}-${item.name}`}>
-                {removalText(item)}
-                {item.losesData && ` — ${t("dữ liệu đã lưu bị xóa")}`}
-              </li>
-            ))}
-          </Box>
-        </Alert>
-      )}
-      <AiReviewPanel
-        key={`${draft.id}-${reading}`}
-        id={draft.id}
-        open={open}
-        saved={review.aiReview}
-        onReviewed={(aiReview) => setReview((current) => current && { ...current, aiReview })}
-      />
-      {open && <TrialPanel key={`${draft.id}-${draft.revision}`} draft={draft} onSaved={() => setReading((value) => value + 1)} />}
-      <Box sx={{ display: "grid", gap: 2, alignItems: "start", gridTemplateColumns: { xs: "minmax(0, 1fr)", lg: plan ? "minmax(0, 3fr) minmax(0, 2fr)" : "minmax(0, 1fr)" } }}>
-        {/* On a narrow window the plan and its apply button come before the long file. */}
-        <ModelFile before={previous?.content ?? null} after={review.content} version={previous?.version ?? null} />
-        {plan && (
-          <Card sx={{ p: 2.5, minWidth: 0, overflowX: "auto", order: { xs: -1, lg: 0 } }}>
-            {open && draft.scenario && (
-              <FormControlLabel
-                control={<Checkbox checked={testFirst} onChange={(e) => setTestFirst(e.target.checked)} />}
-                label={t("Chạy kịch bản kiểm trước khi áp dụng")}
-              />
-            )}
-            <PlanPanel key={reading} actionFirst plan={plan} busy={busy} applyLabel={t("Áp dụng bản nháp")} onApply={draft.stale ? undefined : apply} />
-          </Card>
+      <Box sx={{ display: "grid", gap: 2, alignItems: "start", gridTemplateColumns: { xs: "minmax(0, 1fr)", lg: "minmax(0, 1fr) 340px" } }}>
+        {/* On a narrow window the plan and its apply button come before the tabs. */}
+        <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: "minmax(0, 1fr)", minWidth: 0 }}>
+          <Tabs value={tab} onChange={(_, next: TabName) => setTab(next)} variant="scrollable">
+            <Tab value="changes" label={count(t("Thay đổi"), plan?.changes.length ?? 0)} />
+            {open && facts && <Tab value="trial" label={t("Chạy thử")} />}
+            {facts && <Tab value="scenario" label={count(t("Kịch bản"), failed)} />}
+            <Tab value="ai" label={count(t("Rà soát AI"), findings)} />
+          </Tabs>
+          {/* Every tab stays in place while hidden, so a trial and an edit survive a look elsewhere. */}
+          <Box hidden={tab !== "changes"} sx={{ display: tab === "changes" ? "grid" : "none", gap: 2, gridTemplateColumns: "minmax(0, 1fr)" }}>
+        {removed.length > 0 && (
+          <Alert severity={removed.some((item) => item.losesData) ? "error" : "warning"} data-testid="draft-removed">
+            <strong>{t("Bản nháp bỏ {n} mục so với bản đang chạy:", { n: removed.length })}</strong>
+            <Box component="ul" sx={{ m: 0, pl: 2.5, columns: { md: removed.length > 3 ? 2 : 1 } }}>
+              {removed.map((item) => (
+                <li key={`${item.kind}-${item.entity}-${item.name}`}>
+                  {removalText(item)}
+                  {item.losesData && ` — ${t("dữ liệu đã lưu bị xóa")}`}
+                </li>
+              ))}
+            </Box>
+          </Alert>
         )}
+            <ModelFile before={previous?.content ?? null} after={review.content} version={previous?.version ?? null} />
+            {facts && summary && <ChangeSummary summary={summary} previous={previous?.version ?? null} notes={unspoken(plan)} />}
+            {plan && plan.changes.length + plan.statements.length > 0 && (
+              <Card sx={{ p: 2.5, overflowX: "auto" }}>
+                <ChangeTable plan={plan} />
+              </Card>
+            )}
+          </Box>
+          {open && facts && (
+            <Box hidden={tab !== "trial"}>
+              <TrialPanel key={`${draft.id}-${draft.content}`} draft={draft} context={context} roles={facts.roles} units={facts.units} />
+            </Box>
+          )}
+          {facts && (
+            <Box hidden={tab !== "scenario"}>
+              <ScenarioPanel key={draft.id} draft={draft} context={context} report={report} onReport={setReport} onSaved={() => setReading((value) => value + 1)} />
+            </Box>
+          )}
+          <Box hidden={tab !== "ai"}>
+            <AiReviewPanel
+              key={`${draft.id}-${reading}`}
+              id={draft.id}
+              open={open}
+              saved={review.aiReview}
+              onReviewed={(aiReview) => setReview((current) => current && { ...current, aiReview })}
+            />
+          </Box>
+        </Box>
+        <Card component="aside" aria-label={t("Trước khi áp dụng")} sx={{ p: 2.5, display: "grid", gap: 1, order: { xs: -1, lg: 0 }, position: { lg: "sticky" }, top: { lg: 64 }, maxHeight: { lg: "calc(100vh - 80px)" }, overflowY: "auto" }}>
+          <Typography variant="subtitle1">{t("Trước khi áp dụng")}</Typography>
+          {facts && <CheckLine name={t("Kịch bản")} value={scenarioState} color={report ? (report.ok ? "success" : "error") : undefined} />}
+          <CheckLine name={t("Rà soát AI")} value={aiState} color={findings > 0 ? "warning" : undefined} />
+          {open && draft.scenario && (
+            <FormControlLabel
+              control={<Checkbox checked={testFirst} onChange={(e) => setTestFirst(e.target.checked)} />}
+              label={t("Chạy kịch bản kiểm trước khi áp dụng")}
+            />
+          )}
+          {plan ? (
+            <PlanPanel key={reading} brief actionFirst plan={plan} busy={busy} applyLabel={t("Áp dụng bản nháp")} onApply={!open || draft.stale || retired ? undefined : apply} />
+          ) : (
+            <Typography variant="body2">{t("Chưa lập được kế hoạch.")}</Typography>
+          )}
+        </Card>
       </Box>
-      {facts && summary && <ChangeSummary summary={summary} previous={previous?.version ?? null} notes={unspoken(plan)} />}
       <Dialog open={asking} onClose={() => setAsking(false)} maxWidth="xs" fullWidth>
         <DialogTitle>{t("Bỏ bản nháp?")}</DialogTitle>
         <DialogContent>

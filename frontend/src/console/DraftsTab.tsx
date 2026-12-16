@@ -134,7 +134,13 @@ export default function DraftsTab({ refresh, onReview }: { refresh: number; onRe
               </TableHead>
               <TableBody>
                 {loaded.items.map((draft) => (
-                  <TableRow key={draft.id} hover>
+                  <TableRow
+                    key={draft.id}
+                    hover
+                    sx={{ cursor: "pointer" }}
+                    // A click that ends a text selection keeps the list.
+                    onClick={() => !window.getSelection()?.toString() && onReview(draft.id)}
+                  >
                     <TableCell sx={{ whiteSpace: "nowrap" }}>
                       #{draft.id} {draft.model}
                       <Typography variant="caption" color="text.secondary" display="block">
@@ -153,7 +159,7 @@ export default function DraftsTab({ refresh, onReview }: { refresh: number; onRe
                       </Typography>
                     </TableCell>
                     <TableCell align="right">
-                      <Button size="small" variant="outlined" onClick={() => onReview(draft.id)} sx={{ whiteSpace: "nowrap" }}>
+                      <Button size="small" variant="outlined" sx={{ whiteSpace: "nowrap" }}>
                         {t("Xem lại")}
                       </Button>
                     </TableCell>

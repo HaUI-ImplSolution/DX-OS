@@ -55,6 +55,14 @@ class ModelParserSectionsTest {
       "          classifier: support\n"
           + "          input_fields: [title, note]\n          output_field: kind\n";
 
+  // --- after the parent is closed -----------------------------------------------------------
+
+  @Test
+  void afterCloseIsOnlyForARecordThatBelongsToAnotherOne() {
+    refused("    after_close: add\n", "after_close needs owner_via");
+    refused("    after_close: edit\n", "after_close is add");
+  }
+
   // --- the assistant ------------------------------------------------------------------------
 
   @Test

@@ -79,6 +79,7 @@
         "properties": {
           "label": { "type": "string" },
           "owner_via": { "type": "string" },
+          "after_close": { "const": "add" },
           "ai": {
             "type": "object",
             "additionalProperties": false,

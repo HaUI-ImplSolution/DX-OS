@@ -173,7 +173,11 @@ const fieldSentences = (entity: EntityFacts): Sentence[] => entity.fields.map((f
 function stepSentences(side: Side, entity: EntityFacts): Sentence[] {
   const process = side.processes.find((item) => item.entity === entity.name);
   const owner = entity.ownerVia ? [{ key: "ownerVia", text: t("Chủ sở hữu lấy theo hồ sơ cha qua trường {field}", { field: entity.ownerVia }) }] : [];
-  return [...(process ? processSteps(process, entity) : []), ...owner];
+  const closed =
+    entity.ownerVia && !process
+      ? [{ key: "afterClose", text: entity.addsAfterClose ? t("Hồ sơ cha đã đóng thì vẫn thêm được, nhưng không sửa hay xóa.") : t("Hồ sơ cha đã đóng thì không thêm, sửa hay xóa được.") }]
+      : [];
+  return [...(process ? processSteps(process, entity) : []), ...owner, ...closed];
 }
 
 const unitSentences = (facts: ModelFacts): Sentence[] => facts.units.map((unit) => ({ key: unit.name, text: `${unit.label} (${unit.name})` }));

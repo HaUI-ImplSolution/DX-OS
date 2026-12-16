@@ -1568,6 +1568,9 @@
             },
             "type": "object"
           },
+          "addsAfterClose": {
+            "type": "boolean"
+          },
           "calendar": {
             "type": "string"
           },

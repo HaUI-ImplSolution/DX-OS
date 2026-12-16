@@ -55,6 +55,7 @@ Gõ một phần của mã vào ô **Tìm theo chữ** của danh sách thì ch�
 Trạng thái **Cần bổ sung** nghĩa là người xử lý cần thêm thông tin; lý do của họ nằm ở lịch sử.
 Sửa hồ sơ rồi bấm **Nộp lại**.
 Hồ sơ đã **Từ chối** hoặc **Đã duyệt** thì đã chốt, không sửa được.
+Dòng và tệp đi kèm hồ sơ đó cũng chốt theo; vài loại, như ghi chú, vẫn thêm mới được.
 
 ## Xác nhận kết quả
 

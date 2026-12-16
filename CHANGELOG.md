@@ -7,6 +7,12 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ## [Unreleased]
 
+### Sửa lỗi
+
+- Hồ sơ cha đã ở trạng thái cuối thì hồ sơ con `owner_via` không có quy trình và tệp của nó không còn thêm, sửa, xóa hay chuyển được (`409`, `RECORD_CLOSED`).
+  Khai `after_close: add` trên loại hồ sơ con để vẫn thêm mới được; mẫu Một cửa và Mượn thiết bị khai khóa này cho ghi chú.
+  **Đổi hành vi khi nâng cấp:** mô hình đã áp dụng không khai khóa này thì không còn thêm được ghi chú vào hồ sơ đã đóng.
+
 ### Bảo mật
 
 - Dịch vụ soạn mô hình dùng SDK MCP 2.5.0, gói này mang sẵn `fast-uri` 3.1.9 đã sửa bốn cảnh báo.

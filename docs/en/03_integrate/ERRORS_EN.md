@@ -34,7 +34,7 @@ Every response of the API is wrapped in the same frame, and an error has a stabl
 | 403 | `ERR_ACTION_NOT_ALLOWED` | The role may not do this action of the workflow; `data.reason` says why, for example `HANDLER_ONLY`, or `CHECK_DENIED` when the service that checks before a state change refuses ([see](./INTEGRATIONS_EN.md#checking-before-a-status-change)) | Use the client of the handling role |
 | 404 | `ERR_NOT_FOUND` | No such record, model or path | Check the id and path |
 | 405 | `ERR_METHOD_NOT_ALLOWED` | The path does not take this method | Change the method |
-| 409 | `ERR_INVALID_STATE` | The record is not in a state for this action (`data.reason` is `WRONG_STATE`), or the `Idempotency-Key` was used for another request (`IDEMPOTENCY_KEY_REUSED`), or the model changed (`MODEL_VERSION_CHANGED`) | Read the record again; use a new key for a new request |
+| 409 | `ERR_INVALID_STATE` | The record is not in a state for this action (`data.reason` is `WRONG_STATE`), or the record, or the record it belongs to, is closed and cannot be written (`RECORD_CLOSED`), or the `Idempotency-Key` was used for another request (`IDEMPOTENCY_KEY_REUSED`), or the model changed (`MODEL_VERSION_CHANGED`) | Read the record again; use a new key for a new request |
 | 409 | `ERR_CONCURRENT_MODIFICATION` | Someone edited the record before you | Read the record again, then edit |
 | 413 | `ERR_PAYLOAD_TOO_LARGE` | The attachment is too large | Send a smaller file |
 | 415 | `ERR_UNSUPPORTED_MEDIA_TYPE` | The `Content-Type` is not supported | Send `application/json` |

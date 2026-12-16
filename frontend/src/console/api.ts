@@ -545,6 +545,8 @@ export interface EntityFacts {
   // The scope of every role that reaches the entity.
   access: Record<string, string>;
   ownerVia: string | null;
+  // Records are still added after the record it belongs to is closed.
+  addsAfterClose: boolean;
   // The working calendar of the deadline, null for round the clock.
   calendar: string | null;
   workingDays: boolean;

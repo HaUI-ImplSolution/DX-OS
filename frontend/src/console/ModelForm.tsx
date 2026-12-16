@@ -392,7 +392,7 @@ export default function ModelForm({ schema, value, onChange, nav, onNav, diagram
               sx={DENSE}
               helperText={t("Dành cho loại hồ sơ con: chọn trường tham chiếu tới hồ sơ cha, người có quyền trên hồ sơ cha có quyền trên hồ sơ này")}
               slotProps={{ select: { displayEmpty: true }, inputLabel: { shrink: true } }}
-              onChange={(event) => setEntity(entityKey, { owner_via: event.target.value })}
+              onChange={(event) => setEntity(entityKey, { owner_via: event.target.value, ...(event.target.value ? {} : { after_close: undefined }) })}
             >
               <MenuItem value="">{t("(không)")}</MenuItem>
               {references.map((key) => (
@@ -401,6 +401,22 @@ export default function ModelForm({ schema, value, onChange, nav, onNav, diagram
                 </MenuItem>
               ))}
             </TextField>
+            {text(entity.owner_via) && entity.process === undefined && (
+              <TextField
+                variant="outlined"
+                select
+                size="small"
+                fullWidth
+                label={t("Khi hồ sơ cha đã đóng")}
+                value={text(entity.after_close)}
+                sx={DENSE}
+                slotProps={{ select: { displayEmpty: true }, inputLabel: { shrink: true } }}
+                onChange={(event) => setEntity(entityKey, { after_close: event.target.value })}
+              >
+                <MenuItem value="">{t("Khóa, không thêm, sửa hay xóa")}</MenuItem>
+                <MenuItem value="add">{t("Vẫn thêm mới được")}</MenuItem>
+              </TextField>
+            )}
           </FormGrid>
         </Group>
       </>

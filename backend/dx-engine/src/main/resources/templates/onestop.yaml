@@ -53,3 +53,4 @@ entities:
       note: {type: text, label: Nội dung, required: true}
     access: {STUDENT: own, OFFICER: unit, SUPERVISOR: read}
     owner_via: request
+    after_close: add

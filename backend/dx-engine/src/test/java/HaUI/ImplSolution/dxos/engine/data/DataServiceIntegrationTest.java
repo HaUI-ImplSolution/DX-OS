@@ -15,6 +15,7 @@ import static org.mockito.Mockito.when;
 
 import HaUI.ImplSolution.dxos.core.api.dto.PageResponse;
 import HaUI.ImplSolution.dxos.core.api.exception.ActionNotAllowedException;
+import HaUI.ImplSolution.dxos.core.api.exception.InvalidStateException;
 import HaUI.ImplSolution.dxos.core.api.exception.ResourceNotFoundException;
 import HaUI.ImplSolution.dxos.core.api.time.BusinessTime;
 import HaUI.ImplSolution.dxos.core.api.user.UserContext;
@@ -77,6 +78,29 @@ class DataServiceIntegrationTest {
             sku: {type: text, label: Mã hàng, unique: true}
             code: {type: code, format: "DH-{year}-{seq:3}"}
           access: {STAFF: all, BUYER: own, AUDITOR: read}
+        claim:
+          fields:
+            title: {type: text, required: true}
+          access: {STAFF: all}
+          process: {family: approval, handler: STAFF}
+        claim_line:
+          owner_via: claim
+          fields:
+            claim: {type: reference, to: claim, required: true}
+            title: {type: text}
+          access: {STAFF: all}
+        claim_part:
+          owner_via: line
+          fields:
+            line: {type: reference, to: claim_line, required: true}
+          access: {STAFF: all}
+        claim_note:
+          owner_via: claim
+          after_close: add
+          fields:
+            claim: {type: reference, to: claim, required: true}
+            title: {type: text}
+          access: {STAFF: all}
       """;
 
   @Container
@@ -597,5 +621,42 @@ class DataServiceIntegrationTest {
       jdbc.update("DELETE FROM engine.trial_event WHERE model = ?", trial.name());
       jdbc.update("DELETE FROM engine.record_counter WHERE model = ?", trial.name());
     }
+  }
+
+  // --- records that belong to a closed one ---------------------------------------------------
+
+  private static long add(String entity, Object... pairs) {
+    return ((Number) data.create(model, model.entities().get(entity), body(pairs)).get("id"))
+        .longValue();
+  }
+
+  private static void refusedAsClosed(Runnable write) {
+    assertEquals(
+        "RECORD_CLOSED", assertThrows(InvalidStateException.class, write::run).getReason());
+  }
+
+  @Test
+  void theRecordsOfAClosedRecordAreFrozenWithItAcrossLevels() {
+    Model.Entity line = model.entities().get("claim_line");
+    Model.Entity note = model.entities().get("claim_note");
+    long closed = add("claim", "title", "C");
+    long open = add("claim", "title", "O");
+    long kept = add("claim_line", "claim", closed);
+    long moving = add("claim_line", "claim", open);
+    add("claim_part", "line", kept);
+    jdbc.update(
+        "UPDATE \"" + model.schema() + "\".claim SET status = 'approved' WHERE id = ?", closed);
+
+    refusedAsClosed(() -> add("claim_line", "claim", closed));
+    refusedAsClosed(() -> add("claim_part", "line", kept));
+    refusedAsClosed(() -> data.update(model, line, kept, body("title", "x")));
+    refusedAsClosed(() -> data.update(model, line, kept, body("claim", open)));
+    refusedAsClosed(() -> data.update(model, line, moving, body("claim", closed)));
+    refusedAsClosed(() -> data.delete(model, line, kept));
+    refusedAsClosed(() -> data.requireChangeable(model, line, kept));
+    long added = add("claim_note", "claim", closed);
+    refusedAsClosed(() -> data.update(model, note, added, body("title", "x")));
+    refusedAsClosed(() -> data.delete(model, note, added));
+    data.update(model, line, moving, body("title", "still open"));
   }
 }

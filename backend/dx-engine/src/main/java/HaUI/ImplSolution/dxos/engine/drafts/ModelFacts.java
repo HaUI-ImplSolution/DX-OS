@@ -20,6 +20,7 @@ public record ModelFacts(
       List<FieldFacts> fields,
       Map<String, String> access,
       String ownerVia,
+      boolean addsAfterClose,
       String calendar,
       boolean workingDays) {}
 
@@ -60,6 +61,7 @@ public record ModelFacts(
         entity.fields().values().stream().map(ModelFacts::field).toList(),
         access,
         entity.ownerVia(),
+        entity.addsAfterClose(),
         calendar,
         calendar != null && process.deadlineInDays());
   }

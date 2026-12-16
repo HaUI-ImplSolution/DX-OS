@@ -63,7 +63,8 @@ public class TrialController {
       description =
           "Builds the draft under a temporary name, with no account, role or webhook of its own."
               + " It is thrown away when it is closed, when its time ends (30 minutes) or when the"
-              + " backend restarts. 409 with reason TRIAL_LIMIT when three are open already."
+              + " backend restarts. At most three are open: a new one closes the caller's oldest,"
+              + " and 409 with reason TRIAL_LIMIT when all three belong to others."
               + " The answer lists the roles and the operationId of each entity.")
   public ApiResponse<TrialService.Trial> start(@PathVariable long id) {
     return ApiResponse.success(

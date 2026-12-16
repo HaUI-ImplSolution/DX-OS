@@ -2492,6 +2492,12 @@
             },
             "type": "array"
           },
+          "labels": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
           "level": {
             "enum": [
               "SAFE",
@@ -2795,6 +2801,12 @@
           "holders": {
             "format": "int32",
             "type": "integer"
+          },
+          "labels": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
           },
           "model": {
             "type": "string"
@@ -4914,7 +4926,7 @@
     },
     "/api/v1/inbox": {
       "get": {
-        "description": "Records in a state the handler role of the caller can act on, within the rows it reaches and held by nobody else, and the caller's own records waiting for them, on every applied model. A record that was just created, resubmitted or reopened comes before one that has waited unchanged. page starts at 0 and size is at most 100. overdue counts every waiting record past its deadline, whatever the page.",
+        "description": "Records in a state the handler role of the caller can act on, within the rows it reaches and held by nobody else, and the caller's own records waiting for them, on every applied model that is not retired. A record that was just created, resubmitted or reopened comes before one that has waited unchanged. page starts at 0 and size is at most 100. overdue counts every waiting record past its deadline, whatever the page.",
         "operationId": "inbox",
         "parameters": [
           {
@@ -5485,7 +5497,7 @@
     },
     "/api/v1/model-drafts/{id}/trials": {
       "post": {
-        "description": "Builds the draft under a temporary name, with no account, role or webhook of its own. It is thrown away when it is closed, when its time ends (30 minutes) or when the backend restarts. 409 with reason TRIAL_LIMIT when three are open already. The answer lists the roles and the operationId of each entity.",
+        "description": "Builds the draft under a temporary name, with no account, role or webhook of its own. It is thrown away when it is closed, when its time ends (30 minutes) or when the backend restarts. At most three are open: a new one closes the caller's oldest, and 409 with reason TRIAL_LIMIT when all three belong to others. The answer lists the roles and the operationId of each entity.",
         "operationId": "start",
         "parameters": [
           {

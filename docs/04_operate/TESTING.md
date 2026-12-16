@@ -302,9 +302,9 @@ Mỗi mục nêu điều phải thấy; lệnh và biến cấu hình chi tiết
     Bỏ một dòng khỏi điều kiện bằng SQL (`update <bảng> set <trường> = null`) thì "thiếu theo điều kiện" tăng 1; đặt `updated_at` lùi 120 ngày thì số bản ghi chưa đổi tăng 1 với `staleDays=90` và về lại với `staleDays=200`.
     `data-catalog` và `data-lineage` bằng vai không phải ADMIN trả 403; `quality` bằng ADMIN có `sampleSize` bằng số dòng của bảng, bằng vai chỉ thấy dòng của mình thì bằng số dòng của họ, `staleDays=0` thì 400.
 30. **Ngừng dùng và gỡ mô hình** (trang Mô hình): tạo một mô hình thử có một hồ sơ đang xử lý.
-    Bấm Ngừng dùng và xác nhận: thẻ hiện nhãn "Đã ngừng" và dòng báo chỉ đọc; ở web nghiệp vụ, danh sách của mô hình có dòng báo ngừng dùng, không có nút tạo, sửa hay xử lý.
+    Bấm Ngừng dùng và xác nhận: thẻ hiện nhãn "Đã ngừng", rê chuột vào nhãn thì hiện chú giải; ở web nghiệp vụ, danh sách và chi tiết hồ sơ của mô hình có dòng báo ngừng dùng, không có nút tạo, sửa hay xử lý; hộp việc không còn hồ sơ của mô hình.
     Bấm Mở lại thì nhãn và dòng báo mất, web ghi được trở lại.
-    Bấm Gỡ hẳn: hộp thoại nêu số hồ sơ theo từng loại, báo lý do từ chối bằng tiếng Việt và nút Gỡ hẳn tắt dù đã gõ tên.
+    Bấm Gỡ hẳn: hộp thoại nêu số hồ sơ theo từng loại, báo lý do từ chối bằng tiếng Việt, không có ô gõ tên và nút Gỡ hẳn tắt.
     Rút hồ sơ, bấm Gỡ hẳn, gõ đúng tên mô hình: nút bật, gỡ xong thẻ biến mất; áp dụng lại tệp cùng tên thì phiên bản và mã hồ sơ đếm tiếp.
     `dxos model retire|reopen|remove <mô hình>` cho kết quả tương tự; `remove` bắt gõ lại tên, `--yes` bỏ bước hỏi.
 
@@ -408,6 +408,7 @@ Kiểm bằng đúng các lệnh và thao tác trong tài liệu.
     Gọi thao tác tạo hồ sơ với vai người nộp: mã 201; với vai không có quyền: mã 403.
     Dán kịch bản vào ô Kịch bản kiểm, Lưu rồi Chạy kịch bản: báo đúng và liệt kê từng bước; sửa một điều kiện cho sai thì bước đó hiện ✗ cùng lý do.
     Ô "Chạy kịch bản kiểm trước khi áp dụng" đang chọn: kịch bản sai thì Áp dụng báo lỗi và chưa áp dụng gì; bỏ chọn thì áp dụng bình thường.
+    Đã mở ba bản tạm thì mở thêm vẫn được và bản cũ nhất của cùng người đóng lại.
     Sau khi kết thúc chạy thử, lịch sử và hàng đợi sự kiện của mô hình thật không có dòng mới và `GET /api/v1/history/verify` vẫn đạt; khởi động lại backend thì bản tạm biến mất.
     `dxos model test <tệp mô hình> <tệp kịch bản>` in từng bước và thoát `0`; kịch bản sai thì thoát `1`, `dxos apply --scenario` không áp dụng gì.
 

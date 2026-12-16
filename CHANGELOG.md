@@ -20,11 +20,12 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 ### Mô hình
 
 - Quản trị viên **ngừng dùng**, **mở lại** và **gỡ hẳn** một mô hình ở tab Mô hình của Console, qua API (`/retire`, `/reopen`, `/remove`) hoặc bằng `dxos model retire|reopen|remove`.
-  Mô hình ngừng dùng vẫn đọc được, từ chối ghi `409` (`MODEL_RETIRED`) và không nhận phiên bản mới.
+  Mô hình ngừng dùng vẫn đọc được, từ chối ghi `409` (`MODEL_RETIRED`), không nhận phiên bản mới và hồ sơ của nó không nằm trong việc đang chờ ở Hộp việc.
   Gỡ hẳn cần gõ tên mô hình và bị từ chối khi còn hồ sơ đang xử lý; lịch sử và audit được giữ.
 - Thông điệp quản trị có thêm `MODEL_RETIRED`, `MODEL_REOPENED`, `MODEL_REMOVED`.
 - Migration `V15` thêm bảng cho việc ngừng dùng và gỡ mô hình.
 - Quản trị viên **chạy thử** một bản nháp trước khi áp dụng: Console dựng bản tạm, chọn vai và gọi các thao tác của mô hình; hồ sơ, lịch sử, webhook và audit thật không bị đổi.
+  Tối đa ba bản tạm mở cùng lúc; mở thêm thì bản cũ nhất của cùng người đóng lại.
 - Bản nháp mang theo **kịch bản kiểm** là tệp Arazzo 1.0; `dxos model test` chạy kịch bản trên một tệp mô hình, `dxos apply --scenario` chạy trước khi áp dụng và dừng nếu hỏng.
   Tám mẫu có quy trình kèm kịch bản.
 - API mới: `/model-drafts/{id}/trials`, `/model-trials/{id}/calls`, `/models/scenario/check`, `/models/scenario/run`, `/model-drafts/{id}/scenario/run`.

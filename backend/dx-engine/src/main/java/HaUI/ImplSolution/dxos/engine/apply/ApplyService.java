@@ -20,6 +20,7 @@ import HaUI.ImplSolution.dxos.engine.process.ProcessRules;
 import HaUI.ImplSolution.dxos.engine.projects.ProjectLinks;
 import HaUI.ImplSolution.dxos.engine.registry.ModelClient;
 import HaUI.ImplSolution.dxos.engine.registry.ModelRegistry;
+import HaUI.ImplSolution.dxos.model.Completion;
 import HaUI.ImplSolution.dxos.model.FieldType;
 import HaUI.ImplSolution.dxos.model.Model;
 import HaUI.ImplSolution.dxos.model.Model.Entity;
@@ -49,12 +50,15 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.ConnectionCallback;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.support.TransactionTemplate;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 
@@ -88,7 +92,8 @@ public class ApplyService {
       List<Violation> violations,
       Map<String, Long> openRecords,
       List<Impact> impacts,
-      List<String> statements) {}
+      List<String> statements,
+      Map<String, String> labels) {}
 
   public record Applied(
       String model, int version, String status, long runId, List<PlannedStep> steps) {}
@@ -105,7 +110,8 @@ public class ApplyService {
       List<String> clients,
       int holders,
       long drafts,
-      List<String> rejections) {}
+      List<String> rejections,
+      Map<String, String> labels) {}
 
   private interface Action {
     void run();
@@ -296,7 +302,8 @@ public class ApplyService {
             List.of(),
             Map.of(),
             List.of(),
-            List.of());
+            List.of(),
+            labels(model));
       }
     }
     ModelDiff diff = compare(running, model, renames);
@@ -351,7 +358,14 @@ public class ApplyService {
         violations,
         openRecords,
         impacts,
-        statements);
+        statements,
+        labels(model));
+  }
+
+  private static Map<String, String> labels(Model model) {
+    Map<String, String> labels = new LinkedHashMap<>();
+    model.entities().values().forEach(entity -> labels.put(entity.name(), entity.label()));
+    return labels;
   }
 
   // A role that comes back to a model gives its access back to whoever still holds it in the
@@ -795,6 +809,12 @@ public class ApplyService {
                       .filter(role -> !roleNames.contains(role))
                       .forEach(missing::add);
                 });
+        kept.after().values().stream()
+            .flatMap(List::stream)
+            .flatMap(completion -> Stream.of(completion.user(), completion.groupField()))
+            .filter(field -> field != null && !Completion.CREATOR.equals(field))
+            .filter(field -> !after.fields().containsKey(field))
+            .forEach(missing::add);
         if (!missing.isEmpty()) {
           rejections.add(
               "Cannot drop "
@@ -927,7 +947,8 @@ public class ApplyService {
         appClientsOf(modelName).stream().map(ApplyService::appName).toList(),
         holders.size(),
         drafts == null ? 0 : drafts,
-        removalRejections(modelName, open));
+        removalRejections(modelName, open),
+        labels(model));
   }
 
   // What stops a removal: an apply that holds the model, and records still moving through a
@@ -1684,19 +1705,21 @@ public class ApplyService {
         new Step(
             new PlannedStep("SAVE_VERSION", model.name()),
             () ->
-                jdbc.update(
-                    "INSERT INTO engine.model_version (model, version, hash, content, applied_by, "
-                        + "applied_by_name) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (model, version) DO NOTHING",
-                    model.name(),
-                    version,
-                    hash,
-                    content,
-                    actor.id(),
-                    actor.name())));
-    steps.add(
-        new Step(
-            new PlannedStep("SAVE_PROCESS_VERSION", model.name()),
-            () -> saveProcessVersions(model, diff, version)));
+                together()
+                    .executeWithoutResult(
+                        status -> {
+                          jdbc.update(
+                              "INSERT INTO engine.model_version (model, version, hash, content, "
+                                  + "applied_by, applied_by_name) VALUES (?, ?, ?, ?, ?, ?) "
+                                  + "ON CONFLICT (model, version) DO NOTHING",
+                              model.name(),
+                              version,
+                              hash,
+                              content,
+                              actor.id(),
+                              actor.name());
+                          saveProcessVersions(model, diff, version);
+                        })));
     return steps;
   }
 
@@ -1762,5 +1785,10 @@ public class ApplyService {
     } catch (NoSuchAlgorithmException e) {
       throw new IllegalStateException(e);
     }
+  }
+
+  private TransactionTemplate together() {
+    return new TransactionTemplate(
+        new DataSourceTransactionManager(Objects.requireNonNull(jdbc.getDataSource())));
   }
 }

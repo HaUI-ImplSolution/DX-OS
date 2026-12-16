@@ -240,7 +240,7 @@ const VI: Rule[] = [
   pattern("Trial run (.+) not found", "Không tìm thấy bản chạy thử $1"),
   pattern("Trial run (.+) ended", "Bản chạy thử $1 đã kết thúc"),
   fixed("The draft has no scenario", "Bản nháp chưa có kịch bản kiểm"),
-  pattern("Model (.+) is retired; reopen it to write", "Mô hình $1 đã ngừng dùng; mở lại thì mới ghi được"),
+  pattern("Model (.+) is retired; reopen it to write", "Mô hình đã ngừng dùng, liên hệ quản trị viên để mở lại."),
   pattern("Model (.+) is retired; reopen it to apply", "Mô hình $1 đã ngừng dùng; mở lại thì mới áp dụng được"),
   pattern("Model (.+) is retired; reopen it before applying", "Mô hình $1 đã ngừng dùng; hãy mở lại trước khi áp dụng"),
   pattern("The removal of model (.+) cannot be given up; finish it with resume", "Không hủy bỏ được việc gỡ mô hình $1; hãy tiếp tục để hoàn tất"),

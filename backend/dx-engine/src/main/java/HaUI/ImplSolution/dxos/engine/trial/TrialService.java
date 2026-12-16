@@ -86,22 +86,18 @@ public class TrialService {
     Model model = parsed.renamed(Model.TRIAL_PREFIX + id.substring(0, 8));
     Instant now = Instant.now();
     Instant expires = now.plus(lifetime);
-    // The count and the insert run in one statement so that two requests cannot both pass.
-    int inserted =
-        jdbc.update(
-            "INSERT INTO engine.trial_run (id, model, draft_id, created_by, created_by_name, "
-                + "expires_at) SELECT ?, ?, ?, ?, ?, ? "
-                + "WHERE (SELECT count(*) FROM engine.trial_run) < ?",
-            id,
-            model.name(),
-            draftId,
-            actorId,
-            actorName,
-            Timestamp.from(expires),
-            limit);
-    if (inserted == 0) {
-      throw new InvalidStateException(
-          "At most " + limit + " trial runs can be open; close one first", "TRIAL_LIMIT");
+    while (!reserve(id, model.name(), draftId, actorId, actorName, expires)) {
+      // At the limit the person's own oldest trial gives way; those of others stay.
+      List<String> own =
+          jdbc.queryForList(
+              "SELECT id FROM engine.trial_run WHERE created_by = ? ORDER BY created_at LIMIT 1",
+              String.class,
+              actorId);
+      if (own.isEmpty()) {
+        throw new InvalidStateException(
+            "At most " + limit + " trial runs can be open; close one first", "TRIAL_LIMIT");
+      }
+      close(own.get(0));
     }
     try {
       jdbc.execute(DdlGenerator.createSchema(model));
@@ -114,6 +110,23 @@ public class TrialService {
       throw e;
     }
     return new Trial(id, model.name(), draftId, now, expires, roles(model), operations(model));
+  }
+
+  // The count and the insert run in one statement so that two requests cannot both pass.
+  private boolean reserve(
+      String id, String model, Long draftId, String actorId, String actorName, Instant expires) {
+    return jdbc.update(
+            "INSERT INTO engine.trial_run (id, model, draft_id, created_by, created_by_name, "
+                + "expires_at) SELECT ?, ?, ?, ?, ?, ? "
+                + "WHERE (SELECT count(*) FROM engine.trial_run) < ?",
+            id,
+            model,
+            draftId,
+            actorId,
+            actorName,
+            Timestamp.from(expires),
+            limit)
+        > 0;
   }
 
   public Trial get(String id) {

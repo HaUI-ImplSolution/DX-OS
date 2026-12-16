@@ -647,7 +647,7 @@ Two steps, both done by an administrator in the Models tab of the Console, throu
 
 | Action | Result |
 |---|---|
-| Retire (`retire`) | Stays readable; writes and new versions are refused with `409` (`MODEL_RETIRED`); background jobs skip the model |
+| Retire (`retire`) | Stays readable; writes and new versions are refused with `409` (`MODEL_RETIRED`); background jobs skip the model; its records are not among the waiting ones in the inbox |
 | Reopen (`reopen`) | Takes writes again |
 | Remove (`remove`) | Deletes the data, workflow, attachments, client, roles, external applications and open drafts |
 
@@ -680,6 +680,7 @@ A trial run builds a draft as a temporary copy so that you can call its operatio
 | Run a scenario | Runs the steps of the scenario, then removes the copy; reports each step as passed or failed |
 
 - Only an administrator runs a trial; at most three copies are open at once.
+- Opening one more closes the oldest of the same person.
 - The real records, history, event queue, webhooks and audit are not touched.
 - A model name that starts with `dxtrial_` is refused.
 

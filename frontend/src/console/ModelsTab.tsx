@@ -260,7 +260,11 @@ export default function ModelsTab({ refresh, onBrowse, onOpen, onChanged }: Prop
                 </Typography>
                 <Box sx={{ display: "flex", gap: 0.75 }}>
                   {model.leftOut && <Chip size="small" color="error" label={t("Không chạy")} />}
-                  {model.retired && <Chip size="small" label={t("Đã ngừng")} />}
+                  {model.retired && (
+                    <Tooltip title={t("Chỉ xem được. Mở lại để dùng tiếp.")}>
+                      <Chip size="small" label={t("Đã ngừng")} />
+                    </Tooltip>
+                  )}
                   {model.held && <Chip size="small" color="warning" label={t("Đang dừng dở")} />}
                   <Chip size="small" color="primary" label={model.version > 0 ? t("Phiên bản {version}", { version: model.version }) : t("Chưa có phiên bản")} />
                 </Box>
@@ -273,11 +277,6 @@ export default function ModelsTab({ refresh, onBrowse, onOpen, onChanged }: Prop
               {model.warnings.length > 0 && (
                 <Alert severity="warning" sx={{ py: 0 }}>
                   {t("Mô hình đang chạy, nhưng tệp còn chỗ không qua được kiểm tra của bản này: {problems}. Sửa tệp rồi áp dụng lại để khai báo đúng.", { problems: model.warnings.join("; ") })}
-                </Alert>
-              )}
-              {model.retired && (
-                <Alert severity="info" sx={{ py: 0 }}>
-                  {t("Mô hình đã ngừng dùng: người dùng đọc được hồ sơ nhưng không tạo, sửa hay xử lý được, và không áp dụng được phiên bản mới. Mở lại để dùng tiếp.")}
                 </Alert>
               )}
               {model.held && (
@@ -382,7 +381,7 @@ export default function ModelsTab({ refresh, onBrowse, onOpen, onChanged }: Prop
           <DialogTitle>{t("Ngừng dùng {model}?", { model: modelTitle(retiring.model) })}</DialogTitle>
           <DialogContent>
             <Typography variant="body2">
-              {t("Người dùng vẫn đọc được hồ sơ, lịch sử và báo cáo, nhưng không tạo, sửa, xử lý hồ sơ hay tải tệp lên được, và không áp dụng được phiên bản mới. Hạn xử lý, leo thang và tự đóng hồ sơ cũng dừng. Dữ liệu và quy trình giữ nguyên; mở lại để dùng tiếp.")}
+              {t("Người dùng chỉ còn xem được, không tạo hay xử lý hồ sơ. Dữ liệu giữ nguyên, mở lại lúc nào cũng được.")}
             </Typography>
           </DialogContent>
           <DialogActions>
@@ -412,7 +411,7 @@ export default function ModelsTab({ refresh, onBrowse, onOpen, onChanged }: Prop
             )}
             {!removal.plan && !removal.error && <Skeleton height={80} />}
             {removal.plan && <RemovalSummary plan={removal.plan} />}
-            {removal.plan && (
+            {removal.plan && removal.plan.rejections.length === 0 && (
               <TextField
                 size="small"
                 fullWidth
@@ -466,37 +465,48 @@ export default function ModelsTab({ refresh, onBrowse, onOpen, onChanged }: Prop
 
 // What removing a model takes away, in the order an administrator weighs it.
 function RemovalSummary({ plan }: { plan: RemovalPlan }) {
-  const rows = Object.entries(plan.records);
+  const label = (entity: string) => plan.labels[entity] ?? entity;
+  const open = Object.entries(plan.openRecords);
+  // Open records have their own sentences; a held model is listed before them.
+  const others = plan.rejections.slice(0, plan.rejections.length - open.length);
+  const counts = [
+    plan.files > 0 && t("{n} tệp đính kèm", { n: plan.files }),
+    plan.clients.length > 0 && `${t("{n} ứng dụng ngoài", { n: plan.clients.length })} (${plan.clients.join(", ")})`,
+    plan.holders > 0 && t("{n} người giữ vai", { n: plan.holders }),
+    plan.drafts > 0 && t("{n} bản nháp mở", { n: plan.drafts }),
+  ].filter(Boolean);
   return (
     <Box sx={{ display: "grid", gap: 1.5 }}>
       <Typography variant="body2">
-        {t("Gỡ hẳn xóa toàn bộ dữ liệu của mô hình, quy trình, tệp đính kèm, các vai, ứng dụng ngoài và bản nháp đang mở. Không hoàn tác được, chỉ khôi phục được từ bản sao lưu. Lịch sử thay đổi của hồ sơ và các phiên bản đã lưu vẫn còn. Hãy xuất hồ sơ cần giữ bằng dxos archive trước.")}
+        {t("Xóa toàn bộ dữ liệu, tệp, vai và ứng dụng ngoài của mô hình.")} <strong>{t("Không hoàn tác được.")}</strong>{" "}
+        {t("Lịch sử thay đổi vẫn được giữ.")}
       </Typography>
-      {plan.rejections.map((reason) => (
+      {others.map((reason) => (
         <Alert key={reason} severity="error" sx={{ py: 0 }}>
           {reason}
         </Alert>
       ))}
+      {open.map(([entity, count]) => (
+        <Alert key={entity} severity="error" sx={{ py: 0 }}>
+          {t("Còn {n} hồ sơ {entity} đang xử lý. Hoàn tất hoặc rút hồ sơ rồi gỡ.", { n: count, entity: label(entity) })}
+        </Alert>
+      ))}
       <Table size="small">
         <TableBody>
-          {rows.map(([entity, count]) => (
+          {Object.entries(plan.records).map(([entity, count]) => (
             <TableRow key={entity}>
-              <TableCell>{entity}</TableCell>
+              <TableCell>{label(entity)}</TableCell>
               <TableCell align="right">{t("{n} hồ sơ", { n: count })}</TableCell>
               <TableCell align="right">{plan.openRecords[entity] ? t("{n} đang xử lý", { n: plan.openRecords[entity] }) : ""}</TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
-      <Typography variant="caption" color="text.secondary">
-        {t("{files} tệp đính kèm · {clients} ứng dụng ngoài · {holders} người giữ vai · {drafts} bản nháp mở", {
-          files: plan.files,
-          clients: plan.clients.length,
-          holders: plan.holders,
-          drafts: plan.drafts,
-        })}
-        {plan.clients.length > 0 ? ` (${plan.clients.join(", ")})` : ""}
-      </Typography>
+      {counts.length > 0 && (
+        <Typography variant="caption" color="text.secondary">
+          {counts.join(" · ")}
+        </Typography>
+      )}
     </Box>
   );
 }

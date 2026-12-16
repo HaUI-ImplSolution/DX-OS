@@ -83,7 +83,7 @@ Token cấp cho client của dịch vụ soạn mô hình (`dxos-authoring`) ch�
 |---|---|---|
 | `GET /api/v1/model-drafts`, `POST /api/v1/model-drafts` | Danh sách và lưu bản nháp | ADMIN |
 | `GET /api/v1/model-drafts/{id}`, `PUT /api/v1/model-drafts/{id}`, `DELETE /api/v1/model-drafts/{id}` | Xem, sửa và bỏ một nháp | ADMIN |
-| `POST /api/v1/model-drafts/{id}/trials`, `GET`, `DELETE /api/v1/model-trials/{trialId}` | Dựng, xem và kết thúc bản chạy thử của một bản nháp; `409` (`TRIAL_LIMIT`) khi đã mở ba bản | ADMIN |
+| `POST /api/v1/model-drafts/{id}/trials`, `GET`, `DELETE /api/v1/model-trials/{trialId}` | Dựng, xem và kết thúc bản chạy thử của một bản nháp; mở bản thứ tư thì bản cũ nhất của người gọi đóng lại, `409` (`TRIAL_LIMIT`) khi cả ba bản là của người khác | ADMIN |
 | `POST /api/v1/model-trials/{trialId}/calls` | Gọi một thao tác của bản nháp với một vai (`role`, `operationId`, `parameters`, `body`); mã trạng thái của lệnh gọi nằm trong `data.status` | ADMIN |
 | `POST /api/v1/models/scenario/check`, `/scenario/run`, `POST /api/v1/model-drafts/{id}/scenario/run` | Kiểm hoặc chạy một kịch bản Arazzo trên một tệp mô hình hoặc trên bản nháp; chạy xong thì bản tạm bị xóa | ADMIN |
 | `GET /api/v1/model-drafts/{id}/review` | Những gì cần xem trước khi áp dụng | ADMIN |
@@ -244,6 +244,7 @@ Mã lỗi ở [Mã lỗi và giới hạn tốc độ](./ERRORS.md).
 **Hộp việc (`inbox`)**
 
 - Hồ sơ quá hạn trước, rồi hồ sơ thay đổi gần nhất (`updatedAt`) trước; nên hồ sơ vừa tạo, nộp lại hoặc mở lại nằm ở đầu.
+- Không gồm hồ sơ của mô hình đã ngừng dùng.
 - Phân trang `page`, `size`.
 - `overdue` đếm mọi hồ sơ đang chờ đã quá hạn, không riêng trang đang đọc.
 

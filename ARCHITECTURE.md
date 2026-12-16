@@ -70,7 +70,7 @@ Từng bước được ghi vào `engine.apply_step`:
 2. `CHANGE_SCHEMA`: pgschema đưa schema `m_<tên mô hình>` về trạng thái đích, gồm bảng, cột hệ thống, ràng buộc `CHECK`, chỉ mục và quyền đọc của `report_ro`.
 3. `DROP_FILES`: xóa dòng và đối tượng tệp đính kèm của thực thể bị bỏ khỏi mô hình.
 4. `ENSURE_CLIENT`, `ENSURE_ROLE`, `ENSURE_UNIT`: client `dxos-m-<mô hình>`, vai của mô hình dưới client đó, và đơn vị là nhóm Keycloak.
-5. `SAVE_VERSION`: lưu nội dung và mã băm; từ đây phiên bản có hiệu lực.
+5. `SAVE_VERSION`: lưu nội dung, mã băm và phiên bản luật của từng quy trình trong một giao dịch; từ đây phiên bản có hiệu lực.
 
 Các bảo đảm:
 

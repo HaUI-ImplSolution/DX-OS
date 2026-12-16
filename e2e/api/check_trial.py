@@ -122,7 +122,12 @@ def main():
         status, body = kc.api(admin, "POST", f"/model-drafts/{draft}/trials")
         if status in (200, 201):
             extra.append(body["data"]["id"])
-    rt.check("TRIAL-20 at most three trials are open", len(extra) == 2 and "TRIAL_LIMIT" in json.dumps(body), f"{len(extra)} {body}")
+    rt.check("TRIAL-20 at the limit the oldest trial of the same account gives way",
+             len(extra) == 3 and kc.api(admin, "GET", f"/model-trials/{trial}")[0] == 404, f"{len(extra)} {body}")
+
+    kc.ensure_user("trial_admin2", ["ADMIN"])
+    status, body = kc.api(kc.token("trial_admin2"), "POST", f"/model-drafts/{draft}/trials")
+    rt.check("TRIAL-24 the trials of another account stay", status == 409 and "TRIAL_LIMIT" in json.dumps(body), f"{status} {body}")
 
     for opened in [trial] + extra:
         kc.api(admin, "DELETE", f"/model-trials/{opened}")

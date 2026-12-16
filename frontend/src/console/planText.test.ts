@@ -5,7 +5,8 @@ import { describe, expect, it, vi } from "vitest";
 // The screens read the browser address through the sign-in module when they load.
 vi.mock("../shell/auth", () => ({ getToken: async () => null, clearSession: () => undefined }));
 
-import { confirmLabel, flowDetail } from "./PlanPanel";
+import type { Plan } from "./api";
+import { confirmLabel, flowDetail, openRecordNotes } from "./PlanPanel";
 
 describe("confirmLabel", () => {
   it("asks for a backup when data would be lost", () => {
@@ -32,5 +33,20 @@ describe("flowDetail", () => {
 
   it("leaves a part it does not know", () => {
     expect(flowDetail("something new")).toBe("something new");
+  });
+});
+
+describe("openRecordNotes", () => {
+  const note = (...kinds: string[]) =>
+    openRecordNotes({
+      openRecords: { ask: 2 },
+      labels: { ask: "Đề nghị" },
+      changes: kinds.map((kind) => ({ kind, entity: "ask" })),
+    } as unknown as Plan)[0];
+
+  it("says whether open records keep the old rules", () => {
+    expect(note("CHANGE_DEADLINE")).toContain("giữ nguyên luật cũ");
+    expect(note("CHANGE_ACTIONS")).toContain("áp dụng ngay");
+    expect(note("CHANGE_FLOW", "CHANGE_ACTIONS")).toContain("người xử lý đổi ngay");
   });
 });

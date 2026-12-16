@@ -597,16 +597,18 @@ export function screens(model: ModelMeta, entity: EntityMeta) {
     );
   };
 
+  const retiredNote = model.retired && (
+    <Alert severity="info" sx={{ mb: 2 }}>
+      {t("Mô hình này đã ngừng dùng, liên hệ quản trị viên để mở lại.")}
+    </Alert>
+  );
+
   const EntityList = () => {
     const [view] = useStore<"list" | "board">(viewKey, "list");
     return (
       <Box sx={{ pt: 1 }}>
         <PageHeader title={entity.label} subtitle={modelTitle(model.name)} actions={entity.canWrite ? <CreateButton variant="contained" /> : undefined} />
-        {model.retired && (
-          <Alert severity="info" sx={{ mb: 2 }}>
-            {t("Mô hình này đã ngừng dùng: xem được hồ sơ nhưng không tạo, sửa hay xử lý được. Quản trị viên mở lại thì ghi được.")}
-          </Alert>
-        )}
+        {retiredNote}
         <List
           filters={view === "board" && entity.hasProcess ? undefined : filters}
           actions={<ListActions />}
@@ -626,6 +628,7 @@ export function screens(model: ModelMeta, entity: EntityMeta) {
   const EntityShow = () => (
     <Box sx={{ pt: 1 }}>
       <BackLink to={back} />
+      {retiredNote}
       <Show actions={false} component="div">
         <ShowBody model={model.name} entity={entity} catalog={catalog} />
       </Show>

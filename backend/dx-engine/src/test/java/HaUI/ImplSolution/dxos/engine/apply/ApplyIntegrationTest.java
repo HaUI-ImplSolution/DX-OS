@@ -419,6 +419,47 @@ class ApplyIntegrationTest {
   }
 
   @Test
+  void aFieldThatTheCompletionOfAnOpenRecordReadsStays() {
+    String completes =
+        RICH.replace(
+            "calendar: office}",
+            "calendar: office, after: {approved: [{do: add_to_group, user: created_by,"
+                + " group_from: team}]}}");
+    service.apply(completes, ADMIN, null, null);
+    String dropped = RICH.replace("      team: {type: choice, label: Nhóm, options: [A, B]}\n", "");
+    order("x");
+
+    ApplyService.Plan plan = service.plan(dropped);
+
+    assertTrue(
+        plan.rejections().toString().contains("Cannot drop team"), plan.rejections().toString());
+  }
+
+  @Test
+  void theVersionIsNotSavedWithoutTheVersionsOfItsRules() {
+    applyFirst();
+    order("x");
+    jdbc.execute(
+        "CREATE FUNCTION engine.refuse() RETURNS trigger LANGUAGE plpgsql AS "
+            + "'BEGIN RAISE EXCEPTION ''refused''; END'");
+    jdbc.execute(
+        "CREATE TRIGGER refuse BEFORE INSERT OR UPDATE ON engine.process_version "
+            + "FOR EACH ROW EXECUTE FUNCTION engine.refuse()");
+    try {
+      assertThrows(
+          RuntimeException.class,
+          () -> service.apply(LONGER_DEADLINE, ADMIN, 1, ModelDiff.Level.SAFE));
+      assertEquals(1, versions());
+    } finally {
+      jdbc.execute("DROP FUNCTION engine.refuse() CASCADE");
+    }
+
+    service.resume("stock", ADMIN);
+
+    assertEquals(2, processVersion());
+  }
+
+  @Test
   void aRollbackLeavesEveryRecordOnTheRulesItStartedWith() {
     applyFirst();
     order("first");

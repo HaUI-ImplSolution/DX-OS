@@ -611,6 +611,7 @@ Mở một bản nháp ở Console có khung Chạy thử; `dxos model test` ch�
 Quy tắc và cú pháp kịch bản nằm ở [`MODEL.md`](../02_build/MODEL.md#chạy-thử-và-kịch-bản-kiểm).
 
 - Bản tạm tốn một schema và một bản triển khai quy trình trong lúc mở; tối đa ba bản cùng lúc.
+- Mở thêm khi đã đủ thì bản cũ nhất của cùng người đóng lại.
 - Backend khởi động lại thì mọi bản tạm bị xóa.
 - Giới hạn chỉnh bằng `engine.trial.max` và `engine.trial.minutes`.
 ### Mô hình đã lưu không còn qua bộ kiểm

@@ -83,7 +83,7 @@ A token issued to the client of the model authoring service (`dxos-authoring`) m
 |---|---|---|
 | `GET /api/v1/model-drafts`, `POST /api/v1/model-drafts` | List and save drafts | ADMIN |
 | `GET /api/v1/model-drafts/{id}`, `PUT /api/v1/model-drafts/{id}`, `DELETE /api/v1/model-drafts/{id}` | Read, change and discard one draft | ADMIN |
-| `POST /api/v1/model-drafts/{id}/trials`, `GET`, `DELETE /api/v1/model-trials/{trialId}` | Build, read and end the trial run of a draft; `409` (`TRIAL_LIMIT`) when three are open | ADMIN |
+| `POST /api/v1/model-drafts/{id}/trials`, `GET`, `DELETE /api/v1/model-trials/{trialId}` | Build, read and end the trial run of a draft; a fourth closes the caller's oldest, `409` (`TRIAL_LIMIT`) when all three belong to others | ADMIN |
 | `POST /api/v1/model-trials/{trialId}/calls` | Call an operation of the draft as a role (`role`, `operationId`, `parameters`, `body`); the status of the call is in `data.status` | ADMIN |
 | `POST /api/v1/models/scenario/check`, `/scenario/run`, `POST /api/v1/model-drafts/{id}/scenario/run` | Check or run an Arazzo scenario on a model file or a draft; the temporary copy is removed afterwards | ADMIN |
 | `GET /api/v1/model-drafts/{id}/review` | What to look at before applying | ADMIN |
@@ -244,6 +244,7 @@ The error codes are in [Error codes and rate limits](./ERRORS_EN.md).
 **The inbox (`inbox`)**
 
 - Overdue records first, then the most recently changed (`updatedAt`) first, so a record just created, submitted again or reopened sits at the top.
+- Records of a retired model are left out.
 - Paged by `page` and `size`.
 - `overdue` counts every waiting record past its deadline, not only those of the page.
 

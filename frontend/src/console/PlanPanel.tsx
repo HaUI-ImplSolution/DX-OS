@@ -95,6 +95,20 @@ export function flowDetail(text: string): string {
     .join("; ");
 }
 
+// The changes of the process that open records do not take: they finish under the rules they have.
+const KEPT_BY_OPEN = ["CHANGE_FLOW", "CHANGE_DEADLINE", "CHANGE_CALENDAR", "CHANGE_SELF_DECISION", "CHANGE_COMPLETION"];
+
+// What the apply means for the records of each entity that are still open.
+export function openRecordNotes(plan: Plan): string[] {
+  return Object.entries(plan.openRecords).map(([entity, n]) => {
+    const values = { n, entity: plan.labels[entity] ?? entity };
+    const kinds = plan.changes.filter((change) => change.entity === entity).map((change) => change.kind);
+    if (!kinds.some((kind) => KEPT_BY_OPEN.includes(kind))) return t("Thay đổi áp dụng ngay cho cả {n} hồ sơ {entity} đang mở.", values);
+    if (kinds.every((kind) => KEPT_BY_OPEN.includes(kind))) return t("{n} hồ sơ {entity} đang mở giữ nguyên luật cũ. Hồ sơ tạo từ bây giờ theo luật mới.", values);
+    return t("{n} hồ sơ {entity} đang mở giữ nguyên trạng thái, hành động và hạn cũ; nhãn, vai và người xử lý đổi ngay.", values);
+  });
+}
+
 export default function PlanPanel({ plan, busy, applyLabel = t("Áp dụng"), onApply, actionFirst }: Props) {
   const [accepted, setAccepted] = useState(false);
   const confirmed = plan.changes.filter((change) => change.level === "MIGRATION");
@@ -115,7 +129,7 @@ export default function PlanPanel({ plan, busy, applyLabel = t("Áp dụng"), on
   const unchanged = plan.action === "unchanged";
   const blocked = plan.action === "rejected";
   const needsConfirm = !unchanged && !blocked && plan.level !== "SAFE";
-  const open = Object.entries(plan.openRecords);
+  const open = blocked ? [] : openRecordNotes(plan);
   const action = (
     <>
       {onApply && needsConfirm && (
@@ -181,11 +195,11 @@ export default function PlanPanel({ plan, busy, applyLabel = t("Áp dụng"), on
         </Alert>
       )}
       {!unchanged && !blocked && <Alert severity={level.color}>{level.text}</Alert>}
-      {open.length > 0 && (
-        <Alert severity="info" sx={{ mt: 1 }}>
-          {t("Hồ sơ đang xử lý bị ảnh hưởng: {list}.", { list: open.map(([entity, count]) => `${entity} ${count}`).join(", ") })}
+      {open.map((note) => (
+        <Alert key={note} severity="info" sx={{ mt: 1 }}>
+          {note}
         </Alert>
-      )}
+      ))}
       {plan.impacts.map((impact) => (
         <Alert key={`${impact.entity}-${impact.action}`} severity="warning" sx={{ mt: 1 }}>
           {t("Hành động {action} của {entity} sẽ cần {fields}: {rows} hồ sơ đang ở {states} chưa có, và hành động từ chối chúng đến khi được bổ sung.", {
@@ -228,7 +242,7 @@ export default function PlanPanel({ plan, busy, applyLabel = t("Áp dụng"), on
                       </Typography>
                     )}
                   </TableCell>
-                  <TableCell>{change.entity}</TableCell>
+                  <TableCell>{plan.labels[change.entity] ?? change.entity}</TableCell>
                   <TableCell>{change.field ?? "—"}</TableCell>
                   <TableCell>
                     <Chip size="small" variant="outlined" color={changeLevel.color} label={changeLevel.label} />

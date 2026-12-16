@@ -70,7 +70,7 @@ Each step is written to `engine.apply_step`:
 2. `CHANGE_SCHEMA`: pgschema brings the schema `m_<model name>` to the target state, including tables, system columns, `CHECK` constraints, indexes and the read permission of `report_ro`.
 3. `DROP_FILES`: delete the rows and the attachment objects of an entity that was removed from the model.
 4. `ENSURE_CLIENT`, `ENSURE_ROLE`, `ENSURE_UNIT`: the client `dxos-m-<model>`, the roles of the model under that client, and the units as Keycloak groups.
-5. `SAVE_VERSION`: save the content and the hash; from here the version is in effect.
+5. `SAVE_VERSION`: save the content, the hash and the rules version of each process in one transaction; from here the version is in effect.
 
 The guarantees:
 

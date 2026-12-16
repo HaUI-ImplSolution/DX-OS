@@ -40,6 +40,7 @@ export interface Plan {
   questions: string[];
   violations: Violation[];
   openRecords: Record<string, number>;
+  labels: Record<string, string>;
   impacts: Impact[];
   statements: string[];
 }
@@ -319,6 +320,8 @@ export interface RemovalPlan {
   holders: number;
   drafts: number;
   rejections: string[];
+  // The label of each entity of the model, by name.
+  labels: Record<string, string>;
 }
 
 export const retireModel = (model: string) => request<Applied>(`/models/${model}/retire`, { method: "POST" });

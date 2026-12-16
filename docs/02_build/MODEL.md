@@ -647,7 +647,7 @@ Hai bước, đều do quản trị viên làm ở tab Mô hình của Console, 
 
 | Việc | Kết quả |
 |---|---|
-| Ngừng dùng (`retire`) | Vẫn đọc được; ghi và phiên bản mới bị từ chối `409` (`MODEL_RETIRED`); tác vụ nền bỏ qua mô hình |
+| Ngừng dùng (`retire`) | Vẫn đọc được; ghi và phiên bản mới bị từ chối `409` (`MODEL_RETIRED`); tác vụ nền bỏ qua mô hình; hồ sơ không nằm trong việc đang chờ ở Hộp việc |
 | Mở lại (`reopen`) | Ghi được trở lại |
 | Gỡ hẳn (`remove`) | Xóa dữ liệu, quy trình, tệp đính kèm, client, vai, ứng dụng ngoài và bản nháp đang mở |
 
@@ -680,6 +680,7 @@ Chạy thử dựng một bản nháp thành bản tạm để gọi các thao t
 | Chạy kịch bản | Chạy các bước của kịch bản rồi xóa bản tạm; báo từng bước đạt hay hỏng |
 
 - Chỉ quản trị viên chạy thử; tối đa ba bản tạm mở cùng lúc.
+- Mở thêm khi đã đủ thì bản cũ nhất của cùng người đóng lại.
 - Hồ sơ, lịch sử, hàng đợi sự kiện, webhook và audit thật không bị chạm tới.
 - Tên mô hình bắt đầu bằng `dxtrial_` bị từ chối.
 

@@ -456,6 +456,9 @@ public final class ModelDiff {
     if (!Objects.equals(old.ownerVia(), entity.ownerVia())) {
       changes.add(new Change(Level.SAFE, "CHANGE_OWNER_VIA", entity.name(), null, null));
     }
+    if (old.addsAfterClose() != entity.addsAfterClose()) {
+      changes.add(new Change(Level.SAFE, "CHANGE_AFTER_CLOSE", entity.name(), null, null));
+    }
     if (!Objects.equals(old.label(), entity.label())) {
       changes.add(new Change(Level.SAFE, "CHANGE_LABEL", entity.name(), null, entity.label()));
     }

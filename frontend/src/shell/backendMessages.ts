@@ -102,6 +102,8 @@ const VI: Rule[] = [
   fixed("entity name must match [a-z][a-z0-9_]* and be at most 40 characters", "Tên loại hồ sơ phải khớp [a-z][a-z0-9_]* và dài tối đa 40 ký tự"),
   fixed("an entity is a mapping with fields and access", "Mỗi loại hồ sơ là một mapping gồm fields và access"),
   pattern("owner_via must name a reference field of (.+)", "owner_via phải là một trường kiểu reference của $1"),
+  fixed("after_close is add", "after_close chỉ nhận add"),
+  fixed("after_close needs owner_via on an entity without a process", "after_close cần owner_via, ở loại hồ sơ không có quy trình"),
   pattern("field (.+) is renamed from (.+), which still exists", "Trường $1 được đổi tên từ $2, nhưng tên cũ vẫn còn"),
   fixed("fields must be a mapping with at least one field", "fields phải là một mapping có ít nhất một trường"),
   fixed("field name must match [a-z][a-z0-9_]* and be at most 40 characters", "Tên trường phải khớp [a-z][a-z0-9_]* và dài tối đa 40 ký tự"),

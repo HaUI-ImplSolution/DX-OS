@@ -314,6 +314,19 @@ Ví dụ đầy đủ ở [`asset_register.yaml`](../../backend/dx-engine/src/ma
 
 `owner_via` cho loại hồ sơ con theo chủ sở hữu của loại hồ sơ cha, qua nhiều cấp.
 
+Hồ sơ con không có quy trình còn bị khóa theo hồ sơ cha:
+
+- Hồ sơ cha đã ở trạng thái cuối thì không thêm, sửa, xóa hồ sơ con và tệp đính kèm của nó, cũng không chuyển hồ sơ con vào hay ra (`409`, `RECORD_CLOSED`).
+- Qua nhiều cấp, hồ sơ có quy trình gần nhất phía trên quyết định.
+- `after_close: add` cho vẫn thêm mới, ví dụ ghi chú sau quyết định; sửa, xóa, chuyển hồ sơ và đính tệp vẫn bị khóa.
+- Hồ sơ con có quy trình riêng đi theo trạng thái của chính nó.
+
+```yaml
+request_note:
+  owner_via: request
+  after_close: add
+```
+
 **Đổi `access`**
 
 - Không chạm dữ liệu.
@@ -344,7 +357,7 @@ Khối `process` của một loại hồ sơ khai báo cách hồ sơ được x
 | `family` | Họ mẫu để bắt đầu: `approval`, `work_item` hoặc `reservation`; bỏ trống thì tự khai báo đủ `states` và `actions` |
 | `deadline` | Hạn xử lý tùy chọn: một số kèm `m` (phút), `h` (giờ) hoặc `d` (ngày), ví dụ `72h`; thêm `calendar` để đếm theo [lịch làm việc](#lịch-làm-việc) |
 | `escalate` | Danh sách tối đa 5 mức leo thang, tính từ lúc hồ sơ quá `deadline` (nên quy trình phải khai `deadline`) |
-| `withdraw` | Các trạng thái mà người nộp được rút lại hồ sơ; không khai thì không cho rút lại |
+| `states`, `actions` | Các trạng thái và hành động tự khai hoặc ghi đè lên họ mẫu; người nộp rút lại hồ sơ bằng hành động `withdraw: {from: [...]}` |
 | `allow_self_decision` | `true` để người tạo hồ sơ được tự quyết định |
 
 **Quy tắc chung**
@@ -444,7 +457,7 @@ Khối `process` của một loại hồ sơ khai báo cách hồ sơ được x
 |---|---|
 | Trạng thái, hành động (`from`, `to`, `by`, `when`), `deadline`, `calendar`, `allow_self_decision`, hành động hoàn tất | An toàn; hồ sơ đang mở giữ luật cũ |
 | Bỏ trường, vai hay đơn vị mà luật cũ của hồ sơ đang mở còn dùng | Bị từ chối, kèm số hồ sơ |
-| Nhãn, `role`, `require`, `needs_note`, `check`, `withdraw`, `handler`, `escalate`, `auto_close` | An toàn; áp dụng ngay cho cả hồ sơ đang mở |
+| Nhãn, `role`, `require`, `needs_note`, `check`, `handler`, `escalate`, `auto_close` | An toàn; áp dụng ngay cho cả hồ sơ đang mở |
 | `booking`, hoặc bỏ cả quy trình của thực thể | Bị từ chối khi còn hồ sơ đang mở |
 | Thêm `require` cho một hành động | An toàn, nhưng hồ sơ đang chờ ở trạng thái nguồn mà còn thiếu trường đó (trống hoặc chỉ có khoảng trắng cũng là thiếu) bị hành động từ chối cho đến khi bổ sung; kế hoạch nêu hành động, trường và số hồ sơ như vậy ở `impacts` |
 

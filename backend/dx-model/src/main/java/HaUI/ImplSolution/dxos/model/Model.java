@@ -49,7 +49,8 @@ public record Model(
       String ownerVia,
       Ui ui,
       List<Document> documents,
-      Map<String, AiTask> aiTasks) {
+      Map<String, AiTask> aiTasks,
+      boolean addsAfterClose) {
 
     public Entity {
       documents = documents == null ? List.of() : List.copyOf(documents);
@@ -66,12 +67,13 @@ public record Model(
         String ownerVia,
         Ui ui,
         List<Document> documents) {
-      this(name, label, fields, access, process, ownerVia, ui, documents, Map.of());
+      this(name, label, fields, access, process, ownerVia, ui, documents, Map.of(), false);
     }
 
     // The entity with another process, as a record created under earlier rules runs it.
     public Entity withProcess(Process other) {
-      return new Entity(name, label, fields, access, other, ownerVia, ui, documents, aiTasks);
+      return new Entity(
+          name, label, fields, access, other, ownerVia, ui, documents, aiTasks, addsAfterClose);
     }
 
     // An entity without a ui block and without documents.

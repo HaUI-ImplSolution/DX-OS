@@ -22,6 +22,7 @@ plan_text() {
       GRANT_ACCESS: "Grant access to a role", REVOKE_ACCESS: "Revoke the access of a role",
       WIDEN_ACCESS: "Widen access", NARROW_ACCESS: "Narrow access", CHANGE_ACCESS: "Change access",
       CHANGE_OWNER_VIA: "Change the owner taken from the parent record",
+      CHANGE_AFTER_CLOSE: "Change whether records are added after the parent is closed",
       ADD_PROCESS: "Add process", DROP_PROCESS: "Drop process", CHANGE_HANDLER: "Change the handler role",
       CHANGE_FLOW: "Change states or actions", CHANGE_ACTIONS: "Change the label, role or required fields of an action",
       CHANGE_SELF_DECISION: "Change who may decide on own records", CHANGE_COMPLETION: "Change the completion action",

@@ -120,6 +120,7 @@ Only a file that was never applied, has a safe plan and has no interrupted run i
 - **Names and queries:** table and column names come only from the checked model, values always go through parameters; a field name or operator that is not in the model is refused (400).
 - **Permissions:** the scopes of the roles the caller holds are combined: `all` and `read` touch every row, `own` touches the rows the caller created, `unit` touches the rows of the caller's unit, `assigned` touches the rows assigned to the caller.
   A child entity (`owner_via`) applies these scopes to the parent record, across several levels, and cannot be attached to a parent record out of reach (403).
+  A child entity without a workflow is locked once the parent record is in a final state (409), except that an entity declaring `after_close: add` still takes new records.
 - **Rules:** required, unique, choice, `min`, `max` and `pattern` are both checked by the API to report an error per field and are constraints in the database.
   `required_when` is checked only in the API, on the record after the new values are merged into the existing record.
 - **Record code:** a `code` field takes its number from `engine.record_counter` in the transaction that creates the record, so two records never share a code and a failed record does not waste a number; an apply fills in codes for existing records when a new `code` field is added.

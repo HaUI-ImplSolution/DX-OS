@@ -43,6 +43,7 @@ export const CHANGE_KIND: Record<string, string> = {
   NARROW_ACCESS: t("Thu hẹp quyền truy cập"),
   CHANGE_ACCESS: t("Đổi quyền truy cập"),
   CHANGE_OWNER_VIA: t("Đổi chủ sở hữu theo bản ghi cha"),
+  CHANGE_AFTER_CLOSE: t("Đổi việc thêm hồ sơ con sau khi hồ sơ cha đóng"),
   ADD_PROCESS: t("Thêm quy trình"),
   DROP_PROCESS: t("Bỏ quy trình"),
   CHANGE_HANDLER: t("Đổi vai xử lý"),

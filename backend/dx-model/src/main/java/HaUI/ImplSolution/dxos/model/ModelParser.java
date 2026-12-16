@@ -501,7 +501,16 @@ public final class ModelParser {
     Map<String, Node> keys =
         mapping(
             map,
-            Set.of("label", "fields", "access", "process", "owner_via", "ui", "documents", "ai"));
+            Set.of(
+                "label",
+                "fields",
+                "access",
+                "process",
+                "owner_via",
+                "after_close",
+                "ui",
+                "documents",
+                "ai"));
 
     Map<String, Field> fields = readFields(map, keys.get("fields"), entityNames);
     if (fields.values().stream().filter(field -> field.type() == FieldType.CODE).count() > 1) {
@@ -520,6 +529,7 @@ public final class ModelParser {
         problem(ownerNode, "owner_via must name a reference field of " + name);
       }
     }
+    boolean addsAfterClose = readAfterClose(keys.get("after_close"), ownerNode, process);
     for (Field field : fields.values()) {
       if (field.renamedFrom() != null && fields.containsKey(field.renamedFrom())) {
         problem(
@@ -543,7 +553,21 @@ public final class ModelParser {
         ownerVia,
         ui,
         documents,
-        readAiTasks(keys.get("ai"), fields, process));
+        readAiTasks(keys.get("ai"), fields, process),
+        addsAfterClose);
+  }
+
+  // Only a record that belongs to another one and has no process of its own is closed with it.
+  private boolean readAfterClose(Node node, Node ownerVia, Process process) {
+    if (node == null) {
+      return false;
+    }
+    if (!"add".equals(scalar(node))) {
+      problem(node, "after_close is add");
+    } else if (ownerVia == null || process != null) {
+      problem(node, "after_close needs owner_via on an entity without a process");
+    }
+    return true;
   }
 
   private Map<String, Model.AiTask> readAiTasks(

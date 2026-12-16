@@ -48,7 +48,7 @@ const side = (fields: FieldFacts[], access: Record<string, string>, roles: strin
   facts: {
     roles: roles.map((name) => ({ name, description: "", staff: true })),
     units: [],
-    entities: [{ name: "request", label: "Phiếu xuất", access, ownerVia: null, calendar: null, workingDays: false, fields }],
+    entities: [{ name: "request", label: "Phiếu xuất", access, ownerVia: null, addsAfterClose: false, calendar: null, workingDays: false, fields }],
   },
   processes: [process(seconds)],
 });

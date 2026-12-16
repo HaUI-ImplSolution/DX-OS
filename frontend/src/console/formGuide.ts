@@ -192,6 +192,7 @@ export const SCHEMA_HELP: Record<string, string> = {
   entities: t("Các loại hồ sơ của mô hình. Khóa là mã loại hồ sơ (chữ thường, số, gạch dưới). Mỗi loại hồ sơ cần fields và access."),
   "entities.label": t("Tên hiển thị của loại hồ sơ."),
   "entities.owner_via": t("Dành cho loại hồ sơ con: tên một trường reference; chủ sở hữu hồ sơ con là chủ sở hữu của hồ sơ cha."),
+  "entities.after_close": t("Hồ sơ con không có quy trình bị khóa khi hồ sơ cha đã đóng. Khai add thì vẫn thêm mới được, nhưng không sửa hay xóa."),
   "entities.fields": t("Các trường của hồ sơ. Khóa là mã trường. Cần ít nhất một trường."),
   "entities.fields.type": t("Kiểu trường: text, number, datetime, choice (cần options), reference (cần to), user, unit, file."),
   "entities.fields.label": t("Tên hiển thị của trường."),

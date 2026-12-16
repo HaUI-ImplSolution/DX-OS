@@ -474,6 +474,9 @@ public class DataService {
     Map<String, Object> values = coerce(entity, body, true);
     requireExistingUsers(entity, values);
     requireReachableParent(model, entity, access, values);
+    if (!entity.addsAfterClose()) {
+      requireOpenParent(model, entity, values);
+    }
     requireCreatableUnit(entity, access, values);
     bookings.check(model, entity, values, null);
     for (Field field : entity.fields().values()) {
@@ -546,6 +549,7 @@ public class DataService {
     }
     requireReachableParent(model, entity, access, values);
     requireOpen(model, entity, access, id);
+    requireOpenParent(model, entity, values);
     Changed changed = changes(model, entity, access, id, values, baseVersion);
     requireConditionalFields(model, entity, id, values);
     Map<String, Object> changes = changed.values();
@@ -627,29 +631,13 @@ public class DataService {
     return fields;
   }
 
-  // Passes when the record is in a row the caller may write and, with a process, not final.
-  @Transactional(readOnly = true)
+  // Passes when the record is in a row the caller may write and is not closed.
+  @Transactional
   public void requireChangeable(Model model, Entity entity, long id) {
     Access access = access(model, entity);
     requireRead(access);
     requireWrite(access);
-    MapSqlParameterSource values = new MapSqlParameterSource("id", id);
-    String scope = scope(model, entity, access.writes(), values);
-    String status = entity.process() == null ? "NULL" : "status, process_version";
-    List<Map<String, Object>> rows =
-        jdbc.queryForList(
-            "SELECT " + status + " FROM " + table(model, entity) + " WHERE id = :id AND " + scope,
-            values);
-    if (rows.isEmpty()) {
-      throw notFound(entity, id);
-    }
-    if (entity.process() != null
-        && ruled(model, entity, rows.get(0))
-            .process()
-            .definition()
-            .isTerminal((String) rows.get(0).get("status"))) {
-      throw new InvalidStateException("The record is closed", "RECORD_CLOSED");
-    }
+    requireOpen(model, entity, access, id);
   }
 
   @Transactional
@@ -1192,17 +1180,58 @@ public class DataService {
     return new Changed(changed, before);
   }
 
-  // A record in a terminal state is frozen. The row stays locked until the transaction ends, so an
-  // action cannot slip in between this check and the write.
-  private String requireOpen(Model model, Entity entity, Access access, long id) {
-    if (entity.process() == null) {
-      return null;
+  // A record without a process that belongs to another one is frozen with it: the first record up
+  // the owner_via chain that has a process decides. values holds the parent the record is put in.
+  private void requireOpenParent(Model model, Entity entity, Map<String, Object> values) {
+    Entity child = entity;
+    Object parentId = child.ownerVia() == null ? null : values.get(child.ownerVia());
+    while (child.process() == null && parentId != null) {
+      Entity parent = model.entities().get(child.fields().get(child.ownerVia()).to());
+      List<Map<String, Object>> rows =
+          jdbc.queryForList(
+              "SELECT "
+                  + ownColumns(parent)
+                  + " FROM "
+                  + table(model, parent)
+                  + " WHERE id = :id FOR SHARE",
+              new MapSqlParameterSource("id", parentId));
+      if (rows.isEmpty()) {
+        return;
+      }
+      if (parent.process() != null) {
+        requireNotTerminal(model, parent, rows.get(0));
+        return;
+      }
+      parentId = parent.ownerVia() == null ? null : rows.get(0).get(parent.ownerVia());
+      child = parent;
     }
+  }
+
+  // What tells whether a record is closed: its own status, or the record it belongs to.
+  private static String ownColumns(Entity entity) {
+    if (entity.process() != null) {
+      return "status, process_version";
+    }
+    return entity.ownerVia() == null ? "NULL" : ident(entity.ownerVia());
+  }
+
+  private void requireNotTerminal(Model model, Entity entity, Map<String, Object> row) {
+    String status = (String) row.get("status");
+    if (ruled(model, entity, row).process().definition().isTerminal(status)) {
+      throw new InvalidStateException("The record is closed", "RECORD_CLOSED");
+    }
+  }
+
+  // A record in a terminal state is frozen, and so is one that belongs to it. The rows stay locked
+  // until the transaction ends, so an action cannot slip in between this check and the write.
+  private String requireOpen(Model model, Entity entity, Access access, long id) {
     MapSqlParameterSource values = new MapSqlParameterSource("id", id);
     String scope = scope(model, entity, access.writes(), values);
     List<Map<String, Object>> rows =
         jdbc.queryForList(
-            "SELECT status, process_version FROM "
+            "SELECT "
+                + ownColumns(entity)
+                + " FROM "
                 + table(model, entity)
                 + " WHERE id = :id AND "
                 + scope
@@ -1211,11 +1240,12 @@ public class DataService {
     if (rows.isEmpty()) {
       throw notFound(entity, id);
     }
-    String status = (String) rows.get(0).get("status");
-    if (ruled(model, entity, rows.get(0)).process().definition().isTerminal(status)) {
-      throw new InvalidStateException("The record is closed", "RECORD_CLOSED");
+    if (entity.process() == null) {
+      requireOpenParent(model, entity, rows.get(0));
+      return null;
     }
-    return status;
+    requireNotTerminal(model, entity, rows.get(0));
+    return (String) rows.get(0).get("status");
   }
 
   // A user field holds the id of a Keycloak user. Only the values being written are looked up, each

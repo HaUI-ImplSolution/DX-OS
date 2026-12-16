@@ -55,6 +55,7 @@ Type part of the code in the **Search by words** box of the list and only the re
 The status **Needs more information** means the handler needs more information; their reason is in the history.
 Edit the record and click **Submit again**.
 A record that is **Rejected** or **Approved** is final and cannot be edited.
+The lines and files that go with it are final too; some kinds, such as notes, still take new entries.
 
 ## Confirm the result {#xác-nhận-kết-quả}
 

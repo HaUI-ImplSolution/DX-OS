@@ -314,6 +314,19 @@ A complete example is in [`asset_register.yaml`](https://github.com/KhuongSpring
 
 `owner_via` lets a child entity follow the owner of its parent entity, across several levels.
 
+A child record without a workflow is also locked with its parent:
+
+- Once the parent is in a final state, no child record or attachment of it can be added, changed or deleted, and no child record can be moved into or out of it (`409`, `RECORD_CLOSED`).
+- Across several levels, the nearest record above that has a workflow decides.
+- `after_close: add` still lets new records be added, for example a note after a decision; changing, deleting, moving and attaching files stay locked.
+- A child record with its own workflow follows its own state.
+
+```yaml
+request_note:
+  owner_via: request
+  after_close: add
+```
+
 **Changing `access`**
 
 - It touches no data.
@@ -344,7 +357,7 @@ The `process` block of an entity declares how a record is handled.
 | `family` | A workflow family to start from: `approval`, `work_item` or `reservation`; left empty, you declare the full `states` and `actions` yourself |
 | `deadline` | An optional handling deadline: a number with `m` (minutes), `h` (hours) or `d` (days), for example `72h`; add `calendar` to count by a [working calendar](#working-calendars) |
 | `escalate` | A list of at most 5 escalation levels counted from the moment a record passes its `deadline` (so the workflow must declare a `deadline`) |
-| `withdraw` | The statuses in which the submitter may withdraw a record; if not declared, withdrawing is not allowed |
+| `states`, `actions` | States and actions written out or overriding the family; the submitter withdraws a record with the action `withdraw: {from: [...]}` |
 | `allow_self_decision` | `true` lets the creator of a record decide on it |
 
 **General rules**
@@ -444,7 +457,7 @@ The `process` block of an entity declares how a record is handled.
 |---|---|
 | States, actions (`from`, `to`, `by`, `when`), `deadline`, `calendar`, `allow_self_decision`, completion action | Safe; open records keep the old rules |
 | Removing a field, role or unit that the old rules of open records still use | Refused, with the number of records |
-| Labels, `role`, `require`, `needs_note`, `check`, `withdraw`, `handler`, `escalate`, `auto_close` | Safe; applies at once, even to open records |
+| Labels, `role`, `require`, `needs_note`, `check`, `handler`, `escalate`, `auto_close` | Safe; applies at once, even to open records |
 | `booking`, or removing the whole workflow of an entity | Refused while records are open |
 | Adding `require` to an action | Safe, but a record waiting in the source state of the action that still lacks that field (empty or only spaces counts as lacking) is refused by the action until it is filled in; the plan names the action, the field and the number of such records in `impacts` |
 

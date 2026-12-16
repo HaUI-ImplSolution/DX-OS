@@ -919,7 +919,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `css-select` | 5.2.2 | BSD-2-Clause | prod |  |
 | `css-tree` | 2.2.1 | MIT | prod |  |
 | `css-tree` | 2.3.1 | MIT | prod |  |
-| `css-what` | 6.2.2 | BSD-2-Clause | prod |  |
+| `css-what` | 8.1.0 | BSD-2-Clause | prod |  |
 | `cssdb` | 8.12.1 | MIT-0 | prod |  |
 | `cssesc` | 3.0.0 | MIT | prod |  |
 | `cssnano` | 6.1.2 | MIT | prod |  |
@@ -1549,8 +1549,8 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `section-matter` | 1.0.0 | MIT | prod |  |
 | `select-hose` | 2.0.0 | MIT | prod |  |
 | `selfsigned` | 5.5.0 | MIT | prod |  |
-| `semver` | 6.3.1 | ISC | prod |  |
-| `semver` | 7.8.5 | ISC | prod |  |
+| `semver` | 6.3.2 | ISC | prod |  |
+| `semver` | 7.8.6 | ISC | prod |  |
 | `semver-diff` | 4.0.0 | MIT | prod |  |
 | `send` | 0.19.2 | MIT | prod |  |
 | `serialize-javascript` | 7.1.4 | BSD-3-Clause | prod |  |
@@ -1659,7 +1659,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `utila` | 0.4.0 | MIT | prod |  |
 | `utility-types` | 3.11.0 | MIT | prod |  |
 | `utils-merge` | 1.0.1 | MIT | prod |  |
-| `uuid` | 8.3.2 | MIT | prod |  |
+| `uuid` | 11.1.1 | MIT | prod |  |
 | `value-equal` | 1.0.1 | MIT | prod |  |
 | `vary` | 1.1.2 | MIT | prod |  |
 | `vfile` | 6.0.3 | MIT | prod |  |

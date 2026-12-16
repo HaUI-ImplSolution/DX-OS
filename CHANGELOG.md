@@ -24,6 +24,7 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ### Bảo mật
 
+- Trang tài liệu dùng `css-what` 8.1.0, `uuid` 11.1.1 và `semver` đã vá; dựng trang cần Node 20.19 trở lên.
 - Dịch vụ soạn mô hình dùng SDK MCP 2.5.0, gói này mang sẵn `fast-uri` 3.1.9 đã sửa bốn cảnh báo.
 - Gateway nâng từ APISIX 3.11 lên 3.21 (Debian 12): có các bản vá của `openid-connect` và của việc so khớp đường dẫn.
   Gateway chỉ nhận token lấy qua địa chỉ công khai của bản cài (`GATEWAY_PUBLIC_URL`, `KEYCLOAK_HOSTNAME`), `localhost`, `127.0.0.1`, `host.docker.internal` hoặc `apisix:9080` trong mạng Docker.

@@ -6429,7 +6429,7 @@
     },
     "/api/v1/models/{model}/scenario": {
       "put": {
-        "description": "The body is the Arazzo file; an empty one removes the scenario. No version is added. 400 when the file holds what the runner does not support.",
+        "description": "The body is the Arazzo file; an empty one removes the scenario. No version is added. 400 when the file holds what the runner does not support or does not fit the model.",
         "operationId": "saveScenario",
         "parameters": [
           {

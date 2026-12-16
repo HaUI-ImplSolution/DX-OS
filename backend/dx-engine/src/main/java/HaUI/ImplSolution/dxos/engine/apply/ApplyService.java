@@ -20,6 +20,7 @@ import HaUI.ImplSolution.dxos.engine.process.ProcessRules;
 import HaUI.ImplSolution.dxos.engine.projects.ProjectLinks;
 import HaUI.ImplSolution.dxos.engine.registry.ModelClient;
 import HaUI.ImplSolution.dxos.engine.registry.ModelRegistry;
+import HaUI.ImplSolution.dxos.engine.trial.ScenarioRunner;
 import HaUI.ImplSolution.dxos.model.Completion;
 import HaUI.ImplSolution.dxos.model.FieldType;
 import HaUI.ImplSolution.dxos.model.Model;
@@ -1774,6 +1775,13 @@ public class ApplyService {
     Running running = running(modelName);
     if (running == null) {
       throw new ResourceNotFoundException("Model " + modelName + " not found");
+    }
+    if (!scenario.isBlank()) {
+      List<String> problems =
+          ScenarioRunner.problems(running.model(), ScenarioParser.parse(scenario));
+      if (!problems.isEmpty()) {
+        throw new IllegalArgumentException("The scenario does not fit the model: " + problems);
+      }
     }
     storeScenario(modelName, running.version(), scenario, actor);
   }

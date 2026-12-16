@@ -138,7 +138,7 @@ public class ModelController {
       summary = "Save the test scenario of the running version",
       description =
           "The body is the Arazzo file; an empty one removes the scenario. No version is added."
-              + " 400 when the file holds what the runner does not support.")
+              + " 400 when the file holds what the runner does not support or does not fit the model.")
   public ApiResponse<Void> saveScenario(
       @PathVariable String model, @RequestBody(required = false) String scenario) {
     service.saveScenario(model, scenario == null ? "" : scenario, actor());

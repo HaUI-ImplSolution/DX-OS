@@ -93,11 +93,12 @@ test('the tools reach only what the core opens to the authoring client', async t
   const core = await as();
   const args = { read_model: { model: 'x' }, read_template: { id: 'leave' }, read_draft: { id: 1 },
     check_model: { content: 'x' }, show_process: { content: 'x' }, save_draft: { content: 'x' },
-    update_draft: { id: 1, revision: 1, content: 'x' } };
+    update_draft: { id: 1, revision: 1, content: 'x' }, run_scenario: { id: 1 } };
   for (const tool of tools) await runTool(tools, tool.name, core, args[tool.name] ?? {});
   const allowed = [/^GET \/api\/v1\/models$/, /^GET \/api\/v1\/models\/(schema|families|templates)$/,
     /^GET \/api\/v1\/models\/x\/versions(\/2)?$/, /^POST \/api\/v1\/models\/(plan|diagram)$/,
-    /^(GET|POST) \/api\/v1\/model-drafts(\?)?$/, /^(GET|PUT) \/api\/v1\/model-drafts\/1$/];
+    /^(GET|POST) \/api\/v1\/model-drafts(\?)?$/, /^(GET|PUT) \/api\/v1\/model-drafts\/1$/,
+    /^POST \/api\/v1\/model-drafts\/1\/scenario\/run$/];
   for (const call of calls) {
     const line = `${call.method} ${call.url}`;
     assert.ok(allowed.some(pattern => pattern.test(line)), line);
@@ -119,7 +120,7 @@ for (const mode of ['legacy', 'auto']) test(`an MCP client lists the tools and s
   await client.connect(transport);
   t.after(() => client.close());
   const { tools } = await client.listTools();
-  assert.equal(tools.length, 12);
+  assert.equal(tools.length, 13);
   assert.ok(tools.every(tool => !/apply|discard/.test(tool.name)));
   assert.deepEqual(tools.find(tool => tool.name === 'save_draft').inputSchema.required, ['content']);
   const saved = await client.callTool({ name: 'save_draft', arguments: { content: 'format: 1' } });

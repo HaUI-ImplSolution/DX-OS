@@ -27,7 +27,7 @@ Token cấp cho client của dịch vụ soạn mô hình (`dxos-authoring`) ch�
 
 - `GET /api/v1/models`, `/models/schema`, `/families`, `/templates`, `/{model}/versions`, `/{model}/versions/{version}`.
 - `POST /api/v1/models/plan`, `/merge`, `/diagram`.
-- Các API bản nháp `/api/v1/model-drafts`, trừ áp dụng và bỏ; vẫn theo vai của người dùng.
+- Các API bản nháp `/api/v1/model-drafts`, trừ áp dụng và bỏ, gồm chạy kịch bản của nháp; vẫn theo vai của người dùng.
 
 ## Mô hình
 
@@ -37,6 +37,7 @@ Token cấp cho client của dịch vụ soạn mô hình (`dxos-authoring`) ch�
 | `POST /api/v1/models/merge` | Ghép tệp có `extends` với mẫu của thư viện và trả tệp đầy đủ để xem trước, không lưu; `plan` và `apply` ghép theo cùng cách | ADMIN |
 | `POST /api/v1/models/upgrade` | Chạy tuần tự các migration đến format hiện hành và trả nội dung để xem trước, không lưu tệp | ADMIN |
 | `POST /api/v1/models/{model}/rollback/plan`, `/rollback` | Xem trước và quay về phiên bản trước | ADMIN |
+| `PUT /api/v1/models/{model}/scenario` | Lưu kịch bản kiểm của phiên bản đang chạy, thân là tệp Arazzo; thân rỗng thì bỏ; không tăng phiên bản. Một phiên bản và thư viện mẫu trả kèm `scenario` | ADMIN |
 | `POST /api/v1/models/{model}/resume`, `/abandon` | Hoàn tất hoặc hủy bỏ lần áp dụng đã dừng giữa chừng | ADMIN |
 | `POST /api/v1/models/{model}/retire`, `/reopen` | Ngừng dùng một mô hình (đọc được, không ghi được, không nhận phiên bản mới) hoặc mở lại; lặp lại thì trả `unchanged` | ADMIN |
 | `POST /api/v1/models/{model}/remove/plan`, `/remove?confirm={model}` | Xem trước và gỡ hẳn một mô hình; `confirm` phải đúng tên mô hình, còn hồ sơ đang xử lý thì trả `409` | ADMIN |

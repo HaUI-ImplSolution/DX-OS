@@ -108,7 +108,8 @@ Gateway ở cổng `APISIX_HOST_PORT` (mặc định 9080); từ trình duyệt 
 | `dxos conformance <mô hình> [--allow-test-users]` | Kiểm các rào chắn của lõi cho một mô hình đã áp dụng ([Kiểm tệp mô hình](#kiểm-tệp-mô-hình-và-rào-chắn-của-lõi)) |
 | `dxos model upgrade [--write] <tệp>` | Xem diff nâng tuần tự tệp lên format hiện hành; `--write` thay tệp nguyên tử sau khi in diff ([Nâng format](#nâng-format-tệp-mô-hình)) |
 | `dxos model draft list`, `show <số>`, `apply <số> --revision N [--accept MỨC]` | Liệt kê, đọc kèm kế hoạch và áp dụng bản nháp mô hình ([Bản nháp mô hình](#bản-nháp-mô-hình)) |
-| `dxos model test <tệp mô hình> <tệp kịch bản>`, `dxos apply <tệp> --scenario <tệp kịch bản>` | Dựng mô hình ở bản tạm, chạy kịch bản rồi xóa; `apply --scenario` dừng nếu kịch bản hỏng ([Chạy thử và kịch bản kiểm](../02_build/MODEL.md#chạy-thử-và-kịch-bản-kiểm)) |
+| `dxos model test <tệp mô hình> <tệp kịch bản>`, `dxos apply <tệp> --scenario <tệp kịch bản>` | Dựng mô hình ở bản tạm, chạy kịch bản rồi xóa; `apply --scenario` dừng nếu kịch bản hỏng và lưu kịch bản cùng phiên bản ([Chạy thử và kịch bản kiểm](../02_build/MODEL.md#chạy-thử-và-kịch-bản-kiểm)) |
+| `dxos model export <mô hình> [--out THƯ-MỤC]` | Ghi tệp mô hình và kịch bản của phiên bản đang chạy thành hai tệp |
 | `dxos model retire <mô hình>`, `reopen <mô hình>`, `remove <mô hình> [--yes]` | Ngừng dùng, mở lại và gỡ hẳn một mô hình; `remove` in kế hoạch rồi bắt gõ lại tên mô hình, `--yes` bỏ bước hỏi ([Ngừng dùng và gỡ](#ngừng-dùng-và-gỡ-mô-hình)) |
 | `dxos model merge <tệp>` | In tệp mô hình đầy đủ của một tệp có `extends` (xem [`MODEL.md`](../02_build/MODEL.md#mở-rộng-từ-mẫu)) |
 | `dxos gitops sync [models\|infra]`, `status [models\|infra]`, `approve [infra] <commit> [--accept MỨC]`, `install`, `uninstall` | Kéo hạ tầng và tệp mô hình từ git, so với bản cài và mô hình đang chạy; `install` chạy mỗi 5 phút bằng systemd user timer ([Kéo từ git](#kéo-từ-git-gitops)) |

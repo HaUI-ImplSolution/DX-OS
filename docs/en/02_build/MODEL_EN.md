@@ -689,6 +689,25 @@ A trial run builds a draft as a temporary copy so that you can call its operatio
 
 A scenario is an [Arazzo](https://spec.openapis.org/arazzo/v1.0.1.html) 1.0 file (Apache-2.0) named `<model>.arazzo.yaml`.
 Save it with a draft in the Console or the API, or run it from a file with `dxos model test`.
+The scenario is kept with each version of the model:
+
+| Action | Scenario |
+|---|---|
+| Apply a draft | Goes into the new version; a draft whose scenario was emptied gives a version with none |
+| Apply a file with the CLI or API | The one of the running version is kept; `--scenario` replaces it |
+| Change only the scenario | Written to the running version, no new version |
+| Start a draft of a running model | Takes the one of the running version |
+| Roll back | Takes back the scenario of that version |
+| Use a template | Comes along into the draft |
+
+The Console has three ways to write one without Arazzo:
+
+| Way | Result |
+|---|---|
+| **Make from the process** | The way to the end, flows through every other action (withdraw and resubmit included) and a refused role; what it cannot fill is named |
+| Step list | Pick the role, the action, the expected result and the status afterwards |
+| **Save this trial as a scenario** | The calls made in the trial run, refused ones included |
+
 For a draft with a scenario the Console runs it before applying and stops when it fails (can be unticked).
 The templates that have a process come with one in the `scenarios` folder of the template library.
 
@@ -732,7 +751,12 @@ workflows:
 ```bash
 dxos model test <model file> <scenario file>
 dxos apply <model file> --scenario <scenario file>
+dxos model export <model> --out <directory>
 ```
+
+`dxos model export` writes `<model>.yaml` and `<model>.arazzo.yaml` of the running version.
+
+
 ## Business assistant tasks
 
 Each entity declares one to eight tasks under `ai.tasks`; the key is the task name.

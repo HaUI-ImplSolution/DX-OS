@@ -137,6 +137,13 @@ cmd_plan() {
 }
 
 # Plans, then applies with the version of that plan as base. The level is never raised on its own:
+# Keeps a scenario with the running version of a model: save_scenario <model> <scenario-file>.
+save_scenario() {
+  api PUT "/models/$1/scenario" "$(from_caller "$2")"
+  if [[ "$API_STATUS" != 200 ]]; then pretty "$API_BODY" >&2; return 1; fi
+  echo "$1: the scenario is kept with the running version"
+}
+
 # a plan above SAFE is refused unless --accept names its level.
 cmd_apply() {
   local file="" accept="" form=text query text scenario=""
@@ -160,7 +167,10 @@ cmd_apply() {
   api POST /models/plan "$file"
   if [[ "$API_STATUS" != 200 ]]; then print_plan "$API_BODY" "$file" "$form"; return 1; fi
   case "$(json_field action "$API_BODY")" in
-    unchanged) echo "Nothing to apply: the model runs this file already."; return 0 ;;
+    unchanged)
+      echo "Nothing to apply: the model runs this file already."
+      [[ -z "$scenario" ]] || save_scenario "$(json_field model "$API_BODY")" "$scenario"
+      return ;;
     rejected) print_plan "$API_BODY" "$file" "$form"; echo "dxos: the plan is refused; nothing was applied" >&2; return 1 ;;
   esac
   query="base=$(json_field fromVersion "$API_BODY")"
@@ -174,11 +184,13 @@ cmd_apply() {
     fi
     return 1
   fi
+  local model; model="$(json_field model "$API_BODY")"
   if [[ "$form" != json ]] && text="$(applied_text "$API_BODY")"; then
     printf '%s\n' "$text"
   else
     pretty "$API_BODY"
   fi
+  [[ -z "$scenario" ]] || save_scenario "$model" "$scenario"
 }
 
 # Checks model files with the reader of the backend; nothing runs on the stack and no file is changed. With
@@ -500,8 +512,37 @@ cmd_model_test() {
   [[ "$(json_field ok "$(jq -c .data <<<"$API_BODY")")" == true ]]
 }
 
+# dxos model export <model> [--out DIR]
+# Writes the running version as <model>.yaml and, when it has one, its scenario as <model>.arazzo.yaml.
+cmd_model_export() {
+  local model="" out="." usage="usage: dxos model export <model> [--out DIR]" version
+  while (( $# )); do
+    case "$1" in
+      --out) out="${2:?--out needs a directory}"; shift 2 ;;
+      -*) die "$usage" ;;
+      *) [[ -z "$model" ]] || die "$usage"; model="$1"; shift ;;
+    esac
+  done
+  [[ "$model" =~ ^[a-z][a-z0-9_]*$ ]] || die "$usage"
+  command -v jq >/dev/null 2>&1 || die "jq is required to read the files"
+  out="$(from_caller "$out")"
+  mkdir -p "$out"
+  api GET "/models/$model/versions"
+  if [[ "$API_STATUS" != 200 ]]; then pretty "$API_BODY"; return 1; fi
+  version="$(jq -r '.data[0].version' <<<"$API_BODY")"
+  api GET "/models/$model/versions/$version"
+  if [[ "$API_STATUS" != 200 ]]; then pretty "$API_BODY"; return 1; fi
+  jq -j '.data.content' <<<"$API_BODY" >"$out/$model.yaml"
+  echo "$out/$model.yaml (version $version)"
+  if jq -e '.data.scenario != null' <<<"$API_BODY" >/dev/null; then
+    jq -j '.data.scenario' <<<"$API_BODY" >"$out/$model.arazzo.yaml"
+    echo "$out/$model.arazzo.yaml"
+  fi
+}
+
 cmd_model() {
   case "${1:-}" in
+    export) shift; cmd_model_export "$@" ;;
     test) shift; cmd_model_test "$@" ;;
     draft) shift; cmd_model_draft "$@" ;;
     upgrade) shift; cmd_model_upgrade "$@" ;;
@@ -513,6 +554,6 @@ cmd_model() {
       [[ "$2" =~ ^[a-z][a-z0-9_]*$ ]] || die "not a model name: $2"
       set_project "/models/$2/project" "$3"
       project_text "$3" "the model $2" ;;
-    *) die "usage: dxos model upgrade [--write] <model-file> | dxos model merge <model-file> | dxos model draft list|show|apply | dxos model project <model> <project|-> | dxos model retire|reopen|remove <model> | dxos model test <model-file> <scenario-file>" ;;
+    *) die "usage: dxos model upgrade [--write] <model-file> | dxos model merge <model-file> | dxos model draft list|show|apply | dxos model project <model> <project|-> | dxos model retire|reopen|remove <model> | dxos model test <model-file> <scenario-file> | dxos model export <model>" ;;
   esac
 }

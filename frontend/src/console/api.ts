@@ -86,6 +86,7 @@ export interface Template {
   family: string;
   description: string;
   content: string;
+  scenario: string | null;
 }
 
 export interface FamilyState {
@@ -287,7 +288,7 @@ export const listTemplates = () => request<Template[]>("/models/templates");
 export const listVersions = (model: string) =>
   request<AppliedVersion[]>(`/models/${model}/versions`);
 export const getVersion = (model: string, version: number) =>
-  request<{ version: number; content: string }>(`/models/${model}/versions/${version}`);
+  request<{ version: number; content: string; scenario: string | null }>(`/models/${model}/versions/${version}`);
 export const listRuns = (model: string) => request<Run[]>(`/models/${model}/runs`);
 
 // The texts of a plan are the backend's own; they are read in the language of the interface.
@@ -601,8 +602,18 @@ export const reviewDraft = async (id: number) => {
   };
 };
 // base is the version of the model the file was written on; left out, the one that runs now.
-export const createDraft = (content: string, base?: number) =>
-  request<Draft>("/model-drafts", json("POST", { content, source: "console", base }));
+// A scenario that no longer fits the file is left out, so the draft is still saved.
+export async function createDraft(content: string, base?: number, scenario?: string): Promise<Draft> {
+  const create = (kept?: string) => request<Draft>("/model-drafts", json("POST", { content, source: "console", base, scenario: kept }));
+  if (!scenario) return create();
+  try {
+    return await create(scenario);
+  } catch {
+    return create();
+  }
+}
+export const saveModelScenario = (model: string, scenario: string) =>
+  request<void>(`/models/${model}/scenario`, yaml("PUT", scenario));
 // base left out keeps the version the draft was written on.
 export const saveDraft = (id: number, content: string, revision: number, base?: number, scenario?: string) =>
   request<Draft>(`/model-drafts/${id}`, json("PUT", { content, revision, base, scenario }));

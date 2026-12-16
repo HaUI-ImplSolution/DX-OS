@@ -236,6 +236,13 @@ class ApplyIntegrationTest {
     service.apply(RICH, ADMIN, null, null);
   }
 
+  private static String scenario(int version) {
+    return jdbc.queryForObject(
+        "SELECT scenario FROM engine.model_version WHERE model = 'stock' AND version = ?",
+        String.class,
+        version);
+  }
+
   private static void order(String note) {
     jdbc.update(
         "INSERT INTO m_stock.\"order\" (title, note, status, created_by, process_version) "
@@ -457,6 +464,26 @@ class ApplyIntegrationTest {
     service.resume("stock", ADMIN);
 
     assertEquals(2, processVersion());
+  }
+
+  @Test
+  void aVersionKeepsItsScenarioAndARollbackBringsItBack() {
+    String first =
+        "arazzo: 1.0.1\ninfo: {title: t, version: 1.0.0}\n"
+            + "sourceDescriptions: [{name: api, url: ./openapi.json, type: openapi}]\n"
+            + "workflows: [{workflowId: a, steps: [{stepId: s, operationId: listOrder}]}]\n";
+    String second = first.replace("workflowId: a", "workflowId: b");
+    service.apply(FIRST, ADMIN, null, null, first);
+
+    service.apply(MORE_ROLES, ADMIN, 1, ModelDiff.Level.SAFE);
+    assertEquals(first, scenario(2));
+
+    assertEquals("scenario", service.apply(MORE_ROLES, ADMIN, 2, null, second).status());
+    assertEquals(second, scenario(2));
+    assertEquals(2, versions());
+
+    service.rollback("stock", ADMIN, 2, ModelDiff.Level.LOSS);
+    assertEquals(first, scenario(3));
   }
 
   @Test

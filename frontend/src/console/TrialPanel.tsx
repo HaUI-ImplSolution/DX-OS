@@ -9,8 +9,6 @@ import {
   Box,
   Button,
   Card,
-  Checkbox,
-  FormControlLabel,
   List,
   ListItemButton,
   MenuItem,
@@ -21,6 +19,8 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { errorMessageFor } from "../shell/errorMessages";
 import { formatDateTime } from "../shell/format";
 import { t } from "../shell/t";
+import FieldInput from "./FieldInput";
+import { recordedFlow, type Call, type Flow } from "./scenarioModel";
 import { callTrial, closeTrial, startTrial, type Draft, type FieldFacts, type Trial, type TrialCall } from "./api";
 import {
   callTitle,
@@ -48,32 +48,13 @@ interface Props {
   context: TrialContext;
   roles: { name: string; description: string | null }[];
   units: { name: string; label: string }[];
-}
-
-function FieldInput({ field, value, options, onChange }: { field: FieldFacts; value: unknown; options: { value: string; label: string }[] | null; onChange: (value: unknown) => void }) {
-  const name = field.required ? `${field.label} *` : field.label;
-  if (field.type === "boolean") {
-    return <FormControlLabel control={<Checkbox checked={value === true} onChange={(e) => onChange(e.target.checked)} />} label={name} />;
-  }
-  if (options) {
-    return (
-      <TextField select size="small" label={name} value={value ?? (field.multiple ? [] : "")} onChange={(e) => onChange(e.target.value)} slotProps={{ select: { multiple: field.multiple } }}>
-        {options.map((option) => (
-          <MenuItem key={option.value} value={option.value}>
-            {option.label}
-          </MenuItem>
-        ))}
-      </TextField>
-    );
-  }
-  const type = field.type === "number" ? "number" : field.type === "date" ? "date" : field.type === "datetime" ? "datetime-local" : "text";
-  const shrink = type === "date" || type === "datetime-local" ? true : undefined;
-  return <TextField size="small" type={type} label={name} value={value ?? ""} onChange={(e) => onChange(e.target.value)} slotProps={{ inputLabel: { shrink } }} />;
+  // Called with the calls made so far, to keep them as a scenario.
+  onRecord: (flow: Flow) => void;
 }
 
 // Try an open draft before it is applied: act as one of its roles in a temporary copy. Nothing
 // reaches the real records, history or webhooks.
-export default function TrialPanel({ draft, context, roles, units }: Props) {
+export default function TrialPanel({ draft, context, roles, units, onRecord }: Props) {
   const [trial, setTrial] = useState<Trial | null>(null);
   const [role, setRole] = useState("");
   const [entityName, setEntityName] = useState(context.entities[0]?.name ?? "");
@@ -89,6 +70,7 @@ export default function TrialPanel({ draft, context, roles, units }: Props) {
   const [problem, setProblem] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const open = useRef<string | null>(null);
+  const [calls, setCalls] = useState<Call[]>([]);
 
   const entity = context.entities.find((item) => item.name === entityName) ?? context.entities[0];
   const process = context.processes.find((item) => item.entity === entity?.name);
@@ -135,6 +117,7 @@ export default function TrialPanel({ draft, context, roles, units }: Props) {
       setOperation(started.operations[entityName]?.[0] ?? "");
       setAnswer(null);
       setSelected(null);
+      setCalls([]);
       await read(started.id, first, entityName);
     });
 
@@ -145,6 +128,7 @@ export default function TrialPanel({ draft, context, roles, units }: Props) {
       setTrial(null);
       setAnswer(null);
       setRows([]);
+      setCalls([]);
     });
 
   const show = (as: string, of: string) => {
@@ -163,6 +147,19 @@ export default function TrialPanel({ draft, context, roles, units }: Props) {
       const call = await callTrial(trial.id, as, operationId, id === null ? {} : { id: String(id) }, payload);
       setAnswer({ title: callTitle(operationId, as, context), call });
       const made = (call.data as Row | null)?.id;
+      const state = (call.data as Row | null)?.status ?? null;
+      setCalls((current) => [
+        ...current,
+        {
+          role: as,
+          operationId,
+          values: id === null ? (payload as Record<string, unknown>) : {},
+          recordId: id,
+          status: call.status,
+          createdId: id === null && call.success ? (made ?? null) : null,
+          state: call.success ? state : null,
+        },
+      ]);
       if (call.success && made !== undefined) setSelected(made);
       await read(trial.id, as, of);
     });
@@ -277,6 +274,13 @@ export default function TrialPanel({ draft, context, roles, units }: Props) {
                   : t("được.")
                 : `${errorMessageFor(undefined, answer.call.message ?? "", answer.call.reason ?? undefined)} (${answer.call.status})`}
             </Alert>
+          )}
+          {recordedFlow(calls, context).steps.length > 0 && (
+            <Box>
+              <Button variant="outlined" onClick={() => onRecord(recordedFlow(calls, context))}>
+                {t("Lưu lần thử này thành kịch bản")}
+              </Button>
+            </Box>
           )}
           <Box sx={{ display: "grid", gap: 2, alignItems: "start", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 1fr) minmax(0, 1fr)" } }}>
             {entity && (

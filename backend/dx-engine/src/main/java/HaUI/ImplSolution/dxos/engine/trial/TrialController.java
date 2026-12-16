@@ -153,7 +153,7 @@ public class TrialController {
               + " 400 when the draft has no scenario.")
   public ApiResponse<ScenarioRunner.Report> runDraft(@PathVariable long id) {
     ModelDraftService.Draft draft = drafts.get(id);
-    if (draft.scenario() == null) {
+    if (draft.scenario() == null || draft.scenario().isBlank()) {
       throw new IllegalArgumentException("The draft has no scenario");
     }
     return ApiResponse.success(runScenario(draft.content(), draft.scenario(), null));

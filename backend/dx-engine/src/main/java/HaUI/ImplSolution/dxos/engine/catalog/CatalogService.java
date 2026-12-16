@@ -60,6 +60,8 @@ public class CatalogService {
       Map<String, Object> template = new LinkedHashMap<>(entry);
       template.put("content", read(TEMPLATES + entry.get("file")));
       template.remove("file");
+      String scenario = TEMPLATES + "scenarios/" + entry.get("id") + ".arazzo.yaml";
+      template.put("scenario", new ClassPathResource(scenario).exists() ? read(scenario) : null);
       templates.add(template);
     }
     return templates;
@@ -81,7 +83,7 @@ public class CatalogService {
   public Map<String, Object> version(String model, int version) {
     List<Map<String, Object>> rows =
         jdbc.queryForList(
-            "SELECT version, hash, applied_by, applied_by_name, applied_at, content "
+            "SELECT version, hash, applied_by, applied_by_name, applied_at, content, scenario "
                 + "FROM engine.model_version "
                 + "WHERE model = ? AND version = ?",
             model,

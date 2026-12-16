@@ -28,7 +28,7 @@ import OpenInFullIcon from "@mui/icons-material/OpenInFull";
 import ViewSidebarOutlinedIcon from "@mui/icons-material/ViewSidebarOutlined";
 import YAML, { isMap, isSeq, type Document } from "yaml";
 import { ApiError } from "../shell/api";
-import { applyModel, createDraft, planModel, saveDraft, type Plan } from "./api";
+import { applyModel, createDraft, planModel, saveDraft, saveModelScenario, type Plan } from "./api";
 import { DiagramStatus, useDiagrams } from "./diagramState";
 import ModelForm from "./ModelForm";
 import { placeProblems, type NavTarget } from "./navModel";
@@ -55,6 +55,8 @@ interface Props {
   onDraftSaved: (id: number) => void;
   // The running version the file was opened from, none for a new file or a template.
   base: { model: string; version: number } | null;
+  // The scenario of the template the file started from.
+  scenario: string | null;
   text: string;
   // The text differs from the one opened or last applied.
   changed: boolean;
@@ -158,7 +160,7 @@ export function writtenOn(text: string, base: { model: string; version: number }
 }
 
 // Writes a model with the form or in YAML, shows what applying it would do, and applies it.
-export default function EditorTab({ draft, base, onDraftSaved, text, changed, schema, onText, onApplied }: Props) {
+export default function EditorTab({ draft, base, onDraftSaved, text, changed, schema, onText, onApplied, scenario }: Props) {
   const [mode, setMode] = useState<"form" | "yaml">("yaml");
   const [plan, setPlan] = useState<Plan | null>(null);
   const [problems, setProblems] = useState<string[]>([]);
@@ -227,6 +229,8 @@ export default function EditorTab({ draft, base, onDraftSaved, text, changed, sc
     run(async () => {
       if (!plan) return;
       const done = await applyModel(text, plan.fromVersion > 0 ? plan.fromVersion : undefined, accept);
+      // A scenario the edited file no longer fits is kept too; running it says what to change.
+      if (scenario) await saveModelScenario(done.model, scenario);
       setPlan(null);
       onApplied(t("Đã áp dụng {model} phiên bản {version}", { model: done.model, version: done.version }));
     });
@@ -238,7 +242,7 @@ export default function EditorTab({ draft, base, onDraftSaved, text, changed, sc
         onDraftSaved(draft.id);
         return;
       }
-      const created = await createDraft(text, writtenOn(text, base));
+      const created = await createDraft(text, writtenOn(text, base), scenario ?? undefined);
       onDraftSaved(created.id);
     });
 

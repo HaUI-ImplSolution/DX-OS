@@ -672,6 +672,8 @@ export interface ScenarioStep {
   status: number;
   ok: boolean;
   problem: string | null;
+  // The comparison of a criterion that did not hold, null for any other failure.
+  mismatch: { expression: string; operator: string; expected: unknown; actual: unknown } | null;
 }
 
 export interface ScenarioReport {

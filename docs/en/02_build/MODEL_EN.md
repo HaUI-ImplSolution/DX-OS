@@ -647,13 +647,14 @@ Two steps, both done by an administrator in the Models tab of the Console, throu
 
 | Action | Result |
 |---|---|
-| Retire (`retire`) | Stays readable; writes and new versions are refused with `409` (`MODEL_RETIRED`); background jobs skip the model; its records are not among the waiting ones in the inbox |
+| Retire (`retire`) | Stays readable; writes and new versions are refused with `409` (`MODEL_RETIRED`); background jobs skip the model; its records are not among the waiting ones in the inbox; the Console opens its file read only |
 | Reopen (`reopen`) | Takes writes again |
 | Remove (`remove`) | Deletes the data, workflow, attachments, client, roles, external applications and open drafts |
 
 Removing:
 
 - Works from a running or a retired model; the model name must be typed.
+- In the Console, the remove button is only on the card of a retired model.
 - Is refused while records are still open; the answer counts them per entity.
 - Keeps the record history, the audit log and the stored versions.
 - A failing step stops the removal; `resume` finishes it, `abandon` is refused.
@@ -676,8 +677,8 @@ A trial run builds a draft as a temporary copy so that you can call its operatio
 | Action | Result |
 |---|---|
 | Trial run | Builds the copy with no account, Keycloak role or webhook; removed after 30 idle minutes, when ended, or when the backend restarts |
-| Call as a role | Pick the role, record type and operation; the records live in the copy |
-| Run a scenario | Runs the steps of the scenario, then removes the copy; reports each step as passed or failed |
+| Try as a role | Pick the role, create records with a form and press actions; suggested steps come from the scenario, else from the process; JSON calls sit under the advanced section |
+| Run a scenario | Runs the steps of the scenario, then removes the copy; reports each passed step, or the failed one with what was expected and what came |
 
 - Only an administrator runs a trial; at most three copies are open at once.
 - Opening one more closes the oldest of the same person.

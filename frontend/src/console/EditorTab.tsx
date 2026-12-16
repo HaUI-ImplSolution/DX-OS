@@ -35,6 +35,7 @@ import { placeProblems, type NavTarget } from "./navModel";
 import PlanPanel from "./PlanPanel";
 import { FAMILY_LABEL } from "./labels";
 import ProcessDiagram from "./ProcessDiagram";
+import RetiredNotice, { useRetired } from "./RetiredNotice";
 import SyntaxGuide, { focusOf } from "./SyntaxGuide";
 import YamlEditor from "./YamlEditor";
 import { t } from "../shell/t";
@@ -184,9 +185,13 @@ export default function EditorTab({ draft, base, onDraftSaved, text, changed, sc
     }
   }, [text]);
 
+  // The file of a retired model is read, not written.
+  const name = typeof parsed.value.name === "string" ? parsed.value.name : null;
+  const { retired, reopen, problem: reopenProblem } = useRetired(base?.model ?? (draft ? name : null));
+
   const diagrams = useDiagrams(text);
   const { processes, problems: diagramProblems, state: diagramState } = diagrams;
-  const form = mode === "form";
+  const form = mode === "form" && !retired;
   // In the form the diagram follows the entity being edited; elsewhere the entity picked in the list.
   const editing = form && nav.kind === "entity" ? nav.entity : "";
   const selected = processes.find((item) => item.entity === (editing || entity)) ?? processes.find((item) => item.entity === entity) ?? processes[0];
@@ -245,9 +250,9 @@ export default function EditorTab({ draft, base, onDraftSaved, text, changed, sc
       <Box sx={{ display: "grid", gap: 2, alignItems: "start", minWidth: 0 }}>
       <Card sx={{ p: 2, minWidth: 0 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 1.5, flexWrap: "wrap" }}>
-          <ToggleButtonGroup size="small" exclusive value={mode} onChange={(_, next) => next && setMode(next)}>
+          <ToggleButtonGroup size="small" exclusive value={form ? "form" : "yaml"} onChange={(_, next) => next && setMode(next)}>
             <ToggleButton value="yaml">{t("Soạn YAML")}</ToggleButton>
-            <ToggleButton value="form">{t("Điền form")}</ToggleButton>
+            <ToggleButton value="form" disabled={retired}>{t("Điền form")}</ToggleButton>
           </ToggleButtonGroup>
           {changed ? (
             <Tooltip title={t("Thay đổi chỉ có hiệu lực sau khi xem kế hoạch và áp dụng")}>
@@ -264,7 +269,7 @@ export default function EditorTab({ draft, base, onDraftSaved, text, changed, sc
               </ToggleButton>
             </Tooltip>
           )}
-          <Box sx={{ display: "flex", gap: 1, ml: "auto" }}>
+          <Box sx={{ display: retired ? "none" : "flex", gap: 1, ml: "auto" }}>
             <Button variant={draft ? "outlined" : "contained"} disabled={busy || parsed.error !== null} onClick={showPlan}>
               {t("Xem kế hoạch")}
             </Button>
@@ -273,7 +278,12 @@ export default function EditorTab({ draft, base, onDraftSaved, text, changed, sc
             </Button>
           </Box>
         </Box>
-        {draft && (
+        {retired && (
+          <Box sx={{ mb: 1.5 }}>
+            <RetiredNotice problem={reopenProblem} onReopen={() => void reopen()} />
+          </Box>
+        )}
+        {draft && !retired && (
           <Alert severity={draft.stale ? "warning" : "info"} sx={{ mb: 1.5 }}>
             {t("Đang sửa bản nháp #{id}. Lưu vào bản nháp rồi áp dụng ở màn xem lại.", { id: draft.id })}
             {draft.stale && (
@@ -295,13 +305,13 @@ export default function EditorTab({ draft, base, onDraftSaved, text, changed, sc
             ))}
           </Alert>
         )}
-        {mode === "yaml" && parsed.error && (
+        {!form && parsed.error && (
           <Alert severity="error" sx={{ mb: 1.5, whiteSpace: "pre-line" }}>
             {t("Cú pháp YAML chưa đúng: {error}", { error: parsed.error })}
           </Alert>
         )}
-        {mode === "yaml" && <YamlEditor value={text} onChange={onText} height="min(62vh, 640px)" />}
-        {mode === "form" &&
+        {!form && <YamlEditor value={text} onChange={onText} height="min(62vh, 640px)" readOnly={retired} />}
+        {form &&
           (parsed.error ? (
             <Alert severity="warning">{t("Sửa lỗi cú pháp ở chế độ YAML trước: {error}", { error: parsed.error })}</Alert>
           ) : (
@@ -316,7 +326,7 @@ export default function EditorTab({ draft, base, onDraftSaved, text, changed, sc
       {form && <SyntaxGuide focus={focusOf(nav)} />}
       </Box>
       <Box sx={{ display: { xs: "grid", lg: form && !side ? "none" : "grid" }, gap: 2, minWidth: 0 }}>
-        <Card sx={{ p: 2.5 }}>
+        <Card sx={{ p: 2.5, display: retired ? "none" : "block" }}>
           <Stepper activeStep={step} alternativeLabel sx={{ mb: plan ? 2.5 : 0 }}>
             <Step>
               <StepLabel>{t("Soạn mô hình")}</StepLabel>

@@ -190,12 +190,27 @@ public final class ScenarioExpr {
     }
   }
 
+  // The first comparison of a condition that does not hold: what was read, and what it was held to.
+  public record Mismatch(String expression, String operator, Object expected, Object actual) {}
+
+  // The comparison that made a condition false, or null when the condition cannot be read.
+  public static Mismatch mismatch(String condition, Context context) {
+    try {
+      Condition parsed = new Condition(condition, context, null);
+      parsed.test();
+      return parsed.mismatch;
+    } catch (IllegalArgumentException e) {
+      return null;
+    }
+  }
+
   // Parses and, when there is a context, evaluates; without one it only checks the syntax.
   private static final class Condition {
     private final List<String> tokens = new ArrayList<>();
     private final Context context;
     private final java.util.Set<String> known;
     private int at;
+    private Mismatch mismatch;
 
     Condition(String text, Context context, java.util.Set<String> known) {
       this.context = context;
@@ -273,13 +288,21 @@ public final class ScenarioExpr {
     }
 
     private boolean comparison() {
+      String expression = at < tokens.size() ? tokens.get(at) : null;
       Object left = operand();
       if (at < tokens.size() && tokens.get(at).matches("==|!=|<=|>=|<|>")) {
         String op = tokens.get(at++);
         Object right = operand();
-        return compare(left, op, right);
+        return noted(compare(left, op, right), new Mismatch(expression, op, right, left));
       }
-      return Boolean.TRUE.equals(left);
+      return noted(Boolean.TRUE.equals(left), new Mismatch(expression, "==", true, left));
+    }
+
+    private boolean noted(boolean held, Mismatch failed) {
+      if (!held && mismatch == null) {
+        mismatch = failed;
+      }
+      return held;
     }
 
     private Object operand() {

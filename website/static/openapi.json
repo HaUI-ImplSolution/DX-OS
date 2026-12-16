@@ -2132,6 +2132,19 @@
         },
         "type": "object"
       },
+      "Mismatch": {
+        "properties": {
+          "actual": {},
+          "expected": {},
+          "expression": {
+            "type": "string"
+          },
+          "operator": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "ModelFacts": {
         "properties": {
           "entities": {
@@ -3055,6 +3068,9 @@
         "properties": {
           "id": {
             "type": "string"
+          },
+          "mismatch": {
+            "$ref": "#/components/schemas/Mismatch"
           },
           "ok": {
             "type": "boolean"

@@ -26,6 +26,8 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 - Migration `V15` thêm bảng cho việc ngừng dùng và gỡ mô hình.
 - Quản trị viên **chạy thử** một bản nháp trước khi áp dụng: Console dựng bản tạm, chọn vai và gọi các thao tác của mô hình; hồ sơ, lịch sử, webhook và audit thật không bị đổi.
   Tối đa ba bản tạm mở cùng lúc; mở thêm thì bản cũ nhất của cùng người đóng lại.
+- Trang xem lại bản nháp chia bốn tab **Thay đổi**, **Chạy thử**, **Kịch bản**, **Rà soát AI**, kèm cột **Trước khi áp dụng** đứng yên; bấm vào dòng bản nháp là mở.
+  Chạy thử có các bước gợi ý, biểu mẫu theo trường và nút hành động; kịch bản hỏng được báo bằng một câu dễ đọc, câu kỹ thuật nằm trong **Chi tiết**.
 - Bản nháp mang theo **kịch bản kiểm** là tệp Arazzo 1.0; `dxos model test` chạy kịch bản trên một tệp mô hình, `dxos apply --scenario` chạy trước khi áp dụng và dừng nếu hỏng.
   Tám mẫu có quy trình kèm kịch bản.
 - API mới: `/model-drafts/{id}/trials`, `/model-trials/{id}/calls`, `/models/scenario/check`, `/models/scenario/run`, `/model-drafts/{id}/scenario/run`.

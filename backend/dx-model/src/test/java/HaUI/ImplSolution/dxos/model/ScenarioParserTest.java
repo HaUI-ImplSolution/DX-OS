@@ -121,5 +121,9 @@ class ScenarioParserTest {
         ScenarioExpr.test(
             "$statusCode == 200 && $response.body#/data/status == 'APPROVED'", answer));
     assertTrue(!ScenarioExpr.test("$response.body#/data/status == 'REJECTED'", answer));
+    assertEquals(
+        new ScenarioExpr.Mismatch("$response.body#/data/status", "==", "REJECTED", "APPROVED"),
+        ScenarioExpr.mismatch(
+            "$statusCode == 200 && $response.body#/data/status == 'REJECTED'", answer));
   }
 }

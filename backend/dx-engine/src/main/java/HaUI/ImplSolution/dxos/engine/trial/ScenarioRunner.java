@@ -21,8 +21,15 @@ import tools.jackson.databind.ObjectMapper;
 @Component
 public class ScenarioRunner {
 
+  // mismatch is the comparison of a criterion that did not hold, null for any other failure.
   public record StepReport(
-      String id, String operationId, String role, int status, boolean ok, String problem) {}
+      String id,
+      String operationId,
+      String role,
+      int status,
+      boolean ok,
+      String problem,
+      ScenarioExpr.Mismatch mismatch) {}
 
   public record WorkflowReport(String id, boolean ok, List<StepReport> steps) {}
 
@@ -88,7 +95,8 @@ public class ScenarioRunner {
         Map<String, Object> body = payload instanceof Map<?, ?> map ? castMap(map) : null;
         result = executor.call(model, role, step.operationId(), params, body);
       } catch (RuntimeException e) {
-        steps.add(new StepReport(step.id(), step.operationId(), role, 0, false, e.getMessage()));
+        steps.add(
+            new StepReport(step.id(), step.operationId(), role, 0, false, e.getMessage(), null));
         return new WorkflowReport(workflow.id(), false, steps);
       }
       context.answer(result.status(), envelope(result));
@@ -101,7 +109,13 @@ public class ScenarioRunner {
       }
       steps.add(
           new StepReport(
-              step.id(), step.operationId(), role, result.status(), problem == null, problem));
+              step.id(),
+              step.operationId(),
+              role,
+              result.status(),
+              problem == null,
+              problem,
+              problem == null ? null : mismatch(step, context)));
       if (problem != null) {
         return new WorkflowReport(workflow.id(), false, steps);
       }
@@ -129,6 +143,14 @@ public class ScenarioRunner {
       }
     }
     return null;
+  }
+
+  private static ScenarioExpr.Mismatch mismatch(Step step, ScenarioExpr.Context context) {
+    return step.criteria().stream()
+        .filter(criterion -> !ScenarioExpr.test(criterion, context))
+        .findFirst()
+        .map(criterion -> ScenarioExpr.mismatch(criterion, context))
+        .orElse(null);
   }
 
   // The answer as a client of the API sees it, so $response.body#/data/status reads the same.

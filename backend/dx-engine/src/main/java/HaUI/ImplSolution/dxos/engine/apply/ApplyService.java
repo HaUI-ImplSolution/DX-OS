@@ -151,7 +151,6 @@ public class ApplyService {
   private static final Set<String> FROZEN_RULES = Set.of("CHANGE_BOOKING", "DROP_PROCESS");
 
   private final OpenRecords open;
-  private final TransactionTemplate together;
   private final JdbcTemplate jdbc;
   private final KeycloakAdminClient keycloak;
   private final ModelRegistry registry;
@@ -188,9 +187,6 @@ public class ApplyService {
       @Value("${engine.fault.apply-step:}") String faultStep) {
     this.jdbc = jdbc;
     this.open = new OpenRecords(jdbc, registry);
-    this.together =
-        new TransactionTemplate(
-            new DataSourceTransactionManager(Objects.requireNonNull(jdbc.getDataSource())));
     this.keycloak = keycloak;
     this.registry = registry;
     this.schemaTool = schemaTool;
@@ -1709,20 +1705,21 @@ public class ApplyService {
         new Step(
             new PlannedStep("SAVE_VERSION", model.name()),
             () ->
-                together.executeWithoutResult(
-                    status -> {
-                      jdbc.update(
-                          "INSERT INTO engine.model_version (model, version, hash, content, "
-                              + "applied_by, applied_by_name) VALUES (?, ?, ?, ?, ?, ?) "
-                              + "ON CONFLICT (model, version) DO NOTHING",
-                          model.name(),
-                          version,
-                          hash,
-                          content,
-                          actor.id(),
-                          actor.name());
-                      saveProcessVersions(model, diff, version);
-                    })));
+                together()
+                    .executeWithoutResult(
+                        status -> {
+                          jdbc.update(
+                              "INSERT INTO engine.model_version (model, version, hash, content, "
+                                  + "applied_by, applied_by_name) VALUES (?, ?, ?, ?, ?, ?) "
+                                  + "ON CONFLICT (model, version) DO NOTHING",
+                              model.name(),
+                              version,
+                              hash,
+                              content,
+                              actor.id(),
+                              actor.name());
+                          saveProcessVersions(model, diff, version);
+                        })));
     return steps;
   }
 
@@ -1788,5 +1785,10 @@ public class ApplyService {
     } catch (NoSuchAlgorithmException e) {
       throw new IllegalStateException(e);
     }
+  }
+
+  private TransactionTemplate together() {
+    return new TransactionTemplate(
+        new DataSourceTransactionManager(Objects.requireNonNull(jdbc.getDataSource())));
   }
 }

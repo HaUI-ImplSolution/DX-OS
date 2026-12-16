@@ -443,7 +443,7 @@ export default function ProcessEditor({
             names={actions.map((action) => action.name)}
             live={live}
             roleNames={roleNames}
-            fieldKeys={fieldKeys.filter((key) => rec(fields[key]).type !== "file")}
+            fieldKeys={fieldKeys}
             stateName={stateName}
             onChange={(changes) => changeAction(current, changes)}
             onRename={(to) => renameStep("actions", current.name, to)}

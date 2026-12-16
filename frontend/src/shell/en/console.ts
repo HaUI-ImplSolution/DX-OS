@@ -462,7 +462,8 @@ export const console: Record<string, string> = {
   "Các trường của hồ sơ. Khóa là mã trường. Cần ít nhất một trường.": "The fields of the record. The key is the field code. At least one field is needed.",
   "Kiểu trường: text, number, datetime, choice (cần options), reference (cần to), user, unit, file.": "Field type: text, number, datetime, choice (needs options), reference (needs to), user, unit, file.",
   "Tên hiển thị của trường.": "Display name of the field.",
-  "true nếu bắt buộc nhập. Thêm trường bắt buộc vào loại hồ sơ đã có dữ liệu thì cần default.": "true if the field must be filled. A required field added to a record type that has data needs default.",
+  "true nếu bắt buộc nhập; trường file bắt buộc thì phải gửi tệp cùng lúc tạo hồ sơ. Thêm trường bắt buộc vào loại hồ sơ đã có dữ liệu thì cần default, trừ trường file.":
+    "true when the field must be filled; a required file is sent with the record when it is created. A required field added to records that exist needs a default, except a file field.",
   "true nếu giá trị không được trùng giữa các hồ sơ.": "true if the value must not repeat between records.",
   "Danh sách lựa chọn của trường kiểu choice.": "The list of choices of a choice field.",
   "Mã loại hồ sơ mà trường kiểu reference trỏ tới.": "The record type code that a reference field points to.",
@@ -484,7 +485,8 @@ export const console: Record<string, string> = {
   "Giới hạn hành động cho một vai hoặc danh sách vai (chỉ với by: handler); không khai thì dùng các vai ở handler.": "Limits the action to one role or a list of roles (only with by: handler); if not given the roles of handler are used.",
   "true nếu người thực hiện phải ghi lý do.": "true if the person who does it must write a reason.",
   "Điều kiện để thực hiện hành động: một phép so sánh dạng trường toán_tử giá_trị, ví dụ amount > 5000000, hoặc nhiều phép nối bằng and, or, not và ngoặc, ví dụ amount > 5000000 and (kind == book or kind == pen). Toán tử: ==, !=, <, <=, >, >=; thứ tự chỉ cho trường number. Chỉ dùng cho hành động của người xử lý; mỗi trạng thái không cuối cần ít nhất một hành động ra không có điều kiện.": "Condition to do the action: one comparison of the form field operator value, for example amount > 5000000, or comparisons joined by and, or, not and parentheses, for example amount > 5000000 and (kind == book or kind == pen). Operators: ==, !=, <, <=, >, >=; ordering only for number fields. Only for actions of the handler; each state that is not final needs at least one action leaving it without a condition.",
-  "Trường bắt buộc điền trước khi thực hiện hành động: một trường hoặc danh sách trường (không phải trường file).": "Fields that must be filled before the action is done: one field or a list of fields (not a file field).",
+  "Trường bắt buộc điền trước khi thực hiện hành động: một trường hoặc danh sách trường; với trường file là phải đã đính tệp.":
+    "Fields that must be filled before the action: one field or a list; for a file field a file must be attached.",
   "true nếu người tạo hồ sơ được tự xử lý hồ sơ của mình.": "true if the creator of a record may handle their own record.",
   "Thời gian vai xử lý có để xử lý, quá hạn thì bị đánh dấu. Số kèm m (phút), h (giờ) hoặc d (ngày), ví dụ 90m, 72h, 3d. Khi quy trình có calendar, m và h đếm giờ làm còn d là số ngày làm.": "The time the handler role has to handle a record; past it the record is marked overdue. A number with m (minutes), h (hours) or d (days), for example 90m, 72h, 3d. When the process has a calendar, m and h count working time and d counts working days.",
   "Tự đóng hồ sơ chờ người nộp: 7d (mẫu work_item) hoặc {after: 7d, action: <hành động của người nộp>}.": "Closes by itself a record that waits for the submitter: 7d (work_item template) or {after: 7d, action: <action of the submitter>}.",
@@ -873,7 +875,8 @@ export const console: Record<string, string> = {
   "Nhóm trường trên form": "Groups of fields on the form",
   "Nhóm {n}": "Group {n}",
   "Nội dung": "Content",
-  "Nội dung của mẫu: danh sách từ một đến 60 khối, mỗi khối có đúng một khóa trong heading, text, fields, signatures.": "The content of the template: a list of one to 60 blocks, each with exactly one key of heading, text, fields, signatures.",
+  "Nội dung của mẫu: danh sách từ một đến 60 khối, mỗi khối có đúng một khóa trong heading, text, fields, lines, signatures.":
+    "The content of the template: 1 to 60 blocks, each with one key of heading, text, fields, lines, signatures.",
   "Nội dung là danh sách khối: tiêu đề, văn bản, bảng trường hoặc dòng ký; tối đa 60 khối, mỗi văn bản tối đa 2000 ký tự.": "The content is a list of blocks: heading, text, table of fields or signature line; at most 60 blocks, and each text at most 2000 characters.",
   "Sắp xếp theo": "Sort by",
   "Số từ 0 đến 9999, nhỏ đứng trước": "A number from 0 to 9999, the smaller first",
@@ -1265,4 +1268,7 @@ export const console: Record<string, string> = {
   "{model} phiên bản {version} đã giống bản nháp, không có gì thay đổi": "{model} version {version} already matches the draft, nothing changed",
   "Thêm tay luồng cho hành động {action}: nó có điều kiện không tự đáp ứng được.": "Add a flow for action {action} by hand: its condition cannot be met automatically.",
   "Vai thực hiện": "Role",
+  "Bảng các dòng của hồ sơ: hồ sơ con không có quy trình trỏ về loại này bằng owner_via.": "A table of the lines of the record: the child records without a process whose owner_via leads to this entity.",
+  "Mã loại hồ sơ con.": "The name of the child entity.",
+  "Các trường của hồ sơ con làm cột, từ một đến tám.": "The fields of the child entity as columns, 1 to 8.",
 };

@@ -7,6 +7,7 @@ import HaUI.ImplSolution.dxos.core.api.exception.InvalidStateException;
 import HaUI.ImplSolution.dxos.core.api.exception.PokaYokeViolationException;
 import HaUI.ImplSolution.dxos.core.api.exception.ResourceNotFoundException;
 import HaUI.ImplSolution.dxos.engine.data.DataService;
+import HaUI.ImplSolution.dxos.engine.write.RecordWriter;
 import HaUI.ImplSolution.dxos.model.Model;
 import HaUI.ImplSolution.dxos.model.Model.Entity;
 import java.util.LinkedHashMap;
@@ -29,8 +30,11 @@ public class TrialExecutor {
 
   private final DataService data;
 
-  public TrialExecutor(DataService data) {
+  private final RecordWriter writer;
+
+  public TrialExecutor(DataService data, RecordWriter writer) {
     this.data = data;
+    this.writer = writer;
   }
 
   public Result call(
@@ -95,13 +99,14 @@ public class TrialExecutor {
       return () -> data.stats(model, entity, params);
     }
     if (id.equals("create" + type)) {
-      return () -> data.create(model, entity, new LinkedHashMap<>(body));
+      return () -> writer.createInTrial(model, entity, new LinkedHashMap<>(body));
     }
     if (id.equals("get" + type)) {
       return () -> data.get(model, entity, recordId(params));
     }
     if (id.equals("update" + type)) {
-      return () -> data.update(model, entity, recordId(params), new LinkedHashMap<>(body));
+      return () ->
+          writer.update(model, entity, recordId(params), new LinkedHashMap<>(body), Map.of());
     }
     if (id.equals("delete" + type)) {
       return () -> {

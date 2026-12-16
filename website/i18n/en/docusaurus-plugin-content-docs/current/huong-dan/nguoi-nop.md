@@ -14,7 +14,9 @@ You see only your own records.
 1. Open the business in the menu and click **Create**.
 2. Fill in the form; required fields are marked, and a wrong value (a number outside its limits, a string in the wrong pattern, a choice that does not exist) is refused at once with a hint.
 3. If there is a **Đơn vị xử lý** (handling unit) box, choose the office that will handle the record.
-4. Save.
+4. If the record has lines (for example a list of goods), press the add button of the line table and type each line on the form.
+5. If there is a file field, choose the document that goes with the record; it is sent with it.
+6. Save.
 
 When your inbox is empty, that page has a **Create** button for each kind of record with a workflow that you may create; click one to open its form.
 Once you have sent a record, the inbox has a **Sent by me** tab listing your records, the most recently changed first.
@@ -25,7 +27,8 @@ The record enters the first status of the workflow, usually **Waiting**, and the
 
 ## Attach files {#đính-kèm-tệp}
 
-Open the record and add files in the attachments section.
+Choose files on the create form, or open the record and add them in the attachment section.
+The last file of a required field cannot be removed: upload the new one first.
 Some kinds of file are refused, for example HTML files and RAR files (including a RAR file renamed to another extension).
 Only the person who added a file can remove it.
 

@@ -17,6 +17,8 @@ import HaUI.ImplSolution.dxos.core.api.dto.PageResponse;
 import HaUI.ImplSolution.dxos.core.api.exception.ActionNotAllowedException;
 import HaUI.ImplSolution.dxos.core.api.exception.InvalidStateException;
 import HaUI.ImplSolution.dxos.core.api.exception.ResourceNotFoundException;
+import HaUI.ImplSolution.dxos.core.api.storage.FileStore;
+import HaUI.ImplSolution.dxos.core.api.storage.ObjectStorage;
 import HaUI.ImplSolution.dxos.core.api.time.BusinessTime;
 import HaUI.ImplSolution.dxos.core.api.user.UserContext;
 import HaUI.ImplSolution.dxos.core.identity.KeycloakAdminClient;
@@ -25,12 +27,14 @@ import HaUI.ImplSolution.dxos.engine.event.ActionCheck;
 import HaUI.ImplSolution.dxos.engine.event.RecordEventPublisher;
 import HaUI.ImplSolution.dxos.engine.exception.ModelValidationException;
 import HaUI.ImplSolution.dxos.engine.files.AttachmentCleaner;
+import HaUI.ImplSolution.dxos.engine.files.AttachmentService;
 import HaUI.ImplSolution.dxos.engine.process.BookingGuard;
 import HaUI.ImplSolution.dxos.engine.process.Deadlines;
 import HaUI.ImplSolution.dxos.engine.process.ProcessRules;
 import HaUI.ImplSolution.dxos.engine.process.ProcessService;
 import HaUI.ImplSolution.dxos.engine.registry.ModelRegistry;
 import HaUI.ImplSolution.dxos.engine.registry.RecordRules;
+import HaUI.ImplSolution.dxos.engine.write.RecordWriter;
 import HaUI.ImplSolution.dxos.model.Model;
 import HaUI.ImplSolution.dxos.model.ModelParser;
 import java.time.Clock;
@@ -40,6 +44,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -48,7 +53,10 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
+import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.web.multipart.MultipartFile;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
@@ -101,6 +109,17 @@ class DataServiceIntegrationTest {
             claim: {type: reference, to: claim, required: true}
             title: {type: text}
           access: {STAFF: all}
+        purchase:
+          fields:
+            title: {type: text, required: true}
+            quote: {type: file, required: true}
+          access: {STAFF: all}
+        purchase_line:
+          owner_via: purchase
+          fields:
+            purchase: {type: reference, to: purchase, required: true}
+            item: {type: text, required: true}
+          access: {STAFF: all}
       """;
 
   @Container
@@ -111,6 +130,8 @@ class DataServiceIntegrationTest {
   private static Model.Entity order;
   private static HistoryChain chain;
   private static DataService data;
+  private static RecordWriter writer;
+  private static TransactionTemplate tx;
   private static final TestUser USER = new TestUser();
 
   // The person who is signed in and the roles they hold in the model.
@@ -212,6 +233,22 @@ class DataServiceIntegrationTest {
             new WebLinks("", "core"),
             registry,
             transactions);
+    FileStore files = mock(FileStore.class);
+    when(files.store(any(), any(), any(), any())).thenAnswer(call -> UUID.randomUUID().toString());
+    writer =
+        new RecordWriter(
+            data,
+            new AttachmentService(
+                jdbc,
+                data,
+                files,
+                mock(ObjectStorage.class),
+                events,
+                USER,
+                mock(AttachmentCleaner.class),
+                20));
+    // Outside Spring the annotations of a transaction do nothing, so the tests open one.
+    tx = new TransactionTemplate(transactions);
   }
 
   @BeforeEach
@@ -658,5 +695,68 @@ class DataServiceIntegrationTest {
     refusedAsClosed(() -> data.update(model, note, added, body("title", "x")));
     refusedAsClosed(() -> data.delete(model, note, added));
     data.update(model, line, moving, body("title", "still open"));
+  }
+
+  @Test
+  void aRecordIsWrittenWithItsLinesAndFilesOrNotAtAll() {
+    Model.Entity purchase = model.entities().get("purchase");
+    Map<String, List<MultipartFile>> quote =
+        Map.of("quote", List.of(new MockMultipartFile("quote", "quote.pdf", null, new byte[] {1})));
+    long before = count("purchase");
+
+    assertEquals("is required", errors(() -> write(purchase, Map.of(), line("A"))).get("quote"));
+    assertEquals(
+        "is required",
+        errors(() -> write(purchase, quote, line("A"), line("")))
+            .get("_lines.purchase_line.create.1.item"));
+    assertEquals(before, count("purchase"));
+
+    Map<String, Object> written = write(purchase, quote, line("A"), line("B"));
+    long id = ((Number) written.get("id")).longValue();
+    assertEquals("quote.pdf", written.get("quote"));
+    List<Long> lines =
+        jdbc.queryForList(
+            "SELECT id FROM \""
+                + model.schema()
+                + "\".purchase_line WHERE purchase = ? ORDER BY id",
+            Long.class,
+            id);
+    assertEquals(2, lines.size());
+
+    Map<String, Object> change =
+        body(
+            "_lines",
+            Map.of(
+                "purchase_line",
+                Map.of(
+                    "create", List.of(line("C")),
+                    "update", List.of(body("id", lines.get(0).intValue(), "item", "A2")),
+                    "delete", List.of(lines.get(1).intValue()))));
+    tx.execute(status -> writer.update(model, purchase, id, change, Map.of()));
+    assertEquals(
+        List.of("A2", "C"),
+        jdbc.queryForList(
+            "SELECT item FROM \""
+                + model.schema()
+                + "\".purchase_line WHERE purchase = ? ORDER BY id",
+            String.class,
+            id));
+  }
+
+  private static Map<String, Object> line(String item) {
+    return body("item", item);
+  }
+
+  @SafeVarargs
+  private static Map<String, Object> write(
+      Model.Entity entity, Map<String, List<MultipartFile>> files, Map<String, Object>... lines) {
+    Map<String, Object> request =
+        body("title", "P", "_lines", Map.of("purchase_line", Map.of("create", List.of(lines))));
+    return tx.execute(status -> writer.create(model, entity, request, files));
+  }
+
+  private static long count(String table) {
+    return jdbc.queryForObject(
+        "SELECT count(*) FROM \"" + model.schema() + "\"." + table, Long.class);
   }
 }

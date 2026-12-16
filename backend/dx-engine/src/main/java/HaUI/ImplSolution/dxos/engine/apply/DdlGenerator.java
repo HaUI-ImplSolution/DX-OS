@@ -100,7 +100,8 @@ public final class DdlGenerator {
       if (field.defaultValue() != null) {
         column.append(" DEFAULT ").append(defaultSql(field));
       }
-      if (field.required()) {
+      // A file arrives after its row, so the upload keeps it required instead of the column.
+      if (field.required() && field.type() != FieldType.FILE) {
         column.append(" NOT NULL");
       }
       if (field.unique()) {

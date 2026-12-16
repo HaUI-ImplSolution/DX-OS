@@ -415,7 +415,7 @@ export function HistoryPanel({ model, entity }: Props) {
 }
 
 // The files attached to this record, with a way to add one for each file field.
-export function FilesPanel({ model, entity }: Props) {
+export function FilesPanel({ model, entity, parentClosed = false }: Props & { parentClosed?: boolean }) {
   const record = useRecordContext();
   const { data: identity } = useGetIdentity();
   const notify = useNotify();
@@ -432,7 +432,7 @@ export function FilesPanel({ model, entity }: Props) {
   useEffect(load, [model, entity.name, id, version]);
 
   if (fileFields.length === 0 || id === undefined) return null;
-  const closed = isClosed(entity, record);
+  const closed = isClosed(entity, record) || parentClosed;
   const canAdd = entity.canWrite && !closed;
 
   const run = async (work: () => Promise<unknown>) => {

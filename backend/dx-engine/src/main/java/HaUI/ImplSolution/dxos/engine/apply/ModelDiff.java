@@ -243,7 +243,8 @@ public final class ModelDiff {
 
   private void addField(Entity entity, Field field) {
     boolean code = field.type() == FieldType.CODE;
-    Level level = field.required() || code ? Level.MIGRATION : Level.SAFE;
+    boolean filled = field.required() && field.type() != FieldType.FILE;
+    Level level = filled || code ? Level.MIGRATION : Level.SAFE;
     changes.add(
         new Change(
             level,
@@ -251,7 +252,7 @@ public final class ModelDiff {
             entity.name(),
             field.name(),
             code ? "Existing records receive a code" : null));
-    if (field.required() && field.defaultValue() == null) {
+    if (filled && field.defaultValue() == null) {
       checks.add(new RowCheck(entity.name(), field.name(), null, Rule.NEW_REQUIRED, List.of()));
     }
     if (field.requiredWhen() != null) {
@@ -297,7 +298,9 @@ public final class ModelDiff {
     if (field.type() == FieldType.CODE && !Objects.equals(before.format(), field.format())) {
       changes.add(new Change(Level.SAFE, "CHANGE_FORMAT", entity.name(), name, field.format()));
     }
-    if (field.required() && !before.required()) {
+    if (field.required() && !before.required() && field.type() == FieldType.FILE) {
+      changes.add(new Change(Level.SAFE, "ADD_REQUIRED", entity.name(), name, null));
+    } else if (field.required() && !before.required()) {
       changes.add(new Change(Level.MIGRATION, "ADD_REQUIRED", entity.name(), name, null));
       checks.add(new RowCheck(entity.name(), name, column, Rule.REQUIRED, List.of()));
     } else if (before.required() && !field.required()) {

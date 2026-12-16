@@ -7,6 +7,13 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ## [Unreleased]
 
+### Tính năng
+
+- Form tạo và sửa có bảng nhập các dòng (hồ sơ con không có quy trình), trang hồ sơ liệt kê dòng; hồ sơ và dòng ghi trong một lần gửi (`_lines`).
+- Hồ sơ con không có quy trình không còn mục riêng trên menu; mở từ trang hồ sơ cha.
+- Gửi tệp cùng lúc tạo hồ sơ (`multipart/form-data`); trường tệp nhận `required` và `require`.
+- Mẫu in có khối `lines` in bảng dòng.
+
 ### Sửa lỗi
 
 - Hồ sơ cha đã ở trạng thái cuối thì hồ sơ con `owner_via` không có quy trình và tệp của nó không còn thêm, sửa, xóa hay chuyển được (`409`, `RECORD_CLOSED`).

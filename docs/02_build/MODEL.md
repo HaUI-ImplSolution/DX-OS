@@ -592,13 +592,23 @@ documents:
 | `heading` | Dòng tiêu đề đậm |
 | `text` | Văn bản; mỗi dòng xuống dòng là một dòng của trang, dòng trống là một khoảng cách |
 | `fields` | Bảng nhãn và giá trị cho từng trường được kể tên; giá trị rỗng in `—` |
+| `lines` | Bảng các dòng của hồ sơ: `{entity: <hồ sơ con>, fields: [...]}`, từ một đến tám cột |
 | `signatures` | Từ một đến bốn tiêu đề ký, đặt cạnh nhau trên một khoảng trống để ký |
 
 **Chỗ trống `{{tên}}`**
 
 - Dùng được trong `file`, `title`, `heading`, `text` và `signatures`, và được thay bằng giá trị của hồ sơ.
 - Tên là một trường của loại hồ sơ, hoặc một cột mọi hồ sơ có: `id`, `created_at`, `updated_at`; với loại hồ sơ có quy trình thêm `status` và `decided_at`.
-- Mẫu không có điều kiện, vòng lặp hay biểu thức, và không đọc dữ liệu ngoài hồ sơ đang in.
+- Mẫu không có điều kiện hay biểu thức, và chỉ đọc hồ sơ đang in cùng các dòng của nó.
+
+**Khối `lines`**
+
+- `entity` là hồ sơ con không có quy trình, có `owner_via` trỏ về loại đang in.
+- Dòng in theo thứ tự ghi; người in phải đọc được hồ sơ con.
+
+```yaml
+- lines: {entity: request_line, fields: [item, quantity, price]}
+```
 
 **Cách in giá trị**
 
@@ -628,10 +638,46 @@ documents:
 
 Trường `type: file`.
 
+- `required: true` buộc gửi tệp cùng lúc tạo hồ sơ ([mục dưới](#ghi-hồ-sơ-cùng-dòng-và-tệp)), và không gỡ được tệp cuối cùng của trường.
+- `require` của hành động nêu được trường tệp: phải đã đính tệp mới thực hiện được.
+- `dxos import` và cầu nối MQTT không gửi tệp, nên không tạo được loại hồ sơ có trường tệp bắt buộc.
 - Tải lên bằng `POST /api/v1/data/{model}/{entity}/{id}/files`, quyền theo quyền của bản ghi.
 - Loại tệp nhận được đặt bằng `engine.files.allowed-extensions`; tệp luôn tải về dạng đính kèm.
 - Tệp RAR luôn bị từ chối, kể cả khi đổi đuôi hay khi danh sách loại tệp để trống, vì ClamAV của dự án không mở được RAR.
 - Mỗi hồ sơ giữ tối đa 20 tệp, đặt bằng `engine.files.max-per-record`.
+
+## Ghi hồ sơ cùng dòng và tệp
+
+**Dòng** của một hồ sơ là các hồ sơ con không có quy trình, có `owner_via` trỏ về nó.
+Form tạo và sửa trên web có bảng nhập dòng, trang hồ sơ liệt kê dòng.
+Loại dòng không có mục riêng trên menu; người không đọc được loại cha thì vẫn thấy mục đó.
+
+API tạo và sửa nhận dòng ở `_lines`:
+
+```json
+{
+  "title": "Mua văn phòng phẩm",
+  "_lines": {
+    "request_line": {
+      "create": [{"item": "Bút", "quantity": 10}],
+      "update": [{"id": 7, "quantity": 2}],
+      "delete": [8]
+    }
+  }
+}
+```
+
+- Tất cả ghi trong một giao dịch: một dòng sai thì không ghi gì, lỗi nêu vị trí như `_lines.request_line.create.1.item`.
+- Quy trình bắt đầu sau khi đã ghi đủ dòng và tệp.
+- Mỗi dòng theo quyền, ràng buộc và luật khóa của loại hồ sơ con.
+- `update` và `delete` chỉ dùng khi sửa; dòng không nêu thì giữ nguyên.
+- Một cấp dòng, tối đa 200 dòng một lần gửi.
+
+**Gửi kèm tệp** bằng `multipart/form-data` vào cùng địa chỉ:
+
+- `record` là chuỗi JSON như trên.
+- Tệp của hồ sơ đặt tên phần là tên trường; tệp của dòng mới là `<hồ sơ con>.<vị trí trong create>.<trường>`.
+- Mỗi tệp tối đa 10 MB, cả yêu cầu tối đa 50 MB.
 
 ## Webhook
 

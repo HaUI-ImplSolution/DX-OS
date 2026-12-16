@@ -592,13 +592,23 @@ documents:
 | `heading` | A bold heading line |
 | `text` | Text; each line break is a line of the page and a blank line is a gap |
 | `fields` | A table of labels and values for each named field; an empty value prints `—` |
+| `lines` | A table of the lines of the record: `{entity: <child entity>, fields: [...]}`, 1 to 8 columns |
 | `signatures` | One to four signing titles, side by side over a blank space to sign |
 
 **Placeholders `{{name}}`**
 
 - Allowed in `file`, `title`, `heading`, `text` and `signatures`, and replaced by the value of the record.
 - The name is a field of the entity, or a column every record has: `id`, `created_at`, `updated_at`; for an entity with a workflow also `status` and `decided_at`.
-- A template has no conditions, loops or expressions, and reads no data outside the record being printed.
+- A template has no conditions or expressions, and reads only the record being printed and its lines.
+
+**The `lines` block**
+
+- `entity` is a child entity without a process whose `owner_via` leads to the printed one.
+- Lines print in the order they were written; the person printing must be able to read the child entity.
+
+```yaml
+- lines: {entity: request_line, fields: [item, quantity, price]}
+```
 
 **How values print**
 
@@ -628,10 +638,46 @@ documents:
 
 A field with `type: file`.
 
+- `required: true` means a file is sent when the record is created ([below](#writing-a-record-with-its-lines-and-files)), and the last file of the field cannot be removed.
+- The `require` of an action can name a file field: a file must be attached first.
+- `dxos import` and the MQTT bridge send no files, so they cannot create an entity with a required file field.
 - Upload with `POST /api/v1/data/{model}/{entity}/{id}/files`; the permission follows the permission of the record.
 - The accepted file types are set with `engine.files.allowed-extensions`; files always download as attachments.
 - A RAR file is always refused, even if the extension is changed or the list of file types is empty, because the ClamAV of the project cannot open RAR.
 - Each record keeps at most 20 files, set with `engine.files.max-per-record`.
+
+## Writing a record with its lines and files
+
+The **lines** of a record are the records of the child entities without a process whose `owner_via` leads to it.
+The create and edit forms on the web have a table for them, and the record page lists them.
+A line entity has no menu item of its own; someone who cannot read the parent entity still sees it.
+
+Create and change requests take lines in `_lines`:
+
+```json
+{
+  "title": "Office supplies",
+  "_lines": {
+    "request_line": {
+      "create": [{"item": "Pen", "quantity": 10}],
+      "update": [{"id": 7, "quantity": 2}],
+      "delete": [8]
+    }
+  }
+}
+```
+
+- Everything is written in one transaction: one bad line and nothing is written, and the problem names its place, such as `_lines.request_line.create.1.item`.
+- The process starts after the lines and files are written.
+- Each line follows the access, rules and locking of its entity.
+- `update` and `delete` apply to a change only; a line not named stays as it is.
+- One level of lines, at most 200 in one request.
+
+**With files**, send `multipart/form-data` to the same address:
+
+- `record` is the JSON above as a string.
+- A file of the record is a part named after its field; a file of a new line is `<child entity>.<index in create>.<field>`.
+- At most 10 MB per file and 50 MB per request.
 
 ## Webhook
 

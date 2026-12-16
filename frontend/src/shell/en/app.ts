@@ -226,6 +226,9 @@ export const app: Record<string, string> = {
   "Không tải được lịch sử xử lý.": "Could not load the history.",
   "Tải lên": "Upload",
   "Chưa có tệp nào.": "No files yet.",
+  "Chưa có dòng nào.": "No lines yet.",
+  "Thêm dòng": "Add a line",
+  "Thêm": "Add",
   // Sign-in
   "Đăng nhập thất bại": "Sign-in failed",
   "Thử lại": "Try again",

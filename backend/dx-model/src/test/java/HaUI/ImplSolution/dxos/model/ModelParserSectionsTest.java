@@ -63,6 +63,25 @@ class ModelParserSectionsTest {
     refused("    after_close: edit\n", "after_close is add");
   }
 
+  // --- printed lines ------------------------------------------------------------------------
+
+  @Test
+  void aDocumentPrintsTheLinesThatBelongToItsRecord() {
+    String printed =
+        "    documents:\n      note:\n        body:\n"
+            + "          - lines: {entity: part, fields: [name]}\n";
+    String part =
+        "  part:\n    owner_via: item\n    fields:\n"
+            + "      item: {type: reference, to: item, required: true}\n"
+            + "      name: {type: text}\n    access: {A: all}\n";
+
+    assertEquals(
+        List.of(new Model.Document.Lines("part", List.of("name"))),
+        ok(printed + part).entities().get("item").documents().get(0).body());
+    refused(printed, "lines names an entity without a process");
+    refused(printed.replace("[name]", "[price]") + part, "price, which is not a field of part");
+  }
+
   // --- the assistant ------------------------------------------------------------------------
 
   @Test

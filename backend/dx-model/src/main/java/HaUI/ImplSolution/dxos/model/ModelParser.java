@@ -35,6 +35,7 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -88,6 +89,11 @@ public final class ModelParser {
   private final Set<String> unitNames = new LinkedHashSet<>();
   private final Set<String> calendarNames = new LinkedHashSet<>();
   private final Map<String, Node> accessNodes = new LinkedHashMap<>();
+  private final List<PrintedLines> printedLines = new ArrayList<>();
+  // The entity being read.
+  private String reading;
+
+  private record PrintedLines(String owner, Document.Lines lines, Node entity, Node fields) {}
 
   private ModelParser() {}
 
@@ -174,6 +180,7 @@ public final class ModelParser {
       }
     }
     checkScopes(entities);
+    checkLines(entities);
     if (problems.size() > tolerated.size()) {
       return null;
     }
@@ -518,6 +525,7 @@ public final class ModelParser {
     }
     Map<String, Scope> access = readAccess(map, keys.get("access"), roleNames);
     accessNodes.put(name, keys.get("access"));
+    reading = name;
     Process process = readProcess(keys.get("process"), roleNames, access, fields);
 
     String ownerVia = null;
@@ -735,7 +743,7 @@ public final class ModelParser {
       return List.of();
     }
     if (!(node instanceof SequenceNode sequence) || sequence.getValue().isEmpty()) {
-      problem(node, "body is a list of blocks: heading, text, fields or signatures");
+      problem(node, "body is a list of blocks: heading, text, fields, lines or signatures");
       return List.of();
     }
     if (sequence.getValue().size() > Document.MAX_BLOCKS) {
@@ -744,7 +752,8 @@ public final class ModelParser {
     List<Document.Block> blocks = new ArrayList<>();
     for (Node item : sequence.getValue()) {
       if (!(item instanceof MappingNode block) || block.getValue().size() != 1) {
-        problem(item, "a block is a mapping with one key: heading, text, fields or signatures");
+        problem(
+            item, "a block is a mapping with one key: heading, text, fields, lines or signatures");
         continue;
       }
       NodeTuple tuple = block.getValue().get(0);
@@ -758,6 +767,7 @@ public final class ModelParser {
             blocks.add(new Document.Fields(names));
           }
         }
+        case "lines" -> readLines(value).ifPresent(blocks::add);
         case "signatures" -> {
           List<String> captions = new ArrayList<>();
           if (value instanceof SequenceNode list
@@ -775,10 +785,52 @@ public final class ModelParser {
                 tuple.getKeyNode(),
                 "unknown block "
                     + scalar(tuple.getKeyNode())
-                    + ", use heading, text, fields or signatures");
+                    + ", use heading, text, fields, lines or signatures");
       }
     }
     return blocks;
+  }
+
+  // The entity and its fields are checked once every entity has been read.
+  private Optional<Document.Lines> readLines(Node node) {
+    if (!(node instanceof MappingNode map)) {
+      problem(node, "lines is a mapping with entity and fields");
+      return Optional.empty();
+    }
+    Map<String, Node> keys = mapping(map, Set.of("entity", "fields"));
+    Node entity = keys.get("entity");
+    Node fields = keys.get("fields");
+    if (entity == null
+        || !(fields instanceof SequenceNode list)
+        || list.getValue().isEmpty()
+        || list.getValue().size() > Document.MAX_COLUMNS) {
+      problem(node, "lines is a mapping with entity and 1 to " + Document.MAX_COLUMNS + " fields");
+      return Optional.empty();
+    }
+    List<String> names = list.getValue().stream().map(ModelParser::scalar).distinct().toList();
+    Document.Lines lines = new Document.Lines(scalar(entity), names);
+    printedLines.add(new PrintedLines(reading, lines, entity, fields));
+    return Optional.of(lines);
+  }
+
+  private void checkLines(Map<String, Entity> entities) {
+    for (PrintedLines printed : printedLines) {
+      Entity child = entities.get(printed.lines().entity());
+      Field via = child == null ? null : child.fields().get(child.ownerVia());
+      if (via == null || !printed.owner().equals(via.to()) || child.process() != null) {
+        problem(
+            printed.entity(),
+            "lines names an entity without a process whose owner_via leads to " + printed.owner());
+        continue;
+      }
+      for (String field : printed.lines().fields()) {
+        if (!child.fields().containsKey(field)) {
+          problem(
+              printed.fields(),
+              "lines names " + field + ", which is not a field of " + child.name());
+        }
+      }
+    }
   }
 
   private List<String> readDocumentNames(Node node, Set<String> known, String key, int max) {
@@ -972,8 +1024,8 @@ public final class ModelParser {
     if (multiple && unique) {
       problem(keys.get("unique"), "a field with several choices cannot be unique");
     }
-    if (type == FieldType.FILE && (required || unique)) {
-      problem(spec, "a file field is filled by uploading, so it cannot be required or unique");
+    if (type == FieldType.FILE && unique) {
+      problem(spec, "a file field is filled by uploading, so it cannot be unique");
     }
     if (type == FieldType.BOOLEAN && (required || unique)) {
       problem(
@@ -1997,10 +2049,10 @@ public final class ModelParser {
     for (Node item : items) {
       String value = scalar(item);
       Field field = fields.get(value);
-      if (field == null || field.type() == FieldType.FILE) {
+      if (field == null) {
         problem(
             item,
-            "require must name fields of this entity that are not files, fields: "
+            "require must name fields of this entity, fields: "
                 + fields.values().stream()
                     .filter(f -> f.type() != FieldType.FILE)
                     .map(Field::name)

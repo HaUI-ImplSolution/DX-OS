@@ -67,6 +67,19 @@ public class Approvals {
         parties.toArray(new String[0]));
   }
 
+  // Removes the agreements of an action given for parties it no longer has.
+  public void dropOutside(
+      String model, String entity, long id, String action, List<String> parties) {
+    jdbc.update(
+        "DELETE FROM engine.record_approval WHERE model = ? AND entity = ? AND record_id = ? "
+            + "AND action = ? AND NOT (party = ANY (?::text[]))",
+        model,
+        entity,
+        id,
+        action,
+        parties.toArray(new String[0]));
+  }
+
   public void clearModel(String model) {
     jdbc.update("DELETE FROM engine.record_approval WHERE model = ?", model);
   }

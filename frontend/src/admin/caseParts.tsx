@@ -5,6 +5,7 @@ import {
   Autocomplete,
   Avatar,
   Box,
+  Alert,
   Button,
   Card,
   createFilterOptions,
@@ -82,27 +83,68 @@ function useActionTick(): number {
   return tick;
 }
 
+interface Loaded<T> {
+  data: T;
+  failed: boolean;
+  retry: () => void;
+}
+
+// What a record call answers for the record shown. An answer that comes after the record, its version
+// or an action taken has moved on is dropped, and a failed call is told and can be asked again.
+function useLoaded<T>(id: number | string | undefined, version: unknown, empty: T, load: () => Promise<T>): Loaded<T> {
+  const [data, setData] = useState<T>(empty);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const tick = useActionTick();
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the call is made again when the record, its version, an action or a retry changes
+  useEffect(() => {
+    if (id === undefined) return;
+    void tick;
+    let current = true;
+    setFailed(false);
+    load().then(
+      (value) => current && setData(value),
+      () => {
+        if (!current) return;
+        setData(empty);
+        setFailed(true);
+      },
+    );
+    return () => {
+      current = false;
+    };
+  }, [id, version, tick, attempt]);
+  return { data: id === undefined ? empty : data, failed: id !== undefined && failed, retry: () => setAttempt((value) => value + 1) };
+}
+
 // What the actions of the record in its state that need several parties still wait for; empty for a
 // process without such an action, which is not asked.
-export function useApprovals(model: string, entity: EntityMeta): Waiting[] {
+export function useApprovals(model: string, entity: EntityMeta): Loaded<Waiting[]> {
   const record = useRecordContext();
-  const [waiting, setWaiting] = useState<Waiting[]>([]);
   const needed = entity.process?.actions.some((action) => (action.approvals?.length ?? 0) > 0) === true;
-  const id = record?.id;
-  const version = record?.version;
-  const tick = useActionTick();
-  useEffect(() => {
-    if (!needed || id === undefined) return;
-    void tick;
-    listApprovals(model, entity.name, id).then(setWaiting, () => setWaiting([]));
-  }, [needed, model, entity.name, id, version, tick]);
-  return needed ? waiting : [];
+  return useLoaded(needed ? record?.id : undefined, record?.version, [], () => listApprovals(model, entity.name, record?.id as number));
 }
 
 // Who has agreed to an action that needs several parties and who is still awaited.
 export function ApprovalsPanel({ model, entity }: Props) {
-  const waiting = useApprovals(model, entity);
+  const { data: waiting, failed, retry } = useApprovals(model, entity);
   const names = useNames(waiting.flatMap((item) => item.parties.flatMap((party) => (party.expected && !party.done ? [party.expected] : []))));
+  if (failed) {
+    return (
+      <Section title={t("Các bên cần đồng ý")}>
+        <Alert
+          severity="warning"
+          action={
+            <Button color="inherit" size="small" onClick={retry}>
+              {t("Thử lại")}
+            </Button>
+          }
+        >
+          {t("Không tải được các bên cần đồng ý.")}
+        </Alert>
+      </Section>
+    );
+  }
   if (waiting.length === 0) return null;
   return (
     <Section title={t("Các bên cần đồng ý")}>
@@ -130,22 +172,12 @@ export function ApprovalsPanel({ model, entity }: Props) {
 
 // Whether the signed-in user may take each action of the record's state that names a user field, by
 // action; an action not in it has not been answered yet.
-function useDesignation(model: string, entity: EntityMeta): Record<string, boolean> {
+function useDesignation(model: string, entity: EntityMeta): Loaded<Record<string, boolean>> {
   const record = useRecordContext();
-  const [allowed, setAllowed] = useState<Record<string, boolean>>({});
   const needed = entity.process?.actions.some((action) => action.byField) === true;
-  const id = record?.id;
-  const version = record?.version;
-  const tick = useActionTick();
-  useEffect(() => {
-    if (!needed || id === undefined) return;
-    void tick;
-    listDesignation(model, entity.name, id).then(
-      (items) => setAllowed(Object.fromEntries(items.map((item) => [item.action, item.allowed]))),
-      () => setAllowed({}),
-    );
-  }, [needed, model, entity.name, id, version, tick]);
-  return needed ? allowed : {};
+  return useLoaded(needed ? record?.id : undefined, record?.version, {} as Record<string, boolean>, () =>
+    listDesignation(model, entity.name, record?.id as number).then((items) => Object.fromEntries(items.map((item) => [item.action, item.allowed]))),
+  );
 }
 
 // The actions of the process the signed-in user can take on this record now.
@@ -158,8 +190,8 @@ export function ActionButtons({ model, entity, canFill }: Props & { canFill?: bo
   const [noteFor, setNoteFor] = useState<ProcessAction | null>(null);
   const [note, setNote] = useState("");
   const process = processOf(entity, record);
-  const waiting = useApprovals(model, entity);
-  const designation = useDesignation(model, entity);
+  const { data: waiting, failed: approvalsFailed, retry: retryApprovals } = useApprovals(model, entity);
+  const { data: designation, failed: designationFailed, retry: retryDesignation } = useDesignation(model, entity);
   if (!record || !process) return null;
 
   const me = identity?.id;
@@ -241,6 +273,20 @@ export function ActionButtons({ model, entity, canFill }: Props & { canFill?: bo
           <Fragment key={action.name}>{button}</Fragment>
         );
       })}
+      {(approvalsFailed || designationFailed) && (
+        <Tooltip title={t("Không tải được ai được thực hiện hành động; bấm để thử lại.")}>
+          <Button
+            color="warning"
+            sx={{ ml: 1 }}
+            onClick={() => {
+              retryApprovals();
+              retryDesignation();
+            }}
+          >
+            {t("Thử lại")}
+          </Button>
+        </Tooltip>
+      )}
       {canFill && fill.length > 0 && (
         <Tooltip title={t("Còn thiếu: {fields}", { fields: fill.join(", ") })}>
           <span>
@@ -497,8 +543,15 @@ export function HistoryPanel({ model, entity, lines = [] }: Props & { lines?: En
   useEffect(() => {
     if (id === undefined) return;
     void tick;
+    let current = true;
     setFailed(false);
-    listEvents(model, entity.name, id).then(setEvents, () => setFailed(true));
+    listEvents(model, entity.name, id).then(
+      (items) => current && setEvents(items),
+      () => current && setFailed(true),
+    );
+    return () => {
+      current = false;
+    };
   }, [model, entity.name, id, version, attempt, tick]);
 
   const process = processOf(entity, record);

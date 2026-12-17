@@ -477,6 +477,7 @@ reject: {by_field: manager, needs_note: true}
 - A person agrees once (`409`, `ALREADY_APPROVED`); a person who is no party still awaited is refused `403` (`NOT_A_PARTY`).
 - A `field:` party is the person in the field; with the field empty or the person no longer holding the role, a holder of the role of the action stands in.
 - Changing the person in the field of a `field:` party clears the agreement of that party; the new person agrees again.
+- A person who fits several parties agrees for the party named by the field first, so the others can still be met by other people.
 - Another action of the same state, such as reject, takes effect at once and clears the agreements given; the agreements are also cleared when the record leaves the state.
 - The record page has a **Parties that must agree** section (`GET .../{id}/approvals`); a person who has agreed does not have the record in the Inbox because of this action.
 - The deadline and escalation work by role.
@@ -514,7 +515,7 @@ reject: {by_field: manager, needs_note: true}
 **Reserved names**
 
 - `withdraw` and the status `withdrawn`: declaring `withdraw: {from: [...]}` makes the platform add the status `withdrawn` by itself, and this action is always performed by the submitter.
-- The action names `created`, `updated`, `deleted`, `assigned`, `file_added`, `file_removed`, `lines_changed`, `completion_skipped`, `auto_closed`, `overdue`, `due_soon`, `escalated`, `approval`, `check_denied`, `check_unavailable` and `check_skipped`, because the record history uses them for the rows the platform writes.
+- The action names `created`, `updated`, `deleted`, `assigned`, `file_added`, `file_removed`, `lines_changed`, `completion_skipped`, `auto_closed`, `overdue`, `due_soon`, `escalated`, `approval`, `check_denied`, `check_unavailable` and `check_skipped`, because the record history uses them for the rows the platform writes; a stored file that already has an action named `approval` keeps running, a new file is refused.
 
 **A valid graph of states**
 

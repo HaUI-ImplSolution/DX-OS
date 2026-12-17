@@ -477,6 +477,7 @@ reject: {by_field: manager, needs_note: true}
 - Một người đồng ý một lần (`409`, `ALREADY_APPROVED`); người không thuộc bên nào còn chờ bị từ chối `403` (`NOT_A_PARTY`).
 - Bên `field:` là người ghi trong trường; trường trống hoặc người đó không còn giữ vai thì người giữ vai của hành động thay được.
 - Đổi người trong trường của một bên `field:` thì lượt đồng ý của bên đó bị xóa; bên mới đồng ý lại.
+- Người hợp với nhiều bên thì đồng ý cho bên theo trường trước, để các bên còn lại vẫn có người khác đảm nhận.
 - Hành động khác của cùng trạng thái, như từ chối, có hiệu lực ngay và xóa các lượt đã đồng ý; hồ sơ rời trạng thái thì các lượt cũng bị xóa.
 - Trang hồ sơ có mục **Các bên cần đồng ý** (`GET .../{id}/approvals`); Người đã đồng ý không có hồ sơ này trong Hộp việc vì hành động đó.
 - Hạn xử lý và leo thang tính theo vai.
@@ -514,7 +515,7 @@ reject: {by_field: manager, needs_note: true}
 **Tên dành riêng**
 
 - `withdraw` và trạng thái `withdrawn`: khai `withdraw: {from: [...]}` thì nền tảng tự thêm trạng thái `withdrawn`, và hành động này luôn do người nộp thực hiện.
-- Tên hành động `created`, `updated`, `deleted`, `assigned`, `file_added`, `file_removed`, `lines_changed`, `completion_skipped`, `auto_closed`, `overdue`, `due_soon`, `escalated`, `approval`, `check_denied`, `check_unavailable` và `check_skipped`, vì lịch sử hồ sơ dùng chúng cho các dòng do nền tảng ghi.
+- Tên hành động `created`, `updated`, `deleted`, `assigned`, `file_added`, `file_removed`, `lines_changed`, `completion_skipped`, `auto_closed`, `overdue`, `due_soon`, `escalated`, `approval`, `check_denied`, `check_unavailable` và `check_skipped`, vì lịch sử hồ sơ dùng chúng cho các dòng do nền tảng ghi; tệp đã lưu từ trước có hành động tên `approval` vẫn chạy, tệp mới bị từ chối.
 
 **Điều kiện hợp lệ của đồ thị trạng thái**
 

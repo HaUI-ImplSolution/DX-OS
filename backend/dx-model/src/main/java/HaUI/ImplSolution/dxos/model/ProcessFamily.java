@@ -420,20 +420,24 @@ public record ProcessFamily(String name, String initial, List<State> states, Lis
                     latest
                         .action(action.name())
                         .map(
-                            other ->
-                                new Action(
-                                    action.name(),
-                                    other.label(),
-                                    action.from(),
-                                    action.to(),
-                                    action.by(),
-                                    other.needsNote(),
-                                    other.roles(),
-                                    other.require(),
-                                    action.when(),
-                                    other.check(),
-                                    other.byField(),
-                                    other.approvals()))
+                            other -> {
+                              // A person named in a field, or several parties, is for the handler
+                              // only; an action of the owner keeps what it had.
+                              boolean handled = action.by() == Actor.HANDLER;
+                              return new Action(
+                                  action.name(),
+                                  other.label(),
+                                  action.from(),
+                                  action.to(),
+                                  action.by(),
+                                  other.needsNote(),
+                                  other.roles(),
+                                  other.require(),
+                                  action.when(),
+                                  other.check(),
+                                  handled ? other.byField() : action.byField(),
+                                  handled ? other.approvals() : action.approvals());
+                            })
                         .orElse(action))
             .toList();
     return new ProcessFamily(name, initial, nextStates, nextActions);

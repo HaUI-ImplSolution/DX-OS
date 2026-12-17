@@ -53,6 +53,8 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
   Trang hồ sơ có mục **Các bên cần đồng ý** (`GET .../{id}/approvals`).
   Hộp việc không hiện hồ sơ vì hành động này cho người đã đồng ý.
   Mỗi lượt đồng ý ghi một dòng lịch sử `approval`; migration `V20`.
+  Đổi người trong trường của một bên `field:` thì lượt đồng ý của bên đó bị xóa; người hợp với nhiều bên đồng ý cho bên theo trường trước.
+  `GET .../{id}/designation` cho web biết người xem có thực hiện được hành động theo trường không, kể cả khi người được ghi đã bị khóa hay mất vai; lỗi tải hiện nút "Thử lại".
 - Quản trị viên **chạy thử** một bản nháp trước khi áp dụng: Console dựng bản tạm, chọn vai và gọi các thao tác của mô hình; hồ sơ, lịch sử, webhook và audit thật không bị đổi.
   Tối đa ba bản tạm mở cùng lúc; mở thêm thì bản cũ nhất của cùng người đóng lại.
 - Trang xem lại bản nháp chia bốn tab **Thay đổi**, **Chạy thử**, **Kịch bản**, **Rà soát AI**, kèm cột **Trước khi áp dụng** đứng yên; bấm vào dòng bản nháp là mở.

@@ -138,15 +138,12 @@ export default function ProcessEditor({
 
   const changeState = (row: StateRow, changes: Rec) =>
     setProcess({ states: writeSpec(rec(process.states), row.name, { label: row.label, terminal: row.terminal, ...changes }, stateBase(row.name)) });
-  const changeAction = (row: ActionRow, changes: Rec) =>
-    setProcess({
-      actions: writeSpec(
-        rec(process.actions),
-        row.name,
-        { label: row.label, from: row.from, to: row.to, by: row.by, role: row.by === "owner" ? [] : row.role, needs_note: row.needsNote, require: row.require, when: row.when, by_field: row.by === "owner" ? "" : row.byField, approvals: row.by === "owner" ? [] : row.approvals, ...changes },
-        actionBase(row.name),
-      ),
-    });
+  // The person named in a field and the parties that must agree belong to the handler, so they go once the actor changes to the owner.
+  const changeAction = (row: ActionRow, changes: Rec) => {
+    const spec: Rec = { label: row.label, from: row.from, to: row.to, by: row.by, role: row.role, needs_note: row.needsNote, require: row.require, when: row.when, by_field: row.byField, approvals: row.approvals, ...changes };
+    if (spec.by === "owner") Object.assign(spec, { role: [], by_field: "", approvals: [] });
+    setProcess({ actions: writeSpec(rec(process.actions), row.name, spec, actionBase(row.name)) });
+  };
   const setStateSpec = (name: string, spec: Rec | null | undefined) => setProcess({ states: writeSpec(rec(process.states), name, spec) });
   const setActionSpec = (name: string, spec: Rec | null | undefined) => setProcess({ actions: writeSpec(rec(process.actions), name, spec) });
 

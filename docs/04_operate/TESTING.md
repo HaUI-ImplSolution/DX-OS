@@ -416,6 +416,9 @@ Kiểm bằng đúng các lệnh và thao tác trong tài liệu.
     - Hộp việc của ACCOUNTANT không còn hồ sơ khi mọi hành động khác của trạng thái chỉ dành cho A; Hộp việc của A vẫn còn.
     - A bấm `approve` thì hồ sơ chuyển và lịch sử có hai dòng `approval`.
     - Làm lại với hồ sơ khác: sau một lượt `approve`, A bấm `reject` thì hồ sơ bị từ chối và lượt đồng ý bị xóa.
+    - Người giữ vai MANAGER khác A không thấy nút Từ chối; khóa tài khoản A trong Keycloak rồi tải lại trang thì nút hiện và bấm được.
+    - Sau một lượt `approve` của A, đổi `manager` sang người B: mục **Các bên cần đồng ý** báo bên `manager` chưa đồng ý, B đồng ý được.
+    - A vừa là `manager` vừa giữ vai ACCOUNTANT bấm `approve` thì đồng ý cho bên `manager`; một ACCOUNTANT khác bấm `approve` thì hồ sơ chuyển.
 
 ### Trợ lý
 

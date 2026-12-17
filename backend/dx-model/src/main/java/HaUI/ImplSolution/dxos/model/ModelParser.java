@@ -2144,13 +2144,14 @@ public final class ModelParser {
         continue;
       }
       if (ProcessSyntax.HISTORY_NAMES.contains(name)) {
-        problem(
+        // A stored file that already has such an action keeps it, as it ran before the name was
+        // taken; a new file is refused.
+        tolerated(
             keyNode,
             "action name "
                 + name
                 + " is used by the history of a record, choose "
                 + "another name");
-        continue;
       }
       if (isNull(tuple.getValueNode())) {
         if (actions.remove(name) == null) {
@@ -2301,7 +2302,7 @@ public final class ModelParser {
       Node node, Set<String> roleNames, Map<String, Scope> access, Map<String, Field> fields) {
     String example =
         "approvals is a list of at least two parties, each a role or field:<user field>, such as"
-            + " [ACCOUNTANT, field:manager]";
+            + " [ROLE_A, field:reviewer]";
     if (!(node instanceof SequenceNode sequence) || sequence.getValue().size() < 2) {
       problem(node, example);
       return null;

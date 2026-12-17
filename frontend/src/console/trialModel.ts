@@ -165,3 +165,16 @@ export function payloadOf(fields: FieldFacts[], values: Record<string, unknown>)
   }
   return body;
 }
+
+// The people a trial plays, as the server names them: each role, a second person of a role whose rows
+// follow their creator or assignee (ROLE#2), and a person per unit of a role whose rows follow the unit (ROLE@UNIT).
+export function peopleOf(entities: EntityFacts[], roles: string[], units: string[]): string[] {
+  return roles.flatMap((role) => {
+    const scopes = entities.map((entity) => entity.access[role]);
+    return [
+      role,
+      ...(scopes.some((scope) => scope === "own" || scope === "assigned") ? [`${role}#2`] : []),
+      ...(scopes.includes("unit") && units.length > 1 ? units.map((unit) => `${role}@${unit}`) : []),
+    ];
+  });
+}

@@ -10,6 +10,7 @@ import HaUI.ImplSolution.dxos.engine.data.DataService;
 import HaUI.ImplSolution.dxos.engine.write.RecordWriter;
 import HaUI.ImplSolution.dxos.model.Model;
 import HaUI.ImplSolution.dxos.model.Model.Entity;
+import HaUI.ImplSolution.dxos.model.TrialPeople;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -37,20 +38,20 @@ public class TrialExecutor {
     this.writer = writer;
   }
 
+  // who is a role, or a person of the trial such as REQUESTER#2 or OFFICER@SCIENCE.
   public Result call(
       Model model,
-      String role,
+      String who,
       String operationId,
       Map<String, String> params,
       Map<String, Object> body) {
-    TrialScope.Scope scope = new TrialScope.Scope(model.name(), role, unitsOf(model));
+    TrialPeople.Person person =
+        TrialPeople.find(model, who)
+            .orElseThrow(
+                () -> new IllegalArgumentException(who + " is not a role or person of the trial"));
+    TrialScope.Scope scope =
+        new TrialScope.Scope(model.name(), person.role(), person.name(), person.units());
     return TrialScope.as(scope, () -> run(model, operationId, params, body));
-  }
-
-  private static java.util.Set<String> unitsOf(Model model) {
-    return model.units().stream()
-        .map(Model.Unit::name)
-        .collect(java.util.stream.Collectors.toSet());
   }
 
   private Result run(

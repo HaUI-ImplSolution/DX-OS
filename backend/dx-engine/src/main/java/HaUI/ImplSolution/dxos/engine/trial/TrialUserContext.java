@@ -26,13 +26,13 @@ public class TrialUserContext implements UserContext {
   @Override
   public String currentUserId() {
     TrialScope.Scope scope = TrialScope.current();
-    return scope == null ? real.currentUserId() : Model.trialActor(scope.role());
+    return scope == null ? real.currentUserId() : Model.trialActor(scope.person());
   }
 
   @Override
   public String currentFullName() {
     TrialScope.Scope scope = TrialScope.current();
-    return scope == null ? real.currentFullName() : scope.role();
+    return scope == null ? real.currentFullName() : scope.person();
   }
 
   @Override

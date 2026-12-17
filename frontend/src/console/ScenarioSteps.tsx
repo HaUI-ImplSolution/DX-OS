@@ -5,7 +5,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import { t } from "../shell/t";
 import FieldInput from "./FieldInput";
 import { idOf, nextStepId, type Flow, type Step } from "./scenarioModel";
-import { inputFields, pascal, readOperation, type TrialContext } from "./trialModel";
+import { inputFields, pascal, peopleOf, readOperation, type TrialContext } from "./trialModel";
 
 interface Props {
   flows: Flow[];
@@ -37,6 +37,7 @@ export default function ScenarioSteps({ flows, context, roles, units, onChange }
     })),
   ]);
   const role = roles[0]?.name ?? "";
+  const people = peopleOf(context.entities, roles.map((item) => item.name), units.map((item) => item.name));
 
   const setSteps = (index: number, steps: Step[]) => onChange(flows.map((flow, at) => (at === index ? { ...flow, steps } : flow)));
 
@@ -88,9 +89,9 @@ export default function ScenarioSteps({ flows, context, roles, units, onChange }
                     {at + 1}.
                   </Typography>
                   <TextField select size="small" label={t("Vai thực hiện")} value={step.role} onChange={(e) => change({ role: e.target.value })} sx={{ width: 170 }}>
-                    {roles.map((item) => (
-                      <MenuItem key={item.name} value={item.name}>
-                        {item.name}
+                    {people.map((name) => (
+                      <MenuItem key={name} value={name}>
+                        {name}
                       </MenuItem>
                     ))}
                   </TextField>
@@ -114,6 +115,7 @@ export default function ScenarioSteps({ flows, context, roles, units, onChange }
                   >
                     <MenuItem value={verb === "create" ? 201 : 200}>{t("Được")}</MenuItem>
                     <MenuItem value={403}>{t("Bị từ chối: không có quyền")}</MenuItem>
+                    <MenuItem value={404}>{t("Bị từ chối: không thấy hồ sơ")}</MenuItem>
                     <MenuItem value={409}>{t("Bị từ chối: sai trạng thái")}</MenuItem>
                   </TextField>
                   {!refused && states.length > 0 && (

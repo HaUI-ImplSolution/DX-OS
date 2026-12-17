@@ -25,7 +25,9 @@ export interface Flow {
   steps: Step[];
 }
 
-export const REFUSED = [403, 409];
+export const REFUSED = [403, 404, 409];
+// The answer to a person who cannot reach the record.
+export const OUTSIDE = 404;
 const ID_OF = /^\$steps\.([\w.-]+)\.outputs\.id$/;
 export const idOf = (step: string) => `$steps.${step}.outputs.id`;
 
@@ -321,6 +323,31 @@ export function generateFlows(context: TrialContext, units: { name: string }[]):
 
     const first = process.actions.find((item) => item.from.includes(process.initial) && item.by === "HANDLER");
     if (first && !process.handlers.includes(creator)) flow("forbidden", [], first);
+
+    // A person outside the reach of the record is refused: a second person of the creator's role when rows follow their
+    // creator, a handler of another unit when rows follow the unit.
+    const outsider = (name: string, who: (steps: Step[]) => string | undefined, action: Action) => {
+      asked.clear();
+      const steps = made(action.require ?? []);
+      const person = who(steps);
+      if (!person) return;
+      act(steps, person, action, OUTSIDE);
+      flows.push({ id: `${entity.name}-${name}`, steps });
+    };
+    const ownerAction = process.actions.find((item) => item.from.includes(process.initial) && item.by === "OWNER");
+    if (ownerAction && ["own", "assigned"].includes(entity.access[creator] ?? "")) outsider("outsider", () => `${creator}#2`, ownerAction);
+    const unitField = entity.fields.find((field) => field.type === "unit");
+    const unitHandler = process.handlers.find((role) => entity.access[role] === "unit");
+    if (first && unitField && unitHandler && units.length > 1) {
+      outsider(
+        "other-unit",
+        (steps) => {
+          const other = units.find((item) => item.name !== steps[0]?.values[unitField.name]);
+          return other ? `${unitHandler}@${other.name}` : undefined;
+        },
+        first,
+      );
+    }
   }
   return { flows, notes: [...notes] };
 }

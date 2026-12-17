@@ -805,6 +805,10 @@ A trial run builds a draft as a temporary copy so that you can call its operatio
 | Try as a role | Pick the role, create records with a form and press actions; suggested steps come from the scenario, else from the process; JSON calls sit under the advanced section |
 | Run a scenario | Runs the steps of the scenario, then removes the copy; reports each passed step, or the failed one with what was expected and what came |
 
+- A role plays as the person who holds it in every unit.
+  A role whose rows follow their creator or assignee (`own`, `assigned`) also has a second person, `ROLE#2`.
+  A role whose rows follow the unit (`unit`) also has one person per unit, `ROLE@UNIT`, when the model has two units or more.
+  Each person has an account of their own in the copy, so you can check that one person does not see the records of another and that work passes between two people.
 - Only an administrator runs a trial; at most three copies are open at once.
 - Opening one more closes the oldest of the same person.
 - The real records, history, event queue, webhooks and audit are not touched.
@@ -829,7 +833,7 @@ The Console has three ways to write one without Arazzo:
 
 | Way | Result |
 |---|---|
-| **Make from the process** | The way to the end, flows through every other action (withdraw and resubmit included) and a refused role; what it cannot fill is named |
+| **Make from the process** | The way to the end, flows through every other action (withdraw and resubmit included) a refused role, and the second person of the creating role and an officer of another unit refused when rows belong to a person or a unit; what it cannot fill is named |
 | Step list | Pick the role, the action, the expected result and the status afterwards |
 | **Save this trial as a scenario** | The calls made in the trial run, refused ones included |
 
@@ -863,7 +867,7 @@ workflows:
 | Supported | Note |
 |---|---|
 | `operationId` | An operation id of the API the model generates (see `/api/v1/meta/models/{model}/openapi`) |
-| `x-dxos-role` | The role played at a step or for the whole workflow; required |
+| `x-dxos-role` | The role or person (`REQUESTER`, `REQUESTER#2`, `OFFICER@SCIENCE`) played at a step or for the whole workflow; required |
 | `parameters` | `in: path` for `id`, `in: query` for the filters of a list |
 | `requestBody.payload` | JSON; a value may be an expression |
 | `successCriteria` | `type: simple`: compare with `==`, `!=`, `<`, `<=`, `>`, `>=`, joined by `&&` and `\|\|`; a step with none needs a `2xx` status |

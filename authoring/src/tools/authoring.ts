@@ -31,7 +31,7 @@ const base: Property = {
 
 const scenario: Property = {
   type: 'string', maxLength: 262144,
-  description: 'The Arazzo file that tests the model; left out, a new draft takes the one of the running version',
+  description: 'The Arazzo file that tests the model; left out, a new draft takes the one of the running version. x-dxos-role of a step is a role or a person of it (REQUESTER#2, OFFICER@UNIT), to test that one person cannot reach the records of another',
 };
 
 type Applied = { model: string; version: number };

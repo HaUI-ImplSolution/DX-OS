@@ -33,6 +33,7 @@ import HaUI.ImplSolution.dxos.model.ProcessFamily.Action;
 import HaUI.ImplSolution.dxos.model.ProcessFamily.Actor;
 import HaUI.ImplSolution.dxos.model.ProcessFamily.Condition;
 import HaUI.ImplSolution.dxos.model.Scope;
+import HaUI.ImplSolution.dxos.model.TrialPeople;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.time.LocalDate;
@@ -923,7 +924,23 @@ public class DataService {
     Map<String, Person> people = new LinkedHashMap<>();
     for (String role : roles) {
       if (model.isTrial()) {
-        people.putIfAbsent(Model.trialActor(role), new Person(Model.trialActor(role), role));
+        Object unit =
+            entity.access().get(role) == Scope.UNIT
+                ? record.get(entity.unitField().orElseThrow().name())
+                : null;
+        TrialPeople.of(model).stream()
+            .filter(person -> person.role().equals(role))
+            .filter(
+                person ->
+                    entity.access().get(role) != Scope.UNIT
+                        || (unit == null
+                            ? person.name().equals(role)
+                            : person.units().contains(unit.toString())))
+            .forEach(
+                person ->
+                    people.putIfAbsent(
+                        Model.trialActor(person.name()),
+                        new Person(Model.trialActor(person.name()), person.name())));
         continue;
       }
       List<Person> holders =

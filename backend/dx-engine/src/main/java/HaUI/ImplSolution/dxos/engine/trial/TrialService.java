@@ -14,6 +14,7 @@ import HaUI.ImplSolution.dxos.model.Model;
 import HaUI.ImplSolution.dxos.model.Model.Entity;
 import HaUI.ImplSolution.dxos.model.ModelException;
 import HaUI.ImplSolution.dxos.model.ModelParser;
+import HaUI.ImplSolution.dxos.model.TrialPeople;
 import java.sql.Timestamp;
 import java.time.Duration;
 import java.time.Instant;
@@ -43,6 +44,7 @@ public class TrialService {
       Instant createdAt,
       Instant expiresAt,
       List<String> roles,
+      List<String> people,
       Map<String, List<String>> operations) {}
 
   private final JdbcTemplate jdbc;
@@ -109,7 +111,8 @@ public class TrialService {
       end(id, model.name());
       throw e;
     }
-    return new Trial(id, model.name(), draftId, now, expires, roles(model), operations(model));
+    return new Trial(
+        id, model.name(), draftId, now, expires, roles(model), people(model), operations(model));
   }
 
   // The count and the insert run in one statement so that two requests cannot both pass.
@@ -139,6 +142,7 @@ public class TrialService {
         ((Timestamp) row.get("created_at")).toInstant(),
         ((Timestamp) row.get("expires_at")).toInstant(),
         roles(model),
+        people(model),
         operations(model));
   }
 
@@ -216,6 +220,12 @@ public class TrialService {
     return registry
         .find(name)
         .orElseThrow(() -> new ResourceNotFoundException("Trial run " + row.get("id") + " ended"));
+  }
+
+  // The people a call may play: each role, and the further people of the roles whose rows differ by
+  // person or unit.
+  private static List<String> people(Model model) {
+    return TrialPeople.of(model).stream().map(TrialPeople.Person::name).toList();
   }
 
   private static List<String> roles(Model model) {

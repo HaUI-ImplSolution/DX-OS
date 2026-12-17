@@ -658,7 +658,9 @@ public class DataService {
       refreshOwners(
           model, entity, rows.get(0).get(entity.ownerVia()), before.get(entity.ownerVia()));
     }
-    if (entity.process() != null) {
+    if (entity.process() != null
+        && entity.process().definition().actions().stream()
+            .anyMatch(action -> !action.approvals().isEmpty())) {
       // An agreement given for the person in a field does not pass to the one who replaces them.
       approvals.clearParties(
           model.name(),
@@ -1534,7 +1536,9 @@ public class DataService {
         + Sql.literal(entity.name())
         + " AND a.record_id = id AND a.action = "
         + Sql.literal(action.name())
-        + " AND a.approved_by = :me))";
+        + " AND a.party IN ("
+        + action.approvals().stream().map(Sql::literal).collect(Collectors.joining(", "))
+        + ") AND a.approved_by = :me))";
   }
 
   // The SQL that says the caller may take the action by the user field: the field is empty or names
@@ -1547,17 +1551,18 @@ public class DataService {
     if (model.isTrial()) {
       return "(" + own + ")";
     }
-    Set<String> holders = new HashSet<>();
-    for (String role : entity.process().rolesFor(action)) {
-      keycloak
-          .enabledUsersWithClientRole(ModelClient.of(model.name()), role)
-          .forEach(person -> holders.add(person.id()));
+    // The holders of one list of roles are asked for once per query, whatever the actions.
+    List<String> roles = entity.process().rolesFor(action);
+    String name = "holders" + Math.abs(roles.hashCode());
+    if (!values.hasValue(name)) {
+      Set<String> holders = new HashSet<>();
+      for (String role : roles) {
+        keycloak
+            .enabledUsersWithClientRole(ModelClient.of(model.name()), role)
+            .forEach(person -> holders.add(person.id()));
+      }
+      values.addValue(name, holders.isEmpty() ? List.of("") : holders);
     }
-    if (holders.isEmpty()) {
-      return "TRUE";
-    }
-    String name = "holders" + values.getParameterNames().length;
-    values.addValue(name, holders);
     return "(" + own + " OR " + column + " NOT IN (:" + name + "))";
   }
 

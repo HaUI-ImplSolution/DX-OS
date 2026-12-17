@@ -4,8 +4,39 @@
 
 # Pull requests into main are reviewed on their own; Khuong/main is the integration branch that
 # most work goes into, so pull requests into it are reviewed too.
+# Only options that work on the free plan are used here.
+language: vi-VN
+
 reviews:
+  profile: chill
+  poem: false
+  in_progress_fortune: false
+  sequence_diagrams: false
   auto_review:
     enabled: true
     base_branches:
       - Khuong/main
+  path_filters:
+    - "!**/package-lock.json"
+    - "!sbom/**"
+    - "!website/static/openapi.json"
+    - "!docs/translations.json"
+    - "!**/dist/**"
+    - "!**/target/**"
+    - "!**/coverage/**"
+  path_instructions:
+    - path: "backend/**/*.java"
+      instructions: >
+        The core must not contain the name of an entity, role or flow of one business domain.
+        Public API methods carry an English @Operation summary.
+        Flag missing authorization checks and unvalidated input.
+    - path: "frontend/src/**"
+      instructions: >
+        TypeScript must pass strict type checks.
+        Flag unhandled API errors and state that can go stale after a request.
+    - path: "docs/**"
+      instructions: >
+        Markdown keeps one sentence per line.
+        Flag wording that is wrong or contradicts the code.
+    - path: "deploy/**"
+      instructions: "Flag secrets, hard-coded credentials and ports that should not be published."

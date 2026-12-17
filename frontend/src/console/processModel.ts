@@ -26,6 +26,8 @@ export interface ActionRow {
   needsNote: boolean;
   require: string[];
   when: string;
+  byField: string;
+  approvals: string[];
   base: boolean;
   removed: boolean;
   origin: Origin;
@@ -79,6 +81,8 @@ export function processRows(process: Rec, family: Family | undefined) {
         needsNote: changed.needs_note === undefined ? action.needsNote : changed.needs_note === true,
         require: changed.require === undefined ? action.require : asList(changed.require),
         when: changed.when === undefined ? conditionOf(action.when) : text(changed.when),
+        byField: changed.by_field === undefined ? (action.byField ?? "") : text(changed.by_field),
+        approvals: changed.approvals === undefined ? (action.approvals ?? []) : asList(changed.approvals),
         base: true,
         removed: spec === null,
         origin: originOf(true, spec),
@@ -98,6 +102,8 @@ export function processRows(process: Rec, family: Family | undefined) {
           needsNote: changed.needs_note === true,
           require: asList(changed.require),
           when: text(changed.when),
+          byField: text(changed.by_field),
+          approvals: asList(changed.approvals),
           base: false,
           removed: false,
           origin: "added" as Origin,
@@ -111,7 +117,7 @@ export function processRows(process: Rec, family: Family | undefined) {
   const actionBase = (name: string): Rec | undefined => {
     const base = baseActions.find((action) => action.name === name);
     return base
-      ? { label: base.label, from: base.from, to: base.to, by: base.by.toLowerCase(), role: base.roles, needs_note: base.needsNote, require: base.require, when: conditionOf(base.when) }
+      ? { label: base.label, from: base.from, to: base.to, by: base.by.toLowerCase(), role: base.roles, needs_note: base.needsNote, require: base.require, when: conditionOf(base.when), by_field: base.byField ?? undefined, approvals: base.approvals ?? [] }
       : undefined;
   };
   const live = states.filter((state) => !state.removed);

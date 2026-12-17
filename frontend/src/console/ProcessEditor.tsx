@@ -143,7 +143,7 @@ export default function ProcessEditor({
       actions: writeSpec(
         rec(process.actions),
         row.name,
-        { label: row.label, from: row.from, to: row.to, by: row.by, role: row.by === "owner" ? [] : row.role, needs_note: row.needsNote, require: row.require, when: row.when, ...changes },
+        { label: row.label, from: row.from, to: row.to, by: row.by, role: row.by === "owner" ? [] : row.role, needs_note: row.needsNote, require: row.require, when: row.when, by_field: row.by === "owner" ? "" : row.byField, approvals: row.by === "owner" ? [] : row.approvals, ...changes },
         actionBase(row.name),
       ),
     });
@@ -444,6 +444,7 @@ export default function ProcessEditor({
             live={live}
             roleNames={roleNames}
             fieldKeys={fieldKeys}
+            userFieldKeys={fieldKeys.filter((key) => rec(fields[key]).type === "user")}
             stateName={stateName}
             onChange={(changes) => changeAction(current, changes)}
             onRename={(to) => renameStep("actions", current.name, to)}
@@ -756,6 +757,7 @@ function ActionDetail({
   live,
   roleNames,
   fieldKeys,
+  userFieldKeys,
   stateName,
   onChange,
   onRename,
@@ -768,6 +770,7 @@ function ActionDetail({
   live: StateRow[];
   roleNames: string[];
   fieldKeys: string[];
+  userFieldKeys: string[];
   stateName: (name: string) => string;
   onChange: (changes: Rec) => void;
   onRename: (to: string) => void;
@@ -852,7 +855,7 @@ function ActionDetail({
               />
             </Wide>
           </FormGrid>
-          <Advanced key={row.name} label={t("Điều kiện thực hiện")} open={row.role.length > 0 || row.require.length > 0 || row.when !== ""}>
+          <Advanced key={row.name} label={t("Điều kiện thực hiện")} open={row.role.length > 0 || row.require.length > 0 || row.when !== "" || row.byField !== "" || row.approvals.length > 0}>
             <FormGrid>
               {row.by === "handler" && (
                 <Autocomplete
@@ -876,6 +879,39 @@ function ActionDetail({
                 renderInput={(inputParams) => <TextField variant="outlined" {...inputParams} label={t("Bắt buộc điền trường")} sx={DENSE} />}
                 onChange={(_, items) => onChange({ require: items })}
               />
+              {row.by === "handler" && row.approvals.length === 0 && (
+                <TextField
+                  variant="outlined"
+                  select
+                  size="small"
+                  fullWidth
+                  label={t("Chỉ người trong trường")}
+                  value={row.byField}
+                  helperText={userFieldKeys.length === 0 ? t("Hồ sơ chưa có trường kiểu người dùng") : t("Chỉ người ghi trong trường mới thực hiện; để trống thì cả vai trò")}
+                  sx={DENSE}
+                  onChange={(event) => onChange({ by_field: event.target.value })}
+                >
+                  <MenuItem value="">{t("Không chọn")}</MenuItem>
+                  {userFieldKeys.map((key) => (
+                    <MenuItem key={key} value={key}>
+                      {key}
+                    </MenuItem>
+                  ))}
+                </TextField>
+              )}
+              {row.by === "handler" && row.byField === "" && (
+                <Autocomplete
+                  multiple
+                  size="small"
+                  options={[...roleNames, ...userFieldKeys.map((key) => `field:${key}`)]}
+                  value={row.approvals}
+                  renderTags={chips((item) => item)}
+                  renderInput={(inputParams) => (
+                    <TextField variant="outlined" {...inputParams} label={t("Các bên cùng đồng ý")} helperText={t("Từ hai bên: vai trò hoặc field:trường; hồ sơ chuyển khi đủ")} sx={DENSE} />
+                  )}
+                  onChange={(_, items) => onChange({ approvals: items })}
+                />
+              )}
               {row.by === "handler" && (
                 <TextField
                   variant="outlined"

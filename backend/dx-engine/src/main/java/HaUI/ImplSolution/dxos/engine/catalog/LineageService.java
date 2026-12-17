@@ -139,6 +139,12 @@ public class LineageService {
         if (action.when() != null && action.when().fields().contains(field.name())) {
           out.add(new Edge("when", action.name(), describe(action.when())));
         }
+        if (field.name().equals(action.byField())) {
+          out.add(new Edge("by_field", action.name(), null));
+        }
+        if (action.approvals().contains(ProcessFamily.Action.FIELD_PARTY + field.name())) {
+          out.add(new Edge("approvals", action.name(), null));
+        }
       }
     }
     return out;

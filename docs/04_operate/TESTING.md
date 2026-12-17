@@ -404,9 +404,22 @@ Kiểm bằng đúng các lệnh và thao tác trong tài liệu.
     - `./reset.sh --keep-dxos` xóa container, ảnh, dữ liệu và `.env` của ứng dụng, đưa `docker-compose.yml` về như cũ và gỡ hai tài khoản máy; `./reset.sh` còn gỡ DX-OS cùng dữ liệu.
     - Ba phép thử của mục "Vì sao không tự viết vòng duyệt": 403 khi tài khoản máy gọi `approve`, `dxos history verify` báo dòng bị sửa rồi nguyên vẹn sau khi khôi phục, `LOSS` cần `--accept LOSS` và đổi hạn bị từ chối khi còn phiếu mở.
 
+55. **Người xử lý theo trường và nhiều bên đồng ý** (stack đầy đủ, mô hình dùng họ mẫu `approval` có vai ACCOUNTANT và MANAGER, và trường `manager` kiểu `user`):
+
+    ```yaml
+    approve: {approvals: [ACCOUNTANT, "field:manager"]}
+    reject: {by_field: manager, needs_note: true}
+    ```
+
+    - Hồ sơ có `manager` là người A; một người khác giữ vai MANAGER bấm `approve` bị `403` (`NOT_A_PARTY`), bấm `reject` bị `403` (`NOT_DESIGNATED`).
+    - ACCOUNTANT bấm `approve` được một lần, lần hai bị `409` (`ALREADY_APPROVED`); hồ sơ chưa chuyển, trang hồ sơ nêu A còn chờ ở mục **Các bên cần đồng ý**.
+    - Hộp việc của ACCOUNTANT không còn hồ sơ khi mọi hành động khác của trạng thái chỉ dành cho A; Hộp việc của A vẫn còn.
+    - A bấm `approve` thì hồ sơ chuyển và lịch sử có hai dòng `approval`.
+    - Làm lại với hồ sơ khác: sau một lượt `approve`, A bấm `reject` thì hồ sơ bị từ chối và lượt đồng ý bị xóa.
+
 ### Trợ lý
 
-55. **Chạy thử bản nháp** (trang Bản nháp): bấm vào một dòng bản nháp có quy trình, mở tab Chạy thử và bấm Chạy thử.
+56. **Chạy thử bản nháp** (trang Bản nháp): bấm vào một dòng bản nháp có quy trình, mở tab Chạy thử và bấm Chạy thử.
     Làm theo các bước gợi ý: tạo hồ sơ với vai người nộp, rồi bấm hành động với vai xử lý; câu trả lời nêu trạng thái mới, vai không có quyền thì bị từ chối.
     Với mô hình có vai `own` hoặc `unit`, chọn người thứ hai (`VAI#2`) hoặc người của đơn vị khác (`VAI@ĐƠN_VỊ`): hồ sơ của người kia không hiện trong danh sách và gọi vào thì trả `404`.
     Với vai vừa tạo vừa xử lý hồ sơ mà không được tự quyết định, người tạo duyệt thì bị `403`, còn `VAI#2` duyệt được.
@@ -416,7 +429,7 @@ Kiểm bằng đúng các lệnh và thao tác trong tài liệu.
     Sau khi kết thúc chạy thử, lịch sử và hàng đợi sự kiện của mô hình thật không có dòng mới và `GET /api/v1/history/verify` vẫn đạt; khởi động lại backend thì bản tạm biến mất.
     `dxos model test <tệp mô hình> <tệp kịch bản>` in từng bước và thoát `0`; kịch bản sai thì thoát `1`, `dxos apply --scenario` không áp dụng gì.
 
-56. Theo [`assistant/README.md`](../../assistant/README.md), chạy stack ở chế độ full, áp dụng một mẫu có nhiệm vụ phân loại, rồi liên kết tài khoản cán bộ.
+57. Theo [`assistant/README.md`](../../assistant/README.md), chạy stack ở chế độ full, áp dụng một mẫu có nhiệm vụ phân loại, rồi liên kết tài khoản cán bộ.
     Bấm "Rà loại hồ sơ" ở Hộp việc (nút chỉ có khi có hồ sơ đang chờ) và kiểm hồ sơ cần rà lên đầu, có màu nổi bật.
     Kiểm mỗi hồ sơ cần rà có độ tự tin theo phần trăm, và tài khoản chưa liên kết bấm rà thì được nhắc liên kết.
     Bấm "Cần rà" để mở hồ sơ, xem "Căn cứ trong hồ sơ" và xác nhận lưu đề xuất.
@@ -426,7 +439,7 @@ Kiểm bằng đúng các lệnh và thao tác trong tài liệu.
     Kiểm "Hủy liên kết" làm trợ lý không đọc được hồ sơ nữa và xóa phiên của Keycloak; `dist/rotate.js` giữ nguyên liên kết sau khi thay master key.
     Kiểm nâng cấp giữ liên kết SSO và lịch sử, không thực thi lại đề xuất cũ; sau khôi phục từ sao lưu, người dùng liên kết lại tài khoản.
 
-57. Kiểm container `assistant-control` không ra được Internet, và tắt trợ lý bằng bước 4 của `assistant/README.md` không để lại container hay route.
+58. Kiểm container `assistant-control` không ra được Internet, và tắt trợ lý bằng bước 4 của `assistant/README.md` không để lại container hay route.
 
 
 ## 7. Hồi quy

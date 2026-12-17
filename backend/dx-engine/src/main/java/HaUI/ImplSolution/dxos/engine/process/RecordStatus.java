@@ -38,6 +38,7 @@ public class RecordStatus {
   private final EventLog events;
   private final OverdueSweep overdue;
   private final Deadlines deadlines;
+  private final Approvals approvals;
 
   public RecordStatus(
       JdbcTemplate jdbc,
@@ -46,6 +47,7 @@ public class RecordStatus {
       EventLog events,
       OverdueSweep overdue,
       Deadlines deadlines) {
+    this.approvals = new Approvals(jdbc);
     this.jdbc = jdbc;
     this.registry = registry;
     this.outbox = outbox;
@@ -65,6 +67,7 @@ public class RecordStatus {
   // while the record waits for one. A deadline that has passed without a line in the history gets
   // its "overdue" line first, because the write replaces or clears it.
   public void write(Model model, Entity entity, long id, String status, String actor) {
+    approvals.clear(model.name(), entity.name(), id);
     RecordRules rules = rulesOf(model, entity, id);
     ProcessFamily family = rules.process().definition();
     Duration deadline = rules.process().deadline();

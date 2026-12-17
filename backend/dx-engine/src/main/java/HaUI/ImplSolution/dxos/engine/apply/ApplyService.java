@@ -847,6 +847,14 @@ public class ApplyService {
                   kept.rolesFor(action).stream()
                       .filter(role -> !roleNames.contains(role))
                       .forEach(missing::add);
+                  if (action.byField() != null && !after.fields().containsKey(action.byField())) {
+                    missing.add(action.byField());
+                  }
+                  action.approvals().stream()
+                      .filter(ProcessFamily.Action::isFieldParty)
+                      .map(ProcessFamily.Action::fieldOf)
+                      .filter(field -> !after.fields().containsKey(field))
+                      .forEach(missing::add);
                 });
         kept.after().values().stream()
             .flatMap(List::stream)
@@ -1238,6 +1246,7 @@ public class ApplyService {
     projects.setModel(modelName, null);
     jdbc.update("DELETE FROM engine.model_retired WHERE model = ?", modelName);
     jdbc.update("DELETE FROM engine.model_reopened WHERE model = ?", modelName);
+    jdbc.update("DELETE FROM engine.record_approval WHERE model = ?", modelName);
   }
 
   public List<Map<String, Object>> models() {

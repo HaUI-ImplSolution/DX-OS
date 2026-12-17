@@ -413,6 +413,19 @@ public class DataController {
     return ApiResponse.success(service.handlers(m, entity(m, entity), id));
   }
 
+  @GetMapping("/{id}/approvals")
+  @Operation(
+      summary = "Who an action of the record in its state still waits for",
+      description =
+          "For each action of the state that needs several parties, the parties with whether each"
+              + " has agreed, who agreed and when, and for a user field of the record who is"
+              + " expected. Empty when no action of the state needs several parties.")
+  public ApiResponse<List<DataService.Waiting>> approvals(
+      @PathVariable String model, @PathVariable String entity, @PathVariable long id) {
+    Model m = registry.require(model);
+    return ApiResponse.success(service.waiting(m, entity(m, entity), id));
+  }
+
   @GetMapping("/{id}/events")
   @Operation(
       summary = "The history of a record, oldest first",

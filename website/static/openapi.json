@@ -3,11 +3,20 @@
     "schemas": {
       "Action": {
         "properties": {
+          "approvals": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "by": {
             "enum": [
               "HANDLER",
               "OWNER"
             ],
+            "type": "string"
+          },
+          "byField": {
             "type": "string"
           },
           "check": {
@@ -541,6 +550,30 @@
           "data": {
             "items": {
               "$ref": "#/components/schemas/ProjectView"
+            },
+            "type": "array"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseListWaiting": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Waiting"
             },
             "type": "array"
           },
@@ -4354,6 +4387,55 @@
           }
         },
         "summary": "Take an action of the process of a record",
+        "tags": [
+          "Data"
+        ]
+      }
+    },
+    "/api/v1/data/{model}/{entity}/{id}/approvals": {
+      "get": {
+        "description": "For each action of the state that needs several parties, the parties with whether each has agreed, who agreed and when, and for a user field of the record who is expected. Empty when no action of the state needs several parties.",
+        "operationId": "approvals",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListWaiting"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Who an action of the record in its state still waits for",
         "tags": [
           "Data"
         ]

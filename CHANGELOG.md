@@ -47,6 +47,11 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
   Mở lại dời hạn xử lý của hồ sơ đang xử lý đúng thời gian ngừng và tính `auto_close` từ lúc mở lại, nên thời gian ngừng không bị tính vào hạn.
 - Thông điệp quản trị có thêm `MODEL_RETIRED`, `MODEL_REOPENED`, `MODEL_REMOVED`.
 - Migration `V15` thêm bảng cho việc ngừng dùng và gỡ mô hình; `V19` ghi lúc mở lại.
+- Hành động của người xử lý có khóa `by_field` (chỉ người ghi trong một trường `user` của hồ sơ thực hiện, vẫn cần vai) và `approvals` (từ hai bên, vai hoặc `field:trường`, cùng đồng ý trước khi hồ sơ chuyển).
+  Trường trống hoặc người đó không còn giữ vai thì mọi người giữ vai thực hiện được.
+  Trang hồ sơ có mục **Các bên cần đồng ý** (`GET .../{id}/approvals`).
+  Hộp việc không hiện hồ sơ vì hành động này cho người đã đồng ý.
+  Mỗi lượt đồng ý ghi một dòng lịch sử `approval`; migration `V20`.
 - Quản trị viên **chạy thử** một bản nháp trước khi áp dụng: Console dựng bản tạm, chọn vai và gọi các thao tác của mô hình; hồ sơ, lịch sử, webhook và audit thật không bị đổi.
   Tối đa ba bản tạm mở cùng lúc; mở thêm thì bản cũ nhất của cùng người đóng lại.
 - Trang xem lại bản nháp chia bốn tab **Thay đổi**, **Chạy thử**, **Kịch bản**, **Rà soát AI**, kèm cột **Trước khi áp dụng** đứng yên; bấm vào dòng bản nháp là mở.

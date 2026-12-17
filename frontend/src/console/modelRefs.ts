@@ -30,6 +30,7 @@ export function fieldUses(entity: Rec, field: string, family: Family | undefined
       .forEach((action) => {
         if (action.require.includes(field)) uses.push(t("Hành động {name}: bắt buộc điền", { name: action.name }));
         if (mentions(action.when, field)) uses.push(t("Hành động {name}: điều kiện thực hiện", { name: action.name }));
+        if (action.byField === field || action.approvals.includes(`field:${field}`)) uses.push(t("Hành động {name}: người thực hiện", { name: action.name }));
       });
   }
   Object.entries(rec(rec(entity.ai).tasks)).forEach(([name, raw]) => {
@@ -158,8 +159,12 @@ export function renameFieldIn(entity: Rec, from: string, to: string, family: Fam
         const when = renameInCondition(typeof spec.when === "string" ? spec.when : action.when, from, to, types);
         const waits = when !== (typeof spec.when === "string" ? spec.when : action.when);
         const requires = action.require.includes(from);
-        if (!waits && !requires) return;
+        const named = action.byField === from;
+        const agrees = action.approvals.includes(`field:${from}`);
+        if (!waits && !requires && !named && !agrees) return;
         if (requires) spec.require = action.require.map((name) => swap(name, from, to));
+        if (named) spec.by_field = to;
+        if (agrees) spec.approvals = action.approvals.map((party) => (party === `field:${from}` ? `field:${to}` : party));
         if (waits) spec.when = when;
         actions[action.name] = spec;
       });

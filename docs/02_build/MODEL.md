@@ -444,7 +444,7 @@ Khối `process` của một loại hồ sơ khai báo cách hồ sơ được x
 
 **Hành động**
 
-`actions` là bản đồ từ tên hành động sang `{label, from, to, by, role, needs_note, require, when, check}`:
+`actions` là bản đồ từ tên hành động sang `{label, from, to, by, role, needs_note, require, when, check, by_field, approvals}`:
 
 | Khóa | Làm gì |
 |---|---|
@@ -456,6 +456,29 @@ Khối `process` của một loại hồ sơ khai báo cách hồ sơ được x
 | `require` | Danh sách trường phải có giá trị trước khi hành động được thực hiện; web làm mờ nút và nêu trường còn thiếu |
 | `when` | Điều kiện trên các trường của hồ sơ (mục dưới) |
 | `check` | Cho một dịch vụ riêng quyết định hành động (mục dưới) |
+| `by_field` | Tên một trường `user` của hồ sơ; chỉ người ghi trong trường thực hiện hành động (mục dưới) |
+| `approvals` | Từ hai bên cùng đồng ý trước khi hồ sơ chuyển: vai hoặc `field:tên_trường` (mục dưới) |
+
+**Người xử lý theo trường: `by_field`**
+
+- Chỉ dùng cho hành động của người xử lý, và vẫn cần vai của hành động; trường chỉ chọn người trong số người giữ vai.
+- Người ghi trong trường thực hiện được; người khác cùng vai bị từ chối `403` (`NOT_DESIGNATED`) và hồ sơ không hiện ở Hộp việc của họ.
+- Trường trống, hoặc người đó đã bị khóa hay không còn giữ vai, thì mọi người giữ vai thực hiện được, nên hồ sơ không kẹt; muốn bắt buộc có người thì đặt `required: true` cho trường.
+
+**Nhiều bên đồng ý: `approvals`**
+
+```yaml
+approve: {approvals: [ACCOUNTANT, "field:manager"]}
+reject: {by_field: manager, needs_note: true}
+```
+
+- Mỗi mục là một vai hoặc `field:` kèm tên trường `user`; cần ít nhất hai mục khác nhau, và không đi cùng `by_field`.
+- Mỗi bên đồng ý bằng chính hành động này; hồ sơ chuyển sang `to` khi đủ các bên, mỗi lượt đồng ý ghi một dòng lịch sử `approval`.
+- Một người đồng ý một lần (`409`, `ALREADY_APPROVED`); người không thuộc bên nào còn chờ bị từ chối `403` (`NOT_A_PARTY`).
+- Bên `field:` là người ghi trong trường; trường trống hoặc người đó không còn giữ vai thì người giữ vai của hành động thay được.
+- Hành động khác của cùng trạng thái, như từ chối, có hiệu lực ngay và xóa các lượt đã đồng ý; hồ sơ rời trạng thái thì các lượt cũng bị xóa.
+- Trang hồ sơ có mục **Các bên cần đồng ý** (`GET .../{id}/approvals`); Người đã đồng ý không có hồ sơ này trong Hộp việc vì hành động đó.
+- Hạn xử lý và leo thang tính theo vai.
 
 **Điều kiện `when`**
 
@@ -490,7 +513,7 @@ Khối `process` của một loại hồ sơ khai báo cách hồ sơ được x
 **Tên dành riêng**
 
 - `withdraw` và trạng thái `withdrawn`: khai `withdraw: {from: [...]}` thì nền tảng tự thêm trạng thái `withdrawn`, và hành động này luôn do người nộp thực hiện.
-- Tên hành động `created`, `updated`, `deleted`, `assigned`, `file_added`, `file_removed`, `lines_changed`, `completion_skipped`, `auto_closed`, `overdue`, `due_soon`, `escalated`, `check_denied`, `check_unavailable` và `check_skipped`, vì lịch sử hồ sơ dùng chúng cho các dòng do nền tảng ghi.
+- Tên hành động `created`, `updated`, `deleted`, `assigned`, `file_added`, `file_removed`, `lines_changed`, `completion_skipped`, `auto_closed`, `overdue`, `due_soon`, `escalated`, `approval`, `check_denied`, `check_unavailable` và `check_skipped`, vì lịch sử hồ sơ dùng chúng cho các dòng do nền tảng ghi.
 
 **Điều kiện hợp lệ của đồ thị trạng thái**
 
@@ -515,7 +538,7 @@ Khối `process` của một loại hồ sơ khai báo cách hồ sơ được x
 |---|---|
 | Trạng thái, hành động (`from`, `to`, `by`, `when`), `deadline`, `calendar`, `allow_self_decision`, hành động hoàn tất | An toàn; hồ sơ đang mở giữ luật cũ |
 | Bỏ trường, vai hay đơn vị mà luật cũ của hồ sơ đang mở còn dùng | Bị từ chối, kèm số hồ sơ |
-| Nhãn, `role`, `require`, `needs_note`, `check`, `handler`, `escalate`, `auto_close` | An toàn; áp dụng ngay cho cả hồ sơ đang mở |
+| Nhãn, `role`, `by_field`, `approvals`, `require`, `needs_note`, `check`, `handler`, `escalate`, `auto_close` | An toàn; áp dụng ngay cho cả hồ sơ đang mở |
 | `booking`, hoặc bỏ cả quy trình của thực thể | Bị từ chối khi còn hồ sơ đang mở |
 | Thêm `require` cho một hành động | An toàn, nhưng hồ sơ đang chờ ở trạng thái nguồn mà còn thiếu trường đó (trống hoặc chỉ có khoảng trắng cũng là thiếu) bị hành động từ chối cho đến khi bổ sung; kế hoạch nêu hành động, trường và số hồ sơ như vậy ở `impacts` |
 

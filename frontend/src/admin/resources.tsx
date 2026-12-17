@@ -52,7 +52,7 @@ import InsightsOutlinedIcon from "@mui/icons-material/InsightsOutlined";
 import { Labeled, useNotify } from "react-admin";
 import { Link } from "react-router-dom";
 import { BulkBar } from "./BulkActions";
-import { ActionButtons, AssignPanel, FilesPanel, HistoryPanel } from "./caseParts";
+import { ActionButtons, ApprovalsPanel, AssignPanel, FilesPanel, HistoryPanel } from "./caseParts";
 import CodeField from "./CodeField";
 import DateTimeViInput from "./DateTimeViInput";
 import NumberViInput from "./NumberViInput";
@@ -513,6 +513,7 @@ function ShowBody({ meta, entity, catalog }: { meta: ModelMeta; entity: EntityMe
           <HistoryPanel model={model} entity={entity} lines={childEntities(meta, entity)} />
         </Box>
         <Box sx={{ display: "grid", gap: 2 }}>
+          {entity.hasProcess && <ApprovalsPanel model={model} entity={entity} />}
           {entity.hasProcess && <AssignPanel model={model} entity={entity} />}
           <RecordAssistant key={`${model}/${entity.name}/${record.id}`} model={model} entity={entity} />
           <FilesPanel model={model} entity={entity} parentClosed={parentClosed} />

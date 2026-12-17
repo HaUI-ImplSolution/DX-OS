@@ -70,6 +70,8 @@ export interface ProcessAction {
   to: string;
   by: "HANDLER" | "OWNER";
   needsNote: boolean;
+  // Fields that must hold a value before the action can be taken.
+  require?: string[];
   when?: ProcessCondition | null;
 }
 

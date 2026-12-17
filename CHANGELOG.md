@@ -18,6 +18,7 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 - Mẫu in có khối `lines` in bảng dòng.
 - Lịch sử của hồ sơ ghi các dòng thêm, đổi, xóa (`lines_changed`).
 - Xuất CSV cho chọn kèm dòng; cột tham chiếu trong CSV và bản in PDF ghi tên, cột người dùng trong bản in ghi họ tên.
+- Hành động có `require` báo trước trường còn thiếu: nút mờ kèm chú thích nêu nhãn trường, nút "Điền trường còn thiếu" mở form sửa khi người xem được sửa; hành động hàng loạt nêu số hồ sơ thiếu trường trước khi chạy và các hồ sơ đó bị từ chối như trước.
 
 ### Sửa lỗi
 

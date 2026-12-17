@@ -453,7 +453,7 @@ The `process` block of an entity declares how a record is handled.
 | `by` | `handler` (the default) or `owner` |
 | `role` | Limits an action of the handler to one role instead of the whole `handler`; this role does not have to be in `handler` |
 | `needs_note` | `true` requires a reason |
-| `require` | A list of fields that must have a value before the action can be performed |
+| `require` | A list of fields that must have a value before the action can be performed; the web greys the button out and names the missing fields |
 | `when` | A condition on the fields of the record (below) |
 | `check` | Lets a separate service decide the action (below) |
 

@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 // SPDX-License-Identifier: Apache-2.0
 import { describe, expect, it } from "vitest";
-import { conditionMet, conditionSource, conditionText } from "./condition";
-import type { ProcessCondition } from "./types";
+import { conditionMet, conditionSource, conditionText, missingFields } from "./condition";
+import type { FieldMeta, ProcessAction, ProcessCondition } from "./types";
 
 const amount: ProcessCondition = { field: "amount", op: ">", value: 5000000 };
 const kind: ProcessCondition = { field: "kind", op: "==", value: "loan" };
@@ -57,5 +57,30 @@ describe("conditionText", () => {
     const fields = [{ name: "kind", label: "Loại" }] as Parameters<typeof conditionText>[1];
     expect(conditionText(kind, fields)).toBe("Loại == loan");
     expect(conditionText({ op: "and", conditions: [kind, { op: "or", conditions: [urgent, kind] }] }, fields)).toContain("(");
+  });
+});
+
+describe("missingFields", () => {
+  const fields = [
+    { name: "amount", label: "Số tiền", type: "number" },
+    { name: "note", label: "Ghi chú", type: "text" },
+    { name: "kinds", label: "Loại", type: "choice" },
+    { name: "scan", label: "Bản quét", type: "file" },
+  ] as FieldMeta[];
+  const action = { name: "finish", require: ["amount", "note", "kinds", "scan"] } as ProcessAction;
+
+  it("lists the required fields the record leaves empty, blank or null", () => {
+    const record = { amount: 0, note: "   ", kinds: [] };
+    expect(missingFields(action, fields, record).map((field) => field.name)).toEqual(["note", "kinds"]);
+    expect(missingFields(action, fields, {}).map((field) => field.name)).toEqual(["amount", "note", "kinds"]);
+  });
+
+  it("counts a zero and a filled list as given, and leaves a file field out", () => {
+    expect(missingFields(action, fields, { amount: 0, note: "ok", kinds: ["a"] })).toEqual([]);
+  });
+
+  it("finds nothing for an action that requires nothing or is unknown", () => {
+    expect(missingFields({ name: "approve" } as ProcessAction, fields, {})).toEqual([]);
+    expect(missingFields(undefined, fields, {})).toEqual([]);
   });
 });

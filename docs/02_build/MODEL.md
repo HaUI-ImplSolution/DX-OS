@@ -773,14 +773,15 @@ Hai bước, đều do quản trị viên làm ở tab Mô hình của Console, 
 | Việc | Kết quả |
 |---|---|
 | Ngừng dùng (`retire`) | Vẫn đọc được; ghi và phiên bản mới bị từ chối `409` (`MODEL_RETIRED`); tác vụ nền bỏ qua mô hình; hồ sơ không nằm trong việc đang chờ ở Hộp việc; Console mở tệp ở chế độ chỉ đọc |
-| Mở lại (`reopen`) | Ghi được trở lại |
+| Mở lại (`reopen`) | Ghi được trở lại; thời gian ngừng không tính vào hạn xử lý, leo thang và `auto_close` của hồ sơ đang xử lý; hồ sơ được dời hạn tăng `version`, nên biểu mẫu mở từ trước nhận `409`; hồ sơ đã quá hạn trước khi ngừng vẫn có thể nhận thông báo quá hạn khi hạn mới qua |
 | Gỡ hẳn (`remove`) | Xóa dữ liệu, quy trình, tệp đính kèm, client, vai, ứng dụng ngoài và bản nháp đang mở |
 
 Gỡ hẳn:
 
 - Làm được từ mô hình đang chạy hoặc đã ngừng dùng; phải gõ đúng tên mô hình.
 - Trên Console, nút Gỡ hẳn chỉ có ở thẻ của mô hình đã ngừng dùng.
-- Bị từ chối khi còn hồ sơ đang xử lý; kết quả đếm theo từng loại hồ sơ.
+- Mô hình đang chạy còn hồ sơ đang xử lý thì bị từ chối; kết quả đếm theo từng loại hồ sơ.
+- Mô hình đã ngừng dùng gỡ được cả khi còn hồ sơ đang xử lý; hộp thoại báo số hồ sơ sẽ mất theo.
 - Giữ lịch sử thay đổi của hồ sơ, nhật ký audit và các phiên bản đã lưu.
 - Bước lỗi làm lần gỡ dừng, rồi `resume` để hoàn tất; không `abandon` được.
 - Áp dụng lại tệp cùng tên thì phiên bản, mã hồ sơ và id đếm tiếp.

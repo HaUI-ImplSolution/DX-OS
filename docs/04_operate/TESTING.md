@@ -305,8 +305,8 @@ Mỗi mục nêu điều phải thấy; lệnh và biến cấu hình chi tiết
     Bấm Ngừng dùng trên thẻ (thẻ đang chạy không có nút Gỡ hẳn) và xác nhận: thẻ hiện nhãn "Đã ngừng", rê chuột vào nhãn thì hiện chú giải; ở web nghiệp vụ, danh sách và chi tiết hồ sơ của mô hình có dòng báo ngừng dùng, không có nút tạo, sửa hay xử lý; hộp việc không còn hồ sơ của mô hình.
     Ở Console, nút của thẻ là "Xem mô hình": trình soạn có dải báo kèm nút Mở lại, tệp chỉ đọc, không có Xem kế hoạch hay Lưu bản nháp; bản nháp của mô hình có cùng dải báo và không áp dụng được.
     Bấm Mở lại thì nhãn và dòng báo mất, web ghi được trở lại.
-    Ngừng dùng lại rồi bấm Gỡ hẳn: hộp thoại nêu số hồ sơ theo từng loại, báo lý do từ chối bằng tiếng Việt, không có ô gõ tên và nút Gỡ hẳn tắt.
-    Rút hồ sơ, bấm Gỡ hẳn, gõ đúng tên mô hình: nút bật, gỡ xong thẻ biến mất; áp dụng lại tệp cùng tên thì phiên bản và mã hồ sơ đếm tiếp.
+    Ngừng dùng lại rồi bấm Gỡ hẳn khi còn hồ sơ đang xử lý: hộp thoại nêu số hồ sơ theo từng loại kèm dòng báo sẽ mất theo mô hình; gõ đúng tên mô hình thì nút bật, gỡ xong thẻ biến mất; áp dụng lại tệp cùng tên thì phiên bản và mã hồ sơ đếm tiếp.
+    Mô hình có `auto_close: {after: 1m, ...}` và hồ sơ đã `resolved`: ngừng dùng, chờ quá 1 phút rồi mở lại; hồ sơ vẫn `resolved`, hạn xử lý dời đúng thời gian ngừng, và chỉ tự đóng sau 1 phút kể từ lúc mở lại.
     `dxos model retire|reopen|remove <mô hình>` cho kết quả tương tự; `remove` bắt gõ lại tên, `--yes` bỏ bước hỏi.
 
 ### API và tích hợp

@@ -473,7 +473,7 @@ function RemovalSummary({ plan }: { plan: RemovalPlan }) {
   const label = (entity: string) => plan.labels[entity] ?? entity;
   const open = Object.entries(plan.openRecords);
   // Open records have their own sentences; a held model is listed before them.
-  const others = plan.rejections.slice(0, plan.rejections.length - open.length);
+  const others = plan.retired ? plan.rejections : plan.rejections.slice(0, plan.rejections.length - open.length);
   const counts = [
     plan.files > 0 && t("{n} tệp đính kèm", { n: plan.files }),
     plan.clients.length > 0 && `${t("{n} ứng dụng ngoài", { n: plan.clients.length })} (${plan.clients.join(", ")})`,
@@ -492,8 +492,10 @@ function RemovalSummary({ plan }: { plan: RemovalPlan }) {
         </Alert>
       ))}
       {open.map(([entity, count]) => (
-        <Alert key={entity} severity="error" sx={{ py: 0 }}>
-          {t("Còn {n} hồ sơ {entity} đang xử lý. Hoàn tất hoặc rút hồ sơ rồi gỡ.", { n: count, entity: label(entity) })}
+        <Alert key={entity} severity={plan.retired ? "warning" : "error"} sx={{ py: 0 }}>
+          {plan.retired
+            ? t("Còn {n} hồ sơ {entity} đang xử lý và sẽ mất theo mô hình.", { n: count, entity: label(entity) })
+            : t("Còn {n} hồ sơ {entity} đang xử lý. Hoàn tất hoặc rút hồ sơ, hoặc ngừng dùng mô hình, rồi gỡ.", { n: count, entity: label(entity) })}
         </Alert>
       ))}
       <Table size="small">

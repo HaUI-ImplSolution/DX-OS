@@ -120,7 +120,7 @@ public class AutoCloseSweep {
 
   // The record waits in a state the action leaves, it has every field the action requires, and it
   // entered that state longer ago than the auto_close time. Entering is the last history line that
-  // changed the status to the current one.
+  // changed the status to the current one, or the reopening of a retired model if that came later.
   private static String dueCondition(ProcessFamily.Action action, int version) {
     String states = action.from().stream().map(state -> "?").collect(Collectors.joining(", "));
     String required =
@@ -133,9 +133,11 @@ public class AutoCloseSweep {
         + states
         + ")"
         + required
-        + " AND (SELECT max(e.at) FROM engine.record_event e "
+        + " AND greatest((SELECT max(e.at) FROM engine.record_event e "
         + "WHERE e.model = ? AND e.entity = ? AND e.record_id = t.id AND e.to_status = t.status "
-        + "AND e.from_status IS DISTINCT FROM e.to_status) < now() - make_interval(secs => ?)";
+        + "AND e.from_status IS DISTINCT FROM e.to_status), "
+        + "(SELECT reopened_at FROM engine.model_reopened WHERE model = ?)) "
+        + "< now() - make_interval(secs => ?)";
   }
 
   private static Object[] params(
@@ -143,6 +145,7 @@ public class AutoCloseSweep {
     List<Object> params = new ArrayList<>(action.from());
     params.add(model.name());
     params.add(entity.name());
+    params.add(model.name());
     params.add(seconds);
     return params.toArray();
   }

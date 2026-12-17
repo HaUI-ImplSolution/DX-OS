@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
 
-# Pull requests into main are reviewed on their own; Khuong/main is the integration branch that
-# most work goes into, so pull requests into it are reviewed too.
+# Pull requests into main and into Khuong/main are reviewed once, when they open.
+# Later pushes are not reviewed again; comment @coderabbitai review to ask for another pass.
 # Only options that work on the free plan are used here.
 language: vi-VN
 
@@ -14,7 +14,9 @@ reviews:
   sequence_diagrams: false
   auto_review:
     enabled: true
+    auto_incremental_review: false
     base_branches:
+      - main
       - Khuong/main
   path_filters:
     - "!**/package-lock.json"

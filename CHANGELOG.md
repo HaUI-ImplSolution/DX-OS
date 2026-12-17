@@ -18,6 +18,7 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 - Mẫu in có khối `lines` in bảng dòng.
 - Lịch sử của hồ sơ ghi các dòng thêm, đổi, xóa (`lines_changed`).
 - Xuất CSV cho chọn kèm dòng; cột tham chiếu trong CSV và bản in PDF ghi tên, cột người dùng trong bản in ghi họ tên.
+- Hành động có `require` báo trước trường còn thiếu: nút mờ kèm chú thích nêu nhãn trường, nút "Điền trường còn thiếu" mở form sửa khi người xem được sửa; hành động hàng loạt nêu số hồ sơ thiếu trường trước khi chạy và các hồ sơ đó bị từ chối như trước.
 
 ### Sửa lỗi
 
@@ -84,7 +85,6 @@ Không có migration mới.
 
 ### Giao diện
 
-- Hành động có `require` báo trước trường còn thiếu: nút mờ kèm chú thích nêu nhãn trường, nút "Điền trường còn thiếu" mở form sửa khi người xem được sửa; hành động hàng loạt nêu số hồ sơ thiếu trường trước khi chạy và các hồ sơ đó bị từ chối như trước.
 - Thanh trên của web có dấu "?" mở một hướng dẫn ngắn đi kèm bản cài, đọc được khi không có mạng, mỗi mục dẫn tới trang đầy đủ của tài liệu.
 - Địa chỉ trang tài liệu mà dấu "?" mở tới đặt bằng `DOCS_URL` trong `deploy/.env`; web server báo lại ở `/config.json`.
 

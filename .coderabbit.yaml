@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+
+# Pull requests into main are reviewed on their own; Khuong/main is the integration branch that
+# most work goes into, so pull requests into it are reviewed too.
+reviews:
+  auto_review:
+    enabled: true
+    base_branches:
+      - Khuong/main

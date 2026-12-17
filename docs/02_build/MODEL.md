@@ -773,7 +773,7 @@ Hai bước, đều do quản trị viên làm ở tab Mô hình của Console, 
 | Việc | Kết quả |
 |---|---|
 | Ngừng dùng (`retire`) | Vẫn đọc được; ghi và phiên bản mới bị từ chối `409` (`MODEL_RETIRED`); tác vụ nền bỏ qua mô hình; hồ sơ không nằm trong việc đang chờ ở Hộp việc; Console mở tệp ở chế độ chỉ đọc |
-| Mở lại (`reopen`) | Ghi được trở lại; thời gian ngừng không tính vào hạn xử lý, leo thang và `auto_close` của hồ sơ đang xử lý |
+| Mở lại (`reopen`) | Ghi được trở lại; thời gian ngừng không tính vào hạn xử lý, leo thang và `auto_close` của hồ sơ đang xử lý; hồ sơ được dời hạn tăng `version`, nên biểu mẫu mở từ trước nhận `409`; hồ sơ đã quá hạn trước khi ngừng vẫn có thể nhận thông báo quá hạn khi hạn mới qua |
 | Gỡ hẳn (`remove`) | Xóa dữ liệu, quy trình, tệp đính kèm, client, vai, ứng dụng ngoài và bản nháp đang mở |
 
 Gỡ hẳn:

@@ -18,7 +18,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+import org.yaml.snakeyaml.LoaderOptions;
 import org.yaml.snakeyaml.Yaml;
+import org.yaml.snakeyaml.constructor.SafeConstructor;
 
 // The addresses events can be sent to. A target has a name, an address and an optional secret for
 // the signature. The names and addresses live in the file named by engine.webhook.file, which stays
@@ -162,7 +164,7 @@ public class WebhookTargets {
   private Map<String, Target> read() {
     Map<String, Target> targets = new LinkedHashMap<>();
     try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
-      Object root = new Yaml().load(reader);
+      Object root = new Yaml(new SafeConstructor(new LoaderOptions())).load(reader);
       Object list = root instanceof Map<?, ?> map ? map.get("targets") : null;
       if (list instanceof Map<?, ?> entries) {
         entries.forEach((key, value) -> add(targets, String.valueOf(key), value));

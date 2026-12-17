@@ -8,6 +8,7 @@ import HaUI.ImplSolution.dxos.model.Scenario.Param;
 import HaUI.ImplSolution.dxos.model.Scenario.Step;
 import HaUI.ImplSolution.dxos.model.Scenario.Workflow;
 import HaUI.ImplSolution.dxos.model.ScenarioExpr;
+import HaUI.ImplSolution.dxos.model.TrialPeople;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -49,7 +50,7 @@ public class ScenarioRunner {
     Set<String> operations = new HashSet<>();
     TrialService.operations(model).values().forEach(operations::addAll);
     Set<String> roles = new HashSet<>();
-    model.roles().forEach(role -> roles.add(role.name()));
+    TrialPeople.of(model).forEach(person -> roles.add(person.name()));
     List<String> found = new ArrayList<>();
     for (Workflow workflow : scenario.workflows()) {
       for (Step step : workflow.steps()) {
@@ -61,7 +62,7 @@ public class ScenarioRunner {
         if (role == null) {
           found.add(where + "has no role: give x-dxos-role on the step or the workflow");
         } else if (!roles.contains(role)) {
-          found.add(where + "plays " + role + ", which the model does not declare");
+          found.add(where + "plays " + role + ", which is not a role or person of the model");
         }
       }
     }

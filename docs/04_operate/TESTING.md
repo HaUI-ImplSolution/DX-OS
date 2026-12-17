@@ -407,6 +407,8 @@ Kiểm bằng đúng các lệnh và thao tác trong tài liệu.
 
 55. **Chạy thử bản nháp** (trang Bản nháp): bấm vào một dòng bản nháp có quy trình, mở tab Chạy thử và bấm Chạy thử.
     Làm theo các bước gợi ý: tạo hồ sơ với vai người nộp, rồi bấm hành động với vai xử lý; câu trả lời nêu trạng thái mới, vai không có quyền thì bị từ chối.
+    Với mô hình có vai `own` hoặc `unit`, chọn người thứ hai (`VAI#2`) hoặc người của đơn vị khác (`VAI@ĐƠN_VỊ`): hồ sơ của người kia không hiện trong danh sách và gọi vào thì trả `404`.
+    Với vai vừa tạo vừa xử lý hồ sơ mà không được tự quyết định, người tạo duyệt thì bị `403`, còn `VAI#2` duyệt được.
     Ở tab Kịch bản, dán kịch bản vào mục tệp kịch bản: nút thành "Lưu và chạy"; sửa một điều kiện cho sai thì bước đó hiện ✗ cùng câu nêu mong đợi và thực tế, câu kỹ thuật nằm trong "Chi tiết".
     Ô "Chạy kịch bản kiểm trước khi áp dụng" đang chọn: kịch bản sai thì Áp dụng báo lỗi và chưa áp dụng gì; bỏ chọn thì áp dụng bình thường.
     Đã mở ba bản tạm thì mở thêm vẫn được và bản cũ nhất của cùng người đóng lại.

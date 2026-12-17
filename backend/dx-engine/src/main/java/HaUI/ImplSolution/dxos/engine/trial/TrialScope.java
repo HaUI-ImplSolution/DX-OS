@@ -7,7 +7,7 @@ import java.util.Set;
 // The role a call of a trial run plays: set around one call, read by TrialUserContext.
 public final class TrialScope {
 
-  public record Scope(String model, String role, Set<String> units) {}
+  public record Scope(String model, String role, String person, Set<String> units) {}
 
   private static final ThreadLocal<Scope> CURRENT = new ThreadLocal<>();
 

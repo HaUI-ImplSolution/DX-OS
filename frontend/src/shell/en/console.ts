@@ -1278,6 +1278,7 @@ export const console: Record<string, string> = {
   "Kết quả mong đợi": "Expected result",
   "Được": "Accepted",
   "Bị từ chối: không có quyền": "Refused: no permission",
+  "Bị từ chối: không thấy hồ sơ": "Refused: record not visible",
   "Bị từ chối: sai trạng thái": "Refused: wrong status",
   "Trạng thái sau đó": "Status afterwards",
   "Không kiểm": "Not checked",

@@ -97,7 +97,7 @@ The guarantees:
   Applying the same name again goes on counting record codes and versions.
 - A trial run of a draft builds a temporary model `dxtrial_<id>` in its own schema, with no client, role or Keycloak account.
   The registry finds it by name but does not list it, so background jobs and webhooks skip it.
-  A call as a role goes straight to `DataService` with a simulated user that holds only that role; the history goes to its own table, not to the hash chain.
+  A call as a role, or a person of one (`TrialPeople`), goes straight to `DataService` with a simulated user that has its own id and units and holds only that role; the history goes to its own table, not to the hash chain.
   The copy is removed when it ends, expires or the backend restarts.
 - At startup and after each apply, the registry reads the latest version of each model with the current checks.
   A version that violates a rule that was tightened, when dropping the violating part is still safe, runs with that part dropped and `GET /api/v1/models` records `warnings`; when it cannot be dropped, the model is left out of operation, recorded as `leftOut` with `problems`, the data requests of it return 409 and the metric `dxos_models_left_out` counts it.

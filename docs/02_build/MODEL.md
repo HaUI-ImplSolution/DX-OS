@@ -805,6 +805,10 @@ Chạy thử dựng một bản nháp thành bản tạm để gọi các thao t
 | Thử như một vai | Chọn vai, tạo hồ sơ bằng biểu mẫu và bấm hành động; các bước gợi ý lấy từ kịch bản, chưa có thì từ quy trình; gọi bằng JSON ở mục nâng cao |
 | Chạy kịch bản | Chạy các bước của kịch bản rồi xóa bản tạm; báo từng bước đạt, hoặc bước hỏng cùng kết quả mong đợi và thực tế |
 
+- Một vai đóng như người giữ vai đó ở mọi đơn vị.
+  Vai có hàng theo người tạo hoặc người nhận (`own`, `assigned`), hoặc vừa tạo vừa xử lý hồ sơ mà không được tự quyết định, có thêm người thứ hai `VAI#2`.
+  Vai có hàng theo đơn vị (`unit`) có thêm một người mỗi đơn vị `VAI@ĐƠN_VỊ` khi mô hình có từ hai đơn vị.
+  Mỗi người có định danh giả lập riêng trong bản tạm (không phải tài khoản đăng nhập), nên kiểm được người này không thấy hồ sơ của người kia và việc giao nhận giữa hai người.
 - Chỉ quản trị viên chạy thử; tối đa ba bản tạm mở cùng lúc.
 - Mở thêm khi đã đủ thì bản cũ nhất của cùng người đóng lại.
 - Hồ sơ, lịch sử, hàng đợi sự kiện, webhook và audit thật không bị chạm tới.
@@ -829,7 +833,7 @@ Console có ba cách soạn, không cần viết Arazzo:
 
 | Cách | Kết quả |
 |---|---|
-| **Tạo kịch bản từ quy trình** | Luồng đi đến cùng, các luồng qua mọi hành động còn lại (cả rút lại, nộp lại) và một vai bị từ chối; chỗ không tự điền được thì được nêu tên |
+| **Tạo kịch bản từ quy trình** | Luồng đi đến cùng, các luồng qua mọi hành động còn lại (cả rút lại, nộp lại) và một vai bị từ chối, người thứ hai của vai tạo hồ sơ và cán bộ đơn vị khác bị từ chối khi hàng thuộc về người hoặc đơn vị; chỗ không tự điền được thì được nêu tên |
 | Danh sách bước | Chọn vai, việc làm, kết quả mong đợi và trạng thái sau đó |
 | **Lưu lần thử này thành kịch bản** | Các thao tác đã bấm khi chạy thử, gồm cả lần bị từ chối |
 
@@ -863,7 +867,7 @@ workflows:
 | Dùng được | Ghi chú |
 |---|---|
 | `operationId` | Mã thao tác của API do mô hình sinh ra (xem `/api/v1/meta/models/{model}/openapi`) |
-| `x-dxos-role` | Vai đóng ở bước hoặc cả luồng; bắt buộc |
+| `x-dxos-role` | Vai hoặc người (`REQUESTER`, `REQUESTER#2`, `OFFICER@SCIENCE`) đóng ở bước hoặc cả luồng; bắt buộc |
 | `parameters` | `in: path` cho `id`, `in: query` cho bộ lọc của danh sách |
 | `requestBody.payload` | JSON, giá trị có thể là biểu thức |
 | `successCriteria` | `type: simple`: so sánh với `==`, `!=`, `<`, `<=`, `>`, `>=`, nối bằng `&&` và `\|\|`; bước không khai thì cần mã `2xx` |

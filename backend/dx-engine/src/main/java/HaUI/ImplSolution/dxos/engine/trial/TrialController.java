@@ -10,6 +10,7 @@ import HaUI.ImplSolution.dxos.model.ModelException;
 import HaUI.ImplSolution.dxos.model.ModelParser;
 import HaUI.ImplSolution.dxos.model.Scenario;
 import HaUI.ImplSolution.dxos.model.ScenarioParser;
+import HaUI.ImplSolution.dxos.model.TrialPeople;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
@@ -97,9 +98,8 @@ public class TrialController {
               + " Nothing is written to the history, the outbox or any webhook.")
   public ApiResponse<Call> call(@PathVariable String trialId, @RequestBody CallRequest request) {
     Model model = trials.modelOf(trialId);
-    if (request.role() == null
-        || model.roles().stream().noneMatch(r -> r.name().equals(request.role()))) {
-      throw new IllegalArgumentException("role is one of the roles of the draft");
+    if (request.role() == null || TrialPeople.find(model, request.role()).isEmpty()) {
+      throw new IllegalArgumentException("role is one of the roles or people of the draft");
     }
     if (request.operationId() == null) {
       throw new IllegalArgumentException("operationId is required");

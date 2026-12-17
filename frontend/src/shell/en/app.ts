@@ -189,6 +189,9 @@ export const app: Record<string, string> = {
   // Record actions, people, history and files
   "Không xử lý được": "Could not process it",
   "Chỉ thực hiện khi {condition}": "Only possible when {condition}",
+  "Còn thiếu: {fields}": "Still missing: {fields}",
+  "Điền trường còn thiếu": "Fill the missing fields",
+  "{n} hồ sơ còn thiếu {fields}; các hồ sơ này sẽ bị từ chối.": "{n} record is missing {fields} and will be refused.|{n} records are missing {fields} and will be refused.",
   "không {condition}": "not {condition}",
   "Hồ sơ đã rút lại sẽ dừng xử lý và không nộp lại được.": "A withdrawn record stops being processed and cannot be submitted again.",
   "Ghi chú": "Note",

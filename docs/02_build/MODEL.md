@@ -453,7 +453,7 @@ Khối `process` của một loại hồ sơ khai báo cách hồ sơ được x
 | `by` | `handler` (mặc định) hoặc `owner` |
 | `role` | Giới hạn hành động của người xử lý cho một vai riêng thay vì cả `handler`; vai này không cần có trong `handler` |
 | `needs_note` | `true` bắt buộc có lý do |
-| `require` | Danh sách trường phải có giá trị trước khi hành động được thực hiện |
+| `require` | Danh sách trường phải có giá trị trước khi hành động được thực hiện; web làm mờ nút và nêu trường còn thiếu |
 | `when` | Điều kiện trên các trường của hồ sơ (mục dưới) |
 | `check` | Cho một dịch vụ riêng quyết định hành động (mục dưới) |
 

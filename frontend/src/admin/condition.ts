@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 // SPDX-License-Identifier: Apache-2.0
-import type { FieldMeta, ProcessComparison, ProcessCondition } from "./types";
+import type { FieldMeta, ProcessAction, ProcessComparison, ProcessCondition } from "./types";
 import { intlLocale } from "../shell/format";
 import { t } from "../shell/t";
 
@@ -112,4 +112,18 @@ export function conditionSource(condition: ProcessCondition | null | undefined, 
   const value = typeof condition.value === "object" ? condition.value.field : String(condition.value);
   const quoted = joined && typeof condition.value === "string" && (value === "" || /[\s()"']/.test(value) || ["and", "or", "not"].includes(value));
   return `${condition.field} ${condition.op} ${quoted ? `"${value}"` : value}`;
+}
+
+// The fields an action requires that the record does not hold yet: empty, blank or an empty list.
+// A file field is left out, as the record does not carry what is attached.
+export function missingFields(action: ProcessAction | undefined, fields: FieldMeta[], record: Record<string, unknown>): FieldMeta[] {
+  return (action?.require ?? [])
+    .map((name) => fields.find((field) => field.name === name))
+    .filter((field): field is FieldMeta => field !== undefined && field.type !== "file")
+    .filter((field) => {
+      const value = record[field.name];
+      if (value === null || value === undefined) return true;
+      if (Array.isArray(value)) return value.length === 0;
+      return String(value).trim() === "";
+    });
 }

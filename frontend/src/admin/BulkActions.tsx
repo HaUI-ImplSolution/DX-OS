@@ -21,6 +21,7 @@ import {
 } from "@mui/material";
 import { useGetIdentity, useListContext, useRefresh, useUnselectAll } from "react-admin";
 import { takeAction } from "./api";
+import { missingFields } from "./condition";
 import { TONES } from "./StatusChip";
 import { type EntityMeta, type ProcessAction, processOf } from "./types";
 import { t, ta } from "../shell/t";
@@ -78,6 +79,17 @@ export default function BulkActions({ model, entity }: Props) {
     setNote("");
     setPending(action);
   };
+
+  // The selected records that lack a field the chosen action requires, and which fields those are.
+  const lacking = pending
+    ? selected
+        .map((record) => ({
+          record,
+          fields: missingFields(processOf(entity, record)?.actions.find((candidate) => candidate.name === pending.name), entity.fields, record),
+        }))
+        .filter((item) => item.fields.length > 0)
+    : [];
+  const lackingLabels = [...new Set(lacking.flatMap((item) => item.fields.map((field) => field.label)))];
 
   const closeNote = () => {
     setPending(null);
@@ -143,6 +155,11 @@ export default function BulkActions({ model, entity }: Props) {
           <DialogContentText sx={{ mb: 2 }}>
             {t("Mỗi hồ sơ vẫn qua đủ luật của quy trình; hồ sơ không thực hiện được sẽ báo lý do, các hồ sơ khác vẫn được xử lý.")}
           </DialogContentText>
+          {lacking.length > 0 && (
+            <Alert severity="warning" sx={{ mb: 2 }}>
+              {t("{n} hồ sơ còn thiếu {fields}; các hồ sơ này sẽ bị từ chối.", { n: lacking.length, fields: lackingLabels.join(", ") })}
+            </Alert>
+          )}
           {pending && (
             <MuiTextField
               fullWidth

@@ -22,12 +22,12 @@ import {
 import AttachFileIcon from "@mui/icons-material/AttachFile";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import UploadFileIcon from "@mui/icons-material/UploadFile";
-import { useGetIdentity, useNotify, useRecordContext, useRefresh } from "react-admin";
+import { EditButton, useGetIdentity, useNotify, useRecordContext, useRefresh } from "react-admin";
 import { ApiError } from "../shell/api";
 import { translateBackend } from "../shell/backendMessages";
 import { formatDateTime, timeAgo } from "../shell/format";
 import { StatusChip, TONES } from "./StatusChip";
-import { conditionMet, conditionText } from "./condition";
+import { conditionMet, conditionText, missingFields } from "./condition";
 import { useNames } from "./people";
 import { MAX_UPLOAD_BYTES, assignRecord, fileLink, listEvents, listFiles, listHandlers, removeFile, takeAction, uploadFile } from "./api";
 import type { EscalationLevel } from "../console/api";
@@ -70,7 +70,7 @@ function actionStyle(action: ProcessAction): Pick<ButtonProps, "variant" | "colo
 const WITHDRAW = "withdraw";
 
 // The actions of the process the signed-in user can take on this record now.
-export function ActionButtons({ model, entity }: Props) {
+export function ActionButtons({ model, entity, canFill }: Props & { canFill?: boolean }) {
   const record = useRecordContext();
   const { data: identity } = useGetIdentity();
   const notify = useNotify();
@@ -89,6 +89,9 @@ export function ActionButtons({ model, entity }: Props) {
     if (!process.allowSelfDecision && record.created_by === me) return false;
     return !record.assignee || record.assignee === me;
   });
+
+  // What the actions this user could take still wait for, by label, to point at the edit form.
+  const fill = [...new Set(allowed.flatMap((action) => missingFields(action, entity.fields, record).map((field) => field.label)))];
 
   const openNote = (action: ProcessAction) => {
     setNote("");
@@ -122,17 +125,25 @@ export function ActionButtons({ model, entity }: Props) {
     <>
       {allowed.map((action) => {
         const waiting = !conditionMet(action.when, record);
+        const missing = missingFields(action, entity.fields, record);
         const button = (
           // biome-ignore lint/correctness/useJsxKeyInIterable: the key is set on the wrapper that holds the button
           <Button
             {...actionStyle(action)}
             sx={{ ml: 1 }}
-            disabled={busy || waiting}
+            disabled={busy || waiting || missing.length > 0}
             onClick={() => (action.needsNote || action.name === WITHDRAW ? openNote(action) : send(action))}
           >
             {ta(action.label)}
           </Button>
         );
+        if (missing.length > 0) {
+          return (
+            <Tooltip key={action.name} title={t("Còn thiếu: {fields}", { fields: missing.map((field) => field.label).join(", ") })}>
+              <span>{button}</span>
+            </Tooltip>
+          );
+        }
         return waiting && action.when ? (
           <Tooltip key={action.name} title={t("Chỉ thực hiện khi {condition}", { condition: conditionText(action.when, entity.fields) })}>
             <span>{button}</span>
@@ -141,6 +152,13 @@ export function ActionButtons({ model, entity }: Props) {
           <Fragment key={action.name}>{button}</Fragment>
         );
       })}
+      {canFill && fill.length > 0 && (
+        <Tooltip title={t("Còn thiếu: {fields}", { fields: fill.join(", ") })}>
+          <span>
+            <EditButton label={t("Điền trường còn thiếu")} />
+          </span>
+        </Tooltip>
+      )}
       <Dialog open={noteFor !== null} onClose={closeNote} fullWidth>
         <DialogTitle>{noteFor ? ta(noteFor.label) : null}</DialogTitle>
         <DialogContent>

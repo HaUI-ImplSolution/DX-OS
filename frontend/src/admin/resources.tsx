@@ -446,7 +446,7 @@ function ShowActions({ model, entity, parentClosed }: { model: string; entity: E
   return (
     <Box sx={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 0.5 }}>
       {entity.canWrite && !closed && <EditButton label={t("Sửa")} />}
-      <ActionButtons model={model} entity={entity} />
+      <ActionButtons model={model} entity={entity} canFill={entity.canWrite && !closed} />
       <PrintButton model={model} entity={entity} />
     </Box>
   );

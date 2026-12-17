@@ -1579,6 +1579,44 @@ public class ApplyService {
     return "(" + empty + ") AND " + conditionSql(when, renames, columns);
   }
 
+  // The entities to work out again: those changed and the owners that add up their lines, each
+  // after the lines it adds up.
+  private static List<String> recalculationOrder(Model model, Set<String> changed) {
+    Set<String> chosen = new java.util.LinkedHashSet<>(changed);
+    boolean grew = true;
+    while (grew) {
+      grew = false;
+      for (Entity entity : model.entities().values()) {
+        boolean addsUp =
+            entity.fields().values().stream()
+                .anyMatch(
+                    field -> field.rollup() != null && chosen.contains(field.rollup().entity()));
+        if (addsUp && chosen.add(entity.name())) {
+          grew = true;
+        }
+      }
+    }
+    List<String> ordered = new ArrayList<>();
+    Set<String> reached = new java.util.HashSet<>();
+    for (String name : chosen) {
+      place(model, name, chosen, ordered, reached);
+    }
+    return ordered;
+  }
+
+  private static void place(
+      Model model, String name, Set<String> chosen, List<String> ordered, Set<String> reached) {
+    if (!reached.add(name)) {
+      return;
+    }
+    for (Model.Field field : model.entities().get(name).fields().values()) {
+      if (field.rollup() != null && chosen.contains(field.rollup().entity())) {
+        place(model, field.rollup().entity(), chosen, ordered, reached);
+      }
+    }
+    ordered.add(name);
+  }
+
   private static boolean addsCalculated(Model model, ModelDiff.Change change) {
     Entity entity = model.entities().get(change.entity());
     Model.Field field = entity == null ? null : entity.fields().get(change.field());
@@ -1784,7 +1822,10 @@ public class ApplyService {
                     || "CHANGE_ROLLUP".equals(change.kind())
                     || "ADD_FIELD".equals(change.kind()) && addsCalculated(model, change))
         .map(ModelDiff.Change::entity)
-        .distinct()
+        .collect(
+            java.util.stream.Collectors.collectingAndThen(
+                java.util.stream.Collectors.toCollection(java.util.LinkedHashSet::new),
+                changed -> recalculationOrder(model, changed)))
         .forEach(
             name -> {
               Entity entity = model.entities().get(name);

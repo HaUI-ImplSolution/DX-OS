@@ -15,7 +15,7 @@ export function fieldUses(entity: Rec, field: string, family: Family | undefined
     if (name !== field && mentions(rec(raw).required_when, field)) uses.push(t("Trường dữ liệu {name}: điều kiện bắt buộc", { name }));
     if (name !== field && mentions(rec(raw).valid_when, field)) uses.push(t("Trường dữ liệu {name}: điều kiện hợp lệ", { name }));
     if (name !== field && mentions(rec(raw).formula, field)) uses.push(t("Trường dữ liệu {name}: công thức", { name }));
-    if (name !== field && rec(raw).copy !== undefined && text(rec(raw).copy).split(".")[0] === field) uses.push(t("Trường dữ liệu {name}: chép giá trị", { name }));
+    if (name !== field && rec(raw).copy !== undefined && text(rec(raw).copy).trim().split(".")[0] === field) uses.push(t("Trường dữ liệu {name}: chép giá trị", { name }));
   });
   if (entity.process !== undefined) {
     const process = rec(entity.process);
@@ -63,18 +63,58 @@ const inText = (value: unknown, from: string, to: string) => (typeof value === "
 // A condition is written `field operator value`, joined by and, or, not and brackets.
 // Only the word before an operator is a field, so a value or a quoted text that equals the name stays as it is.
 // A word after == or != is a field only when the field before it is a number or a date, as in amount == approved.
+// As the server reads it, a word after an operator runs to the next space or bracket, so a>b there is one value.
+const OPERATORS = ["==", "!=", "<=", ">=", "<", ">"];
+
+type Piece = { text: string; start: number; quoted: boolean };
+
+function pieces(condition: string): Piece[] {
+  const out: Piece[] = [];
+  let at = 0;
+  while (at < condition.length) {
+    const c = condition[at] ?? "";
+    if (/\s/.test(c)) {
+      at++;
+    } else if (c === "(" || c === ")") {
+      out.push({ text: c, start: at, quoted: false });
+      at++;
+    } else if (c === '"' || c === "'") {
+      const end = condition.indexOf(c, at + 1);
+      const stop = end < 0 ? condition.length : end + 1;
+      out.push({ text: condition.slice(at, stop), start: at, quoted: true });
+      at = stop;
+    } else {
+      const op = OPERATORS.find((item) => condition.startsWith(item, at));
+      if (op) {
+        out.push({ text: op, start: at, quoted: false });
+        at += op.length;
+      } else {
+        const value = OPERATORS.includes(out[out.length - 1]?.text ?? "");
+        let end = at;
+        while (end < condition.length && !/[\s()]/.test(condition[end] ?? "") && (value || !OPERATORS.some((item) => condition.startsWith(item, end)))) end++;
+        out.push({ text: condition.slice(at, end), start: at, quoted: false });
+        at = end;
+      }
+    }
+  }
+  return out;
+}
+
 export function renameInCondition(condition: unknown, from: string, to: string, types: Record<string, string> = {}): unknown {
   if (typeof condition !== "string") return condition;
-  const tokens = [...condition.matchAll(/"[^"]*"|'[^']*'|==|!=|<=|>=|<|>|[()]|[^\s()=!<>"']+/g)];
+  const tokens = pieces(condition);
   let written = "";
   let last = 0;
   tokens.forEach((token, at) => {
+    const before = tokens[at - 1]?.text ?? "";
     // A word after <, <=, > or >= is another field, since a number or a date cannot be named like one.
-    const comparesFields = /^(==|!=)$/.test(tokens[at - 1]?.[0] ?? "") && ["number", "date"].includes(types[tokens[at - 2]?.[0] ?? ""] ?? "");
-    const field = /^(==|!=|<=|>=|<|>)$/.test(tokens[at + 1]?.[0] ?? "") || /^(<=|>=|<|>)$/.test(tokens[at - 1]?.[0] ?? "") || comparesFields;
-    if (token[0] === from && field) {
-      written += condition.slice(last, token.index) + to;
-      last = (token.index ?? 0) + token[0].length;
+    const comparesFields = /^(==|!=)$/.test(before) && ["number", "date"].includes(types[tokens[at - 2]?.text ?? ""] ?? "");
+    const afterOperator = comparesFields || /^(<=|>=|<|>)$/.test(before);
+    const name = token.quoted && afterOperator ? token.text.slice(1, -1) : token.text;
+    const field = (!token.quoted && /^(==|!=|<=|>=|<|>)$/.test(tokens[at + 1]?.text ?? "")) || afterOperator;
+    if (name === from && field && (!token.quoted || afterOperator)) {
+      written += condition.slice(last, token.start) + (token.quoted ? `${token.text[0]}${to}${token.text[0]}` : to);
+      last = token.start + token.text.length;
     }
   });
   return written + condition.slice(last);
@@ -89,8 +129,8 @@ export function renameFieldIn(entity: Rec, from: string, to: string, family: Fam
       const next = { ...spec };
       if (spec.required_when !== undefined) next.required_when = renameInCondition(spec.required_when, from, to, types);
       if (spec.valid_when !== undefined) next.valid_when = renameInCondition(spec.valid_when, from, to, types);
-      if (typeof spec.copy === "string" && spec.copy.split(".")[0] === from) next.copy = `${to}.${spec.copy.split(".").slice(1).join(".")}`;
-      if (typeof spec.formula === "string") next.formula = spec.formula.replace(new RegExp(`(^|[^a-z0-9_])${from}(?![a-z0-9_])`, "g"), `$1${to}`);
+      if (typeof spec.copy === "string" && spec.copy.trim().split(".")[0] === from) next.copy = `${to}.${spec.copy.trim().split(".").slice(1).join(".")}`;
+      if (typeof spec.formula === "string") next.formula = spec.formula.replace(new RegExp(`(^|[^a-z0-9_])${from}(?![a-z0-9_])(?!\\s*\\()`, "g"), `$1${to}`);
       return [name, spec.required_when === undefined && spec.valid_when === undefined && spec.formula === undefined && spec.copy === undefined ? raw : next];
     }),
   );

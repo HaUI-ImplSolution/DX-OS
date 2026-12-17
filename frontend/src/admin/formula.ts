@@ -2,6 +2,14 @@
 // SPDX-License-Identifier: Apache-2.0
 import type { FieldMeta } from "./types";
 
+// Rounds as the server does: half away from zero, on the decimal digits and not on the binary value.
+function roundHalfUp(value: number, places: number): number {
+  const digits = String(Math.abs(value));
+  if (digits.includes("e")) return Math.round(value * 10 ** places) / 10 ** places;
+  const scaled = Math.round(Number(`${digits}e${places}`));
+  return Math.sign(value) * Number(`${scaled}e-${places}`);
+}
+
 // The preview of a calculated field: the same + - * / round(x, n) and ends - starts the server works out.
 // The server decides the value; the form only shows it ahead of saving.
 export function evaluateFormula(text: string, record: Record<string, unknown>, fields: FieldMeta[]): number | null {
@@ -60,8 +68,7 @@ export function evaluateFormula(text: string, record: Record<string, unknown>, f
       const places = Number(tokens[at++]);
       at++;
       if (inner.n === null) return none;
-      const factor = 10 ** places;
-      return { n: Math.round(inner.n * factor) / factor };
+      return { n: roundHalfUp(inner.n, places) };
     }
     if (token !== undefined && /^[0-9]/.test(token)) return { n: Number(token) };
     const held = record[token ?? ""];
@@ -76,7 +83,7 @@ export function evaluateFormula(text: string, record: Record<string, unknown>, f
 
   try {
     const value = sum().n;
-    return value === null || !Number.isFinite(value) ? null : Math.round(value * 1e6) / 1e6;
+    return value === null || !Number.isFinite(value) ? null : roundHalfUp(value, 6);
   } catch {
     return null;
   }

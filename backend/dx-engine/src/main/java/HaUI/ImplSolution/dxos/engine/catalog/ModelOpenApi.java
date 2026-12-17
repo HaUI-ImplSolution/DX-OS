@@ -646,6 +646,7 @@ public class ModelOpenApi {
     }
     if (field.formula() != null) {
       schema.readOnly(true);
+      schema.nullable(true);
       schema.addExtension("x-dxos-formula", field.formula());
     }
     if (field.rollup() != null) {
@@ -654,6 +655,7 @@ public class ModelOpenApi {
     }
     if (field.copy() != null) {
       schema.readOnly(true);
+      schema.nullable(true);
       schema.addExtension("x-dxos-copy", field.copy());
     }
     return schema;

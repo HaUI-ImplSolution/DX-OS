@@ -115,9 +115,7 @@ public class LineageService {
         out.add(new Edge("required_when", other.name(), describe(condition)));
       }
       var valid = other.validWhen();
-      if (valid != null
-          && valid.fields().contains(field.name())
-          && !other.name().equals(field.name())) {
+      if (valid != null && valid.fields().contains(field.name())) {
         out.add(new Edge("valid_when", other.name(), describe(valid)));
       }
       if (other.formula() != null && other.formula().fields().contains(field.name())) {

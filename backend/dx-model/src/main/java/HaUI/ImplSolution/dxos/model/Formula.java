@@ -3,6 +3,7 @@
 package HaUI.ImplSolution.dxos.model;
 
 import java.math.BigDecimal;
+import java.math.MathContext;
 import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -24,6 +25,9 @@ public final class Formula {
 
   private static final int MAX_NESTING = 5;
   private static final int SCALE = 6;
+  // A quotient keeps its significant digits, so a small one is not lost before it is multiplied
+  // back.
+  private static final MathContext QUOTIENT = new MathContext(34, RoundingMode.HALF_UP);
   private static final Pattern NAME = Pattern.compile("[a-z][a-z0-9_]*");
 
   private sealed interface Node permits Num, Ref, Binary, Negate, Round {}
@@ -141,7 +145,7 @@ public final class Formula {
       case '+' -> left.add(right);
       case '-' -> left.subtract(right);
       case '*' -> left.multiply(right);
-      default -> right.signum() == 0 ? null : left.divide(right, SCALE + 4, RoundingMode.HALF_UP);
+      default -> right.signum() == 0 ? null : left.divide(right, QUOTIENT);
     };
   }
 

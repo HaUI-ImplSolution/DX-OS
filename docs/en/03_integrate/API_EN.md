@@ -147,7 +147,7 @@ A token issued to the client of the model authoring service (`dxos-authoring`) m
 
 - With `modelVersion` and the `aiTasks` of an entity when declared.
 - A held model shows with `held`, `modelVersion=null` and no entities.
-- Each field also has `multiple`, `min`, `max`, `pattern`, `requiredWhen` and `validWhen` (`{field, op, value}`, with `value` as `{field}` when it compares with another field), `formula`, `rollup` and `copy` (the declared text) when the model file declares them; a field with `formula`, `rollup` or `copy` is read-only.
+- Each field also has `multiple`, `min`, `max`, `pattern`, `requiredWhen` and `validWhen` (`{field, op, value}`, with `value` as `{field}` when it compares with another field; a condition joined by `and` or `or` is `{op, conditions}`), `formula`, `rollup` and `copy` (the declared text) when the model file declares them; a field with `formula`, `rollup` or `copy` is read-only.
 - Each entity has `ui` (`icon`, `menu`, `list`, `form`, `hints`) when declared.
 - `process.effects.asynchronous=true` means the effect was only put into the outbox and its completion is not yet confirmed outside.
 

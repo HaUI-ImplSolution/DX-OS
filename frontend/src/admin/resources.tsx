@@ -269,27 +269,38 @@ function formInputs(entity: EntityMeta, catalog: Catalog, files: FileMode = "non
   return sections;
 }
 
+// The record with its formulas worked out in declaration order, as the server judges it.
+function withCalculated(all: Record<string, unknown>, fields: FieldMeta[]): Record<string, unknown> {
+  const now = { ...all };
+  fields.forEach((field) => {
+    if (field.formula) now[field.name] = evaluateFormula(field.formula, now, fields);
+  });
+  return now;
+}
+
 // The rules the API checks, so a form reports a problem before it sends the record.
 function rules(field: FieldMeta, fields: FieldMeta[]) {
   const checks: Validator[] = [];
   if (field.required) checks.push(required());
   const when = field.requiredWhen;
   if (when) {
-    checks.push((value: unknown, all: Record<string, unknown>) =>
-      conditionMet(when, all) && (value === undefined || value === null || value === "" || (Array.isArray(value) && value.length === 0))
+    checks.push((value: unknown, given: Record<string, unknown>) => {
+      const all = withCalculated(given, fields);
+      return conditionMet(when, all) && (value === undefined || value === null || value === "" || (Array.isArray(value) && value.length === 0))
         ? t("Bắt buộc nhập khi {condition}", { condition: conditionText(when, fields) })
-        : undefined,
-    );
+        : undefined;
+    });
   }
   const valid = field.validWhen;
   if (valid) {
     // A record in which a field the condition reads is empty is not judged, as the server does.
     const read = conditionFields(valid);
-    checks.push((value: unknown, all: Record<string, unknown>) =>
-      isEmptyValue(value) || read.some((name) => isEmptyValue(all[name])) || conditionMet(valid, all)
+    checks.push((value: unknown, given: Record<string, unknown>) => {
+      const all = withCalculated(given, fields);
+      return isEmptyValue(value) || read.some((name) => isEmptyValue(all[name])) || conditionMet(valid, all)
         ? undefined
-        : t("Phải thỏa: {condition}", { condition: conditionText(valid, fields) }),
-    );
+        : t("Phải thỏa: {condition}", { condition: conditionText(valid, fields) });
+    });
   }
   if (field.type === "text") {
     checks.push(maxLength(MAX_TEXT_LENGTH, t("Tối đa {max} ký tự", { max: formatNumber(MAX_TEXT_LENGTH) })));
@@ -331,7 +342,7 @@ function CalculatedInput({ field, fields, hint }: { field: FieldMeta; fields: Fi
       {({ formData, scopedFormData }) => {
         const record = scopedFormData ?? formData;
         // A formula is shown as it is worked out while the form is filled; a rollup or a copy is the number the record holds.
-        const value = field.formula ? evaluateFormula(field.formula, record, fields) : (record?.[field.name] ?? null);
+        const value = field.formula ? (withCalculated(record ?? {}, fields)[field.name] ?? null) : (record?.[field.name] ?? null);
         const how = field.formula
           ? t("Tự tính: {formula}", { formula: field.formula })
           : field.rollup

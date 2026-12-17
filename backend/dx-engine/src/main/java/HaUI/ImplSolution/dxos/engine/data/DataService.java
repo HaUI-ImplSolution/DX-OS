@@ -582,15 +582,15 @@ public class DataService {
     }
     requireReachableParent(model, entity, access, values);
     if (entity.ownerVia() != null && values.containsKey(entity.ownerVia())) {
-      // A line moved to another owner locks both owners in one order, before anything else locks
-      // the one it leaves.
+      // A line moved to another owner locks the line first, as any other write does, and then both
+      // owners in one order, before anything else locks the one it leaves.
       List<Object> left =
           jdbc.queryForList(
               "SELECT "
                   + ident(entity.ownerVia())
                   + " FROM "
                   + table(model, entity)
-                  + " WHERE id = :id",
+                  + " WHERE id = :id FOR UPDATE",
               new MapSqlParameterSource("id", id),
               Object.class);
       lockOwners(model, entity, left.isEmpty() ? null : left.get(0), values.get(entity.ownerVia()));
@@ -2067,6 +2067,10 @@ public class DataService {
       }
     }
     RecordFormulas.calculate(entity, record);
+    Map<String, String> errors = conditionalErrors(entity, record);
+    if (!errors.isEmpty()) {
+      throw new ModelValidationException(errors);
+    }
     MapSqlParameterSource params = new MapSqlParameterSource("id", id);
     List<String> sets = new ArrayList<>();
     for (Field field : entity.fields().values()) {

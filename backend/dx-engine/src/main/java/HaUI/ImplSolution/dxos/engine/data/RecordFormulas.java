@@ -38,8 +38,18 @@ public class RecordFormulas {
   // Puts the value of every calculated field into the record and returns them by field name. A
   // field read by a later formula is worked out first, since they run in declaration order.
   public static Map<String, BigDecimal> calculate(Entity entity, Map<String, Object> record) {
+    return calculate(entity, record, false);
+  }
+
+  // With keepHeld, a field that already holds a number keeps it and only the empty ones are worked
+  // out, from the numbers the record holds.
+  private static Map<String, BigDecimal> calculate(
+      Entity entity, Map<String, Object> record, boolean keepHeld) {
     Map<String, BigDecimal> values = new LinkedHashMap<>();
     for (Field field : calculated(entity)) {
+      if (keepHeld && record.get(field.name()) != null) {
+        continue;
+      }
       BigDecimal value = field.formula().evaluate(record);
       record.put(field.name(), value);
       values.put(field.name(), value);
@@ -52,7 +62,7 @@ public class RecordFormulas {
   // the number it was closed with. Returns the number of records that changed.
   public int recalculate(Model model, Entity entity) {
     String table = Sql.table(model, entity);
-    String openRows = openRows(entity, "");
+    String openRows = openRows(model, entity, "", 0);
     for (Field field : entity.fields().values()) {
       if (field.rollup() != null) {
         addUp(model, entity, field, table);
@@ -76,7 +86,9 @@ public class RecordFormulas {
     String select =
         "SELECT id, "
             + columns.stream().map(Sql::ident).collect(Collectors.joining(", "))
-            + " FROM "
+            + ", ("
+            + open
+            + ") AS dx_open FROM "
             + table
             + " WHERE id > :last AND ("
             + empty
@@ -94,10 +106,13 @@ public class RecordFormulas {
       }
       for (Map<String, Object> row : rows) {
         last = ((Number) row.get("id")).longValue();
+        boolean stillOpen = !Boolean.FALSE.equals(row.get("dx_open"));
+        row.remove("dx_open");
         Map<String, Object> record = new LinkedHashMap<>(row);
         MapSqlParameterSource params = new MapSqlParameterSource("id", last);
         List<String> sets = new java.util.ArrayList<>();
-        for (Map.Entry<String, BigDecimal> entry : calculate(entity, record).entrySet()) {
+        for (Map.Entry<String, BigDecimal> entry :
+            calculate(entity, record, !stillOpen).entrySet()) {
           if (!same(row.get(entry.getKey()), entry.getValue())) {
             sets.add(Sql.ident(entry.getKey()) + " = :" + entry.getKey());
             params.addValue(entry.getKey(), entry.getValue());
@@ -112,10 +127,35 @@ public class RecordFormulas {
     }
   }
 
-  // The condition on the records that are still open: all of them, or those not in a final state.
-  private static String openRows(Entity entity, String alias) {
+  // The condition on the records that are still open: all of them, those not in a final state, or
+  // for a record without a process those whose owner is open, up the owner_via chain.
+  private static String openRows(Model model, Entity entity, String alias, int depth) {
     if (entity.process() == null) {
-      return "TRUE";
+      Entity owner =
+          entity.ownerVia() == null
+              ? null
+              : model.entities().get(entity.fields().get(entity.ownerVia()).to());
+      if (owner == null) {
+        return "TRUE";
+      }
+      String inner = openRows(model, owner, "o" + depth + ".", depth + 1);
+      if ("TRUE".equals(inner)) {
+        return "TRUE";
+      }
+      String via = alias + Sql.ident(entity.ownerVia());
+      return "("
+          + via
+          + " IS NULL OR "
+          + via
+          + " IN (SELECT o"
+          + depth
+          + ".id FROM "
+          + Sql.table(model, owner)
+          + " o"
+          + depth
+          + " WHERE "
+          + inner
+          + "))";
     }
     String closed =
         entity.process().definition().states().stream()
@@ -148,7 +188,7 @@ public class RecordFormulas {
             + " = p.id) WHERE p."
             + column
             + " IS NULL OR "
-            + openRows(entity, "p."),
+            + openRows(model, entity, "p.", 0),
         new MapSqlParameterSource());
   }
 

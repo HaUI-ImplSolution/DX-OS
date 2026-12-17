@@ -536,6 +536,13 @@ export interface FieldFacts {
   max: string | null;
   pattern: string | null;
   format: string | null;
+  // The condition the record must meet for the field to hold a value.
+  validWhen: string | null;
+  // The text that works out a calculated field.
+  formula: string | null;
+  // What a field adds up or counts from the records that belong to this one, and where a field copies from.
+  rollup: string | null;
+  copy: string | null;
 }
 
 export interface EntityFacts {

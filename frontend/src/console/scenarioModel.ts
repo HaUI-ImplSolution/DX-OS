@@ -213,6 +213,9 @@ export function generateFlows(context: TrialContext, units: { name: string }[]):
       if (!("field" in condition)) return false;
       const { field, op, value } = condition;
       if (op === "!=") return false;
+      // The server works a calculated field out, so a request cannot carry the value the condition asks for.
+      const asks = entity.fields.find((item) => item.name === field);
+      if (asks && (asks.formula || asks.rollup || asks.copy)) return false;
       const step = op === ">" ? 1 : op === "<" ? -1 : 0;
       if (step && typeof value !== "number") return false;
       asked.set(field, typeof value === "number" ? value + step : value);
@@ -233,7 +236,7 @@ export function generateFlows(context: TrialContext, units: { name: string }[]):
             values[field.name] = asked.get(field.name);
             continue;
           }
-          if (field.type === "file" || field.type === "code" || (field.defaultValue !== null && !wanted)) continue;
+          if (field.type === "file" || field.type === "code" || field.formula || field.rollup || field.copy || (field.defaultValue !== null && !wanted)) continue;
           if (field.type === "reference" && field.to && depth < 2) {
             const pointed = context.entities.find((item) => item.name === field.to);
             const writer = pointed && Object.keys(pointed.access).find((name) => pointed.access[name] === "all");

@@ -42,6 +42,8 @@ Where a term appears in the Vietnamese documents or interface, the Vietnamese wo
 | Ready template (mẫu có sẵn) | A sample model that can be picked at once in the control panel, kept in `backend/dx-engine/src/main/resources/templates/` | [Writing a model file](../02_build/MODEL_EN.md) |
 | Record code (mã hồ sơ) | A field with `type: code` gives each record a short unique code, such as `HS-2026-00007`, for reading, printing and lookup | [Writing a model file](../02_build/MODEL_EN.md#readable-record-codes) |
 | `required_when` | The key that makes a field required only when another field has a certain value | [Writing a model file](../02_build/MODEL_EN.md#conditional-required) |
+| `valid_when` | The key that accepts the value of a field only when the record meets a condition, usually a comparison with another field | [Writing a model file](../02_build/MODEL_EN.md#cross-field-checks) |
+| `formula`, `rollup`, `copy` | Three keys that make a field filled by the server: worked out from other fields, added up from child records, or copied once from the referenced record | [Writing a model file](../02_build/MODEL_EN.md#fields-the-system-fills) |
 | `ui` block | The part of the model file that chooses the icon, the menu group, the columns, the form groups and the hints | [Writing a model file](../02_build/MODEL_EN.md#the-ui-block) |
 | Print documents (tài liệu in) | The `documents` key declares the template of a certificate, slip or minutes; each record becomes a PDF file | [Writing a model file](../02_build/MODEL_EN.md#print-documents) |
 

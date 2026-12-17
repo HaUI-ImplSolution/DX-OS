@@ -252,6 +252,7 @@ note: {type: text, required_when: "kind == Phần mềm"}
 - `==` và `!=` cho mọi kiểu; `<`, `<=`, `>`, `>=` chỉ cho số và ngày.
 - Trường được so sánh là `number`, `date`, `text`, `choice` một lựa chọn hoặc `boolean` (`foreign == true`) của cùng loại hồ sơ.
 - Giá trị `date` viết như `YYYY-MM-DD`, ví dụ `due >= 2026-01-31`; ngày không có thật bị từ chối khi đọc mô hình.
+- Vế phải có thể là một trường `number` hoặc `date` khác cùng kiểu của loại hồ sơ: `ends >= starts`, `paid <= total`.
 
 **Kiểm và giới hạn**
 
@@ -260,6 +261,63 @@ note: {type: text, required_when: "kind == Phần mềm"}
 - Không đi cùng `required`.
 - Không đặt trên trường `boolean` hay `file`.
 - Không so sánh trường với chính nó, kể cả trong một điều kiện nối nhiều phép.
+
+## Kiểm chéo giữa các trường
+
+`valid_when` chỉ nhận giá trị của một trường khi hồ sơ thỏa điều kiện, thường là so với một trường khác:
+
+```yaml
+starts: {type: date}
+ends: {type: date, valid_when: "ends >= starts"}
+```
+
+- Điều kiện viết như `required_when`, kể cả vế phải là một trường khác.
+- API kiểm khi tạo và khi sửa, trên hồ sơ sau khi gộp giá trị mới; vi phạm báo `must satisfy ends >= starts`.
+- Hồ sơ mà một trường điều kiện đọc còn trống thì chưa bị xét; muốn bắt buộc trường đó, khai `required` cho nó.
+- Chỉ kiểm ở API; cơ sở dữ liệu không có ràng buộc này.
+- Không đặt trên trường `boolean`, `file` hay `code`.
+- Thêm hoặc đổi `valid_when` khi còn hồ sơ vi phạm thì kế hoạch bị từ chối và nêu số dòng.
+
+## Trường hệ thống điền
+
+Ba khóa làm một trường do máy chủ điền; nó chỉ đọc qua API, người nộp không gửi giá trị (gửi thì bị từ chối với `is calculated by the system`) và form chỉ hiện giá trị.
+Một trường chỉ có một trong ba khóa, và không đi cùng `required`, `unique`, `default`, `min`, `max`, `pattern`, `required_when`, `valid_when` hay `multiple`.
+
+| Khóa | Dùng cho | Ý nghĩa |
+|---|---|---|
+| `formula` | `number` | Tính từ các trường khác của cùng hồ sơ: `total: {type: number, formula: "round(qty * price, 0)"}` |
+| `rollup` | `number` | Cộng hoặc đếm các hồ sơ con của loại hồ sơ khác: `sum(claim_line.amount)` hoặc `count(claim_line)` |
+| `copy` | `text`, `number`, `date`, `datetime`, `boolean` | Chép một lần từ hồ sơ mà một trường `reference` trỏ tới: `price: {type: number, copy: "item.unit_price"}` |
+
+**Công thức `formula`**
+
+- Phép `+`, `-`, `*`, `/`, ngoặc, số và tên trường `number` hoặc `date`, dài tối đa 200 ký tự.
+- `round(x, n)` làm tròn đến `n` chữ số thập phân, `n` từ 0 đến 9.
+- `ends - starts` giữa hai trường `date` cho số ngày; trường `date` không dùng ở chỗ nào khác.
+- Một công thức đọc được trường `formula` khác nếu trường đó khai báo trước nó; không đọc chính nó.
+- Hồ sơ thiếu một giá trị mà công thức đọc, hoặc chia cho 0, thì kết quả để trống.
+- Kết quả lấy tối đa 6 chữ số thập phân.
+- Máy chủ tính lại mỗi lần tạo hoặc sửa hồ sơ, rồi lưu vào cột; giá trị lưu dùng được trong `when`, `required_when`, báo cáo và xuất CSV như trường thường.
+
+**Tổng hợp `rollup`**
+
+- Loại hồ sơ con khai `owner_via` trỏ về loại hồ sơ này; `sum` cộng một trường `number` của con, `count` đếm số con.
+- Hồ sơ cha tự cập nhật khi thêm, sửa, xóa hoặc chuyển một dòng con; hồ sơ không có dòng thì `sum` và `count` là 0.
+- Công thức của hồ sơ cha đọc được số tổng này.
+- Hồ sơ cha đã ở trạng thái cuối, hoặc thuộc một hồ sơ có quy trình đã ở trạng thái cuối, giữ nguyên số đã có.
+
+**Chép `copy`**
+
+- Giá trị được chép khi hồ sơ tạo và mỗi khi trường `reference` đổi sang hồ sơ khác; sau đó giữ nguyên dù hồ sơ nguồn đổi.
+- Trường nguồn cùng kiểu với trường chép và không nhiều lựa chọn.
+- Người ghi phải đọc được hồ sơ nguồn, nếu không thì bị từ chối với lỗi ở trường `reference`.
+- Hồ sơ có sẵn trước khi thêm `copy` không được chép giá trị.
+
+**Đổi trên bảng đã có dữ liệu**
+
+- Thêm hoặc đổi `formula` hay `rollup`: các hồ sơ chưa đóng và hồ sơ chưa có số được tính lại khi áp dụng; hồ sơ đã đóng giữ số cũ.
+- Bỏ khóa thì số đã lưu ở lại như dữ liệu thường.
+- Đổi tên một trường mà công thức hay `copy` đọc thì sửa cả công thức và `copy`; trang soạn mô hình làm việc này khi đổi tên.
 
 ## Giao diện `ui`
 

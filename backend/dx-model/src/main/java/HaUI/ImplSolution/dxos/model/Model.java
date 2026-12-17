@@ -157,7 +157,9 @@ public record Model(
   // and new rows. multiple lets a choice field hold several options. min and max bound a number or
   // date, as canonical text; pattern bounds a text and matches the whole value. requiredWhen makes
   // the field required only for the records that meet the condition. format is the shape of the
-  // code of a code field, such as HS-{year}-{seq:5}.
+  // code of a code field, such as HS-{year}-{seq:5}. validWhen is the condition a record must meet
+  // for the field to hold a value, usually a comparison with another field. formula works the value
+  // out from other fields, so that nobody gives it.
   public record Field(
       String name,
       FieldType type,
@@ -173,7 +175,104 @@ public record Model(
       String max,
       String pattern,
       ProcessFamily.Condition requiredWhen,
-      String format) {
+      String format,
+      ProcessFamily.Condition validWhen,
+      Formula formula,
+      Rollup rollup,
+      Copy copy) {
+
+    // A number the system adds up or counts from the records that belong to this one: function is
+    // sum or count, entity the entity of those records, field the number they add up (null for
+    // count).
+    public record Rollup(String function, String entity, String field) {
+
+      public String text() {
+        return function + "(" + entity + (field == null ? "" : "." + field) + ")";
+      }
+    }
+
+    // A value the system copies once, when a record is created or its reference field changes, from
+    // a field of the record the reference field names.
+    public record Copy(String reference, String field) {
+
+      public String text() {
+        return reference + "." + field;
+      }
+    }
+
+    // Whether the system fills the field, so that nobody gives its value.
+    public boolean calculated() {
+      return formula != null || rollup != null || copy != null;
+    }
+
+    // A field with no validity condition and no formula.
+    public Field(
+        String name,
+        FieldType type,
+        String label,
+        boolean required,
+        boolean unique,
+        List<String> options,
+        String to,
+        String renamedFrom,
+        String defaultValue,
+        boolean multiple,
+        String min,
+        String max,
+        String pattern,
+        ProcessFamily.Condition requiredWhen,
+        String format) {
+      this(
+          name,
+          type,
+          label,
+          required,
+          unique,
+          options,
+          to,
+          renamedFrom,
+          defaultValue,
+          multiple,
+          min,
+          max,
+          pattern,
+          requiredWhen,
+          format,
+          null,
+          null,
+          null,
+          null);
+    }
+
+    // The field with the conditions and formula that name other fields, which are read once every
+    // field of the entity is known.
+    public Field withRules(
+        ProcessFamily.Condition requiredWhen,
+        ProcessFamily.Condition validWhen,
+        Formula formula,
+        Rollup rollup,
+        Copy copy) {
+      return new Field(
+          name,
+          type,
+          label,
+          required,
+          unique,
+          options,
+          to,
+          renamedFrom,
+          defaultValue,
+          multiple,
+          min,
+          max,
+          pattern,
+          requiredWhen,
+          format,
+          validWhen,
+          formula,
+          rollup,
+          copy);
+    }
 
     // A field without multiple, bounds, pattern, condition or format.
     public Field(

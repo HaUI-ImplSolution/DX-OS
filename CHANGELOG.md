@@ -9,6 +9,9 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ### Tính năng
 
+- Điều kiện so được hai trường số hoặc ngày của cùng hồ sơ (`ends >= starts`); khóa `valid_when` chỉ nhận giá trị khi hồ sơ thỏa điều kiện.
+- Trường do máy chủ điền, chỉ đọc qua API: `formula` tính từ các trường khác, `rollup` cộng hoặc đếm hồ sơ con, `copy` chép một lần từ hồ sơ được tham chiếu.
+  Áp dụng mô hình tính lại cho hồ sơ chưa đóng; hồ sơ đã đóng giữ số cũ.
 - Form tạo và sửa có bảng nhập các dòng (hồ sơ con không có quy trình), trang hồ sơ liệt kê dòng; hồ sơ và dòng ghi trong một lần gửi (`_lines`).
 - Hồ sơ con không có quy trình không còn mục riêng trên menu; mở từ trang hồ sơ cha.
 - Gửi tệp cùng lúc tạo hồ sơ (`multipart/form-data`); trường tệp nhận `required` và `require`.

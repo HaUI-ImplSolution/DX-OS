@@ -50,7 +50,7 @@ import {
   list,
   type Rec,
 } from "./formParts";
-import { entityUses, renameRoleIn, roleUses } from "./modelRefs";
+import { entityUses, renameFieldAcross, renameRoleIn, roleUses } from "./modelRefs";
 import { localIssues, navKey, targetOfKey, type Issue, type NavTarget } from "./navModel";
 import ModelNav, { ENTITY_PART_LABEL, PROCESS_PART_LABEL } from "./ModelNav";
 import ProcessEditor from "./ProcessEditor";
@@ -510,6 +510,9 @@ export default function ModelForm({ schema, value, onChange, nav, onNav, diagram
           flagged={here.flatMap((issue) => (issue.field ? [issue.field] : []))}
           onSelect={setField}
           setEntity={(changes) => setEntity(entityKey, changes)}
+          renameAcross={(from, to) =>
+            set({ entities: renameFieldAcross(entities, entityKey, from, to, families.find((item) => item.name === text(rec(entity.process).family))) })
+          }
         />
       );
     }

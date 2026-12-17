@@ -41,6 +41,8 @@ Mỗi từ được giải thích trong một hoặc hai dòng, kèm tài liệu
 | Mẫu có sẵn | Mô hình mẫu chọn được ngay ở bảng điều khiển, nằm ở `backend/dx-engine/src/main/resources/templates/` | [`MODEL.md`](../02_build/MODEL.md) |
 | Mã hồ sơ | Trường `type: code` cho mỗi hồ sơ một mã ngắn không trùng, như `HS-2026-00007`, để đọc, in và tra | [`MODEL.md`](../02_build/MODEL.md#mã-hồ-sơ-đọc-được) |
 | `required_when` | Khóa làm một trường chỉ bắt buộc khi một trường khác có giá trị nhất định | [`MODEL.md`](../02_build/MODEL.md#bắt-buộc-có-điều-kiện) |
+| `valid_when` | Khóa chỉ nhận giá trị của một trường khi hồ sơ thỏa điều kiện, thường so với một trường khác | [`MODEL.md`](../02_build/MODEL.md#kiểm-chéo-giữa-các-trường) |
+| `formula`, `rollup`, `copy` | Ba khóa làm một trường do máy chủ điền: tính từ trường khác, cộng từ hồ sơ con, hoặc chép một lần từ hồ sơ được tham chiếu | [`MODEL.md`](../02_build/MODEL.md#trường-hệ-thống-điền) |
 | Khối `ui` | Phần của tệp mô hình chọn biểu tượng, nhóm menu, cột, nhóm biểu mẫu và lời gợi ý | [`MODEL.md`](../02_build/MODEL.md#giao-diện-ui) |
 | Tài liệu in | Khóa `documents` khai báo mẫu giấy xác nhận, phiếu hay biên bản; mỗi hồ sơ thành một tệp PDF | [`MODEL.md`](../02_build/MODEL.md#tài-liệu-in) |
 

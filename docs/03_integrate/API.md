@@ -67,7 +67,7 @@ Token cấp cho client của dịch vụ soạn mô hình (`dxos-authoring`) ch�
 
 - Dựng lúc gọi từ chính mô hình, kèm phiên bản đang chạy.
 - `origins`: vai được ghi, mặc định, thực thể tham chiếu, đơn vị, tệp, mã sinh khi tạo hồ sơ, tên cũ.
-- `uses`: quy tắc đọc trường (`required_when`, `require` và `when` của hành động, chủ sở hữu, phạm vi đơn vị).
+- `uses`: quy tắc đọc trường (`required_when`, `valid_when`, `formula`, `require` và `when` của hành động, chủ sở hữu, phạm vi đơn vị).
 - `destinations`: lịch sử, dòng sự kiện, webhook, lưu trữ.
 - Không có bước biến đổi vì lõi giữ nguyên giá trị.
 
@@ -147,7 +147,7 @@ Token cấp cho client của dịch vụ soạn mô hình (`dxos-authoring`) ch�
 
 - Kèm `modelVersion` và `aiTasks` của thực thể khi có khai báo.
 - Mô hình đang bị giữ hiện với `held`, `modelVersion=null` và không có thực thể.
-- Mỗi trường có thêm `multiple`, `min`, `max`, `pattern` và `requiredWhen` (`{field, op, value}`) khi tệp mô hình khai báo.
+- Mỗi trường có thêm `multiple`, `min`, `max`, `pattern`, `requiredWhen` và `validWhen` (`{field, op, value}`, với `value` là `{field}` khi so với một trường khác; điều kiện nối bằng `and` hoặc `or` là `{op, conditions}`), `formula`, `rollup` và `copy` (văn bản khai báo) khi tệp mô hình khai báo; trường có `formula`, `rollup` hoặc `copy` chỉ đọc.
 - Mỗi thực thể có `ui` (`icon`, `menu`, `list`, `form`, `hints`) khi khai báo.
 - `process.effects.asynchronous=true` nghĩa là tác động được đưa vào outbox, chưa xác nhận hoàn tất bên ngoài.
 

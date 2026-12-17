@@ -17,6 +17,10 @@ plan_text() {
       CHANGE_OPTIONS: "Change the choices", CHANGE_LABEL: "Change the label", CHANGE_DEFAULT: "Change the default value",
       CHANGE_FORMAT: "Change the code format", CHANGE_PATTERN: "Change the text pattern", DROP_PATTERN: "Remove the text pattern",
       CHANGE_REQUIRED_WHEN: "Change the condition for required input", DROP_REQUIRED_WHEN: "Remove the condition for required input",
+      CHANGE_VALID_WHEN: "Change the valid-when condition", DROP_VALID_WHEN: "Remove the valid-when condition",
+      CHANGE_FORMULA: "Change the formula", DROP_FORMULA: "Remove the formula",
+      CHANGE_ROLLUP: "Change the roll-up from the lines", DROP_ROLLUP: "Remove the roll-up from the lines",
+      CHANGE_COPY: "Change where the value is copied from", DROP_COPY: "Remove the copied value",
       CHANGE_UI: "Change how the entity is displayed", CHANGE_DOCUMENTS: "Change the printable documents",
       CHANGE_AI_TASKS: "Change the assistant tasks",
       GRANT_ACCESS: "Grant access to a role", REVOKE_ACCESS: "Revoke the access of a role",
@@ -32,7 +36,7 @@ plan_text() {
       REPAIR_ROLE: "Recreate the role in Keycloak", REPAIR_UNIT: "Recreate the unit group in Keycloak"
     };
     def rules: {
-      REQUIRED: "required", NEW_REQUIRED: "new field that is required", REQUIRED_WHEN: "required under a condition",
+      REQUIRED: "required", NEW_REQUIRED: "new field that is required", REQUIRED_WHEN: "required under a condition", VALID_WHEN: "breaks the valid-when condition",
       UNIQUE: "must be unique", OPTIONS: "accepts only the new choices", ELEMENTS: "number of elements",
       MIN: "minimum value", MAX: "maximum value", PATTERN: "text pattern"
     };
@@ -76,7 +80,7 @@ applied_text() {
   command -v jq >/dev/null 2>&1 || return 1
   jq -er '
     def kinds: {
-      RENAME_FIELD: "Rename field", CHANGE_SCHEMA: "Change the tables", FILL_CODES: "Fill in record codes",
+      RENAME_FIELD: "Rename field", CHANGE_SCHEMA: "Change the tables", FILL_CODES: "Fill in record codes", RECALCULATE: "Recalculate calculated fields",
       DROP_FILES: "Delete the attached files", ENSURE_CLIENT: "Make sure the client exists",
       ENSURE_ROLE: "Make sure the role exists", ENSURE_UNIT: "Make sure the unit exists",
       DEPLOY_PROCESS: "Deploy the process", SAVE_VERSION: "Save the model version",

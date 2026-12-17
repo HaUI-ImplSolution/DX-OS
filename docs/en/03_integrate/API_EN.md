@@ -67,7 +67,7 @@ A token issued to the client of the model authoring service (`dxos-authoring`) m
 
 - Built at call time from the model itself, with the running version.
 - `origins`: the roles that may write, the default, the referenced entity, the unit, the file, the code generated when the record is created, the old name.
-- `uses`: the rules that read the field (`required_when`, `require` and `when` of an action, the owner, the unit scope).
+- `uses`: the rules that read the field (`required_when`, `valid_when`, `formula`, `require` and `when` of an action, the owner, the unit scope).
 - `destinations`: history, event stream, webhook, archive.
 - There is no transformation step because the core keeps the value as it is.
 
@@ -147,7 +147,7 @@ A token issued to the client of the model authoring service (`dxos-authoring`) m
 
 - With `modelVersion` and the `aiTasks` of an entity when declared.
 - A held model shows with `held`, `modelVersion=null` and no entities.
-- Each field also has `multiple`, `min`, `max`, `pattern` and `requiredWhen` (`{field, op, value}`) when the model file declares them.
+- Each field also has `multiple`, `min`, `max`, `pattern`, `requiredWhen` and `validWhen` (`{field, op, value}`, with `value` as `{field}` when it compares with another field; a condition joined by `and` or `or` is `{op, conditions}`), `formula`, `rollup` and `copy` (the declared text) when the model file declares them; a field with `formula`, `rollup` or `copy` is read-only.
 - Each entity has `ui` (`icon`, `menu`, `list`, `form`, `hints`) when declared.
 - `process.effects.asynchronous=true` means the effect was only put into the outbox and its completion is not yet confirmed outside.
 

@@ -7,6 +7,10 @@ export const app: Record<string, string> = {
   // Field rules and filters
   "Bắt buộc nhập khi {condition}": "Required when {condition}",
   "Bắt buộc khi {condition}": "Required when {condition}",
+  "Phải thỏa: {condition}": "Must satisfy: {condition}",
+  "Tự tính: {formula}": "Calculated: {formula}",
+  "Tự cộng từ các dòng: {rollup}": "Rolled up from the lines: {rollup}",
+  "Chép từ {copy} khi nộp": "Copied from {copy} when submitted",
   "Từ {min} đến {max}": "From {min} to {max}",
   "Từ {min} trở lên": "{min} or more",
   "Tối đa {max}": "At most {max}",

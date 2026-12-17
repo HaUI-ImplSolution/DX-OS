@@ -21,6 +21,10 @@ const field = (name: string, label: string, more: Partial<FieldFacts> = {}): Fie
   max: null,
   pattern: null,
   format: null,
+  validWhen: null,
+  formula: null,
+  rollup: null,
+  copy: null,
   ...more,
 });
 

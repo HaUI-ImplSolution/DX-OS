@@ -252,6 +252,7 @@ note: {type: text, required_when: "kind == Phần mềm"}
 - `==` and `!=` work for every type; `<`, `<=`, `>`, `>=` only for numbers and dates.
 - The field compared is a `number`, `date`, `text`, single-choice `choice` or `boolean` (`foreign == true`) of the same entity.
 - A `date` value is written like `YYYY-MM-DD`, for example `due >= 2026-01-31`; a day that does not exist is refused when the model is read.
+- The right side can be another `number` or `date` field of the same type in the entity: `ends >= starts`, `paid <= total`.
 
 **Checking and limits**
 
@@ -260,6 +261,63 @@ note: {type: text, required_when: "kind == Phần mềm"}
 - It does not go with `required`.
 - It cannot be set on a `boolean` or `file` field.
 - A field cannot be compared with itself, even inside a condition that joins several comparisons.
+
+## Cross-field checks
+
+`valid_when` accepts the value of a field only when the record meets a condition, usually a comparison with another field:
+
+```yaml
+starts: {type: date}
+ends: {type: date, valid_when: "ends >= starts"}
+```
+
+- The condition is written like `required_when`, including another field on the right side.
+- The API checks on create and on edit, on the record after the new values are merged; a violation reports `must satisfy ends >= starts`.
+- A record in which a field the condition reads is empty is not judged; to make that field mandatory, declare `required` on it.
+- It is checked only in the API; the database has no such constraint.
+- It cannot be set on a `boolean`, `file` or `code` field.
+- Adding or changing `valid_when` while records break it makes the plan refused, with the number of rows.
+
+## Fields the system fills
+
+Three keys make a field filled by the server; it is read-only through the API, the submitter sends no value (sending one is refused with `is calculated by the system`) and the form only shows it.
+A field has one of the three keys, and does not go with `required`, `unique`, `default`, `min`, `max`, `pattern`, `required_when`, `valid_when` or `multiple`.
+
+| Key | For | Meaning |
+|---|---|---|
+| `formula` | `number` | Worked out from other fields of the same record: `total: {type: number, formula: "round(qty * price, 0)"}` |
+| `rollup` | `number` | Adds up or counts the records of another entity that belong to this one: `sum(claim_line.amount)` or `count(claim_line)` |
+| `copy` | `text`, `number`, `date`, `datetime`, `boolean` | Copied once from the record a `reference` field points to: `price: {type: number, copy: "item.unit_price"}` |
+
+**The `formula`**
+
+- The operators `+`, `-`, `*`, `/`, parentheses, numbers and the names of `number` or `date` fields, at most 200 characters.
+- `round(x, n)` rounds to `n` decimals, `n` from 0 to 9.
+- `ends - starts` between two `date` fields gives the number of days; a `date` field is used nowhere else.
+- A formula can read another `formula` field declared before it; it cannot read itself.
+- A record that lacks a value the formula reads, or that divides by 0, has an empty result.
+- The result keeps at most 6 decimals.
+- The server works it out again on every create and edit, then stores it in the column; the stored value works in `when`, `required_when`, reports and CSV export like any field.
+
+**The `rollup`**
+
+- The child entity declares `owner_via` pointing back to this entity; `sum` adds up a `number` field of the children, `count` counts them.
+- The parent record updates itself when a child line is added, changed, removed or moved; a record with no lines has 0 for both `sum` and `count`.
+- A formula of the parent can read the total.
+- A parent in a final state, or one that belongs to a record with a process in a final state, keeps the numbers it has.
+
+**The `copy`**
+
+- The value is copied when the record is created and whenever the `reference` field changes to another record; after that it stays even if the source record changes.
+- The source field has the same type as the copying field and is not multi-choice.
+- The person writing must be able to read the source record, otherwise the write is refused with an error on the `reference` field.
+- Records that exist before `copy` is added receive no value.
+
+**Changing a table that has data**
+
+- Adding or changing a `formula` or `rollup`: records that are not closed, and records with no number yet, are worked out again on apply; closed records keep their number.
+- Removing the key leaves the stored number as plain data.
+- Renaming a field that a formula or a `copy` reads changes them too; the model editor does it on rename.
 
 ## The `ui` block
 

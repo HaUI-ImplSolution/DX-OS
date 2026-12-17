@@ -68,7 +68,8 @@ Qua MCP, kết quả về bản nháp có thêm `reviewUrl`, đường dẫn mà
 | `list_families`, `list_templates`, `read_template` | Họ quy trình và mẫu có sẵn |
 | `check_model`, `show_process` | Kiểm tệp, xem kế hoạch áp dụng và quy trình; không đổi gì |
 | `list_drafts`, `read_draft` | Bản nháp đã lưu |
-| `save_draft`, `update_draft` | Lưu và sửa bản nháp; nguồn `console` hay `agent` lấy theo token, không theo tham số |
+| `save_draft`, `update_draft` | Lưu và sửa bản nháp, kèm kịch bản kiểm; nguồn `console` hay `agent` lấy theo token, không theo tham số |
+| `run_scenario` | Chạy kịch bản của bản nháp trên bản tạm |
 
 ## API
 

@@ -54,7 +54,7 @@
     },
     {
       "name": "fast-uri",
-      "version": "3.1.8",
+      "version": "3.1.9",
       "license": "BSD-3-Clause",
       "in": [
         "@modelcontextprotocol/server",

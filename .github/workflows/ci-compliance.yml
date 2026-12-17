@@ -81,7 +81,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
 
@@ -90,6 +90,11 @@ jobs:
           for app in frontend website; do
             (cd "$app" && npm ci --no-audit --no-fund --ignore-scripts \
               && npx --yes @cyclonedx/cyclonedx-npm@6.0.1 --omit dev --output-format JSON --output-file "$RUNNER_TEMP/$app.cdx.json")
+            # The docs site serves a viewer that carries libraries no lockfile lists.
+            if [ "$app" = website ]; then
+              node website/scripts/api-viewer.mjs check
+              node website/scripts/api-viewer.mjs sbom "$RUNNER_TEMP/$app.cdx.json"
+            fi
             python3 .github/scripts/check_sbom_fresh.py sbom "sbom/$app.cdx.json" "$RUNNER_TEMP/$app.cdx.json"
             # The SBOM the pull request would have, which a bot has not generated again, so a new version is read.
             python3 .github/scripts/check_licenses.py sbom "$RUNNER_TEMP/$app.cdx.json"

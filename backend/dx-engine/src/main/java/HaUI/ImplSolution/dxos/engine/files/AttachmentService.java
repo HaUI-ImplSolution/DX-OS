@@ -3,6 +3,7 @@
 package HaUI.ImplSolution.dxos.engine.files;
 
 import HaUI.ImplSolution.dxos.core.api.exception.ActionNotAllowedException;
+import HaUI.ImplSolution.dxos.core.api.exception.InvalidStateException;
 import HaUI.ImplSolution.dxos.core.api.exception.ResourceNotFoundException;
 import HaUI.ImplSolution.dxos.core.api.storage.FileStore;
 import HaUI.ImplSolution.dxos.core.api.storage.ObjectStorage;
@@ -14,6 +15,7 @@ import HaUI.ImplSolution.dxos.engine.exception.ModelValidationException;
 import HaUI.ImplSolution.dxos.model.FieldType;
 import HaUI.ImplSolution.dxos.model.Model;
 import HaUI.ImplSolution.dxos.model.Model.Entity;
+import HaUI.ImplSolution.dxos.model.Model.Field;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
@@ -63,6 +65,18 @@ public class AttachmentService {
       Model model, Entity entity, long id, String field, MultipartFile upload) {
     requireFileField(entity, field);
     data.requireChangeable(model, entity, id);
+    String before = current(model, entity, id, field);
+    Map<String, Object> added = addWithRecord(model, entity, id, field, upload);
+    record(model, entity, id, "file_added", (String) added.get("name"));
+    data.lineFileChanged(model, entity, id, field, before, (String) added.get("name"));
+    return added;
+  }
+
+  // A file that comes with the record being created: its history starts with the record.
+  @Transactional
+  public Map<String, Object> addWithRecord(
+      Model model, Entity entity, long id, String field, MultipartFile upload) {
+    requireFileField(entity, field);
     Integer held =
         jdbc.queryForObject(
             "SELECT count(*) FROM engine.attachment WHERE model = ? "
@@ -109,7 +123,6 @@ public class AttachmentService {
             + " = ?, updated_at = now(), version = version + 1 WHERE id = ?",
         name,
         id);
-    record(model, entity, id, "file_added", name);
     return describe(attachment, field, name, upload.getSize(), type, user.currentUserId(), null);
   }
 
@@ -160,6 +173,9 @@ public class AttachmentService {
             .stream()
             .findFirst()
             .orElse(null);
+    if (latest == null) {
+      requireNotNeeded(entity, (String) row.get("field"));
+    }
     jdbc.update(
         "UPDATE "
             + Sql.table(model, entity)
@@ -169,6 +185,8 @@ public class AttachmentService {
         latest,
         id);
     record(model, entity, id, "file_removed", (String) row.get("filename"));
+    data.lineFileChanged(
+        model, entity, id, (String) row.get("field"), (String) row.get("filename"), latest);
   }
 
   private Map<String, Object> find(Model model, Entity entity, long id, long fileId) {
@@ -189,6 +207,29 @@ public class AttachmentService {
   private void record(Model model, Entity entity, long id, String action, String name) {
     Object status = data.get(model, entity, id).get("status");
     events.record(model, entity, id, action, (String) status, (String) status, null, name);
+  }
+
+  // The last file of a field that is required stays; another one is added before it is removed.
+  private static void requireNotNeeded(Entity entity, String name) {
+    if (entity.field(name).map(Field::required).orElse(false)) {
+      throw new InvalidStateException(
+          "The field " + name + " is required: add another file before removing this one",
+          "FILE_REQUIRED");
+    }
+  }
+
+  // The name a file field holds now.
+  private String current(Model model, Entity entity, long id, String field) {
+    // The column is the one the model declares, found by the name the request gave.
+    String column =
+        entity
+            .field(field)
+            .map(Field::name)
+            .orElseThrow(() -> new ModelValidationException("field", field + " is not a field"));
+    return jdbc.queryForObject(
+        "SELECT " + Sql.ident(column) + " FROM " + Sql.table(model, entity) + " WHERE id = ?",
+        String.class,
+        id);
   }
 
   private static void requireFileField(Entity entity, String field) {

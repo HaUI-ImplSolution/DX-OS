@@ -194,7 +194,7 @@ def main():
     actions = [e["action"] for e in body["data"]]
     assigned = [e["detail"] for e in body["data"] if e["action"] == "assigned"]
     rt.check("T6-13 assignments name the holder", assigned == ["off_dt1 Test", "off_dt2 Test", None, "off_dt2 Test"], str(assigned))
-    rt.check("T6-13 history in order", actions == ["created", "assigned", "assigned", "assigned", "assigned",
+    rt.check("T6-13 history in order", actions == ["created", "lines_changed", "assigned", "assigned", "assigned", "assigned",
                                                    "return", "updated", "resubmit", "approve"], str(actions))
     returned = next(e for e in body["data"] if e["action"] == "return")
     rt.check("T6-13 action details", returned["note"] == "Thiếu minh chứng" and returned["from_status"] == "submitted"

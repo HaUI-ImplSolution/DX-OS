@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+
+# Pull requests into Khuong/main are reviewed once, when they open.
+# Pull requests into main carry the whole integration branch and are not reviewed.
+# Later pushes are not reviewed again; comment @coderabbitai review to ask for another pass.
+# Only options that work on the free plan are used here.
+language: vi-VN
+
+reviews:
+  profile: chill
+  poem: false
+  in_progress_fortune: false
+  sequence_diagrams: false
+  auto_review:
+    enabled: true
+    auto_incremental_review: false
+    base_branches:
+      - Khuong/main
+  path_filters:
+    - "!**/package-lock.json"
+    - "!sbom/**"
+    - "!website/static/openapi.json"
+    - "!docs/translations.json"
+    - "!**/dist/**"
+    - "!**/target/**"
+    - "!**/coverage/**"
+  path_instructions:
+    - path: "backend/**/*.java"
+      instructions: >
+        The core must not contain the name of an entity, role or flow of one business domain.
+        Public API methods carry an English @Operation summary.
+        Flag missing authorization checks and unvalidated input.
+    - path: "frontend/src/**"
+      instructions: >
+        TypeScript must pass strict type checks.
+        Flag unhandled API errors and state that can go stale after a request.
+    - path: "docs/**"
+      instructions: >
+        Markdown keeps one sentence per line.
+        Flag wording that is wrong or contradicts the code.
+    - path: "deploy/**"
+      instructions: "Flag secrets, hard-coded credentials and ports that should not be published."

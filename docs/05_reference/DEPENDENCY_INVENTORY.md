@@ -3,7 +3,7 @@
 Tệp này do `.github/scripts/check_license_inventory.py generate` sinh, không sửa tay.
 Nó liệt kê mọi gói dự án dùng ở bất kỳ bước nào: chạy thật, dựng, kiểm thử, CI, kể cả gói dev, gói test, plugin Maven và gói kéo theo.
 Mỗi dòng có tên, phiên bản chính xác đang khóa, giấy phép SPDX của đúng phiên bản đó và phạm vi (`prod`, `dev`, `compile`, `runtime`, `test`, `plugin`, `bom`, `ci`, `build`, `image`...).
-Giấy phép đọc từ lockfile của npm và từ POM của Maven; mã mà một gói mang sẵn trong tệp của nó, cùng giấy phép đầy đủ của gói đó, khai ở `authoring/licenses/bundled.json`; gói cho chọn nhiều giấy phép ghi bằng `OR` và chỉ cần một phương án được OSI công nhận.
+Giấy phép đọc từ lockfile của npm và từ POM của Maven; mã mà một gói mang sẵn trong tệp của nó, cùng giấy phép đầy đủ của gói đó, khai ở `licenses/bundled.json` của `authoring` và `website`; gói cho chọn nhiều giấy phép ghi bằng `OR` và chỉ cần một phương án được OSI công nhận.
 Danh sách OSI nằm ở `.github/licenses/osi-approved.json`, đối chiếu với danh sách SPDX và opensource.org.
 Cột Ngoại lệ nêu lý do khi giấy phép chưa nằm trong danh sách OSI, lấy từ `.github/licenses/dependency-exceptions.json`.
 Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](../DEPENDENCIES.txt); ngoại lệ gộp theo nhóm ở phần "Giấy phép ngoài danh sách OSI" của tệp đó.
@@ -12,13 +12,13 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | Nhóm | Số gói |
 |---|---|
 | npm: frontend | 290 |
-| npm: website | 1365 |
+| npm: website | 1366 |
 | npm: assistant | 79 |
-| npm: authoring | 95 |
+| npm: authoring | 96 |
 | npm: e2e/web | 3 |
-| Mã nhúng trong gói npm của authoring | 9 |
-| Maven: backend | 509 |
-| GitHub Actions | 14 |
+| Mã nhúng trong gói npm | 21 |
+| Maven: backend | 507 |
+| GitHub Actions | 16 |
 | Go: pgschema trong image backend | 16 |
 | Keycloak trong image sso | 438 |
 | ClamAV: phần nhúng trong image clamav | 13 |
@@ -273,12 +273,12 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `prettier` | 3.9.10 | MIT | prod |  |
 | `prop-types` | 15.8.1 | MIT | prod |  |
 | `proxy-disposable` | 1.0.0 | MIT | prod |  |
-| `ra-core` | 5.15.7 | MIT | prod |  |
-| `ra-i18n-polyglot` | 5.15.7 | MIT | prod |  |
-| `ra-language-english` | 5.15.7 | MIT | prod |  |
-| `ra-ui-materialui` | 5.15.7 | MIT | prod |  |
+| `ra-core` | 5.15.8 | MIT | prod |  |
+| `ra-i18n-polyglot` | 5.15.8 | MIT | prod |  |
+| `ra-language-english` | 5.15.8 | MIT | prod |  |
+| `ra-ui-materialui` | 5.15.8 | MIT | prod |  |
 | `react` | 18.3.1 | MIT | prod |  |
-| `react-admin` | 5.15.7 | MIT | prod |  |
+| `react-admin` | 5.15.8 | MIT | prod |  |
 | `react-dom` | 18.3.1 | MIT | prod |  |
 | `react-dropzone` | 14.4.1 | MIT | prod |  |
 | `react-error-boundary` | 4.1.2 | MIT | prod |  |
@@ -919,7 +919,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `css-select` | 5.2.2 | BSD-2-Clause | prod |  |
 | `css-tree` | 2.2.1 | MIT | prod |  |
 | `css-tree` | 2.3.1 | MIT | prod |  |
-| `css-what` | 6.2.2 | BSD-2-Clause | prod |  |
+| `css-what` | 8.1.0 | BSD-2-Clause | prod |  |
 | `cssdb` | 8.12.1 | MIT-0 | prod |  |
 | `cssesc` | 3.0.0 | MIT | prod |  |
 | `cssnano` | 6.1.2 | MIT | prod |  |
@@ -1480,6 +1480,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `range-parser` | 1.2.0 | MIT | prod |  |
 | `range-parser` | 1.2.1 | MIT | prod |  |
 | `range-parser` | 1.3.0 | MIT | prod |  |
+| `rapidoc` | 15.0.0 | MIT | prod |  |
 | `raw-body` | 2.5.3 | MIT | prod |  |
 | `rc` | 1.2.8 | BSD-2-Clause OR MIT OR Apache-2.0 | prod |  |
 | `react` | 19.3.1 | MIT | prod |  |
@@ -1548,8 +1549,8 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `section-matter` | 1.0.0 | MIT | prod |  |
 | `select-hose` | 2.0.0 | MIT | prod |  |
 | `selfsigned` | 5.5.0 | MIT | prod |  |
-| `semver` | 6.3.1 | ISC | prod |  |
-| `semver` | 7.8.5 | ISC | prod |  |
+| `semver` | 6.3.2 | ISC | prod |  |
+| `semver` | 7.8.6 | ISC | prod |  |
 | `semver-diff` | 4.0.0 | MIT | prod |  |
 | `send` | 0.19.2 | MIT | prod |  |
 | `serialize-javascript` | 7.1.4 | BSD-3-Clause | prod |  |
@@ -1658,7 +1659,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `utila` | 0.4.0 | MIT | prod |  |
 | `utility-types` | 3.11.0 | MIT | prod |  |
 | `utils-merge` | 1.0.1 | MIT | prod |  |
-| `uuid` | 8.3.2 | MIT | prod |  |
+| `uuid` | 11.1.1 | MIT | prod |  |
 | `value-equal` | 1.0.1 | MIT | prod |  |
 | `vary` | 1.1.2 | MIT | prod |  |
 | `vfile` | 6.0.3 | MIT | prod |  |
@@ -1746,7 +1747,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `fastq` | 1.20.3 | ISC | prod |  |
 | `find-my-way` | 9.10.0 | MIT | prod |  |
 | `ipaddr.js` | 2.5.0 | MIT | prod |  |
-| `jose` | 6.2.18 | MIT | prod |  |
+| `jose` | 6.2.19 | MIT | prod |  |
 | `json-schema-ref-resolver` | 3.0.1 | MIT | prod |  |
 | `json-schema-resolver` | 3.0.0 | MIT | prod |  |
 | `json-schema-traverse` | 1.0.0 | MIT | prod |  |
@@ -1790,10 +1791,11 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `@fastify/proxy-addr` | 5.1.2 | MIT | prod |  |
 | `@fastify/swagger` | 9.9.5 | MIT | prod |  |
 | `@hono/node-server` | 2.1.11 | MIT | prod |  |
-| `@modelcontextprotocol/client` | 2.4.0 | MIT AND Apache-2.0 | dev |  |
-| `@modelcontextprotocol/core` | 2.4.0 | MIT AND Apache-2.0 | prod |  |
+| `@modelcontextprotocol/client` | 2.5.0 | MIT AND Apache-2.0 | dev |  |
+| `@modelcontextprotocol/core` | 2.5.0 | MIT AND Apache-2.0 | prod |  |
 | `@modelcontextprotocol/node` | 2.1.2 | MIT AND Apache-2.0 | prod |  |
-| `@modelcontextprotocol/server` | 2.4.0 | MIT AND Apache-2.0 | prod |  |
+| `@modelcontextprotocol/server` | 2.5.0 | MIT AND Apache-2.0 | prod |  |
+| `@opentelemetry/api` | 1.9.1 | Apache-2.0 | prod |  |
 | `@pinojs/redact` | 0.4.0 | MIT | prod |  |
 | `@types/node` | 24.19.4 | MIT | dev |  |
 | `@typescript/typescript-aix-ppc64` | 7.0.2 | Apache-2.0 | dev |  |
@@ -1840,7 +1842,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `hono` | 4.13.23 | MIT | prod |  |
 | `ipaddr.js` | 2.5.0 | MIT | prod |  |
 | `isexe` | 2.0.0 | ISC | dev |  |
-| `jose` | 6.2.18 | MIT | prod |  |
+| `jose` | 6.2.19 | MIT | prod |  |
 | `json-schema-ref-resolver` | 3.0.1 | MIT | prod |  |
 | `json-schema-resolver` | 3.0.0 | MIT | prod |  |
 | `json-schema-traverse` | 1.0.0 | MIT | prod |  |
@@ -1881,23 +1883,35 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 
 | Tên | Phiên bản | Giấy phép | Phạm vi | Ngoại lệ |
 |---|---|---|---|---|
-| `@playwright/test` | 1.65.1 | Apache-2.0 | dev |  |
-| `playwright` | 1.65.1 | Apache-2.0 | dev |  |
-| `playwright-core` | 1.65.1 | Apache-2.0 | dev |  |
+| `@playwright/test` | 1.65.2 | Apache-2.0 | dev |  |
+| `playwright` | 1.65.2 | Apache-2.0 | dev |  |
+| `playwright-core` | 1.65.2 | Apache-2.0 | dev |  |
 
-## Mã nhúng trong gói npm của authoring
+## Mã nhúng trong gói npm
 
 | Tên | Phiên bản | Giấy phép | Phạm vi | Ngoại lệ |
 |---|---|---|---|---|
 | `@cfworker/json-schema` | 4.1.1 | MIT | prod |  |
+| `@lit/reactive-element` | 2.1.2 | BSD-3-Clause | prod |  |
+| `@scalar/helpers` | 0.17.1 | MIT | prod |  |
+| `@scalar/json-magic` | 0.19.0 | MIT | prod |  |
+| `@scalar/openapi-parser` | 0.29.21 | MIT | prod |  |
+| `@scalar/openapi-upgrader` | 0.4.8 | MIT | prod |  |
 | `ajv` | 8.18.0 | MIT | prod |  |
 | `ajv-formats` | 3.0.1 | MIT | prod |  |
 | `content-type` | 1.0.5 | MIT | prod |  |
 | `fast-deep-equal` | 3.1.3 | MIT | prod |  |
-| `fast-uri` | 3.1.8 | BSD-3-Clause | prod |  |
+| `fast-uri` | 3.1.9 | BSD-3-Clause | prod |  |
+| `github-slugger` | 2.0.0 | ISC | prod |  |
 | `jose` | 6.2.2 | MIT | dev |  |
 | `json-schema-traverse` | 1.0.0 | MIT | prod |  |
 | `json-schema-typed` | 8.0.2 | BSD-2-Clause | prod |  |
+| `lit` | 3.3.3 | BSD-3-Clause | prod |  |
+| `lit-element` | 4.2.2 | BSD-3-Clause | prod |  |
+| `lit-html` | 3.3.3 | BSD-3-Clause | prod |  |
+| `marked` | 18.2.0 | MIT | prod |  |
+| `microlighter` | 2.2.0 | MIT | prod |  |
+| `yaml` | 2.9.1 | ISC | prod |  |
 
 ## Maven: backend
 
@@ -1913,10 +1927,6 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `com.diffplug.spotless:spotless-lib-extra` | 3.3.1 | Apache-2.0 | plugin |  |
 | `com.diffplug.spotless:spotless-maven-plugin` | 2.46.1 | Apache-2.0 | plugin |  |
 | `com.fasterxml.jackson.core:jackson-annotations` | 2.21 | Apache-2.0 | compile,test,plugin |  |
-| `com.fasterxml.jackson.core:jackson-core` | 2.21.8 | Apache-2.0 | compile |  |
-| `com.fasterxml.jackson.core:jackson-databind` | 2.21.8 | Apache-2.0 | compile |  |
-| `com.fasterxml.jackson.dataformat:jackson-dataformat-yaml` | 2.21.8 | Apache-2.0 | compile |  |
-| `com.fasterxml.jackson.datatype:jackson-datatype-jsr310` | 2.21.8 | Apache-2.0 | compile |  |
 | `com.fasterxml.uuid:java-uuid-generator` | 5.1.0 | Apache-2.0 | compile |  |
 | `com.fasterxml:classmate` | 1.7.3 | Apache-2.0 | compile |  |
 | `com.github.cliftonlabs:json-simple` | 3.0.2 | Apache-2.0 | plugin |  |
@@ -2004,9 +2014,9 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `io.prometheus:prometheus-metrics-exposition-textformats` | 1.7.0 | Apache-2.0 | runtime |  |
 | `io.prometheus:prometheus-metrics-model` | 1.7.0 | Apache-2.0 | compile |  |
 | `io.prometheus:prometheus-metrics-tracer-common` | 1.7.0 | Apache-2.0 | compile |  |
-| `io.swagger.core.v3:swagger-annotations-jakarta` | 2.2.55 | Apache-2.0 | compile |  |
-| `io.swagger.core.v3:swagger-core-jakarta` | 2.2.55 | Apache-2.0 | compile |  |
-| `io.swagger.core.v3:swagger-models-jakarta` | 2.2.55 | Apache-2.0 | compile |  |
+| `io.swagger.core.v3:swagger-annotations` | 3.0.0 | Apache-2.0 | compile |  |
+| `io.swagger.core.v3:swagger-core` | 3.0.0 | Apache-2.0 | compile |  |
+| `io.swagger.core.v3:swagger-models` | 3.0.0 | Apache-2.0 | compile |  |
 | `jakarta.activation:jakarta.activation-api` | 2.1.4 | EDL-1.0 | compile,test |  |
 | `jakarta.annotation:jakarta.annotation-api` | 3.0.0 | EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 | compile,test |  |
 | `jakarta.inject:jakarta.inject-api` | 2.0.1 | Apache-2.0 | runtime,test |  |
@@ -2273,9 +2283,10 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `org.slf4j:slf4j-api` | 1.7.36 | MIT | plugin |  |
 | `org.slf4j:slf4j-api` | 2.0.20 | MIT | compile,test,plugin |  |
 | `org.slf4j:slf4j-simple` | 2.0.20 | MIT | plugin |  |
+| `org.snakeyaml:snakeyaml-engine` | 3.0.1 | Apache-2.0 | compile |  |
 | `org.sonatype.plexus:plexus-build-api` | 0.0.7 | Apache-2.0 | plugin |  |
-| `org.springdoc:springdoc-openapi-starter-common` | 3.2.0 | Apache-2.0 | compile |  |
-| `org.springdoc:springdoc-openapi-starter-webmvc-api` | 3.2.0 | Apache-2.0 | compile |  |
+| `org.springdoc:springdoc-openapi-starter-common` | 3.2.1 | Apache-2.0 | compile |  |
+| `org.springdoc:springdoc-openapi-starter-webmvc-api` | 3.2.1 | Apache-2.0 | compile |  |
 | `org.springframework.boot:spring-boot` | 4.1.3 | Apache-2.0 | compile,test |  |
 | `org.springframework.boot:spring-boot-actuator` | 4.1.3 | Apache-2.0 | compile |  |
 | `org.springframework.boot:spring-boot-actuator-autoconfigure` | 4.1.3 | Apache-2.0 | compile |  |
@@ -2380,38 +2391,39 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `org.xmlresolver:xmlresolver` | 5.3.3 | Apache-2.0 | plugin |  |
 | `org.xmlunit:xmlunit-core` | 2.11.0 | Apache-2.0 | test |  |
 | `org.yaml:snakeyaml` | 2.6 | Apache-2.0 | compile,test |  |
-| `software.amazon.awssdk:annotations` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:arns` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:auth` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:aws-core` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:aws-query-protocol` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:aws-xml-protocol` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:checksums` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:checksums-spi` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:crt-core` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:endpoints-spi` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:eventstream` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:http-auth` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:http-auth-aws` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:http-auth-aws-eventstream` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:http-auth-spi` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:http-client-spi` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:identity-spi` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:json-utils` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:metrics-spi` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:profiles` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:protocol-core` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:regions` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:retries` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:retries-spi` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:s3` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:sdk-core` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:third-party-jackson-core` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:url-connection-client` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:utils` | 2.59.0 | Apache-2.0 | compile |  |
-| `software.amazon.awssdk:utils-lite` | 2.59.0 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:annotations` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:arns` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:auth` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:aws-core` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:aws-query-protocol` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:aws-xml-protocol` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:checksums` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:checksums-spi` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:crt-core` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:endpoints-spi` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:eventstream` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:http-auth` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:http-auth-aws` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:http-auth-aws-eventstream` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:http-auth-spi` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:http-client-spi` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:identity-spi` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:json-utils` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:metrics-spi` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:profiles` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:protocol-core` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:regions` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:retries` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:retries-spi` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:s3` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:sdk-core` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:third-party-jackson-core` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:url-connection-client` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:utils` | 2.59.16 | Apache-2.0 | compile |  |
+| `software.amazon.awssdk:utils-lite` | 2.59.16 | Apache-2.0 | compile |  |
 | `tools.jackson.core:jackson-core` | 3.1.8 | Apache-2.0 | compile,test,plugin |  |
 | `tools.jackson.core:jackson-databind` | 3.1.8 | Apache-2.0 | compile,test,plugin |  |
+| `tools.jackson.dataformat:jackson-dataformat-yaml` | 3.1.8 | Apache-2.0 | compile |  |
 
 ## GitHub Actions
 
@@ -2423,12 +2435,14 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `actions/checkout` | v7.0.1 | MIT | ci |  |
 | `actions/deploy-pages` | v5.0.1 | MIT | ci |  |
 | `actions/setup-java` | v6.3.0 | MIT | ci |  |
-| `actions/setup-node` | v7.1.0 | MIT | ci |  |
+| `actions/setup-node` | v7.2.0 | MIT | ci |  |
 | `actions/upload-artifact` | v7.0.2 | MIT | ci |  |
 | `actions/upload-pages-artifact` | v5.0.0 | MIT | ci |  |
 | `docker/build-push-action` | v7.4.0 | Apache-2.0 | ci |  |
 | `docker/login-action` | v4.8.0 | Apache-2.0 | ci |  |
 | `docker/setup-buildx-action` | v4.4.1 | Apache-2.0 | ci |  |
+| `github/codeql-action/analyze` | v4.39.5 | MIT | ci |  |
+| `github/codeql-action/init` | v4.39.5 | MIT | ci |  |
 | `github/codeql-action/upload-sarif` | v4.39.5 | MIT | ci |  |
 | `ossf/scorecard-action` | v2.6.0 | Apache-2.0 | ci |  |
 
@@ -2919,7 +2933,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | Tên | Phiên bản | Giấy phép | Phạm vi | Ngoại lệ |
 |---|---|---|---|---|
 | `alpine` | 3.24 | MIT | image |  |
-| `apache/apisix` | 3.11.0-debian | Apache-2.0 | image |  |
+| `apache/apisix` | 3.21.0-debian | Apache-2.0 | image |  |
 | `aquasec/trivy` | 0.58.1 | Apache-2.0 | image |  |
 | `chrislusf/seaweedfs` | 4.51 | Apache-2.0 | image |  |
 | `clamav/clamav` | 1.5.4 | GPL-2.0-only | image |  |

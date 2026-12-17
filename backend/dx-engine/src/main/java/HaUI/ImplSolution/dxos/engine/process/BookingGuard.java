@@ -8,7 +8,6 @@ import HaUI.ImplSolution.dxos.engine.exception.ModelValidationException;
 import HaUI.ImplSolution.dxos.model.Booking;
 import HaUI.ImplSolution.dxos.model.Model;
 import HaUI.ImplSolution.dxos.model.Model.Entity;
-import HaUI.ImplSolution.dxos.model.ProcessFamily.State;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -16,7 +15,6 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
@@ -26,9 +24,11 @@ import org.springframework.stereotype.Component;
 public class BookingGuard {
 
   private final JdbcTemplate jdbc;
+  private final OpenRecords open;
 
-  public BookingGuard(JdbcTemplate jdbc) {
+  public BookingGuard(JdbcTemplate jdbc, OpenRecords open) {
     this.jdbc = jdbc;
+    this.open = open;
   }
 
   // Checks a record about to be created (selfId null) or changed. Values holds the fields being
@@ -72,12 +72,6 @@ public class BookingGuard {
     Entity target = model.entity(entity.field(booking.resource()).orElseThrow().to()).orElseThrow();
     jdbc.queryForList(
         "SELECT id FROM " + Sql.table(model, target) + " WHERE id = ? FOR UPDATE", resource);
-    List<String> open =
-        entity.process().definition().states().stream()
-            .filter(state -> !state.terminal())
-            .map(State::name)
-            .map(Sql::literal)
-            .collect(Collectors.toList());
     List<Map<String, Object>> overlapping =
         jdbc.queryForList(
             "SELECT "
@@ -92,9 +86,9 @@ public class BookingGuard {
                 + Sql.ident(booking.starts())
                 + " < ? AND "
                 + Sql.ident(booking.ends())
-                + " > ? AND status IN ("
-                + String.join(", ", open)
-                + ") AND id <> ?",
+                + " > ? AND "
+                + open.condition(model, entity, "")
+                + " AND id <> ?",
             resource,
             ends,
             starts,

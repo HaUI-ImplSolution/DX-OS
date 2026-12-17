@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
+# SPDX-License-Identifier: Apache-2.0
+arazzo: 1.0.1
+info:
+  title: Return request flow
+  version: 1.0.0
+sourceDescriptions:
+  - {name: api, url: ./openapi.json, type: openapi}
+workflows:
+  - workflowId: return-approved
+    summary: A return is approved by the store
+    steps:
+      - stepId: add
+        operationId: createProduct
+        x-dxos-role: STORE_STAFF
+        requestBody:
+          payload: {code: P-01, name: Kettle}
+        successCriteria:
+          - condition: $statusCode == 201
+        outputs:
+          id: $response.body#/data/id
+      - stepId: ask
+        operationId: createReturnRequest
+        x-dxos-role: CUSTOMER
+        requestBody:
+          payload: {product: $steps.add.outputs.id, receipt: R-100, kind: Trả hàng, quantity: 1, reason: Broken lid}
+        successCriteria:
+          - condition: $statusCode == 201
+          - condition: $response.body#/data/status == 'submitted'
+        outputs:
+          id: $response.body#/data/id
+      - stepId: approve
+        operationId: actionReturnRequestApprove
+        x-dxos-role: STORE_STAFF
+        parameters:
+          - {name: id, in: path, value: $steps.ask.outputs.id}
+        successCriteria:
+          - condition: $response.body#/data/status == 'approved'

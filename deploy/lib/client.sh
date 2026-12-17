@@ -504,6 +504,6 @@ Written to $env_file ($wrote new client(s)); keep this file out of git.
 Give the service of your application these two lines in its docker-compose.yml:
     env_file: $(basename "$env_file")
     extra_hosts: ["host.docker.internal:host-gateway"]
-The address in DXOS_BASE_URL is $(grep -E '^DXOS_BASE_URL=' "$env_file" | tail -n1 | cut -d= -f2-); use the address of this machine instead when the application runs elsewhere.
+The address in DXOS_BASE_URL is $(grep -E '^DXOS_BASE_URL=' "$env_file" | tail -n1 | cut -d= -f2-). When the application runs on another machine, set PUBLIC_HOST in deploy/.env to the address of this machine and use that address.
 EOF
 }

@@ -34,6 +34,12 @@ p99 is only reported and is not used to decide a pass.
   - APISIX: 384 MB.
   - SeaweedFS and monitor: 256 MB.
   - Frontend and portal: 32 MB.
+
+> [!WARNING]
+> The gateway runs one worker for each core of the machine, also when the container is pinned to fewer cores.
+> APISIX 3.21 peaks at about 470 MiB with 100 connections on a 12-core machine and about 116 MiB with 2 workers, so 384 MB is not enough on a 12-core machine.
+> The figures below were measured on APISIX 3.11.
+
 - The measured model has one entity `ticket` with the `work_item` workflow family, 10 submitters and 5 handlers.
 - Each virtual user loops: create a record, list the open records with a filter, take the first action of the workflow, read the history, list their own records.
 - Before each concurrency level, the data is brought back to exactly 10,000 records; each level warms up for 30 seconds and then measures for 60 seconds.

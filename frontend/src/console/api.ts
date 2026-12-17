@@ -40,6 +40,7 @@ export interface Plan {
   questions: string[];
   violations: Violation[];
   openRecords: Record<string, number>;
+  labels: Record<string, string>;
   impacts: Impact[];
   statements: string[];
 }
@@ -60,6 +61,8 @@ export interface AppliedModel {
   applied_at: string;
   // An apply of the model runs or stopped before it finished, so its users cannot use it.
   held: boolean;
+  // The model can be read but not written until it is reopened.
+  retired: boolean;
   // The project the model belongs to; null while it is unclassified.
   project: string | null;
   // The stored version fails the checks of this release, so the model is not running; problems says why.
@@ -83,6 +86,7 @@ export interface Template {
   family: string;
   description: string;
   content: string;
+  scenario: string | null;
 }
 
 export interface FamilyState {
@@ -284,7 +288,7 @@ export const listTemplates = () => request<Template[]>("/models/templates");
 export const listVersions = (model: string) =>
   request<AppliedVersion[]>(`/models/${model}/versions`);
 export const getVersion = (model: string, version: number) =>
-  request<{ version: number; content: string }>(`/models/${model}/versions/${version}`);
+  request<{ version: number; content: string; scenario: string | null }>(`/models/${model}/versions/${version}`);
 export const listRuns = (model: string) => request<Run[]>(`/models/${model}/runs`);
 
 // The texts of a plan are the backend's own; they are read in the language of the interface.
@@ -304,6 +308,31 @@ export const applyModel = (text: string, base?: number, accept?: string) =>
 
 export const resumeModel = (model: string) => request<Applied>(`/models/${model}/resume`, { method: "POST" });
 export const abandonModel = (model: string) => request<Applied>(`/models/${model}/abandon`, { method: "POST" });
+
+// What removing a model would take away; rejections lists what stands in the way.
+export interface RemovalPlan {
+  model: string;
+  version: number;
+  retired: boolean;
+  records: Record<string, number>;
+  openRecords: Record<string, number>;
+  files: number;
+  clients: string[];
+  holders: number;
+  drafts: number;
+  rejections: string[];
+  // The label of each entity of the model, by name.
+  labels: Record<string, string>;
+}
+
+export const retireModel = (model: string) => request<Applied>(`/models/${model}/retire`, { method: "POST" });
+export const reopenModel = (model: string) => request<Applied>(`/models/${model}/reopen`, { method: "POST" });
+export const planRemove = async (model: string): Promise<RemovalPlan> => {
+  const plan = await request<RemovalPlan>(`/models/${model}/remove/plan`, { method: "POST" });
+  return { ...plan, rejections: plan.rejections.map((text) => translateBackend(text)) };
+};
+export const removeModel = (model: string) =>
+  request<Applied>(`/models/${model}/remove${query({ confirm: model })}`, { method: "POST" });
 
 export const planRollback = async (model: string) =>
   readable(await request<Plan>(`/models/${model}/rollback/plan`, { method: "POST" }));
@@ -478,6 +507,8 @@ export interface Draft {
   closedAt: string | null;
   appliedVersion: number | null;
   content: string | null;
+  // The Arazzo file that tests the model, null when there is none.
+  scenario: string | null;
 }
 
 export interface DraftPage {
@@ -505,6 +536,13 @@ export interface FieldFacts {
   max: string | null;
   pattern: string | null;
   format: string | null;
+  // The condition the record must meet for the field to hold a value.
+  validWhen: string | null;
+  // The text that works out a calculated field.
+  formula: string | null;
+  // What a field adds up or counts from the records that belong to this one, and where a field copies from.
+  rollup: string | null;
+  copy: string | null;
 }
 
 export interface EntityFacts {
@@ -514,6 +552,8 @@ export interface EntityFacts {
   // The scope of every role that reaches the entity.
   access: Record<string, string>;
   ownerVia: string | null;
+  // Records are still added after the record it belongs to is closed.
+  addsAfterClose: boolean;
   // The working calendar of the deadline, null for round the clock.
   calendar: string | null;
   workingDays: boolean;
@@ -571,11 +611,21 @@ export const reviewDraft = async (id: number) => {
   };
 };
 // base is the version of the model the file was written on; left out, the one that runs now.
-export const createDraft = (content: string, base?: number) =>
-  request<Draft>("/model-drafts", json("POST", { content, source: "console", base }));
+// A scenario that no longer fits the file is left out, so the draft is still saved.
+export async function createDraft(content: string, base?: number, scenario?: string): Promise<Draft> {
+  const create = (kept?: string) => request<Draft>("/model-drafts", json("POST", { content, source: "console", base, scenario: kept }));
+  if (!scenario) return create();
+  try {
+    return await create(scenario);
+  } catch {
+    return create();
+  }
+}
+export const saveModelScenario = (model: string, scenario: string) =>
+  request<void>(`/models/${model}/scenario`, yaml("PUT", scenario));
 // base left out keeps the version the draft was written on.
-export const saveDraft = (id: number, content: string, revision: number, base?: number) =>
-  request<Draft>(`/model-drafts/${id}`, json("PUT", { content, revision, base }));
+export const saveDraft = (id: number, content: string, revision: number, base?: number, scenario?: string) =>
+  request<Draft>(`/model-drafts/${id}`, json("PUT", { content, revision, base, scenario }));
 export const discardDraft = (id: number) => request<Draft>(`/model-drafts/${id}`, { method: "DELETE" });
 export const applyDraft = (id: number, revision: number, accept?: string) =>
   request<Applied>(`/model-drafts/${id}/apply${query({ revision, accept })}`, { method: "POST" });
@@ -616,3 +666,44 @@ export const endAgentSession = (session: AgentSession) =>
   request<void>(`/agent-sessions/${encodeURIComponent(session.id)}?user=${encodeURIComponent(session.userId)}`, { method: "DELETE" });
 
 export const disconnectAgents = (userId: string) => request<void>(`/agent-sessions?user=${encodeURIComponent(userId)}`, { method: "DELETE" });
+
+// A trial run of a draft: the draft built under a temporary name, thrown away when it ends.
+export interface Trial {
+  id: string;
+  model: string;
+  expiresAt: string;
+  roles: string[];
+  // The operationId of each entity.
+  operations: Record<string, string[]>;
+}
+
+export interface TrialCall {
+  status: number;
+  success: boolean;
+  message: string | null;
+  reason: string | null;
+  data: unknown;
+}
+
+export interface ScenarioStep {
+  id: string;
+  operationId: string;
+  role: string;
+  status: number;
+  ok: boolean;
+  problem: string | null;
+  // The comparison of a criterion that did not hold, null for any other failure.
+  mismatch: { expression: string; operator: string; expected: unknown; actual: unknown } | null;
+}
+
+export interface ScenarioReport {
+  ok: boolean;
+  workflows: { id: string; ok: boolean; steps: ScenarioStep[] }[];
+}
+
+export const startTrial = (draftId: number) => request<Trial>(`/model-drafts/${draftId}/trials`, { method: "POST" });
+export const closeTrial = (id: string) => request<null>(`/model-trials/${id}`, { method: "DELETE" });
+export const callTrial = (id: string, role: string, operationId: string, parameters: Record<string, string>, body: unknown) =>
+  request<TrialCall>(`/model-trials/${id}/calls`, json("POST", { role, operationId, parameters, body }));
+export const runDraftScenario = (draftId: number) =>
+  request<ScenarioReport>(`/model-drafts/${draftId}/scenario/run`, { method: "POST" });

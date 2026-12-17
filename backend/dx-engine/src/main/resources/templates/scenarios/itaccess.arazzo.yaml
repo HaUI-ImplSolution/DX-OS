@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
+# SPDX-License-Identifier: Apache-2.0
+arazzo: 1.0.1
+info:
+  title: Access request flow
+  version: 1.0.0
+sourceDescriptions:
+  - {name: api, url: ./openapi.json, type: openapi}
+workflows:
+  - workflowId: access-approved
+    summary: An access request is approved by IT
+    steps:
+      - stepId: ask
+        operationId: createAccessRequest
+        x-dxos-role: EMPLOYEE
+        requestBody:
+          payload: {access_group: VPN_USERS, reason: Remote work}
+        successCriteria:
+          - condition: $statusCode == 201
+          - condition: $response.body#/data/status == 'submitted'
+        outputs:
+          id: $response.body#/data/id
+      - stepId: approve
+        operationId: actionAccessRequestApprove
+        x-dxos-role: IT_ADMIN
+        parameters:
+          - {name: id, in: path, value: $steps.ask.outputs.id}
+        successCriteria:
+          - condition: $response.body#/data/status == 'approved'

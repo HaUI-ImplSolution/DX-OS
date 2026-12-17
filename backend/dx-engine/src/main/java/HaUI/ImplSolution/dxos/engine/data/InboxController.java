@@ -12,9 +12,11 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Supplier;
 import java.util.function.ToLongBiFunction;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -58,7 +60,7 @@ public class InboxController {
       description =
           "Records in a state the handler role of the caller can act on, within the"
               + " rows it reaches and held by nobody else, and the caller's own records waiting for"
-              + " them, on every applied model. A record that was just created, resubmitted or reopened"
+              + " them, on every applied model that is not retired. A record that was just created, resubmitted or reopened"
               + " comes before one that has waited unchanged. page starts at 0 and size is at most "
               + MAX_SIZE
               + ". overdue counts every waiting record past its deadline, whatever the page.")
@@ -68,11 +70,12 @@ public class InboxController {
         merged(
             page,
             size,
+            this::actionable,
             data::countWaiting,
             data::waiting,
             Comparator.comparing((Item item) -> !item.overdue()).thenComparing(newestFirst()));
     long overdue = 0;
-    for (Model model : registry.all()) {
+    for (Model model : actionable()) {
       for (Entity entity : model.entities().values()) {
         overdue += data.countWaitingOverdue(model, entity);
       }
@@ -98,7 +101,12 @@ public class InboxController {
   public ApiResponse<PageResponse<Item>> mine(
       @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "50") int size) {
     return ApiResponse.success(
-        merged(page, size, data::countCreated, data::created, newestFirst()));
+        merged(page, size, registry::all, data::countCreated, data::created, newestFirst()));
+  }
+
+  // A retired model takes no action, so nothing of it waits for anyone.
+  private List<Model> actionable() {
+    return registry.all().stream().filter(model -> !registry.isRetired(model.name())).toList();
   }
 
   private static Comparator<Item> newestFirst() {
@@ -114,13 +122,14 @@ public class InboxController {
   private PageResponse<Item> merged(
       int page,
       int size,
+      Supplier<Collection<Model>> models,
       ToLongBiFunction<Model, Entity> counted,
       Rows rows,
       Comparator<Item> order) {
     int limit = Math.max(1, Math.min(size, MAX_SIZE));
     long first = (long) Math.max(0, page) * limit;
     long total = 0;
-    for (Model model : registry.all()) {
+    for (Model model : models.get()) {
       for (Entity entity : model.entities().values()) {
         total += counted.applyAsLong(model, entity);
       }
@@ -129,7 +138,7 @@ public class InboxController {
     // A page past the end needs no rows.
     if (first < total) {
       int upto = (int) Math.min(first + limit, Integer.MAX_VALUE);
-      for (Model model : registry.all()) {
+      for (Model model : models.get()) {
         for (Entity entity : model.entities().values()) {
           rows.of(model, entity, upto).forEach(row -> items.add(item(model, entity, row)));
         }

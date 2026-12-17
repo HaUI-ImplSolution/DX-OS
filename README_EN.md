@@ -49,7 +49,8 @@ Details are in [`ROADMAP.md`](./ROADMAP.md) (Vietnamese).
 
 - **One file builds the whole system:** data tables, accounts, roles, workflow, screens and API documentation are all generated from the model file.
 - **AI drafts, people decide:** describe the need in words or connect your own AI assistant to write a draft; the AI can only save a draft, and the right to apply always stays with a person.
-- **Change the business while it runs:** preview the impact and the risk level, keep the existing data, go back to the previous version.
+- **Try before you apply:** run a draft as each role and check it with a ready-made scenario, without touching the real records.
+- **Change the business while it runs:** preview the impact and the risk level, keep the existing data, go back to the previous version, retire or remove a model when it is no longer needed.
 - **A workflow and permissions that cannot be bypassed:** a status changes only through the workflow, nobody approves their own record, an overdue record is reported and escalated; each person sees only the rows that belong to their own work.
 - **History that cannot be edited quietly:** if anyone edits, deletes or inserts a row, one command points to that exact row.
 - **Connect to other systems:** every change is reported outside with a signature, and each model has its own API documentation.
@@ -121,9 +122,8 @@ How to walk through one round of filing, handling and approving is in [`docs/01_
 **Product**
 
 - The business assistant only suggests a value for one field, and the user confirms before saving; it works for a few of the shipped templates, a new business needs its own data and training, its accuracy was measured on sentences the team wrote and not on real cases, and there is no question answering over internal knowledge.
-- Authoring a model with AI needs an AI service or the agent of the user, and the platform ships neither; a draft can miss the intent, so whoever applies it has to read it, and a draft cannot be tried out before applying.
+- Authoring a model with AI needs an AI service or the agent of the user, and the platform ships neither; a draft can miss the intent, so whoever applies it has to read it and should try the draft out before applying.
 - An install runs on one machine with Docker Compose and the core does not run as several replicas; Windows users run the Linux version in WSL2 with Docker Desktop.
-- Some model changes, such as deadlines, states and actions, can be applied only when the entity has no case in progress; the plan says so beforehand and refuses the change otherwise.
 - The tamper-evident history detects edits and does not prevent them; someone who can edit both the database and the file store is exposed only by comparing with the hash a webhook receiver has kept.
 - Search covers the text fields of a case only, not the content of attached files.
 - A change to the role of a signed-in user takes effect after about 5 minutes at most.

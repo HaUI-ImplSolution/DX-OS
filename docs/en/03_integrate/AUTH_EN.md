@@ -27,6 +27,10 @@ Passing the variables to Docker Compose is in [Connect your application to DX-OS
 | Grant type | `client_credentials` |
 | Answer | `access_token`, `expires_in` (300 seconds), `token_type` of `Bearer` |
 
+> [!IMPORTANT]
+> `DXOS_BASE_URL` must be the public address (`GATEWAY_PUBLIC_URL`); an application on the same machine can also use `localhost` and `host.docker.internal`.
+> The gateway answers `401` to a token obtained through another address.
+
 > [!TIP]
 > A token lives for 300 seconds.
 > Get a new one when it is about to expire, or when you get `401`, and call again.

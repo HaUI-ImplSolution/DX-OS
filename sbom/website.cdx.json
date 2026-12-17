@@ -3,15 +3,15 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
   "version": 1,
-  "serialNumber": "urn:uuid:c2f72d61-9493-49dd-890a-71ecd5930eb0",
+  "serialNumber": "urn:uuid:11a93db6-ab30-4937-8126-8a829999c20d",
   "metadata": {
-    "timestamp": "2026-12-14T13:10:52.478Z",
+    "timestamp": "2026-12-15T01:50:19.869Z",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "npm",
-          "version": "9.2.0"
+          "version": "11.16.0"
         },
         {
           "type": "application",
@@ -59,7 +59,7 @@
           "type": "library",
           "name": "cyclonedx-library",
           "group": "@cyclonedx",
-          "version": "10.5.1",
+          "version": "10.4.0",
           "author": "Jan Kowalleck",
           "description": "Core functionality of CycloneDX for JavaScript (Node.js or WebBrowser).",
           "licenses": [
@@ -112,7 +112,7 @@
       "properties": [
         {
           "name": "cdx:npm:package:constraint:engine:node",
-          "value": ">=20.0"
+          "value": ">=20.19"
         },
         {
           "name": "cdx:npm:package:private",
@@ -773,6 +773,57 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/prism-react-renderer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rapidoc",
+      "version": "15.0.0",
+      "bom-ref": "dx-os-docs@2.3.0|rapidoc@15.0.0",
+      "author": "Mrinmoy Majumdar",
+      "description": "RapiDoc: interactive API reference web components for OpenAPI and Arazzo (<rapi-doc>, <rapi-doc-mini>, <rapi-flow>), with Try, an in-browser mock and MCP server export",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/rapidoc@15.0.0",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/rapi-doc/RapiDoc.git#packages/rapidoc",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://rapidocui.com",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/rapi-doc/RapiDoc/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/rapidoc/-/rapidoc-15.0.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "0208eeaa3e5d1a37ecbf6f4e32e5791e93bf4000234ad63327fa6a7e5593d8d9586e63f86ad5ccf71cf41233814716fffbf11d9a2220f8ad384d7a8fdf51b94b"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/rapidoc"
         }
       ]
     },
@@ -2888,8 +2939,8 @@
     {
       "type": "library",
       "name": "semver",
-      "version": "7.8.5",
-      "bom-ref": "dx-os-docs@2.3.0|semver@7.8.5",
+      "version": "7.8.6",
+      "bom-ref": "dx-os-docs@2.3.0|semver@7.8.6",
       "author": "GitHub Inc.",
       "description": "The semantic version parser used by npm.",
       "licenses": [
@@ -2900,7 +2951,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/semver@7.8.5",
+      "purl": "pkg:npm/semver@7.8.6",
       "externalReferences": [
         {
           "url": "git+https://github.com/npm/node-semver.git",
@@ -2918,15 +2969,9 @@
           "comment": "as detected from PackageJson property \"bugs.url\""
         },
         {
-          "url": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
+          "url": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
           "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "63bfca0ec6fc2e3a28669c1aa86cae94ee8342592c8029dc7211c693eb19218e1206f52870c044147e54af57c8e1d57e26f974c3a723bee71a222e34a6e462a0"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+          "comment": "as detected from npm-ls property \"resolved\""
         }
       ],
       "properties": [
@@ -5859,8 +5904,8 @@
         {
           "type": "library",
           "name": "semver",
-          "version": "6.3.1",
-          "bom-ref": "dx-os-docs@2.3.0|@babel/core@7.29.7|semver@6.3.1",
+          "version": "6.3.2",
+          "bom-ref": "dx-os-docs@2.3.0|@babel/helper-create-class-features-plugin@7.29.12|semver@6.3.2",
           "author": "GitHub Inc.",
           "description": "The semantic version parser used by npm.",
           "licenses": [
@@ -5871,7 +5916,7 @@
               }
             }
           ],
-          "purl": "pkg:npm/semver@6.3.1",
+          "purl": "pkg:npm/semver@6.3.2",
           "externalReferences": [
             {
               "url": "git+https://github.com/npm/node-semver.git",
@@ -5889,21 +5934,15 @@
               "comment": "as detected from PackageJson property \"bugs.url\""
             },
             {
-              "url": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+              "url": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
               "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "051ed5bc30951cefaadb10445ac9314ba0c9135a919dbec3c7352ba206fbd425a849f89c07162c88019df8a9749a6abf329ac6f7202b464cab4314cee978cccc"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+              "comment": "as detected from npm-ls property \"resolved\""
             }
           ],
           "properties": [
             {
               "name": "cdx:npm:package:path",
-              "value": "node_modules/@babel/core/node_modules/semver"
+              "value": "node_modules/@babel/helper-create-class-features-plugin/node_modules/semver"
             }
           ]
         }
@@ -6075,8 +6114,8 @@
         {
           "type": "library",
           "name": "semver",
-          "version": "6.3.1",
-          "bom-ref": "dx-os-docs@2.3.0|@babel/plugin-transform-runtime@7.29.7|semver@6.3.1",
+          "version": "6.3.2",
+          "bom-ref": "dx-os-docs@2.3.0|@babel/helper-create-class-features-plugin@7.29.12|semver@6.3.2",
           "author": "GitHub Inc.",
           "description": "The semantic version parser used by npm.",
           "licenses": [
@@ -6087,7 +6126,7 @@
               }
             }
           ],
-          "purl": "pkg:npm/semver@6.3.1",
+          "purl": "pkg:npm/semver@6.3.2",
           "externalReferences": [
             {
               "url": "git+https://github.com/npm/node-semver.git",
@@ -6105,21 +6144,15 @@
               "comment": "as detected from PackageJson property \"bugs.url\""
             },
             {
-              "url": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+              "url": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
               "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "051ed5bc30951cefaadb10445ac9314ba0c9135a919dbec3c7352ba206fbd425a849f89c07162c88019df8a9749a6abf329ac6f7202b464cab4314cee978cccc"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+              "comment": "as detected from npm-ls property \"resolved\""
             }
           ],
           "properties": [
             {
               "name": "cdx:npm:package:path",
-              "value": "node_modules/@babel/plugin-transform-runtime/node_modules/semver"
+              "value": "node_modules/@babel/helper-create-class-features-plugin/node_modules/semver"
             }
           ]
         }
@@ -6234,8 +6267,8 @@
         {
           "type": "library",
           "name": "semver",
-          "version": "6.3.1",
-          "bom-ref": "dx-os-docs@2.3.0|@babel/preset-env@7.29.7|semver@6.3.1",
+          "version": "6.3.2",
+          "bom-ref": "dx-os-docs@2.3.0|@babel/helper-create-class-features-plugin@7.29.12|semver@6.3.2",
           "author": "GitHub Inc.",
           "description": "The semantic version parser used by npm.",
           "licenses": [
@@ -6246,7 +6279,7 @@
               }
             }
           ],
-          "purl": "pkg:npm/semver@6.3.1",
+          "purl": "pkg:npm/semver@6.3.2",
           "externalReferences": [
             {
               "url": "git+https://github.com/npm/node-semver.git",
@@ -6264,21 +6297,15 @@
               "comment": "as detected from PackageJson property \"bugs.url\""
             },
             {
-              "url": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+              "url": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
               "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "051ed5bc30951cefaadb10445ac9314ba0c9135a919dbec3c7352ba206fbd425a849f89c07162c88019df8a9749a6abf329ac6f7202b464cab4314cee978cccc"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+              "comment": "as detected from npm-ls property \"resolved\""
             }
           ],
           "properties": [
             {
               "name": "cdx:npm:package:path",
-              "value": "node_modules/@babel/preset-env/node_modules/semver"
+              "value": "node_modules/@babel/helper-create-class-features-plugin/node_modules/semver"
             }
           ]
         }
@@ -22459,8 +22486,8 @@
         {
           "type": "library",
           "name": "semver",
-          "version": "6.3.1",
-          "bom-ref": "dx-os-docs@2.3.0|@babel/helper-compilation-targets@7.29.7|semver@6.3.1",
+          "version": "6.3.2",
+          "bom-ref": "dx-os-docs@2.3.0|@babel/helper-create-class-features-plugin@7.29.12|semver@6.3.2",
           "author": "GitHub Inc.",
           "description": "The semantic version parser used by npm.",
           "licenses": [
@@ -22471,7 +22498,7 @@
               }
             }
           ],
-          "purl": "pkg:npm/semver@6.3.1",
+          "purl": "pkg:npm/semver@6.3.2",
           "externalReferences": [
             {
               "url": "git+https://github.com/npm/node-semver.git",
@@ -22489,21 +22516,15 @@
               "comment": "as detected from PackageJson property \"bugs.url\""
             },
             {
-              "url": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+              "url": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
               "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "051ed5bc30951cefaadb10445ac9314ba0c9135a919dbec3c7352ba206fbd425a849f89c07162c88019df8a9749a6abf329ac6f7202b464cab4314cee978cccc"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+              "comment": "as detected from npm-ls property \"resolved\""
             }
           ],
           "properties": [
             {
               "name": "cdx:npm:package:path",
-              "value": "node_modules/@babel/helper-compilation-targets/node_modules/semver"
+              "value": "node_modules/@babel/helper-create-class-features-plugin/node_modules/semver"
             }
           ]
         }
@@ -23326,8 +23347,8 @@
         {
           "type": "library",
           "name": "semver",
-          "version": "6.3.1",
-          "bom-ref": "dx-os-docs@2.3.0|babel-plugin-polyfill-corejs2@0.4.17|semver@6.3.1",
+          "version": "6.3.2",
+          "bom-ref": "dx-os-docs@2.3.0|@babel/helper-create-class-features-plugin@7.29.12|semver@6.3.2",
           "author": "GitHub Inc.",
           "description": "The semantic version parser used by npm.",
           "licenses": [
@@ -23338,7 +23359,7 @@
               }
             }
           ],
-          "purl": "pkg:npm/semver@6.3.1",
+          "purl": "pkg:npm/semver@6.3.2",
           "externalReferences": [
             {
               "url": "git+https://github.com/npm/node-semver.git",
@@ -23356,21 +23377,15 @@
               "comment": "as detected from PackageJson property \"bugs.url\""
             },
             {
-              "url": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+              "url": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
               "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "051ed5bc30951cefaadb10445ac9314ba0c9135a919dbec3c7352ba206fbd425a849f89c07162c88019df8a9749a6abf329ac6f7202b464cab4314cee978cccc"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+              "comment": "as detected from npm-ls property \"resolved\""
             }
           ],
           "properties": [
             {
               "name": "cdx:npm:package:path",
-              "value": "node_modules/babel-plugin-polyfill-corejs2/node_modules/semver"
+              "value": "node_modules/@babel/helper-create-class-features-plugin/node_modules/semver"
             }
           ]
         }
@@ -44310,9 +44325,9 @@
     {
       "type": "library",
       "name": "uuid",
-      "version": "8.3.2",
-      "bom-ref": "dx-os-docs@2.3.0|uuid@8.3.2",
-      "description": "RFC4122 (v1, v4, and v5) UUIDs",
+      "version": "11.1.1",
+      "bom-ref": "dx-os-docs@2.3.0|uuid@11.1.1",
+      "description": "RFC9562 UUIDs",
       "licenses": [
         {
           "license": {
@@ -44321,7 +44336,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/uuid@8.3.2",
+      "purl": "pkg:npm/uuid@11.1.1",
       "externalReferences": [
         {
           "url": "git+https://github.com/uuidjs/uuid.git",
@@ -44339,15 +44354,9 @@
           "comment": "as detected from PackageJson property \"bugs.url\""
         },
         {
-          "url": "https://registry.npmjs.org/uuid/-/uuid-8.3.2.tgz",
+          "url": "https://registry.npmjs.org/uuid/-/uuid-11.1.1.tgz",
           "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "f8d62cd9078c5b2f865853849bdc679fa1c20e9d25ed0043ee697cccb52627ef77439345d0da1c12b9f09139175453625f7fdfa42e9a7d2f0385bfe0cfb47b7a"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+          "comment": "as detected from npm-ls property \"resolved\""
         }
       ],
       "properties": [
@@ -51455,8 +51464,8 @@
     {
       "type": "library",
       "name": "css-what",
-      "version": "6.2.2",
-      "bom-ref": "dx-os-docs@2.3.0|css-what@6.2.2",
+      "version": "8.1.0",
+      "bom-ref": "dx-os-docs@2.3.0|css-what@8.1.0",
       "author": "Felix Böhm",
       "description": "a CSS selector parser",
       "licenses": [
@@ -51467,7 +51476,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/css-what@6.2.2",
+      "purl": "pkg:npm/css-what@8.1.0",
       "externalReferences": [
         {
           "url": "git+https://github.com/fb55/css-what.git",
@@ -51485,21 +51494,15 @@
           "comment": "as detected from PackageJson property \"bugs.url\""
         },
         {
-          "url": "https://registry.npmjs.org/css-what/-/css-what-6.2.2.tgz",
+          "url": "https://registry.npmjs.org/css-what/-/css-what-8.1.0.tgz",
           "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "bbf3b7bf06e9b7384cb372f57d013cd9948b1d041fb68e60c99cf0b5e54813279a63915ced1e1d6a917f06f46849815ea9f064e26d15d5569fab93e3bf6e70bc"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+          "comment": "as detected from npm-ls property \"resolved\""
         }
       ],
       "properties": [
         {
           "name": "cdx:npm:package:constraint:engine:node",
-          "value": ">= 6"
+          "value": ">=20.19.0"
         },
         {
           "name": "cdx:npm:package:path",
@@ -52107,8 +52110,8 @@
         {
           "type": "library",
           "name": "semver",
-          "version": "6.3.1",
-          "bom-ref": "dx-os-docs@2.3.0|@babel/helper-create-regexp-features-plugin@7.29.10|semver@6.3.1",
+          "version": "6.3.2",
+          "bom-ref": "dx-os-docs@2.3.0|@babel/helper-create-class-features-plugin@7.29.12|semver@6.3.2",
           "author": "GitHub Inc.",
           "description": "The semantic version parser used by npm.",
           "licenses": [
@@ -52119,7 +52122,7 @@
               }
             }
           ],
-          "purl": "pkg:npm/semver@6.3.1",
+          "purl": "pkg:npm/semver@6.3.2",
           "externalReferences": [
             {
               "url": "git+https://github.com/npm/node-semver.git",
@@ -52137,21 +52140,15 @@
               "comment": "as detected from PackageJson property \"bugs.url\""
             },
             {
-              "url": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+              "url": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
               "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "051ed5bc30951cefaadb10445ac9314ba0c9135a919dbec3c7352ba206fbd425a849f89c07162c88019df8a9749a6abf329ac6f7202b464cab4314cee978cccc"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+              "comment": "as detected from npm-ls property \"resolved\""
             }
           ],
           "properties": [
             {
               "name": "cdx:npm:package:path",
-              "value": "node_modules/@babel/helper-create-regexp-features-plugin/node_modules/semver"
+              "value": "node_modules/@babel/helper-create-class-features-plugin/node_modules/semver"
             }
           ]
         }
@@ -52272,8 +52269,8 @@
         {
           "type": "library",
           "name": "semver",
-          "version": "6.3.1",
-          "bom-ref": "dx-os-docs@2.3.0|@babel/helper-create-class-features-plugin@7.29.12|semver@6.3.1",
+          "version": "6.3.2",
+          "bom-ref": "dx-os-docs@2.3.0|@babel/helper-create-class-features-plugin@7.29.12|semver@6.3.2",
           "author": "GitHub Inc.",
           "description": "The semantic version parser used by npm.",
           "licenses": [
@@ -52284,7 +52281,7 @@
               }
             }
           ],
-          "purl": "pkg:npm/semver@6.3.1",
+          "purl": "pkg:npm/semver@6.3.2",
           "externalReferences": [
             {
               "url": "git+https://github.com/npm/node-semver.git",
@@ -52302,15 +52299,9 @@
               "comment": "as detected from PackageJson property \"bugs.url\""
             },
             {
-              "url": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+              "url": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
               "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "051ed5bc30951cefaadb10445ac9314ba0c9135a919dbec3c7352ba206fbd425a849f89c07162c88019df8a9749a6abf329ac6f7202b464cab4314cee978cccc"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+              "comment": "as detected from npm-ls property \"resolved\""
             }
           ],
           "properties": [
@@ -76683,6 +76674,251 @@
           "value": "node_modules/yocto-queue"
         }
       ]
+    },
+    {
+      "type": "library",
+      "name": "reactive-element",
+      "group": "@lit",
+      "version": "2.1.2",
+      "bom-ref": "bundled:@lit/reactive-element@2.1.2",
+      "purl": "pkg:npm/%40lit/reactive-element@2.1.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "dxos:bundled-in",
+          "value": "rapidoc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "helpers",
+      "group": "@scalar",
+      "version": "0.17.1",
+      "bom-ref": "bundled:@scalar/helpers@0.17.1",
+      "purl": "pkg:npm/%40scalar/helpers@0.17.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "dxos:bundled-in",
+          "value": "rapidoc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "json-magic",
+      "group": "@scalar",
+      "version": "0.19.0",
+      "bom-ref": "bundled:@scalar/json-magic@0.19.0",
+      "purl": "pkg:npm/%40scalar/json-magic@0.19.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "dxos:bundled-in",
+          "value": "rapidoc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "openapi-parser",
+      "group": "@scalar",
+      "version": "0.29.21",
+      "bom-ref": "bundled:@scalar/openapi-parser@0.29.21",
+      "purl": "pkg:npm/%40scalar/openapi-parser@0.29.21",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "dxos:bundled-in",
+          "value": "rapidoc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "openapi-upgrader",
+      "group": "@scalar",
+      "version": "0.4.8",
+      "bom-ref": "bundled:@scalar/openapi-upgrader@0.4.8",
+      "purl": "pkg:npm/%40scalar/openapi-upgrader@0.4.8",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "dxos:bundled-in",
+          "value": "rapidoc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github-slugger",
+      "version": "2.0.0",
+      "bom-ref": "bundled:github-slugger@2.0.0",
+      "purl": "pkg:npm/github-slugger@2.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "dxos:bundled-in",
+          "value": "rapidoc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lit",
+      "version": "3.3.3",
+      "bom-ref": "bundled:lit@3.3.3",
+      "purl": "pkg:npm/lit@3.3.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "dxos:bundled-in",
+          "value": "rapidoc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lit-element",
+      "version": "4.2.2",
+      "bom-ref": "bundled:lit-element@4.2.2",
+      "purl": "pkg:npm/lit-element@4.2.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "dxos:bundled-in",
+          "value": "rapidoc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lit-html",
+      "version": "3.3.3",
+      "bom-ref": "bundled:lit-html@3.3.3",
+      "purl": "pkg:npm/lit-html@3.3.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "dxos:bundled-in",
+          "value": "rapidoc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "marked",
+      "version": "18.2.0",
+      "bom-ref": "bundled:marked@18.2.0",
+      "purl": "pkg:npm/marked@18.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "dxos:bundled-in",
+          "value": "rapidoc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "microlighter",
+      "version": "2.2.0",
+      "bom-ref": "bundled:microlighter@2.2.0",
+      "purl": "pkg:npm/microlighter@2.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "dxos:bundled-in",
+          "value": "rapidoc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "yaml",
+      "version": "2.9.1",
+      "bom-ref": "bundled:yaml@2.9.1",
+      "purl": "pkg:npm/yaml@2.9.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "dxos:bundled-in",
+          "value": "rapidoc"
+        }
+      ]
     }
   ],
   "dependencies": [
@@ -76697,6 +76933,7 @@
         "dx-os-docs@2.3.0|@mdx-js/react@3.1.1",
         "dx-os-docs@2.3.0|clsx@2.1.1",
         "dx-os-docs@2.3.0|prism-react-renderer@2.4.1",
+        "dx-os-docs@2.3.0|rapidoc@15.0.0",
         "dx-os-docs@2.3.0|react-dom@19.3.1",
         "dx-os-docs@2.3.0|react@19.3.1"
       ]
@@ -76741,7 +76978,7 @@
         "dx-os-docs@2.3.0|react-router-dom@5.3.4",
         "dx-os-docs@2.3.0|react-router@5.3.4",
         "dx-os-docs@2.3.0|react@19.3.1",
-        "dx-os-docs@2.3.0|semver@7.8.5",
+        "dx-os-docs@2.3.0|semver@7.8.6",
         "dx-os-docs@2.3.0|serve-handler@6.1.7",
         "dx-os-docs@2.3.0|tinypool@2.2.0",
         "dx-os-docs@2.3.0|tslib@2.8.1",
@@ -76761,7 +76998,7 @@
         "dx-os-docs@2.3.0|@swc/html@1.16.20",
         "dx-os-docs@2.3.0|browserslist@4.29.5",
         "dx-os-docs@2.3.0|lightningcss@1.33.0",
-        "dx-os-docs@2.3.0|semver@7.8.5",
+        "dx-os-docs@2.3.0|semver@7.8.6",
         "dx-os-docs@2.3.0|swc-loader@0.2.7",
         "dx-os-docs@2.3.0|tslib@2.8.1",
         "dx-os-docs@2.3.0|webpack@5.112.2"
@@ -76882,6 +77119,9 @@
         "dx-os-docs@2.3.0|clsx@2.1.1",
         "dx-os-docs@2.3.0|react@19.3.1"
       ]
+    },
+    {
+      "ref": "dx-os-docs@2.3.0|rapidoc@15.0.0"
     },
     {
       "ref": "dx-os-docs@2.3.0|react-dom@19.3.1",
@@ -77247,7 +77487,7 @@
       ]
     },
     {
-      "ref": "dx-os-docs@2.3.0|semver@7.8.5"
+      "ref": "dx-os-docs@2.3.0|semver@7.8.6"
     },
     {
       "ref": "dx-os-docs@2.3.0|serve-handler@6.1.7",
@@ -77285,7 +77525,7 @@
         "dx-os-docs@2.3.0|latest-version@7.0.0",
         "dx-os-docs@2.3.0|pupa@3.3.0",
         "dx-os-docs@2.3.0|semver-diff@4.0.0",
-        "dx-os-docs@2.3.0|semver@7.8.5",
+        "dx-os-docs@2.3.0|semver@7.8.6",
         "dx-os-docs@2.3.0|xdg-basedir@5.1.0"
       ]
     },
@@ -77831,11 +78071,11 @@
         "dx-os-docs@2.3.0|debug@4.4.3",
         "dx-os-docs@2.3.0|gensync@1.0.0-beta.2",
         "dx-os-docs@2.3.0|json5@2.2.3",
-        "dx-os-docs@2.3.0|@babel/core@7.29.7|semver@6.3.1"
+        "dx-os-docs@2.3.0|@babel/helper-create-class-features-plugin@7.29.12|semver@6.3.2"
       ]
     },
     {
-      "ref": "dx-os-docs@2.3.0|@babel/core@7.29.7|semver@6.3.1"
+      "ref": "dx-os-docs@2.3.0|@babel/helper-create-class-features-plugin@7.29.12|semver@6.3.2"
     },
     {
       "ref": "dx-os-docs@2.3.0|@babel/generator@7.29.12",
@@ -77863,11 +78103,11 @@
         "dx-os-docs@2.3.0|babel-plugin-polyfill-corejs2@0.4.17",
         "dx-os-docs@2.3.0|babel-plugin-polyfill-corejs3@0.13.0",
         "dx-os-docs@2.3.0|babel-plugin-polyfill-regenerator@0.6.8",
-        "dx-os-docs@2.3.0|@babel/plugin-transform-runtime@7.29.7|semver@6.3.1"
+        "dx-os-docs@2.3.0|@babel/helper-create-class-features-plugin@7.29.12|semver@6.3.2"
       ]
     },
     {
-      "ref": "dx-os-docs@2.3.0|@babel/plugin-transform-runtime@7.29.7|semver@6.3.1"
+      "ref": "dx-os-docs@2.3.0|@babel/helper-create-class-features-plugin@7.29.12|semver@6.3.2"
     },
     {
       "ref": "dx-os-docs@2.3.0|@babel/preset-env@7.29.7",
@@ -77943,7 +78183,7 @@
         "dx-os-docs@2.3.0|@babel/preset-env@7.29.7|babel-plugin-polyfill-corejs3@0.14.2",
         "dx-os-docs@2.3.0|babel-plugin-polyfill-regenerator@0.6.8",
         "dx-os-docs@2.3.0|core-js-compat@3.51.0",
-        "dx-os-docs@2.3.0|@babel/preset-env@7.29.7|semver@6.3.1"
+        "dx-os-docs@2.3.0|@babel/helper-create-class-features-plugin@7.29.12|semver@6.3.2"
       ]
     },
     {
@@ -77955,7 +78195,7 @@
       ]
     },
     {
-      "ref": "dx-os-docs@2.3.0|@babel/preset-env@7.29.7|semver@6.3.1"
+      "ref": "dx-os-docs@2.3.0|@babel/helper-create-class-features-plugin@7.29.12|semver@6.3.2"
     },
     {
       "ref": "dx-os-docs@2.3.0|@babel/preset-react@7.29.7",
@@ -78070,7 +78310,7 @@
         "dx-os-docs@2.3.0|postcss-modules-values@4.0.0",
         "dx-os-docs@2.3.0|postcss-value-parser@4.2.0",
         "dx-os-docs@2.3.0|postcss@8.5.32",
-        "dx-os-docs@2.3.0|semver@7.8.5",
+        "dx-os-docs@2.3.0|semver@7.8.6",
         "dx-os-docs@2.3.0|webpack@5.112.2"
       ]
     },
@@ -78191,7 +78431,7 @@
         "dx-os-docs@2.3.0|cosmiconfig@8.3.6",
         "dx-os-docs@2.3.0|jiti@1.21.7",
         "dx-os-docs@2.3.0|postcss@8.5.32",
-        "dx-os-docs@2.3.0|semver@7.8.5",
+        "dx-os-docs@2.3.0|semver@7.8.6",
         "dx-os-docs@2.3.0|webpack@5.112.2"
       ]
     },
@@ -78927,7 +79167,7 @@
     {
       "ref": "dx-os-docs@2.3.0|semver-diff@4.0.0",
       "dependsOn": [
-        "dx-os-docs@2.3.0|semver@7.8.5"
+        "dx-os-docs@2.3.0|semver@7.8.6"
       ]
     },
     {
@@ -79235,7 +79475,7 @@
       "ref": "dx-os-docs@2.3.0|sockjs@0.3.24",
       "dependsOn": [
         "dx-os-docs@2.3.0|faye-websocket@0.11.4",
-        "dx-os-docs@2.3.0|uuid@8.3.2",
+        "dx-os-docs@2.3.0|uuid@11.1.1",
         "dx-os-docs@2.3.0|websocket-driver@0.8.3"
       ]
     },
@@ -79831,7 +80071,7 @@
       "dependsOn": [
         "dx-os-docs@2.3.0|boolbase@1.0.0",
         "dx-os-docs@2.3.0|css-select@5.2.2",
-        "dx-os-docs@2.3.0|css-what@6.2.2",
+        "dx-os-docs@2.3.0|css-what@8.1.0",
         "dx-os-docs@2.3.0|domelementtype@2.3.0",
         "dx-os-docs@2.3.0|domhandler@5.0.3",
         "dx-os-docs@2.3.0|domutils@3.2.2"
@@ -79921,11 +80161,11 @@
         "dx-os-docs@2.3.0|@babel/helper-validator-option@7.29.7",
         "dx-os-docs@2.3.0|browserslist@4.29.5",
         "dx-os-docs@2.3.0|lru-cache@5.1.1",
-        "dx-os-docs@2.3.0|@babel/helper-compilation-targets@7.29.7|semver@6.3.1"
+        "dx-os-docs@2.3.0|@babel/helper-create-class-features-plugin@7.29.12|semver@6.3.2"
       ]
     },
     {
-      "ref": "dx-os-docs@2.3.0|@babel/helper-compilation-targets@7.29.7|semver@6.3.1"
+      "ref": "dx-os-docs@2.3.0|@babel/helper-create-class-features-plugin@7.29.12|semver@6.3.2"
     },
     {
       "ref": "dx-os-docs@2.3.0|@babel/helper-module-transforms@7.29.7",
@@ -80013,11 +80253,11 @@
         "dx-os-docs@2.3.0|@babel/compat-data@7.29.7",
         "dx-os-docs@2.3.0|@babel/core@7.29.7",
         "dx-os-docs@2.3.0|@babel/helper-define-polyfill-provider@0.6.8",
-        "dx-os-docs@2.3.0|babel-plugin-polyfill-corejs2@0.4.17|semver@6.3.1"
+        "dx-os-docs@2.3.0|@babel/helper-create-class-features-plugin@7.29.12|semver@6.3.2"
       ]
     },
     {
-      "ref": "dx-os-docs@2.3.0|babel-plugin-polyfill-corejs2@0.4.17|semver@6.3.1"
+      "ref": "dx-os-docs@2.3.0|@babel/helper-create-class-features-plugin@7.29.12|semver@6.3.2"
     },
     {
       "ref": "dx-os-docs@2.3.0|babel-plugin-polyfill-corejs3@0.13.0",
@@ -82096,7 +82336,7 @@
       "ref": "dx-os-docs@2.3.0|renderkid@3.0.0|css-select@4.3.0",
       "dependsOn": [
         "dx-os-docs@2.3.0|boolbase@1.0.0",
-        "dx-os-docs@2.3.0|css-what@6.2.2",
+        "dx-os-docs@2.3.0|css-what@8.1.0",
         "dx-os-docs@2.3.0|renderkid@3.0.0|domhandler@4.3.1",
         "dx-os-docs@2.3.0|renderkid@3.0.0|domutils@2.8.0",
         "dx-os-docs@2.3.0|nth-check@2.1.1"
@@ -82206,7 +82446,7 @@
         "dx-os-docs@2.3.0|got@12.6.1",
         "dx-os-docs@2.3.0|registry-auth-token@5.1.1",
         "dx-os-docs@2.3.0|registry-url@6.0.1",
-        "dx-os-docs@2.3.0|semver@7.8.5"
+        "dx-os-docs@2.3.0|semver@7.8.6"
       ]
     },
     {
@@ -82592,7 +82832,7 @@
       ]
     },
     {
-      "ref": "dx-os-docs@2.3.0|uuid@8.3.2"
+      "ref": "dx-os-docs@2.3.0|uuid@11.1.1"
     },
     {
       "ref": "dx-os-docs@2.3.0|websocket-driver@0.8.3",
@@ -83339,14 +83579,14 @@
       "ref": "dx-os-docs@2.3.0|css-select@5.2.2",
       "dependsOn": [
         "dx-os-docs@2.3.0|boolbase@1.0.0",
-        "dx-os-docs@2.3.0|css-what@6.2.2",
+        "dx-os-docs@2.3.0|css-what@8.1.0",
         "dx-os-docs@2.3.0|domhandler@5.0.3",
         "dx-os-docs@2.3.0|domutils@3.2.2",
         "dx-os-docs@2.3.0|nth-check@2.1.1"
       ]
     },
     {
-      "ref": "dx-os-docs@2.3.0|css-what@6.2.2"
+      "ref": "dx-os-docs@2.3.0|css-what@8.1.0"
     },
     {
       "ref": "dx-os-docs@2.3.0|domelementtype@2.3.0"
@@ -83405,11 +83645,11 @@
         "dx-os-docs@2.3.0|@babel/core@7.29.7",
         "dx-os-docs@2.3.0|@babel/helper-annotate-as-pure@7.29.7",
         "dx-os-docs@2.3.0|regexpu-core@6.5.3",
-        "dx-os-docs@2.3.0|@babel/helper-create-regexp-features-plugin@7.29.10|semver@6.3.1"
+        "dx-os-docs@2.3.0|@babel/helper-create-class-features-plugin@7.29.12|semver@6.3.2"
       ]
     },
     {
-      "ref": "dx-os-docs@2.3.0|@babel/helper-create-regexp-features-plugin@7.29.10|semver@6.3.1"
+      "ref": "dx-os-docs@2.3.0|@babel/helper-create-class-features-plugin@7.29.12|semver@6.3.2"
     },
     {
       "ref": "dx-os-docs@2.3.0|@babel/helper-remap-async-to-generator@7.29.7",
@@ -83430,11 +83670,11 @@
         "dx-os-docs@2.3.0|@babel/helper-replace-supers@7.29.7",
         "dx-os-docs@2.3.0|@babel/helper-skip-transparent-expression-wrappers@7.29.7",
         "dx-os-docs@2.3.0|@babel/traverse@7.29.12",
-        "dx-os-docs@2.3.0|@babel/helper-create-class-features-plugin@7.29.12|semver@6.3.1"
+        "dx-os-docs@2.3.0|@babel/helper-create-class-features-plugin@7.29.12|semver@6.3.2"
       ]
     },
     {
-      "ref": "dx-os-docs@2.3.0|@babel/helper-create-class-features-plugin@7.29.12|semver@6.3.1"
+      "ref": "dx-os-docs@2.3.0|@babel/helper-create-class-features-plugin@7.29.12|semver@6.3.2"
     },
     {
       "ref": "dx-os-docs@2.3.0|@babel/helper-annotate-as-pure@7.29.7",
@@ -85008,7 +85248,7 @@
         "dx-os-docs@2.3.0|svgo@3.3.5|commander@7.2.0",
         "dx-os-docs@2.3.0|css-select@5.2.2",
         "dx-os-docs@2.3.0|css-tree@2.3.1",
-        "dx-os-docs@2.3.0|css-what@6.2.2",
+        "dx-os-docs@2.3.0|css-what@8.1.0",
         "dx-os-docs@2.3.0|csso@5.0.5",
         "dx-os-docs@2.3.0|picocolors@1.1.1",
         "dx-os-docs@2.3.0|sax@1.6.1"

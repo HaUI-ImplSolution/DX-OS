@@ -53,11 +53,14 @@ public record ProcessFamily(String name, String initial, List<State> states, Lis
     }
   }
 
+  // The value of a comparison that is another field of the same record, as in ends >= starts.
+  public record FieldRef(String field) {}
+
   public record Comparison(String field, String op, Object value) implements Condition {
 
     // Whether the value a record holds in the field meets the comparison.
     public boolean test(Object actual) {
-      if (actual == null) {
+      if (actual == null || value instanceof FieldRef) {
         return false;
       }
       if (value instanceof BigDecimal expected) {
@@ -77,14 +80,37 @@ public record ProcessFamily(String name, String initial, List<State> states, Lis
       return compare(actual.toString().equals(value) ? 0 : 1);
     }
 
+    // Two fields of the record: a number or a date on each side; one without a value never meets
+    // the comparison.
+    private boolean testFields(Object actual, Object other) {
+      if (actual == null || other == null) {
+        return false;
+      }
+      try {
+        return compare(
+            new BigDecimal(actual.toString()).compareTo(new BigDecimal(other.toString())));
+      } catch (NumberFormatException notNumber) {
+        try {
+          return compare(
+              LocalDate.parse(actual.toString()).compareTo(LocalDate.parse(other.toString())));
+        } catch (DateTimeParseException notDate) {
+          return false;
+        }
+      }
+    }
+
     @Override
     public boolean test(Map<String, Object> record) {
-      return test(record.get(field));
+      return value instanceof FieldRef ref
+          ? testFields(record.get(field), record.get(ref.field()))
+          : test(record.get(field));
     }
 
     @Override
     public Set<String> fields() {
-      return Set.of(field);
+      return value instanceof FieldRef ref
+          ? new java.util.LinkedHashSet<>(List.of(field, ref.field()))
+          : Set.of(field);
     }
 
     private boolean compare(int order) {
@@ -102,8 +128,10 @@ public record ProcessFamily(String name, String initial, List<State> states, Lis
     @Override
     public String text(boolean quoted) {
       String shown =
-          value instanceof BigDecimal number ? number.toPlainString() : String.valueOf(value);
-      if (quoted && !(value instanceof BigDecimal) && needsQuotes(shown)) {
+          value instanceof BigDecimal number
+              ? number.toPlainString()
+              : value instanceof FieldRef ref ? ref.field() : String.valueOf(value);
+      if (quoted && value instanceof String && needsQuotes(shown)) {
         shown = "\"" + shown + "\"";
       }
       return field + " " + op + " " + shown;
@@ -338,6 +366,44 @@ public record ProcessFamily(String name, String initial, List<State> states, Lis
 
   public Optional<Action> action(String actionName) {
     return actions.stream().filter(action -> action.name().equals(actionName)).findFirst();
+  }
+
+  // These steps with what applies at once to every record taken from the latest definition: the
+  // labels, the roles of an action, the fields and the note it needs, and the webhook it asks.
+  // An action or state the latest definition no longer has keeps what it had.
+  public ProcessFamily withAtOnceFrom(ProcessFamily latest) {
+    List<State> nextStates =
+        states.stream()
+            .map(
+                state ->
+                    latest.states.stream()
+                        .filter(other -> other.name().equals(state.name()))
+                        .findFirst()
+                        .map(other -> new State(state.name(), other.label(), state.terminal()))
+                        .orElse(state))
+            .toList();
+    List<Action> nextActions =
+        actions.stream()
+            .map(
+                action ->
+                    latest
+                        .action(action.name())
+                        .map(
+                            other ->
+                                new Action(
+                                    action.name(),
+                                    other.label(),
+                                    action.from(),
+                                    action.to(),
+                                    action.by(),
+                                    other.needsNote(),
+                                    other.roles(),
+                                    other.require(),
+                                    action.when(),
+                                    other.check()))
+                        .orElse(action))
+            .toList();
+    return new ProcessFamily(name, initial, nextStates, nextActions);
   }
 
   public boolean isTerminal(String stateName) {

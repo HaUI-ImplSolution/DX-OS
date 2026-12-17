@@ -7,6 +7,10 @@ export const app: Record<string, string> = {
   // Field rules and filters
   "Bắt buộc nhập khi {condition}": "Required when {condition}",
   "Bắt buộc khi {condition}": "Required when {condition}",
+  "Phải thỏa: {condition}": "Must satisfy: {condition}",
+  "Tự tính: {formula}": "Calculated: {formula}",
+  "Tự cộng từ các dòng: {rollup}": "Rolled up from the lines: {rollup}",
+  "Chép từ {copy} khi nộp": "Copied from {copy} when submitted",
   "Từ {min} đến {max}": "From {min} to {max}",
   "Từ {min} trở lên": "{min} or more",
   "Tối đa {max}": "At most {max}",
@@ -226,6 +230,15 @@ export const app: Record<string, string> = {
   "Không tải được lịch sử xử lý.": "Could not load the history.",
   "Tải lên": "Upload",
   "Chưa có tệp nào.": "No files yet.",
+  "Chưa có dòng nào.": "No lines yet.",
+  "Thêm dòng": "Add a line",
+  "Sửa dòng": "Lines changed",
+  "thêm": "added",
+  "đổi": "changed",
+  "xóa": "removed",
+  "Chỉ hồ sơ": "Records only",
+  "Kèm {what}": "With {what}",
+  "Thêm": "Add",
   // Sign-in
   "Đăng nhập thất bại": "Sign-in failed",
   "Thử lại": "Try again",
@@ -275,4 +288,6 @@ export const app: Record<string, string> = {
   "Gán vai và đơn vị ở trang Người dùng; người dùng đã có hệ đăng nhập riêng thì cấu hình nhà cung cấp ngoài ở Keycloak.": "Give roles and units on the Users page; if people already sign in with another system, configure an outside provider in Keycloak.",
   "Lỗi thường gặp": "Common errors",
   "401 là token hết hạn, 403 là client không đúng vai, 409 là hồ sơ không ở trạng thái cho hành động đó.": "401 means the token has expired, 403 that the client is not of the right role, 409 that the record is not in a state that allows the action.",
+  "Mô hình đã ngừng dùng, liên hệ quản trị viên để mở lại.": "This model is retired. Ask an administrator to reopen it.",
+  "Mô hình này đã ngừng dùng, liên hệ quản trị viên để mở lại.": "This model is retired. Ask an administrator to reopen it.",
 };

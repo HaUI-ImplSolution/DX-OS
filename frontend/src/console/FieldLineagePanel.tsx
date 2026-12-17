@@ -30,6 +30,16 @@ function edgeText({ kind, name, detail }: LineageEdge, names: Names): string {
       return t("Trước đây là trường {name}", { name });
     case "required_when":
       return t("Quyết định trường {name} có bắt buộc không ({detail})", { name: names.field(name), detail: detail ?? "" });
+    case "valid_when":
+      return t("Quyết định giá trị của trường {name} có hợp lệ không ({detail})", { name: names.field(name), detail: detail ?? "" });
+    case "formula":
+      return t("Dùng để tính trường {name} ({detail})", { name: names.field(name), detail: detail ?? "" });
+    case "calculated":
+      return t("Tính từ các trường khác: {name}", { name });
+    case "rolled_up":
+      return t("Cộng hoặc đếm từ các dòng: {name}", { name });
+    case "copied":
+      return t("Chép từ hồ sơ mà trường tham chiếu trỏ tới: {name}", { name });
     case "require":
       return t("Hành động {name} đòi phải có giá trị", { name });
     case "when":

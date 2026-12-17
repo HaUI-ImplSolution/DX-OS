@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "fastify": "5.12.8",
-    "jose": "6.2.18",
+    "jose": "6.2.19",
     "@fastify/swagger": "9.9.5"
   },
   "devDependencies": {

@@ -129,6 +129,55 @@ final class PdfPages implements AutoCloseable {
     gap(3);
   }
 
+  // Columns of the same width under a heading row that each new page repeats; without rows, one
+  // row of the empty mark.
+  void table(List<String> headings, List<List<String>> rows, String empty) {
+    float column = WIDTH / headings.size();
+    gap(4);
+    ensure(3 * LEADING);
+    cells(headings, bold, column);
+    rule();
+    List<List<String>> shown =
+        rows.isEmpty() ? List.of(headings.stream().map(heading -> empty).toList()) : rows;
+    for (List<String> row : shown) {
+      if (y - LEADING < MARGIN) {
+        newPage();
+        cells(headings, bold, column);
+        rule();
+      }
+      cells(row, regular, column);
+    }
+    gap(6);
+  }
+
+  private void cells(List<String> texts, PDType0Font font, float column) {
+    List<List<String>> wrapped =
+        texts.stream().map(text -> wrap(text, font, BODY, column - 8)).toList();
+    int lines = wrapped.stream().mapToInt(List::size).max().orElse(1);
+    for (int line = 0; line < lines; line++) {
+      ensure(LEADING);
+      for (int i = 0; i < wrapped.size(); i++) {
+        if (line < wrapped.get(i).size()) {
+          show(wrapped.get(i).get(line), font, BODY, MARGIN + i * column, y);
+        }
+      }
+      y -= LEADING;
+    }
+    gap(2);
+  }
+
+  private void rule() {
+    try {
+      stream.setLineWidth(0.5f);
+      stream.moveTo(MARGIN, y + LEADING - 4);
+      stream.lineTo(MARGIN + WIDTH, y + LEADING - 4);
+      stream.stroke();
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
+    gap(2);
+  }
+
   // The captions side by side, each over a blank space for the signature.
   void signatures(List<String> captions) {
     float column = WIDTH / captions.size();

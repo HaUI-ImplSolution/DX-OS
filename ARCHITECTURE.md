@@ -70,7 +70,7 @@ Từng bước được ghi vào `engine.apply_step`:
 2. `CHANGE_SCHEMA`: pgschema đưa schema `m_<tên mô hình>` về trạng thái đích, gồm bảng, cột hệ thống, ràng buộc `CHECK`, chỉ mục và quyền đọc của `report_ro`.
 3. `DROP_FILES`: xóa dòng và đối tượng tệp đính kèm của thực thể bị bỏ khỏi mô hình.
 4. `ENSURE_CLIENT`, `ENSURE_ROLE`, `ENSURE_UNIT`: client `dxos-m-<mô hình>`, vai của mô hình dưới client đó, và đơn vị là nhóm Keycloak.
-5. `SAVE_VERSION`: lưu nội dung và mã băm; từ đây phiên bản có hiệu lực.
+5. `SAVE_VERSION`: lưu nội dung, mã băm và phiên bản luật của từng quy trình trong một giao dịch; từ đây phiên bản có hiệu lực.
 
 Các bảo đảm:
 
@@ -80,7 +80,9 @@ Các bảo đảm:
 - Tệp không đổi vẫn được so với bảng và Keycloak thật: thứ bị mất thành thay đổi `REPAIR_*` (action `repair`), chạy bằng chính các bước trên và không tăng phiên bản; bảng hoặc cột thừa bị từ chối.
   Việc kiểm chỉ chạy khi xem kế hoạch hoặc áp dụng, không chạy lúc backend khởi động.
 - `POST /api/v1/models/{model}/rollback` đi qua đúng đường này với nội dung phiên bản trước và ghi thành phiên bản mới.
-- Lõi từ chối vai `ADMIN` của nền tảng, thay đổi người xử lý, hạn xử lý, quyền tự quyết, hành động hoàn tất hay đặt chỗ khi thực thể còn hồ sơ đang xử lý, và xóa thực thể còn hồ sơ đang chạy quy trình.
+- Lõi từ chối vai `ADMIN` của nền tảng, đổi `booking` hoặc bỏ quy trình khi thực thể còn hồ sơ đang xử lý, và xóa thực thể còn hồ sơ đang chạy quy trình.
+- Các luật khác của quy trình đổi được khi còn hồ sơ đang xử lý: hồ sơ đó chạy nốt theo luật lúc được nộp, hồ sơ mới theo luật mới.
+- Bỏ trường, vai hay đơn vị mà luật cũ của hồ sơ đang mở còn dùng bị từ chối.
 
 ### Giữ mô hình và áp dụng dở
 
@@ -89,6 +91,14 @@ Các bảo đảm:
 - Một bước lỗi làm lần áp dụng dừng và mô hình vẫn bị giữ, kể cả sau khi backend khởi động lại, vì trạng thái suy ra từ `engine.apply_run`, nơi lưu tệp, các lần đổi tên và mức đã xác nhận.
 - `POST /api/v1/models/{model}/resume` hoàn tất lần dở mà không cần tệp.
 - `POST /api/v1/models/{model}/abandon` đưa các bảng về phiên bản đang chạy; cột và bảng mà lần dở đã thêm bị xóa cùng dữ liệu.
+- `POST /api/v1/models/{model}/retire` làm mô hình chỉ đọc: ghi bị từ chối `409` (`MODEL_RETIRED`); `reopen` mở lại.
+- `POST /api/v1/models/{model}/remove` chạy như một lần áp dụng loại `remove`, nên bước lỗi thì `resume` được.
+  Lịch sử thay đổi và audit giữ nguyên.
+  Áp dụng lại cùng tên thì mã hồ sơ và phiên bản đếm tiếp.
+- Chạy thử một bản nháp dựng mô hình tạm `dxtrial_<mã>` ở schema riêng, không có client, vai hay tài khoản Keycloak.
+  Registry tìm thấy nó theo tên nhưng không liệt kê, nên tác vụ nền và webhook bỏ qua.
+  Lệnh gọi đóng một vai đi thẳng vào `DataService` với người dùng giả lập chỉ có vai đó; lịch sử ghi vào bảng riêng, không vào chuỗi hash.
+  Bản tạm bị xóa khi kết thúc, hết hạn hoặc khi backend khởi động lại.
 - Lúc khởi động và sau mỗi lần áp dụng, registry đọc phiên bản mới nhất của từng mô hình bằng bộ kiểm hiện hành.
   Phiên bản vi phạm một luật được siết thêm mà bỏ phần vi phạm vẫn an toàn thì mô hình chạy với phần đó bị bỏ và `GET /api/v1/models` ghi `warnings`; không bỏ được thì mô hình bị loại khỏi hoạt động, ghi `leftOut` kèm `problems`, các yêu cầu dữ liệu của nó trả 409 và số đo `dxos_models_left_out` đếm nó.
 
@@ -110,6 +120,7 @@ Chỉ tệp chưa từng áp dụng, có kế hoạch an toàn và không có l�
 - **Tên và truy vấn:** tên bảng và cột chỉ lấy từ mô hình đã kiểm, giá trị luôn đi qua tham số; tên trường hay toán tử không có trong mô hình bị từ chối (400).
 - **Quyền:** các phạm vi của những vai người gọi có được hợp lại: `all` và `read` chạm mọi dòng, `own` chạm dòng do người gọi tạo, `unit` chạm dòng thuộc đơn vị của người gọi, `assigned` chạm dòng giao cho người gọi.
   Thực thể con (`owner_via`) xét các phạm vi này trên bản ghi cha, qua nhiều cấp, và không gắn được vào bản ghi cha ngoài tầm với (403).
+  Thực thể con không có quy trình bị khóa khi bản ghi cha đã ở trạng thái cuối (409), trừ việc thêm mới ở thực thể khai `after_close: add`.
 - **Quy tắc:** bắt buộc, duy nhất, lựa chọn, `min`, `max` và `pattern` vừa được API kiểm để báo lỗi theo từng trường, vừa là ràng buộc trong cơ sở dữ liệu.
   `required_when` chỉ kiểm ở API, trên hồ sơ sau khi gộp giá trị mới vào bản ghi hiện có.
 - **Mã hồ sơ:** trường `code` nhận số từ `engine.record_counter` trong giao dịch tạo hồ sơ, nên hai hồ sơ không trùng mã và hồ sơ lỗi không làm mất số; lần áp dụng điền mã cho hồ sơ có sẵn khi một trường `code` mới được thêm.

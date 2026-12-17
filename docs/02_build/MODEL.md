@@ -252,6 +252,7 @@ note: {type: text, required_when: "kind == Phần mềm"}
 - `==` và `!=` cho mọi kiểu; `<`, `<=`, `>`, `>=` chỉ cho số và ngày.
 - Trường được so sánh là `number`, `date`, `text`, `choice` một lựa chọn hoặc `boolean` (`foreign == true`) của cùng loại hồ sơ.
 - Giá trị `date` viết như `YYYY-MM-DD`, ví dụ `due >= 2026-01-31`; ngày không có thật bị từ chối khi đọc mô hình.
+- Vế phải có thể là một trường `number` hoặc `date` khác cùng kiểu của loại hồ sơ: `ends >= starts`, `paid <= total`.
 
 **Kiểm và giới hạn**
 
@@ -260,6 +261,63 @@ note: {type: text, required_when: "kind == Phần mềm"}
 - Không đi cùng `required`.
 - Không đặt trên trường `boolean` hay `file`.
 - Không so sánh trường với chính nó, kể cả trong một điều kiện nối nhiều phép.
+
+## Kiểm chéo giữa các trường
+
+`valid_when` chỉ nhận giá trị của một trường khi hồ sơ thỏa điều kiện, thường là so với một trường khác:
+
+```yaml
+starts: {type: date}
+ends: {type: date, valid_when: "ends >= starts"}
+```
+
+- Điều kiện viết như `required_when`, kể cả vế phải là một trường khác.
+- API kiểm khi tạo và khi sửa, trên hồ sơ sau khi gộp giá trị mới; vi phạm báo `must satisfy ends >= starts`.
+- Hồ sơ mà một trường điều kiện đọc còn trống thì chưa bị xét; muốn bắt buộc trường đó, khai `required` cho nó.
+- Chỉ kiểm ở API; cơ sở dữ liệu không có ràng buộc này.
+- Không đặt trên trường `boolean`, `file` hay `code`.
+- Thêm hoặc đổi `valid_when` khi còn hồ sơ vi phạm thì kế hoạch bị từ chối và nêu số dòng.
+
+## Trường hệ thống điền
+
+Ba khóa làm một trường do máy chủ điền; nó chỉ đọc qua API, người nộp không gửi giá trị (gửi thì bị từ chối với `is calculated by the system`) và form chỉ hiện giá trị.
+Một trường chỉ có một trong ba khóa, và không đi cùng `required`, `unique`, `default`, `min`, `max`, `pattern`, `required_when`, `valid_when` hay `multiple`.
+
+| Khóa | Dùng cho | Ý nghĩa |
+|---|---|---|
+| `formula` | `number` | Tính từ các trường khác của cùng hồ sơ: `total: {type: number, formula: "round(qty * price, 0)"}` |
+| `rollup` | `number` | Cộng hoặc đếm các hồ sơ con của loại hồ sơ khác: `sum(claim_line.amount)` hoặc `count(claim_line)` |
+| `copy` | `text`, `number`, `date`, `datetime`, `boolean` | Chép một lần từ hồ sơ mà một trường `reference` trỏ tới: `price: {type: number, copy: "item.unit_price"}` |
+
+**Công thức `formula`**
+
+- Phép `+`, `-`, `*`, `/`, ngoặc, số và tên trường `number` hoặc `date`, dài tối đa 200 ký tự.
+- `round(x, n)` làm tròn đến `n` chữ số thập phân, `n` từ 0 đến 9.
+- `ends - starts` giữa hai trường `date` cho số ngày; trường `date` không dùng ở chỗ nào khác.
+- Một công thức đọc được trường `formula` khác nếu trường đó khai báo trước nó; không đọc chính nó.
+- Hồ sơ thiếu một giá trị mà công thức đọc, hoặc chia cho 0, thì kết quả để trống.
+- Kết quả lấy tối đa 6 chữ số thập phân.
+- Máy chủ tính lại mỗi lần tạo hoặc sửa hồ sơ, rồi lưu vào cột; giá trị lưu dùng được trong `when`, `required_when`, báo cáo và xuất CSV như trường thường.
+
+**Tổng hợp `rollup`**
+
+- Loại hồ sơ con khai `owner_via` trỏ về loại hồ sơ này; `sum` cộng một trường `number` của con, `count` đếm số con.
+- Hồ sơ cha tự cập nhật khi thêm, sửa, xóa hoặc chuyển một dòng con; hồ sơ không có dòng thì `sum` và `count` là 0.
+- Công thức của hồ sơ cha đọc được số tổng này.
+- Hồ sơ cha đã ở trạng thái cuối, hoặc thuộc một hồ sơ có quy trình đã ở trạng thái cuối, giữ nguyên số đã có.
+
+**Chép `copy`**
+
+- Giá trị được chép khi hồ sơ tạo và mỗi khi trường `reference` đổi sang hồ sơ khác; sau đó giữ nguyên dù hồ sơ nguồn đổi.
+- Trường nguồn cùng kiểu với trường chép và không nhiều lựa chọn.
+- Người ghi phải đọc được hồ sơ nguồn, nếu không thì bị từ chối với lỗi ở trường `reference`.
+- Hồ sơ có sẵn trước khi thêm `copy` không được chép giá trị.
+
+**Đổi trên bảng đã có dữ liệu**
+
+- Thêm hoặc đổi `formula` hay `rollup`: các hồ sơ chưa đóng và hồ sơ chưa có số được tính lại khi áp dụng; hồ sơ đã đóng giữ số cũ.
+- Bỏ khóa thì số đã lưu ở lại như dữ liệu thường.
+- Đổi tên một trường mà công thức hay `copy` đọc thì sửa cả công thức và `copy`; trang soạn mô hình làm việc này khi đổi tên.
 
 ## Giao diện `ui`
 
@@ -314,6 +372,19 @@ Ví dụ đầy đủ ở [`asset_register.yaml`](../../backend/dx-engine/src/ma
 
 `owner_via` cho loại hồ sơ con theo chủ sở hữu của loại hồ sơ cha, qua nhiều cấp.
 
+Hồ sơ con không có quy trình còn bị khóa theo hồ sơ cha:
+
+- Hồ sơ cha đã ở trạng thái cuối thì không thêm, sửa, xóa hồ sơ con và tệp đính kèm của nó, cũng không chuyển hồ sơ con vào hay ra (`409`, `RECORD_CLOSED`).
+- Qua nhiều cấp, hồ sơ có quy trình gần nhất phía trên quyết định.
+- `after_close: add` cho vẫn thêm mới, ví dụ ghi chú sau quyết định; sửa, xóa, chuyển hồ sơ và đính tệp vẫn bị khóa.
+- Hồ sơ con có quy trình riêng đi theo trạng thái của chính nó.
+
+```yaml
+request_note:
+  owner_via: request
+  after_close: add
+```
+
 **Đổi `access`**
 
 - Không chạm dữ liệu.
@@ -344,7 +415,7 @@ Khối `process` của một loại hồ sơ khai báo cách hồ sơ được x
 | `family` | Họ mẫu để bắt đầu: `approval`, `work_item` hoặc `reservation`; bỏ trống thì tự khai báo đủ `states` và `actions` |
 | `deadline` | Hạn xử lý tùy chọn: một số kèm `m` (phút), `h` (giờ) hoặc `d` (ngày), ví dụ `72h`; thêm `calendar` để đếm theo [lịch làm việc](#lịch-làm-việc) |
 | `escalate` | Danh sách tối đa 5 mức leo thang, tính từ lúc hồ sơ quá `deadline` (nên quy trình phải khai `deadline`) |
-| `withdraw` | Các trạng thái mà người nộp được rút lại hồ sơ; không khai thì không cho rút lại |
+| `states`, `actions` | Các trạng thái và hành động tự khai hoặc ghi đè lên họ mẫu; người nộp rút lại hồ sơ bằng hành động `withdraw: {from: [...]}` |
 | `allow_self_decision` | `true` để người tạo hồ sơ được tự quyết định |
 
 **Quy tắc chung**
@@ -419,7 +490,7 @@ Khối `process` của một loại hồ sơ khai báo cách hồ sơ được x
 **Tên dành riêng**
 
 - `withdraw` và trạng thái `withdrawn`: khai `withdraw: {from: [...]}` thì nền tảng tự thêm trạng thái `withdrawn`, và hành động này luôn do người nộp thực hiện.
-- Tên hành động `created`, `updated`, `deleted`, `assigned`, `file_added`, `file_removed`, `completion_skipped`, `auto_closed`, `overdue`, `due_soon`, `escalated`, `check_denied`, `check_unavailable` và `check_skipped`, vì lịch sử hồ sơ dùng chúng cho các dòng do nền tảng ghi.
+- Tên hành động `created`, `updated`, `deleted`, `assigned`, `file_added`, `file_removed`, `lines_changed`, `completion_skipped`, `auto_closed`, `overdue`, `due_soon`, `escalated`, `check_denied`, `check_unavailable` và `check_skipped`, vì lịch sử hồ sơ dùng chúng cho các dòng do nền tảng ghi.
 
 **Điều kiện hợp lệ của đồ thị trạng thái**
 
@@ -442,10 +513,20 @@ Khối `process` của một loại hồ sơ khai báo cách hồ sơ được x
 
 | Thay đổi | Kết quả |
 |---|---|
-| Đổi trạng thái đầu, thêm hoặc bỏ trạng thái, đổi `from`, `to`, `by` hay `when` của một hành động, khi còn hồ sơ chưa ở trạng thái cuối | Kế hoạch bị từ chối |
-| Bỏ một trạng thái còn hồ sơ nằm ở đó, hoặc bỏ `terminal` của trạng thái còn hồ sơ đã đóng | Bị từ chối, vì hồ sơ đã đóng không chạy tiếp được |
-| Đổi nhãn, `role`, `require`, các trạng thái của `withdraw` hay danh sách `handler` | An toàn, có hiệu lực ngay, kể cả với hồ sơ đang mở |
+| Trạng thái, hành động (`from`, `to`, `by`, `when`), `deadline`, `calendar`, `allow_self_decision`, hành động hoàn tất | An toàn; hồ sơ đang mở giữ luật cũ |
+| Bỏ trường, vai hay đơn vị mà luật cũ của hồ sơ đang mở còn dùng | Bị từ chối, kèm số hồ sơ |
+| Nhãn, `role`, `require`, `needs_note`, `check`, `handler`, `escalate`, `auto_close` | An toàn; áp dụng ngay cho cả hồ sơ đang mở |
+| `booking`, hoặc bỏ cả quy trình của thực thể | Bị từ chối khi còn hồ sơ đang mở |
 | Thêm `require` cho một hành động | An toàn, nhưng hồ sơ đang chờ ở trạng thái nguồn mà còn thiếu trường đó (trống hoặc chỉ có khoảng trắng cũng là thiếu) bị hành động từ chối cho đến khi bổ sung; kế hoạch nêu hành động, trường và số hồ sơ như vậy ở `impacts` |
+
+**Hồ sơ đang mở chạy nốt theo luật cũ**
+
+- Mỗi hồ sơ có trường `process_version`: phiên bản mô hình mà luật quy trình đổi lần cuối trước khi hồ sơ được nộp.
+- Hồ sơ đang mở chạy nốt theo luật của phiên bản đó.
+- Hồ sơ nộp sau khi đổi theo luật mới.
+- Nhãn, vai, `require` và các mục áp dụng ngay lấy từ phiên bản mới nhất, nên mọi hồ sơ đều thấy.
+- Trạng thái chỉ luật cũ có vẫn hiện đúng tên, và hồ sơ ở đó vẫn xử lý được.
+- Metadata của thực thể (`GET /api/v1/meta/models/{model}/entities/{entity}`) trả `processVersion` cho hồ sơ mới và `processVersions` cho luật của các phiên bản còn hồ sơ.
 
 **Ví dụ**
 
@@ -507,7 +588,7 @@ entities:
 
 **Đổi lịch**
 
-- Đổi lịch của quy trình, hoặc đổi giờ, ngày làm, ngày nghỉ của một lịch, là thay đổi `SAFE` (`CHANGE_CALENDAR`) và bị từ chối khi còn hồ sơ mở, như đổi `deadline`.
+- Đổi lịch của quy trình, hoặc đổi giờ, ngày làm, ngày nghỉ của một lịch, là thay đổi `SAFE` (`CHANGE_CALENDAR`) và áp dụng được khi còn hồ sơ mở, như đổi `deadline`: hồ sơ mở giữ lịch của luật cũ.
 - Một lịch không quy trình nào dùng vẫn được lưu.
 - `extends` ghép `calendars` theo tên lịch.
 
@@ -569,13 +650,23 @@ documents:
 | `heading` | Dòng tiêu đề đậm |
 | `text` | Văn bản; mỗi dòng xuống dòng là một dòng của trang, dòng trống là một khoảng cách |
 | `fields` | Bảng nhãn và giá trị cho từng trường được kể tên; giá trị rỗng in `—` |
+| `lines` | Bảng các dòng của hồ sơ: `{entity: <hồ sơ con>, fields: [...]}`, từ một đến tám cột |
 | `signatures` | Từ một đến bốn tiêu đề ký, đặt cạnh nhau trên một khoảng trống để ký |
 
 **Chỗ trống `{{tên}}`**
 
 - Dùng được trong `file`, `title`, `heading`, `text` và `signatures`, và được thay bằng giá trị của hồ sơ.
 - Tên là một trường của loại hồ sơ, hoặc một cột mọi hồ sơ có: `id`, `created_at`, `updated_at`; với loại hồ sơ có quy trình thêm `status` và `decided_at`.
-- Mẫu không có điều kiện, vòng lặp hay biểu thức, và không đọc dữ liệu ngoài hồ sơ đang in.
+- Mẫu không có điều kiện hay biểu thức, và chỉ đọc hồ sơ đang in cùng các dòng của nó.
+
+**Khối `lines`**
+
+- `entity` là hồ sơ con không có quy trình, có `owner_via` trỏ về loại đang in.
+- Dòng in theo thứ tự ghi; người in phải đọc được hồ sơ con.
+
+```yaml
+- lines: {entity: request_line, fields: [item, quantity, price]}
+```
 
 **Cách in giá trị**
 
@@ -584,7 +675,8 @@ documents:
 - `boolean`: `Có` hoặc `Không`.
 - Trạng thái: bằng nhãn của nó; đơn vị: bằng nhãn đơn vị.
 - Trường nhiều lựa chọn: cách nhau bằng dấu phẩy.
-- Trường tham chiếu và trường người dùng: in giá trị lưu của chúng.
+- Trường tham chiếu: tên bản ghi như màn hình hiện; trường người dùng: họ tên.
+  Bản ghi người in không đọc được thì in id.
 - Nhãn của cột `id`, `status`, `created_at`, `updated_at` và `decided_at` trong bảng là `Mã`, `Trạng thái`, `Ngày tạo`, `Cập nhật lần cuối` và `Ngày quyết định`.
 
 **Giới hạn**
@@ -605,10 +697,53 @@ documents:
 
 Trường `type: file`.
 
+- `required: true` buộc gửi tệp cùng lúc tạo hồ sơ ([mục dưới](#ghi-hồ-sơ-cùng-dòng-và-tệp)), và không gỡ được tệp cuối cùng của trường.
+- `require` của hành động nêu được trường tệp: phải đã đính tệp mới thực hiện được.
+- `dxos import` và cầu nối MQTT không gửi tệp, nên không tạo được loại hồ sơ có trường tệp bắt buộc.
 - Tải lên bằng `POST /api/v1/data/{model}/{entity}/{id}/files`, quyền theo quyền của bản ghi.
 - Loại tệp nhận được đặt bằng `engine.files.allowed-extensions`; tệp luôn tải về dạng đính kèm.
 - Tệp RAR luôn bị từ chối, kể cả khi đổi đuôi hay khi danh sách loại tệp để trống, vì ClamAV của dự án không mở được RAR.
 - Mỗi hồ sơ giữ tối đa 20 tệp, đặt bằng `engine.files.max-per-record`.
+
+## Ghi hồ sơ cùng dòng và tệp
+
+**Dòng** của một hồ sơ là các hồ sơ con không có quy trình, có `owner_via` trỏ về nó.
+Form tạo và sửa trên web có bảng nhập dòng, trang hồ sơ liệt kê dòng.
+Loại dòng không có mục riêng trên menu; người không đọc được loại cha thì vẫn thấy mục đó.
+
+API tạo và sửa nhận dòng ở `_lines`:
+
+```json
+{
+  "title": "Mua văn phòng phẩm",
+  "_lines": {
+    "request_line": {
+      "create": [{"item": "Bút", "quantity": 10}],
+      "update": [{"id": 7, "quantity": 2}],
+      "delete": [8]
+    }
+  }
+}
+```
+
+- Tất cả ghi trong một giao dịch: một dòng sai thì không ghi gì, lỗi nêu vị trí như `_lines.request_line.create.1.item`.
+- Quy trình bắt đầu sau khi đã ghi đủ dòng và tệp.
+- Mỗi dòng theo quyền, ràng buộc và luật khóa của loại hồ sơ con.
+- `update` và `delete` chỉ dùng khi sửa; dòng không nêu thì giữ nguyên.
+- Một cấp dòng, tối đa 200 dòng một lần gửi.
+
+**Lịch sử và xuất tệp**
+
+- Mỗi lần lưu làm dòng đổi ghi một mục `lines_changed` vào lịch sử của hồ sơ cha: dòng thêm, đổi (giá trị cũ và mới) và xóa, kể cả khi sửa từ trang riêng của dòng.
+- Người không đọc được loại dòng thì mục đó không kèm nội dung.
+- Tạo hồ sơ không ghi thêm mục cho các dòng đi cùng.
+- **Xuất CSV** của danh sách hồ sơ cha cho chọn kèm một loại dòng: mỗi dòng con một hàng, các cột của hồ sơ lặp lại.
+
+**Gửi kèm tệp** bằng `multipart/form-data` vào cùng địa chỉ:
+
+- `record` là chuỗi JSON như trên.
+- Tệp của hồ sơ đặt tên phần là tên trường; tệp của dòng mới là `<hồ sơ con>.<vị trí trong create>.<trường>`.
+- Mỗi tệp tối đa 10 MB, cả yêu cầu tối đa 50 MB.
 
 ## Webhook
 
@@ -630,6 +765,122 @@ Trường `type: file`.
 | Đổi tên một trường có `min`, `max` hay `pattern` | Giữ nguyên dữ liệu và đổi tên cả các ràng buộc của nó |
 
 Xem trước, áp dụng, quay về và các lệnh liên quan ở [`OPERATIONS.md`](../04_operate/OPERATIONS.md#cài-đặt-và-lệnh-dxos) và [`API.md`](../03_integrate/API.md).
+
+## Ngừng dùng và gỡ mô hình
+
+Hai bước, đều do quản trị viên làm ở tab Mô hình của Console, qua API hoặc bằng `dxos`.
+
+| Việc | Kết quả |
+|---|---|
+| Ngừng dùng (`retire`) | Vẫn đọc được; ghi và phiên bản mới bị từ chối `409` (`MODEL_RETIRED`); tác vụ nền bỏ qua mô hình; hồ sơ không nằm trong việc đang chờ ở Hộp việc; Console mở tệp ở chế độ chỉ đọc |
+| Mở lại (`reopen`) | Ghi được trở lại |
+| Gỡ hẳn (`remove`) | Xóa dữ liệu, quy trình, tệp đính kèm, client, vai, ứng dụng ngoài và bản nháp đang mở |
+
+Gỡ hẳn:
+
+- Làm được từ mô hình đang chạy hoặc đã ngừng dùng; phải gõ đúng tên mô hình.
+- Trên Console, nút Gỡ hẳn chỉ có ở thẻ của mô hình đã ngừng dùng.
+- Bị từ chối khi còn hồ sơ đang xử lý; kết quả đếm theo từng loại hồ sơ.
+- Giữ lịch sử thay đổi của hồ sơ, nhật ký audit và các phiên bản đã lưu.
+- Bước lỗi làm lần gỡ dừng, rồi `resume` để hoàn tất; không `abandon` được.
+- Áp dụng lại tệp cùng tên thì phiên bản, mã hồ sơ và id đếm tiếp.
+- Thông điệp `MODEL_REMOVED` đi tới đích webhook mặc định.
+
+> [!WARNING]
+> Gỡ hẳn không hoàn tác được; xuất dữ liệu cần giữ bằng `dxos archive` trước.
+
+```bash
+dxos model retire <mô hình>
+dxos model reopen <mô hình>
+dxos model remove <mô hình>
+```
+
+## Chạy thử và kịch bản kiểm
+
+Chạy thử dựng một bản nháp thành bản tạm để gọi các thao tác của nó với một vai trước khi áp dụng.
+
+| Việc | Kết quả |
+|---|---|
+| Chạy thử | Dựng bản tạm không có tài khoản, vai Keycloak hay webhook; tự xóa sau 30 phút không dùng, khi kết thúc hoặc khi backend khởi động lại |
+| Thử như một vai | Chọn vai, tạo hồ sơ bằng biểu mẫu và bấm hành động; các bước gợi ý lấy từ kịch bản, chưa có thì từ quy trình; gọi bằng JSON ở mục nâng cao |
+| Chạy kịch bản | Chạy các bước của kịch bản rồi xóa bản tạm; báo từng bước đạt, hoặc bước hỏng cùng kết quả mong đợi và thực tế |
+
+- Chỉ quản trị viên chạy thử; tối đa ba bản tạm mở cùng lúc.
+- Mở thêm khi đã đủ thì bản cũ nhất của cùng người đóng lại.
+- Hồ sơ, lịch sử, hàng đợi sự kiện, webhook và audit thật không bị chạm tới.
+- Tên mô hình bắt đầu bằng `dxtrial_` bị từ chối.
+
+### Kịch bản kiểm
+
+Kịch bản là tệp [Arazzo](https://spec.openapis.org/arazzo/v1.0.1.html) 1.0 (Apache-2.0) tên `<mô hình>.arazzo.yaml`.
+Lưu cùng bản nháp ở Console hoặc API, hoặc chạy từ tệp bằng `dxos model test`.
+Kịch bản được giữ theo từng phiên bản của mô hình:
+
+| Việc | Kịch bản |
+|---|---|
+| Áp dụng bản nháp | Đi vào phiên bản mới; xóa trống kịch bản trong bản nháp thì phiên bản mới không có |
+| Áp dụng tệp bằng CLI hoặc API | Giữ của phiên bản đang chạy; `--scenario` thay bằng tệp khác |
+| Chỉ đổi kịch bản | Ghi vào phiên bản đang chạy, không tăng phiên bản |
+| Soạn bản nháp mới của mô hình đang chạy | Lấy sẵn của phiên bản đang chạy |
+| Quay về phiên bản trước | Lấy lại kịch bản của phiên bản đó |
+| Dùng một mẫu | Đi theo vào bản nháp |
+
+Console có ba cách soạn, không cần viết Arazzo:
+
+| Cách | Kết quả |
+|---|---|
+| **Tạo kịch bản từ quy trình** | Luồng đi đến cùng, các luồng qua mọi hành động còn lại (cả rút lại, nộp lại) và một vai bị từ chối; chỗ không tự điền được thì được nêu tên |
+| Danh sách bước | Chọn vai, việc làm, kết quả mong đợi và trạng thái sau đó |
+| **Lưu lần thử này thành kịch bản** | Các thao tác đã bấm khi chạy thử, gồm cả lần bị từ chối |
+
+Bản nháp có kịch bản thì Console chạy kịch bản trước khi áp dụng và dừng nếu hỏng (bỏ chọn được).
+Các mẫu có quy trình kèm một kịch bản ở thư mục `scenarios` của thư viện mẫu.
+
+```yaml
+arazzo: 1.0.1
+info: {title: Luồng yêu cầu, version: 1.0.0}
+sourceDescriptions:
+  - {name: api, url: ./openapi.json, type: openapi}
+workflows:
+  - workflowId: duoc-xu-ly
+    steps:
+      - stepId: nop
+        operationId: createTicket
+        x-dxos-role: REQUESTER
+        requestBody: {payload: {title: Máy in kẹt giấy}}
+        successCriteria:
+          - condition: $statusCode == 201
+        outputs: {id: $response.body#/data/id}
+      - stepId: nhan
+        operationId: actionTicketStart
+        x-dxos-role: AGENT
+        parameters:
+          - {name: id, in: path, value: $steps.nop.outputs.id}
+        successCriteria:
+          - condition: $response.body#/data/status == 'in_progress'
+```
+
+| Dùng được | Ghi chú |
+|---|---|
+| `operationId` | Mã thao tác của API do mô hình sinh ra (xem `/api/v1/meta/models/{model}/openapi`) |
+| `x-dxos-role` | Vai đóng ở bước hoặc cả luồng; bắt buộc |
+| `parameters` | `in: path` cho `id`, `in: query` cho bộ lọc của danh sách |
+| `requestBody.payload` | JSON, giá trị có thể là biểu thức |
+| `successCriteria` | `type: simple`: so sánh với `==`, `!=`, `<`, `<=`, `>`, `>=`, nối bằng `&&` và `\|\|`; bước không khai thì cần mã `2xx` |
+| `outputs` | Giá trị lấy từ câu trả lời để các bước sau dùng |
+| Biểu thức | `$inputs.<tên>`, `$steps.<bước>.outputs.<tên>`, `$statusCode`, `$response.body#/<con trỏ JSON>` |
+
+> [!NOTE]
+> Khai báo ngoài bảng (`operationPath`, `onSuccess`, `onFailure`, `workflowId` trong bước, `jsonpath`, `regex`, nguồn `asyncapi`) bị từ chối kèm dòng và cột, không bị bỏ qua.
+
+```bash
+dxos model test <tệp mô hình> <tệp kịch bản>
+dxos apply <tệp mô hình> --scenario <tệp kịch bản>
+dxos model export <mô hình> --out <thư mục>
+```
+
+`dxos model export` ghi `<mô hình>.yaml` và `<mô hình>.arazzo.yaml` của phiên bản đang chạy.
+
 
 ## Nhiệm vụ trợ lý nghiệp vụ
 

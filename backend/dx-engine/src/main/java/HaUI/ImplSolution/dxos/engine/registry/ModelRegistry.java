@@ -5,6 +5,7 @@ package HaUI.ImplSolution.dxos.engine.registry;
 import HaUI.ImplSolution.dxos.core.api.exception.InvalidStateException;
 import HaUI.ImplSolution.dxos.core.api.exception.ResourceNotFoundException;
 import HaUI.ImplSolution.dxos.model.Model;
+import HaUI.ImplSolution.dxos.model.Model.Entity;
 import HaUI.ImplSolution.dxos.model.ModelException;
 import HaUI.ImplSolution.dxos.model.ModelException.Problem;
 import HaUI.ImplSolution.dxos.model.ModelParser;
@@ -51,15 +52,35 @@ public class ModelRegistry {
   private final JdbcTemplate jdbc;
   private final Map<String, ReentrantReadWriteLock> locks = new ConcurrentHashMap<>();
   private volatile Map<String, Model> models = Map.of();
+  private volatile Map<String, Integer> running = Map.of();
+  private final ProcessVersions processVersions;
+  // Models built for a trial run: found by name, never listed.
+  private final Map<String, Model> trials = new ConcurrentHashMap<>();
   private volatile Set<String> maintenance = Set.of();
+  private volatile Set<String> retired = Set.of();
   private volatile Map<String, List<String>> leftOut = Map.of();
   private volatile Map<String, List<String>> warnings = Map.of();
 
   public ModelRegistry(JdbcTemplate jdbc) {
     this.jdbc = jdbc;
+    this.processVersions = new ProcessVersions(jdbc);
   }
 
+  // Loads the models, then gives the tables of their processes the column of the rule version,
+  // before the first request can reach them.
   @PostConstruct
+  public void start() {
+    reload();
+    models.forEach(
+        (name, model) -> {
+          if (!maintenance.contains(name)) {
+            processVersions.upgrade(model, running.get(name));
+          }
+        });
+    processVersions.load();
+    processVersions.scan(models);
+  }
+
   public synchronized void reload() {
     maintenance =
         Set.copyOf(
@@ -68,11 +89,13 @@ public class ModelRegistry {
                     + "FROM engine.apply_run ORDER BY model, id DESC) latest "
                     + "WHERE status IN ('running', 'failed')",
                 String.class));
+    retired = Set.copyOf(jdbc.queryForList("SELECT model FROM engine.model_retired", String.class));
     List<Map<String, Object>> stored =
         jdbc.queryForList(
-            "SELECT DISTINCT ON (model) model, content FROM engine.model_version "
+            "SELECT DISTINCT ON (model) model, version, content FROM engine.model_version "
                 + "ORDER BY model, version DESC");
     Map<String, Model> loaded = new LinkedHashMap<>();
+    Map<String, Integer> versions = new LinkedHashMap<>();
     Map<String, List<String>> rejected = new LinkedHashMap<>();
     Map<String, List<String>> tolerated = new LinkedHashMap<>();
     for (Map<String, Object> row : stored) {
@@ -80,6 +103,7 @@ public class ModelRegistry {
       try {
         ParsedStored parsed = ModelParser.parseStored((String) row.get("content"));
         loaded.put(parsed.model().name(), parsed.model());
+        versions.put(parsed.model().name(), ((Number) row.get("version")).intValue());
         if (!parsed.tolerated().isEmpty()) {
           List<String> reasons = parsed.tolerated().stream().map(Problem::toString).toList();
           tolerated.put(name, reasons);
@@ -100,6 +124,9 @@ public class ModelRegistry {
       }
     }
     models = Map.copyOf(loaded);
+    running = Map.copyOf(versions);
+    processVersions.load();
+    processVersions.scan(models);
     leftOut = Map.copyOf(rejected);
     warnings = Map.copyOf(tolerated);
   }
@@ -155,8 +182,54 @@ public class ModelRegistry {
     return maintenance.contains(name);
   }
 
+  // A retired model can be read but not written, until it is reopened.
+  public boolean isRetired(String name) {
+    return retired.contains(name);
+  }
+
+  // The model for a request that writes: a retired model refuses it.
+  public Model requireWritable(String name) {
+    Model model = require(name);
+    if (isRetired(name)) {
+      throw new InvalidStateException(
+          "Model " + name + " is retired; reopen it to write", "MODEL_RETIRED");
+    }
+    return model;
+  }
+
+  // The model version in which the process rules of the entity last changed; records created now
+  // carry it.
+  public int processVersion(Model model, Entity entity) {
+    return processVersions.of(model, entity, running.getOrDefault(model.name(), 0));
+  }
+
+  // The versions of the process rules that records of the entity run, the current one included.
+  public java.util.Set<Integer> versionsOf(Model model, Entity entity) {
+    return processVersions.versionsOf(model, entity, running.getOrDefault(model.name(), 0));
+  }
+
+  // The process rules of a record that carries the version: the process of its entity as it was
+  // when that version began, with what applies at once to every record taken from the latest. The
+  // model is the one the rules come from, which holds the calendars they use.
+  public RecordRules rulesOf(Model model, Entity entity, int version) {
+    return processVersions.rulesOf(model, entity, version, running.getOrDefault(model.name(), 0));
+  }
+
   public Optional<Model> find(String name) {
-    return Optional.ofNullable(models.get(name));
+    Model model = models.get(name);
+    return Optional.ofNullable(model != null ? model : trials.get(name));
+  }
+
+  public void addTrial(Model model) {
+    trials.put(model.name(), model);
+  }
+
+  public void removeTrial(String name) {
+    trials.remove(name);
+  }
+
+  public boolean isTrial(String name) {
+    return trials.containsKey(name);
   }
 
   public Model require(String name) {

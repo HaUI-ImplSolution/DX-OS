@@ -17,11 +17,16 @@ plan_text() {
       CHANGE_OPTIONS: "Change the choices", CHANGE_LABEL: "Change the label", CHANGE_DEFAULT: "Change the default value",
       CHANGE_FORMAT: "Change the code format", CHANGE_PATTERN: "Change the text pattern", DROP_PATTERN: "Remove the text pattern",
       CHANGE_REQUIRED_WHEN: "Change the condition for required input", DROP_REQUIRED_WHEN: "Remove the condition for required input",
+      CHANGE_VALID_WHEN: "Change the valid-when condition", DROP_VALID_WHEN: "Remove the valid-when condition",
+      CHANGE_FORMULA: "Change the formula", DROP_FORMULA: "Remove the formula",
+      CHANGE_ROLLUP: "Change the roll-up from the lines", DROP_ROLLUP: "Remove the roll-up from the lines",
+      CHANGE_COPY: "Change where the value is copied from", DROP_COPY: "Remove the copied value",
       CHANGE_UI: "Change how the entity is displayed", CHANGE_DOCUMENTS: "Change the printable documents",
       CHANGE_AI_TASKS: "Change the assistant tasks",
       GRANT_ACCESS: "Grant access to a role", REVOKE_ACCESS: "Revoke the access of a role",
       WIDEN_ACCESS: "Widen access", NARROW_ACCESS: "Narrow access", CHANGE_ACCESS: "Change access",
       CHANGE_OWNER_VIA: "Change the owner taken from the parent record",
+      CHANGE_AFTER_CLOSE: "Change whether records are added after the parent is closed",
       ADD_PROCESS: "Add process", DROP_PROCESS: "Drop process", CHANGE_HANDLER: "Change the handler role",
       CHANGE_FLOW: "Change states or actions", CHANGE_ACTIONS: "Change the label, role or required fields of an action",
       CHANGE_SELF_DECISION: "Change who may decide on own records", CHANGE_COMPLETION: "Change the completion action",
@@ -31,7 +36,7 @@ plan_text() {
       REPAIR_ROLE: "Recreate the role in Keycloak", REPAIR_UNIT: "Recreate the unit group in Keycloak"
     };
     def rules: {
-      REQUIRED: "required", NEW_REQUIRED: "new field that is required", REQUIRED_WHEN: "required under a condition",
+      REQUIRED: "required", NEW_REQUIRED: "new field that is required", REQUIRED_WHEN: "required under a condition", VALID_WHEN: "breaks the valid-when condition",
       UNIQUE: "must be unique", OPTIONS: "accepts only the new choices", ELEMENTS: "number of elements",
       MIN: "minimum value", MAX: "maximum value", PATTERN: "text pattern"
     };
@@ -75,7 +80,7 @@ applied_text() {
   command -v jq >/dev/null 2>&1 || return 1
   jq -er '
     def kinds: {
-      RENAME_FIELD: "Rename field", CHANGE_SCHEMA: "Change the tables", FILL_CODES: "Fill in record codes",
+      RENAME_FIELD: "Rename field", CHANGE_SCHEMA: "Change the tables", FILL_CODES: "Fill in record codes", RECALCULATE: "Recalculate calculated fields",
       DROP_FILES: "Delete the attached files", ENSURE_CLIENT: "Make sure the client exists",
       ENSURE_ROLE: "Make sure the role exists", ENSURE_UNIT: "Make sure the unit exists",
       DEPLOY_PROCESS: "Deploy the process", SAVE_VERSION: "Save the model version",
@@ -137,25 +142,40 @@ cmd_plan() {
 }
 
 # Plans, then applies with the version of that plan as base. The level is never raised on its own:
+# Keeps a scenario with the running version of a model: save_scenario <model> <scenario-file>.
+save_scenario() {
+  api PUT "/models/$1/scenario" "$(from_caller "$2")"
+  if [[ "$API_STATUS" != 200 ]]; then pretty "$API_BODY" >&2; return 1; fi
+  echo "$1: the scenario is kept with the running version"
+}
+
 # a plan above SAFE is refused unless --accept names its level.
 cmd_apply() {
-  local file="" accept="" form=text query text
+  local file="" accept="" form=text query text scenario=""
   while (( $# )); do
     case "$1" in
       --accept) accept="${2:?--accept needs SAFE, MIGRATION or LOSS}"; shift 2 ;;
       --accept=*) accept="${1#--accept=}"; shift ;;
+      --scenario) scenario="${2:?--scenario needs a scenario file}"; shift 2 ;;
+      --scenario=*) scenario="${1#--scenario=}"; shift ;;
       --json) form=json; shift ;;
       -*) die "unknown option: $1" ;;
-      *) [[ -z "$file" ]] || die "usage: dxos apply <model-file> [--accept SAFE|MIGRATION|LOSS] [--json]"; file="$1"; shift ;;
+      *) [[ -z "$file" ]] || die "usage: dxos apply <model-file> [--accept SAFE|MIGRATION|LOSS] [--scenario FILE] [--json]"; file="$1"; shift ;;
     esac
   done
   [[ -z "$file" ]] || file="$(from_caller "$file")"
   model_file_arg "$file" apply
+  if [[ -n "$scenario" ]]; then
+    cmd_model_test "$file" "$scenario" || die "the scenario failed; nothing was applied"
+  fi
   [[ -z "$accept" || "$accept" =~ ^(SAFE|MIGRATION|LOSS)$ ]] || die "--accept takes SAFE, MIGRATION or LOSS"
   api POST /models/plan "$file"
   if [[ "$API_STATUS" != 200 ]]; then print_plan "$API_BODY" "$file" "$form"; return 1; fi
   case "$(json_field action "$API_BODY")" in
-    unchanged) echo "Nothing to apply: the model runs this file already."; return 0 ;;
+    unchanged)
+      echo "Nothing to apply: the model runs this file already."
+      [[ -z "$scenario" ]] || save_scenario "$(json_field model "$API_BODY")" "$scenario"
+      return ;;
     rejected) print_plan "$API_BODY" "$file" "$form"; echo "dxos: the plan is refused; nothing was applied" >&2; return 1 ;;
   esac
   query="base=$(json_field fromVersion "$API_BODY")"
@@ -169,11 +189,13 @@ cmd_apply() {
     fi
     return 1
   fi
+  local model; model="$(json_field model "$API_BODY")"
   if [[ "$form" != json ]] && text="$(applied_text "$API_BODY")"; then
     printf '%s\n' "$text"
   else
     pretty "$API_BODY"
   fi
+  [[ -z "$scenario" ]] || save_scenario "$model" "$scenario"
 }
 
 # Checks model files with the reader of the backend; nothing runs on the stack and no file is changed. With
@@ -422,16 +444,121 @@ cmd_model_draft() {
   esac
 }
 
+# dxos model retire|reopen <model>
+cmd_model_state() {
+  local action="$1" model="${2:-}"
+  (( $# == 2 )) && [[ "$model" =~ ^[a-z][a-z0-9_]*$ ]] || die "usage: dxos model $action <model>"
+  api POST "/models/$model/$action"
+  if [[ "$API_STATUS" != 200 ]]; then pretty "$API_BODY"; return 1; fi
+  echo "$model: $(json_field status "$API_BODY")"
+}
+
+# dxos model remove <model> [--yes]
+cmd_model_remove() {
+  local model="" yes=false arg answer usage="usage: dxos model remove <model> [--yes]"
+  for arg in "$@"; do
+    case "$arg" in
+      --yes) yes=true ;;
+      -*) die "$usage" ;;
+      *) [[ -z "$model" ]] || die "$usage"; model="$arg" ;;
+    esac
+  done
+  [[ "$model" =~ ^[a-z][a-z0-9_]*$ ]] || die "$usage"
+  api POST "/models/$model/remove/plan"
+  if [[ "$API_STATUS" != 200 ]]; then pretty "$API_BODY"; return 1; fi
+  pretty "$API_BODY"
+  if [[ "$yes" != true ]]; then
+    echo "This deletes the records, files, roles and applications of $model; its history stays." >&2
+    echo "It cannot be undone; export what you need first with dxos archive." >&2
+    read -r -p "Type the name of the model to continue: " answer
+    [[ "$answer" == "$model" ]] || die "aborted"
+  fi
+  api POST "/models/$model/remove?confirm=$model"
+  if [[ "$API_STATUS" != 200 ]]; then pretty "$API_BODY"; return 1; fi
+  echo "$model: $(json_field status "$API_BODY")"
+}
+
+# Prints the report of a scenario run as text.
+scenario_text() {
+  jq -er '
+    .data.workflows[] | "Workflow \(.id): \(if .ok then "passed" else "failed" end)",
+      (.steps[] | "  \(if .ok then "ok  " else "FAIL" end) \(.id) (\(.operationId) as \(.role), \(.status))"
+        + (if .problem then ": \(.problem)" else "" end))' <<<"$1"
+}
+
+# dxos model test <model-file> <scenario-file> [--json]
+# Builds the model in a trial run, runs the scenario and removes it; nothing is applied.
+cmd_model_test() {
+  local model="" scenario="" form=text arg usage="usage: dxos model test <model-file> <scenario-file> [--json]" work text
+  for arg in "$@"; do
+    case "$arg" in
+      --json) form=json ;;
+      -*) die "$usage" ;;
+      *) if [[ -z "$model" ]]; then model="$arg"; elif [[ -z "$scenario" ]]; then scenario="$arg"; else die "$usage"; fi ;;
+    esac
+  done
+  [[ -n "$model" && -n "$scenario" ]] || die "$usage"
+  model="$(from_caller "$model")"
+  scenario="$(from_caller "$scenario")"
+  model_file_arg "$model" "model test"
+  [[ -f "$scenario" && -r "$scenario" ]] || die "scenario file not found or not readable: $scenario"
+  command -v jq >/dev/null 2>&1 || die "jq is required to read the files"
+  work="$(mktemp)"
+  # shellcheck disable=SC2064 # expand now: the file is local
+  trap "rm -f '$work'" RETURN
+  jq -n --rawfile model "$model" --rawfile scenario "$scenario" '{model: $model, scenario: $scenario}' >"$work"
+  api POST /models/scenario/run "$work" application/json
+  if [[ "$API_STATUS" != 200 ]]; then pretty "$API_BODY"; return 1; fi
+  if [[ "$form" != json ]] && text="$(scenario_text "$API_BODY")"; then
+    printf '%s\n' "$text"
+  else
+    pretty "$API_BODY"
+  fi
+  [[ "$(json_field ok "$(jq -c .data <<<"$API_BODY")")" == true ]]
+}
+
+# dxos model export <model> [--out DIR]
+# Writes the running version as <model>.yaml and, when it has one, its scenario as <model>.arazzo.yaml.
+cmd_model_export() {
+  local model="" out="." usage="usage: dxos model export <model> [--out DIR]" version
+  while (( $# )); do
+    case "$1" in
+      --out) out="${2:?--out needs a directory}"; shift 2 ;;
+      -*) die "$usage" ;;
+      *) [[ -z "$model" ]] || die "$usage"; model="$1"; shift ;;
+    esac
+  done
+  [[ "$model" =~ ^[a-z][a-z0-9_]*$ ]] || die "$usage"
+  command -v jq >/dev/null 2>&1 || die "jq is required to read the files"
+  out="$(from_caller "$out")"
+  mkdir -p "$out"
+  api GET "/models/$model/versions"
+  if [[ "$API_STATUS" != 200 ]]; then pretty "$API_BODY"; return 1; fi
+  version="$(jq -r '.data[0].version' <<<"$API_BODY")"
+  api GET "/models/$model/versions/$version"
+  if [[ "$API_STATUS" != 200 ]]; then pretty "$API_BODY"; return 1; fi
+  jq -j '.data.content' <<<"$API_BODY" >"$out/$model.yaml"
+  echo "$out/$model.yaml (version $version)"
+  if jq -e '.data.scenario != null' <<<"$API_BODY" >/dev/null; then
+    jq -j '.data.scenario' <<<"$API_BODY" >"$out/$model.arazzo.yaml"
+    echo "$out/$model.arazzo.yaml"
+  fi
+}
+
 cmd_model() {
   case "${1:-}" in
+    export) shift; cmd_model_export "$@" ;;
+    test) shift; cmd_model_test "$@" ;;
     draft) shift; cmd_model_draft "$@" ;;
     upgrade) shift; cmd_model_upgrade "$@" ;;
     merge) shift; cmd_model_merge "$@" ;;
+    retire|reopen) cmd_model_state "$@" ;;
+    remove) shift; cmd_model_remove "$@" ;;
     project)
       (( $# == 3 )) || die "usage: dxos model project <model> <project|->"
       [[ "$2" =~ ^[a-z][a-z0-9_]*$ ]] || die "not a model name: $2"
       set_project "/models/$2/project" "$3"
       project_text "$3" "the model $2" ;;
-    *) die "usage: dxos model upgrade [--write] <model-file> | dxos model merge <model-file> | dxos model draft list|show|apply | dxos model project <model> <project|->" ;;
+    *) die "usage: dxos model upgrade [--write] <model-file> | dxos model merge <model-file> | dxos model draft list|show|apply | dxos model project <model> <project|-> | dxos model retire|reopen|remove <model> | dxos model test <model-file> <scenario-file> | dxos model export <model>" ;;
   esac
 }

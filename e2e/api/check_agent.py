@@ -208,7 +208,7 @@ def main():
     status, _, body = mcp(token, "tools/list")
     names = [item["name"] for item in body["result"]["tools"]]
     rt.check("T16-07 it offers the authoring tools, none of which applies or discards",
-             len(names) == 12 and not [n for n in names if "apply" in n or "discard" in n], str(names))
+             len(names) == 13 and not [n for n in names if "apply" in n or "discard" in n], str(names))
     status, failed, spec = tool(token, "read_spec")
     rt.check("T16-07 the format and its guide are read", status == 200 and not failed and spec["schema"] and spec["guide"],
              str(spec)[:200])

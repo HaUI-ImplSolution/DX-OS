@@ -9,6 +9,7 @@ import HaUI.ImplSolution.dxos.engine.agents.AgentSessionController;
 import HaUI.ImplSolution.dxos.engine.apply.ModelController;
 import HaUI.ImplSolution.dxos.engine.catalog.CatalogController;
 import HaUI.ImplSolution.dxos.engine.drafts.ModelDraftController;
+import HaUI.ImplSolution.dxos.engine.trial.TrialController;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,8 +21,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 class AuthoringClientPolicyTest {
 
   private static List<String> endpoints(Class<?> controller) {
-    String base =
-        AnnotatedElementUtils.findMergedAnnotation(controller, RequestMapping.class).value()[0];
+    RequestMapping shared =
+        AnnotatedElementUtils.findMergedAnnotation(controller, RequestMapping.class);
+    String base = shared == null ? "" : shared.value()[0];
     List<String> endpoints = new ArrayList<>();
     for (Method method : controller.getDeclaredMethods()) {
       RequestMapping mapping =
@@ -48,7 +50,8 @@ class AuthoringClientPolicyTest {
                 ModelController.class,
                 CatalogController.class,
                 ModelDraftController.class,
-                AgentSessionController.class)
+                AgentSessionController.class,
+                TrialController.class)
             .flatMap(controller -> endpoints(controller).stream())
             .toList();
 

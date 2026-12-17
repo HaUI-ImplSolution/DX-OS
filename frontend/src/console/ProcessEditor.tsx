@@ -358,7 +358,7 @@ export default function ProcessEditor({
     return (
       <Group
         title={t("Trạng thái")}
-        hint={t("Mỗi hồ sơ ở một trạng thái. Sửa nhãn, thêm trạng thái mới hoặc bỏ trạng thái của mẫu. Đổi các mục này khi còn hồ sơ đang xử lý sẽ bị từ chối.")}
+        hint={t("Mỗi hồ sơ ở một trạng thái. Sửa nhãn, thêm trạng thái mới hoặc bỏ trạng thái của mẫu. Hồ sơ đang xử lý chạy nốt theo luật cũ, hồ sơ mới theo luật mới.")}
         action={
           <Button size="small" startIcon={<AddIcon />} onClick={() => setStateSpec(uniqueName("trang_thai_moi", states.map((state) => state.name)), { label: t("Trạng thái mới") })}>
             {t("Thêm trạng thái")}
@@ -443,7 +443,7 @@ export default function ProcessEditor({
             names={actions.map((action) => action.name)}
             live={live}
             roleNames={roleNames}
-            fieldKeys={fieldKeys.filter((key) => rec(fields[key]).type !== "file")}
+            fieldKeys={fieldKeys}
             stateName={stateName}
             onChange={(changes) => changeAction(current, changes)}
             onRename={(to) => renameStep("actions", current.name, to)}

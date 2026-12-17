@@ -31,7 +31,7 @@ import { conditionMet, conditionText } from "./condition";
 import { useNames } from "./people";
 import { MAX_UPLOAD_BYTES, assignRecord, fileLink, listEvents, listFiles, listHandlers, removeFile, takeAction, uploadFile } from "./api";
 import type { EscalationLevel } from "../console/api";
-import type { AttachmentItem, EntityMeta, FieldMeta, Person, ProcessAction, RecordEvent } from "./types";
+import { type AttachmentItem, type EntityMeta, type FieldMeta, isClosed, type Person, type ProcessAction, processOf, type RecordEvent } from "./types";
 import { t, ta } from "../shell/t";
 
 interface Props {
@@ -78,7 +78,7 @@ export function ActionButtons({ model, entity }: Props) {
   const [busy, setBusy] = useState(false);
   const [noteFor, setNoteFor] = useState<ProcessAction | null>(null);
   const [note, setNote] = useState("");
-  const process = entity.process;
+  const process = processOf(entity, record);
   if (!record || !process) return null;
 
   const me = identity?.id;
@@ -181,7 +181,7 @@ export function AssignPanel({ model, entity }: Props) {
   const notify = useNotify();
   const refresh = useRefresh();
   const [people, setPeople] = useState<Person[]>([]);
-  const closed = entity.process?.states.find((state) => state.name === record?.status)?.terminal ?? false;
+  const closed = isClosed(entity, record);
   const id = record?.id;
 
   useEffect(() => {
@@ -253,6 +253,7 @@ const EVENT_LABELS: Record<string, string> = {
   completion_skipped: t("Bỏ qua hành động hoàn tất"),
   auto_closed: t("Tự đóng do người nộp chưa xác nhận"),
   escalated: t("Báo leo thang do quá hạn"),
+  lines_changed: t("Sửa dòng"),
 };
 
 const OPERATION_LABEL: Record<string, string> = {
@@ -313,21 +314,69 @@ export function updatedDetail(
     .join("\n");
 }
 
-// The account ids an "updated" event moved between in user fields.
-export function userIdsOf(event: RecordEvent, userFields: Set<string>): string[] {
+interface LineHistory {
+  id: number;
+  name?: string;
+  changes?: Record<string, [string | null, string | null]>;
+}
+
+type LinesHistory = Record<string, { added?: LineHistory[]; changed?: LineHistory[]; removed?: LineHistory[] }>;
+
+function parsedLines(detail: string | null): LinesHistory {
+  try {
+    return detail ? (JSON.parse(detail) as LinesHistory) : {};
+  } catch {
+    return {};
+  }
+}
+
+// A "lines_changed" event, one row of text for what was added, changed and removed of each kind of line.
+export function linesDetail(detail: string | null, lines: EntityMeta[], personNames: Record<string, string>): string | null {
+  const written = Object.entries(parsedLines(detail)).flatMap(([name, kinds]) => {
+    const child = lines.find((candidate) => candidate.name === name);
+    const fields = child?.fields ?? [];
+    const label = (field: string) => fields.find((candidate) => candidate.name === field)?.label ?? field;
+    const title = (line: LineHistory) => line.name ?? `#${line.id}`;
+    const row = (verb: string, items: string[]) => (items.length > 0 ? `${child?.label ?? name}: ${verb} ${items.join("; ")}` : null);
+    return [
+      row(t("thêm"), (kinds.added ?? []).map(title)),
+      row(
+        t("đổi"),
+        (kinds.changed ?? []).map((line) => {
+          const changes = updatedDetail(JSON.stringify(line.changes ?? {}), fields, label, personNames);
+          return changes ? `${title(line)} (${changes.split("\n").join(", ")})` : title(line);
+        }),
+      ),
+      row(t("xóa"), (kinds.removed ?? []).map(title)),
+    ].filter((text): text is string => text !== null);
+  });
+  return written.length > 0 ? written.join("\n") : null;
+}
+
+// The account ids an "updated" event, or a change of lines, moved between in user fields.
+export function userIdsOf(event: RecordEvent, userFields: Set<string>, lines: EntityMeta[] = []): string[] {
+  const ids = (changes: Record<string, [string | null, string | null]>, fields: Set<string>) =>
+    Object.entries(changes)
+      .filter(([name]) => fields.has(name))
+      .flatMap(([, pair]) => pair.filter((value): value is string => typeof value === "string" && value !== ""));
+  if (event.action === "lines_changed") {
+    return Object.entries(parsedLines(event.detail)).flatMap(([name, kinds]) => {
+      const fields = new Set(
+        lines.find((child) => child.name === name)?.fields.filter((field) => field.type === "user").map((field) => field.name),
+      );
+      return (kinds.changed ?? []).flatMap((line) => ids(line.changes ?? {}, fields));
+    });
+  }
   if (event.action !== "updated" || !event.detail?.startsWith("{") || userFields.size === 0) return [];
   try {
-    const changes: Record<string, [string | null, string | null]> = JSON.parse(event.detail);
-    return Object.entries(changes)
-      .filter(([name]) => userFields.has(name))
-      .flatMap(([, pair]) => pair.filter((value): value is string => typeof value === "string" && value !== ""));
+    return ids(JSON.parse(event.detail), userFields);
   } catch {
     return [];
   }
 }
 
 // What happened to this record, newest first, as a timeline.
-export function HistoryPanel({ model, entity }: Props) {
+export function HistoryPanel({ model, entity, lines = [] }: Props & { lines?: EntityMeta[] }) {
   const record = useRecordContext();
   // null while the first load runs; a failed load says so instead of looking like an empty history.
   const [events, setEvents] = useState<RecordEvent[] | null>(null);
@@ -342,13 +391,13 @@ export function HistoryPanel({ model, entity }: Props) {
     listEvents(model, entity.name, id).then(setEvents, () => setFailed(true));
   }, [model, entity.name, id, version, attempt]);
 
-  const process = entity.process;
+  const process = processOf(entity, record);
   const actionLabel = (name: string) =>
     EVENT_LABELS[name] ?? ta(process?.actions.find((action) => action.name === name)?.label ?? name);
   const fieldLabel = (name: string) => entity.fields.find((field) => field.name === name)?.label ?? name;
   const ordered = [...(events ?? [])].reverse();
   const userFields = new Set(entity.fields.filter((field) => field.type === "user").map((field) => field.name));
-  const personNames = useNames(ordered.flatMap((event) => userIdsOf(event, userFields)));
+  const personNames = useNames(ordered.flatMap((event) => userIdsOf(event, userFields, lines)));
 
   return (
     <Section title={t("Lịch sử xử lý")}>
@@ -375,7 +424,9 @@ export function HistoryPanel({ model, entity }: Props) {
             event.note ??
             (event.action === "updated"
               ? updatedDetail(event.detail, entity.fields, fieldLabel, personNames)
-              : event.action === "completion_skipped" && event.detail
+              : event.action === "lines_changed"
+                ? linesDetail(event.detail, lines, personNames)
+                : event.action === "completion_skipped" && event.detail
                 ? skippedReason(event.detail, fieldLabel)
                 : event.action === "escalated" && event.detail
                   ? escalatedDetail(event.detail, process?.escalations ?? [])
@@ -415,7 +466,7 @@ export function HistoryPanel({ model, entity }: Props) {
 }
 
 // The files attached to this record, with a way to add one for each file field.
-export function FilesPanel({ model, entity }: Props) {
+export function FilesPanel({ model, entity, parentClosed = false }: Props & { parentClosed?: boolean }) {
   const record = useRecordContext();
   const { data: identity } = useGetIdentity();
   const notify = useNotify();
@@ -432,7 +483,7 @@ export function FilesPanel({ model, entity }: Props) {
   useEffect(load, [model, entity.name, id, version]);
 
   if (fileFields.length === 0 || id === undefined) return null;
-  const closed = entity.process?.states.find((state) => state.name === record?.status)?.terminal ?? false;
+  const closed = isClosed(entity, record) || parentClosed;
   const canAdd = entity.canWrite && !closed;
 
   const run = async (work: () => Promise<unknown>) => {

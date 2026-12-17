@@ -8,11 +8,17 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 import HaUI.ImplSolution.dxos.core.api.dto.PageResponse;
 import HaUI.ImplSolution.dxos.core.api.exception.ActionNotAllowedException;
+import HaUI.ImplSolution.dxos.core.api.exception.InvalidStateException;
 import HaUI.ImplSolution.dxos.core.api.exception.ResourceNotFoundException;
+import HaUI.ImplSolution.dxos.core.api.storage.FileStore;
+import HaUI.ImplSolution.dxos.core.api.storage.ObjectStorage;
 import HaUI.ImplSolution.dxos.core.api.time.BusinessTime;
 import HaUI.ImplSolution.dxos.core.api.user.UserContext;
 import HaUI.ImplSolution.dxos.core.identity.KeycloakAdminClient;
@@ -21,10 +27,14 @@ import HaUI.ImplSolution.dxos.engine.event.ActionCheck;
 import HaUI.ImplSolution.dxos.engine.event.RecordEventPublisher;
 import HaUI.ImplSolution.dxos.engine.exception.ModelValidationException;
 import HaUI.ImplSolution.dxos.engine.files.AttachmentCleaner;
+import HaUI.ImplSolution.dxos.engine.files.AttachmentService;
 import HaUI.ImplSolution.dxos.engine.process.BookingGuard;
 import HaUI.ImplSolution.dxos.engine.process.Deadlines;
 import HaUI.ImplSolution.dxos.engine.process.ProcessRules;
 import HaUI.ImplSolution.dxos.engine.process.ProcessService;
+import HaUI.ImplSolution.dxos.engine.registry.ModelRegistry;
+import HaUI.ImplSolution.dxos.engine.registry.RecordRules;
+import HaUI.ImplSolution.dxos.engine.write.RecordWriter;
 import HaUI.ImplSolution.dxos.model.Model;
 import HaUI.ImplSolution.dxos.model.ModelParser;
 import java.time.Clock;
@@ -34,6 +44,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -42,7 +53,10 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
+import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.web.multipart.MultipartFile;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
@@ -72,6 +86,40 @@ class DataServiceIntegrationTest {
             sku: {type: text, label: Mã hàng, unique: true}
             code: {type: code, format: "DH-{year}-{seq:3}"}
           access: {STAFF: all, BUYER: own, AUDITOR: read}
+        claim:
+          fields:
+            title: {type: text, required: true}
+          access: {STAFF: all}
+          process: {family: approval, handler: STAFF}
+        claim_line:
+          owner_via: claim
+          fields:
+            claim: {type: reference, to: claim, required: true}
+            title: {type: text}
+          access: {STAFF: all}
+        claim_part:
+          owner_via: line
+          fields:
+            line: {type: reference, to: claim_line, required: true}
+          access: {STAFF: all}
+        claim_note:
+          owner_via: claim
+          after_close: add
+          fields:
+            claim: {type: reference, to: claim, required: true}
+            title: {type: text}
+          access: {STAFF: all}
+        purchase:
+          fields:
+            title: {type: text, required: true}
+            quote: {type: file, required: true}
+          access: {STAFF: all}
+        purchase_line:
+          owner_via: purchase
+          fields:
+            purchase: {type: reference, to: purchase, required: true}
+            item: {type: text, required: true}
+          access: {STAFF: all}
       """;
 
   @Container
@@ -82,6 +130,8 @@ class DataServiceIntegrationTest {
   private static Model.Entity order;
   private static HistoryChain chain;
   private static DataService data;
+  private static RecordWriter writer;
+  private static TransactionTemplate tx;
   private static final TestUser USER = new TestUser();
 
   // The person who is signed in and the roles they hold in the model.
@@ -155,6 +205,13 @@ class DataServiceIntegrationTest {
             POSTGRES.getUsername(),
             POSTGRES.getPassword());
     new JdbcTemplate(inSchema).execute(DdlGenerator.desiredState(model, Map.of()));
+    ModelRegistry registry = mock(ModelRegistry.class);
+    when(registry.rulesOf(any(), any(), anyInt()))
+        .thenAnswer(
+            call ->
+                new RecordRules(
+                    call.getArgument(0), ((Model.Entity) call.getArgument(1)).process()));
+    when(registry.versionsOf(any(), any())).thenReturn(Set.of(0));
     DataSourceTransactionManager transactions = new DataSourceTransactionManager(source);
     chain = new HistoryChain(jdbc, transactions);
     EventLog events =
@@ -174,7 +231,24 @@ class DataServiceIntegrationTest {
             new RecordCodes(new NamedParameterJdbcTemplate(source), clock),
             new Deadlines(clock),
             new WebLinks("", "core"),
+            registry,
             transactions);
+    FileStore files = mock(FileStore.class);
+    when(files.store(any(), any(), any(), any())).thenAnswer(call -> UUID.randomUUID().toString());
+    writer =
+        new RecordWriter(
+            data,
+            new AttachmentService(
+                jdbc,
+                data,
+                files,
+                mock(ObjectStorage.class),
+                events,
+                USER,
+                mock(AttachmentCleaner.class),
+                20));
+    // Outside Spring the annotations of a transaction do nothing, so the tests open one.
+    tx = new TransactionTemplate(transactions);
   }
 
   @BeforeEach
@@ -558,5 +632,139 @@ class DataServiceIntegrationTest {
     assertEquals("created", events.get(0).get("action"));
     assertEquals("updated", events.get(1).get("action"));
     assertEquals("u-staff", events.get(1).get("actor"));
+  }
+
+  @Test
+  void aTrialModelKeepsItsHistoryApartFromTheChain() {
+    Model trial = model.renamed(Model.TRIAL_PREFIX + "ab12cd34");
+    jdbc.execute(DdlGenerator.createSchema(trial));
+    new JdbcTemplate(
+            new DriverManagerDataSource(
+                POSTGRES.getJdbcUrl() + "&currentSchema=" + trial.schema(),
+                POSTGRES.getUsername(),
+                POSTGRES.getPassword()))
+        .execute(DdlGenerator.desiredState(trial, Map.of()));
+    Model.Entity entity = trial.entities().get("order");
+    try {
+      long id = ((Number) data.create(trial, entity, body("title", "T")).get("id")).longValue();
+
+      assertEquals(
+          0, jdbc.queryForObject("SELECT count(*) FROM engine.record_event", Integer.class));
+      List<Map<String, Object>> events = data.events(trial, entity, id);
+      assertEquals(1, events.size());
+      assertEquals("created", events.get(0).get("action"));
+    } finally {
+      jdbc.execute("DROP SCHEMA \"" + trial.schema() + "\" CASCADE");
+      jdbc.update("DELETE FROM engine.trial_event WHERE model = ?", trial.name());
+      jdbc.update("DELETE FROM engine.record_counter WHERE model = ?", trial.name());
+    }
+  }
+
+  // --- records that belong to a closed one ---------------------------------------------------
+
+  private static long add(String entity, Object... pairs) {
+    return ((Number) data.create(model, model.entities().get(entity), body(pairs)).get("id"))
+        .longValue();
+  }
+
+  private static void refusedAsClosed(Runnable write) {
+    assertEquals(
+        "RECORD_CLOSED", assertThrows(InvalidStateException.class, write::run).getReason());
+  }
+
+  @Test
+  void theRecordsOfAClosedRecordAreFrozenWithItAcrossLevels() {
+    Model.Entity line = model.entities().get("claim_line");
+    Model.Entity note = model.entities().get("claim_note");
+    long closed = add("claim", "title", "C");
+    long open = add("claim", "title", "O");
+    long kept = add("claim_line", "claim", closed);
+    long moving = add("claim_line", "claim", open);
+    add("claim_part", "line", kept);
+    jdbc.update(
+        "UPDATE \"" + model.schema() + "\".claim SET status = 'approved' WHERE id = ?", closed);
+
+    refusedAsClosed(() -> add("claim_line", "claim", closed));
+    refusedAsClosed(() -> add("claim_part", "line", kept));
+    refusedAsClosed(() -> data.update(model, line, kept, body("title", "x")));
+    refusedAsClosed(() -> data.update(model, line, kept, body("claim", open)));
+    refusedAsClosed(() -> data.update(model, line, moving, body("claim", closed)));
+    refusedAsClosed(() -> data.delete(model, line, kept));
+    refusedAsClosed(() -> data.requireChangeable(model, line, kept));
+    long added = add("claim_note", "claim", closed);
+    refusedAsClosed(() -> data.update(model, note, added, body("title", "x")));
+    refusedAsClosed(() -> data.delete(model, note, added));
+    data.update(model, line, moving, body("title", "still open"));
+  }
+
+  @Test
+  void aRecordIsWrittenWithItsLinesAndFilesOrNotAtAll() {
+    Model.Entity purchase = model.entities().get("purchase");
+    Map<String, List<MultipartFile>> quote =
+        Map.of("quote", List.of(new MockMultipartFile("quote", "quote.pdf", null, new byte[] {1})));
+    long before = count("purchase");
+
+    assertEquals("is required", errors(() -> write(purchase, Map.of(), line("A"))).get("quote"));
+    assertEquals(
+        "is required",
+        errors(() -> write(purchase, quote, line("A"), line("")))
+            .get("_lines.purchase_line.create.1.item"));
+    assertEquals(before, count("purchase"));
+
+    Map<String, Object> written = write(purchase, quote, line("A"), line("B"));
+    long id = ((Number) written.get("id")).longValue();
+    assertEquals("quote.pdf", written.get("quote"));
+    List<Long> lines =
+        jdbc.queryForList(
+            "SELECT id FROM \""
+                + model.schema()
+                + "\".purchase_line WHERE purchase = ? ORDER BY id",
+            Long.class,
+            id);
+    assertEquals(2, lines.size());
+
+    Map<String, Object> change =
+        body(
+            "_lines",
+            Map.of(
+                "purchase_line",
+                Map.of(
+                    "create", List.of(line("C")),
+                    "update", List.of(body("id", lines.get(0).intValue(), "item", "A2")),
+                    "delete", List.of(lines.get(1).intValue()))));
+    tx.execute(status -> writer.update(model, purchase, id, change, Map.of()));
+    assertEquals(
+        List.of("A2", "C"),
+        jdbc.queryForList(
+            "SELECT item FROM \""
+                + model.schema()
+                + "\".purchase_line WHERE purchase = ? ORDER BY id",
+            String.class,
+            id));
+    // Creation covers the first lines; one save makes one entry that says what happened to them.
+    List<Map<String, Object>> history = data.events(model, purchase, id);
+    assertEquals(
+        List.of("created", "lines_changed"),
+        history.stream().map(event -> event.get("action")).toList());
+    String detail = history.get(1).get("detail").toString();
+    assertTrue(detail.contains("\"added\"") && detail.contains("\"removed\""), detail);
+    assertTrue(detail.contains("[\"A\",\"A2\"]"), detail);
+  }
+
+  private static Map<String, Object> line(String item) {
+    return body("item", item);
+  }
+
+  @SafeVarargs
+  private static Map<String, Object> write(
+      Model.Entity entity, Map<String, List<MultipartFile>> files, Map<String, Object>... lines) {
+    Map<String, Object> request =
+        body("title", "P", "_lines", Map.of("purchase_line", Map.of("create", List.of(lines))));
+    return tx.execute(status -> writer.create(model, entity, request, files));
+  }
+
+  private static long count(String table) {
+    return jdbc.queryForObject(
+        "SELECT count(*) FROM \"" + model.schema() + "\"." + table, Long.class);
   }
 }

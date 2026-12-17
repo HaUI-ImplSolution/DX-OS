@@ -252,6 +252,7 @@ note: {type: text, required_when: "kind == Phần mềm"}
 - `==` and `!=` work for every type; `<`, `<=`, `>`, `>=` only for numbers and dates.
 - The field compared is a `number`, `date`, `text`, single-choice `choice` or `boolean` (`foreign == true`) of the same entity.
 - A `date` value is written like `YYYY-MM-DD`, for example `due >= 2026-01-31`; a day that does not exist is refused when the model is read.
+- The right side can be another `number` or `date` field of the same type in the entity: `ends >= starts`, `paid <= total`.
 
 **Checking and limits**
 
@@ -260,6 +261,63 @@ note: {type: text, required_when: "kind == Phần mềm"}
 - It does not go with `required`.
 - It cannot be set on a `boolean` or `file` field.
 - A field cannot be compared with itself, even inside a condition that joins several comparisons.
+
+## Cross-field checks
+
+`valid_when` accepts the value of a field only when the record meets a condition, usually a comparison with another field:
+
+```yaml
+starts: {type: date}
+ends: {type: date, valid_when: "ends >= starts"}
+```
+
+- The condition is written like `required_when`, including another field on the right side.
+- The API checks on create and on edit, on the record after the new values are merged; a violation reports `must satisfy ends >= starts`.
+- A record in which a field the condition reads is empty is not judged; to make that field mandatory, declare `required` on it.
+- It is checked only in the API; the database has no such constraint.
+- It cannot be set on a `boolean`, `file` or `code` field.
+- Adding or changing `valid_when` while records break it makes the plan refused, with the number of rows.
+
+## Fields the system fills
+
+Three keys make a field filled by the server; it is read-only through the API, the submitter sends no value (sending one is refused with `is calculated by the system`) and the form only shows it.
+A field has one of the three keys, and does not go with `required`, `unique`, `default`, `min`, `max`, `pattern`, `required_when`, `valid_when` or `multiple`.
+
+| Key | For | Meaning |
+|---|---|---|
+| `formula` | `number` | Worked out from other fields of the same record: `total: {type: number, formula: "round(qty * price, 0)"}` |
+| `rollup` | `number` | Adds up or counts the records of another entity that belong to this one: `sum(claim_line.amount)` or `count(claim_line)` |
+| `copy` | `text`, `number`, `date`, `datetime`, `boolean` | Copied once from the record a `reference` field points to: `price: {type: number, copy: "item.unit_price"}` |
+
+**The `formula`**
+
+- The operators `+`, `-`, `*`, `/`, parentheses, numbers and the names of `number` or `date` fields, at most 200 characters.
+- `round(x, n)` rounds to `n` decimals, `n` from 0 to 9.
+- `ends - starts` between two `date` fields gives the number of days; a `date` field is used nowhere else.
+- A formula can read another `formula` field declared before it; it cannot read itself.
+- A record that lacks a value the formula reads, or that divides by 0, has an empty result.
+- The result keeps at most 6 decimals.
+- The server works it out again on every create and edit, then stores it in the column; the stored value works in `when`, `required_when`, reports and CSV export like any field.
+
+**The `rollup`**
+
+- The child entity declares `owner_via` pointing back to this entity; `sum` adds up a `number` field of the children, `count` counts them.
+- The parent record updates itself when a child line is added, changed, removed or moved; a record with no lines has 0 for both `sum` and `count`.
+- A formula of the parent can read the total.
+- A parent in a final state, or one that belongs to a record with a process in a final state, keeps the numbers it has.
+
+**The `copy`**
+
+- The value is copied when the record is created and whenever the `reference` field changes to another record; after that it stays even if the source record changes.
+- The source field has the same type as the copying field and is not multi-choice.
+- The person writing must be able to read the source record, otherwise the write is refused with an error on the `reference` field.
+- Records that exist before `copy` is added receive no value.
+
+**Changing a table that has data**
+
+- Adding or changing a `formula` or `rollup`: records that are not closed, and records with no number yet, are worked out again on apply; closed records keep their number.
+- Removing the key leaves the stored number as plain data.
+- Renaming a field that a formula or a `copy` reads changes them too; the model editor does it on rename.
 
 ## The `ui` block
 
@@ -314,6 +372,19 @@ A complete example is in [`asset_register.yaml`](https://github.com/KhuongSpring
 
 `owner_via` lets a child entity follow the owner of its parent entity, across several levels.
 
+A child record without a workflow is also locked with its parent:
+
+- Once the parent is in a final state, no child record or attachment of it can be added, changed or deleted, and no child record can be moved into or out of it (`409`, `RECORD_CLOSED`).
+- Across several levels, the nearest record above that has a workflow decides.
+- `after_close: add` still lets new records be added, for example a note after a decision; changing, deleting, moving and attaching files stay locked.
+- A child record with its own workflow follows its own state.
+
+```yaml
+request_note:
+  owner_via: request
+  after_close: add
+```
+
 **Changing `access`**
 
 - It touches no data.
@@ -344,7 +415,7 @@ The `process` block of an entity declares how a record is handled.
 | `family` | A workflow family to start from: `approval`, `work_item` or `reservation`; left empty, you declare the full `states` and `actions` yourself |
 | `deadline` | An optional handling deadline: a number with `m` (minutes), `h` (hours) or `d` (days), for example `72h`; add `calendar` to count by a [working calendar](#working-calendars) |
 | `escalate` | A list of at most 5 escalation levels counted from the moment a record passes its `deadline` (so the workflow must declare a `deadline`) |
-| `withdraw` | The statuses in which the submitter may withdraw a record; if not declared, withdrawing is not allowed |
+| `states`, `actions` | States and actions written out or overriding the family; the submitter withdraws a record with the action `withdraw: {from: [...]}` |
 | `allow_self_decision` | `true` lets the creator of a record decide on it |
 
 **General rules**
@@ -419,7 +490,7 @@ The `process` block of an entity declares how a record is handled.
 **Reserved names**
 
 - `withdraw` and the status `withdrawn`: declaring `withdraw: {from: [...]}` makes the platform add the status `withdrawn` by itself, and this action is always performed by the submitter.
-- The action names `created`, `updated`, `deleted`, `assigned`, `file_added`, `file_removed`, `completion_skipped`, `auto_closed`, `overdue`, `due_soon`, `escalated`, `check_denied`, `check_unavailable` and `check_skipped`, because the record history uses them for the rows the platform writes.
+- The action names `created`, `updated`, `deleted`, `assigned`, `file_added`, `file_removed`, `lines_changed`, `completion_skipped`, `auto_closed`, `overdue`, `due_soon`, `escalated`, `check_denied`, `check_unavailable` and `check_skipped`, because the record history uses them for the rows the platform writes.
 
 **A valid graph of states**
 
@@ -442,10 +513,20 @@ The `process` block of an entity declares how a record is handled.
 
 | Change | Result |
 |---|---|
-| Changing the initial state, adding or removing a state, or changing `from`, `to`, `by` or `when` of an action, while records are not yet in a final state | The plan is refused |
-| Removing a state that still has records in it, or removing `terminal` from a state that has closed records | Refused, because a closed record cannot continue |
-| Changing a label, `role`, `require`, the states of `withdraw` or the `handler` list | Safe and takes effect at once, even for open records |
+| States, actions (`from`, `to`, `by`, `when`), `deadline`, `calendar`, `allow_self_decision`, completion action | Safe; open records keep the old rules |
+| Removing a field, role or unit that the old rules of open records still use | Refused, with the number of records |
+| Labels, `role`, `require`, `needs_note`, `check`, `handler`, `escalate`, `auto_close` | Safe; applies at once, even to open records |
+| `booking`, or removing the whole workflow of an entity | Refused while records are open |
 | Adding `require` to an action | Safe, but a record waiting in the source state of the action that still lacks that field (empty or only spaces counts as lacking) is refused by the action until it is filled in; the plan names the action, the field and the number of such records in `impacts` |
+
+**Open records finish under the old rules**
+
+- Each record has a `process_version` field: the model version in which the workflow rules last changed before the record was submitted.
+- An open record finishes under the rules of that version.
+- A record submitted after the change follows the new rules.
+- Labels, roles, `require` and the other items that apply at once come from the newest version, so every record sees them.
+- A state that only the old rules have still shows with its name, and records in it can still be handled.
+- The entity metadata (`GET /api/v1/meta/models/{model}/entities/{entity}`) returns `processVersion` for new records and `processVersions` for the rules of the versions that still have records.
 
 **Examples**
 
@@ -507,7 +588,7 @@ entities:
 
 **Changing a calendar**
 
-- Changing the calendar of a workflow, or the hours, working days or days off of a calendar, is a `SAFE` change (`CHANGE_CALENDAR`) and is refused while records are open, like changing `deadline`.
+- Changing the calendar of a workflow, or the hours, working days or days off of a calendar, is a `SAFE` change (`CHANGE_CALENDAR`) and is applied while records are open, like changing `deadline`: open records keep the calendar of their old rules.
 - A calendar that no workflow uses is still stored.
 - `extends` merges `calendars` by calendar name.
 
@@ -569,13 +650,23 @@ documents:
 | `heading` | A bold heading line |
 | `text` | Text; each line break is a line of the page and a blank line is a gap |
 | `fields` | A table of labels and values for each named field; an empty value prints `—` |
+| `lines` | A table of the lines of the record: `{entity: <child entity>, fields: [...]}`, 1 to 8 columns |
 | `signatures` | One to four signing titles, side by side over a blank space to sign |
 
 **Placeholders `{{name}}`**
 
 - Allowed in `file`, `title`, `heading`, `text` and `signatures`, and replaced by the value of the record.
 - The name is a field of the entity, or a column every record has: `id`, `created_at`, `updated_at`; for an entity with a workflow also `status` and `decided_at`.
-- A template has no conditions, loops or expressions, and reads no data outside the record being printed.
+- A template has no conditions or expressions, and reads only the record being printed and its lines.
+
+**The `lines` block**
+
+- `entity` is a child entity without a process whose `owner_via` leads to the printed one.
+- Lines print in the order they were written; the person printing must be able to read the child entity.
+
+```yaml
+- lines: {entity: request_line, fields: [item, quantity, price]}
+```
 
 **How values print**
 
@@ -584,7 +675,8 @@ documents:
 - `boolean`: `Có` or `Không`.
 - A status: by its label; a unit: by the unit label.
 - A multiple-choice field: separated by commas.
-- A reference field and a user field: print the value stored.
+- A reference field: the name of the record, as the screens show it; a user field: the full name.
+  A record the person printing cannot read prints as its id.
 - The labels of the columns `id`, `status`, `created_at`, `updated_at` and `decided_at` in a table are `Mã`, `Trạng thái`, `Ngày tạo`, `Cập nhật lần cuối` and `Ngày quyết định`.
 
 **Limits**
@@ -605,10 +697,53 @@ documents:
 
 A field with `type: file`.
 
+- `required: true` means a file is sent when the record is created ([below](#writing-a-record-with-its-lines-and-files)), and the last file of the field cannot be removed.
+- The `require` of an action can name a file field: a file must be attached first.
+- `dxos import` and the MQTT bridge send no files, so they cannot create an entity with a required file field.
 - Upload with `POST /api/v1/data/{model}/{entity}/{id}/files`; the permission follows the permission of the record.
 - The accepted file types are set with `engine.files.allowed-extensions`; files always download as attachments.
 - A RAR file is always refused, even if the extension is changed or the list of file types is empty, because the ClamAV of the project cannot open RAR.
 - Each record keeps at most 20 files, set with `engine.files.max-per-record`.
+
+## Writing a record with its lines and files
+
+The **lines** of a record are the records of the child entities without a process whose `owner_via` leads to it.
+The create and edit forms on the web have a table for them, and the record page lists them.
+A line entity has no menu item of its own; someone who cannot read the parent entity still sees it.
+
+Create and change requests take lines in `_lines`:
+
+```json
+{
+  "title": "Office supplies",
+  "_lines": {
+    "request_line": {
+      "create": [{"item": "Pen", "quantity": 10}],
+      "update": [{"id": 7, "quantity": 2}],
+      "delete": [8]
+    }
+  }
+}
+```
+
+- Everything is written in one transaction: one bad line and nothing is written, and the problem names its place, such as `_lines.request_line.create.1.item`.
+- The process starts after the lines and files are written.
+- Each line follows the access, rules and locking of its entity.
+- `update` and `delete` apply to a change only; a line not named stays as it is.
+- One level of lines, at most 200 in one request.
+
+**History and export**
+
+- Each save that changes lines writes one `lines_changed` entry to the history of the parent record: the lines added, changed (old and new values) and removed, also when a line is edited from its own page.
+- Someone who cannot read the line entity gets the entry without its content.
+- Creating a record writes no extra entry for the lines that come with it.
+- **Export CSV** of the parent list can include one kind of line: one row per line, with the record columns repeated.
+
+**With files**, send `multipart/form-data` to the same address:
+
+- `record` is the JSON above as a string.
+- A file of the record is a part named after its field; a file of a new line is `<child entity>.<index in create>.<field>`.
+- At most 10 MB per file and 50 MB per request.
 
 ## Webhook
 
@@ -630,6 +765,122 @@ A field with `type: file`.
 | Rename a field that has `min`, `max` or `pattern` | The data stays and its constraints are renamed too |
 
 Preview, apply, rollback and the related commands are in [Install and operations](../../04_operate/OPERATIONS.md#cài-đặt-và-lệnh-dxos) (Vietnamese) and [API](../03_integrate/API_EN.md).
+
+## Retiring and removing a model
+
+Two steps, both done by an administrator in the Models tab of the Console, through the API or with `dxos`.
+
+| Action | Result |
+|---|---|
+| Retire (`retire`) | Stays readable; writes and new versions are refused with `409` (`MODEL_RETIRED`); background jobs skip the model; its records are not among the waiting ones in the inbox; the Console opens its file read only |
+| Reopen (`reopen`) | Takes writes again |
+| Remove (`remove`) | Deletes the data, workflow, attachments, client, roles, external applications and open drafts |
+
+Removing:
+
+- Works from a running or a retired model; the model name must be typed.
+- In the Console, the remove button is only on the card of a retired model.
+- Is refused while records are still open; the answer counts them per entity.
+- Keeps the record history, the audit log and the stored versions.
+- A failing step stops the removal; `resume` finishes it, `abandon` is refused.
+- Applying the same name again goes on counting versions, record codes and ids.
+- The `MODEL_REMOVED` message goes to the default webhook target.
+
+> [!WARNING]
+> Removing cannot be undone; export what you need with `dxos archive` first.
+
+```bash
+dxos model retire <model>
+dxos model reopen <model>
+dxos model remove <model>
+```
+
+## Trial runs and test scenarios
+
+A trial run builds a draft as a temporary copy so that you can call its operations as a role before applying.
+
+| Action | Result |
+|---|---|
+| Trial run | Builds the copy with no account, Keycloak role or webhook; removed after 30 idle minutes, when ended, or when the backend restarts |
+| Try as a role | Pick the role, create records with a form and press actions; suggested steps come from the scenario, else from the process; JSON calls sit under the advanced section |
+| Run a scenario | Runs the steps of the scenario, then removes the copy; reports each passed step, or the failed one with what was expected and what came |
+
+- Only an administrator runs a trial; at most three copies are open at once.
+- Opening one more closes the oldest of the same person.
+- The real records, history, event queue, webhooks and audit are not touched.
+- A model name that starts with `dxtrial_` is refused.
+
+### Test scenarios
+
+A scenario is an [Arazzo](https://spec.openapis.org/arazzo/v1.0.1.html) 1.0 file (Apache-2.0) named `<model>.arazzo.yaml`.
+Save it with a draft in the Console or the API, or run it from a file with `dxos model test`.
+The scenario is kept with each version of the model:
+
+| Action | Scenario |
+|---|---|
+| Apply a draft | Goes into the new version; a draft whose scenario was emptied gives a version with none |
+| Apply a file with the CLI or API | The one of the running version is kept; `--scenario` replaces it |
+| Change only the scenario | Written to the running version, no new version |
+| Start a draft of a running model | Takes the one of the running version |
+| Roll back | Takes back the scenario of that version |
+| Use a template | Comes along into the draft |
+
+The Console has three ways to write one without Arazzo:
+
+| Way | Result |
+|---|---|
+| **Make from the process** | The way to the end, flows through every other action (withdraw and resubmit included) and a refused role; what it cannot fill is named |
+| Step list | Pick the role, the action, the expected result and the status afterwards |
+| **Save this trial as a scenario** | The calls made in the trial run, refused ones included |
+
+For a draft with a scenario the Console runs it before applying and stops when it fails (can be unticked).
+The templates that have a process come with one in the `scenarios` folder of the template library.
+
+```yaml
+arazzo: 1.0.1
+info: {title: Ticket flow, version: 1.0.0}
+sourceDescriptions:
+  - {name: api, url: ./openapi.json, type: openapi}
+workflows:
+  - workflowId: handled
+    steps:
+      - stepId: open
+        operationId: createTicket
+        x-dxos-role: REQUESTER
+        requestBody: {payload: {title: Printer jammed}}
+        successCriteria:
+          - condition: $statusCode == 201
+        outputs: {id: $response.body#/data/id}
+      - stepId: start
+        operationId: actionTicketStart
+        x-dxos-role: AGENT
+        parameters:
+          - {name: id, in: path, value: $steps.open.outputs.id}
+        successCriteria:
+          - condition: $response.body#/data/status == 'in_progress'
+```
+
+| Supported | Note |
+|---|---|
+| `operationId` | An operation id of the API the model generates (see `/api/v1/meta/models/{model}/openapi`) |
+| `x-dxos-role` | The role played at a step or for the whole workflow; required |
+| `parameters` | `in: path` for `id`, `in: query` for the filters of a list |
+| `requestBody.payload` | JSON; a value may be an expression |
+| `successCriteria` | `type: simple`: compare with `==`, `!=`, `<`, `<=`, `>`, `>=`, joined by `&&` and `\|\|`; a step with none needs a `2xx` status |
+| `outputs` | Values taken from the answer for later steps |
+| Expressions | `$inputs.<name>`, `$steps.<step>.outputs.<name>`, `$statusCode`, `$response.body#/<JSON pointer>` |
+
+> [!NOTE]
+> Anything outside the table (`operationPath`, `onSuccess`, `onFailure`, `workflowId` in a step, `jsonpath`, `regex`, an `asyncapi` source) is refused with its line and column, never skipped.
+
+```bash
+dxos model test <model file> <scenario file>
+dxos apply <model file> --scenario <scenario file>
+dxos model export <model> --out <directory>
+```
+
+`dxos model export` writes `<model>.yaml` and `<model>.arazzo.yaml` of the running version.
+
 
 ## Business assistant tasks
 

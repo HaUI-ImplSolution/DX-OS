@@ -48,7 +48,7 @@ public class FileController {
       @PathVariable long id,
       @RequestParam String field,
       @RequestParam("file") MultipartFile file) {
-    Model m = registry.require(model);
+    Model m = registry.requireWritable(model);
     return ApiResponse.success(attachments.add(m, entity(m, entity), id, field, file));
   }
 
@@ -82,7 +82,7 @@ public class FileController {
       @PathVariable String entity,
       @PathVariable long id,
       @PathVariable long fileId) {
-    Model m = registry.require(model);
+    Model m = registry.requireWritable(model);
     attachments.remove(m, entity(m, entity), id, fileId);
     return ApiResponse.success(null);
   }

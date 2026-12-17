@@ -11,6 +11,7 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  IconButton,
   MenuItem,
   Skeleton,
   Table,
@@ -31,6 +32,10 @@ import {
   getVersion,
   listApplied,
   listProjects,
+  planRemove,
+  reopenModel,
+  removeModel,
+  retireModel,
   listRuns,
   listVersions,
   planRollback,
@@ -41,6 +46,7 @@ import {
   type AppliedVersion,
   type Plan,
   type Project,
+  type RemovalPlan,
   type Run,
 } from "./api";
 import { FAMILY_LABEL, RUN_STATUS, STEP_KIND, label, summarize, type ModelSummary } from "./labels";
@@ -85,6 +91,9 @@ export default function ModelsTab({ refresh, onBrowse, onOpen, onChanged }: Prop
   const [history, setHistory] = useState<string | null>(null);
   const [working, setWorking] = useState<string | null>(null);
   const [giveUp, setGiveUp] = useState<AppliedModel | null>(null);
+  const [retiring, setRetiring] = useState<AppliedModel | null>(null);
+  // The model being removed, what removing it takes away, and the name typed to confirm.
+  const [removal, setRemoval] = useState<{ model: AppliedModel; plan: RemovalPlan | null; typed: string; error: string | null } | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [projects, setProjects] = useState<Project[]>([]);
   const [params, change] = useAddress();
@@ -144,6 +153,30 @@ export default function ModelsTab({ refresh, onBrowse, onOpen, onChanged }: Prop
     } catch (e) {
       setGiveUp(null);
       setProblem(message(e));
+    } finally {
+      setWorking(null);
+    }
+  };
+
+  const startRemoval = async (model: AppliedModel) => {
+    setRemoval({ model, plan: null, typed: "", error: null });
+    try {
+      const plan = await planRemove(model.model);
+      setRemoval((current) => current && { ...current, plan });
+    } catch (e) {
+      setRemoval((current) => current && { ...current, error: message(e) });
+    }
+  };
+
+  const confirmRemoval = async () => {
+    if (!removal) return;
+    setWorking(removal.model.model);
+    try {
+      await removeModel(removal.model.model);
+      setRemoval(null);
+      onChanged(t("Đã gỡ {model}", { model: removal.model.model }));
+    } catch (e) {
+      setRemoval((current) => current && { ...current, error: message(e) });
     } finally {
       setWorking(null);
     }
@@ -228,6 +261,11 @@ export default function ModelsTab({ refresh, onBrowse, onOpen, onChanged }: Prop
                 </Typography>
                 <Box sx={{ display: "flex", gap: 0.75 }}>
                   {model.leftOut && <Chip size="small" color="error" label={t("Không chạy")} />}
+                  {model.retired && (
+                    <Tooltip title={t("Chỉ xem được. Mở lại để dùng tiếp.")}>
+                      <Chip size="small" label={t("Đã ngừng")} />
+                    </Tooltip>
+                  )}
                   {model.held && <Chip size="small" color="warning" label={t("Đang dừng dở")} />}
                   <Chip size="small" color="primary" label={model.version > 0 ? t("Phiên bản {version}", { version: model.version }) : t("Chưa có phiên bản")} />
                 </Box>
@@ -292,12 +330,30 @@ export default function ModelsTab({ refresh, onBrowse, onOpen, onChanged }: Prop
                 )}
                 {model.version > 0 && (
                   <Button variant={model.held ? "outlined" : "contained"} onClick={() => open(model)}>
-                    {t("Sửa mô hình")}
+                    {model.retired ? t("Xem mô hình") : t("Sửa mô hình")}
                   </Button>
                 )}
-                <Button startIcon={<HistoryIcon />} onClick={() => setHistory(model.model)}>
-                  {t("Lịch sử")}
-                </Button>
+                <Tooltip title={t("Lịch sử")}>
+                  <IconButton aria-label={t("Lịch sử")} onClick={() => setHistory(model.model)}>
+                    <HistoryIcon fontSize="small" />
+                  </IconButton>
+                </Tooltip>
+                {model.version > 0 && !model.held && !model.leftOut && (
+                  <Box sx={{ ml: "auto", display: "flex", gap: 0.5, whiteSpace: "nowrap" }}>
+                    {model.retired ? (
+                      <>
+                        <Button disabled={working === model.model} onClick={() => settle(model, reopenModel, t("Đã mở lại {model}", { model: model.model }))}>
+                          {t("Mở lại")}
+                        </Button>
+                        <Button color="error" onClick={() => void startRemoval(model)}>
+                          {t("Gỡ hẳn")}
+                        </Button>
+                      </>
+                    ) : (
+                      <Button onClick={() => setRetiring(model)}>{t("Ngừng dùng")}</Button>
+                    )}
+                  </Box>
+                )}
               </Box>
             </Card>
           );
@@ -321,6 +377,65 @@ export default function ModelsTab({ refresh, onBrowse, onOpen, onChanged }: Prop
               }}
             >
               {t("Đổi dự án")}
+            </Button>
+          </DialogActions>
+        </Dialog>
+      )}
+      {retiring && (
+        <Dialog open onClose={() => setRetiring(null)} maxWidth="sm" fullWidth>
+          <DialogTitle>{t("Ngừng dùng {model}?", { model: modelTitle(retiring.model) })}</DialogTitle>
+          <DialogContent>
+            <Typography variant="body2">
+              {t("Người dùng chỉ còn xem được, không tạo hay xử lý hồ sơ. Dữ liệu giữ nguyên, mở lại lúc nào cũng được.")}
+            </Typography>
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={() => setRetiring(null)}>{t("Giữ nguyên")}</Button>
+            <Button
+              variant="contained"
+              disabled={working === retiring.model}
+              onClick={() => {
+                const target = retiring;
+                setRetiring(null);
+                void settle(target, retireModel, t("Đã ngừng dùng {model}", { model: target.model }));
+              }}
+            >
+              {t("Ngừng dùng")}
+            </Button>
+          </DialogActions>
+        </Dialog>
+      )}
+      {removal && (
+        <Dialog open onClose={() => setRemoval(null)} maxWidth="sm" fullWidth>
+          <DialogTitle>{t("Gỡ hẳn {model}?", { model: modelTitle(removal.model.model) })}</DialogTitle>
+          <DialogContent>
+            {removal.error && (
+              <Alert severity="error" sx={{ mb: 2 }}>
+                {removal.error}
+              </Alert>
+            )}
+            {!removal.plan && !removal.error && <Skeleton height={80} />}
+            {removal.plan && <RemovalSummary plan={removal.plan} />}
+            {removal.plan && removal.plan.rejections.length === 0 && (
+              <TextField
+                size="small"
+                fullWidth
+                sx={{ mt: 2 }}
+                label={t("Gõ tên mô hình ({model}) để xác nhận", { model: removal.model.model })}
+                value={removal.typed}
+                onChange={(event) => setRemoval({ ...removal, typed: event.target.value })}
+              />
+            )}
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={() => setRemoval(null)}>{t("Giữ nguyên")}</Button>
+            <Button
+              color="error"
+              variant="contained"
+              disabled={!removal.plan || removal.plan.rejections.length > 0 || removal.typed !== removal.model.model || working === removal.model.model}
+              onClick={() => void confirmRemoval()}
+            >
+              {t("Gỡ hẳn")}
             </Button>
           </DialogActions>
         </Dialog>
@@ -349,6 +464,54 @@ export default function ModelsTab({ refresh, onBrowse, onOpen, onChanged }: Prop
         </Dialog>
       )}
       {history && <HistoryDialog model={history} hasVersion={(models.find((m) => m.model === history)?.version ?? 0) > 0} onClose={() => setHistory(null)} onChanged={onChanged} />}
+    </Box>
+  );
+}
+
+// What removing a model takes away, in the order an administrator weighs it.
+function RemovalSummary({ plan }: { plan: RemovalPlan }) {
+  const label = (entity: string) => plan.labels[entity] ?? entity;
+  const open = Object.entries(plan.openRecords);
+  // Open records have their own sentences; a held model is listed before them.
+  const others = plan.rejections.slice(0, plan.rejections.length - open.length);
+  const counts = [
+    plan.files > 0 && t("{n} tệp đính kèm", { n: plan.files }),
+    plan.clients.length > 0 && `${t("{n} ứng dụng ngoài", { n: plan.clients.length })} (${plan.clients.join(", ")})`,
+    plan.holders > 0 && t("{n} người giữ vai", { n: plan.holders }),
+    plan.drafts > 0 && t("{n} bản nháp mở", { n: plan.drafts }),
+  ].filter(Boolean);
+  return (
+    <Box sx={{ display: "grid", gap: 1.5 }}>
+      <Typography variant="body2">
+        {t("Xóa toàn bộ dữ liệu, tệp, vai và ứng dụng ngoài của mô hình.")} <strong>{t("Không hoàn tác được.")}</strong>{" "}
+        {t("Lịch sử thay đổi vẫn được giữ.")}
+      </Typography>
+      {others.map((reason) => (
+        <Alert key={reason} severity="error" sx={{ py: 0 }}>
+          {reason}
+        </Alert>
+      ))}
+      {open.map(([entity, count]) => (
+        <Alert key={entity} severity="error" sx={{ py: 0 }}>
+          {t("Còn {n} hồ sơ {entity} đang xử lý. Hoàn tất hoặc rút hồ sơ rồi gỡ.", { n: count, entity: label(entity) })}
+        </Alert>
+      ))}
+      <Table size="small">
+        <TableBody>
+          {Object.entries(plan.records).map(([entity, count]) => (
+            <TableRow key={entity}>
+              <TableCell>{label(entity)}</TableCell>
+              <TableCell align="right">{t("{n} hồ sơ", { n: count })}</TableCell>
+              <TableCell align="right">{plan.openRecords[entity] ? t("{n} đang xử lý", { n: plan.openRecords[entity] }) : ""}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+      {counts.length > 0 && (
+        <Typography variant="caption" color="text.secondary">
+          {counts.join(" · ")}
+        </Typography>
+      )}
     </Box>
   );
 }

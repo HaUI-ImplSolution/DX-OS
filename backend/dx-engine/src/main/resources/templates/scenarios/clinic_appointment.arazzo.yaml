@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
+# SPDX-License-Identifier: Apache-2.0
+arazzo: 1.0.1
+info:
+  title: Appointment flow
+  version: 1.0.0
+sourceDescriptions:
+  - {name: api, url: ./openapi.json, type: openapi}
+workflows:
+  - workflowId: appointment-confirmed
+    summary: An appointment is confirmed by the reception
+    steps:
+      - stepId: add
+        operationId: createRoom
+        x-dxos-role: RECEPTIONIST
+        requestBody:
+          payload: {code: K-1, name: Room 1}
+        successCriteria:
+          - condition: $statusCode == 201
+        outputs:
+          id: $response.body#/data/id
+      - stepId: ask
+        operationId: createAppointment
+        x-dxos-role: PATIENT
+        requestBody:
+          payload: {room: $steps.add.outputs.id, service: Tư vấn, starts_at: '2030-01-01T09:00:00Z', ends_at: '2030-01-01T09:30:00Z'}
+        successCriteria:
+          - condition: $statusCode == 201
+          - condition: $response.body#/data/status == 'requested'
+        outputs:
+          id: $response.body#/data/id
+      - stepId: confirm
+        operationId: actionAppointmentConfirm
+        x-dxos-role: RECEPTIONIST
+        parameters:
+          - {name: id, in: path, value: $steps.ask.outputs.id}
+        successCriteria:
+          - condition: $response.body#/data/status == 'confirmed'

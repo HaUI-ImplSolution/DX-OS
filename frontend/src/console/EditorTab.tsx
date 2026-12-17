@@ -28,13 +28,14 @@ import OpenInFullIcon from "@mui/icons-material/OpenInFull";
 import ViewSidebarOutlinedIcon from "@mui/icons-material/ViewSidebarOutlined";
 import YAML, { isMap, isSeq, type Document } from "yaml";
 import { ApiError } from "../shell/api";
-import { applyModel, createDraft, planModel, saveDraft, type Plan } from "./api";
+import { applyModel, createDraft, planModel, saveDraft, saveModelScenario, type Plan } from "./api";
 import { DiagramStatus, useDiagrams } from "./diagramState";
 import ModelForm from "./ModelForm";
 import { placeProblems, type NavTarget } from "./navModel";
 import PlanPanel from "./PlanPanel";
 import { FAMILY_LABEL } from "./labels";
 import ProcessDiagram from "./ProcessDiagram";
+import RetiredNotice, { useRetired } from "./RetiredNotice";
 import SyntaxGuide, { focusOf } from "./SyntaxGuide";
 import YamlEditor from "./YamlEditor";
 import { t } from "../shell/t";
@@ -54,6 +55,8 @@ interface Props {
   onDraftSaved: (id: number) => void;
   // The running version the file was opened from, none for a new file or a template.
   base: { model: string; version: number } | null;
+  // The scenario of the template the file started from.
+  scenario: string | null;
   text: string;
   // The text differs from the one opened or last applied.
   changed: boolean;
@@ -157,7 +160,7 @@ export function writtenOn(text: string, base: { model: string; version: number }
 }
 
 // Writes a model with the form or in YAML, shows what applying it would do, and applies it.
-export default function EditorTab({ draft, base, onDraftSaved, text, changed, schema, onText, onApplied }: Props) {
+export default function EditorTab({ draft, base, onDraftSaved, text, changed, schema, onText, onApplied, scenario }: Props) {
   const [mode, setMode] = useState<"form" | "yaml">("yaml");
   const [plan, setPlan] = useState<Plan | null>(null);
   const [problems, setProblems] = useState<string[]>([]);
@@ -184,9 +187,13 @@ export default function EditorTab({ draft, base, onDraftSaved, text, changed, sc
     }
   }, [text]);
 
+  // The file of a retired model is read, not written.
+  const name = typeof parsed.value.name === "string" ? parsed.value.name : null;
+  const { retired, reopen, problem: reopenProblem } = useRetired(base?.model ?? (draft ? name : null));
+
   const diagrams = useDiagrams(text);
   const { processes, problems: diagramProblems, state: diagramState } = diagrams;
-  const form = mode === "form";
+  const form = mode === "form" && !retired;
   // In the form the diagram follows the entity being edited; elsewhere the entity picked in the list.
   const editing = form && nav.kind === "entity" ? nav.entity : "";
   const selected = processes.find((item) => item.entity === (editing || entity)) ?? processes.find((item) => item.entity === entity) ?? processes[0];
@@ -222,6 +229,8 @@ export default function EditorTab({ draft, base, onDraftSaved, text, changed, sc
     run(async () => {
       if (!plan) return;
       const done = await applyModel(text, plan.fromVersion > 0 ? plan.fromVersion : undefined, accept);
+      // A scenario the edited file no longer fits is kept too; running it says what to change.
+      if (scenario) await saveModelScenario(done.model, scenario);
       setPlan(null);
       onApplied(t("Đã áp dụng {model} phiên bản {version}", { model: done.model, version: done.version }));
     });
@@ -233,7 +242,7 @@ export default function EditorTab({ draft, base, onDraftSaved, text, changed, sc
         onDraftSaved(draft.id);
         return;
       }
-      const created = await createDraft(text, writtenOn(text, base));
+      const created = await createDraft(text, writtenOn(text, base), scenario ?? undefined);
       onDraftSaved(created.id);
     });
 
@@ -245,9 +254,9 @@ export default function EditorTab({ draft, base, onDraftSaved, text, changed, sc
       <Box sx={{ display: "grid", gap: 2, alignItems: "start", minWidth: 0 }}>
       <Card sx={{ p: 2, minWidth: 0 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 1.5, flexWrap: "wrap" }}>
-          <ToggleButtonGroup size="small" exclusive value={mode} onChange={(_, next) => next && setMode(next)}>
+          <ToggleButtonGroup size="small" exclusive value={form ? "form" : "yaml"} onChange={(_, next) => next && setMode(next)}>
             <ToggleButton value="yaml">{t("Soạn YAML")}</ToggleButton>
-            <ToggleButton value="form">{t("Điền form")}</ToggleButton>
+            <ToggleButton value="form" disabled={retired}>{t("Điền form")}</ToggleButton>
           </ToggleButtonGroup>
           {changed ? (
             <Tooltip title={t("Thay đổi chỉ có hiệu lực sau khi xem kế hoạch và áp dụng")}>
@@ -264,7 +273,7 @@ export default function EditorTab({ draft, base, onDraftSaved, text, changed, sc
               </ToggleButton>
             </Tooltip>
           )}
-          <Box sx={{ display: "flex", gap: 1, ml: "auto" }}>
+          <Box sx={{ display: retired ? "none" : "flex", gap: 1, ml: "auto" }}>
             <Button variant={draft ? "outlined" : "contained"} disabled={busy || parsed.error !== null} onClick={showPlan}>
               {t("Xem kế hoạch")}
             </Button>
@@ -273,7 +282,12 @@ export default function EditorTab({ draft, base, onDraftSaved, text, changed, sc
             </Button>
           </Box>
         </Box>
-        {draft && (
+        {retired && (
+          <Box sx={{ mb: 1.5 }}>
+            <RetiredNotice problem={reopenProblem} onReopen={() => void reopen()} />
+          </Box>
+        )}
+        {draft && !retired && (
           <Alert severity={draft.stale ? "warning" : "info"} sx={{ mb: 1.5 }}>
             {t("Đang sửa bản nháp #{id}. Lưu vào bản nháp rồi áp dụng ở màn xem lại.", { id: draft.id })}
             {draft.stale && (
@@ -295,13 +309,13 @@ export default function EditorTab({ draft, base, onDraftSaved, text, changed, sc
             ))}
           </Alert>
         )}
-        {mode === "yaml" && parsed.error && (
+        {!form && parsed.error && (
           <Alert severity="error" sx={{ mb: 1.5, whiteSpace: "pre-line" }}>
             {t("Cú pháp YAML chưa đúng: {error}", { error: parsed.error })}
           </Alert>
         )}
-        {mode === "yaml" && <YamlEditor value={text} onChange={onText} height="min(62vh, 640px)" />}
-        {mode === "form" &&
+        {!form && <YamlEditor value={text} onChange={onText} height="min(62vh, 640px)" readOnly={retired} />}
+        {form &&
           (parsed.error ? (
             <Alert severity="warning">{t("Sửa lỗi cú pháp ở chế độ YAML trước: {error}", { error: parsed.error })}</Alert>
           ) : (
@@ -316,7 +330,7 @@ export default function EditorTab({ draft, base, onDraftSaved, text, changed, sc
       {form && <SyntaxGuide focus={focusOf(nav)} />}
       </Box>
       <Box sx={{ display: { xs: "grid", lg: form && !side ? "none" : "grid" }, gap: 2, minWidth: 0 }}>
-        <Card sx={{ p: 2.5 }}>
+        <Card sx={{ p: 2.5, display: retired ? "none" : "block" }}>
           <Stepper activeStep={step} alternativeLabel sx={{ mb: plan ? 2.5 : 0 }}>
             <Step>
               <StepLabel>{t("Soạn mô hình")}</StepLabel>

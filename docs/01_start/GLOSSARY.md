@@ -28,6 +28,8 @@ Mỗi từ được giải thích trong một hoặc hai dòng, kèm tài liệu
 |---|---|---|
 | Tệp mô hình | Một tệp YAML khai báo thực thể, trường, vai, quyền và quy trình của một nghiệp vụ | [`MODEL.md`](../02_build/MODEL.md) |
 | Bản nháp mô hình | Tệp mô hình đã lưu để người xem lại rồi mới áp dụng | [`API.md`](../03_integrate/API.md) |
+| Chạy thử | Dựng bản nháp thành bản tạm để gọi các thao tác của nó với một vai trước khi áp dụng; bản tạm tự xóa | [`MODEL.md`](../02_build/MODEL.md#chạy-thử-và-kịch-bản-kiểm) |
+| Kịch bản kiểm | Tệp Arazzo mô tả các bước gọi API của mô hình và điều kiện đạt của từng bước | [`MODEL.md`](../02_build/MODEL.md#kịch-bản-kiểm) |
 | Agent soạn mô hình | Trợ lý AI trên máy của quản trị viên, nối qua chuẩn MCP để soạn và lưu bản nháp | [`OPERATIONS.md`](../04_operate/OPERATIONS.md#kết-nối-agent-soạn-mô-hình) |
 | Định dạng (`format`) | Số phiên bản của cú pháp tệp mô hình; lõi tự nâng tệp cũ trong bộ nhớ, và `dxos model upgrade` ghi ra tệp mới | [`MODEL.md`](../02_build/MODEL.md#nâng-định-dạng) |
 | Loại hồ sơ (thực thể, khóa `entities`) | Một thứ nghiệp vụ cần lưu, như đề xuất mua sắm hay thiết bị; mỗi loại hồ sơ thành một bảng dữ liệu | [`MODEL.md`](../02_build/MODEL.md#trường-và-đơn-vị) |
@@ -39,6 +41,8 @@ Mỗi từ được giải thích trong một hoặc hai dòng, kèm tài liệu
 | Mẫu có sẵn | Mô hình mẫu chọn được ngay ở bảng điều khiển, nằm ở `backend/dx-engine/src/main/resources/templates/` | [`MODEL.md`](../02_build/MODEL.md) |
 | Mã hồ sơ | Trường `type: code` cho mỗi hồ sơ một mã ngắn không trùng, như `HS-2026-00007`, để đọc, in và tra | [`MODEL.md`](../02_build/MODEL.md#mã-hồ-sơ-đọc-được) |
 | `required_when` | Khóa làm một trường chỉ bắt buộc khi một trường khác có giá trị nhất định | [`MODEL.md`](../02_build/MODEL.md#bắt-buộc-có-điều-kiện) |
+| `valid_when` | Khóa chỉ nhận giá trị của một trường khi hồ sơ thỏa điều kiện, thường so với một trường khác | [`MODEL.md`](../02_build/MODEL.md#kiểm-chéo-giữa-các-trường) |
+| `formula`, `rollup`, `copy` | Ba khóa làm một trường do máy chủ điền: tính từ trường khác, cộng từ hồ sơ con, hoặc chép một lần từ hồ sơ được tham chiếu | [`MODEL.md`](../02_build/MODEL.md#trường-hệ-thống-điền) |
 | Khối `ui` | Phần của tệp mô hình chọn biểu tượng, nhóm menu, cột, nhóm biểu mẫu và lời gợi ý | [`MODEL.md`](../02_build/MODEL.md#giao-diện-ui) |
 | Tài liệu in | Khóa `documents` khai báo mẫu giấy xác nhận, phiếu hay biên bản; mỗi hồ sơ thành một tệp PDF | [`MODEL.md`](../02_build/MODEL.md#tài-liệu-in) |
 
@@ -67,6 +71,7 @@ Mỗi từ được giải thích trong một hoặc hai dòng, kèm tài liệu
 | Kế hoạch (`plan`) | Kết quả xem trước một lần đổi: những gì sẽ đổi (với hành động của quy trình, hành động nào và thuộc tính nào), mức rủi ro, dòng đang vi phạm và số hồ sơ đang chờ sẽ bị một `require` mới chặn (`impacts`); chưa đổi gì | [`ARCHITECTURE.md`](../../ARCHITECTURE.md#4-áp-dụng-một-mô-hình) |
 | Áp dụng (`apply`) | Đưa hệ thống về đúng tệp mô hình, từng bước một và ghi lại từng bước | [`ARCHITECTURE.md`](../../ARCHITECTURE.md#4-áp-dụng-một-mô-hình) |
 | `SAFE`, `MIGRATION`, `LOSS` | Ba mức rủi ro của kế hoạch: áp dụng được ngay; cần chuyển dữ liệu (dòng vi phạm thì dừng); mất dữ liệu nên cần xác nhận riêng | [`ARCHITECTURE.md`](../../ARCHITECTURE.md#4-áp-dụng-một-mô-hình) |
+| Ngừng dùng | Mô hình vẫn đọc được nhưng không ghi, không xử lý, không nhận phiên bản mới và các tác vụ nền bỏ qua; mở lại thì dùng tiếp | [`MODEL.md`](../02_build/MODEL.md#ngừng-dùng-và-gỡ-mô-hình) |
 | Áp dụng dở | Một bước lỗi làm lần áp dụng dừng; mô hình bị giữ cho tới khi quản trị viên chọn tiếp tục (`resume`) hoặc hủy bỏ (`abandon`) | [`ARCHITECTURE.md`](../../ARCHITECTURE.md#giữ-mô-hình-và-áp-dụng-dở) |
 | Sửa chữa (`repair`) | Áp dụng lại tệp không đổi để dựng lại thứ bị mất ở bảng hay Keycloak, không tăng phiên bản | [`ARCHITECTURE.md`](../../ARCHITECTURE.md#4-áp-dụng-một-mô-hình) |
 | Quay lui (`rollback`) | Áp lại nội dung phiên bản trước, ghi thành một phiên bản mới | [`ARCHITECTURE.md`](../../ARCHITECTURE.md#4-áp-dụng-một-mô-hình) |

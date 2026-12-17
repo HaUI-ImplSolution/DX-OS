@@ -183,8 +183,8 @@ def main():
     check("T5-14 data intact", out == "2", out)
 
     # T5-15: 10,000 rows with filters and sorting.
-    psql("insert into m_equipment.loan (created_by, device, reason, from_at, quantity) "
-         "select 'seed-' || (g % 50), (select id from m_equipment.device limit 1), 'bulk ' || g, now(), g "
+    psql("insert into m_equipment.loan (created_by, process_version, device, reason, from_at, quantity) "
+         "select 'seed-' || (g % 50), (select version from engine.process_version where model = 'equipment' and entity = 'loan'), (select id from m_equipment.device limit 1), 'bulk ' || g, now(), g "
          "from generate_series(1, 10000) g")
     times = []
     for i in range(50):

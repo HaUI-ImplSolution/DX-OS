@@ -110,14 +110,14 @@ def main():
     kc.api(off, "POST", f"{BASE}/{record}/assign", {"assignee": officer_id})
     act(off, record, "return", {"note": "secret note"})
     act(stu, record, "resubmit")
-    act(off, record, "approve")
     status, note = kc.api(stu, "POST", "/data/onestop/request_note", {"request": record, "note": "secret note two"})
     kc.api(stu, "DELETE", f"/data/onestop/request_note/{note['data']['id']}")
-    wait_for(lambda: len(delivered()) >= 8, 30)
+    act(off, record, "approve")
+    wait_for(lambda: len(delivered()) >= 10, 30)
     got = sorted(delivered(), key=lambda r: r["body"]["eventId"])
 
     rt.check("EV-01 every change of the record reaches the webhook once, in the order of eventId",
-             [r["body"]["action"] for r in got] == ["created", "updated", "assigned", "return", "resubmit", "approve", "created", "deleted"],
+             [r["body"]["action"] for r in got] == ["created", "updated", "assigned", "return", "resubmit", "created", "lines_changed", "deleted", "lines_changed", "approve"],
              str([r["body"]["action"] for r in got]))
     rt.check("EV-02 each request is signed with the secret and carries its event id", bool(got) and all(r["signed"] and r["header"] == str(r["body"]["eventId"]) and r["type"] == "application/json" for r in got))
     rt.check("EV-03 the message holds only ids, statuses, the actor, the time and the hash of the line", bool(got) and all(set(r["body"]) - {"webUrl"} == KEYS and r["body"]["schemaVersion"] == 1 for r in got))
@@ -129,7 +129,7 @@ def main():
     # The core mode has no web app, so webUrl is absent there.
     rt.check("EV-28 webUrl, when present, opens the record on the web app",
              bool(got) and all(r["body"].get("webUrl") is None or r["body"]["webUrl"].endswith(f"/onestop-{r['body']['entity']}/{r['body']['recordId']}/show") for r in got))
-    rt.check("EV-05 the statuses of a step are before and after", got[5]["body"]["fromStatus"] == "submitted" and got[5]["body"]["toStatus"] == "approved" and got[5]["body"]["actor"] != "system")
+    rt.check("EV-05 the statuses of a step are before and after", got[9]["body"]["fromStatus"] == "submitted" and got[9]["body"]["toStatus"] == "approved" and got[9]["body"]["actor"] != "system")
     lines = count(f"select count(*) from engine.record_event where id >= {first_line}")
     queued_now = count("select count(*) from engine.outbox where topic = 'record.event'") - queued
     rt.check("EV-06 every line of the history has one message in the outbox", lines == queued_now and lines >= 8, f"{lines} lines, {queued_now} messages")

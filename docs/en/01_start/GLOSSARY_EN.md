@@ -29,6 +29,8 @@ Where a term appears in the Vietnamese documents or interface, the Vietnamese wo
 |---|---|---|
 | Model file (tệp mô hình) | A YAML file that declares the entities, fields, roles, permissions and workflow of a business | [Writing a model file](../02_build/MODEL_EN.md) |
 | Model draft (bản nháp mô hình) | A model file saved for a person to review before applying it | [API](../03_integrate/API_EN.md) |
+| Trial run (chạy thử) | A draft built as a temporary copy so that its operations can be called as a role before applying; the copy removes itself | [Model file](../02_build/MODEL_EN.md#trial-runs-and-test-scenarios) |
+| Test scenario (kịch bản kiểm) | An Arazzo file that lists the calls to the API of a model and the condition each step must meet | [Model file](../02_build/MODEL_EN.md#test-scenarios) |
 | Authoring agent (Agent soạn mô hình) | An AI agent on the machine of an administrator, connected over the MCP standard to write and save drafts | [Install and operations](../../04_operate/OPERATIONS.md#kết-nối-agent-soạn-mô-hình) (Vietnamese) |
 | Format (`format`) | The version number of the syntax of the model file; the core upgrades an old file in memory, and `dxos model upgrade` writes a new file | [Writing a model file](../02_build/MODEL_EN.md#upgrading-the-format) |
 | Entity, record type in the interface | A kind of record of the business, such as a request or a device; each entity becomes a data table | [Writing a model file](../02_build/MODEL_EN.md#fields-and-units) |
@@ -40,6 +42,8 @@ Where a term appears in the Vietnamese documents or interface, the Vietnamese wo
 | Ready template (mẫu có sẵn) | A sample model that can be picked at once in the control panel, kept in `backend/dx-engine/src/main/resources/templates/` | [Writing a model file](../02_build/MODEL_EN.md) |
 | Record code (mã hồ sơ) | A field with `type: code` gives each record a short unique code, such as `HS-2026-00007`, for reading, printing and lookup | [Writing a model file](../02_build/MODEL_EN.md#readable-record-codes) |
 | `required_when` | The key that makes a field required only when another field has a certain value | [Writing a model file](../02_build/MODEL_EN.md#conditional-required) |
+| `valid_when` | The key that accepts the value of a field only when the record meets a condition, usually a comparison with another field | [Writing a model file](../02_build/MODEL_EN.md#cross-field-checks) |
+| `formula`, `rollup`, `copy` | Three keys that make a field filled by the server: worked out from other fields, added up from child records, or copied once from the referenced record | [Writing a model file](../02_build/MODEL_EN.md#fields-the-system-fills) |
 | `ui` block | The part of the model file that chooses the icon, the menu group, the columns, the form groups and the hints | [Writing a model file](../02_build/MODEL_EN.md#the-ui-block) |
 | Print documents (tài liệu in) | The `documents` key declares the template of a certificate, slip or minutes; each record becomes a PDF file | [Writing a model file](../02_build/MODEL_EN.md#print-documents) |
 
@@ -68,6 +72,7 @@ Where a term appears in the Vietnamese documents or interface, the Vietnamese wo
 | Plan (`plan`, kế hoạch) | The preview of a change: what will change (for a workflow action, which action and which property), the risk level, the rows that violate and the number of waiting records that a new `require` would block (`impacts`); nothing is changed yet | [Architecture](../ARCHITECTURE_EN.md#4-applying-a-model) |
 | Apply (`apply`, áp dụng) | Bring the system to exactly the model file, step by step, recording each step | [Architecture](../ARCHITECTURE_EN.md#4-applying-a-model) |
 | `SAFE`, `MIGRATION`, `LOSS` | The three risk levels of a plan: can be applied at once; needs the data to be migrated (a violating row stops it); loses data and so needs a separate confirmation | [Architecture](../ARCHITECTURE_EN.md#4-applying-a-model) |
+| Retired | The model stays readable but takes no writes, no handling and no new version, and background jobs skip it; reopening brings it back | [Model](../02_build/MODEL_EN.md#retiring-and-removing-a-model) |
 | Interrupted apply | A failing step stops the apply; the model stays held until an administrator chooses to continue (`resume`) or abandon (`abandon`) | [Architecture](../ARCHITECTURE_EN.md#holding-a-model-and-an-interrupted-apply) |
 | Repair (`repair`) | Applying an unchanged file again to rebuild what was lost in a table or in Keycloak, without raising the version | [Architecture](../ARCHITECTURE_EN.md#4-applying-a-model) |
 | Rollback (`rollback`) | Apply the content of the previous version again, recorded as a new version | [Architecture](../ARCHITECTURE_EN.md#4-applying-a-model) |

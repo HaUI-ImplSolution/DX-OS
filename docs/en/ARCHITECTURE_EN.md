@@ -70,7 +70,7 @@ Each step is written to `engine.apply_step`:
 2. `CHANGE_SCHEMA`: pgschema brings the schema `m_<model name>` to the target state, including tables, system columns, `CHECK` constraints, indexes and the read permission of `report_ro`.
 3. `DROP_FILES`: delete the rows and the attachment objects of an entity that was removed from the model.
 4. `ENSURE_CLIENT`, `ENSURE_ROLE`, `ENSURE_UNIT`: the client `dxos-m-<model>`, the roles of the model under that client, and the units as Keycloak groups.
-5. `SAVE_VERSION`: save the content and the hash; from here the version is in effect.
+5. `SAVE_VERSION`: save the content, the hash and the rules version of each process in one transaction; from here the version is in effect.
 
 The guarantees:
 
@@ -80,7 +80,9 @@ The guarantees:
 - An unchanged file is still compared with the real tables and Keycloak: what was lost becomes a `REPAIR_*` change (action `repair`), run by the same steps and not raising the version; an extra table or column is refused.
   This check runs only when you preview the plan or apply, not at backend startup.
 - `POST /api/v1/models/{model}/rollback` goes through this very path with the content of the previous version and is recorded as a new version.
-- The core refuses the platform role `ADMIN`, a change of handler, deadline, authority to decide, completion action or booking while the entity still has records being handled, and deleting an entity that still has records running a workflow.
+- The core refuses the platform role `ADMIN`, a change of `booking` or removing the workflow while the entity still has records being handled, and deleting an entity that still has records running a workflow.
+- The other workflow rules can change while records are being handled: those records finish under the rules they were submitted with, and new records follow the new rules.
+- Removing a field, role or unit that the old rules of open records still use is refused.
 
 ### Holding a model and an interrupted apply
 
@@ -89,6 +91,14 @@ The guarantees:
 - A failing step stops the apply and the model stays held, even after the backend restarts, because the state is derived from `engine.apply_run`, where the file, the renames and the confirmed level are stored.
 - `POST /api/v1/models/{model}/resume` finishes the interrupted run without needing the file.
 - `POST /api/v1/models/{model}/abandon` brings the tables back to the running version; the columns and tables that the interrupted run added are deleted together with their data.
+- `POST /api/v1/models/{model}/retire` makes the model read only: writes are refused with `409` (`MODEL_RETIRED`); `reopen` opens it again.
+- `POST /api/v1/models/{model}/remove` runs as an apply of kind `remove`, so a failing step can be resumed.
+  The record history and audit stay.
+  Applying the same name again goes on counting record codes and versions.
+- A trial run of a draft builds a temporary model `dxtrial_<id>` in its own schema, with no client, role or Keycloak account.
+  The registry finds it by name but does not list it, so background jobs and webhooks skip it.
+  A call as a role goes straight to `DataService` with a simulated user that holds only that role; the history goes to its own table, not to the hash chain.
+  The copy is removed when it ends, expires or the backend restarts.
 - At startup and after each apply, the registry reads the latest version of each model with the current checks.
   A version that violates a rule that was tightened, when dropping the violating part is still safe, runs with that part dropped and `GET /api/v1/models` records `warnings`; when it cannot be dropped, the model is left out of operation, recorded as `leftOut` with `problems`, the data requests of it return 409 and the metric `dxos_models_left_out` counts it.
 
@@ -110,6 +120,7 @@ Only a file that was never applied, has a safe plan and has no interrupted run i
 - **Names and queries:** table and column names come only from the checked model, values always go through parameters; a field name or operator that is not in the model is refused (400).
 - **Permissions:** the scopes of the roles the caller holds are combined: `all` and `read` touch every row, `own` touches the rows the caller created, `unit` touches the rows of the caller's unit, `assigned` touches the rows assigned to the caller.
   A child entity (`owner_via`) applies these scopes to the parent record, across several levels, and cannot be attached to a parent record out of reach (403).
+  A child entity without a workflow is locked once the parent record is in a final state (409), except that an entity declaring `after_close: add` still takes new records.
 - **Rules:** required, unique, choice, `min`, `max` and `pattern` are both checked by the API to report an error per field and are constraints in the database.
   `required_when` is checked only in the API, on the record after the new values are merged into the existing record.
 - **Record code:** a `code` field takes its number from `engine.record_counter` in the transaction that creates the record, so two records never share a code and a failed record does not waste a number; an apply fills in codes for existing records when a new `code` field is added.

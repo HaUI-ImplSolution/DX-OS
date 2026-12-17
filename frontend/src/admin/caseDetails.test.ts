@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("../shell/auth", () => ({ getToken: async () => null, clearSession: () => undefined }));
 
 import type { EscalationLevel } from "../console/api";
-import { escalatedDetail, skippedReason, updatedDetail, userIdsOf } from "./caseParts";
+import { escalatedDetail, linesDetail, skippedReason, updatedDetail, userIdsOf } from "./caseParts";
 import type { FieldMeta, RecordEvent } from "./types";
 
 const level = (to: string[], times: number) => ({ to, times }) as unknown as EscalationLevel;
@@ -91,5 +91,19 @@ describe("userIdsOf", () => {
     expect(userIdsOf(event("updated", "assignee"), new Set(["assignee"]))).toEqual([]);
     expect(userIdsOf(event("updated", detail), new Set())).toEqual([]);
     expect(userIdsOf(event("updated", "{oops"), new Set(["assignee"]))).toEqual([]);
+  });
+});
+
+describe("linesDetail", () => {
+  const lines = [{ name: "item", label: "Items", fields: [{ name: "count", label: "Count", type: "number" }] }] as unknown as Parameters<typeof linesDetail>[1];
+
+  it("writes a row for what was added, changed and removed", () => {
+    const detail = JSON.stringify({
+      item: { added: [{ id: 1, name: "Pen" }], changed: [{ id: 2, changes: { count: ["1", "2"] } }], removed: [{ id: 3, name: "Desk" }] },
+    });
+
+    expect(linesDetail(detail, lines, {})?.split("\n")).toHaveLength(3);
+    expect(linesDetail(detail, lines, {})).toContain("#2 (Count: 1 → 2)");
+    expect(linesDetail(null, lines, {})).toBeNull();
   });
 });

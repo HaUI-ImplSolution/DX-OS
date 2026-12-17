@@ -226,10 +226,52 @@
         },
         "type": "object"
       },
+      "ApiResponseCall": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Call"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "ApiResponseCatalog": {
         "properties": {
           "data": {
             "$ref": "#/components/schemas/Catalog"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseChecked": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Checked"
           },
           "errorCode": {
             "type": "string"
@@ -795,10 +837,52 @@
         },
         "type": "object"
       },
+      "ApiResponseRemovalPlan": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/RemovalPlan"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "ApiResponseRenewedApp": {
         "properties": {
           "data": {
             "$ref": "#/components/schemas/RenewedApp"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseReport": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Report"
           },
           "errorCode": {
             "type": "string"
@@ -883,6 +967,27 @@
         "properties": {
           "data": {
             "$ref": "#/components/schemas/ServiceStatusResponse"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseTrial": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Trial"
           },
           "errorCode": {
             "type": "string"
@@ -1085,6 +1190,46 @@
         },
         "type": "object"
       },
+      "Call": {
+        "properties": {
+          "data": {},
+          "message": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "status": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "CallRequest": {
+        "properties": {
+          "body": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "operationId": {
+            "type": "string"
+          },
+          "parameters": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "role": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "Catalog": {
         "properties": {
           "destinations": {
@@ -1160,6 +1305,9 @@
           "revision": {
             "format": "int32",
             "type": "integer"
+          },
+          "scenario": {
+            "type": "string"
           }
         },
         "type": "object"
@@ -1179,6 +1327,20 @@
         "properties": {
           "role": {
             "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Checked": {
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "problems": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
           }
         },
         "type": "object"
@@ -1342,6 +1504,9 @@
             "format": "int32",
             "type": "integer"
           },
+          "scenario": {
+            "type": "string"
+          },
           "source": {
             "type": "string"
           },
@@ -1402,6 +1567,9 @@
               "type": "string"
             },
             "type": "object"
+          },
+          "addsAfterClose": {
+            "type": "boolean"
           },
           "calendar": {
             "type": "string"
@@ -1468,6 +1636,9 @@
       },
       "EntityMeta": {
         "properties": {
+          "addsAfterClose": {
+            "type": "boolean"
+          },
           "aiTasks": {
             "additionalProperties": {
               "$ref": "#/components/schemas/AiTask"
@@ -1517,8 +1688,21 @@
           "name": {
             "type": "string"
           },
+          "ownerVia": {
+            "type": "string"
+          },
           "process": {
             "$ref": "#/components/schemas/ProcessInfo"
+          },
+          "processVersion": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "processVersions": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ProcessInfo"
+            },
+            "type": "object"
           },
           "ui": {
             "$ref": "#/components/schemas/Ui"
@@ -1580,10 +1764,16 @@
       },
       "FieldFacts": {
         "properties": {
+          "copy": {
+            "type": "string"
+          },
           "defaultValue": {
             "type": "string"
           },
           "format": {
+            "type": "string"
+          },
+          "formula": {
             "type": "string"
           },
           "label": {
@@ -1619,6 +1809,9 @@
           "requiredWhen": {
             "type": "string"
           },
+          "rollup": {
+            "type": "string"
+          },
           "to": {
             "type": "string"
           },
@@ -1627,6 +1820,9 @@
           },
           "unique": {
             "type": "boolean"
+          },
+          "validWhen": {
+            "type": "string"
           }
         },
         "type": "object"
@@ -1668,7 +1864,13 @@
       },
       "FieldMeta": {
         "properties": {
+          "copy": {
+            "type": "string"
+          },
           "format": {
+            "type": "string"
+          },
+          "formula": {
             "type": "string"
           },
           "label": {
@@ -1711,11 +1913,24 @@
               }
             ]
           },
+          "rollup": {
+            "type": "string"
+          },
           "type": {
             "type": "string"
           },
           "unique": {
             "type": "boolean"
+          },
+          "validWhen": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Comparison"
+              },
+              {
+                "$ref": "#/components/schemas/Group"
+              }
+            ]
           }
         },
         "type": "object"
@@ -1957,6 +2172,19 @@
         },
         "type": "object"
       },
+      "Mismatch": {
+        "properties": {
+          "actual": {},
+          "expected": {},
+          "expression": {
+            "type": "string"
+          },
+          "operator": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "ModelFacts": {
         "properties": {
           "entities": {
@@ -2008,6 +2236,9 @@
           },
           "name": {
             "type": "string"
+          },
+          "retired": {
+            "type": "boolean"
           },
           "units": {
             "items": {
@@ -2065,6 +2296,9 @@
             "type": "string"
           },
           "request": {
+            "type": "string"
+          },
+          "scenario": {
             "type": "string"
           },
           "source": {
@@ -2310,6 +2544,12 @@
               "$ref": "#/components/schemas/Impact"
             },
             "type": "array"
+          },
+          "labels": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
           },
           "level": {
             "enum": [
@@ -2595,6 +2835,65 @@
         },
         "type": "object"
       },
+      "RemovalPlan": {
+        "properties": {
+          "clients": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "drafts": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "files": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "holders": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "labels": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "model": {
+            "type": "string"
+          },
+          "openRecords": {
+            "additionalProperties": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "records": {
+            "additionalProperties": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "rejections": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "retired": {
+            "type": "boolean"
+          },
+          "version": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
       "RenewedApp": {
         "properties": {
           "clientId": {
@@ -2605,6 +2904,20 @@
           },
           "secret": {
             "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Report": {
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "workflows": {
+            "items": {
+              "$ref": "#/components/schemas/WorkflowReport"
+            },
+            "type": "array"
           }
         },
         "type": "object"
@@ -2711,6 +3024,21 @@
         },
         "type": "object"
       },
+      "ScenarioRequest": {
+        "properties": {
+          "inputs": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "model": {
+            "type": "string"
+          },
+          "scenario": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "Service": {
         "properties": {
           "name": {
@@ -2772,6 +3100,71 @@
           },
           "terminal": {
             "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "StepReport": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "mismatch": {
+            "$ref": "#/components/schemas/Mismatch"
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "operationId": {
+            "type": "string"
+          },
+          "problem": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "status": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "Trial": {
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "draftId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "expiresAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "operations": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "object"
+          },
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
           }
         },
         "type": "object"
@@ -2937,6 +3330,23 @@
           "totalPages": {
             "format": "int32",
             "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "WorkflowReport": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/StepReport"
+            },
+            "type": "array"
           }
         },
         "type": "object"
@@ -3421,7 +3831,7 @@
         ]
       },
       "post": {
-        "description": "400 lists the problem of each field. The status of an entity with a process cannot be sent (403); the process sets it. With an Idempotency-Key header a repeat of the request gets the first answer, marked by the header Idempotent-Replayed: true, and creates nothing; the same key with another body is 409 with data.reason IDEMPOTENCY_KEY_REUSED. A request that fails keeps no key, so it may be sent again. A key is kept for a day.",
+        "description": "The form carries `record`, the JSON body of a create, and the files: a part named after a file field of the entity, or entity.index.field for a line of `_lines`. Everything is written or nothing is.",
         "operationId": "create_3",
         "parameters": [
           {
@@ -3444,6 +3854,14 @@
             "in": "header",
             "name": "Idempotency-Key",
             "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "record",
+            "required": true,
             "schema": {
               "type": "string"
             }
@@ -3472,7 +3890,7 @@
             "description": "OK"
           }
         },
-        "summary": "Create a record",
+        "summary": "Create a record with its files",
         "tags": [
           "Data"
         ]
@@ -3726,7 +4144,7 @@
         ]
       },
       "patch": {
-        "description": "The body may carry version, as read with the record: the change then applies only to that version, and 409 ERR_CONCURRENT_MODIFICATION answers when the record changed in between, including an unchanged value. Optional modelVersion rejects a changed model with 409 and data.reason MODEL_VERSION_CHANGED. Without conditions the change applies to the current record.",
+        "description": "The form carries `record`, the JSON body of a change, and the files, named as for a create with files.",
         "operationId": "update_1",
         "parameters": [
           {
@@ -3753,6 +4171,14 @@
               "format": "int64",
               "type": "integer"
             }
+          },
+          {
+            "in": "query",
+            "name": "record",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -3778,13 +4204,13 @@
             "description": "OK"
           }
         },
-        "summary": "Change the given fields of a record",
+        "summary": "Change a record and attach files",
         "tags": [
           "Data"
         ]
       },
       "put": {
-        "description": "The body may carry version, as read with the record: the change then applies only to that version, and 409 ERR_CONCURRENT_MODIFICATION answers when the record changed in between, including an unchanged value. Optional modelVersion rejects a changed model with 409 and data.reason MODEL_VERSION_CHANGED. Without conditions the change applies to the current record.",
+        "description": "The form carries `record`, the JSON body of a change, and the files, named as for a create with files.",
         "operationId": "update",
         "parameters": [
           {
@@ -3811,6 +4237,14 @@
               "format": "int64",
               "type": "integer"
             }
+          },
+          {
+            "in": "query",
+            "name": "record",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -3836,7 +4270,7 @@
             "description": "OK"
           }
         },
-        "summary": "Change the given fields of a record",
+        "summary": "Change a record and attach files",
         "tags": [
           "Data"
         ]
@@ -4090,7 +4524,7 @@
     },
     "/api/v1/data/{model}/{entity}/{id}/events": {
       "get": {
-        "description": "Who did what and when, with the states and the note of each action. The detail of an update is a JSON object with, for each changed field, the value it held and the value it holds now, as text cut at 200 characters, or null; an update written earlier has the names of the changed fields separated by commas.",
+        "description": "Who did what and when, with the states and the note of each action. The detail of an update is a JSON object with, for each changed field, the value it held and the value it holds now, as text cut at 200 characters, or null; an update written earlier has the names of the changed fields separated by commas. The detail of lines_changed is a JSON object with, for each line entity the caller reads, the lines added, changed and removed.",
         "operationId": "events_1",
         "parameters": [
           {
@@ -4261,7 +4695,7 @@
     "/api/v1/data/{model}/{entity}/{id}/files/{fileId}": {
       "delete": {
         "description": "Only the user who added the file, while the record is not in a final state.",
-        "operationId": "remove_2",
+        "operationId": "remove_3",
         "parameters": [
           {
             "in": "path",
@@ -4572,7 +5006,7 @@
     },
     "/api/v1/inbox": {
       "get": {
-        "description": "Records in a state the handler role of the caller can act on, within the rows it reaches and held by nobody else, and the caller's own records waiting for them, on every applied model. A record that was just created, resubmitted or reopened comes before one that has waited unchanged. page starts at 0 and size is at most 100. overdue counts every waiting record past its deadline, whatever the page.",
+        "description": "Records in a state the handler role of the caller can act on, within the rows it reaches and held by nobody else, and the caller's own records waiting for them, on every applied model that is not retired. A record that was just created, resubmitted or reopened comes before one that has waited unchanged. page starts at 0 and size is at most 100. overdue counts every waiting record past its deadline, whatever the page.",
         "operationId": "inbox",
         "parameters": [
           {
@@ -4682,7 +5116,7 @@
     },
     "/api/v1/meta/models": {
       "get": {
-        "description": "An entity no role of the caller reaches is left out, and so is a model with no entity left. A model that is held is listed with held = true and no entities, only when the caller reaches one of its entities. modelVersion is the applied version for conditional actions and assignment; null while the model is held. Completion effects have asynchronous=true because they are queued in the outbox; this is not a delivery receipt.",
+        "description": "An entity no role of the caller reaches is left out, and so is a model with no entity left. A model that is held is listed with held = true and no entities, only when the caller reaches one of its entities. retired is true for a model that can be read but not written; every write to it is 409 MODEL_RETIRED. modelVersion is the applied version for conditional actions and assignment; null while the model is held. Completion effects have asynchronous=true because they are queued in the outbox; this is not a delivery receipt.",
         "operationId": "models",
         "responses": {
           "200": {
@@ -4704,7 +5138,7 @@
     },
     "/api/v1/meta/models/{model}/entities/{entity}": {
       "get": {
-        "description": "modelVersion identifies the applied model. process.effects maps destination states to queued effects; asynchronous effects may still be pending after an action. handlerActions lists the process actions the roles of the caller may take, so a client shows only the buttons that can work. process.actions[].when, when not null, is {field, op, value}: the action is taken only on a record whose field meets the comparison (op is one of ==, !=, <, <=, >, >=; a field without a value never does), otherwise it is refused with 409 and data.reason CONDITION_NOT_MET.",
+        "description": "modelVersion identifies the applied model. In a retired model canWrite, canHandle and canAssign are false and handlerActions is empty. process.effects maps destination states to queued effects; asynchronous effects may still be pending after an action. handlerActions lists the process actions the roles of the caller may take, so a client shows only the buttons that can work. process.actions[].when, when not null, is {field, op, value}: the action is taken only on a record whose field meets the comparison (op is one of ==, !=, <, <=, >, >=; a field without a value never does), otherwise it is refused with 409 and data.reason CONDITION_NOT_MET.",
         "operationId": "entity",
         "parameters": [
           {
@@ -5108,6 +5542,175 @@
         ]
       }
     },
+    "/api/v1/model-drafts/{id}/scenario/run": {
+      "post": {
+        "description": "As running a scenario against a model file, with the file and the scenario of the draft. 400 when the draft has no scenario.",
+        "operationId": "runDraft",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseReport"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Run the scenario saved with a draft",
+        "tags": [
+          "Trial runs"
+        ]
+      }
+    },
+    "/api/v1/model-drafts/{id}/trials": {
+      "post": {
+        "description": "Builds the draft under a temporary name, with no account, role or webhook of its own. It is thrown away when it is closed, when its time ends (30 minutes) or when the backend restarts. At most three are open: a new one closes the caller's oldest, and 409 with reason TRIAL_LIMIT when all three belong to others. The answer lists the roles and the operationId of each entity.",
+        "operationId": "start",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseTrial"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Start a trial run of a draft",
+        "tags": [
+          "Trial runs"
+        ]
+      }
+    },
+    "/api/v1/model-trials/{trialId}": {
+      "delete": {
+        "description": "Removes the temporary model, its records and its history. Closing again does nothing.",
+        "operationId": "close",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "trialId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseVoid"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Close a trial run",
+        "tags": [
+          "Trial runs"
+        ]
+      },
+      "get": {
+        "operationId": "get_3",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "trialId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseTrial"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "A trial run that is open",
+        "tags": [
+          "Trial runs"
+        ]
+      }
+    },
+    "/api/v1/model-trials/{trialId}/calls": {
+      "post": {
+        "description": "operationId is one of the operations of the API the model generates. parameters hold the id of the record and the query of a list; body is the JSON of the call. The status of the call is in the answer: the request itself is 200 when the call ran. Nothing is written to the history, the outbox or any webhook.",
+        "operationId": "call",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "trialId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CallRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseCall"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Call an operation of the draft as one of its roles",
+        "tags": [
+          "Trial runs"
+        ]
+      }
+    },
     "/api/v1/models": {
       "get": {
         "description": "applied_by is the user id of who applied the version, applied_by_name the name the token gave then; it is empty for versions saved without one. held is true while an apply of the model runs or stopped before it finished; the model is then closed to its users. A model whose first apply stopped is listed with version 0. project is the project the model belongs to, null while it is unclassified. leftOut is true when the stored version fails the checks of this release, so the model is not running; problems lists why, and its data and stored versions are kept. warnings lists what a running model was read without, for a check made stricter after the version was stored; applying a corrected file clears it.",
@@ -5323,6 +5926,70 @@
         ]
       }
     },
+    "/api/v1/models/scenario/check": {
+      "post": {
+        "description": "model and scenario are the texts of the two files. The problems name the line of the scenario: a key the runner does not support, an operation or a role the model does not have.",
+        "operationId": "check",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScenarioRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseChecked"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Check a scenario against a model file without running it",
+        "tags": [
+          "Trial runs"
+        ]
+      }
+    },
+    "/api/v1/models/scenario/run": {
+      "post": {
+        "description": "Builds the model in a trial run, runs every workflow in order, and removes the trial run. The report says, for each step, the status and why it failed. Nothing is applied.",
+        "operationId": "run",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScenarioRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseReport"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Run a scenario against a model file in a trial run",
+        "tags": [
+          "Trial runs"
+        ]
+      }
+    },
     "/api/v1/models/schema": {
       "get": {
         "operationId": "schema",
@@ -5468,7 +6135,7 @@
     },
     "/api/v1/models/{model}/data-lineage": {
       "get": {
-        "description": "One entry per field with its version of the model. origins: input (a role that may write the entity, with its scope), default, reference (the entity it points to), unit, file, generated (the pattern of a code field) and renamed_from (the field name in the version before). uses: the rules that read the field: required_when, require and when (a process action), owner and unit_scope. destinations: history (the line written when the value changes), feed, webhook and archive. The core does not transform values, so no entry is a transformation. 404 when the model is not applied.",
+        "description": "One entry per field with its version of the model. origins: input (a role that may write the entity, with its scope), default, reference (the entity it points to), unit, file, generated (the pattern of a code field) and renamed_from (the field name in the version before). uses: the rules that read the field: required_when, valid_when, formula, require and when (a process action), owner and unit_scope. destinations: history (the line written when the value changes), feed, webhook and archive. The core does not transform values, so no entry is a transformation. 404 when the model is not applied.",
         "operationId": "dataLineage",
         "parameters": [
           {
@@ -5540,6 +6207,110 @@
         ]
       }
     },
+    "/api/v1/models/{model}/remove": {
+      "post": {
+        "description": "confirm must be the name of the model, else 400. Takes away the process, the tables, the files (the objects go after the delay of file deletion), the client with its roles, the applications of the model and its open drafts. The history lines, the stored versions and the audit log stay, and a model of the same name that is applied later goes on from the last record id, code and version. Cannot be undone; export what is needed first. 409 when records are still open, or an apply runs. A removal that stopped is finished by resume; abandon refuses it.",
+        "operationId": "remove_2",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "confirm",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseApplied"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Remove a model with its data",
+        "tags": [
+          "Models"
+        ]
+      }
+    },
+    "/api/v1/models/{model}/remove/plan": {
+      "post": {
+        "description": "records counts the rows of each entity and openRecords those still moving through their process; files, clients (applications of the model), holders (people with a role of the model) and drafts (open drafts) are counted too. rejections lists what stops the removal, such as open records. Nothing changes.",
+        "operationId": "planRemove",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseRemovalPlan"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Show what removing a model would take away",
+        "tags": [
+          "Models"
+        ]
+      }
+    },
+    "/api/v1/models/{model}/reopen": {
+      "post": {
+        "description": "The answer has status unchanged when the model was not retired.",
+        "operationId": "reopen",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseApplied"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Let a retired model be written again",
+        "tags": [
+          "Models"
+        ]
+      }
+    },
     "/api/v1/models/{model}/resume": {
       "post": {
         "description": "Runs the last apply again, with the file, the renames and the level it was started with, so the file is not needed. 409 when the model has no apply that stopped, the run kept no file, or another apply runs.",
@@ -5567,6 +6338,38 @@
           }
         },
         "summary": "Finish the apply of a model that stopped before it finished",
+        "tags": [
+          "Models"
+        ]
+      }
+    },
+    "/api/v1/models/{model}/retire": {
+      "post": {
+        "description": "Every write to the model (create, change or delete a record, take an action, assign, attach or delete a file, apply a new version) is then 409 with data.reason MODEL_RETIRED, and the checks of due dates, escalation and automatic closing skip it. Data, process and client stay as they are. retired in the list of models tells it. 409 when the model is held by an apply. The answer has status unchanged when the model was retired already.",
+        "operationId": "retire",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseApplied"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Retire a model: its records can be read but not written",
         "tags": [
           "Models"
         ]
@@ -5683,6 +6486,52 @@
           }
         },
         "summary": "History of the applies of a model, newest first, with every step",
+        "tags": [
+          "Models"
+        ]
+      }
+    },
+    "/api/v1/models/{model}/scenario": {
+      "put": {
+        "description": "The body is the Arazzo file; an empty one removes the scenario. No version is added. 400 when the file holds what the runner does not support or does not fit the model.",
+        "operationId": "saveScenario",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/yaml": {
+              "schema": {
+                "type": "string"
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseVoid"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Save the test scenario of the running version",
         "tags": [
           "Models"
         ]
@@ -6581,6 +7430,10 @@
     {
       "description": "Files attached to the records of an applied model",
       "name": "Files"
+    },
+    {
+      "description": "Try a draft before it is applied, by hand or with a scenario; ADMIN only",
+      "name": "Trial runs"
     },
     {
       "description": "Refused requests and administrative actions",

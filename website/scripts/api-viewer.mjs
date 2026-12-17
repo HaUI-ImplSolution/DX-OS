@@ -39,7 +39,7 @@ if (command === 'copy') {
     const ref = `bundled:${item.name}@${item.version}`;
     if (bom.components.some((component) => component['bom-ref'] === ref)) continue;
     bom.components.push({type: 'library', name, ...(group ? {group} : {}), version: item.version, 'bom-ref': ref,
-      purl: `pkg:npm/${item.name.replace('@', '%40')}@${item.version}`, licenses: [{license: {id: item.license}}],
+      purl: `pkg:npm/${item.name.replaceAll('@', '%40')}@${item.version}`, licenses: [{license: {id: item.license}}],
       properties: [{name: 'dxos:bundled-in', value: item.in.join(' ')}]});
   }
   writeFileSync(target, `${JSON.stringify(bom, null, 2)}\n`);

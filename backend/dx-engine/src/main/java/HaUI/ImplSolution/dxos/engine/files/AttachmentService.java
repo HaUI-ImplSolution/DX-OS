@@ -220,8 +220,14 @@ public class AttachmentService {
 
   // The name a file field holds now.
   private String current(Model model, Entity entity, long id, String field) {
+    // The column is the one the model declares, found by the name the request gave.
+    String column =
+        entity
+            .field(field)
+            .map(Field::name)
+            .orElseThrow(() -> new ModelValidationException("field", field + " is not a field"));
     return jdbc.queryForObject(
-        "SELECT " + Sql.ident(field) + " FROM " + Sql.table(model, entity) + " WHERE id = ?",
+        "SELECT " + Sql.ident(column) + " FROM " + Sql.table(model, entity) + " WHERE id = ?",
         String.class,
         id);
   }

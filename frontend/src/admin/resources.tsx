@@ -340,7 +340,17 @@ function CalculatedInput({ field, fields, hint }: { field: FieldMeta; fields: Fi
         return (
           <MuiTextField
             label={field.label}
-            value={value === null || value === undefined || value === "" ? "" : typeof value === "number" ? formatNumber(value) : String(value)}
+            value={
+              value === null || value === undefined || value === ""
+                ? ""
+                : typeof value === "number"
+                  ? formatNumber(value)
+                  : typeof value === "boolean"
+                    ? value
+                      ? t("Có")
+                      : t("Không")
+                    : String(value)
+            }
             helperText={[hint, how].filter(Boolean).join(" · ")}
             disabled
             fullWidth

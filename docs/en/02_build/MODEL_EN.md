@@ -304,12 +304,13 @@ A field has one of the three keys, and does not go with `required`, `unique`, `d
 - The child entity declares `owner_via` pointing back to this entity; `sum` adds up a `number` field of the children, `count` counts them.
 - The parent record updates itself when a child line is added, changed, removed or moved; a record with no lines has 0 for both `sum` and `count`.
 - A formula of the parent can read the total.
-- A parent in a final state keeps the numbers it has.
+- A parent in a final state, or one that belongs to a record with a process in a final state, keeps the numbers it has.
 
 **The `copy`**
 
 - The value is copied when the record is created and whenever the `reference` field changes to another record; after that it stays even if the source record changes.
 - The source field has the same type as the copying field and is not multi-choice.
+- The person writing must be able to read the source record, otherwise the write is refused with an error on the `reference` field.
 - Records that exist before `copy` is added receive no value.
 
 **Changing a table that has data**

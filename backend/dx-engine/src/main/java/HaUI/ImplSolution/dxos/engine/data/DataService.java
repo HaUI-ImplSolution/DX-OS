@@ -548,13 +548,18 @@ public class DataService {
     if (entity.ownerVia() != null) {
       refreshOwners(model, entity, row.get(entity.ownerVia()));
     }
+    // A new record that adds up its lines starts at 0, not empty, whether or not lines follow.
+    boolean addsUp = entity.fields().values().stream().anyMatch(field -> field.rollup() != null);
+    if (addsUp) {
+      refreshCalculated(model, entity, id);
+    }
     if (withRecord != null) {
       withRecord.accept(id);
     }
     if (entity.process() != null) {
       process.start(model, entity, id, user.currentUserId());
     }
-    if (entity.process() != null || withRecord != null) {
+    if (entity.process() != null || withRecord != null || addsUp) {
       row =
           jdbc.queryForMap(
               "SELECT " + columns(entity) + " FROM " + table(model, entity) + " WHERE id = :id",
@@ -576,6 +581,20 @@ public class DataService {
       throw new ModelValidationException("body", "no field to update");
     }
     requireReachableParent(model, entity, access, values);
+    if (entity.ownerVia() != null && values.containsKey(entity.ownerVia())) {
+      // A line moved to another owner locks both owners in one order, before anything else locks
+      // the one it leaves.
+      List<Object> left =
+          jdbc.queryForList(
+              "SELECT "
+                  + ident(entity.ownerVia())
+                  + " FROM "
+                  + table(model, entity)
+                  + " WHERE id = :id",
+              new MapSqlParameterSource("id", id),
+              Object.class);
+      lockOwners(model, entity, left.isEmpty() ? null : left.get(0), values.get(entity.ownerVia()));
+    }
     requireOpen(model, entity, access, id);
     requireOpenParent(model, entity, values);
     Changed changed = changes(model, entity, access, id, values, baseVersion);
@@ -1405,13 +1424,17 @@ public class DataService {
     Object parentId = child.ownerVia() == null ? null : values.get(child.ownerVia());
     while (child.process() == null && parentId != null) {
       Entity parent = model.entities().get(child.fields().get(child.ownerVia()).to());
+      // A parent that adds up its lines is locked for writing at once, as it is written next; two
+      // lines saved together hold a shared lock each and would wait on each other for it.
+      String lock = rolledUpBy(model, child) != null ? "FOR NO KEY UPDATE" : "FOR SHARE";
       List<Map<String, Object>> rows =
           jdbc.queryForList(
               "SELECT "
                   + ownColumns(parent)
                   + " FROM "
                   + table(model, parent)
-                  + " WHERE id = :id FOR SHARE",
+                  + " WHERE id = :id "
+                  + lock,
               new MapSqlParameterSource("id", parentId));
       if (rows.isEmpty()) {
         return;
@@ -1959,16 +1982,25 @@ public class DataService {
     }
     Field via = entity.fields().get(field.copy().reference());
     Entity source = model.entities().get(via.to());
+    // The value is the caller's to take only from a record the caller may read.
+    Access access = access(model, source);
+    MapSqlParameterSource params = new MapSqlParameterSource("id", reference);
+    String scope = access.read() ? scope(model, source, access.reads(), params) : "FALSE";
     List<Object> found =
         jdbc.queryForList(
             "SELECT "
                 + ident(field.copy().field())
                 + " FROM "
                 + table(model, source)
-                + " WHERE id = :id",
-            new MapSqlParameterSource("id", reference),
+                + " WHERE id = :id AND "
+                + scope,
+            params,
             Object.class);
-    return found.isEmpty() ? null : found.get(0);
+    if (found.isEmpty()) {
+      throw new ModelValidationException(
+          field.copy().reference(), "must refer to a record you can read");
+    }
+    return found.get(0);
   }
 
   // The entity that holds a rollup over the records of this one, when there is one.
@@ -1998,17 +2030,18 @@ public class DataService {
     }
   }
 
+  // The row is locked while it adds up, so two lines saved at once add up one after the other and
+  // the second sees the first. The lock lets other lines refer to the row and be saved meanwhile.
   private void refreshCalculated(Model model, Entity entity, long id) {
     List<Map<String, Object>> rows =
         jdbc.queryForList(
-            "SELECT " + columns(entity) + " FROM " + table(model, entity) + " WHERE id = :id",
+            "SELECT "
+                + columns(entity)
+                + " FROM "
+                + table(model, entity)
+                + " WHERE id = :id FOR NO KEY UPDATE",
             new MapSqlParameterSource("id", id));
-    if (rows.isEmpty()
-        || entity.process() != null
-            && ruled(model, entity, rows.get(0))
-                .process()
-                .definition()
-                .isTerminal((String) rows.get(0).get("status"))) {
+    if (rows.isEmpty() || closed(model, entity, rows.get(0))) {
       return;
     }
     Map<String, Object> held = rows.get(0);
@@ -2049,7 +2082,57 @@ public class DataService {
       jdbc.update(
           "UPDATE " + table(model, entity) + " SET " + String.join(", ", sets) + " WHERE id = :id",
           params);
+      // The owner of this record may add its numbers up in turn.
+      if (entity.ownerVia() != null) {
+        refreshOwners(model, entity, held.get(entity.ownerVia()));
+      }
     }
+  }
+
+  // The record is closed, or belongs through its owners to one that is.
+  private boolean closed(Model model, Entity entity, Map<String, Object> row) {
+    Entity at = entity;
+    Map<String, Object> held = row;
+    while (true) {
+      if (at.process() != null) {
+        return ruled(model, at, held)
+            .process()
+            .definition()
+            .isTerminal((String) held.get("status"));
+      }
+      Object parentId = at.ownerVia() == null ? null : held.get(at.ownerVia());
+      if (parentId == null) {
+        return false;
+      }
+      at = model.entities().get(at.fields().get(at.ownerVia()).to());
+      List<Map<String, Object>> rows =
+          jdbc.queryForList(
+              "SELECT " + columns(at) + " FROM " + table(model, at) + " WHERE id = :id",
+              new MapSqlParameterSource("id", parentId));
+      if (rows.isEmpty()) {
+        return false;
+      }
+      held = rows.get(0);
+    }
+  }
+
+  // The owners a line leaves and joins are locked in one order, so two lines moved the other way
+  // round at the same time do not wait on each other.
+  private void lockOwners(Model model, Entity child, Object... ownerIds) {
+    Entity owner = rolledUpBy(model, child);
+    if (owner == null) {
+      return;
+    }
+    java.util.Arrays.stream(ownerIds)
+        .filter(java.util.Objects::nonNull)
+        .map(id -> ((Number) id).longValue())
+        .distinct()
+        .sorted()
+        .forEach(
+            id ->
+                jdbc.queryForList(
+                    "SELECT id FROM " + table(model, owner) + " WHERE id = :id FOR NO KEY UPDATE",
+                    new MapSqlParameterSource("id", id)));
   }
 
   // The record as it will be once the values are written: what it holds now, with the values over

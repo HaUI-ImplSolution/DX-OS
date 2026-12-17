@@ -69,14 +69,23 @@ public class LineageService {
       out.add(new Edge("generated", field.format(), null));
       return out;
     }
-    entity
-        .access()
-        .forEach(
-            (role, scope) -> {
-              if (scope.canWrite()) {
-                out.add(new Edge("input", role, scope.key()));
-              }
-            });
+    // A calculated, added-up or copied value is filled by the system, from where it names.
+    if (field.formula() != null) {
+      out.add(new Edge("calculated", field.formula().text(), null));
+    } else if (field.rollup() != null) {
+      out.add(new Edge("rolled_up", field.rollup().text(), null));
+    } else if (field.copy() != null) {
+      out.add(new Edge("copied", field.copy().reference() + "." + field.copy().field(), null));
+    } else {
+      entity
+          .access()
+          .forEach(
+              (role, scope) -> {
+                if (scope.canWrite()) {
+                  out.add(new Edge("input", role, scope.key()));
+                }
+              });
+    }
     if (field.defaultValue() != null) {
       out.add(new Edge("default", field.defaultValue(), null));
     }

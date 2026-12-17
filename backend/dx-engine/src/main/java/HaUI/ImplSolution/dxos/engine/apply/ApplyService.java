@@ -1569,11 +1569,7 @@ public class ApplyService {
         .noneMatch(name -> columns.contains(renames.getOrDefault(name, name)))) {
       return null;
     }
-    boolean text =
-        switch (field.type()) {
-          case TEXT, CHOICE, USER, UNIT -> true;
-          default -> false;
-        };
+    boolean text = isText(field.type());
     String empty =
         column == null
             ? "TRUE"
@@ -1600,20 +1596,31 @@ public class ApplyService {
       return null;
     }
     Map<String, String> renames = diff.renames.getOrDefault(check.entity(), Map.of());
+    Entity entity = model.entities().get(check.entity());
     List<String> read = new ArrayList<>();
-    read.add(column);
+    read.add(holds(column, field.type()));
     for (String name : valid.fields()) {
       String source = renames.getOrDefault(name, name);
       if (!columns.contains(source)) {
         return null;
       }
-      read.add(source);
+      read.add(holds(source, entity.fields().get(name).type()));
     }
-    return read.stream()
-            .map(name -> Sql.ident(name) + " IS NOT NULL")
-            .collect(Collectors.joining(" AND "))
-        + " AND NOT "
-        + conditionSql(valid, renames, columns);
+    return String.join(" AND ", read) + " AND NOT " + conditionSql(valid, renames, columns);
+  }
+
+  // The column holds a value: for a text it is not empty or only spaces, as when a record is saved.
+  private static String holds(String column, FieldType type) {
+    return isText(type)
+        ? "(" + Sql.ident(column) + " IS NOT NULL AND btrim(" + Sql.ident(column) + ") <> '')"
+        : Sql.ident(column) + " IS NOT NULL";
+  }
+
+  private static boolean isText(FieldType type) {
+    return switch (type) {
+      case TEXT, CHOICE, USER, UNIT -> true;
+      default -> false;
+    };
   }
 
   // The condition as SQL over the columns the table has now; a comparison on a field that has no

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 // SPDX-License-Identifier: Apache-2.0
 import { describe, expect, it } from "vitest";
-import { entityUses, fieldUses, renameFieldIn, renameInCondition, renameRoleIn, roleUses } from "./modelRefs";
+import { entityUses, fieldUses, renameFieldAcross, renameFieldIn, renameInCondition, renameRoleIn, roleUses } from "./modelRefs";
 
 describe("renameInCondition", () => {
   it("renames the field before an operator", () => {
@@ -79,5 +79,25 @@ describe("roleUses and renameRoleIn", () => {
     expect(next.process.actions.close.role).toEqual(["CLERK", "STAFF"]);
     expect(next.process.escalate[0].to).toBe("CLERK");
     expect(roleUses({ case: next }, "OFFICER")).toEqual([]);
+  });
+});
+
+describe("renaming a field that another field reads", () => {
+  it("renames the word after == or != only when the field before it is a number or a date", () => {
+    const types = { amount: "number", kind: "text" };
+    expect(renameInCondition("amount == approved", "approved", "granted", types)).toBe("amount == granted");
+    expect(renameInCondition("kind == approved", "approved", "granted", types)).toBe("kind == approved");
+  });
+
+  it("renames what a copy and a rollup of another entity read", () => {
+    const entities = {
+      item: { fields: { unit_price: { type: "number" } } },
+      line: { fields: { item: { type: "reference", to: "item" }, price: { type: "number", copy: "item.unit_price" } } },
+      order: { fields: { total: { type: "number", rollup: "sum(item.unit_price)" } } },
+    };
+    const next = renameFieldAcross(entities, "item", "unit_price", "price_each", undefined) as typeof entities;
+    expect(next.line.fields.price.copy).toBe("item.price_each");
+    expect(next.order.fields.total.rollup).toBe("sum(item.price_each)");
+    expect(Object.keys(next.item.fields)).toEqual(["price_each"]);
   });
 });

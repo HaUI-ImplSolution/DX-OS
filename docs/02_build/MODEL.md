@@ -304,12 +304,13 @@ Một trường chỉ có một trong ba khóa, và không đi cùng `required`,
 - Loại hồ sơ con khai `owner_via` trỏ về loại hồ sơ này; `sum` cộng một trường `number` của con, `count` đếm số con.
 - Hồ sơ cha tự cập nhật khi thêm, sửa, xóa hoặc chuyển một dòng con; hồ sơ không có dòng thì `sum` và `count` là 0.
 - Công thức của hồ sơ cha đọc được số tổng này.
-- Hồ sơ cha đã ở trạng thái cuối giữ nguyên số đã có.
+- Hồ sơ cha đã ở trạng thái cuối, hoặc thuộc một hồ sơ có quy trình đã ở trạng thái cuối, giữ nguyên số đã có.
 
 **Chép `copy`**
 
 - Giá trị được chép khi hồ sơ tạo và mỗi khi trường `reference` đổi sang hồ sơ khác; sau đó giữ nguyên dù hồ sơ nguồn đổi.
 - Trường nguồn cùng kiểu với trường chép và không nhiều lựa chọn.
+- Người ghi phải đọc được hồ sơ nguồn, nếu không thì bị từ chối với lỗi ở trường `reference`.
 - Hồ sơ có sẵn trước khi thêm `copy` không được chép giá trị.
 
 **Đổi trên bảng đã có dữ liệu**

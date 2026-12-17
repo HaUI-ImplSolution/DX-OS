@@ -62,14 +62,16 @@ const inText = (value: unknown, from: string, to: string) => (typeof value === "
 
 // A condition is written `field operator value`, joined by and, or, not and brackets.
 // Only the word before an operator is a field, so a value or a quoted text that equals the name stays as it is.
-export function renameInCondition(condition: unknown, from: string, to: string): unknown {
+// A word after == or != is a field only when the field before it is a number or a date, as in amount == approved.
+export function renameInCondition(condition: unknown, from: string, to: string, types: Record<string, string> = {}): unknown {
   if (typeof condition !== "string") return condition;
   const tokens = [...condition.matchAll(/"[^"]*"|'[^']*'|==|!=|<=|>=|<|>|[()]|[^\s()=!<>"']+/g)];
   let written = "";
   let last = 0;
   tokens.forEach((token, at) => {
     // A word after <, <=, > or >= is another field, since a number or a date cannot be named like one.
-    const field = /^(==|!=|<=|>=|<|>)$/.test(tokens[at + 1]?.[0] ?? "") || /^(<=|>=|<|>)$/.test(tokens[at - 1]?.[0] ?? "");
+    const comparesFields = /^(==|!=)$/.test(tokens[at - 1]?.[0] ?? "") && ["number", "date"].includes(types[tokens[at - 2]?.[0] ?? ""] ?? "");
+    const field = /^(==|!=|<=|>=|<|>)$/.test(tokens[at + 1]?.[0] ?? "") || /^(<=|>=|<|>)$/.test(tokens[at - 1]?.[0] ?? "") || comparesFields;
     if (token[0] === from && field) {
       written += condition.slice(last, token.index) + to;
       last = (token.index ?? 0) + token[0].length;
@@ -80,12 +82,13 @@ export function renameInCondition(condition: unknown, from: string, to: string):
 
 // The changes to one entity when a field is renamed: every place fieldUses lists follows the new name.
 export function renameFieldIn(entity: Rec, from: string, to: string, family: Family | undefined): Rec {
+  const types = Object.fromEntries(Object.entries(rec(entity.fields)).map(([name, raw]) => [name, text(rec(raw).type)]));
   const fields = Object.fromEntries(
     Object.entries(rec(entity.fields)).map(([name, raw]) => {
       const spec = rec(raw);
       const next = { ...spec };
-      if (spec.required_when !== undefined) next.required_when = renameInCondition(spec.required_when, from, to);
-      if (spec.valid_when !== undefined) next.valid_when = renameInCondition(spec.valid_when, from, to);
+      if (spec.required_when !== undefined) next.required_when = renameInCondition(spec.required_when, from, to, types);
+      if (spec.valid_when !== undefined) next.valid_when = renameInCondition(spec.valid_when, from, to, types);
       if (typeof spec.copy === "string" && spec.copy.split(".")[0] === from) next.copy = `${to}.${spec.copy.split(".").slice(1).join(".")}`;
       if (typeof spec.formula === "string") next.formula = spec.formula.replace(new RegExp(`(^|[^a-z0-9_])${from}(?![a-z0-9_])`, "g"), `$1${to}`);
       return [name, spec.required_when === undefined && spec.valid_when === undefined && spec.formula === undefined && spec.copy === undefined ? raw : next];
@@ -112,7 +115,7 @@ export function renameFieldIn(entity: Rec, from: string, to: string, family: Fam
       .filter((action) => !action.removed)
       .forEach((action) => {
         const spec = { ...rec(actions[action.name]) };
-        const when = renameInCondition(typeof spec.when === "string" ? spec.when : action.when, from, to);
+        const when = renameInCondition(typeof spec.when === "string" ? spec.when : action.when, from, to, types);
         const waits = when !== (typeof spec.when === "string" ? spec.when : action.when);
         const requires = action.require.includes(from);
         if (!waits && !requires) return;
@@ -224,4 +227,33 @@ export function renameRoleIn(entities: Rec, from: string, to: string): Rec {
     renamed[key] = item;
   });
   return renamed;
+}
+
+// A field renamed in one entity, and the copy and rollup of other entities that read it by its old name.
+export function renameFieldAcross(entities: Rec, key: string, from: string, to: string, family: Family | undefined): Rec {
+  const entity = rec(entities[key]);
+  const renamed: Rec = { ...entities, [key]: { ...entity, ...renameFieldIn(entity, from, to, family) } };
+  return Object.fromEntries(
+    Object.entries(renamed).map(([name, raw]) => {
+      const fields = rec(rec(raw).fields);
+      let changed = false;
+      const next = Object.fromEntries(
+        Object.entries(fields).map(([fieldName, fieldRaw]) => {
+          const spec = rec(fieldRaw);
+          const copy = typeof spec.copy === "string" ? spec.copy.match(/^\s*(\w+)\.(\w+)\s*$/) : null;
+          if (copy && copy[2] === from && rec(fields[copy[1]]).to === key) {
+            changed = true;
+            return [fieldName, { ...spec, copy: `${copy[1]}.${to}` }];
+          }
+          const sum = typeof spec.rollup === "string" ? spec.rollup.match(/^\s*sum\(\s*(\w+)\.(\w+)\s*\)\s*$/) : null;
+          if (sum && sum[1] === key && sum[2] === from) {
+            changed = true;
+            return [fieldName, { ...spec, rollup: `sum(${key}.${to})` }];
+          }
+          return [fieldName, fieldRaw];
+        }),
+      );
+      return [name, changed ? { ...rec(raw), fields: next } : raw];
+    }),
+  );
 }

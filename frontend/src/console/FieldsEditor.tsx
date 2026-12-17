@@ -48,7 +48,7 @@ import {
   compact,
   type Rec,
 } from "./formParts";
-import { fieldUses, renameFieldIn } from "./modelRefs";
+import { fieldUses } from "./modelRefs";
 import { t } from "../shell/t";
 
 // The fields of an entity as a table; the field picked in it opens below with every setting its type takes.
@@ -61,6 +61,7 @@ export default function FieldsEditor({
   flagged,
   onSelect,
   setEntity,
+  renameAcross,
 }: {
   entity: Rec;
   entities: Rec;
@@ -71,6 +72,8 @@ export default function FieldsEditor({
   flagged: string[];
   onSelect: (field: string) => void;
   setEntity: (changes: Rec) => void;
+  // Renames a field in this entity and in the places of other entities that read it.
+  renameAcross: (from: string, to: string) => void;
 }) {
   const fields = rec(entity.fields);
   const fieldKeys = Object.keys(fields);
@@ -87,7 +90,7 @@ export default function FieldsEditor({
 
   // A field renamed here is renamed everywhere the entity names it, so nothing points at the old name.
   const renameField = (from: string, to: string) => {
-    setEntity(renameFieldIn(entity, from, to, family));
+    renameAcross(from, to);
     onSelect(to);
   };
 
@@ -399,7 +402,7 @@ function FieldDetail({
               />
             </Wide>
           )}
-          {type !== "boolean" && type !== "file" && (
+          {type !== "boolean" && type !== "file" && type !== "code" && (
             <Wide>
               <TextField
                 variant="outlined"
@@ -427,7 +430,7 @@ function FieldDetail({
               />
             </Wide>
           )}
-          {["text", "number", "date", "datetime"].includes(type) && (
+          {["text", "number", "date", "datetime", "boolean"].includes(type) && (
             <Wide>
               <TextField
                 variant="outlined"

@@ -320,7 +320,7 @@ function FieldDetail({
           </Box>
         </Wide>
       </FormGrid>
-      <Advanced key={name} open={["default", "renamed_from", "min", "max", "pattern", "required_when"].some((key) => field[key] !== undefined)}>
+      <Advanced key={name} open={["default", "renamed_from", "min", "max", "pattern", "required_when", "valid_when", "formula", "rollup", "copy"].some((key) => field[key] !== undefined)}>
         <FormGrid>
           {type === "choice" && field.multiple === true ? (
             <Autocomplete
@@ -396,6 +396,62 @@ function FieldDetail({
                 helperText={t("Một phép so sánh hoặc nhiều phép nối bằng and, or, not; ví dụ loai == Khẩn")}
                 sx={DENSE}
                 onChange={(event) => onChange({ required_when: event.target.value === "" ? undefined : event.target.value })}
+              />
+            </Wide>
+          )}
+          {type !== "boolean" && type !== "file" && (
+            <Wide>
+              <TextField
+                variant="outlined"
+                size="small"
+                fullWidth
+                label={t("Hợp lệ khi")}
+                value={text(field.valid_when)}
+                helperText={t("Giá trị chỉ được nhận khi hồ sơ thỏa điều kiện, có thể so với trường khác; ví dụ ngay_ket_thuc >= ngay_bat_dau")}
+                sx={DENSE}
+                onChange={(event) => onChange({ valid_when: event.target.value === "" ? undefined : event.target.value })}
+              />
+            </Wide>
+          )}
+          {type === "number" && (
+            <Wide>
+              <TextField
+                variant="outlined"
+                size="small"
+                fullWidth
+                label={t("Tự cộng từ các dòng")}
+                value={text(field.rollup)}
+                helperText={t("Cộng hoặc đếm các hồ sơ thuộc hồ sơ này qua owner_via; ví dụ sum(dong_phieu.thanh_tien) hoặc count(dong_phieu); người dùng không nhập")}
+                sx={DENSE}
+                onChange={(event) => onChange({ rollup: event.target.value === "" ? undefined : event.target.value })}
+              />
+            </Wide>
+          )}
+          {["text", "number", "date", "datetime"].includes(type) && (
+            <Wide>
+              <TextField
+                variant="outlined"
+                size="small"
+                fullWidth
+                label={t("Chép giá trị khi nộp")}
+                value={text(field.copy)}
+                helperText={t("Chép một lần từ hồ sơ mà trường tham chiếu trỏ tới, rồi giữ nguyên dù nguồn đổi; ví dụ vat_tu.don_gia")}
+                sx={DENSE}
+                onChange={(event) => onChange({ copy: event.target.value === "" ? undefined : event.target.value })}
+              />
+            </Wide>
+          )}
+          {type === "number" && (
+            <Wide>
+              <TextField
+                variant="outlined"
+                size="small"
+                fullWidth
+                label={t("Công thức tự tính")}
+                value={text(field.formula)}
+                helperText={t("Máy chủ tự tính từ trường số hoặc ngày khác: + - * /, ngoặc, round(x, 2), và ngay_ket_thuc - ngay_bat_dau cho số ngày; người dùng không nhập")}
+                sx={DENSE}
+                onChange={(event) => onChange({ formula: event.target.value === "" ? undefined : event.target.value })}
               />
             </Wide>
           )}

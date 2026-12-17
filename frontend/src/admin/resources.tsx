@@ -44,7 +44,7 @@ import {
   type Validator,
   useRecordContext,
 } from "react-admin";
-import { Alert, Box, Card, ToggleButton, ToggleButtonGroup, Tooltip, Typography, useMediaQuery, type Theme } from "@mui/material";
+import { Alert, Box, Card, TextField as MuiTextField, ToggleButton, ToggleButtonGroup, Tooltip, Typography, useMediaQuery, type Theme } from "@mui/material";
 import ViewKanbanOutlinedIcon from "@mui/icons-material/ViewKanbanOutlined";
 import ViewListOutlinedIcon from "@mui/icons-material/ViewListOutlined";
 import EventIcon from "@mui/icons-material/Event";
@@ -62,10 +62,11 @@ import PrintButton from "./PrintButton";
 import RecordAssistant from "../assistant/RecordAssistant";
 import { MAX_TEXT_LENGTH, MAX_UPLOAD_BYTES } from "./api";
 import { ChildPanels, childEntities, LineFileInput, LineInputs, lineEntities, lineSource, prepareWrite, useLines, useParentClosed } from "./lines";
-import { conditionMet, conditionText } from "./condition";
+import { conditionFields, conditionMet, conditionText } from "./condition";
+import { evaluateFormula } from "./formula";
 import { PersonField, PersonInput } from "./people";
 import { StatusChip } from "./StatusChip";
-import { isClosed, modelTitle, resourceName, type EntityMeta, type FieldMeta, type ModelMeta } from "./types";
+import { isCalculated, isClosed, modelTitle, resourceName, type EntityMeta, type FieldMeta, type ModelMeta } from "./types";
 import PageHeader, { BackLink } from "../shell/PageHeader";
 import { useLeave } from "../shell/back";
 import { t } from "../shell/t";
@@ -231,6 +232,8 @@ function formInputs(entity: EntityMeta, catalog: Catalog, files: FileMode = "non
           }
         </FormDataConsumer>
       ) : null
+    ) : isCalculated(field) ? (
+      <CalculatedInput key={field.name} field={field} fields={entity.fields} hint={entity.ui?.hints?.[field.name]} />
     ) : field.requiredWhen ? (
       <RequiredWhenInput
         key={field.name}
@@ -278,6 +281,16 @@ function rules(field: FieldMeta, fields: FieldMeta[]) {
         : undefined,
     );
   }
+  const valid = field.validWhen;
+  if (valid) {
+    // A record in which a field the condition reads is empty is not judged, as the server does.
+    const read = conditionFields(valid);
+    checks.push((value: unknown, all: Record<string, unknown>) =>
+      isEmptyValue(value) || read.some((name) => isEmptyValue(all[name])) || conditionMet(valid, all)
+        ? undefined
+        : t("Phải thỏa: {condition}", { condition: conditionText(valid, fields) }),
+    );
+  }
   if (field.type === "text") {
     checks.push(maxLength(MAX_TEXT_LENGTH, t("Tối đa {max} ký tự", { max: formatNumber(MAX_TEXT_LENGTH) })));
   }
@@ -305,7 +318,39 @@ function limitHint(field: FieldMeta, fields: FieldMeta[]): string | undefined {
     else if (field.max != null) parts.push(t("Tối đa {max}", { max: field.max }));
   }
   if (field.requiredWhen) parts.push(t("Bắt buộc khi {condition}", { condition: conditionText(field.requiredWhen, fields) }));
+  if (field.validWhen) parts.push(t("Phải thỏa: {condition}", { condition: conditionText(field.validWhen, fields) }));
   return parts.length > 0 ? parts.join(" · ") : undefined;
+}
+
+const isEmptyValue = (value: unknown) => value === undefined || value === null || value === "" || (Array.isArray(value) && value.length === 0);
+
+// A calculated field is shown while the form is filled and is never sent: the server works the value out.
+function CalculatedInput({ field, fields, hint }: { field: FieldMeta; fields: FieldMeta[]; hint?: string }) {
+  return (
+    <FormDataConsumer>
+      {({ formData, scopedFormData }) => {
+        const record = scopedFormData ?? formData;
+        // A formula is shown as it is worked out while the form is filled; a rollup or a copy is the number the record holds.
+        const value = field.formula ? evaluateFormula(field.formula, record, fields) : (record?.[field.name] ?? null);
+        const how = field.formula
+          ? t("Tự tính: {formula}", { formula: field.formula })
+          : field.rollup
+            ? t("Tự cộng từ các dòng: {rollup}", { rollup: field.rollup })
+            : t("Chép từ {copy} khi nộp", { copy: field.copy ?? "" });
+        return (
+          <MuiTextField
+            label={field.label}
+            value={value === null || value === undefined || value === "" ? "" : typeof value === "number" ? formatNumber(value) : String(value)}
+            helperText={[hint, how].filter(Boolean).join(" · ")}
+            disabled
+            fullWidth
+            size="small"
+            margin="dense"
+          />
+        );
+      }}
+    </FormDataConsumer>
+  );
 }
 
 // A field whose requirement depends on another one is marked required while its condition holds.

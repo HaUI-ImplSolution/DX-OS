@@ -490,7 +490,7 @@ public class DataService {
     Access access = access(model, entity);
     requireRead(access);
     requireWrite(access);
-    Map<String, Object> values = coerce(entity, body, true, files);
+    Map<String, Object> values = coerce(model, entity, body, true, files);
     requireExistingUsers(entity, values);
     requireReachableParent(model, entity, access, values);
     if (!entity.addsAfterClose()) {
@@ -545,6 +545,9 @@ public class DataService {
       throw translate(entity, e);
     }
     long id = ((Number) row.get("id")).longValue();
+    if (entity.ownerVia() != null) {
+      refreshOwners(model, entity, row.get(entity.ownerVia()));
+    }
     if (withRecord != null) {
       withRecord.accept(id);
     }
@@ -568,7 +571,7 @@ public class DataService {
     requireRead(access);
     requireWrite(access);
     Long baseVersion = baseVersion(body);
-    Map<String, Object> values = coerce(entity, withoutVersion(body), false, Map.of());
+    Map<String, Object> values = coerce(model, entity, withoutVersion(body), false, Map.of());
     if (values.isEmpty()) {
       throw new ModelValidationException("body", "no field to update");
     }
@@ -576,8 +579,9 @@ public class DataService {
     requireOpen(model, entity, access, id);
     requireOpenParent(model, entity, values);
     Changed changed = changes(model, entity, access, id, values, baseVersion);
-    requireConditionalFields(model, entity, id, values);
-    Map<String, Object> changes = changed.values();
+    Map<String, Object> changes = new LinkedHashMap<>(changed.values());
+    Map<String, Object> before = new LinkedHashMap<>(changed.before());
+    settleRecord(model, entity, id, values, changes, before);
     if (changes.isEmpty()) {
       return get(model, entity, id);
     }
@@ -624,6 +628,10 @@ public class DataService {
       }
       throw notFound(entity, id);
     }
+    if (entity.ownerVia() != null) {
+      refreshOwners(
+          model, entity, rows.get(0).get(entity.ownerVia()), before.get(entity.ownerVia()));
+    }
     String status = (String) rows.get(0).get("status");
     events.record(
         model,
@@ -633,8 +641,8 @@ public class DataService {
         status,
         status,
         null,
-        events.changesOf(historyValues(entity, changes), changed.before()));
-    updatedLine(model, entity, rows.get(0), historyValues(entity, changes), changed.before());
+        events.changesOf(historyValues(entity, changes), before));
+    updatedLine(model, entity, rows.get(0), historyValues(entity, changes), before);
     return presentRecord(model, entity, rows.get(0));
   }
 
@@ -706,6 +714,8 @@ public class DataService {
     }
     String status = requireOpen(model, entity, access, id);
     Map<String, Object> removed = isLine(entity) ? row(model, entity, id) : null;
+    Object owner =
+        rolledUpBy(model, entity) == null ? null : row(model, entity, id).get(entity.ownerVia());
     MapSqlParameterSource params = new MapSqlParameterSource("id", id);
     String scope = scope(model, entity, access.writes(), params);
     int deleted;
@@ -721,6 +731,7 @@ public class DataService {
       throw notFound(entity, id);
     }
     attachments.purge(model, entity, id);
+    refreshOwners(model, entity, owner);
     events.record(model, entity, id, "deleted", status, null, null, null);
     if (removed != null) {
       lineEvent(model, entity, "removed", removed, null);
@@ -1685,7 +1696,11 @@ public class DataService {
 
   // Checks and converts the values of a request body to the types of the columns.
   private Map<String, Object> coerce(
-      Entity entity, Map<String, Object> body, boolean creating, Map<String, String> files) {
+      Model model,
+      Entity entity,
+      Map<String, Object> body,
+      boolean creating,
+      Map<String, String> files) {
     Map<String, String> errors = new LinkedHashMap<>();
     Map<String, Object> values = new LinkedHashMap<>();
     for (Map.Entry<String, Object> item : body.entrySet()) {
@@ -1705,6 +1720,10 @@ public class DataService {
       }
       if (field.type() == FieldType.CODE) {
         errors.put(name, "is assigned by the system");
+        continue;
+      }
+      if (field.calculated()) {
+        errors.put(name, "is calculated by the system");
         continue;
       }
       Object value = item.getValue();
@@ -1739,6 +1758,22 @@ public class DataService {
             values.containsKey(field.name()) ? values.get(field.name()) : field.defaultValue());
       }
       record.putAll(files);
+      for (Field field : entity.fields().values()) {
+        if (field.copy() != null) {
+          Object copied = copiedValue(model, entity, field, values.get(field.copy().reference()));
+          if (copied != null) {
+            values.put(field.name(), copied);
+            record.put(field.name(), copied);
+          }
+        }
+      }
+      RecordFormulas.calculate(entity, record)
+          .forEach(
+              (name, value) -> {
+                if (value != null) {
+                  values.put(name, value);
+                }
+              });
       conditionalErrors(entity, record).forEach(errors::putIfAbsent);
     }
     if (!errors.isEmpty()) {
@@ -1890,29 +1925,152 @@ public class DataService {
     return field != null && field.multiple() ? "CAST(:" + name + " AS TEXT[])" : ":" + name;
   }
 
-  // The fields that are required when another field of the record meets a condition, and hold no
-  // value; the record maps each field to its value, null for none.
+  private static boolean isBlank(Object value) {
+    return value == null || value instanceof String text && text.isBlank();
+  }
+
+  // The fields that are required when another field of the record meets a condition and hold no
+  // value, and the fields whose value breaks the condition they must meet; the record maps each
+  // field to its value, null for none.
   private static Map<String, String> conditionalErrors(Entity entity, Map<String, Object> record) {
     Map<String, String> errors = new LinkedHashMap<>();
     for (Field field : entity.fields().values()) {
-      Condition condition = field.requiredWhen();
-      if (condition == null) {
-        continue;
-      }
       Object value = record.get(field.name());
-      boolean missing = value == null || value instanceof String text && text.isBlank();
-      if (missing && condition.test(record)) {
+      boolean missing = isBlank(value);
+      Condition condition = field.requiredWhen();
+      if (condition != null && missing && condition.test(record)) {
         errors.put(field.name(), "is required when " + condition.text());
+      }
+      Condition valid = field.validWhen();
+      if (valid != null
+          && !missing
+          && valid.fields().stream().noneMatch(name -> isBlank(record.get(name)))
+          && !valid.test(record)) {
+        errors.put(field.name(), "must satisfy " + valid.text());
       }
     }
     return errors;
   }
 
+  // The value a copy field takes from the record its reference names; null when there is none.
+  private Object copiedValue(Model model, Entity entity, Field field, Object reference) {
+    if (reference == null) {
+      return null;
+    }
+    Field via = entity.fields().get(field.copy().reference());
+    Entity source = model.entities().get(via.to());
+    List<Object> found =
+        jdbc.queryForList(
+            "SELECT "
+                + ident(field.copy().field())
+                + " FROM "
+                + table(model, source)
+                + " WHERE id = :id",
+            new MapSqlParameterSource("id", reference),
+            Object.class);
+    return found.isEmpty() ? null : found.get(0);
+  }
+
+  // The entity that holds a rollup over the records of this one, when there is one.
+  private static Entity rolledUpBy(Model model, Entity child) {
+    Field via = child.ownerVia() == null ? null : child.fields().get(child.ownerVia());
+    Entity owner = via == null ? null : model.entities().get(via.to());
+    return owner != null
+            && owner.fields().values().stream()
+                .anyMatch(
+                    field -> field.rollup() != null && field.rollup().entity().equals(child.name()))
+        ? owner
+        : null;
+  }
+
+  // The owner of a record that was created, changed or removed adds up or counts again, and the
+  // formulas that read the result follow. An owner that is closed keeps the numbers it was closed
+  // with.
+  private void refreshOwners(Model model, Entity child, Object... ownerIds) {
+    Entity owner = rolledUpBy(model, child);
+    if (owner == null) {
+      return;
+    }
+    for (Object ownerId : new java.util.LinkedHashSet<>(java.util.Arrays.asList(ownerIds))) {
+      if (ownerId != null) {
+        refreshCalculated(model, owner, ((Number) ownerId).longValue());
+      }
+    }
+  }
+
+  private void refreshCalculated(Model model, Entity entity, long id) {
+    List<Map<String, Object>> rows =
+        jdbc.queryForList(
+            "SELECT " + columns(entity) + " FROM " + table(model, entity) + " WHERE id = :id",
+            new MapSqlParameterSource("id", id));
+    if (rows.isEmpty()
+        || entity.process() != null
+            && ruled(model, entity, rows.get(0))
+                .process()
+                .definition()
+                .isTerminal((String) rows.get(0).get("status"))) {
+      return;
+    }
+    Map<String, Object> held = rows.get(0);
+    Map<String, Object> record = new LinkedHashMap<>(held);
+    for (Field field : entity.fields().values()) {
+      Model.Field.Rollup rollup = field.rollup();
+      if (rollup != null) {
+        Entity child = model.entities().get(rollup.entity());
+        String total =
+            rollup.field() == null ? "count(*)" : "COALESCE(sum(" + ident(rollup.field()) + "), 0)";
+        record.put(
+            field.name(),
+            jdbc.queryForObject(
+                "SELECT "
+                    + total
+                    + " FROM "
+                    + table(model, child)
+                    + " WHERE "
+                    + ident(child.ownerVia())
+                    + " = :id",
+                new MapSqlParameterSource("id", id),
+                java.math.BigDecimal.class));
+      }
+    }
+    RecordFormulas.calculate(entity, record);
+    MapSqlParameterSource params = new MapSqlParameterSource("id", id);
+    List<String> sets = new ArrayList<>();
+    for (Field field : entity.fields().values()) {
+      if (field.rollup() != null || field.formula() != null) {
+        Object now = record.get(field.name());
+        if (!RecordFormulas.same(held.get(field.name()), (java.math.BigDecimal) now)) {
+          sets.add(ident(field.name()) + " = :" + field.name());
+          params.addValue(field.name(), now);
+        }
+      }
+    }
+    if (!sets.isEmpty()) {
+      jdbc.update(
+          "UPDATE " + table(model, entity) + " SET " + String.join(", ", sets) + " WHERE id = :id",
+          params);
+    }
+  }
+
   // The record as it will be once the values are written: what it holds now, with the values over
-  // it.
-  private void requireConditionalFields(
-      Model model, Entity entity, long id, Map<String, Object> values) {
-    if (entity.fields().values().stream().noneMatch(field -> field.requiredWhen() != null)) {
+  // it. Its calculated fields are worked out again and join the changes when they moved; then the
+  // conditions of its fields are checked.
+  private void settleRecord(
+      Model model,
+      Entity entity,
+      long id,
+      Map<String, Object> values,
+      Map<String, Object> changes,
+      Map<String, Object> before) {
+    boolean conditional =
+        entity.fields().values().stream()
+            .anyMatch(
+                field ->
+                    field.requiredWhen() != null
+                        || field.validWhen() != null
+                        || field.copy() != null);
+    List<Field> calculated = RecordFormulas.calculated(entity);
+    if (!conditional && calculated.isEmpty()) {
       return;
     }
     Map<String, Object> record =
@@ -1920,7 +2078,30 @@ public class DataService {
             jdbc.queryForMap(
                 "SELECT " + columns(entity) + " FROM " + table(model, entity) + " WHERE id = :id",
                 new MapSqlParameterSource("id", id)));
+    Map<String, Object> held = new LinkedHashMap<>(record);
     record.putAll(values);
+    for (Field field : entity.fields().values()) {
+      Model.Field.Copy copy = field.copy();
+      if (copy != null
+          && values.containsKey(copy.reference())
+          && !String.valueOf(held.get(copy.reference()))
+              .equals(String.valueOf(values.get(copy.reference())))) {
+        Object copied = copiedValue(model, entity, field, values.get(copy.reference()));
+        record.put(field.name(), copied);
+        if (!java.util.Objects.equals(held.get(field.name()), copied)) {
+          changes.put(field.name(), copied);
+          before.put(field.name(), held.get(field.name()));
+        }
+      }
+    }
+    RecordFormulas.calculate(entity, record)
+        .forEach(
+            (name, value) -> {
+              if (!RecordFormulas.same(held.get(name), value)) {
+                changes.put(name, value);
+                before.put(name, held.get(name));
+              }
+            });
     Map<String, String> errors = conditionalErrors(entity, record);
     if (!errors.isEmpty()) {
       throw new ModelValidationException(errors);

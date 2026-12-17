@@ -92,7 +92,7 @@ public class CatalogController {
               + " the entity, with its scope), default, reference (the entity it points to), unit,"
               + " file, generated (the pattern of a code field) and renamed_from (the field name in the version"
               + " before). uses: the rules that"
-              + " read the field: required_when, require and when (a process action), owner and"
+              + " read the field: required_when, valid_when, formula, require and when (a process action), owner and"
               + " unit_scope. destinations: history (the line written when the value changes), feed,"
               + " webhook and archive. The core does not transform values, so no entry is a"
               + " transformation. 404 when the model is not applied.")

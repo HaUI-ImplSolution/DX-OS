@@ -41,7 +41,11 @@ public record ModelFacts(
       String min,
       String max,
       String pattern,
-      String format) {}
+      String format,
+      String validWhen,
+      String formula,
+      String rollup,
+      String copy) {}
 
   public static ModelFacts of(Model model) {
     return new ModelFacts(
@@ -82,6 +86,10 @@ public record ModelFacts(
         field.min(),
         field.max(),
         field.pattern(),
-        field.format());
+        field.format(),
+        field.validWhen() == null ? null : field.validWhen().text(),
+        field.formula() == null ? null : field.formula().text(),
+        field.rollup() == null ? null : field.rollup().text(),
+        field.copy() == null ? null : field.copy().text());
   }
 }

@@ -233,7 +233,7 @@ export function generateFlows(context: TrialContext, units: { name: string }[]):
             values[field.name] = asked.get(field.name);
             continue;
           }
-          if (field.type === "file" || field.type === "code" || (field.defaultValue !== null && !wanted)) continue;
+          if (field.type === "file" || field.type === "code" || field.formula || field.rollup || field.copy || (field.defaultValue !== null && !wanted)) continue;
           if (field.type === "reference" && field.to && depth < 2) {
             const pointed = context.entities.find((item) => item.name === field.to);
             const writer = pointed && Object.keys(pointed.access).find((name) => pointed.access[name] === "all");

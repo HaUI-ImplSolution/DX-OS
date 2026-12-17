@@ -11,6 +11,7 @@ import HaUI.ImplSolution.dxos.core.identity.KeycloakAdminClient.AppClient;
 import HaUI.ImplSolution.dxos.engine.apply.ModelDiff.Change;
 import HaUI.ImplSolution.dxos.engine.apply.ModelDiff.Level;
 import HaUI.ImplSolution.dxos.engine.data.RecordCodes;
+import HaUI.ImplSolution.dxos.engine.data.RecordFormulas;
 import HaUI.ImplSolution.dxos.engine.event.AdminEventPublisher;
 import HaUI.ImplSolution.dxos.engine.event.WebhookTargets;
 import HaUI.ImplSolution.dxos.engine.files.AttachmentCleaner;
@@ -28,6 +29,7 @@ import HaUI.ImplSolution.dxos.model.Model.Entity;
 import HaUI.ImplSolution.dxos.model.Model.Process;
 import HaUI.ImplSolution.dxos.model.Model.Role;
 import HaUI.ImplSolution.dxos.model.ModelParser;
+import HaUI.ImplSolution.dxos.model.ProcessFamily;
 import HaUI.ImplSolution.dxos.model.ProcessFamily.Comparison;
 import HaUI.ImplSolution.dxos.model.ProcessFamily.Condition;
 import HaUI.ImplSolution.dxos.model.ProcessFamily.Group;
@@ -58,6 +60,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.ConnectionCallback;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -169,6 +172,7 @@ public class ApplyService {
   private final ProcessDeployer processes;
   private final ModelTeardown teardown;
   private final RecordCodes codes;
+  private final RecordFormulas formulas;
   private final TemplateResolver templates;
   private final ProjectLinks projects;
   private final String reportPassword;
@@ -204,6 +208,7 @@ public class ApplyService {
     this.processes = processes;
     this.teardown = new ModelTeardown(jdbc, processes, attachments);
     this.codes = codes;
+    this.formulas = new RecordFormulas(new NamedParameterJdbcTemplate(jdbc));
     this.templates = templates;
     this.projects = projects;
     this.reportPassword = reportPassword;
@@ -1490,6 +1495,7 @@ public class ApplyService {
       String condition =
           switch (check.rule()) {
             case REQUIRED_WHEN -> requiredWhen(model, diff, columns, check, column);
+            case VALID_WHEN -> validWhen(model, diff, columns, check, column);
             case NEW_REQUIRED -> "TRUE";
             case REQUIRED -> column == null ? "TRUE" : Sql.ident(column) + " IS NULL";
             case UNIQUE ->
@@ -1577,6 +1583,39 @@ public class ApplyService {
     return "(" + empty + ") AND " + conditionSql(when, renames, columns);
   }
 
+  private static boolean addsCalculated(Model model, ModelDiff.Change change) {
+    Entity entity = model.entities().get(change.entity());
+    Model.Field field = entity == null ? null : entity.fields().get(change.field());
+    return field != null && (field.formula() != null || field.rollup() != null);
+  }
+
+  // The rows that hold a value in a field with a new valid_when and break the condition, judged
+  // only where every field the condition reads holds a value; null when a field it reads has no
+  // column yet, since such a row cannot be judged.
+  private static String validWhen(
+      Model model, ModelDiff diff, Set<String> columns, ModelDiff.RowCheck check, String column) {
+    Model.Field field = model.entities().get(check.entity()).fields().get(check.field());
+    var valid = field.validWhen();
+    if (valid == null || column == null) {
+      return null;
+    }
+    Map<String, String> renames = diff.renames.getOrDefault(check.entity(), Map.of());
+    List<String> read = new ArrayList<>();
+    read.add(column);
+    for (String name : valid.fields()) {
+      String source = renames.getOrDefault(name, name);
+      if (!columns.contains(source)) {
+        return null;
+      }
+      read.add(source);
+    }
+    return read.stream()
+            .map(name -> Sql.ident(name) + " IS NOT NULL")
+            .collect(Collectors.joining(" AND "))
+        + " AND NOT "
+        + conditionSql(valid, renames, columns);
+  }
+
   // The condition as SQL over the columns the table has now; a comparison on a field that has no
   // column yet is false, and every comparison is true or false so that and, or and not combine
   // them as they do on a record.
@@ -1594,6 +1633,18 @@ public class ApplyService {
               case "!=" -> "<>";
               default -> comparison.op();
             };
+        if (comparison.value() instanceof ProcessFamily.FieldRef ref) {
+          String other = renames.getOrDefault(ref.field(), ref.field());
+          yield columns.contains(other)
+              ? "COALESCE("
+                  + Sql.ident(source)
+                  + " "
+                  + operator
+                  + " "
+                  + Sql.ident(other)
+                  + ", FALSE)"
+              : "FALSE";
+        }
         String value =
             comparison.value() instanceof Number number
                 ? new java.math.BigDecimal(number.toString()).toPlainString()
@@ -1717,6 +1768,23 @@ public class ApplyService {
                         new PlannedStep("FILL_CODES", change.entity() + "." + change.field()),
                         () -> codes.fill(model, entity, field)));
               }
+            });
+    // A calculated field added or changed gives the records that are not closed their value.
+    diff.changes.stream()
+        .filter(
+            change ->
+                "CHANGE_FORMULA".equals(change.kind())
+                    || "CHANGE_ROLLUP".equals(change.kind())
+                    || "ADD_FIELD".equals(change.kind()) && addsCalculated(model, change))
+        .map(ModelDiff.Change::entity)
+        .distinct()
+        .forEach(
+            name -> {
+              Entity entity = model.entities().get(name);
+              steps.add(
+                  new Step(
+                      new PlannedStep("RECALCULATE", name),
+                      () -> formulas.recalculate(model, entity)));
             });
     diff.changes.stream()
         .filter(change -> "DROP_ENTITY".equals(change.kind()))

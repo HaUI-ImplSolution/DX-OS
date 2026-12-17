@@ -32,6 +32,10 @@ import org.springframework.web.bind.annotation.RestController;
 @Tag(name = "Metadata", description = "What the applied models contain, as seen by the caller")
 public class MetaController {
 
+  // validWhen is the condition the record must meet for the field to hold a value; formula is the
+  // text that works out a calculated field, rollup what it adds up or counts from the records that
+  // belong to this one and copy where it takes its value from; a client shows these and never sends
+  // them.
   // multiple, min, max, pattern and requiredWhen are null (multiple false) when the field does not
   // declare them; min and max are text, a number as written or a date as YYYY-MM-DD. format is the
   // shape of the code of a code field.
@@ -48,7 +52,11 @@ public class MetaController {
       String max,
       String pattern,
       ProcessFamily.Condition requiredWhen,
-      String format) {}
+      String format,
+      ProcessFamily.Condition validWhen,
+      String formula,
+      String rollup,
+      String copy) {}
 
   public record EntityMeta(
       String name,
@@ -182,7 +190,11 @@ public class MetaController {
                         f.max(),
                         f.pattern(),
                         f.requiredWhen(),
-                        f.format()))
+                        f.format(),
+                        f.validWhen(),
+                        f.formula() == null ? null : f.formula().text(),
+                        f.rollup() == null ? null : f.rollup().text(),
+                        f.copy() == null ? null : f.copy().text()))
             .toList();
     ProcessInfo process = entity.process() == null ? null : processInfo(entity);
     Integer current = entity.process() == null ? null : registry.processVersion(model, entity);

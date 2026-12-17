@@ -640,6 +640,22 @@ public class ModelOpenApi {
       schema.addExtension(
           "x-dxos-required-when", Json.mapper().convertValue(field.requiredWhen(), Object.class));
     }
+    if (field.validWhen() != null) {
+      schema.addExtension(
+          "x-dxos-valid-when", Json.mapper().convertValue(field.validWhen(), Object.class));
+    }
+    if (field.formula() != null) {
+      schema.readOnly(true);
+      schema.addExtension("x-dxos-formula", field.formula());
+    }
+    if (field.rollup() != null) {
+      schema.readOnly(true);
+      schema.addExtension("x-dxos-rollup", field.rollup());
+    }
+    if (field.copy() != null) {
+      schema.readOnly(true);
+      schema.addExtension("x-dxos-copy", field.copy());
+    }
     return schema;
   }
 

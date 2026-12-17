@@ -105,6 +105,15 @@ public class LineageService {
       if (condition != null && condition.fields().contains(field.name())) {
         out.add(new Edge("required_when", other.name(), describe(condition)));
       }
+      var valid = other.validWhen();
+      if (valid != null
+          && valid.fields().contains(field.name())
+          && !other.name().equals(field.name())) {
+        out.add(new Edge("valid_when", other.name(), describe(valid)));
+      }
+      if (other.formula() != null && other.formula().fields().contains(field.name())) {
+        out.add(new Edge("formula", other.name(), other.formula().text()));
+      }
     }
     if (field.name().equals(entity.ownerVia())) {
       out.add(new Edge("owner", field.to(), null));
@@ -154,7 +163,11 @@ public class LineageService {
 
   private static String describe(ProcessFamily.Condition condition) {
     return condition instanceof ProcessFamily.Comparison comparison
-        ? comparison.op() + " " + comparison.value()
+        ? comparison.op()
+            + " "
+            + (comparison.value() instanceof ProcessFamily.FieldRef ref
+                ? ref.field()
+                : comparison.value())
         : condition.text();
   }
 }

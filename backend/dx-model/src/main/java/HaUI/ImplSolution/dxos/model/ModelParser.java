@@ -20,6 +20,7 @@ import HaUI.ImplSolution.dxos.model.ProcessFamily.Action;
 import HaUI.ImplSolution.dxos.model.ProcessFamily.Actor;
 import HaUI.ImplSolution.dxos.model.ProcessFamily.Comparison;
 import HaUI.ImplSolution.dxos.model.ProcessFamily.Condition;
+import HaUI.ImplSolution.dxos.model.ProcessFamily.FieldRef;
 import HaUI.ImplSolution.dxos.model.ProcessFamily.Group;
 import HaUI.ImplSolution.dxos.model.ProcessFamily.State;
 import java.io.StringReader;
@@ -89,6 +90,7 @@ public final class ModelParser {
   private final Set<String> unitNames = new LinkedHashSet<>();
   private final Set<String> calendarNames = new LinkedHashSet<>();
   private final Map<String, Node> accessNodes = new LinkedHashMap<>();
+  private final Map<String, Node> derivedNodes = new LinkedHashMap<>();
   private final List<PrintedLines> printedLines = new ArrayList<>();
   // The entity being read.
   private String reading;
@@ -180,6 +182,7 @@ public final class ModelParser {
       }
     }
     checkScopes(entities);
+    checkDerived(entities);
     checkLines(entities);
     if (problems.size() > tolerated.size()) {
       return null;
@@ -356,6 +359,78 @@ public final class ModelParser {
     return holidays;
   }
 
+  // The entities a rollup or a copy names, now that every entity is known.
+  private void checkDerived(Map<String, Entity> entities) {
+    for (Entity entity : entities.values()) {
+      for (Field field : entity.fields().values()) {
+        Node node = derivedNodes.get(entity.name() + "." + field.name());
+        if (node == null) {
+          continue;
+        }
+        if (field.rollup() != null) {
+          checkRollup(entities, entity, field, node);
+        }
+        if (field.copy() != null) {
+          checkCopy(entities, entity, field, node);
+        }
+      }
+    }
+  }
+
+  private void checkRollup(Map<String, Entity> entities, Entity entity, Field field, Node node) {
+    Model.Field.Rollup rollup = field.rollup();
+    Entity child = entities.get(rollup.entity());
+    if (child == null) {
+      problem(node, "rollup names " + rollup.entity() + ", which is not an entity of this model");
+      return;
+    }
+    Field via = child.ownerVia() == null ? null : child.fields().get(child.ownerVia());
+    if (via == null || !entity.name().equals(via.to())) {
+      problem(
+          node,
+          "rollup needs "
+              + child.name()
+              + " to belong to "
+              + entity.name()
+              + " through its owner_via");
+      return;
+    }
+    if (rollup.field() == null) {
+      return;
+    }
+    Field summed = child.fields().get(rollup.field());
+    if (summed == null || summed.type() != FieldType.NUMBER || summed.multiple()) {
+      problem(
+          node,
+          "rollup adds up " + rollup.field() + ", which is not a number field of " + child.name());
+    }
+  }
+
+  private void checkCopy(Map<String, Entity> entities, Entity entity, Field field, Node node) {
+    Model.Field.Copy copy = field.copy();
+    Field reference = entity.fields().get(copy.reference());
+    if (reference == null || reference.type() != FieldType.REFERENCE) {
+      problem(
+          node, "copy needs " + copy.reference() + " to be a reference field of " + entity.name());
+      return;
+    }
+    Entity target = entities.get(reference.to());
+    Field source = target == null ? null : target.fields().get(copy.field());
+    if (source == null || source.multiple()) {
+      problem(node, "copy reads " + copy.field() + ", which is not a field of " + reference.to());
+    } else if (source.type() != field.type()) {
+      problem(
+          node,
+          "copy reads "
+              + copy.field()
+              + ", a "
+              + source.type().key()
+              + " field, into a "
+              + field.type().key()
+              + " field");
+    }
+  }
+
   // A scope needs what it filters on, on the entity or on the record at the end of its owner_via
   // chain.
   private void checkScopes(Map<String, Entity> entities) {
@@ -519,7 +594,7 @@ public final class ModelParser {
                 "documents",
                 "ai"));
 
-    Map<String, Field> fields = readFields(map, keys.get("fields"), entityNames);
+    Map<String, Field> fields = readFields(map, keys.get("fields"), entityNames, name);
     if (fields.values().stream().filter(field -> field.type() == FieldType.CODE).count() > 1) {
       problem(keys.get("fields"), "an entity has one code field at most");
     }
@@ -886,7 +961,8 @@ public final class ModelParser {
     return text;
   }
 
-  private Map<String, Field> readFields(Node parent, Node node, Set<String> entityNames) {
+  private Map<String, Field> readFields(
+      Node parent, Node node, Set<String> entityNames, String entity) {
     Map<String, Field> fields = new LinkedHashMap<>();
     if (node == null) {
       problem(parent, "fields is required");
@@ -897,6 +973,10 @@ public final class ModelParser {
       return fields;
     }
     Map<String, Node> requiredWhen = new LinkedHashMap<>();
+    Map<String, Node> validWhen = new LinkedHashMap<>();
+    Map<String, Node> formulas = new LinkedHashMap<>();
+    Map<String, Node> rollups = new LinkedHashMap<>();
+    Map<String, Node> copies = new LinkedHashMap<>();
     for (NodeTuple tuple : map.getValue()) {
       Node keyNode = tuple.getKeyNode();
       String name = scalar(keyNode);
@@ -916,38 +996,48 @@ public final class ModelParser {
       if (field != null) {
         fields.put(name, field);
         for (NodeTuple part : spec.getValue()) {
-          if ("required_when".equals(scalar(part.getKeyNode()))) {
+          String key = scalar(part.getKeyNode());
+          if ("required_when".equals(key)) {
             requiredWhen.put(name, part.getValueNode());
+          } else if ("valid_when".equals(key)) {
+            validWhen.put(name, part.getValueNode());
+          } else if ("formula".equals(key)) {
+            formulas.put(name, part.getValueNode());
+          } else if ("rollup".equals(key)) {
+            rollups.put(name, part.getValueNode());
+          } else if ("copy".equals(key)) {
+            copies.put(name, part.getValueNode());
           }
         }
       }
     }
-    // The condition names other fields of the entity, so it is read once every field is known.
-    requiredWhen.forEach(
-        (name, whenNode) -> {
-          Field field = fields.get(name);
-          Condition condition = readRequiredWhen(whenNode, field, fields);
-          if (condition != null) {
-            fields.put(
-                name,
-                new Field(
-                    field.name(),
-                    field.type(),
-                    field.label(),
-                    field.required(),
-                    field.unique(),
-                    field.options(),
-                    field.to(),
-                    field.renamedFrom(),
-                    field.defaultValue(),
-                    field.multiple(),
-                    field.min(),
-                    field.max(),
-                    field.pattern(),
-                    condition,
-                    field.format()));
-          }
-        });
+    // The conditions and formulas name other fields of the entity, so they are read once every
+    // field is known.
+    for (String name : List.copyOf(fields.keySet())) {
+      Field field = fields.get(name);
+      Condition required =
+          requiredWhen.containsKey(name)
+              ? readRequiredWhen(requiredWhen.get(name), field, fields)
+              : null;
+      Condition valid =
+          validWhen.containsKey(name) ? readValidWhen(validWhen.get(name), field, fields) : null;
+      Formula formula =
+          formulas.containsKey(name)
+              ? readFormula(formulas.get(name), field, fields, formulas.keySet())
+              : null;
+      Model.Field.Rollup rollup =
+          rollups.containsKey(name) ? readRollup(rollups.get(name), field) : null;
+      Model.Field.Copy copy = copies.containsKey(name) ? readCopy(copies.get(name), field) : null;
+      if (rollup != null) {
+        derivedNodes.put(entity + "." + name, rollups.get(name));
+      }
+      if (copy != null) {
+        derivedNodes.put(entity + "." + name, copies.get(name));
+      }
+      if (required != null || valid != null || formula != null || rollup != null || copy != null) {
+        fields.put(name, field.withRules(required, valid, formula, rollup, copy));
+      }
+    }
     return fields;
   }
 
@@ -969,6 +1059,10 @@ public final class ModelParser {
                 "max",
                 "pattern",
                 "required_when",
+                "valid_when",
+                "formula",
+                "rollup",
+                "copy",
                 "format"));
     Node typeNode = keys.get("type");
     if (typeNode == null) {
@@ -984,6 +1078,9 @@ public final class ModelParser {
               + ", use text, number, datetime, date, boolean, choice, reference, user, unit, file"
               + " or code");
       return null;
+    }
+    if (keys.get("formula") != null || keys.get("rollup") != null || keys.get("copy") != null) {
+      checkCalculated(type, keys);
     }
     List<String> options = List.of();
     if (type == FieldType.CHOICE) {
@@ -1064,6 +1161,128 @@ public final class ModelParser {
         format);
   }
 
+  // A calculated field is filled by the system, so nothing that describes a value given by a person
+  // applies, and it has one way of being worked out.
+  private void checkCalculated(FieldType type, Map<String, Node> keys) {
+    List<String> ways =
+        List.of("formula", "rollup", "copy").stream().filter(key -> keys.get(key) != null).toList();
+    if (ways.size() > 1) {
+      problem(keys.get(ways.get(1)), "a field has one of formula, rollup and copy");
+    }
+    if (keys.get("formula") != null && type != FieldType.NUMBER) {
+      problem(keys.get("formula"), "formula only applies to a number field");
+      return;
+    }
+    if (keys.get("rollup") != null && type != FieldType.NUMBER) {
+      problem(keys.get("rollup"), "rollup only applies to a number field");
+      return;
+    }
+    if (keys.get("copy") != null && !COPYABLE.contains(type)) {
+      problem(keys.get("copy"), "copy applies to a text, number, date, datetime or boolean field");
+      return;
+    }
+    for (String key :
+        List.of(
+            "required",
+            "unique",
+            "default",
+            "min",
+            "max",
+            "pattern",
+            "required_when",
+            "valid_when",
+            "multiple")) {
+      if (keys.get(key) != null) {
+        problem(keys.get(key), key + " does not apply to a calculated field");
+      }
+    }
+  }
+
+  private static final Set<FieldType> COPYABLE =
+      Set.of(
+          FieldType.TEXT, FieldType.NUMBER, FieldType.DATE, FieldType.DATETIME, FieldType.BOOLEAN);
+
+  private static final Pattern ROLLUP =
+      Pattern.compile(
+          "(sum)\\(([a-z][a-z0-9_]*)\\.([a-z][a-z0-9_]*)\\)|(count)\\(([a-z][a-z0-9_]*)\\)");
+  private static final Pattern COPY = Pattern.compile("([a-z][a-z0-9_]*)\\.([a-z][a-z0-9_]*)");
+
+  // rollup adds up or counts the records of another entity that belong to this one through its
+  // owner_via, as in sum(claim_line.amount) or count(claim_line). The entity is checked once every
+  // entity is known.
+  private Model.Field.Rollup readRollup(Node node, Field field) {
+    if (field.type() != FieldType.NUMBER) {
+      return null;
+    }
+    Matcher match = ROLLUP.matcher(scalar(node).trim());
+    if (!match.matches()) {
+      problem(node, "rollup is sum(entity.field) or count(entity), as in sum(claim_line.amount)");
+      return null;
+    }
+    return match.group(1) != null
+        ? new Model.Field.Rollup("sum", match.group(2), match.group(3))
+        : new Model.Field.Rollup("count", match.group(5), null);
+  }
+
+  // copy takes the value of a field of the record that a reference field names, once, when the
+  // record is created or the reference changes, as in item.unit_price.
+  private Model.Field.Copy readCopy(Node node, Field field) {
+    if (!COPYABLE.contains(field.type())) {
+      return null;
+    }
+    Matcher match = COPY.matcher(scalar(node).trim());
+    if (!match.matches()) {
+      problem(node, "copy is reference_field.field, as in item.unit_price");
+      return null;
+    }
+    return new Model.Field.Copy(match.group(1), match.group(2));
+  }
+
+  // formula works a number out from other fields of the record: + - * / and parentheses over
+  // number fields and numbers, round(x, 2), and ends - starts for the days between two date fields.
+  // A formula may read a calculated field only when it is declared before this one.
+  private Formula readFormula(
+      Node node, Field field, Map<String, Field> fields, Set<String> calculated) {
+    if (field.type() != FieldType.NUMBER) {
+      return null;
+    }
+    List<String> order = List.copyOf(fields.keySet());
+    int self = order.indexOf(field.name());
+    try {
+      return Formula.parse(
+          scalar(node),
+          name -> {
+            Field read = fields.get(name);
+            if (read == null || read.multiple()) {
+              return null;
+            }
+            if (name.equals(field.name())) {
+              throw new IllegalArgumentException("formula cannot read its own field");
+            }
+            if (calculated.contains(name) && order.indexOf(name) > self) {
+              throw new IllegalArgumentException(
+                  "formula reads " + name + ", a calculated field declared after it");
+            }
+            return read.type();
+          });
+    } catch (IllegalArgumentException e) {
+      problem(node, e.getMessage());
+      return null;
+    }
+  }
+
+  // valid_when lets a field hold a value only for the records that meet a condition, usually a
+  // comparison with another field, as in ends >= starts.
+  private Condition readValidWhen(Node node, Field field, Map<String, Field> fields) {
+    if (field.type() == FieldType.FILE
+        || field.type() == FieldType.BOOLEAN
+        || field.type() == FieldType.CODE) {
+      problem(node, "valid_when does not apply to a " + field.type().key() + " field");
+      return null;
+    }
+    return readCondition(node, fields, "valid_when");
+  }
+
   // The format of a code field. The system assigns the value, so nothing that describes a value
   // given by a person applies.
   private String readCodeFormat(MappingNode spec, Map<String, Node> keys) {
@@ -1079,7 +1298,11 @@ public final class ModelParser {
             "min",
             "max",
             "pattern",
-            "required_when")) {
+            "required_when",
+            "valid_when",
+            "formula",
+            "rollup",
+            "copy")) {
       if (keys.get(key) != null) {
         problem(keys.get(key), key + " does not apply to a code field, which the system assigns");
       }
@@ -2166,6 +2389,27 @@ public final class ModelParser {
               + op
               + ", which only works on a number or date field");
       return null;
+    }
+    Field other = fields.get(value);
+    if (other != null && (field.type() == FieldType.NUMBER || field.type() == FieldType.DATE)) {
+      if (other.type() != field.type() || other.multiple()) {
+        problem(
+            node,
+            key
+                + " compares "
+                + field.name()
+                + " with the field "
+                + other.name()
+                + ", which is not a "
+                + field.type().key()
+                + " field");
+        return null;
+      }
+      if (other.name().equals(field.name())) {
+        problem(node, key + " cannot compare a field with itself");
+        return null;
+      }
+      return new Comparison(field.name(), op, new FieldRef(other.name()));
     }
     if (field.type() == FieldType.DATE) {
       try {

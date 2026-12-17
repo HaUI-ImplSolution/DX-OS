@@ -20,7 +20,18 @@ export interface FieldMeta {
   requiredWhen?: ProcessCondition | null;
   // The pattern a code field is made from, such as HS-{year}-{seq:5}.
   format?: string | null;
+  // The value is accepted only while the condition holds, such as ends >= starts.
+  validWhen?: ProcessCondition | null;
+  // A calculated field: the server works the number out from other fields; a form shows it and never sends it.
+  formula?: string | null;
+  // A number the server adds up or counts from the records that belong to this one, as sum(line.amount).
+  rollup?: string | null;
+  // A value the server copies once from a field of the record a reference names, as item.unit_price.
+  copy?: string | null;
 }
+
+// A field the server fills: a form shows it and never sends it.
+export const isCalculated = (field: FieldMeta | undefined) => Boolean(field?.formula || field?.rollup || field?.copy);
 
 // How an entity looks on screen, as the model file declares it; every part is optional.
 export interface EntityUi {
@@ -37,12 +48,12 @@ export interface ProcessState {
   terminal: boolean;
 }
 
-// What an action waits for or a field is required for: one comparison of a record field with a value,
-// or comparisons joined by and, or and not.
+// What an action waits for or a field is required for: one comparison of a record field with a value or
+// with another field of the record ({ field }), or comparisons joined by and, or and not.
 export interface ProcessComparison {
   field: string;
   op: "==" | "!=" | "<" | "<=" | ">" | ">=";
-  value: number | string;
+  value: number | string | { field: string };
 }
 
 export interface ProcessGroup {

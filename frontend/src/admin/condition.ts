@@ -22,6 +22,7 @@ export function conditionMet(condition: ProcessCondition | null | undefined, rec
 function comparisonMet(condition: ProcessComparison, record: Record<string, unknown>): boolean {
   const raw = record[condition.field];
   if (raw === null || raw === undefined || raw === "") return false;
+  if (typeof condition.value === "object") return fieldsMet(condition.op, raw, record[condition.value.field]);
   const numeric = typeof condition.value === "number";
   const left = numeric ? Number(raw) : String(raw);
   const right = condition.value;
@@ -42,6 +43,41 @@ function comparisonMet(condition: ProcessComparison, record: Record<string, unkn
   }
 }
 
+// The names of the fields a condition reads.
+export function conditionFields(condition: ProcessCondition): string[] {
+  if (isGroup(condition)) return condition.conditions.flatMap(conditionFields);
+  return typeof condition.value === "object" ? [condition.field, condition.value.field] : [condition.field];
+}
+
+// Two fields of one record: numbers compare as numbers, dates as the text they are written in.
+function fieldsMet(op: ProcessComparison["op"], raw: unknown, other: unknown): boolean {
+  if (other === null || other === undefined || other === "") return false;
+  const bothNumbers = !Number.isNaN(Number(raw)) && !Number.isNaN(Number(other));
+  const left = bothNumbers ? Number(raw) : String(raw);
+  const right = bothNumbers ? Number(other) : String(other);
+  switch (op) {
+    case "==":
+      return left === right;
+    case "!=":
+      return left !== right;
+    case "<":
+      return left < right;
+    case "<=":
+      return left <= right;
+    case ">":
+      return left > right;
+    case ">=":
+      return left >= right;
+  }
+}
+
+const valueText = (value: ProcessComparison["value"], fields: FieldMeta[]) =>
+  typeof value === "object"
+    ? (fields.find((field) => field.name === value.field)?.label ?? value.field)
+    : typeof value === "number"
+      ? value.toLocaleString(intlLocale())
+      : value;
+
 // "Số tiền > 5.000.000": the label of the field when the entity has it, then the operator and the value.
 // Joined comparisons read "A và (B hoặc C)".
 export function conditionText(condition: ProcessCondition, fields: FieldMeta[] = []): string {
@@ -51,8 +87,7 @@ export function conditionText(condition: ProcessCondition, fields: FieldMeta[] =
     return condition.conditions.map((part) => (condition.op === "and" && isOr(part) ? `(${conditionText(part, fields)})` : conditionText(part, fields))).join(word);
   }
   const label = fields.find((field) => field.name === condition.field)?.label ?? condition.field;
-  const value = typeof condition.value === "number" ? condition.value.toLocaleString(intlLocale()) : condition.value;
-  return `${label} ${condition.op} ${value}`;
+  return `${label} ${condition.op} ${valueText(condition.value, fields)}`;
 }
 
 const isOr = (condition: ProcessCondition) => isGroup(condition) && condition.op === "or";
@@ -74,7 +109,7 @@ export function conditionSource(condition: ProcessCondition | null | undefined, 
       .map((part) => (condition.op === "and" && isOr(part) ? `(${conditionSource(part, true)})` : conditionSource(part, true)))
       .join(` ${condition.op} `);
   }
-  const value = String(condition.value);
+  const value = typeof condition.value === "object" ? condition.value.field : String(condition.value);
   const quoted = joined && typeof condition.value === "string" && (value === "" || /[\s()"']/.test(value) || ["and", "or", "not"].includes(value));
   return `${condition.field} ${condition.op} ${quoted ? `"${value}"` : value}`;
 }

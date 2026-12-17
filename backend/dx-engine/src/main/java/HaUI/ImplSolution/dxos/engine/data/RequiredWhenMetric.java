@@ -5,6 +5,7 @@ package HaUI.ImplSolution.dxos.engine.data;
 import static HaUI.ImplSolution.dxos.engine.apply.Sql.ident;
 
 import HaUI.ImplSolution.dxos.model.Model.Field;
+import HaUI.ImplSolution.dxos.model.ProcessFamily;
 import HaUI.ImplSolution.dxos.model.ProcessFamily.Comparison;
 import HaUI.ImplSolution.dxos.model.ProcessFamily.Condition;
 import HaUI.ImplSolution.dxos.model.ProcessFamily.Group;
@@ -97,6 +98,9 @@ final class RequiredWhenMetric implements QualityMetric {
           case "!=" -> "<>";
           default -> condition.op();
         };
+    if (condition.value() instanceof ProcessFamily.FieldRef ref) {
+      return "COALESCE(" + column + " " + op + " " + ident(ref.field()) + ", FALSE)";
+    }
     sample.values().addValue(param, condition.value());
     if (condition.value() instanceof BigDecimal) {
       return "COALESCE(" + column + " " + op + " :" + param + ", FALSE)";

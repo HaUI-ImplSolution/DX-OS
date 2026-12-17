@@ -44,6 +44,7 @@ public final class ModelDiff {
   public enum Rule {
     REQUIRED,
     REQUIRED_WHEN,
+    VALID_WHEN,
     UNIQUE,
     OPTIONS,
     ELEMENTS,
@@ -359,6 +360,49 @@ public final class ModelDiff {
       if (added) {
         checks.add(new RowCheck(entity.name(), name, column, Rule.REQUIRED_WHEN, List.of()));
       }
+    }
+    if (!Objects.equals(before.validWhen(), field.validWhen())) {
+      boolean added = field.validWhen() != null;
+      changes.add(
+          new Change(
+              added ? Level.MIGRATION : Level.SAFE,
+              added ? "CHANGE_VALID_WHEN" : "DROP_VALID_WHEN",
+              entity.name(),
+              name,
+              null));
+      if (added) {
+        checks.add(new RowCheck(entity.name(), name, column, Rule.VALID_WHEN, List.of()));
+      }
+    }
+    if (!Objects.equals(before.formula(), field.formula())) {
+      boolean added = field.formula() != null;
+      changes.add(
+          new Change(
+              added ? Level.MIGRATION : Level.SAFE,
+              added ? "CHANGE_FORMULA" : "DROP_FORMULA",
+              entity.name(),
+              name,
+              field.formula() == null ? null : field.formula().text()));
+    }
+    if (!Objects.equals(before.rollup(), field.rollup())) {
+      boolean added = field.rollup() != null;
+      changes.add(
+          new Change(
+              added ? Level.MIGRATION : Level.SAFE,
+              added ? "CHANGE_ROLLUP" : "DROP_ROLLUP",
+              entity.name(),
+              name,
+              field.rollup() == null ? null : field.rollup().text()));
+    }
+    if (!Objects.equals(before.copy(), field.copy())) {
+      boolean added = field.copy() != null;
+      changes.add(
+          new Change(
+              Level.SAFE,
+              added ? "CHANGE_COPY" : "DROP_COPY",
+              entity.name(),
+              name,
+              field.copy() == null ? null : field.copy().text()));
     }
     if (!Objects.equals(before.label(), field.label())) {
       changes.add(new Change(Level.SAFE, "CHANGE_LABEL", entity.name(), name, field.label()));

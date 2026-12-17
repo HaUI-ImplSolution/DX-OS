@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { HttpError, type DataProvider } from "react-admin";
 import { ApiError, json, queryString, request } from "../shell/api";
-import { splitResource, type EntityMeta, type Page } from "./types";
+import { isCalculated, splitResource, type EntityMeta, type Page } from "./types";
 
 type Row = Record<string, unknown>;
 
@@ -42,7 +42,7 @@ export function body(meta: EntityMeta | undefined, data: Row) {
   Object.entries(data).forEach(([name, value]) => {
     const field = meta?.fields.find((field) => field.name === name);
     const declared = meta ? field !== undefined : !SYSTEM_FIELDS.includes(name) && name !== "webUrl";
-    if (declared && field?.type !== "file" && field?.type !== "code") {
+    if (declared && field?.type !== "file" && field?.type !== "code" && !isCalculated(field)) {
       payload[name] = toApiValue(meta, name, value);
     }
   });

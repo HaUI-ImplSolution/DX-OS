@@ -151,7 +151,7 @@ function processSteps({ entities, processes }: TrialContext): Suggestion[] {
 }
 
 // The fields a person types when creating a record; the system fills the rest.
-export const inputFields = (entity: EntityFacts) => entity.fields.filter((field) => field.type !== "file" && field.type !== "code");
+export const inputFields = (entity: EntityFacts) => entity.fields.filter((field) => field.type !== "file" && field.type !== "code" && !field.formula && !field.rollup && !field.copy);
 
 // The body of a create from what was typed: a blank is left out.
 export function payloadOf(fields: FieldFacts[], values: Record<string, unknown>): Record<string, unknown> {

@@ -13,6 +13,9 @@ export function fieldUses(entity: Rec, field: string, family: Family | undefined
   if (entity.owner_via === field) uses.push(t("Kế thừa quyền từ hồ sơ liên quan"));
   Object.entries(rec(entity.fields)).forEach(([name, raw]) => {
     if (name !== field && mentions(rec(raw).required_when, field)) uses.push(t("Trường dữ liệu {name}: điều kiện bắt buộc", { name }));
+    if (name !== field && mentions(rec(raw).valid_when, field)) uses.push(t("Trường dữ liệu {name}: điều kiện hợp lệ", { name }));
+    if (name !== field && mentions(rec(raw).formula, field)) uses.push(t("Trường dữ liệu {name}: công thức", { name }));
+    if (name !== field && rec(raw).copy !== undefined && text(rec(raw).copy).split(".")[0] === field) uses.push(t("Trường dữ liệu {name}: chép giá trị", { name }));
   });
   if (entity.process !== undefined) {
     const process = rec(entity.process);
@@ -65,7 +68,9 @@ export function renameInCondition(condition: unknown, from: string, to: string):
   let written = "";
   let last = 0;
   tokens.forEach((token, at) => {
-    if (token[0] === from && /^(==|!=|<=|>=|<|>)$/.test(tokens[at + 1]?.[0] ?? "")) {
+    // A word after <, <=, > or >= is another field, since a number or a date cannot be named like one.
+    const field = /^(==|!=|<=|>=|<|>)$/.test(tokens[at + 1]?.[0] ?? "") || /^(<=|>=|<|>)$/.test(tokens[at - 1]?.[0] ?? "");
+    if (token[0] === from && field) {
       written += condition.slice(last, token.index) + to;
       last = (token.index ?? 0) + token[0].length;
     }
@@ -78,7 +83,12 @@ export function renameFieldIn(entity: Rec, from: string, to: string, family: Fam
   const fields = Object.fromEntries(
     Object.entries(rec(entity.fields)).map(([name, raw]) => {
       const spec = rec(raw);
-      return [name, spec.required_when === undefined ? raw : { ...spec, required_when: renameInCondition(spec.required_when, from, to) }];
+      const next = { ...spec };
+      if (spec.required_when !== undefined) next.required_when = renameInCondition(spec.required_when, from, to);
+      if (spec.valid_when !== undefined) next.valid_when = renameInCondition(spec.valid_when, from, to);
+      if (typeof spec.copy === "string" && spec.copy.split(".")[0] === from) next.copy = `${to}.${spec.copy.split(".").slice(1).join(".")}`;
+      if (typeof spec.formula === "string") next.formula = spec.formula.replace(new RegExp(`(^|[^a-z0-9_])${from}(?![a-z0-9_])`, "g"), `$1${to}`);
+      return [name, spec.required_when === undefined && spec.valid_when === undefined && spec.formula === undefined && spec.copy === undefined ? raw : next];
     }),
   );
   const next: Rec = { fields: renameKey(fields, from, to) };

@@ -230,7 +230,7 @@ export default function TrialPanel({ draft, context, roles, units, onRecord }: P
         <>
           <Box sx={{ display: "flex", gap: 1.5, flexWrap: "wrap", alignItems: "center" }}>
             <TextField select size="small" label={t("Đóng vai")} value={role} onChange={(e) => show(e.target.value, entityName)} sx={{ width: 240 }}>
-              {peopleOf(context.entities, roles.map((item) => item.name), units.map((item) => item.name)).map((name) => {
+              {peopleOf(context, roles.map((item) => item.name), units.map((item) => item.name)).map((name) => {
                 const description = roles.find((item) => item.name === name)?.description;
                 return (
                   <MenuItem key={name} value={name}>

@@ -167,13 +167,19 @@ export function payloadOf(fields: FieldFacts[], values: Record<string, unknown>)
 }
 
 // The people a trial plays, as the server names them: each role, a second person of a role whose rows
-// follow their creator or assignee (ROLE#2), and a person per unit of a role whose rows follow the unit (ROLE@UNIT).
-export function peopleOf(entities: EntityFacts[], roles: string[], units: string[]): string[] {
+// follow their creator or assignee or that handle what they create (ROLE#2), and a person per unit of a role whose rows follow the unit (ROLE@UNIT).
+export function peopleOf(context: TrialContext, roles: string[], units: string[]): string[] {
+  const entities = context.entities;
   return roles.flatMap((role) => {
     const scopes = entities.map((entity) => entity.access[role]);
+    // A handler who may also create the records cannot decide on their own, so another person of the role is needed.
+    const decidesOwn = context.processes.some((process) => {
+      const scope = entities.find((entity) => entity.name === process.entity)?.access[role];
+      return !process.allowSelfDecision && process.handlers.includes(role) && scope !== undefined && scope !== "read";
+    });
     return [
       role,
-      ...(scopes.some((scope) => scope === "own" || scope === "assigned") ? [`${role}#2`] : []),
+      ...(decidesOwn || scopes.some((scope) => scope === "own" || scope === "assigned") ? [`${role}#2`] : []),
       ...(scopes.includes("unit") && units.length > 1 ? units.map((unit) => `${role}@${unit}`) : []),
     ];
   });

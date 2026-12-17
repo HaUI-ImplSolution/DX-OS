@@ -37,7 +37,7 @@ export default function ScenarioSteps({ flows, context, roles, units, onChange }
     })),
   ]);
   const role = roles[0]?.name ?? "";
-  const people = peopleOf(context.entities, roles.map((item) => item.name), units.map((item) => item.name));
+  const people = peopleOf(context, roles.map((item) => item.name), units.map((item) => item.name));
 
   const setSteps = (index: number, steps: Step[]) => onChange(flows.map((flow, at) => (at === index ? { ...flow, steps } : flow)));
 

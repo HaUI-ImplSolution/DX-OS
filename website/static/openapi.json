@@ -3160,6 +3160,12 @@
             },
             "type": "object"
           },
+          "people": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "roles": {
             "items": {
               "type": "string"

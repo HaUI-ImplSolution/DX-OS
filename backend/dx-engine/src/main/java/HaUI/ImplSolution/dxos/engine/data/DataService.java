@@ -912,6 +912,31 @@ public class DataService {
     return handlers(model, entity, record);
   }
 
+  // The unit a record belongs to: the field of its own entity, or of the first record up the
+  // owner_via chain that has one.
+  private Object unitOf(Model model, Entity entity, Map<String, Object> record) {
+    Entity at = entity;
+    Map<String, Object> held = record;
+    while (true) {
+      if (at.unitField().isPresent()) {
+        return held.get(at.unitField().get().name());
+      }
+      Object parentId = at.ownerVia() == null ? null : held.get(at.ownerVia());
+      if (parentId == null) {
+        return null;
+      }
+      at = model.entities().get(at.fields().get(at.ownerVia()).to());
+      List<Map<String, Object>> rows =
+          jdbc.queryForList(
+              "SELECT " + columns(at) + " FROM " + table(model, at) + " WHERE id = :id",
+              new MapSqlParameterSource("id", parentId));
+      if (rows.isEmpty()) {
+        return null;
+      }
+      held = rows.get(0);
+    }
+  }
+
   // The roles that handle a record in its state, or every handler role when no action leaves it.
   private static Set<String> rolesHandling(Entity entity, String status) {
     Set<String> roles = entity.process().rolesIn(status);
@@ -925,9 +950,7 @@ public class DataService {
     for (String role : roles) {
       if (model.isTrial()) {
         Object unit =
-            entity.access().get(role) == Scope.UNIT
-                ? record.get(entity.unitField().orElseThrow().name())
-                : null;
+            entity.access().get(role) == Scope.UNIT ? unitOf(model, entity, record) : null;
         TrialPeople.of(model).stream()
             .filter(person -> person.role().equals(role))
             .filter(
@@ -946,7 +969,7 @@ public class DataService {
       List<Person> holders =
           keycloak.enabledUsersWithClientRole(ModelClient.of(model.name()), role);
       if (entity.access().get(role) == Scope.UNIT) {
-        Object unit = record.get(entity.unitField().orElseThrow().name());
+        Object unit = unitOf(model, entity, record);
         Set<String> members =
             unit == null
                 ? Set.of()

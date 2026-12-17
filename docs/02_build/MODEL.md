@@ -806,9 +806,9 @@ Chạy thử dựng một bản nháp thành bản tạm để gọi các thao t
 | Chạy kịch bản | Chạy các bước của kịch bản rồi xóa bản tạm; báo từng bước đạt, hoặc bước hỏng cùng kết quả mong đợi và thực tế |
 
 - Một vai đóng như người giữ vai đó ở mọi đơn vị.
-  Vai có hàng theo người tạo hoặc người nhận (`own`, `assigned`) có thêm người thứ hai `VAI#2`.
+  Vai có hàng theo người tạo hoặc người nhận (`own`, `assigned`), hoặc vừa tạo vừa xử lý hồ sơ mà không được tự quyết định, có thêm người thứ hai `VAI#2`.
   Vai có hàng theo đơn vị (`unit`) có thêm một người mỗi đơn vị `VAI@ĐƠN_VỊ` khi mô hình có từ hai đơn vị.
-  Các người này có tài khoản riêng trong bản tạm, nên kiểm được người này không thấy hồ sơ của người kia và việc giao nhận giữa hai người.
+  Mỗi người có định danh giả lập riêng trong bản tạm (không phải tài khoản đăng nhập), nên kiểm được người này không thấy hồ sơ của người kia và việc giao nhận giữa hai người.
 - Chỉ quản trị viên chạy thử; tối đa ba bản tạm mở cùng lúc.
 - Mở thêm khi đã đủ thì bản cũ nhất của cùng người đóng lại.
 - Hồ sơ, lịch sử, hàng đợi sự kiện, webhook và audit thật không bị chạm tới.

@@ -11,7 +11,8 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 // The people a trial run of a model plays. A role alone is the person who holds it in every unit;
-// a role whose rows follow their creator or their assignee has a second person (ROLE#2), and a
+// a role whose rows follow their creator or their assignee, or that handles what it may create, has
+// a second person (ROLE#2), and a
 // role whose rows follow the unit has one person per unit (ROLE@UNIT) when the model has several.
 public final class TrialPeople {
 
@@ -36,7 +37,19 @@ public final class TrialPeople {
               .map(entity -> entity.access().get(role.name()))
               .filter(java.util.Objects::nonNull)
               .collect(Collectors.toSet());
-      if (scopes.contains(Scope.OWN) || scopes.contains(Scope.ASSIGNED)) {
+      // A handler who may also create the records cannot decide on their own, so another person of
+      // the
+      // role is needed to see the decision go through.
+      boolean decidesOwn =
+          model.entities().values().stream()
+              .anyMatch(
+                  entity ->
+                      entity.process() != null
+                          && !entity.process().allowSelfDecision()
+                          && entity.process().handlers().contains(role.name())
+                          && entity.access().get(role.name()) != null
+                          && entity.access().get(role.name()).canWrite());
+      if (decidesOwn || scopes.contains(Scope.OWN) || scopes.contains(Scope.ASSIGNED)) {
         people.add(new Person(role.name() + "#2", role.name(), units));
       }
       if (scopes.contains(Scope.UNIT) && units.size() > 1) {

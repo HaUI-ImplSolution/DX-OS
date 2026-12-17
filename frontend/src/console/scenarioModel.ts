@@ -342,7 +342,8 @@ export function generateFlows(context: TrialContext, units: { name: string }[]):
       outsider(
         "other-unit",
         (steps) => {
-          const other = units.find((item) => item.name !== steps[0]?.values[unitField.name]);
+          const target = [...steps].reverse().find((step) => step.operationId === `create${pascal(entity.name)}`);
+          const other = units.find((item) => item.name !== target?.values[unitField.name]);
           return other ? `${unitHandler}@${other.name}` : undefined;
         },
         first,

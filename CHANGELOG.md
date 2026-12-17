@@ -38,7 +38,7 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ### Mô hình
 
-- Chạy thử và kịch bản kiểm đóng được nhiều người: vai có hàng theo người tạo hoặc người nhận có thêm `VAI#2`, vai có hàng theo đơn vị có thêm một người mỗi đơn vị (`VAI@ĐƠN_VỊ`).
+- Chạy thử và kịch bản kiểm đóng được nhiều người: vai có hàng theo người tạo hoặc người nhận, hoặc vừa tạo vừa xử lý hồ sơ mà không được tự quyết định, có thêm `VAI#2`, vai có hàng theo đơn vị có thêm một người mỗi đơn vị (`VAI@ĐƠN_VỊ`).
   `x-dxos-role` nhận vai hoặc người; kịch bản tạo từ quy trình thêm bước từ chối người ngoài phạm vi.
   Kịch bản chỉ có vai chạy như trước.
 - Quản trị viên **ngừng dùng**, **mở lại** và **gỡ hẳn** một mô hình ở tab Mô hình của Console, qua API (`/retire`, `/reopen`, `/remove`) hoặc bằng `dxos model retire|reopen|remove`.

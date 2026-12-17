@@ -806,9 +806,9 @@ A trial run builds a draft as a temporary copy so that you can call its operatio
 | Run a scenario | Runs the steps of the scenario, then removes the copy; reports each passed step, or the failed one with what was expected and what came |
 
 - A role plays as the person who holds it in every unit.
-  A role whose rows follow their creator or assignee (`own`, `assigned`) also has a second person, `ROLE#2`.
+  A role whose rows follow their creator or assignee (`own`, `assigned`), or that both creates and handles records and may not decide on its own, also has a second person, `ROLE#2`.
   A role whose rows follow the unit (`unit`) also has one person per unit, `ROLE@UNIT`, when the model has two units or more.
-  Each person has an account of their own in the copy, so you can check that one person does not see the records of another and that work passes between two people.
+  Each person has a distinct simulated identity in the copy, not a login account, so you can check that one person does not see the records of another and that work passes between two people.
 - Only an administrator runs a trial; at most three copies are open at once.
 - Opening one more closes the oldest of the same person.
 - The real records, history, event queue, webhooks and audit are not touched.

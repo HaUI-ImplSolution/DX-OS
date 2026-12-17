@@ -46,6 +46,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumSet;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -657,6 +658,14 @@ public class DataService {
       refreshOwners(
           model, entity, rows.get(0).get(entity.ownerVia()), before.get(entity.ownerVia()));
     }
+    if (entity.process() != null) {
+      // An agreement given for the person in a field does not pass to the one who replaces them.
+      approvals.clearParties(
+          model.name(),
+          entity.name(),
+          id,
+          changes.keySet().stream().map(name -> Action.FIELD_PARTY + name).toList());
+    }
     String status = (String) rows.get(0).get("status");
     events.record(
         model,
@@ -865,6 +874,7 @@ public class DataService {
     List<Approvals.Given> given =
         approvals.of(model.name(), entity.name(), id).stream()
             .filter(item -> item.action().equals(action.name()))
+            .filter(item -> action.approvals().contains(item.party()))
             .toList();
     if (given.stream().anyMatch(item -> item.by().equals(me))) {
       throw new InvalidStateException("You have already agreed to this", "ALREADY_APPROVED");
@@ -1481,8 +1491,7 @@ public class DataService {
       return null;
     }
     if (action.byField() != null) {
-      String column = ident(action.byField());
-      return "(" + column + " IS NULL OR " + column + " = :me)";
+      return open(model, entity, action, action.byField(), values);
     }
     boolean byRole = action.approvals().stream().anyMatch(party -> mine.contains(party));
     String own =
@@ -1490,8 +1499,7 @@ public class DataService {
             ? "TRUE"
             : action.approvals().stream()
                 .filter(Action::isFieldParty)
-                .map(party -> ident(Action.fieldOf(party)))
-                .map(column -> "(" + column + " IS NULL OR " + column + " = :me)")
+                .map(party -> open(model, entity, action, Action.fieldOf(party), values))
                 .collect(Collectors.joining(" OR ", "(", ")"));
     return "("
         + own
@@ -1502,6 +1510,30 @@ public class DataService {
         + " AND a.record_id = id AND a.action = "
         + Sql.literal(action.name())
         + " AND a.approved_by = :me))";
+  }
+
+  // The SQL that says the caller may take the action by the user field: the field is empty or names
+  // the caller, or names someone who is disabled or no longer holds a role of the action, as in
+  // requireDesignated.
+  private String open(
+      Model model, Entity entity, Action action, String field, MapSqlParameterSource values) {
+    String column = ident(field);
+    String own = column + " IS NULL OR " + column + " = '' OR " + column + " = :me";
+    if (model.isTrial()) {
+      return "(" + own + ")";
+    }
+    Set<String> holders = new HashSet<>();
+    for (String role : entity.process().rolesFor(action)) {
+      keycloak
+          .enabledUsersWithClientRole(ModelClient.of(model.name()), role)
+          .forEach(person -> holders.add(person.id()));
+    }
+    if (holders.isEmpty()) {
+      return "TRUE";
+    }
+    String name = "holders" + values.getParameterNames().length;
+    values.addValue(name, holders);
+    return "(" + own + " OR " + column + " NOT IN (:" + name + "))";
   }
 
   private static Set<String> fromStates(Entity entity, Actor by) {

@@ -56,6 +56,17 @@ public class Approvals {
         id);
   }
 
+  // Removes the agreements of the parties named by a field of the record, once the field changes.
+  public void clearParties(String model, String entity, long id, List<String> parties) {
+    jdbc.update(
+        "DELETE FROM engine.record_approval WHERE model = ? AND entity = ? AND record_id = ? "
+            + "AND party = ANY (?::text[])",
+        model,
+        entity,
+        id,
+        parties.toArray(new String[0]));
+  }
+
   public void clearModel(String model) {
     jdbc.update("DELETE FROM engine.record_approval WHERE model = ?", model);
   }

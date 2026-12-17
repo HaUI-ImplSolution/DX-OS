@@ -476,6 +476,7 @@ reject: {by_field: manager, needs_note: true}
 - Each party agrees through this same action; the record moves to `to` when every party has, and each agreement writes an `approval` history row.
 - A person agrees once (`409`, `ALREADY_APPROVED`); a person who is no party still awaited is refused `403` (`NOT_A_PARTY`).
 - A `field:` party is the person in the field; with the field empty or the person no longer holding the role, a holder of the role of the action stands in.
+- Changing the person in the field of a `field:` party clears the agreement of that party; the new person agrees again.
 - Another action of the same state, such as reject, takes effect at once and clears the agreements given; the agreements are also cleared when the record leaves the state.
 - The record page has a **Parties that must agree** section (`GET .../{id}/approvals`); a person who has agreed does not have the record in the Inbox because of this action.
 - The deadline and escalation work by role.

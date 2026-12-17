@@ -476,6 +476,7 @@ reject: {by_field: manager, needs_note: true}
 - Mỗi bên đồng ý bằng chính hành động này; hồ sơ chuyển sang `to` khi đủ các bên, mỗi lượt đồng ý ghi một dòng lịch sử `approval`.
 - Một người đồng ý một lần (`409`, `ALREADY_APPROVED`); người không thuộc bên nào còn chờ bị từ chối `403` (`NOT_A_PARTY`).
 - Bên `field:` là người ghi trong trường; trường trống hoặc người đó không còn giữ vai thì người giữ vai của hành động thay được.
+- Đổi người trong trường của một bên `field:` thì lượt đồng ý của bên đó bị xóa; bên mới đồng ý lại.
 - Hành động khác của cùng trạng thái, như từ chối, có hiệu lực ngay và xóa các lượt đã đồng ý; hồ sơ rời trạng thái thì các lượt cũng bị xóa.
 - Trang hồ sơ có mục **Các bên cần đồng ý** (`GET .../{id}/approvals`); Người đã đồng ý không có hồ sơ này trong Hộp việc vì hành động đó.
 - Hạn xử lý và leo thang tính theo vai.

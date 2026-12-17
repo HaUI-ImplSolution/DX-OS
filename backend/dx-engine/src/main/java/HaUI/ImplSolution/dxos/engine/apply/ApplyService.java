@@ -931,10 +931,32 @@ public class ApplyService {
               if (!registry.isRetired(modelName)) {
                 return new Applied(modelName, running.version(), "unchanged", 0, List.of());
               }
-              jdbc.update("DELETE FROM engine.model_retired WHERE model = ?", modelName);
+              together().executeWithoutResult(status -> resume(running.model()));
               registry.reload();
               return new Applied(modelName, running.version(), "reopened", 0, List.of());
             }));
+  }
+
+  // The pause does not count against the deadlines: the open records of the model move their
+  // deadline on by the time it was retired, and the clock of auto_close starts again from now.
+  private void resume(Model model) {
+    for (Entity entity : model.entities().values()) {
+      if (entity.process() == null) {
+        continue;
+      }
+      jdbc.update(
+          "UPDATE "
+              + Sql.table(model, entity)
+              + " t SET handle_by = t.handle_by + (now() - r.retired_at) FROM engine.model_retired r "
+              + "WHERE r.model = ? AND t.handle_by IS NOT NULL AND "
+              + open.condition(model, entity, "t"),
+          model.name());
+    }
+    jdbc.update(
+        "INSERT INTO engine.model_reopened (model, reopened_at) VALUES (?, now()) "
+            + "ON CONFLICT (model) DO UPDATE SET reopened_at = now()",
+        model.name());
+    jdbc.update("DELETE FROM engine.model_retired WHERE model = ?", model.name());
   }
 
   private Running requireRunning(String modelName) {
@@ -997,16 +1019,20 @@ public class ApplyService {
     if (registry.isHeld(modelName)) {
       rejections.add("Model " + modelName + " is being applied or needs reconciliation");
     }
-    open.forEach(
-        (entity, rows) ->
-            rejections.add(
-                "Cannot remove "
-                    + modelName
-                    + " while "
-                    + rows
-                    + " records of "
-                    + entity
-                    + " are still open"));
+    // A retired model takes no writes, so its open records cannot be closed; removing it with them
+    // is the way out, and the plan counts them for the confirmation.
+    if (!registry.isRetired(modelName)) {
+      open.forEach(
+          (entity, rows) ->
+              rejections.add(
+                  "Cannot remove "
+                      + modelName
+                      + " while "
+                      + rows
+                      + " records of "
+                      + entity
+                      + " are still open"));
+    }
     return rejections;
   }
 
@@ -1211,6 +1237,7 @@ public class ApplyService {
         modelName);
     projects.setModel(modelName, null);
     jdbc.update("DELETE FROM engine.model_retired WHERE model = ?", modelName);
+    jdbc.update("DELETE FROM engine.model_reopened WHERE model = ?", modelName);
   }
 
   public List<Map<String, Object>> models() {

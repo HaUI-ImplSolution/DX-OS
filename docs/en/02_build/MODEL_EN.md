@@ -773,14 +773,15 @@ Two steps, both done by an administrator in the Models tab of the Console, throu
 | Action | Result |
 |---|---|
 | Retire (`retire`) | Stays readable; writes and new versions are refused with `409` (`MODEL_RETIRED`); background jobs skip the model; its records are not among the waiting ones in the inbox; the Console opens its file read only |
-| Reopen (`reopen`) | Takes writes again |
+| Reopen (`reopen`) | Takes writes again; the time of the pause does not count against the deadline, the escalations and `auto_close` of the records still open |
 | Remove (`remove`) | Deletes the data, workflow, attachments, client, roles, external applications and open drafts |
 
 Removing:
 
 - Works from a running or a retired model; the model name must be typed.
 - In the Console, the remove button is only on the card of a retired model.
-- Is refused while records are still open; the answer counts them per entity.
+- Is refused on a running model while records are still open; the answer counts them per entity.
+- A retired model is removed even with records still open; the dialog says how many go with it.
 - Keeps the record history, the audit log and the stored versions.
 - A failing step stops the removal; `resume` finishes it, `abandon` is refused.
 - Applying the same name again goes on counting versions, record codes and ids.

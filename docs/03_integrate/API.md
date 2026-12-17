@@ -40,7 +40,7 @@ Token cấp cho client của dịch vụ soạn mô hình (`dxos-authoring`) ch�
 | `PUT /api/v1/models/{model}/scenario` | Lưu kịch bản kiểm của phiên bản đang chạy, thân là tệp Arazzo; thân rỗng thì bỏ; không tăng phiên bản. Một phiên bản và thư viện mẫu trả kèm `scenario` | ADMIN |
 | `POST /api/v1/models/{model}/resume`, `/abandon` | Hoàn tất hoặc hủy bỏ lần áp dụng đã dừng giữa chừng | ADMIN |
 | `POST /api/v1/models/{model}/retire`, `/reopen` | Ngừng dùng một mô hình (đọc được, không ghi được, không nhận phiên bản mới) hoặc mở lại; lặp lại thì trả `unchanged` | ADMIN |
-| `POST /api/v1/models/{model}/remove/plan`, `/remove?confirm={model}` | Xem trước và gỡ hẳn một mô hình; `confirm` phải đúng tên mô hình, còn hồ sơ đang xử lý thì trả `409` | ADMIN |
+| `POST /api/v1/models/{model}/remove/plan`, `/remove?confirm={model}` | Xem trước và gỡ hẳn một mô hình; `confirm` phải đúng tên mô hình, mô hình đang chạy còn hồ sơ đang xử lý thì trả `409`, mô hình đã ngừng dùng thì gỡ được | ADMIN |
 | `GET /api/v1/models`, `/models/{model}/runs` | Mô hình đã áp dụng và lịch sử từng bước | ADMIN |
 | `GET /api/v1/models/schema`, `/families`, `/templates`, `/{model}/versions` | Đặc tả tệp mô hình, họ mẫu kèm trạng thái và hành động, thư viện mẫu và các phiên bản đã áp dụng, cho bảng điều khiển | ADMIN |
 | `POST /api/v1/models/diagram` | Sơ đồ quy trình của một tệp mô hình | ADMIN |

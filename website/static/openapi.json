@@ -6215,7 +6215,7 @@
     },
     "/api/v1/models/{model}/remove": {
       "post": {
-        "description": "confirm must be the name of the model, else 400. Takes away the process, the tables, the files (the objects go after the delay of file deletion), the client with its roles, the applications of the model and its open drafts. The history lines, the stored versions and the audit log stay, and a model of the same name that is applied later goes on from the last record id, code and version. Cannot be undone; export what is needed first. 409 when records are still open, or an apply runs. A removal that stopped is finished by resume; abandon refuses it.",
+        "description": "confirm must be the name of the model, else 400. Takes away the process, the tables, the files (the objects go after the delay of file deletion), the client with its roles, the applications of the model and its open drafts. The history lines, the stored versions and the audit log stay, and a model of the same name that is applied later goes on from the last record id, code and version. Cannot be undone; export what is needed first. 409 when a model that is not retired has records still open, or an apply runs; a retired model is removed with its open records. A removal that stopped is finished by resume; abandon refuses it.",
         "operationId": "remove_2",
         "parameters": [
           {
@@ -6287,7 +6287,7 @@
     },
     "/api/v1/models/{model}/reopen": {
       "post": {
-        "description": "The answer has status unchanged when the model was not retired.",
+        "description": "The deadlines of the records still open move on by the time the model was retired, and automatic closing counts from the reopening, so the pause is not held against their owners. The answer has status unchanged when the model was not retired.",
         "operationId": "reopen",
         "parameters": [
           {

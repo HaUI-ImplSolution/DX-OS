@@ -40,7 +40,7 @@ A token issued to the client of the model authoring service (`dxos-authoring`) m
 | `PUT /api/v1/models/{model}/scenario` | Keep the test scenario of the running version, the body being the Arazzo file; an empty body removes it; no new version. A version and the template library answer with `scenario` | ADMIN |
 | `POST /api/v1/models/{model}/resume`, `/abandon` | Finish or abandon an apply that stopped halfway | ADMIN |
 | `POST /api/v1/models/{model}/retire`, `/reopen` | Retire a model (readable, not writable, no new versions) or reopen it; repeating answers `unchanged` | ADMIN |
-| `POST /api/v1/models/{model}/remove/plan`, `/remove?confirm={model}` | Preview and remove a model for good; `confirm` must be the model name, and open records answer `409` | ADMIN |
+| `POST /api/v1/models/{model}/remove/plan`, `/remove?confirm={model}` | Preview and remove a model for good; `confirm` must be the model name, a running model with open records answers `409`, a retired one is removed | ADMIN |
 | `GET /api/v1/models`, `/models/{model}/runs` | The models that were applied and the history of each step | ADMIN |
 | `GET /api/v1/models/schema`, `/families`, `/templates`, `/{model}/versions` | The specification of the model file, the workflow families with their statuses and actions, the template library and the applied versions, for the control panel | ADMIN |
 | `POST /api/v1/models/diagram` | The workflow diagram of a model file | ADMIN |

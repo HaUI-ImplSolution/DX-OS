@@ -43,9 +43,10 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
   Kịch bản chỉ có vai chạy như trước.
 - Quản trị viên **ngừng dùng**, **mở lại** và **gỡ hẳn** một mô hình ở tab Mô hình của Console, qua API (`/retire`, `/reopen`, `/remove`) hoặc bằng `dxos model retire|reopen|remove`.
   Mô hình ngừng dùng vẫn đọc được, từ chối ghi `409` (`MODEL_RETIRED`), không nhận phiên bản mới và hồ sơ của nó không nằm trong việc đang chờ ở Hộp việc.
-  Gỡ hẳn cần gõ tên mô hình và bị từ chối khi còn hồ sơ đang xử lý; lịch sử và audit được giữ.
+  Gỡ hẳn cần gõ tên mô hình; mô hình đang chạy còn hồ sơ đang xử lý thì bị từ chối, mô hình đã ngừng dùng thì gỡ được cùng các hồ sơ đó; lịch sử và audit được giữ.
+  Mở lại dời hạn xử lý của hồ sơ đang xử lý đúng thời gian ngừng và tính `auto_close` từ lúc mở lại, nên thời gian ngừng không bị tính vào hạn.
 - Thông điệp quản trị có thêm `MODEL_RETIRED`, `MODEL_REOPENED`, `MODEL_REMOVED`.
-- Migration `V15` thêm bảng cho việc ngừng dùng và gỡ mô hình.
+- Migration `V15` thêm bảng cho việc ngừng dùng và gỡ mô hình; `V19` ghi lúc mở lại.
 - Quản trị viên **chạy thử** một bản nháp trước khi áp dụng: Console dựng bản tạm, chọn vai và gọi các thao tác của mô hình; hồ sơ, lịch sử, webhook và audit thật không bị đổi.
   Tối đa ba bản tạm mở cùng lúc; mở thêm thì bản cũ nhất của cùng người đóng lại.
 - Trang xem lại bản nháp chia bốn tab **Thay đổi**, **Chạy thử**, **Kịch bản**, **Rà soát AI**, kèm cột **Trước khi áp dụng** đứng yên; bấm vào dòng bản nháp là mở.

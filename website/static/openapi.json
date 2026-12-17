@@ -448,6 +448,30 @@
         },
         "type": "object"
       },
+      "ApiResponseListDesignation": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Designation"
+            },
+            "type": "array"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "ApiResponseListMapStringObject": {
         "properties": {
           "data": {
@@ -1448,6 +1472,17 @@
           },
           "username": {
             "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Designation": {
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "allowed": {
+            "type": "boolean"
           }
         },
         "type": "object"
@@ -4498,6 +4533,55 @@
           }
         },
         "summary": "Assign a record to a user who can handle it",
+        "tags": [
+          "Data"
+        ]
+      }
+    },
+    "/api/v1/data/{model}/{entity}/{id}/designation": {
+      "get": {
+        "description": "For each action of the state that names a user field of the record, whether the caller may take it: false when another person who still holds a role of the action is named in the field. Empty when no action of the state names a field.",
+        "operationId": "designation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListDesignation"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Whether the caller may take the actions that name a user field",
         "tags": [
           "Data"
         ]

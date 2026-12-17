@@ -426,6 +426,19 @@ public class DataController {
     return ApiResponse.success(service.waiting(m, entity(m, entity), id));
   }
 
+  @GetMapping("/{id}/designation")
+  @Operation(
+      summary = "Whether the caller may take the actions that name a user field",
+      description =
+          "For each action of the state that names a user field of the record, whether the caller"
+              + " may take it: false when another person who still holds a role of the action is"
+              + " named in the field. Empty when no action of the state names a field.")
+  public ApiResponse<List<DataService.Designation>> designation(
+      @PathVariable String model, @PathVariable String entity, @PathVariable long id) {
+    Model m = registry.require(model);
+    return ApiResponse.success(service.designation(m, entity(m, entity), id));
+  }
+
   @GetMapping("/{id}/events")
   @Operation(
       summary = "The history of a record, oldest first",

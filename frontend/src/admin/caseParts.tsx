@@ -29,7 +29,7 @@ import { formatDateTime, timeAgo } from "../shell/format";
 import { StatusChip, TONES } from "./StatusChip";
 import { conditionMet, conditionText, missingFields } from "./condition";
 import { useNames } from "./people";
-import { MAX_UPLOAD_BYTES, assignRecord, fileLink, listApprovals, listEvents, listFiles, listHandlers, removeFile, takeAction, uploadFile } from "./api";
+import { MAX_UPLOAD_BYTES, assignRecord, fileLink, listApprovals, listDesignation, listEvents, listFiles, listHandlers, removeFile, takeAction, uploadFile } from "./api";
 import type { EscalationLevel } from "../console/api";
 import { type AttachmentItem, type EntityMeta, type Waiting, type FieldMeta, isClosed, type Person, type ProcessAction, processOf, type RecordEvent } from "./types";
 import { t, ta } from "../shell/t";
@@ -128,6 +128,26 @@ export function ApprovalsPanel({ model, entity }: Props) {
   );
 }
 
+// Whether the signed-in user may take each action of the record's state that names a user field, by
+// action; an action not in it has not been answered yet.
+function useDesignation(model: string, entity: EntityMeta): Record<string, boolean> {
+  const record = useRecordContext();
+  const [allowed, setAllowed] = useState<Record<string, boolean>>({});
+  const needed = entity.process?.actions.some((action) => action.byField) === true;
+  const id = record?.id;
+  const version = record?.version;
+  const tick = useActionTick();
+  useEffect(() => {
+    if (!needed || id === undefined) return;
+    void tick;
+    listDesignation(model, entity.name, id).then(
+      (items) => setAllowed(Object.fromEntries(items.map((item) => [item.action, item.allowed]))),
+      () => setAllowed({}),
+    );
+  }, [needed, model, entity.name, id, version, tick]);
+  return needed ? allowed : {};
+}
+
 // The actions of the process the signed-in user can take on this record now.
 export function ActionButtons({ model, entity, canFill }: Props & { canFill?: boolean }) {
   const record = useRecordContext();
@@ -139,6 +159,7 @@ export function ActionButtons({ model, entity, canFill }: Props & { canFill?: bo
   const [note, setNote] = useState("");
   const process = processOf(entity, record);
   const waiting = useApprovals(model, entity);
+  const designation = useDesignation(model, entity);
   if (!record || !process) return null;
 
   const me = identity?.id;
@@ -149,8 +170,9 @@ export function ActionButtons({ model, entity, canFill }: Props & { canFill?: bo
     if (action.by === "OWNER") return record.created_by === me;
     if (!entity.canHandle || entity.handlerActions?.includes(action.name) === false) return false;
     if (!process.allowSelfDecision && record.created_by === me) return false;
-    // The person named in a field of the record takes the action; while it is empty, anyone with the role.
-    if (action.byField && record[action.byField] && record[action.byField] !== me) return false;
+    // The person named in a field of the record takes the action; while it is empty, or the person no
+    // longer holds the role, anyone with the role does, as the server answers.
+    if (action.byField && !(designation[action.name] ?? (!record[action.byField] || record[action.byField] === me))) return false;
     if (agreed(action)) return false;
     return (action.approvals?.length ?? 0) > 0 || !record.assignee || record.assignee === me;
   });

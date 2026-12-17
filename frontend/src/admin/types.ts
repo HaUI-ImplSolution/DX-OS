@@ -153,6 +153,12 @@ export interface WaitingParty {
   expected: string | null;
 }
 
+// Whether the signed-in user may take an action that names a user field of the record.
+export interface Designation {
+  action: string;
+  allowed: boolean;
+}
+
 // An action of the state of a record that needs several parties.
 export interface Waiting {
   action: string;

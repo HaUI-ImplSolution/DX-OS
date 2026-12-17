@@ -834,17 +834,42 @@ public class DataService {
   // person no longer holds a role of the action, every holder of the roles may take it.
   private void requireDesignated(
       Model model, Entity entity, Action action, Map<String, Object> record, String me) {
+    if (designatedElsewhere(model, entity, action, record, me)) {
+      throw new ActionNotAllowedException(
+          "Only the person named in " + action.byField() + " can do this", "NOT_DESIGNATED");
+    }
+  }
+
+  private boolean designatedElsewhere(
+      Model model, Entity entity, Action action, Map<String, Object> record, String me) {
     if (action.byField() == null) {
-      return;
+      return false;
     }
     Object named = record.get(action.byField());
-    if (named == null
-        || me.equals(named.toString())
-        || !holds(model, entity.process().rolesFor(action), named.toString())) {
-      return;
+    return named != null
+        && !named.toString().isEmpty()
+        && !me.equals(named.toString())
+        && holds(model, entity.process().rolesFor(action), named.toString());
+  }
+
+  // Whether an action of the state that names a user field is open to the caller.
+  public record Designation(String action, boolean allowed) {}
+
+  @Transactional(readOnly = true)
+  public List<Designation> designation(Model model, Entity entity, long id) {
+    Map<String, Object> record = get(model, entity, id);
+    if (entity.process() == null) {
+      return List.of();
     }
-    throw new ActionNotAllowedException(
-        "Only the person named in " + action.byField() + " can do this", "NOT_DESIGNATED");
+    String status = (String) record.get("status");
+    String me = user.currentUserId();
+    return entity.process().definition().actions().stream()
+        .filter(action -> action.byField() != null && action.allowedIn(status))
+        .map(
+            action ->
+                new Designation(
+                    action.name(), !designatedElsewhere(model, entity, action, record, me)))
+        .toList();
   }
 
   // Whether the user still holds one of the roles of the model; a trial has no accounts to ask.

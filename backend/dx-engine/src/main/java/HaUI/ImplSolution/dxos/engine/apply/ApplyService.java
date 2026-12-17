@@ -955,7 +955,8 @@ public class ApplyService {
       jdbc.update(
           "UPDATE "
               + Sql.table(model, entity)
-              + " t SET handle_by = t.handle_by + (now() - r.retired_at) FROM engine.model_retired r "
+              + " t SET handle_by = t.handle_by + (now() - r.retired_at), updated_at = now(), "
+              + "version = t.version + 1 FROM engine.model_retired r "
               + "WHERE r.model = ? AND t.handle_by IS NOT NULL AND "
               + open.condition(model, entity, "t"),
           model.name());

@@ -206,7 +206,8 @@ export function ActionButtons({ model, entity, canFill }: Props & { canFill?: bo
         if (missing.length > 0) {
           return (
             <Tooltip key={action.name} title={t("Còn thiếu: {fields}", { fields: missing.map((field) => field.label).join(", ") })}>
-              <span>{button}</span>
+              {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a disabled button takes no focus, so the wrapper opens the note of the missing fields from the keyboard */}
+              <span tabIndex={0}>{button}</span>
             </Tooltip>
           );
         }

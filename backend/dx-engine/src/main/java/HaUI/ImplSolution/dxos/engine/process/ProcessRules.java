@@ -22,7 +22,7 @@ import org.springframework.stereotype.Component;
 public class ProcessRules {
 
   // The SQL of a record that lacks at least one of the columns: empty or blank counts as lacking,
-  // as in checkAction. alias is the table alias; no columns gives FALSE.
+  // as in checkAction, and so does an empty list. alias is the table alias; no columns gives FALSE.
   public static String missingCondition(List<String> columns, String alias) {
     if (columns.isEmpty()) {
       return "FALSE";
@@ -36,8 +36,36 @@ public class ProcessRules {
                     + " IS NULL OR btrim("
                     + prefix
                     + Sql.ident(column)
-                    + "::text) = ''")
+                    + "::text) = '' OR ("
+                    + prefix
+                    + Sql.ident(column)
+                    + "::text = '{}' AND pg_typeof("
+                    + prefix
+                    + Sql.ident(column)
+                    + ")::text LIKE '%[]')")
         .collect(Collectors.joining(" OR ", "(", ")"));
+  }
+
+  // A value that is missing, blank or an empty list.
+  private static boolean lacks(Object value) {
+    if (value == null) {
+      return true;
+    }
+    if (value instanceof java.sql.Array array) {
+      try {
+        Object[] items = (Object[]) array.getArray();
+        return items == null || items.length == 0;
+      } catch (java.sql.SQLException | ClassCastException e) {
+        return value.toString().isBlank();
+      }
+    }
+    if (value instanceof Object[] items) {
+      return items.length == 0;
+    }
+    if (value instanceof java.util.Collection<?> items) {
+      return items.isEmpty();
+    }
+    return value.toString().isBlank();
   }
 
   // Whether the caller may take the action on the record, judged from the record as it is locked.
@@ -85,7 +113,7 @@ public class ProcessRules {
     }
     for (String field : action.require()) {
       Object value = record.get(field);
-      if (value == null || value.toString().isBlank()) {
+      if (lacks(value)) {
         throw new ModelValidationException(field, "is required before " + action.name());
       }
     }

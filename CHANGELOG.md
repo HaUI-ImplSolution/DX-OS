@@ -18,6 +18,7 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 - Mẫu in có khối `lines` in bảng dòng.
 - Lịch sử của hồ sơ ghi các dòng thêm, đổi, xóa (`lines_changed`).
 - Xuất CSV cho chọn kèm dòng; cột tham chiếu trong CSV và bản in PDF ghi tên, cột người dùng trong bản in ghi họ tên.
+- Hành động có `require` báo trước trường còn thiếu: nút mờ kèm chú thích nêu nhãn trường, nút "Điền trường còn thiếu" mở form sửa khi người xem được sửa; hành động hàng loạt nêu số hồ sơ thiếu trường trước khi chạy và các hồ sơ đó bị từ chối như trước.
 
 ### Sửa lỗi
 
@@ -44,7 +45,7 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 - Quản trị viên **ngừng dùng**, **mở lại** và **gỡ hẳn** một mô hình ở tab Mô hình của Console, qua API (`/retire`, `/reopen`, `/remove`) hoặc bằng `dxos model retire|reopen|remove`.
   Mô hình ngừng dùng vẫn đọc được, từ chối ghi `409` (`MODEL_RETIRED`), không nhận phiên bản mới và hồ sơ của nó không nằm trong việc đang chờ ở Hộp việc.
   Gỡ hẳn cần gõ tên mô hình; mô hình đang chạy còn hồ sơ đang xử lý thì bị từ chối, mô hình đã ngừng dùng thì gỡ được cùng các hồ sơ đó; lịch sử và audit được giữ.
-  Mở lại dời hạn xử lý của hồ sơ đang xử lý đúng thời gian ngừng và tính `auto_close` từ lúc mở lại, nên thời gian ngừng không bị tính vào hạn.
+  Mở lại dời hạn xử lý của hồ sơ đang xử lý đúng thời gian ngừng và tính `auto_close` từ lúc mở lại, nên thời gian ngừng không bị tính vào hạn; hồ sơ được dời hạn tăng `version`.
 - Thông điệp quản trị có thêm `MODEL_RETIRED`, `MODEL_REOPENED`, `MODEL_REMOVED`.
 - Migration `V15` thêm bảng cho việc ngừng dùng và gỡ mô hình; `V19` ghi lúc mở lại.
 - Hành động của người xử lý có khóa `by_field` (chỉ người ghi trong một trường `user` của hồ sơ thực hiện, vẫn cần vai) và `approvals` (từ hai bên, vai hoặc `field:trường`, cùng đồng ý trước khi hồ sơ chuyển).
@@ -89,7 +90,6 @@ Không có migration mới.
 
 ### Giao diện
 
-- Hành động có `require` báo trước trường còn thiếu: nút mờ kèm chú thích nêu nhãn trường, nút "Điền trường còn thiếu" mở form sửa khi người xem được sửa; hành động hàng loạt nêu số hồ sơ thiếu trường trước khi chạy và các hồ sơ đó bị từ chối như trước.
 - Thanh trên của web có dấu "?" mở một hướng dẫn ngắn đi kèm bản cài, đọc được khi không có mạng, mỗi mục dẫn tới trang đầy đủ của tài liệu.
 - Địa chỉ trang tài liệu mà dấu "?" mở tới đặt bằng `DOCS_URL` trong `deploy/.env`; web server báo lại ở `/config.json`.
 

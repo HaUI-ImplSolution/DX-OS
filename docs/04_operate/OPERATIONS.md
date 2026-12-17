@@ -605,7 +605,7 @@ Quy tắc và những gì còn lại sau khi gỡ nằm ở [`MODEL.md`](../02_b
 
 - Chạy `deploy/backup.sh` hoặc `dxos archive` trước khi gỡ hẳn nếu cần giữ dữ liệu.
 - Mô hình đã ngừng dùng gỡ được cả khi còn hồ sơ đang xử lý; hộp thoại và kế hoạch của `dxos model remove` nêu số hồ sơ sẽ mất.
-- Mở lại một mô hình dời hạn xử lý của hồ sơ đang xử lý đúng thời gian đã ngừng, và `auto_close` tính từ lúc mở lại; không có thông báo quá hạn hay đóng dồn.
+- Mở lại một mô hình dời hạn xử lý của hồ sơ đang xử lý đúng thời gian đã ngừng, và `auto_close` tính từ lúc mở lại; hồ sơ đã quá hạn từ trước khi ngừng vẫn có thể nhận thông báo quá hạn hay leo thang khi hạn mới qua.
 - Lần gỡ dừng giữa chừng làm mô hình hiện nhãn "Đang dừng dở"; chọn Tiếp tục để hoàn tất.
 
 ### Chạy thử bản nháp

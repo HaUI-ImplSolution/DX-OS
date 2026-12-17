@@ -83,7 +83,7 @@ for (const item of declared.bundled) {
   const holders = item.in.filter((name) => present.has(name));
   if (!holders.length) continue;
   const [group, name] = item.name.startsWith("@") ? item.name.split("/") : [undefined, item.name];
-  const purl = `pkg:npm/${item.name.replace("@", "%40")}@${item.version}`;
+  const purl = `pkg:npm/${item.name.replaceAll("@", "%40")}@${item.version}`;
   const ref = `bundled:${item.name}@${item.version}`;
   if (bom.components.some((component) => component["bom-ref"] === ref)) continue;
   bom.components.push({ type: "library", name, ...(group ? { group } : {}), version: item.version, "bom-ref": ref, purl,

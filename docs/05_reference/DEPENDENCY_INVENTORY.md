@@ -2921,7 +2921,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `alpine` | 3.24 | MIT | image |  |
 | `apache/apisix` | 3.11.0-debian | Apache-2.0 | image |  |
 | `aquasec/trivy` | 0.58.1 | Apache-2.0 | image |  |
-| `chrislusf/seaweedfs` | 4.51 | Apache-2.0 | image |  |
+| `chrislusf/seaweedfs` | 4.57 | Apache-2.0 | image |  |
 | `clamav/clamav` | 1.5.4 | GPL-2.0-only | image |  |
 | `duckdb/duckdb` | 1.4.1 | MIT | image |  |
 | `eclipse-mosquitto` | 2.0.23 | EPL-2.0 | image |  |
@@ -2934,7 +2934,7 @@ Vai trò và trang chủ của thành phần cấp cao ở [`DEPENDENCIES.txt`](
 | `node` | 24.23.0-alpine | MIT | image |  |
 | `pgplex/pgschema` | 1.13.4 | Apache-2.0 | image |  |
 | `postgres` | 16-bookworm | PostgreSQL | image |  |
-| `prom/prometheus` | v3.13.5 | Apache-2.0 | image |  |
+| `prom/prometheus` | v3.17.0 | Apache-2.0 | image |  |
 | `python` | 3.12-alpine | Python-2.0 | image |  |
 | `python` | 3.13.18-alpine3.24 | Python-2.0 | image |  |
 | `restic/restic` | 0.17.3 | BSD-2-Clause | image |  |

@@ -238,7 +238,7 @@ ngoại lệ, nếu có, ghi kèm lý do ở .github/licenses/dependency-excepti
 |                                      |                                      | hạn tốc độ                           |
 +--------------------------------------+--------------------------------------+--------------------------------------+
 | SeaweedFS (image                     | Apache-2.0                           | Lưu tệp đính kèm; chạy nguyên bản,   |
-| chrislusf/seaweedfs:4.51)            |                                      | không sửa mã                         |
+| chrislusf/seaweedfs:4.57)            |                                      | không sửa mã                         |
 +--------------------------------------+--------------------------------------+--------------------------------------+
 | ClamAV 1.5.4 (image clamav của dự án,| GPL-2.0                              | Quét mã độc tệp tải lên (profile av, |
 | dựng trên clamav/clamav) [1]         |                                      | bật mặc định)                        |
@@ -252,7 +252,7 @@ ngoại lệ, nếu có, ghi kèm lý do ở .github/licenses/dependency-excepti
 | Python 3.13.18 (image python:        | Python-2.0, giấy phép của các gói    | Chạy cầu nối MQTT tùy chọn, chỉ dùng |
 | 3.13.18-alpine3.24) [10]             | Alpine của image                     | thư viện chuẩn                       |
 +--------------------------------------+--------------------------------------+--------------------------------------+
-| Prometheus 3.13.5 (image             | Apache-2.0                           | Đọc số đo dxos_* của lõi; tùy chọn,  |
+| Prometheus 3.17.0 (image             | Apache-2.0                           | Đọc số đo dxos_* của lõi; tùy chọn,  |
 | prom/prometheus) [11]                |                                      | không sửa mã                         |
 +--------------------------------------+--------------------------------------+--------------------------------------+
 | Maven Wrapper 3.3.4 [7] (mvnw,       | Apache-2.0                           | Chạy Maven ở phiên bản đã ghim;      |
@@ -400,9 +400,9 @@ ngoại lệ, nếu có, ghi kèm lý do ở .github/licenses/dependency-excepti
     Đây là đọc metadata và tài liệu của các dự án, không phải tư vấn pháp lý.
 
 [11] Prometheus tùy chọn chạy image nguyên bản, không sửa và không phân phối lại; image chỉ được kéo khi bật deploy/docker-compose.prometheus.yml.
-    Giấy phép của dự án nguồn được kiểm ở đúng phiên bản bằng .github/scripts/check_upstream_licenses.py: Prometheus v3.13.5 (Apache-2.0).
-    Thành phần của image: Prometheus 3.13.5 cùng 234 mô-đun Go biên dịch vào tệp chạy, BusyBox 1.38.0 (GPL-2.0-only) và bộ chứng chỉ CA (MPL-2.0).
-    Giấy phép của từng mô-đun Go tra ở đúng phiên bản bằng deps.dev: Apache-2.0, MIT, BSD-2-Clause, BSD-3-Clause, ISC và MPL-2.0; github.com/opencontainers/go-digest v1.0.0 khai Apache-2.0 cho mã và CC-BY-SA-4.0 cho tài liệu.
+    Giấy phép của dự án nguồn được kiểm ở đúng phiên bản bằng .github/scripts/check_upstream_licenses.py: Prometheus v3.17.0 (Apache-2.0).
+    Thành phần của image: Prometheus 3.17.0 cùng 243 mô-đun Go biên dịch vào tệp chạy, BusyBox 1.38.0 (GPL-2.0-only) và bộ chứng chỉ CA (MPL-2.0).
+    Giấy phép của từng mô-đun Go tra ở đúng phiên bản bằng deps.dev: Apache-2.0, MIT, BSD-2-Clause, BSD-3-Clause, ISC, MPL-2.0 và UPL-1.0 (github.com/oracle/oci-go-sdk/v65, song song với Apache-2.0); github.com/opencontainers/go-digest v1.0.0 khai Apache-2.0 cho mã và CC-BY-SA-4.0 cho tài liệu.
     Giao diện web nhúng trong tệp chạy gồm bản mặc định và bản cũ (bật bằng --enable-feature=old-ui).
     Giấy phép của các gói npm trong hai bản, đọc từ tarball đúng phiên bản: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, 0BSD và BlueOak-1.0.0; throttle-debounce 2.3.0 kèm cả văn bản GPL-2.0, dự án dẫn theo MIT như gói khai.
     Giao diện mặc định tự phát danh sách giấy phép các gói của nó ở /assets/third-party-licenses.txt.

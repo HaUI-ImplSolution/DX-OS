@@ -412,7 +412,20 @@ public record Model(
 
     // The roles that may take an action of the handler.
     public List<String> rolesFor(ProcessFamily.Action action) {
-      return action.roles().isEmpty() ? handlers : action.roles();
+      List<String> base = action.roles().isEmpty() ? handlers : action.roles();
+      if (action.approvals().isEmpty()) {
+        return base;
+      }
+      // A party that is a role brings that role; a party that is a field is any holder of the base.
+      java.util.Set<String> roles = new java.util.LinkedHashSet<>();
+      for (String party : action.approvals()) {
+        if (ProcessFamily.Action.isFieldParty(party)) {
+          roles.addAll(base);
+        } else {
+          roles.add(party);
+        }
+      }
+      return List.copyOf(roles);
     }
 
     // The roles that may take a handler action on a record in the state.
@@ -427,7 +440,7 @@ public record Model(
     // Every role that takes part in handling.
     public java.util.Set<String> allRoles() {
       java.util.Set<String> roles = new java.util.LinkedHashSet<>(handlers);
-      definition.actions().forEach(action -> roles.addAll(action.roles()));
+      definition.actions().forEach(action -> roles.addAll(rolesFor(action)));
       return roles;
     }
   }

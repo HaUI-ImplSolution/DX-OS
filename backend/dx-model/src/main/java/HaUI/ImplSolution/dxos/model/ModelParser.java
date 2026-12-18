@@ -1875,6 +1875,8 @@ public final class ModelParser {
     List<String> require = List.of();
     Condition when;
     String check;
+    String byField;
+    List<String> approvals = List.of();
     Node node;
     Node fromNode;
     Node toNode;
@@ -1890,6 +1892,8 @@ public final class ModelParser {
       draft.require = action.require();
       draft.when = action.when();
       draft.check = action.check();
+      draft.byField = action.byField();
+      draft.approvals = action.approvals();
       return draft;
     }
   }
@@ -2004,6 +2008,7 @@ public final class ModelParser {
       Map<String, Scope> access,
       Map<String, Field> fields) {
     int before = problems.size();
+    int toleratedBefore = tolerated.size();
     Map<String, State> states = new LinkedHashMap<>();
     Map<String, ActionDraft> actions = new LinkedHashMap<>();
     Map<String, Node> nodes = new HashMap<>();
@@ -2024,11 +2029,11 @@ public final class ModelParser {
     } else if (template == null && !states.isEmpty()) {
       initial = states.keySet().iterator().next();
     }
-    if (problems.size() > before) {
+    if (problems.size() - before > tolerated.size() - toleratedBefore) {
       return null;
     }
     checkDefinition(process, initialNode, initial, states, actions, nodes);
-    if (problems.size() > before) {
+    if (problems.size() - before > tolerated.size() - toleratedBefore) {
       return null;
     }
     List<Action> built = new ArrayList<>();
@@ -2045,7 +2050,9 @@ public final class ModelParser {
                     List.copyOf(draft.roles),
                     List.copyOf(draft.require),
                     draft.when,
-                    draft.check)));
+                    draft.check,
+                    draft.byField,
+                    List.copyOf(draft.approvals))));
     List<State> builtStates = new ArrayList<>(states.values());
     if (actions.containsKey(ProcessFamily.WITHDRAW)) {
       builtStates.add(ProcessFamily.WITHDRAWN);
@@ -2138,13 +2145,14 @@ public final class ModelParser {
         continue;
       }
       if (ProcessSyntax.HISTORY_NAMES.contains(name)) {
-        problem(
+        // A stored file that already has such an action keeps it, as it ran before the name was
+        // taken; a new file is refused.
+        tolerated(
             keyNode,
             "action name "
                 + name
                 + " is used by the history of a record, choose "
                 + "another name");
-        continue;
       }
       if (isNull(tuple.getValueNode())) {
         if (actions.remove(name) == null) {
@@ -2244,10 +2252,83 @@ public final class ModelParser {
         draft.check = readName(spec, parts.get("check"), "check");
       }
     }
+    if (parts.get("by_field") != null) {
+      if (isNull(parts.get("by_field"))) {
+        draft.byField = null;
+      } else if (withdraw || draft.by != Actor.HANDLER) {
+        problem(parts.get("by_field"), "by_field only applies to an action of the handler");
+      } else {
+        draft.byField = readUserField(parts.get("by_field"), fields, "by_field");
+      }
+    }
+    if (parts.get("approvals") != null) {
+      if (isNull(parts.get("approvals"))) {
+        draft.approvals = List.of();
+      } else if (withdraw || draft.by != Actor.HANDLER) {
+        problem(parts.get("approvals"), "approvals only applies to an action of the handler");
+      } else {
+        List<String> parties = readApprovals(parts.get("approvals"), roleNames, access, fields);
+        draft.approvals = parties == null ? List.of() : parties;
+      }
+    }
+    if (draft.byField != null && !draft.approvals.isEmpty()) {
+      problem(spec, "by_field and approvals do not go together; name the field in approvals");
+    }
     if (added && (draft.from.isEmpty() || (!withdraw && draft.to == null))) {
       problem(spec, "action " + name + " needs " + (withdraw ? "from" : "from and to"));
     }
     return problems.size() == before;
+  }
+
+  // The name of a field of this entity that holds a user.
+  private String readUserField(Node node, Map<String, Field> fields, String key) {
+    String value = scalar(node);
+    Field field = fields.get(value);
+    if (field == null || field.type() != FieldType.USER) {
+      problem(
+          node,
+          key
+              + " must name a field of type user of this entity, fields: "
+              + fields.values().stream()
+                  .filter(f -> f.type() == FieldType.USER)
+                  .map(Field::name)
+                  .collect(java.util.stream.Collectors.joining(", ")));
+      return null;
+    }
+    return value;
+  }
+
+  // The parties of an approval: a role that can handle the entity, or "field:" and a user field.
+  private List<String> readApprovals(
+      Node node, Set<String> roleNames, Map<String, Scope> access, Map<String, Field> fields) {
+    String example =
+        "approvals is a list of at least two parties, each a role or field:<user field>, such as"
+            + " [ROLE_A, field:reviewer]";
+    if (!(node instanceof SequenceNode sequence) || sequence.getValue().size() < 2) {
+      problem(node, example);
+      return null;
+    }
+    List<String> parties = new ArrayList<>();
+    for (Node item : sequence.getValue()) {
+      String value = scalar(item);
+      if (parties.contains(value)) {
+        problem(item, "party " + value + " is listed twice");
+      } else if (Action.isFieldParty(value)) {
+        Field field = fields.get(Action.fieldOf(value));
+        if (field == null || field.type() != FieldType.USER) {
+          problem(item, "party " + value + " must name a field of type user of this entity");
+        } else {
+          parties.add(value);
+        }
+      } else if (!roleNames.contains(value)) {
+        problem(item, "party " + value + " is not a role declared in roles; " + example);
+      } else if (access.get(value) == null || access.get(value) == Scope.OWN) {
+        problem(item, "the party " + value + " must have access all, read, unit or assigned");
+      } else {
+        parties.add(value);
+      }
+    }
+    return parties.size() == sequence.getValue().size() ? parties : null;
   }
 
   private List<String> readNames(Node node, String key) {

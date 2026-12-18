@@ -203,6 +203,7 @@ public class TrialService {
     teardown.dropSchema(model != null ? model.schema() : "m_" + name).run().run();
     jdbc.update("DELETE FROM engine.record_counter WHERE model = ?", name);
     jdbc.update("DELETE FROM engine.trial_event WHERE model = ?", name);
+    jdbc.update("DELETE FROM engine.record_approval WHERE model = ?", name);
     jdbc.update("DELETE FROM engine.trial_run WHERE id = ?", id);
   }
 

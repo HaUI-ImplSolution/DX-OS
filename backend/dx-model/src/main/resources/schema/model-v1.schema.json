@@ -330,6 +330,15 @@
                     "check": {
                       "type": ["string", "null"],
                       "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                    },
+                    "by_field": {
+                      "type": ["string", "null"],
+                      "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                    },
+                    "approvals": {
+                      "type": ["array", "null"],
+                      "minItems": 2,
+                      "items": {"type": "string"}
                     }
                   }
                 }

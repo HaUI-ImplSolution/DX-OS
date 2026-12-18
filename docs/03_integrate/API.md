@@ -168,6 +168,8 @@ Token cấp cho client của dịch vụ soạn mô hình (`dxos-authoring`) ch�
 | `GET /api/v1/data/{model}/{entity}/quality` | Số đo chất lượng của các dòng | Theo vai |
 | `POST /api/v1/data/{model}/{entity}/{id}/actions/{action}` | Hành động của quy trình | Theo vai |
 | `POST .../{id}/assign`, `GET .../{id}/handlers` | Giao việc; danh sách người giao được | Theo vai |
+| `GET .../{id}/approvals` | Các bên một hành động của trạng thái hiện tại còn chờ, bên nào đã đồng ý | Theo vai |
+| `GET .../{id}/designation` | Với mỗi hành động của trạng thái hiện tại có `by_field`, người gọi có đúng là người được chỉ định không (chỉ điều kiện `by_field`, quyền và điều kiện khác của hành động vẫn phải kiểm) | Theo vai |
 | `GET .../{id}/events` | Dòng lịch sử của bản ghi | Theo vai |
 | `.../{id}/files` | Tải lên, liệt kê, lấy link tải có hạn (`/{fileId}/link`) và gỡ tệp đính kèm | Theo vai |
 | `GET .../{id}/documents`, `GET .../{id}/documents/{tên}` | Mẫu in của hồ sơ; tệp PDF của một mẫu | Người đọc được hồ sơ |

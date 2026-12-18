@@ -3,11 +3,20 @@
     "schemas": {
       "Action": {
         "properties": {
+          "approvals": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "by": {
             "enum": [
               "HANDLER",
               "OWNER"
             ],
+            "type": "string"
+          },
+          "byField": {
             "type": "string"
           },
           "check": {
@@ -439,6 +448,30 @@
         },
         "type": "object"
       },
+      "ApiResponseListDesignation": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Designation"
+            },
+            "type": "array"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "ApiResponseListMapStringObject": {
         "properties": {
           "data": {
@@ -541,6 +574,30 @@
           "data": {
             "items": {
               "$ref": "#/components/schemas/ProjectView"
+            },
+            "type": "array"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiResponseListWaiting": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Waiting"
             },
             "type": "array"
           },
@@ -1415,6 +1472,17 @@
           },
           "username": {
             "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Designation": {
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "allowed": {
+            "type": "boolean"
           }
         },
         "type": "object"
@@ -4359,6 +4427,55 @@
         ]
       }
     },
+    "/api/v1/data/{model}/{entity}/{id}/approvals": {
+      "get": {
+        "description": "For each action of the state that needs several parties, the parties with whether each has agreed, who agreed and when, and for a user field of the record who is expected. Empty when no action of the state needs several parties.",
+        "operationId": "approvals",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListWaiting"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Who an action of the record in its state still waits for",
+        "tags": [
+          "Data"
+        ]
+      }
+    },
     "/api/v1/data/{model}/{entity}/{id}/assign": {
       "post": {
         "description": "The body is {\"assignee\": \"<user id>\"}, with null to release it. The handler role and roles writing to all rows or to their units may assign. 400 when that user, the caller included, cannot handle the record. Optional version and modelVersion reject changed snapshots with 409; a changed model has data.reason MODEL_VERSION_CHANGED.",
@@ -4416,6 +4533,55 @@
           }
         },
         "summary": "Assign a record to a user who can handle it",
+        "tags": [
+          "Data"
+        ]
+      }
+    },
+    "/api/v1/data/{model}/{entity}/{id}/designation": {
+      "get": {
+        "description": "For each action of the state that names a user field of the record, whether the caller fits that condition: false when another person who still holds a role of the action is named in the field. The role and other conditions of the action still apply. Empty when no action of the state names a field.",
+        "operationId": "designation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListDesignation"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Whether the caller may take the actions that name a user field",
         "tags": [
           "Data"
         ]

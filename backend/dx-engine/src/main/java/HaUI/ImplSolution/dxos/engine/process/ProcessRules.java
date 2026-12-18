@@ -97,7 +97,8 @@ public class ProcessRules {
             "The creator of a record cannot handle it", "SELF_DECISION");
       }
       Object assignee = record.get("assignee");
-      if (assignee != null && !me.equals(assignee)) {
+      // Every party of an approval takes the record in turn, whoever it is given to.
+      if (action.approvals().isEmpty() && assignee != null && !me.equals(assignee)) {
         throw new ActionNotAllowedException(
             "The record is assigned to someone else", "ASSIGNED_TO_OTHER");
       }

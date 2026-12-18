@@ -346,6 +346,14 @@ public class ModelOpenApi {
       if (action.when() != null) {
         text.append(" Only when ").append(action.when().text()).append('.');
       }
+      if (action.byField() != null) {
+        text.append(" Taken by the person in ").append(action.byField()).append('.');
+      }
+      if (!action.approvals().isEmpty()) {
+        text.append(" Every party must agree through this action before the record moves: ")
+            .append(String.join(", ", action.approvals()))
+            .append('.');
+      }
       if (action.check() != null) {
         text.append(
             " A service checks the action before the record moves and can refuse it (403,"

@@ -168,6 +168,8 @@ A token issued to the client of the model authoring service (`dxos-authoring`) m
 | `GET /api/v1/data/{model}/{entity}/quality` | Quality figures of the rows | By role |
 | `POST /api/v1/data/{model}/{entity}/{id}/actions/{action}` | An action of the workflow | By role |
 | `POST .../{id}/assign`, `GET .../{id}/handlers` | Assign work; the list of people it can be assigned to | By role |
+| `GET .../{id}/approvals` | The parties an action of the current state still waits for, and which have agreed | By role |
+| `GET .../{id}/designation` | For each action of the current state with `by_field`, whether the caller fits the `by_field` condition (the role and other conditions of the action still apply) | By role |
 | `GET .../{id}/events` | The history stream of the record | By role |
 | `.../{id}/files` | Upload, list, get a download link with an expiry (`/{fileId}/link`) and remove attachments | By role |
 | `GET .../{id}/documents`, `GET .../{id}/documents/{name}` | The print templates of the record; the PDF of one template | People who can read the record |

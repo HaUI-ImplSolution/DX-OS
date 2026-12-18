@@ -444,7 +444,7 @@ The `process` block of an entity declares how a record is handled.
 
 **Actions**
 
-`actions` is a map from an action name to `{label, from, to, by, role, needs_note, require, when, check}`:
+`actions` is a map from an action name to `{label, from, to, by, role, needs_note, require, when, check, by_field, approvals}`:
 
 | Key | What it does |
 |---|---|
@@ -456,6 +456,31 @@ The `process` block of an entity declares how a record is handled.
 | `require` | A list of fields that must have a value before the action can be performed; the web greys the button out and names the missing fields |
 | `when` | A condition on the fields of the record (below) |
 | `check` | Lets a separate service decide the action (below) |
+| `by_field` | The name of a `user` field of the record; only the person in the field takes the action (below) |
+| `approvals` | At least two parties that all agree before the record moves: roles or `field:name` (below) |
+
+**The handler by field: `by_field`**
+
+- Only for an action of the handler, which still needs the role of the action; the field only picks one person among the holders of the role.
+- The person in the field can take the action; another holder of the role is refused `403` (`NOT_DESIGNATED`) and the record does not show in their Inbox.
+- With the field empty, or the person disabled or no longer holding the role, every holder of the role can take it, so the record is never stuck; make the field `required: true` to insist on a person.
+
+**Several parties agree: `approvals`**
+
+```yaml
+approve: {approvals: [ACCOUNTANT, "field:manager"]}
+reject: {by_field: manager, needs_note: true}
+```
+
+- Each item is a role or `field:` with the name of a `user` field; at least two different items, and not together with `by_field`.
+- Each party agrees through this same action; the record moves to `to` when every party has, and each agreement writes an `approval` history row.
+- A person agrees once (`409`, `ALREADY_APPROVED`); a person who is no party still awaited is refused `403` (`NOT_A_PARTY`).
+- A `field:` party is the person in the field; with the field empty or the person no longer holding the role, a holder of the role of the action stands in.
+- Changing the person in the field of a `field:` party clears the agreement of that party; the new person agrees again.
+- A person who fits several parties agrees for the party named by the field first, so the others can still be met by other people.
+- Another action of the same state, such as reject, takes effect at once and clears the agreements given; the agreements are also cleared when the record leaves the state.
+- The record page has a **Parties that must agree** section (`GET .../{id}/approvals`); a person who has agreed does not have the record in the Inbox because of this action.
+- The deadline and escalation work by role.
 
 **The `when` condition**
 
@@ -490,7 +515,7 @@ The `process` block of an entity declares how a record is handled.
 **Reserved names**
 
 - `withdraw` and the status `withdrawn`: declaring `withdraw: {from: [...]}` makes the platform add the status `withdrawn` by itself, and this action is always performed by the submitter.
-- The action names `created`, `updated`, `deleted`, `assigned`, `file_added`, `file_removed`, `lines_changed`, `completion_skipped`, `auto_closed`, `overdue`, `due_soon`, `escalated`, `check_denied`, `check_unavailable` and `check_skipped`, because the record history uses them for the rows the platform writes.
+- The action names `created`, `updated`, `deleted`, `assigned`, `file_added`, `file_removed`, `lines_changed`, `completion_skipped`, `auto_closed`, `overdue`, `due_soon`, `escalated`, `approval`, `check_denied`, `check_unavailable` and `check_skipped`, because the record history uses them for the rows the platform writes; a stored file that already has an action named `approval` keeps running, a new file is refused.
 
 **A valid graph of states**
 
@@ -515,7 +540,7 @@ The `process` block of an entity declares how a record is handled.
 |---|---|
 | States, actions (`from`, `to`, `by`, `when`), `deadline`, `calendar`, `allow_self_decision`, completion action | Safe; open records keep the old rules |
 | Removing a field, role or unit that the old rules of open records still use | Refused, with the number of records |
-| Labels, `role`, `require`, `needs_note`, `check`, `handler`, `escalate`, `auto_close` | Safe; applies at once, even to open records |
+| Labels, `role`, `by_field`, `approvals`, `require`, `needs_note`, `check`, `handler`, `escalate`, `auto_close` | Safe; applies at once, even to open records |
 | `booking`, or removing the whole workflow of an entity | Refused while records are open |
 | Adding `require` to an action | Safe, but a record waiting in the source state of the action that still lacks that field (empty or only spaces counts as lacking) is refused by the action until it is filled in; the plan names the action, the field and the number of such records in `impacts` |
 

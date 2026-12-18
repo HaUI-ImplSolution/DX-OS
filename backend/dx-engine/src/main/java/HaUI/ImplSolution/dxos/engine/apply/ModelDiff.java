@@ -676,6 +676,12 @@ public final class ModelDiff {
     if (!Objects.equals(before.check(), after.check())) {
       parts.add("check");
     }
+    if (!Objects.equals(before.byField(), after.byField())) {
+      parts.add("by_field " + before.byField() + " -> " + after.byField());
+    }
+    if (!before.approvals().equals(after.approvals())) {
+      parts.add("approvals " + before.approvals() + " -> " + after.approvals());
+    }
     if (!parts.isEmpty()) {
       details.add(after.name() + ": " + String.join(", ", parts));
     }

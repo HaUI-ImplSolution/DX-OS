@@ -7,6 +7,12 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-18
+
+Mô hình khai thêm được giá trị mặc định tự điền, khóa duy nhất ghép trường, tham chiếu nhiều hồ sơ, hồ sơ có dòng và điều kiện so hai trường; quản trị viên chạy thử bản nháp, ngừng dùng và gỡ một mô hình.
+Có migration `V15` đến `V20`, chạy khi backend khởi động.
+Gateway nâng lên APISIX 3.21; mô hình đã áp dụng không khai `after_close: add` thì không còn thêm được ghi chú vào hồ sơ đã đóng.
+
 ### Tính năng
 
 - Điều kiện so được hai trường số hoặc ngày của cùng hồ sơ (`ends >= starts`); khóa `valid_when` chỉ nhận giá trị khi hồ sơ thỏa điều kiện.
@@ -81,6 +87,17 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 ### Tài liệu
 
 - Site tài liệu có trang **Thử gọi API** (`/developers/api`): xem đặc tả OpenAPI của lõi và gửi thử tới bản cài của bạn, bằng RapiDoc phục vụ từ chính site.
+
+### Phát hành
+
+- SBOM và số phiên bản của `backend`, `frontend`, `assistant`, `authoring`, `e2e/web` và `website` theo `2.4.0`.
+
+### Phụ thuộc
+
+- Image: Prometheus 3.17.0, SeaweedFS 4.57 và PostgreSQL 16.16.
+  SeaweedFS 4.57 từ chối khóa ký ngắn hơn 16 ký tự, nên `S3_SECRET_KEY` trong `deploy/.env` phải từ 16 ký tự trở lên trước khi nâng cấp.
+- Công cụ dựng: Maven 3.10.3 và `github/codeql-action` 4.39.6.
+- `springdoc-openapi` 3.2.1, `react-admin` 5.15.8, `setup-node` 7.2.0, `jose` 6.2.19 và `@playwright/test` 1.65.2.
 
 ## [2.3.0] - 2026-12-14
 
@@ -841,7 +858,8 @@ Bản phát hành đầu tiên của DX-OS.
 - Backend, Keycloak và frontend không publish cổng, mọi truy cập đi qua gateway; `deploy/demo/seed_demo.py` tạo tài khoản và dữ liệu demo.
 - Tài liệu và nguồn mở: `LICENSE`, `LICENSES.md`, SBOM CycloneDX, `CONTRIBUTING.md`, mẫu issue và pull request.
 
-[Unreleased]: https://github.com/KhuongSpring/DX-OS/compare/v2.3.0...main
+[Unreleased]: https://github.com/KhuongSpring/DX-OS/compare/v2.4.0...main
+[2.4.0]: https://github.com/KhuongSpring/DX-OS/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/KhuongSpring/DX-OS/compare/v2.2.1...v2.3.0
 [2.2.1]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.1.2...v2.2.0

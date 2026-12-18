@@ -405,6 +405,7 @@ ngoại lệ, nếu có, ghi kèm lý do ở .github/licenses/dependency-excepti
     Giấy phép của từng mô-đun Go tra ở đúng phiên bản bằng deps.dev: Apache-2.0, MIT, BSD-2-Clause, BSD-3-Clause, ISC, MPL-2.0 và UPL-1.0 (github.com/oracle/oci-go-sdk/v65, song song với Apache-2.0); github.com/opencontainers/go-digest v1.0.0 khai Apache-2.0 cho mã và CC-BY-SA-4.0 cho tài liệu.
     Giao diện web nhúng trong tệp chạy gồm bản mặc định và bản cũ (bật bằng --enable-feature=old-ui).
     Giấy phép của các gói npm trong hai bản, đọc từ tarball đúng phiên bản: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, 0BSD và BlueOak-1.0.0; throttle-debounce 2.3.0 kèm cả văn bản GPL-2.0, dự án dẫn theo MIT như gói khai.
+    Ngoài các giấy phép trên, bản cũ có @fortawesome/free-solid-svg-icons 6.7.2 khai (CC-BY-4.0 AND MIT): mã MIT, biểu tượng CC-BY-4.0 theo Font Awesome Free License; dự án chỉ kéo và chạy image nguyên bản, không sửa và không phân phối lại biểu tượng.
     Giao diện mặc định tự phát danh sách giấy phép các gói của nó ở /assets/third-party-licenses.txt.
     Giấy phép OSI không liệt kê trong image: tài liệu CC-BY-SA-4.0 của go-digest, phông biểu tượng Codicon của Microsoft (CC-BY-4.0) và biểu tượng Font Awesome Free 6.7.2 của giao diện cũ (CC-BY-4.0).
     BusyBox chạy như tiến trình riêng, không sửa và không liên kết với mã của dự án.

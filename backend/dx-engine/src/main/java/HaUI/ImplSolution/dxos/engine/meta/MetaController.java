@@ -82,7 +82,9 @@ public class MetaController {
       // The field that points to the record this one belongs to, and whether new records are still
       // taken once that one is closed.
       String ownerVia,
-      boolean addsAfterClose) {}
+      boolean addsAfterClose,
+      // The keys of several fields whose values together occur once.
+      List<List<String>> uniques) {}
 
   // A print template as the screens need it: when is empty for a template of any state.
   public record DocumentMeta(String name, String label, List<String> when) {}
@@ -230,7 +232,8 @@ public class MetaController {
         older,
         entity.aiTasks(),
         entity.ownerVia(),
-        entity.addsAfterClose());
+        entity.addsAfterClose(),
+        entity.uniques());
   }
 
   private ProcessInfo processInfo(Entity entity) {

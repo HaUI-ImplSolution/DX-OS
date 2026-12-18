@@ -1542,6 +1542,7 @@ public class ApplyService {
                     + " FROM "
                     + table
                     + " GROUP BY 1 HAVING count(*) > 1)";
+            case UNIQUE_KEY -> uniqueKey(diff, check, columns, table);
             case OPTIONS ->
                 Sql.ident(column)
                     + " NOT IN ("
@@ -1590,6 +1591,33 @@ public class ApplyService {
       }
     }
     return violations;
+  }
+
+  // The rows that share the values of a new key of several fields with another row, none of the
+  // values empty; null when a field of the key has no column yet.
+  private static String uniqueKey(
+      ModelDiff diff, ModelDiff.RowCheck check, Set<String> columns, String table) {
+    Map<String, String> renames = diff.renames.getOrDefault(check.entity(), Map.of());
+    List<String> names =
+        check.options().stream().map(name -> renames.getOrDefault(name, name)).toList();
+    if (!columns.containsAll(names)) {
+      return null;
+    }
+    String list = names.stream().map(Sql::ident).collect(Collectors.joining(", "));
+    String filled =
+        names.stream()
+            .map(name -> Sql.ident(name) + " IS NOT NULL")
+            .collect(Collectors.joining(" AND "));
+    return filled
+        + " AND ("
+        + list
+        + ") IN (SELECT "
+        + list
+        + " FROM "
+        + table
+        + " GROUP BY "
+        + list
+        + " HAVING count(*) > 1)";
   }
 
   // The rows where the condition of a new required_when holds and the field is still empty; null

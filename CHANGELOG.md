@@ -19,6 +19,9 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 - Lịch sử của hồ sơ ghi các dòng thêm, đổi, xóa (`lines_changed`).
 - Xuất CSV cho chọn kèm dòng; cột tham chiếu trong CSV và bản in PDF ghi tên, cột người dùng trong bản in ghi họ tên.
 - Hành động có `require` báo trước trường còn thiếu: nút mờ kèm chú thích nêu nhãn trường, nút "Điền trường còn thiếu" mở form sửa khi người xem được sửa; hành động hàng loạt nêu số hồ sơ thiếu trường trước khi chạy và các hồ sơ đó bị từ chối như trước.
+- `default` nhận `today` cho trường `date`, `now` cho `datetime` và `me` cho `user`: hồ sơ mới được điền ngày, lúc tạo và người đang đăng nhập.
+- `unique` ở mức loại hồ sơ khai khóa không trùng ghép từ hai đến năm trường, ví dụ một người chỉ đăng ký một lần cho mỗi đợt; kế hoạch báo số dòng đang trùng trước khi thêm khóa.
+- Trường `reference` nhận `multiple: true` để một hồ sơ nêu nhiều hồ sơ khác: API nhận và trả mảng id, lọc bằng `filter.<tên>.contains`, form chọn nhiều hồ sơ, danh sách và CSV ghi tên.
 
 ### Sửa lỗi
 

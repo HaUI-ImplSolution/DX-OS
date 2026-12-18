@@ -100,7 +100,10 @@ export default function ExportCsvButton({ entity, units, lines = [], titleOf }: 
       ].map((text) => ({ text }));
       const cell = (field: FieldMeta, value: unknown): { text: string; keepAsIs?: boolean } => {
         if (value === null || value === undefined) return { text: "" };
-        if (field.multiple && Array.isArray(value)) return { text: value.map((item) => units[String(item)] ?? String(item)).join("; ") };
+        if (field.multiple && Array.isArray(value)) {
+          const name = (item: unknown) => (field.type === "reference" ? referred[`${field.reference}/${item}`] : units[String(item)]) ?? String(item);
+          return { text: value.map(name).join("; ") };
+        }
         switch (field.type) {
           case "boolean":
             return { text: value === true ? t("Có") : t("Không") };
@@ -167,7 +170,11 @@ export default function ExportCsvButton({ entity, units, lines = [], titleOf }: 
     for (const { fields, rows } of tables) {
       for (const field of fields.filter((candidate) => candidate.type === "reference" && candidate.reference)) {
         const ids = wanted.get(field.reference as string) ?? new Set();
-        for (const row of rows) if (row[field.name] != null) ids.add(row[field.name]);
+        for (const row of rows) {
+          const held = row[field.name];
+          if (Array.isArray(held)) for (const id of held) ids.add(id);
+          else if (held != null) ids.add(held);
+        }
         wanted.set(field.reference as string, ids);
       }
     }

@@ -209,4 +209,24 @@ class DdlGeneratorTest {
     assertTrue(role.contains("report_ro"), role);
     assertTrue(role.contains("secret''pw"), "a quote in the password is doubled: " + role);
   }
+
+  @Test
+  void aKeyOfSeveralFieldsIsOneConstraintAndADynamicDefaultIsNotInTheColumn() {
+    String ddl =
+        ddl(
+            "      a: {type: text}\n      b: {type: text}\n      d: {type: date, default: today}\n",
+            "    unique: [[a, b]]\n");
+
+    assertTrue(ddl.contains("CONSTRAINT \"uq_item_a_b\" UNIQUE (\"a\", \"b\")"), ddl);
+    assertFalse(ddl.contains("DEFAULT 'today'"), ddl);
+  }
+
+  @Test
+  void aFieldOfSeveralRecordsIsAnArrayWithNoForeignKey() {
+    String ddl = ddl("      p: {type: reference, to: parent, multiple: true}\n");
+
+    assertTrue(ddl.contains("\"p\" BIGINT[]"), ddl);
+    assertTrue(ddl.contains("USING GIN"), ddl);
+    assertFalse(ddl.contains("FOREIGN KEY (\"p\")"), ddl);
+  }
 }

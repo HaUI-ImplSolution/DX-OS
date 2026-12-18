@@ -174,6 +174,11 @@ public class DocumentService {
 
   private String show(Model model, Field field, Object raw) {
     // A printed paper names the record or the person, not the number that is stored.
+    if (field.references() && raw instanceof List<?> ids) {
+      return ids.stream()
+          .map(id -> data.shownName(model, field, id).orElse(String.valueOf(id)))
+          .collect(Collectors.joining(", "));
+    }
     if (field.type() == FieldType.REFERENCE || field.type() == FieldType.USER) {
       return data.shownName(model, field, raw).orElse(String.valueOf(raw));
     }

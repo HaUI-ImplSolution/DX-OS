@@ -559,4 +559,19 @@ class ModelDiffTest {
     assertTrue(kinds(diff).containsAll(List.of("CHANGE_LABEL", "ADD_FIELD", "DROP_FIELD")));
     assertEquals(Level.LOSS, diff.level());
   }
+
+  @Test
+  void aNewKeyOfSeveralFieldsNeedsRowsThatDoNotRepeatAndADroppedOneIsSafe() {
+    String two = "      a: {type: text}\n      b: {type: text}\n";
+    String keyed = fields(two) + "    unique: [[a, b]]\n";
+
+    ModelDiff added = diff(fields(two), keyed);
+    assertEquals(Level.MIGRATION, change(added, "ADD_UNIQUE_KEY").level());
+    assertEquals(Rule.UNIQUE_KEY, added.checks.get(0).rule());
+    assertEquals(List.of("a", "b"), added.checks.get(0).options());
+
+    ModelDiff dropped = diff(keyed, fields(two));
+    assertEquals(Level.SAFE, change(dropped, "DROP_UNIQUE_KEY").level());
+    assertTrue(dropped.checks.isEmpty());
+  }
 }

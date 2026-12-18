@@ -97,7 +97,7 @@ public final class DdlGenerator {
     for (Field field : entity.fields().values()) {
       String name = names.getOrDefault(field.name(), field.name());
       StringBuilder column = new StringBuilder(ident(name)).append(' ').append(sqlType(field));
-      if (field.defaultValue() != null) {
+      if (field.defaultValue() != null && !field.dynamicDefault()) {
         column.append(" DEFAULT ").append(defaultSql(field));
       }
       // A file arrives after its row, so the upload keeps it required instead of the column.
@@ -156,6 +156,16 @@ public final class DdlGenerator {
       }
       columns.add(column.toString());
     }
+    for (List<String> key : entity.uniques()) {
+      columns.add(
+          "CONSTRAINT "
+              + constraint(uniqueName(entity, key, names))
+              + " UNIQUE ("
+              + key.stream()
+                  .map(field -> ident(names.getOrDefault(field, field)))
+                  .collect(Collectors.joining(", "))
+              + ")");
+    }
     return "CREATE TABLE " + ident(entity.name()) + " (" + String.join(", ", columns) + ")";
   }
 
@@ -177,6 +187,17 @@ public final class DdlGenerator {
         continue;
       }
       String name = names.getOrDefault(field.name(), field.name());
+      if (field.multiple()) {
+        statements.add(
+            "CREATE INDEX "
+                + ident("ix_" + entity.name() + "_" + name)
+                + " ON "
+                + ident(entity.name())
+                + " USING GIN ("
+                + ident(name)
+                + ")");
+        continue;
+      }
       statements.add(
           "ALTER TABLE "
               + ident(entity.name())
@@ -190,6 +211,22 @@ public final class DdlGenerator {
       statements.add(index(entity, name));
     }
     return statements;
+  }
+
+  // The name of the constraint of a key of several fields; a name too long for PostgreSQL ends in a
+  // hash of the fields, so the same key always has the same name.
+  public static String uniqueName(Entity entity, List<String> key, Map<String, String> names) {
+    String name =
+        "uq_"
+            + entity.name()
+            + "_"
+            + key.stream()
+                .map(field -> names.getOrDefault(field, field))
+                .collect(Collectors.joining("_"));
+    if (name.length() <= 60) {
+      return name;
+    }
+    return name.substring(0, 51) + "_" + Integer.toHexString(name.hashCode());
   }
 
   private static String index(Entity entity, String column) {
@@ -287,6 +324,9 @@ public final class DdlGenerator {
 
   // The column type of a field; a field with several values is an array of text.
   public static String sqlType(Field field) {
+    if (field.references()) {
+      return "BIGINT[]";
+    }
     return field.multiple() ? "TEXT[]" : sqlType(field.type());
   }
 

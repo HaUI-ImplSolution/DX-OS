@@ -49,6 +49,20 @@ describe("fieldUses and renameFieldIn", () => {
   });
 });
 
+describe("a key of several fields", () => {
+  const entity = { fields: { course: { type: "text" }, person: { type: "text" } }, unique: [["course", "person"]] };
+
+  it("counts as a use of each of its fields", () => {
+    expect(fieldUses(entity, "course", undefined)).toHaveLength(1);
+    expect(fieldUses(entity, "person", undefined)).toHaveLength(1);
+  });
+
+  it("follows the new name of a field", () => {
+    const next = renameFieldIn(entity, "course", "class_id", undefined);
+    expect(next.unique).toEqual([["class_id", "person"]]);
+  });
+});
+
 describe("entityUses", () => {
   it("lists the fields of other entities that point at one entity", () => {
     const entities = { a: { label: "A" }, b: { label: "B", fields: { link: { to: "a" } } }, c: { fields: { x: { to: "b" } } } };

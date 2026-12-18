@@ -428,7 +428,7 @@ export default function ModelForm({ schema, value, onChange, nav, onNav, diagram
         </Group>
         <Group
           title={t("Không trùng khi ghép nhiều trường")}
-          hint={t("Mỗi khóa là một nhóm từ hai trường trở lên; hai hồ sơ không được có cùng giá trị ở cả nhóm. Hồ sơ để trống một trường của nhóm thì không bị so.")}
+          hint={t("Mỗi khóa là một nhóm từ hai trường trở lên; hai hồ sơ không được có cùng giá trị ở cả nhóm. Hồ sơ chưa có giá trị (null) ở một trường của nhóm thì không bị so; chuỗi rỗng vẫn là một giá trị.")}
           action={
             <Button size="small" disabled={keyable.length < 2} onClick={() => setKeys([...keys, keyable.slice(0, 2)])}>
               {t("Thêm khóa")}

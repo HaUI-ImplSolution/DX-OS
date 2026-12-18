@@ -12,7 +12,11 @@ import HaUI.ImplSolution.dxos.model.Model;
 import HaUI.ImplSolution.dxos.model.Model.Entity;
 import HaUI.ImplSolution.dxos.model.Model.Field;
 import HaUI.ImplSolution.dxos.model.ProcessFamily;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
+import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -23,6 +27,9 @@ import tools.jackson.databind.ObjectMapper;
 
 // The SQL a model needs.
 public final class DdlGenerator {
+
+  private static final int MAX_NAME = 60;
+  private static final int DIGEST_LENGTH = 10;
 
   public static final String REPORT_ROLE = "report_ro";
 
@@ -190,7 +197,7 @@ public final class DdlGenerator {
       if (field.multiple()) {
         statements.add(
             "CREATE INDEX "
-                + ident("ix_" + entity.name() + "_" + name)
+                + ident(indexName(entity.name(), name))
                 + " ON "
                 + ident(entity.name())
                 + " USING GIN ("
@@ -213,25 +220,42 @@ public final class DdlGenerator {
     return statements;
   }
 
-  // The name of the constraint of a key of several fields; a name too long for PostgreSQL ends in a
-  // hash of the fields, so the same key always has the same name.
+  // The name of the constraint of a key of several fields. A `$` separates the parts, as no field
+  // name has one, so two keys never get one name.
   public static String uniqueName(Entity entity, List<String> key, Map<String, String> names) {
-    String name =
+    return bounded(
         "uq_"
             + entity.name()
-            + "_"
+            + "$"
             + key.stream()
                 .map(field -> names.getOrDefault(field, field))
-                .collect(Collectors.joining("_"));
-    if (name.length() <= 60) {
+                .collect(Collectors.joining("$")));
+  }
+
+  public static String indexName(String entity, String column) {
+    return bounded("ix_" + entity + "_" + column);
+  }
+
+  // A name too long for PostgreSQL keeps its start and ends in a digest of the whole name, so one
+  // name always gives one result.
+  private static String bounded(String name) {
+    if (name.length() <= MAX_NAME) {
       return name;
     }
-    return name.substring(0, 51) + "_" + Integer.toHexString(name.hashCode());
+    try {
+      byte[] digest =
+          MessageDigest.getInstance("SHA-256").digest(name.getBytes(StandardCharsets.UTF_8));
+      return name.substring(0, MAX_NAME - DIGEST_LENGTH - 1)
+          + "_"
+          + HexFormat.of().formatHex(digest).substring(0, DIGEST_LENGTH);
+    } catch (NoSuchAlgorithmException e) {
+      throw new IllegalStateException("SHA-256 is not available", e);
+    }
   }
 
   private static String index(Entity entity, String column) {
     return "CREATE INDEX "
-        + ident("ix_" + entity.name() + "_" + column)
+        + ident(indexName(entity.name(), column))
         + " ON "
         + ident(entity.name())
         + " ("
@@ -279,9 +303,9 @@ public final class DdlGenerator {
     body.append("ALTER INDEX IF EXISTS ")
         .append(ident(model.schema()))
         .append('.')
-        .append(ident("ix_" + prefix + from))
+        .append(ident(indexName(entity.name(), from)))
         .append(" RENAME TO ")
-        .append(ident("ix_" + prefix + to))
+        .append(ident(indexName(entity.name(), to)))
         .append("; END $$");
     return body.toString();
   }

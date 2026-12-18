@@ -177,7 +177,8 @@ entities:
 | `user` | `me` | The person signed in when the record is created |
 
 - It only fills new records whose sender does not send the field; an empty value (`null`) leaves the field empty.
-- Existing records are not filled; adding a required field of these types to a table that already has rows is refused in the plan with the number of rows.
+- Existing records are not filled; adding a required field whose `default` is `today`, `now` or `me` to a table that already has rows is refused in the plan with the number of rows.
+- To add a required `date` field to a table that already has rows, declare a fixed date as its `default`; the existing records take that date.
 - Fields of other types still take a fixed value such as `default: 0` or `default: Mới`.
 
 **`user`**
@@ -264,7 +265,7 @@ signup:
   unique: [[person, round]]
 ```
 
-- Two records cannot hold the same values in all the fields of a key; a record that leaves a field of the key empty is not compared.
+- Two records cannot hold the same values in all the fields of a key; a record with no value (`null`) in a field of the key is not compared, while an empty string is still a value.
 - A breach is refused with the error on the first field of the key: `already exists with the same <the other fields>`.
 - A key holds only fields with one value that the sender gives: no multiple-value field, calculated field (`formula`, `rollup`, `copy`), `file` or `boolean`.
 - Each entity has at most 10 keys.

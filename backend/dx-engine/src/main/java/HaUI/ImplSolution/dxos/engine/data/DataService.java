@@ -92,7 +92,6 @@ public class DataService {
   // The most characters a text field takes, so one value cannot be megabytes long.
   private static final int MAX_TEXT_LENGTH = 10_000;
   private static final int MAX_PAGE_SIZE = 200;
-  private static final int MAX_REFERENCES = 200;
   private static final int DEFAULT_PAGE_SIZE = 20;
   private static final int QUERY_TIMEOUT_MS = 10_000;
   private static final Set<String> SYSTEM_COLUMNS =
@@ -1322,7 +1321,7 @@ public class DataService {
       return Optional.ofNullable(line.get(title)).map(String::valueOf);
     }
     return entity.fields().values().stream()
-        .filter(field -> field.type() == FieldType.REFERENCE)
+        .filter(field -> field.type() == FieldType.REFERENCE && !field.multiple())
         .filter(field -> !field.name().equals(entity.ownerVia()) && line.get(field.name()) != null)
         .findFirst()
         .flatMap(field -> shownName(model, field, line.get(field.name())));
@@ -1897,9 +1896,9 @@ public class DataService {
     return (String) rows.get(0).get("status");
   }
 
-  // A user field holds the id of a Keycloak user. Only the values being written are looked up, each
-  // id once, so a value the record already holds is never checked again.
   // The records a field with several references names must all exist, as nothing else holds them.
+  // They stay locked until the transaction ends, so a delete of one of them waits for this write
+  // and then finds it listed.
   private void requireExistingRecords(Model model, Entity entity, Map<String, Object> values) {
     Map<String, String> errors = new LinkedHashMap<>();
     values.forEach(
@@ -1909,14 +1908,17 @@ public class DataService {
             return;
           }
           List<Long> ids = idsOf(literal);
-          Integer found =
-              jdbc.queryForObject(
-                  "SELECT count(*) FROM "
+          if (ids.isEmpty()) {
+            return;
+          }
+          List<Long> found =
+              jdbc.queryForList(
+                  "SELECT id FROM "
                       + table(model, model.entities().get(field.to()))
-                      + " WHERE id = ANY(CAST(:ids AS BIGINT[]))",
+                      + " WHERE id = ANY(CAST(:ids AS BIGINT[])) ORDER BY id FOR KEY SHARE",
                   new MapSqlParameterSource("ids", literal),
-                  Integer.class);
-          if (found == null || found != ids.size()) {
+                  Long.class);
+          if (found.size() != ids.size()) {
             errors.put(name, "refers to a record that does not exist");
           }
         });
@@ -1932,6 +1934,8 @@ public class DataService {
         : Arrays.stream(inner.split(",")).map(Long::valueOf).toList();
   }
 
+  // A user field holds the id of a Keycloak user. Only the values being written are looked up, each
+  // id once, so a value the record already holds is never checked again.
   private void requireExistingUsers(Entity entity, Map<String, Object> values) {
     Map<String, Boolean> known = new LinkedHashMap<>();
     Map<String, String> errors = new LinkedHashMap<>();
@@ -2365,8 +2369,8 @@ public class DataService {
     if (!(value instanceof List<?> listed)) {
       throw new IllegalArgumentException("must be a list of record ids");
     }
-    if (listed.size() > MAX_REFERENCES) {
-      throw new IllegalArgumentException("must list at most " + MAX_REFERENCES + " records");
+    if (listed.size() > Field.MAX_REFERENCES) {
+      throw new IllegalArgumentException("must list at most " + Field.MAX_REFERENCES + " records");
     }
     Set<Long> ids = new LinkedHashSet<>();
     for (Object item : listed) {

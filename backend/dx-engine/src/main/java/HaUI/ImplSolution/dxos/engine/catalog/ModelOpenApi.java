@@ -644,7 +644,9 @@ public class ModelOpenApi {
                 new IntegerSchema()
                     .format("int64")
                     .description("The id of a record of " + field.reference());
-            yield field.multiple() ? new ArraySchema().items(id).uniqueItems(true) : id;
+            yield field.multiple()
+                ? new ArraySchema().items(id).uniqueItems(true).maxItems(Model.Field.MAX_REFERENCES)
+                : id;
           }
           case "user" -> new StringSchema().description("The id of an account");
           case "code" -> code(field);

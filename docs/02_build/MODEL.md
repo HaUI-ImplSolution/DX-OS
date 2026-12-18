@@ -177,7 +177,8 @@ entities:
 | `user` | `me` | Người đang đăng nhập khi tạo hồ sơ |
 
 - Chỉ điền cho hồ sơ mới mà người nộp không gửi trường này; gửi giá trị rỗng (`null`) thì trường để trống.
-- Hồ sơ đã có không được điền; thêm trường bắt buộc có kiểu này vào bảng đã có dòng thì kế hoạch bị từ chối và nêu số dòng.
+- Hồ sơ đã có không được điền; thêm trường bắt buộc có `default` là `today`, `now` hoặc `me` vào bảng đã có dòng thì kế hoạch bị từ chối và nêu số dòng.
+- Muốn thêm trường `date` bắt buộc vào bảng đã có dòng, khai một ngày cố định làm `default`; hồ sơ cũ nhận ngày đó.
 - Trường kiểu khác vẫn nhận giá trị cố định như `default: 0` hay `default: Mới`.
 
 **`user`**
@@ -264,7 +265,7 @@ signup:
   unique: [[person, round]]
 ```
 
-- Hai hồ sơ không được có cùng giá trị ở mọi trường của một khóa; hồ sơ để trống một trường của khóa thì không bị so.
+- Hai hồ sơ không được có cùng giá trị ở mọi trường của một khóa; hồ sơ chưa có giá trị (`null`) ở một trường của khóa thì không bị so, còn chuỗi rỗng vẫn là một giá trị.
 - Vi phạm bị từ chối với lỗi ở trường đầu của khóa: `already exists with the same <các trường còn lại>`.
 - Khóa chỉ gồm trường một giá trị do người nộp nhập: không dùng trường nhiều giá trị, trường tính (`formula`, `rollup`, `copy`), `file` hay `boolean`.
 - Mỗi loại hồ sơ có tối đa 10 khóa.

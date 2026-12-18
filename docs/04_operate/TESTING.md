@@ -445,6 +445,15 @@ Kiểm bằng đúng các lệnh và thao tác trong tài liệu.
     - Trình soạn mô hình: mục Thông tin chung của loại hồ sơ có "Không trùng khi ghép nhiều trường" thêm và xóa khóa; trường `reference` có ô "Chọn nhiều hồ sơ"; trường `datetime` và `user` có ô điền sẵn; trường `date` nhận `today`.
     - Mô hình đã có hai `signup` cùng `course` và người, thêm `unique: [[course, person]]` rồi xem kế hoạch: mức `MIGRATION`, nêu `UNIQUE_KEY` với số dòng, áp dụng bị từ chối cho đến khi sửa dữ liệu.
     - Thêm trường `date` bắt buộc có `default: today` vào bảng đã có dòng: kế hoạch nêu `NEW_REQUIRED` với số dòng.
+    - Hai khóa mà tên trường nối vào nhau, như `[a_b, c]` và `[a, b_c]` cùng một loại hồ sơ, cùng áp dụng được; một trường `a_b_c` có `unique: true` đi cùng cũng được.
+    - Loại hồ sơ và trường `reference` nhiều hồ sơ đều dài 40 ký tự vẫn áp dụng được.
+    - Loại hồ sơ con (`owner_via`) có trường `reference` nhiều hồ sơ nhưng không có trường `text`: tạo, sửa và xóa dòng đều không lỗi.
+    - Tạo một `signup` nêu `friends` có `course` X trong lúc xóa chính `course` X: một trong hai bị từ chối (`400` hoặc `409`), không để lại id không có thật trong `friends`.
+    - Mô hình đã có hai dòng cùng `a`, thêm trường `b` có `default: Y` cùng `unique: [[a, b]]`: kế hoạch nêu `UNIQUE_KEY` với số dòng trùng.
+    - Mô hình của một `date` có `min` ở tương lai và `default: today`: tạo hồ sơ không gửi ngày bị `400` ở trường đó.
+    - OpenAPI của mô hình ghi `maxItems: 200` cho trường `reference` nhiều hồ sơ; một danh sách dài hơn 200 id bị `400`.
+    - Danh sách có hơn 200 id khác nhau ở cột nhiều hồ sơ vẫn hiện đủ chip.
+    - Trình soạn: đổi tên một trường nằm trong khóa ghép thì khóa đổi theo; xóa trường đó thì hộp xác nhận nêu "Khóa không trùng nhiều trường".
 
 57. **Chạy thử bản nháp** (trang Bản nháp): bấm vào một dòng bản nháp có quy trình, mở tab Chạy thử và bấm Chạy thử.
     Làm theo các bước gợi ý: tạo hồ sơ với vai người nộp, rồi bấm hành động với vai xử lý; câu trả lời nêu trạng thái mới, vai không có quyền thì bị từ chối.

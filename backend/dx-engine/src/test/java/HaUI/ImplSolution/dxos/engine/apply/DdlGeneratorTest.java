@@ -217,7 +217,7 @@ class DdlGeneratorTest {
             "      a: {type: text}\n      b: {type: text}\n      d: {type: date, default: today}\n",
             "    unique: [[a, b]]\n");
 
-    assertTrue(ddl.contains("CONSTRAINT \"uq_item_a_b\" UNIQUE (\"a\", \"b\")"), ddl);
+    assertTrue(ddl.contains("CONSTRAINT \"uq_item$a$b\" UNIQUE (\"a\", \"b\")"), ddl);
     assertFalse(ddl.contains("DEFAULT 'today'"), ddl);
   }
 
@@ -228,5 +228,33 @@ class DdlGeneratorTest {
     assertTrue(ddl.contains("\"p\" BIGINT[]"), ddl);
     assertTrue(ddl.contains("USING GIN"), ddl);
     assertFalse(ddl.contains("FOREIGN KEY (\"p\")"), ddl);
+  }
+
+  @Test
+  void keysWhoseFieldNamesRunTogetherGetNamesOfTheirOwn() {
+    String ddl =
+        ddl(
+            "      a: {type: text}\n      b: {type: text}\n      c: {type: text}\n"
+                + "      a_b: {type: text}\n      b_c: {type: text}\n      a_b_c: {type: text, unique: true}\n",
+            "    unique: [[a_b, c], [a, b_c]]\n");
+
+    assertTrue(ddl.contains("\"uq_item$a_b$c\""), ddl);
+    assertTrue(ddl.contains("\"uq_item$a$b_c\""), ddl);
+    assertTrue(ddl.contains("\"uq_item_a_b_c\""), ddl);
+  }
+
+  @Test
+  void aNameTooLongForPostgresEndsInADigestAndStaysApart() {
+    String entity = "e".repeat(40);
+    String first = "f".repeat(39) + "1";
+    String second = "f".repeat(39) + "2";
+
+    String one = DdlGenerator.indexName(entity, first);
+    String two = DdlGenerator.indexName(entity, second);
+
+    assertTrue(one.length() <= 63, one);
+    assertTrue(!one.equals(two), one + " " + two);
+    assertEquals(one, DdlGenerator.indexName(entity, first));
+    assertEquals("ix_item_a", DdlGenerator.indexName("item", "a"));
   }
 }

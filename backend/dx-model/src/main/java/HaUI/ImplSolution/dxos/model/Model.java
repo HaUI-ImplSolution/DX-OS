@@ -220,6 +220,8 @@ public record Model(
     public static final String TODAY = "today";
     public static final String NOW = "now";
     public static final String ME = "me";
+    // The most records one field with several references lists.
+    public static final int MAX_REFERENCES = 200;
 
     // Whether the default is worked out when a record is created, not a value kept in the column.
     public boolean dynamicDefault() {

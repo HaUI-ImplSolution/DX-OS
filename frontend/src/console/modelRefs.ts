@@ -11,6 +11,7 @@ const nameOf = (entities: Rec, key: string) => text(rec(entities[key]).label) ||
 export function fieldUses(entity: Rec, field: string, family: Family | undefined): string[] {
   const uses: string[] = [];
   if (entity.owner_via === field) uses.push(t("Kế thừa quyền từ hồ sơ liên quan"));
+  if (list(entity.unique).some((key) => texts(key).includes(field))) uses.push(t("Khóa không trùng nhiều trường"));
   Object.entries(rec(entity.fields)).forEach(([name, raw]) => {
     if (name !== field && mentions(rec(raw).required_when, field)) uses.push(t("Trường dữ liệu {name}: điều kiện bắt buộc", { name }));
     if (name !== field && mentions(rec(raw).valid_when, field)) uses.push(t("Trường dữ liệu {name}: điều kiện hợp lệ", { name }));
@@ -137,6 +138,7 @@ export function renameFieldIn(entity: Rec, from: string, to: string, family: Fam
   );
   const next: Rec = { fields: renameKey(fields, from, to) };
   if (entity.owner_via === from) next.owner_via = to;
+  if (entity.unique !== undefined) next.unique = list(entity.unique).map((key) => texts(key).map((name) => swap(name, from, to)));
   if (entity.process) {
     const process = { ...rec(entity.process) };
     const booking = rec(process.booking);

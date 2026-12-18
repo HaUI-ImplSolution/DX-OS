@@ -150,6 +150,7 @@ A token issued to the client of the model authoring service (`dxos-authoring`) m
 - Each field also has `multiple`, `min`, `max`, `pattern`, `requiredWhen` and `validWhen` (`{field, op, value}`, with `value` as `{field}` when it compares with another field; a condition joined by `and` or `or` is `{op, conditions}`), `formula`, `rollup` and `copy` (the declared text) when the model file declares them; a field with `formula`, `rollup` or `copy` is read-only.
 - Each entity has `ui` (`icon`, `menu`, `list`, `form`, `hints`) when declared.
 - Each entity has `uniques`: the keys of several fields whose values together occur once, each key an array of field names; empty when none is declared.
+- Each entity with a workflow returns `processVersion` for new records and `processVersions` for the rules of the versions that still have open records.
 - `process.effects.asynchronous=true` means the effect was only put into the outbox and its completion is not yet confirmed outside.
 
 **The OpenAPI of a model**

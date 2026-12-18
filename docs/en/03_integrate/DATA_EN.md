@@ -31,7 +31,7 @@ Operators by type of field:
 
 - A `boolean` field compares only for equality.
 - A `date` field compares for equality and has `gte` and `lte`, for example `filter.date.gte=2026-01-01`.
-- A multiple-choice field accepts only `contains`.
+- A multiple-choice field and a `reference` field to several records accept only `contains`, for example `filter.friends.contains=12` with the id of a record.
 
 `q` is the words to look for:
 
@@ -42,8 +42,15 @@ Operators by type of field:
 ## Values and time
 
 - A moment is UTC time in ISO 8601 with `Z`, for example `2026-12-14T07:50:27.392854Z`.
-- A `date` field is `YYYY-MM-DD`; a `boolean` field is `true` or `false`; a multiple-choice field is an array of strings.
+- A `date` field is `YYYY-MM-DD`; a `boolean` field is `true` or `false`; a multiple-choice field is an array of strings; a `reference` field to several records is an array of ids, at most 200.
+- A `formula`, `rollup` or `copy` field is read-only: the record comes back with the value the server worked out, and a value that is sent is refused.
 - A record comes back with `webUrl`, the page of the record on the web interface ([see](./EXTENSIONS_EN.md#links-to-the-dx-os-web-interface)); it is absent when you run `dxos start --core`.
+
+## Create a record with lines and files
+
+- The lines of a record (child records with no workflow) go along in `_lines`: at most 200 lines a request, all written in one transaction.
+- Files that go along are sent as `multipart/form-data` to the same address, with `record` as the JSON string.
+- The full shape is in [Writing a record with its lines and files](../02_build/MODEL_EN.md#writing-a-record-with-its-lines-and-files).
 
 ## Edit a record
 

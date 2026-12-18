@@ -12,9 +12,16 @@ A file written in the older style still runs, and a command moves it to the new 
 |---|---|
 | Readable record codes | A code pattern of a prefix, the year and a running number; each record gets its own code, even when many people submit at once |
 | Data rules | True/false, dates, multiple choices, limits, string patterns and required-when conditions are declared in the file; the database refuses wrong values too |
+| Prefilled values | The day and time a record is created and the person signed in are filled in, so the sender does not type them |
+| No repeats across fields | Declare two to five fields that must not repeat together, such as one signup per person for each round; the plan tells how many rows already repeat |
+| Choose several records | One record names several other records, such as the people taking part; a record that is still named cannot be deleted |
+| Computed fields | A value worked out from other fields, added up from child lines or copied from a related record; the server fills it and people cannot edit it |
+| Records with several lines | One form takes all the lines at once; the lines are printed in papers, written to the history and exported with the CSV |
+| Compare two fields | A condition can compare two fields of the same record, such as an end date that is not before the start date |
 | Customizable workflows | Three ready templates (approval, a task to handle, a booking by time slot with a capacity check), add or remove steps, give them to a role, or declare your own |
-| Rules of a step | A step can open only when the record meets a condition; refusing and returning need a reason; nobody approves their own record |
-| Change the business with data in place | Preview the impact, see risk warnings, keep data when renaming and go back to the previous version |
+| Rules of a step | A step can open only when the record meets a condition; refusing and returning need a reason; nobody approves their own record; an action that asks for a field that is still empty shows a dimmed button that names the field |
+| Handler named in the record | An action reserved for the person named in a field of the record, or one that needs two or more parties to agree before the record moves |
+| Change the business with data in place | Preview the impact, see risk warnings, keep data when renaming and go back to the previous version; records still open finish under the workflow rules they were submitted with |
 
 ## Authoring a model without writing the file
 
@@ -25,6 +32,7 @@ The administrator describes the model in words; the one who applies it is always
 | Describe it in words | In the control panel the AI asks about what is missing, checks the file and saves it as a draft; it can create a new model or edit a running one |
 | Your own AI assistant | Connect the assistant on your machine to the install to author; see or cut the connection in the control panel |
 | Review before applying | A summary in words, what was left out, the workflow drawn, the permission table and the impact on data |
+| Trial run and test scenarios | Run a draft on a temporary copy as each role without touching real records; a test scenario travels with the model and can run before it is applied |
 | Ask the AI to review a draft | An independent pass points out what looks doubtful against what was asked; the warnings are for reference only |
 | AI is optional | Without an AI service the platform runs in full; when one is set up, the screen says where the content is sent and the connection can be tested |
 
@@ -43,6 +51,7 @@ The administrator describes the model in words; the one who applies it is always
 |---|---|
 | Reporting outward | Every change of a record goes to a web address or a chat channel (Mattermost, Slack), signed so the receiver can check it and sent again when the receiver fails |
 | Open to outside applications | Each model has its own API document that follows the model; an outside service registers with exactly one role and its own secret; an interface on another domain signs users in with OIDC (Authorization Code with PKCE) |
+| Try the API | The documentation site shows the OpenAPI description of the core and sends a request to your own installation |
 | A control panel for deployers | Ready templates, a model editor (write the file or build it in a form with a workflow diagram), drafts, plan preview, apply, history, user management and record statistics |
 | Import from a spreadsheet | One command turns the rows of a CSV file into records, each through the full permissions, rules and workflow; a wrong row is reported with its reason; sending the same file again creates no duplicates |
 | Device readings over MQTT (optional) | Add a broker and a small bridge; a message becomes a record through the right permissions and workflow; sent twice it makes one record, and if the core stops the messages are kept |
@@ -58,6 +67,7 @@ The administrator describes the model in words; the one who applies it is always
 | View by status, search and export | A list of a workflow can be viewed as a table by status; search by words without typing accents; export CSV with exactly what the viewer may see |
 | An inbox that updates itself | When a record changes, the open inbox, list and detail page refresh themselves; submitters see the records they sent in the inbox |
 | Try it at once | One command creates a trial account for each role and sample records in several states |
+| Retire a model | A retired model can still be read but not written; reopening moves the deadlines by the time it was retired; remove it when it is no longer needed, and its history stays |
 | Simple install and operation | One command to install, one to run; checkable backups, services restart themselves, attachments are scanned for malware, and operating metrics are readable by the monitoring tool you already have |
 | Single sign-on | Through Keycloak; administrators can be required to enter a one-time code |
 | [Business assistant](../../../assistant/README.md) (Vietnamese) | An AI model the team trained itself, running with the install; it reads the content of a record to suggest how to fill it in, with the words it relied on, and points out records to review; the user confirms before saving |

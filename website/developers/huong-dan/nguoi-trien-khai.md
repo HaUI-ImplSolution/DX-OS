@@ -60,6 +60,26 @@ Thêm một nghiệp vụ mới là thêm một tệp mô hình; cách viết �
 - Từ dòng lệnh dùng `dxos plan <tệp>` và `dxos apply <tệp>`.
 - Muốn tệp mô hình nằm trong git và tự được đối chiếu với hệ thống đang chạy thì dùng `dxos gitops`.
 
+## Thử trước khi áp dụng
+
+1. Ở trang **Bản nháp**, bấm vào một bản nháp có quy trình rồi mở tab **Chạy thử**.
+   DX-OS dựng một bản tạm để bạn tạo hồ sơ và bấm hành động với từng vai; hồ sơ và lịch sử thật không bị đụng tới.
+2. Ở tab **Kịch bản**, chạy kịch bản kiểm của mô hình, là tệp mô tả các bước gọi API và điều kiện đạt của từng bước.
+3. Chọn **Chạy kịch bản kiểm trước khi áp dụng** nếu muốn kịch bản sai thì chưa áp dụng gì.
+
+- Tám mẫu có quy trình đã kèm kịch bản.
+- Cách viết kịch bản và lệnh `dxos model test` ở [Viết tệp mô hình](../tai-lieu/viet-mo-hinh.md#chạy-thử-và-kịch-bản-kiểm).
+
+## Ngừng dùng và gỡ một mô hình
+
+- Ở trang **Mô hình**, **Ngừng dùng** làm mô hình chỉ đọc được; **Mở lại** cho ghi trở lại và dời hạn xử lý đúng thời gian đã ngừng.
+- **Gỡ hẳn** chỉ có ở mô hình đã ngừng dùng và phải gõ đúng tên mô hình.
+
+> [!WARNING]
+> Gỡ hẳn không hoàn tác được: xuất dữ liệu cần giữ trước. Lịch sử thay đổi và nhật ký audit được giữ lại.
+
+Chi tiết ở [Viết tệp mô hình](../tai-lieu/viet-mo-hinh.md#ngừng-dùng-và-gỡ-mô-hình).
+
 ## Để AI soạn mô hình
 
 - **Soạn bằng lời:** đặt địa chỉ và tên mô hình của một dịch vụ AI tương thích OpenAI trong `deploy/.env` thì trang **Mô hình** có nút **Sinh mô hình từ mô tả**.

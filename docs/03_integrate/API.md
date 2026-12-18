@@ -150,6 +150,7 @@ Token cấp cho client của dịch vụ soạn mô hình (`dxos-authoring`) ch�
 - Mỗi trường có thêm `multiple`, `min`, `max`, `pattern`, `requiredWhen` và `validWhen` (`{field, op, value}`, với `value` là `{field}` khi so với một trường khác; điều kiện nối bằng `and` hoặc `or` là `{op, conditions}`), `formula`, `rollup` và `copy` (văn bản khai báo) khi tệp mô hình khai báo; trường có `formula`, `rollup` hoặc `copy` chỉ đọc.
 - Mỗi thực thể có `ui` (`icon`, `menu`, `list`, `form`, `hints`) khi khai báo.
 - Mỗi thực thể có `uniques`: danh sách các khóa không trùng ghép nhiều trường, mỗi khóa là mảng tên trường; rỗng khi không khai.
+- Mỗi thực thể có quy trình trả `processVersion` cho hồ sơ mới và `processVersions` cho luật của các phiên bản còn hồ sơ đang mở.
 - `process.effects.asynchronous=true` nghĩa là tác động được đưa vào outbox, chưa xác nhận hoàn tất bên ngoài.
 
 **OpenAPI của mô hình**

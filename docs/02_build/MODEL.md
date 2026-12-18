@@ -498,54 +498,6 @@ Khối `process` của một loại hồ sơ khai báo cách hồ sơ được x
 | `by_field` | Tên một trường `user` của hồ sơ; chỉ người ghi trong trường thực hiện hành động (mục dưới) |
 | `approvals` | Từ hai bên cùng đồng ý trước khi hồ sơ chuyển: vai hoặc `field:tên_trường` (mục dưới) |
 
-**Người xử lý theo trường: `by_field`**
-
-- Chỉ dùng cho hành động của người xử lý, và vẫn cần vai của hành động; trường chỉ chọn người trong số người giữ vai.
-- Người ghi trong trường thực hiện được; người khác cùng vai bị từ chối `403` (`NOT_DESIGNATED`) và hồ sơ không hiện ở Hộp việc của họ.
-- Trường trống, hoặc người đó đã bị khóa hay không còn giữ vai, thì mọi người giữ vai thực hiện được, nên hồ sơ không kẹt; muốn bắt buộc có người thì đặt `required: true` cho trường.
-
-**Nhiều bên đồng ý: `approvals`**
-
-```yaml
-approve: {approvals: [ACCOUNTANT, "field:manager"]}
-reject: {by_field: manager, needs_note: true}
-```
-
-- Mỗi mục là một vai hoặc `field:` kèm tên trường `user`; cần ít nhất hai mục khác nhau, và không đi cùng `by_field`.
-- Mỗi bên đồng ý bằng chính hành động này; hồ sơ chuyển sang `to` khi đủ các bên, mỗi lượt đồng ý ghi một dòng lịch sử `approval`.
-- Một người đồng ý một lần (`409`, `ALREADY_APPROVED`); người không thuộc bên nào còn chờ bị từ chối `403` (`NOT_A_PARTY`).
-- Bên `field:` là người ghi trong trường; trường trống hoặc người đó không còn giữ vai thì người giữ vai của hành động thay được.
-- Đổi người trong trường của một bên `field:` thì lượt đồng ý của bên đó bị xóa; bên mới đồng ý lại.
-- Người hợp với nhiều bên thì đồng ý cho bên theo trường trước, để các bên còn lại vẫn có người khác đảm nhận.
-- Hành động khác của cùng trạng thái, như từ chối, có hiệu lực ngay và xóa các lượt đã đồng ý; hồ sơ rời trạng thái thì các lượt cũng bị xóa.
-- Trang hồ sơ có mục **Các bên cần đồng ý** (`GET .../{id}/approvals`); Người đã đồng ý không có hồ sơ này trong Hộp việc vì hành động đó.
-- Hạn xử lý và leo thang tính theo vai.
-
-**Điều kiện `when`**
-
-- Một phép so sánh một trường với một giá trị, viết thành chuỗi `trường toán_tử giá trị`, ví dụ `when: "amount > 5000000"`.
-- Hoặc nhiều phép nối bằng `and`, `or`, `not` và ngoặc: `when: "amount > 5000000 and (kind == book or kind == pen)"`.
-- Toán tử: `==`, `!=`, `<`, `<=`, `>`, `>=`; bốn toán tử `<`, `<=`, `>`, `>=` chỉ dùng cho trường `number` và `date`.
-- Trường là `number`, `date`, `choice`, `text` hoặc `boolean` của loại hồ sơ.
-- Giá trị của `number` là số, của `date` là ngày `YYYY-MM-DD`, của `choice` là một trong `options`.
-- Hành động chỉ thực hiện được khi điều kiện đúng với hồ sơ ở lúc thực hiện.
-- Trường chưa có giá trị thì không đạt phép so sánh nào, nên `not` của phép đó là đúng.
-- Thứ tự tính: `not` trước `and`, `and` trước `or`; ngoặc đổi thứ tự.
-- Khi nối nhiều phép, giá trị có khoảng trắng, ngoặc hoặc là `and`, `or`, `not` đặt trong nháy, ví dụ `kind == "Phần mềm"`; phép đơn không cần nháy.
-- Tối đa 8 phép so sánh và ngoặc lồng tối đa 3 cấp; cú pháp sai bị từ chối kèm dòng, cột và chỗ sai.
-- `when` chỉ dùng cho hành động của người xử lý, nên không dùng được với `withdraw` và hành động của `auto_close`.
-- `when: null` bỏ điều kiện của một hành động trong họ mẫu.
-- Hành động không đạt điều kiện trả 409 `ERR_INVALID_STATE` với `data.reason` là `CONDITION_NOT_MET`.
-
-**Kiểm bằng dịch vụ ngoài `check`**
-
-- `check: <tên đích>` cho một dịch vụ riêng quyết định hành động trước khi hồ sơ chuyển trạng thái.
-- Tên đích khai trong `deploy/webhooks/targets.yml` như đích của `webhook`; tên chưa có trong tệp thì mô hình bị từ chối.
-- Dịch vụ được hỏi sau khi mọi quy tắc của quy trình đã đạt và trước khi trạng thái đổi.
-- Bị từ chối: 403 `ERR_ACTION_NOT_ALLOWED` với `data.reason` là `CHECK_DENIED` và `data.code` là mã dịch vụ trả về.
-- Dịch vụ không trả lời hoặc trả lời sai: `on_error` của đích quyết định; cách khai và giao thức ở [`INTEGRATIONS.md`](../03_integrate/INTEGRATIONS.md#kiểm-tra-trước-khi-chuyển-trạng-thái).
-- Hành động tự đóng của `auto_close` không hỏi dịch vụ.
-
 **Mở rộng họ mẫu**
 
 - Khi có `family`, mục khai báo ghi đè từng khóa của mẫu quy trình.
@@ -571,7 +523,83 @@ reject: {by_field: manager, needs_note: true}
 - Hành động của `auto_close` không được đặt `needs_note: true`, vì hệ thống không viết ghi chú.
   Tệp vi phạm bị từ chối khi kiểm; phiên bản đã lưu vi phạm chạy với `auto_close` bị bỏ và có cảnh báo (xem [`OPERATIONS.md`](../04_operate/OPERATIONS.md#mô-hình-đã-lưu-không-còn-qua-bộ-kiểm)).
 
-**Đổi quy trình khi đã có hồ sơ**
+**Ví dụ**
+
+```yaml
+process:
+  handler: [MANAGER, SELLER]
+  states:
+    todo: {label: Mới}
+    review: {label: Đang xem}
+    done: {label: Xong, terminal: true}
+  actions:
+    take: {from: todo, to: review, role: SELLER}
+    finish: {from: review, to: done, role: MANAGER, require: [amount]}
+    withdraw: {from: todo}
+```
+
+### Điều kiện `when`
+
+- Một phép so sánh một trường với một giá trị, viết thành chuỗi `trường toán_tử giá trị`, ví dụ `when: "amount > 5000000"`.
+- Hoặc nhiều phép nối bằng `and`, `or`, `not` và ngoặc: `when: "amount > 5000000 and (kind == book or kind == pen)"`.
+- Toán tử: `==`, `!=`, `<`, `<=`, `>`, `>=`; bốn toán tử `<`, `<=`, `>`, `>=` chỉ dùng cho trường `number` và `date`.
+- Trường là `number`, `date`, `choice`, `text` hoặc `boolean` của loại hồ sơ.
+- Giá trị của `number` là số, của `date` là ngày `YYYY-MM-DD`, của `choice` là một trong `options`.
+- Hành động chỉ thực hiện được khi điều kiện đúng với hồ sơ ở lúc thực hiện.
+- Trường chưa có giá trị thì không đạt phép so sánh nào, nên `not` của phép đó là đúng.
+- Thứ tự tính: `not` trước `and`, `and` trước `or`; ngoặc đổi thứ tự.
+- Khi nối nhiều phép, giá trị có khoảng trắng, ngoặc hoặc là `and`, `or`, `not` đặt trong nháy, ví dụ `kind == "Phần mềm"`; phép đơn không cần nháy.
+- Tối đa 8 phép so sánh và ngoặc lồng tối đa 3 cấp; cú pháp sai bị từ chối kèm dòng, cột và chỗ sai.
+- `when` chỉ dùng cho hành động của người xử lý, nên không dùng được với `withdraw` và hành động của `auto_close`.
+- `when: null` bỏ điều kiện của một hành động trong họ mẫu.
+- Hành động không đạt điều kiện trả 409 `ERR_INVALID_STATE` với `data.reason` là `CONDITION_NOT_MET`.
+
+Hai hành động có `when` loại trừ nhau chia hồ sơ theo giá trị một trường; hành động không có `when` luôn là lối thoát:
+
+```yaml
+states:
+  lead_approved: {label: Chờ giám đốc}
+actions:
+  lead_approve: {from: submitted, to: approved, role: LEAD, when: "amount <= 5000000"}
+  lead_forward: {from: submitted, to: lead_approved, role: LEAD, when: "amount > 5000000"}
+  lead_reject: {from: submitted, to: rejected, role: LEAD, needs_note: true}
+  approve: {from: lead_approved, to: approved, role: DIRECTOR}
+```
+
+### Kiểm bằng dịch vụ ngoài `check`
+
+- `check: <tên đích>` cho một dịch vụ riêng quyết định hành động trước khi hồ sơ chuyển trạng thái.
+- Tên đích khai trong `deploy/webhooks/targets.yml` như đích của `webhook`; tên chưa có trong tệp thì mô hình bị từ chối.
+- Dịch vụ được hỏi sau khi mọi quy tắc của quy trình đã đạt và trước khi trạng thái đổi.
+- Bị từ chối: 403 `ERR_ACTION_NOT_ALLOWED` với `data.reason` là `CHECK_DENIED` và `data.code` là mã dịch vụ trả về.
+- Dịch vụ không trả lời hoặc trả lời sai: `on_error` của đích quyết định; cách khai và giao thức ở [`INTEGRATIONS.md`](../03_integrate/INTEGRATIONS.md#kiểm-tra-trước-khi-chuyển-trạng-thái).
+- Hành động tự đóng của `auto_close` không hỏi dịch vụ.
+
+### Người xử lý theo trường: `by_field`
+
+- Chỉ dùng cho hành động của người xử lý, và vẫn cần vai của hành động; trường chỉ chọn người trong số người giữ vai.
+- Người ghi trong trường thực hiện được; người khác cùng vai bị từ chối `403` (`NOT_DESIGNATED`) và hồ sơ không hiện ở Hộp việc của họ.
+- Trường trống, hoặc người đó đã bị khóa hay không còn giữ vai, thì mọi người giữ vai thực hiện được, nên hồ sơ không kẹt; muốn bắt buộc có người thì đặt `required: true` cho trường.
+
+### Nhiều bên đồng ý: `approvals`
+
+```yaml
+approve: {approvals: [ACCOUNTANT, "field:manager"]}
+reject: {by_field: manager, needs_note: true}
+```
+
+- Mỗi mục là một vai hoặc `field:` kèm tên trường `user`; cần ít nhất hai mục khác nhau, và không đi cùng `by_field`.
+- Mỗi bên đồng ý bằng chính hành động này; hồ sơ chuyển sang `to` khi đủ các bên, mỗi lượt đồng ý ghi một dòng lịch sử `approval`.
+- Một người đồng ý một lần (`409`, `ALREADY_APPROVED`); người không thuộc bên nào còn chờ bị từ chối `403` (`NOT_A_PARTY`).
+- Bên `field:` là người ghi trong trường; trường trống hoặc người đó không còn giữ vai thì người giữ vai của hành động thay được.
+- Đổi người trong trường của một bên `field:` thì lượt đồng ý của bên đó bị xóa; bên mới đồng ý lại.
+- Người hợp với nhiều bên thì đồng ý cho bên theo trường trước, để các bên còn lại vẫn có người khác đảm nhận.
+- Hành động khác của cùng trạng thái, như từ chối, có hiệu lực ngay và xóa các lượt đã đồng ý; hồ sơ rời trạng thái thì các lượt cũng bị xóa.
+- Trang hồ sơ có mục **Các bên cần đồng ý** (`GET .../{id}/approvals`).
+- Người đã đồng ý không có hồ sơ này trong Hộp việc vì hành động đó.
+- Hạn xử lý và leo thang tính theo vai.
+
+### Đổi quy trình khi đã có hồ sơ
 
 - Quy trình khác mẫu gốc chạy trên BPMN riêng, sinh từ các trạng thái và hành động khai báo khi áp dụng mô hình.
 
@@ -591,33 +619,6 @@ reject: {by_field: manager, needs_note: true}
 - Nhãn, vai, `require` và các mục áp dụng ngay lấy từ phiên bản mới nhất, nên mọi hồ sơ đều thấy.
 - Trạng thái chỉ luật cũ có vẫn hiện đúng tên, và hồ sơ ở đó vẫn xử lý được.
 - Metadata của thực thể (`GET /api/v1/meta/models/{model}/entities/{entity}`) trả `processVersion` cho hồ sơ mới và `processVersions` cho luật của các phiên bản còn hồ sơ.
-
-**Ví dụ**
-
-```yaml
-process:
-  handler: [MANAGER, SELLER]
-  states:
-    todo: {label: Mới}
-    review: {label: Đang xem}
-    done: {label: Xong, terminal: true}
-  actions:
-    take: {from: todo, to: review, role: SELLER}
-    finish: {from: review, to: done, role: MANAGER, require: [amount]}
-    withdraw: {from: todo}
-```
-
-Hai hành động có `when` loại trừ nhau chia hồ sơ theo giá trị một trường; hành động không có `when` luôn là lối thoát:
-
-```yaml
-states:
-  lead_approved: {label: Chờ giám đốc}
-actions:
-  lead_approve: {from: submitted, to: approved, role: LEAD, when: "amount <= 5000000"}
-  lead_forward: {from: submitted, to: lead_approved, role: LEAD, when: "amount > 5000000"}
-  lead_reject: {from: submitted, to: rejected, role: LEAD, needs_note: true}
-  approve: {from: lead_approved, to: approved, role: DIRECTOR}
-```
 
 ### Lịch làm việc
 

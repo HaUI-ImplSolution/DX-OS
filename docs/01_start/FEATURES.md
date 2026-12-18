@@ -12,9 +12,16 @@ Tệp viết theo kiểu cũ vẫn chạy được, và có lệnh đưa lên ki
 |---|---|
 | Mã hồ sơ dễ đọc | Khuôn mã gồm tiền tố, năm và số thứ tự; mỗi hồ sơ một mã không trùng, kể cả khi nhiều người nộp cùng lúc |
 | Quy tắc dữ liệu | Đúng/sai, ngày, chọn nhiều giá trị, giới hạn, mẫu chuỗi và điều kiện bắt buộc khai ngay trong tệp; cơ sở dữ liệu cũng từ chối giá trị sai |
+| Giá trị điền sẵn | Ngày, giờ lúc tạo hồ sơ và người đang đăng nhập được điền sẵn, người nộp không phải nhập |
+| Không trùng khi ghép trường | Khai hai đến năm trường không được trùng nhau cùng lúc, như một người chỉ đăng ký một lần cho mỗi đợt; kế hoạch báo trước số dòng đang trùng |
+| Chọn nhiều hồ sơ | Một hồ sơ nêu nhiều hồ sơ khác, như những người cùng tham gia; hồ sơ còn được nêu thì không xóa được |
+| Trường tự tính | Giá trị tính từ trường khác, cộng từ các dòng con hoặc chép từ hồ sơ liên quan; máy chủ điền, người dùng không sửa |
+| Hồ sơ có nhiều dòng | Một phiếu nhập cả các dòng hàng cùng lúc; dòng được in trong giấy tờ, ghi vào lịch sử và xuất kèm CSV |
+| So sánh hai trường | Điều kiện so được hai trường của cùng hồ sơ, như ngày kết thúc không trước ngày bắt đầu |
 | Quy trình tùy biến | Ba mẫu có sẵn (phê duyệt, công việc cần xử lý, đặt chỗ theo khung giờ có kiểm sức chứa), thêm bớt bước, giao cho vai riêng, hoặc tự khai báo |
-| Luật của bước | Một bước có thể chỉ mở khi hồ sơ đạt điều kiện; từ chối và trả lại cần lý do; không ai tự duyệt hồ sơ của mình |
-| Đổi nghiệp vụ khi đã có dữ liệu | Xem trước tác động, cảnh báo rủi ro, giữ nguyên dữ liệu khi đổi tên và quay về được phiên bản trước |
+| Luật của bước | Một bước có thể chỉ mở khi hồ sơ đạt điều kiện; từ chối và trả lại cần lý do; không ai tự duyệt hồ sơ của mình; hành động đòi một trường còn thiếu thì nút mờ và nêu trường cần điền |
+| Người xử lý theo hồ sơ | Hành động dành riêng cho người được ghi trong một trường của hồ sơ, hoặc cần từ hai bên cùng đồng ý trước khi hồ sơ chuyển |
+| Đổi nghiệp vụ khi đã có dữ liệu | Xem trước tác động, cảnh báo rủi ro, giữ nguyên dữ liệu khi đổi tên và quay về được phiên bản trước; hồ sơ đang mở chạy nốt theo luật quy trình lúc được nộp |
 
 ## Soạn mô hình không cần viết tệp
 
@@ -25,6 +32,7 @@ Quản trị viên mô tả bằng lời; người bấm áp dụng luôn là qu
 | Mô tả bằng lời | Trên bảng điều khiển, AI hỏi lại chỗ thiếu, tự kiểm tệp và lưu thành bản nháp; tạo mô hình mới hoặc sửa mô hình đang chạy |
 | Trợ lý AI của chính mình | Nối trợ lý trên máy mình vào bản cài để soạn; xem hay cắt kết nối ngay trên bảng điều khiển |
 | Xem lại rồi mới áp dụng | Tóm tắt bằng lời, chỉ ra phần bị bỏ, vẽ quy trình, bảng quyền và tác động lên dữ liệu |
+| Chạy thử và kịch bản kiểm | Chạy bản nháp trên bản tạm với từng vai mà không đụng tới hồ sơ thật; kịch bản kiểm đi kèm mô hình và chạy được trước khi áp dụng |
 | Nhờ AI rà bản nháp | Một lượt đọc độc lập nêu chỗ đáng ngờ so với điều đã yêu cầu; cảnh báo chỉ để tham khảo |
 | AI là tùy chọn | Không cấu hình dịch vụ AI thì nền tảng vẫn chạy đủ; khi cấu hình, màn hình ghi rõ nội dung được gửi tới đâu và thử được kết nối |
 
@@ -43,6 +51,7 @@ Quản trị viên mô tả bằng lời; người bấm áp dụng luôn là qu
 |---|---|
 | Báo ra ngoài | Mọi thay đổi của hồ sơ tới địa chỉ web hoặc kênh chat (Mattermost, Slack), có chữ ký để bên nhận kiểm tra và được gửi lại khi bên nhận lỗi |
 | Mở cho ứng dụng bên ngoài | Mỗi mô hình có tài liệu API riêng, tự đổi theo mô hình; dịch vụ ngoài đăng ký với đúng một vai và mã bí mật riêng; giao diện ở tên miền khác đăng nhập theo chuẩn OIDC (Authorization Code với PKCE) |
+| Thử gọi API | Trang tài liệu cho xem đặc tả OpenAPI của lõi và gửi thử yêu cầu tới bản cài của bạn |
 | Bảng điều khiển cho người triển khai | Mẫu có sẵn, trình soạn mô hình (viết tệp hoặc dựng bằng form có sơ đồ quy trình), bản nháp, xem kế hoạch, áp dụng, lịch sử, quản lý người dùng và thống kê hồ sơ |
 | Nhập từ bảng tính | Một lệnh đưa các dòng CSV vào thành hồ sơ, mỗi dòng qua đủ quyền, quy tắc và quy trình; dòng sai được báo kèm lý do; gửi lại cùng tệp không tạo hồ sơ trùng |
 | Số đo thiết bị qua MQTT (tùy chọn) | Thêm một broker và một cầu nối nhỏ; bản tin thành hồ sơ qua đúng quyền và quy trình; gửi hai lần chỉ tạo một hồ sơ, và lõi ngừng thì bản tin được giữ lại |
@@ -58,6 +67,7 @@ Quản trị viên mô tả bằng lời; người bấm áp dụng luôn là qu
 | Xem theo trạng thái, tìm và xuất | Danh sách có quy trình xem được như bảng theo trạng thái; tìm theo chữ không cần gõ dấu; xuất CSV đúng phần người xem được quyền thấy |
 | Hộp việc tự cập nhật | Khi hồ sơ đổi, hộp việc, danh sách và trang chi tiết đang mở tự làm mới; người nộp xem hồ sơ mình đã gửi ngay ở hộp việc |
 | Dùng thử ngay | Một lệnh tạo tài khoản thử cho từng vai cùng hồ sơ mẫu ở nhiều trạng thái |
+| Ngừng dùng một mô hình | Mô hình vẫn đọc được nhưng không ghi; mở lại thì hạn xử lý dời đúng thời gian đã ngừng; gỡ hẳn khi không cần nữa, lịch sử vẫn giữ |
 | Cài và vận hành đơn giản | Một lệnh cài, một lệnh chạy; sao lưu kiểm được, tự khởi động lại dịch vụ, quét mã độc cho tệp đính kèm, số đo vận hành đọc bằng công cụ giám sát có sẵn của bạn |
 | Đăng nhập một lần | Qua Keycloak, có thể bắt quản trị viên nhập thêm mã một lần |
 | [Trợ lý nghiệp vụ](../../assistant/README.md) | Mô hình AI do đội tự huấn luyện, chạy cùng bản cài; đọc nội dung hồ sơ để gợi ý cách điền kèm câu chữ làm căn cứ và chỉ ra hồ sơ nên xem lại; người dùng xác nhận trước khi lưu |

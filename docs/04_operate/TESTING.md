@@ -24,7 +24,7 @@ Mức hoàn thiện của từng tính năng và bài kiểm của nó ở [`web
 | Điều kiện phát hành của bộ phân loại | `python3 tools/classifier/evaluate.py --task <task> --input tools/classifier/eval/acceptance/<task>.csv --check`; `python3 -m unittest discover -s tools/classifier/tests` | `Test the assistant` của `Assistant` |
 | Kiểu của web | `cd frontend && npx tsc --noEmit` | Workflow `Frontend` |
 | Phân tích tĩnh của web | `cd frontend && npm run lint` | Workflow `Frontend` |
-| Test đơn vị của web (Vitest, 235 test: nhà cung cấp dữ liệu (`body()` và từng lời gọi), điều kiện, xuất CSV, định dạng số và thời gian, đường dẫn của mọi lời gọi API, sơ đồ quy trình, thông báo lỗi, điều hướng của bộ dựng mô hình, nơi dùng và đổi tên của trường và vai trò, hàng của quy trình, luồng sự kiện thay đổi trực tiếp, ngôn ngữ giao diện, phiên đăng nhập và vai trò, ghi đè tệp YAML giữ nguyên chú thích, chuỗi mô tả lịch sử hồ sơ và kế hoạch áp dụng) | `cd frontend && npm test`; kèm độ phủ: `npm run coverage` | Workflow `Frontend` |
+| Test đơn vị của web (Vitest, 268 test: nhà cung cấp dữ liệu (`body()` và từng lời gọi), điều kiện, xuất CSV, định dạng số và thời gian, đường dẫn của mọi lời gọi API, sơ đồ quy trình, thông báo lỗi, điều hướng của bộ dựng mô hình, nơi dùng và đổi tên của trường và vai trò, hàng của quy trình, luồng sự kiện thay đổi trực tiếp, ngôn ngữ giao diện, phiên đăng nhập và vai trò, ghi đè tệp YAML giữ nguyên chú thích, chuỗi mô tả lịch sử hồ sơ và kế hoạch áp dụng) | `cd frontend && npm test`; kèm độ phủ: `npm run coverage` | Workflow `Frontend` |
 | Độ phủ | `python3 .github/scripts/check_coverage.py backend` sau `./mvnw verify`; `cd frontend && npm run coverage` | `Backend` (bảng ở tóm tắt của lượt chạy) và `Frontend` |
 | Giấy phép và header | `python3 .github/scripts/check_licenses.py`; `python3 .github/scripts/check_license_inventory.py check` (thêm `--maven` cho gói Maven, cần JDK 21); `pipx run --spec reuse==6.3.0 reuse lint` | `Check licenses` của `Compliance`; Maven ở `Scan backend SBOM` của `Dependencies` |
 | Văn bản giấy phép trong gói đi vào sản phẩm | `python3 .github/scripts/check_license_texts.py` (cần mạng) | `Check licenses` của `Compliance` |
@@ -415,10 +415,12 @@ Kiểm bằng đúng các lệnh và thao tác trong tài liệu.
     - Giao diện ẩn nút Từ chối với người đó, nên gọi API `POST .../actions/reject` bằng token của họ: `403` (`NOT_DESIGNATED`).
     - ACCOUNTANT bấm `approve` được một lần; hồ sơ chưa chuyển, trang hồ sơ nêu A còn chờ ở mục **Các bên cần đồng ý**.
     - Giao diện ẩn nút `approve` với ACCOUNTANT đã đồng ý, nên gọi lại API `POST .../actions/approve` bằng token của họ: `409` (`ALREADY_APPROVED`).
-    - Hộp việc của ACCOUNTANT không còn hồ sơ khi mọi hành động khác của trạng thái chỉ dành cho A; Hộp việc của A vẫn còn. Mẫu `approval` có thêm hành động `return` cho vai xử lý, nên đặt `role` của `return` về vai không phải ACCOUNTANT trước khi kiểm.
+    - Hộp việc của ACCOUNTANT không còn hồ sơ khi mọi hành động khác của trạng thái chỉ dành cho A; Hộp việc của A vẫn còn.
+      Mẫu `approval` có thêm hành động `return` cho vai xử lý, nên đặt `role` của `return` về vai không phải ACCOUNTANT trước khi kiểm.
     - A bấm `approve` thì hồ sơ chuyển và lịch sử có hai dòng `approval`.
     - Làm lại với hồ sơ khác: sau một lượt `approve`, A bấm `reject` thì hồ sơ bị từ chối và lượt đồng ý bị xóa.
-    - Người giữ vai MANAGER khác A không thấy nút Từ chối; khóa tài khoản A trong Keycloak rồi tải lại trang thì nút hiện và bấm được. Mở khóa A và tạo một hồ sơ mới đang chờ trước các phép thử tiếp theo, vì các hồ sơ trước đã đổi trạng thái.
+    - Người giữ vai MANAGER khác A không thấy nút Từ chối; khóa tài khoản A trong Keycloak rồi tải lại trang thì nút hiện và bấm được.
+      Mở khóa A và tạo một hồ sơ mới đang chờ trước các phép thử tiếp theo, vì các hồ sơ trước đã đổi trạng thái.
     - Sau một lượt `approve` của A, đổi `manager` sang người B: mục **Các bên cần đồng ý** báo bên `manager` chưa đồng ý, B đồng ý được.
     - A vừa là `manager` vừa giữ vai ACCOUNTANT bấm `approve` thì đồng ý cho bên `manager`; một ACCOUNTANT khác bấm `approve` thì hồ sơ chuyển.
 
@@ -465,7 +467,7 @@ Kiểm bằng đúng các lệnh và thao tác trong tài liệu.
     Sau khi kết thúc chạy thử, lịch sử và hàng đợi sự kiện của mô hình thật không có dòng mới và `GET /api/v1/history/verify` vẫn đạt; khởi động lại backend thì bản tạm biến mất.
     `dxos model test <tệp mô hình> <tệp kịch bản>` in từng bước và thoát `0`; kịch bản sai thì thoát `1`, `dxos apply --scenario` không áp dụng gì.
 
-58. Theo [`assistant/README.md`](../../assistant/README.md), chạy stack ở chế độ full, áp dụng một mẫu có nhiệm vụ phân loại, rồi liên kết tài khoản cán bộ.
+58. **Trợ lý nghiệp vụ:** theo [`assistant/README.md`](../../assistant/README.md), chạy stack ở chế độ full, áp dụng một mẫu có nhiệm vụ phân loại, rồi liên kết tài khoản cán bộ.
     Bấm "Rà loại hồ sơ" ở Hộp việc (nút chỉ có khi có hồ sơ đang chờ) và kiểm hồ sơ cần rà lên đầu, có màu nổi bật.
     Kiểm mỗi hồ sơ cần rà có độ tự tin theo phần trăm, và tài khoản chưa liên kết bấm rà thì được nhắc liên kết.
     Bấm "Cần rà" để mở hồ sơ, xem "Căn cứ trong hồ sơ" và xác nhận lưu đề xuất.
@@ -475,7 +477,35 @@ Kiểm bằng đúng các lệnh và thao tác trong tài liệu.
     Kiểm "Hủy liên kết" làm trợ lý không đọc được hồ sơ nữa và xóa phiên của Keycloak; `dist/rotate.js` giữ nguyên liên kết sau khi thay master key.
     Kiểm nâng cấp giữ liên kết SSO và lịch sử, không thực thi lại đề xuất cũ; sau khôi phục từ sao lưu, người dùng liên kết lại tài khoản.
 
-59. Kiểm container `assistant-control` không ra được Internet, và tắt trợ lý bằng bước 4 của `assistant/README.md` không để lại container hay route.
+59. **Cô lập của trợ lý:** kiểm container `assistant-control` không ra được Internet, và tắt trợ lý bằng bước 4 của `assistant/README.md` không để lại container hay route.
+
+60. **Hồ sơ có dòng, trường tính và điều kiện so hai trường** (stack đầy đủ, một mô hình có loại hồ sơ `item`, `claim` và `claim_line`):
+
+    ```yaml
+    claim:
+      fields:
+        title: {type: text, required: true}
+        starts: {type: date}
+        ends: {type: date, valid_when: "ends >= starts"}
+        days: {type: number, formula: "ends - starts"}
+        total: {type: number, rollup: "sum(claim_line.amount)"}
+        parts: {type: number, rollup: "count(claim_line)"}
+    claim_line:
+      owner_via: claim
+      fields:
+        claim: {type: reference, to: claim, required: true}
+        item: {type: reference, to: item}
+        price: {type: number, copy: "item.unit_price"}
+        amount: {type: number}
+    ```
+
+    - Tạo `claim` có `ends` trước `starts`: `400`, lỗi ở `ends` (`must satisfy ends >= starts`); sửa `ends` thành bốn ngày sau `starts` thì được và `days` là 4.
+    - Tạo `claim` kèm `_lines` có hai dòng `amount` 10 và 5: `total` là 15, `parts` là 2; thêm một dòng có `amount` 1 thì `total` là 16, `parts` là 3.
+    - Gửi `total` khi tạo `claim`: `400`, lỗi `is calculated by the system`.
+    - Một dòng chọn `item` có `unit_price` 7: `price` của dòng là 7; đổi `unit_price` của `item` thành 9 thì `price` của dòng vẫn là 7.
+    - Form tạo `claim` có bảng nhập dòng; trang `claim` liệt kê dòng, mục lịch sử có `lines_changed` nêu dòng thêm, đổi và xóa.
+    - Xuất CSV danh sách `claim`, chọn kèm `claim_line`: mỗi dòng con một hàng, cột của `claim` lặp lại.
+
 
 
 ## 7. Hồi quy

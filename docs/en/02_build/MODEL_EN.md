@@ -498,54 +498,6 @@ The `process` block of an entity declares how a record is handled.
 | `by_field` | The name of a `user` field of the record; only the person in the field takes the action (below) |
 | `approvals` | At least two parties that all agree before the record moves: roles or `field:name` (below) |
 
-**The handler by field: `by_field`**
-
-- Only for an action of the handler, which still needs the role of the action; the field only picks one person among the holders of the role.
-- The person in the field can take the action; another holder of the role is refused `403` (`NOT_DESIGNATED`) and the record does not show in their Inbox.
-- With the field empty, or the person disabled or no longer holding the role, every holder of the role can take it, so the record is never stuck; make the field `required: true` to insist on a person.
-
-**Several parties agree: `approvals`**
-
-```yaml
-approve: {approvals: [ACCOUNTANT, "field:manager"]}
-reject: {by_field: manager, needs_note: true}
-```
-
-- Each item is a role or `field:` with the name of a `user` field; at least two different items, and not together with `by_field`.
-- Each party agrees through this same action; the record moves to `to` when every party has, and each agreement writes an `approval` history row.
-- A person agrees once (`409`, `ALREADY_APPROVED`); a person who is no party still awaited is refused `403` (`NOT_A_PARTY`).
-- A `field:` party is the person in the field; with the field empty or the person no longer holding the role, a holder of the role of the action stands in.
-- Changing the person in the field of a `field:` party clears the agreement of that party; the new person agrees again.
-- A person who fits several parties agrees for the party named by the field first, so the others can still be met by other people.
-- Another action of the same state, such as reject, takes effect at once and clears the agreements given; the agreements are also cleared when the record leaves the state.
-- The record page has a **Parties that must agree** section (`GET .../{id}/approvals`); a person who has agreed does not have the record in the Inbox because of this action.
-- The deadline and escalation work by role.
-
-**The `when` condition**
-
-- One comparison of a field with a value, written as the string `field operator value`, for example `when: "amount > 5000000"`.
-- Or several comparisons joined with `and`, `or`, `not` and parentheses: `when: "amount > 5000000 and (kind == book or kind == pen)"`.
-- Operators: `==`, `!=`, `<`, `<=`, `>`, `>=`; the four `<`, `<=`, `>` and `>=` are only for `number` and `date` fields.
-- The field is a `number`, `date`, `choice`, `text` or `boolean` field of the entity.
-- The value of a `number` is a number, of a `date` is a day `YYYY-MM-DD`, of a `choice` is one of its `options`.
-- The action can be performed only when the condition holds for the record at the moment of performing.
-- A field without a value meets no comparison, so the `not` of that comparison is true.
-- Order of evaluation: `not` before `and`, `and` before `or`; parentheses change the order.
-- When joining several comparisons, a value with spaces, parentheses or equal to `and`, `or`, `not` goes in quotes, for example `kind == "Phần mềm"`; a single comparison needs no quotes.
-- At most 8 comparisons and parentheses nested at most 3 levels; wrong syntax is refused with the line, column and place of the error.
-- `when` is only for actions of the handler, so it cannot be used with `withdraw` and the action of `auto_close`.
-- `when: null` removes the condition of an action in a family.
-- An action that does not meet the condition returns 409 `ERR_INVALID_STATE` with `data.reason` `CONDITION_NOT_MET`.
-
-**Checking with an outside service, `check`**
-
-- `check: <target name>` lets a separate service decide the action before the record changes status.
-- The target name is declared in `deploy/webhooks/targets.yml` like the target of `webhook`; a name that is not in the file makes the model refused.
-- The service is asked after every rule of the workflow has been met and before the status changes.
-- A refused action returns 403 `ERR_ACTION_NOT_ALLOWED` with `data.reason` `CHECK_DENIED` and `data.code` the code that the service returned.
-- When the service does not answer or answers wrongly, what happens is decided by the `on_error` of the target; how to declare it and the protocol are in [DX-OS reports to outside systems](../03_integrate/INTEGRATIONS_EN.md#checking-before-a-status-change).
-- The automatic closing action of `auto_close` does not ask the service.
-
 **Extending a family**
 
 - When there is a `family`, the declared entries override the keys of the workflow template one by one.
@@ -571,7 +523,83 @@ reject: {by_field: manager, needs_note: true}
 - The action of `auto_close` must not set `needs_note: true`, because the system does not write a note.
   A file that violates this is refused on checking; a saved version that violates it runs with `auto_close` dropped and a warning (see [Install and operations](../../04_operate/OPERATIONS.md#mô-hình-đã-lưu-không-còn-qua-bộ-kiểm), Vietnamese).
 
-**Changing a workflow that has records**
+**Examples**
+
+```yaml
+process:
+  handler: [MANAGER, SELLER]
+  states:
+    todo: {label: Mới}
+    review: {label: Đang xem}
+    done: {label: Xong, terminal: true}
+  actions:
+    take: {from: todo, to: review, role: SELLER}
+    finish: {from: review, to: done, role: MANAGER, require: [amount]}
+    withdraw: {from: todo}
+```
+
+### The `when` condition
+
+- One comparison of a field with a value, written as the string `field operator value`, for example `when: "amount > 5000000"`.
+- Or several comparisons joined with `and`, `or`, `not` and parentheses: `when: "amount > 5000000 and (kind == book or kind == pen)"`.
+- Operators: `==`, `!=`, `<`, `<=`, `>`, `>=`; the four `<`, `<=`, `>` and `>=` are only for `number` and `date` fields.
+- The field is a `number`, `date`, `choice`, `text` or `boolean` field of the entity.
+- The value of a `number` is a number, of a `date` is a day `YYYY-MM-DD`, of a `choice` is one of its `options`.
+- The action can be performed only when the condition holds for the record at the moment of performing.
+- A field without a value meets no comparison, so the `not` of that comparison is true.
+- Order of evaluation: `not` before `and`, `and` before `or`; parentheses change the order.
+- When joining several comparisons, a value with spaces, parentheses or equal to `and`, `or`, `not` goes in quotes, for example `kind == "Phần mềm"`; a single comparison needs no quotes.
+- At most 8 comparisons and parentheses nested at most 3 levels; wrong syntax is refused with the line, column and place of the error.
+- `when` is only for actions of the handler, so it cannot be used with `withdraw` and the action of `auto_close`.
+- `when: null` removes the condition of an action in a family.
+- An action that does not meet the condition returns 409 `ERR_INVALID_STATE` with `data.reason` `CONDITION_NOT_MET`.
+
+Two actions with mutually exclusive `when` split records by the value of a field; an action without `when` is always the way out:
+
+```yaml
+states:
+  lead_approved: {label: Chờ giám đốc}
+actions:
+  lead_approve: {from: submitted, to: approved, role: LEAD, when: "amount <= 5000000"}
+  lead_forward: {from: submitted, to: lead_approved, role: LEAD, when: "amount > 5000000"}
+  lead_reject: {from: submitted, to: rejected, role: LEAD, needs_note: true}
+  approve: {from: lead_approved, to: approved, role: DIRECTOR}
+```
+
+### Checking with an outside service, `check`
+
+- `check: <target name>` lets a separate service decide the action before the record changes status.
+- The target name is declared in `deploy/webhooks/targets.yml` like the target of `webhook`; a name that is not in the file makes the model refused.
+- The service is asked after every rule of the workflow has been met and before the status changes.
+- A refused action returns 403 `ERR_ACTION_NOT_ALLOWED` with `data.reason` `CHECK_DENIED` and `data.code` the code that the service returned.
+- When the service does not answer or answers wrongly, what happens is decided by the `on_error` of the target; how to declare it and the protocol are in [DX-OS reports to outside systems](../03_integrate/INTEGRATIONS_EN.md#checking-before-a-status-change).
+- The automatic closing action of `auto_close` does not ask the service.
+
+### The handler by field: `by_field`
+
+- Only for an action of the handler, which still needs the role of the action; the field only picks one person among the holders of the role.
+- The person in the field can take the action; another holder of the role is refused `403` (`NOT_DESIGNATED`) and the record does not show in their Inbox.
+- With the field empty, or the person disabled or no longer holding the role, every holder of the role can take it, so the record is never stuck; make the field `required: true` to insist on a person.
+
+### Several parties agree: `approvals`
+
+```yaml
+approve: {approvals: [ACCOUNTANT, "field:manager"]}
+reject: {by_field: manager, needs_note: true}
+```
+
+- Each item is a role or `field:` with the name of a `user` field; at least two different items, and not together with `by_field`.
+- Each party agrees through this same action; the record moves to `to` when every party has, and each agreement writes an `approval` history row.
+- A person agrees once (`409`, `ALREADY_APPROVED`); a person who is no party still awaited is refused `403` (`NOT_A_PARTY`).
+- A `field:` party is the person in the field; with the field empty or the person no longer holding the role, a holder of the role of the action stands in.
+- Changing the person in the field of a `field:` party clears the agreement of that party; the new person agrees again.
+- A person who fits several parties agrees for the party named by the field first, so the others can still be met by other people.
+- Another action of the same state, such as reject, takes effect at once and clears the agreements given; the agreements are also cleared when the record leaves the state.
+- The record page has a **Parties that must agree** section (`GET .../{id}/approvals`).
+- A person who has agreed does not have the record in the Inbox because of this action.
+- The deadline and escalation work by role.
+
+### Changing a workflow that has records
 
 - A workflow that differs from the base template runs on its own BPMN, generated from the declared states and actions when the model is applied.
 
@@ -591,33 +619,6 @@ reject: {by_field: manager, needs_note: true}
 - Labels, roles, `require` and the other items that apply at once come from the newest version, so every record sees them.
 - A state that only the old rules have still shows with its name, and records in it can still be handled.
 - The entity metadata (`GET /api/v1/meta/models/{model}/entities/{entity}`) returns `processVersion` for new records and `processVersions` for the rules of the versions that still have records.
-
-**Examples**
-
-```yaml
-process:
-  handler: [MANAGER, SELLER]
-  states:
-    todo: {label: Mới}
-    review: {label: Đang xem}
-    done: {label: Xong, terminal: true}
-  actions:
-    take: {from: todo, to: review, role: SELLER}
-    finish: {from: review, to: done, role: MANAGER, require: [amount]}
-    withdraw: {from: todo}
-```
-
-Two actions with mutually exclusive `when` split records by the value of a field; an action without `when` is always the way out:
-
-```yaml
-states:
-  lead_approved: {label: Chờ giám đốc}
-actions:
-  lead_approve: {from: submitted, to: approved, role: LEAD, when: "amount <= 5000000"}
-  lead_forward: {from: submitted, to: lead_approved, role: LEAD, when: "amount > 5000000"}
-  lead_reject: {from: submitted, to: rejected, role: LEAD, needs_note: true}
-  approve: {from: lead_approved, to: approved, role: DIRECTOR}
-```
 
 ### Working calendars
 

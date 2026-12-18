@@ -60,6 +60,26 @@ Adding a new business means adding a model file; how to write it is in [Writing 
 - From the command line use `dxos plan <file>` and `dxos apply <file>`.
 - To keep the model files in git and have them compared with the running system automatically, use `dxos gitops`.
 
+## Try before you apply {#thử-trước-khi-áp-dụng}
+
+1. On the **Drafts** page, click a draft that has a workflow and open the **Try it** tab.
+   DX-OS builds a temporary copy so you can create records and click actions as each role; the real records and history are not touched.
+2. On the **Scenario** tab, run the test scenario of the model: a file that describes the API calls and the condition each step must meet.
+3. Select **Run the test scenario before applying** if a failing scenario should stop the apply.
+
+- The eight templates that have a workflow come with a scenario.
+- How to write a scenario and the `dxos model test` command are in [Writing a model file](../tai-lieu/viet-mo-hinh.md#chạy-thử-và-kịch-bản-kiểm).
+
+## Retire or remove a model {#ngừng-dùng-và-gỡ-một-mô-hình}
+
+- On the **Model** page, **Retire** makes the model read-only; **Reopen** lets it be written again and moves the deadlines by the time it was retired.
+- **Remove** is only on a retired model and needs the exact name of the model.
+
+> [!WARNING]
+> Removing cannot be undone: export what you need to keep first. The history of changes and the audit log stay.
+
+Details in [Writing a model file](../tai-lieu/viet-mo-hinh.md#ngừng-dùng-và-gỡ-mô-hình).
+
 ## Letting AI write the model {#để-ai-soạn-mô-hình}
 
 - **In words:** set the address and model name of an OpenAI-compatible AI service in `deploy/.env` and the **Model** page gets the **Generate a model from a description** button.

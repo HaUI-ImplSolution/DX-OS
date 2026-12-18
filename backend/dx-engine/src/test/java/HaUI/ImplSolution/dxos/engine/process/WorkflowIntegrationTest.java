@@ -102,6 +102,20 @@ class WorkflowIntegrationTest {
             title: {type: text, label: Tiêu đề, required: true}
           access: {STUDENT: own, OFFICER: all}
           process: {family: work_item, handler: OFFICER, auto_close: 7d}
+        memo:
+          label: Tờ trình
+          fields:
+            title: {type: text, label: Tiêu đề, required: true}
+            manager: {type: user, label: Quản lý}
+          access: {STUDENT: own, OFFICER: all, SUPERVISOR: all}
+          process:
+            handler: [OFFICER, SUPERVISOR]
+            states:
+              todo: {label: Mới}
+              done: {label: Xong, terminal: true}
+            actions:
+              pick: {from: todo, to: done, role: OFFICER, by_field: manager}
+              sign: {from: todo, to: done, approvals: [OFFICER, SUPERVISOR]}
       """;
 
   @Container
@@ -115,6 +129,7 @@ class WorkflowIntegrationTest {
   private static Model model;
   private static Model.Entity request;
   private static Model.Entity ticket;
+  private static Model.Entity memo;
   private static DataService data;
   private static ModelRegistry registry;
   private static OverdueSweep overdue;
@@ -181,6 +196,7 @@ class WorkflowIntegrationTest {
     model = ModelParser.parse(YAML);
     request = model.entities().get("request");
     ticket = model.entities().get("ticket");
+    memo = model.entities().get("memo");
     jdbc.execute(
         "DO $$ BEGIN CREATE ROLE report_ro; EXCEPTION WHEN duplicate_object THEN NULL; END $$");
     jdbc.execute(DdlGenerator.createSchema(model));
@@ -240,9 +256,21 @@ class WorkflowIntegrationTest {
           .addClasspathResource("processes/" + name + ".bpmn20.xml")
           .deploy();
     }
+    String memoKey = memo.process().processKey(model.name(), memo.name());
+    engine
+        .getRepositoryService()
+        .createDeployment()
+        .addString(
+            memoKey + ".bpmn20.xml",
+            ProcessBpmnGenerator.generate(memoKey, memo.label(), memo.process().definition()))
+        .deploy();
     ProcessService process =
         new ProcessService(engine.getRuntimeService(), engine.getTaskService(), status, false);
     autoClose = new AutoCloseSweep(jdbc, registry, lock, process, publisher, chain, transactions);
+    KeycloakAdminClient keycloak = mock(KeycloakAdminClient.class);
+    when(keycloak.userExists(anyString())).thenReturn(true);
+    when(keycloak.enabledUsersWithClientRole(anyString(), anyString()))
+        .thenReturn(List.of(new KeycloakAdminClient.Person("boss", "Boss")));
     data =
         new DataService(
             new NamedParameterJdbcTemplate(source),
@@ -251,7 +279,7 @@ class WorkflowIntegrationTest {
             new ProcessRules(),
             new BookingGuard(jdbc, new OpenRecords(jdbc, registry)),
             events,
-            mock(KeycloakAdminClient.class),
+            keycloak,
             mock(AttachmentCleaner.class),
             mock(ActionCheck.class),
             new RecordCodes(new NamedParameterJdbcTemplate(source), clock),
@@ -268,7 +296,7 @@ class WorkflowIntegrationTest {
 
   @BeforeEach
   void emptyTables() {
-    for (Model.Entity entity : List.of(request, ticket)) {
+    for (Model.Entity entity : List.of(request, ticket, memo)) {
       engine
           .getRuntimeService()
           .createProcessInstanceQuery()
@@ -494,6 +522,37 @@ class WorkflowIntegrationTest {
 
     officer("first", "NORTH");
     assertEquals("approved", act(request, id, "approve", null).get("status"));
+  }
+
+  @Test
+  void aRecordWithADesignatedPersonIsActedOnByThatPersonOnly() {
+    long id = openMemo("boss");
+
+    officer("other", "NORTH");
+    assertEquals("NOT_DESIGNATED", refusal(memo, id, "pick", null));
+
+    officer("boss", "NORTH");
+    assertEquals("done", act(memo, id, "pick", null).get("status"));
+  }
+
+  @Test
+  void aRecordMovesOnlyWhenEveryPartyHasAgreedAndNobodyAgreesTwice() {
+    long id = openMemo(null);
+
+    officer("first", "NORTH");
+    assertEquals("todo", act(memo, id, "sign", null).get("status"));
+    assertEquals("ALREADY_APPROVED", refusal(memo, id, "sign", null));
+
+    signIn("chief", Set.of("SUPERVISOR"), Set.of());
+    assertEquals("done", act(memo, id, "sign", null).get("status"));
+    assertEquals(2, actions(memo, id).stream().filter("approval"::equals).count());
+  }
+
+  private static long openMemo(String manager) {
+    Map<String, Object> body = new LinkedHashMap<>();
+    body.put("title", "Đề nghị");
+    body.put("manager", manager);
+    return id(tx(() -> data.create(model, memo, body)));
   }
 
   @Test

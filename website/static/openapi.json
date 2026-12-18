@@ -4540,7 +4540,7 @@
     },
     "/api/v1/data/{model}/{entity}/{id}/designation": {
       "get": {
-        "description": "For each action of the state that names a user field of the record, whether the caller may take it: false when another person who still holds a role of the action is named in the field. Empty when no action of the state names a field.",
+        "description": "For each action of the state that names a user field of the record, whether the caller fits that condition: false when another person who still holds a role of the action is named in the field. The role and other conditions of the action still apply. Empty when no action of the state names a field.",
         "operationId": "designation",
         "parameters": [
           {

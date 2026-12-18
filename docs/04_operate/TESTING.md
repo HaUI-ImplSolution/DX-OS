@@ -411,12 +411,14 @@ Kiểm bằng đúng các lệnh và thao tác trong tài liệu.
     reject: {by_field: manager, needs_note: true}
     ```
 
-    - Hồ sơ có `manager` là người A; một người khác giữ vai MANAGER bấm `approve` bị `403` (`NOT_A_PARTY`), bấm `reject` bị `403` (`NOT_DESIGNATED`).
-    - ACCOUNTANT bấm `approve` được một lần, lần hai bị `409` (`ALREADY_APPROVED`); hồ sơ chưa chuyển, trang hồ sơ nêu A còn chờ ở mục **Các bên cần đồng ý**.
-    - Hộp việc của ACCOUNTANT không còn hồ sơ khi mọi hành động khác của trạng thái chỉ dành cho A; Hộp việc của A vẫn còn.
+    - Hồ sơ có `manager` là người A; một người khác giữ vai MANAGER bấm `approve` bị `403` (`NOT_A_PARTY`).
+    - Giao diện ẩn nút Từ chối với người đó, nên gọi API `POST .../actions/reject` bằng token của họ: `403` (`NOT_DESIGNATED`).
+    - ACCOUNTANT bấm `approve` được một lần; hồ sơ chưa chuyển, trang hồ sơ nêu A còn chờ ở mục **Các bên cần đồng ý**.
+    - Giao diện ẩn nút `approve` với ACCOUNTANT đã đồng ý, nên gọi lại API `POST .../actions/approve` bằng token của họ: `409` (`ALREADY_APPROVED`).
+    - Hộp việc của ACCOUNTANT không còn hồ sơ khi mọi hành động khác của trạng thái chỉ dành cho A; Hộp việc của A vẫn còn. Mẫu `approval` có thêm hành động `return` cho vai xử lý, nên đặt `role` của `return` về vai không phải ACCOUNTANT trước khi kiểm.
     - A bấm `approve` thì hồ sơ chuyển và lịch sử có hai dòng `approval`.
     - Làm lại với hồ sơ khác: sau một lượt `approve`, A bấm `reject` thì hồ sơ bị từ chối và lượt đồng ý bị xóa.
-    - Người giữ vai MANAGER khác A không thấy nút Từ chối; khóa tài khoản A trong Keycloak rồi tải lại trang thì nút hiện và bấm được.
+    - Người giữ vai MANAGER khác A không thấy nút Từ chối; khóa tài khoản A trong Keycloak rồi tải lại trang thì nút hiện và bấm được. Mở khóa A và tạo một hồ sơ mới đang chờ trước các phép thử tiếp theo, vì các hồ sơ trước đã đổi trạng thái.
     - Sau một lượt `approve` của A, đổi `manager` sang người B: mục **Các bên cần đồng ý** báo bên `manager` chưa đồng ý, B đồng ý được.
     - A vừa là `manager` vừa giữ vai ACCOUNTANT bấm `approve` thì đồng ý cho bên `manager`; một ACCOUNTANT khác bấm `approve` thì hồ sơ chuyển.
 

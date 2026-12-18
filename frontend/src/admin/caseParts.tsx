@@ -121,7 +121,7 @@ function useLoaded<T>(id: number | string | undefined, version: unknown, empty: 
 // process without such an action, which is not asked.
 export function useApprovals(model: string, entity: EntityMeta): Loaded<Waiting[]> {
   const record = useRecordContext();
-  const needed = entity.process?.actions.some((action) => (action.approvals?.length ?? 0) > 0) === true;
+  const needed = processOf(entity, record)?.actions.some((action) => (action.approvals?.length ?? 0) > 0) === true;
   return useLoaded(needed ? record?.id : undefined, record?.version, [], () => listApprovals(model, entity.name, record?.id as number));
 }
 
@@ -174,7 +174,7 @@ export function ApprovalsPanel({ model, entity }: Props) {
 // action; an action not in it has not been answered yet.
 function useDesignation(model: string, entity: EntityMeta): Loaded<Record<string, boolean>> {
   const record = useRecordContext();
-  const needed = entity.process?.actions.some((action) => action.byField) === true;
+  const needed = processOf(entity, record)?.actions.some((action) => action.byField) === true;
   return useLoaded(needed ? record?.id : undefined, record?.version, {} as Record<string, boolean>, () =>
     listDesignation(model, entity.name, record?.id as number).then((items) => Object.fromEntries(items.map((item) => [item.action, item.allowed]))),
   );
@@ -206,6 +206,8 @@ export function ActionButtons({ model, entity, canFill }: Props & { canFill?: bo
     // longer holds the role, anyone with the role does, as the server answers.
     if (action.byField && !(designation[action.name] ?? (!record[action.byField] || record[action.byField] === me))) return false;
     if (agreed(action)) return false;
+    // While the agreements cannot be read, an action that waits for them is not offered again.
+    if (approvalsFailed && (action.approvals?.length ?? 0) > 0) return false;
     return (action.approvals?.length ?? 0) > 0 || !record.assignee || record.assignee === me;
   });
 

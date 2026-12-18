@@ -814,12 +814,22 @@ public class DataService {
     rules.checkAction(entity, action, record, me, roles, note);
     String status = (String) record.get("status");
     requireDesignated(model, entity, action, record, me);
-    if (!action.approvals().isEmpty()
-        && !agree(model, entity, id, action, record, me, roles, note)) {
-      return get(model, entity, id);
+    Runnable agreement = null;
+    if (!action.approvals().isEmpty()) {
+      Agreement given = agree(model, entity, id, action, record, me, roles, note);
+      if (!given.complete()) {
+        given.line().run();
+        return get(model, entity, id);
+      }
+      agreement = given.line();
     }
     if (action.check() != null) {
       checkWithService(model, entity, id, action, status, me, note, record);
+    }
+    // The last party's line is written after the check, which may write its own refusal in a
+    // transaction apart while this one holds the history lock.
+    if (agreement != null) {
+      agreement.run();
     }
     if (ProcessFamily.WITHDRAW.equals(actionName)) {
       process.withdraw(model, entity, id, me);
@@ -891,7 +901,10 @@ public class DataService {
 
   // Counts the agreement of the caller to an action that needs several parties; true when it was
   // the last one, so the action goes on. Each person agrees once, and as one party still awaited.
-  private boolean agree(
+  // The history line of an agreement is handed back to be written when the caller chooses.
+  private record Agreement(boolean complete, Runnable line) {}
+
+  private Agreement agree(
       Model model,
       Entity entity,
       long id,
@@ -925,9 +938,11 @@ public class DataService {
     String status = (String) record.get("status");
     approvals.add(
         model.name(), entity.name(), id, action.name(), party, me, user.currentFullName());
-    events.record(
-        model, entity, id, "approval", status, status, note, action.name() + ": " + party);
-    return done.size() + 1 == action.approvals().size();
+    return new Agreement(
+        done.size() + 1 == action.approvals().size(),
+        () ->
+            events.record(
+                model, entity, id, "approval", status, status, note, action.name() + ": " + party));
   }
 
   // 0 for the party the caller is named for, 1 for a role they hold, 2 for a party they stand in
@@ -1591,7 +1606,13 @@ public class DataService {
       return "(" + own + ")";
     }
     // The holders of one list of roles are asked for once per query, whatever the actions.
-    String name = "holders" + Math.abs(roles.hashCode());
+    String key = String.join(",", roles);
+    int number = 0;
+    while (values.hasValue("holders" + number)
+        && !key.equals(values.getValue("holders" + number + "Roles"))) {
+      number++;
+    }
+    String name = "holders" + number;
     if (!values.hasValue(name)) {
       Set<String> holders = new HashSet<>();
       for (String role : roles) {
@@ -1600,6 +1621,7 @@ public class DataService {
             .forEach(person -> holders.add(person.id()));
       }
       values.addValue(name, holders.isEmpty() ? List.of("") : holders);
+      values.addValue(name + "Roles", key);
     }
     return "(" + own + " OR " + column + " NOT IN (:" + name + "))";
   }

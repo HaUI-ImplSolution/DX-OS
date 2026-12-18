@@ -2008,6 +2008,7 @@ public final class ModelParser {
       Map<String, Scope> access,
       Map<String, Field> fields) {
     int before = problems.size();
+    int toleratedBefore = tolerated.size();
     Map<String, State> states = new LinkedHashMap<>();
     Map<String, ActionDraft> actions = new LinkedHashMap<>();
     Map<String, Node> nodes = new HashMap<>();
@@ -2028,11 +2029,11 @@ public final class ModelParser {
     } else if (template == null && !states.isEmpty()) {
       initial = states.keySet().iterator().next();
     }
-    if (problems.size() > before) {
+    if (problems.size() - before > tolerated.size() - toleratedBefore) {
       return null;
     }
     checkDefinition(process, initialNode, initial, states, actions, nodes);
-    if (problems.size() > before) {
+    if (problems.size() - before > tolerated.size() - toleratedBefore) {
       return null;
     }
     List<Action> built = new ArrayList<>();

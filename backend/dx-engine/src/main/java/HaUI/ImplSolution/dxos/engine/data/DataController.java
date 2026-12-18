@@ -431,8 +431,9 @@ public class DataController {
       summary = "Whether the caller may take the actions that name a user field",
       description =
           "For each action of the state that names a user field of the record, whether the caller"
-              + " may take it: false when another person who still holds a role of the action is"
-              + " named in the field. Empty when no action of the state names a field.")
+              + " fits that condition: false when another person who still holds a role of the"
+              + " action is named in the field. The role and other conditions of the action still"
+              + " apply. Empty when no action of the state names a field.")
   public ApiResponse<List<DataService.Designation>> designation(
       @PathVariable String model, @PathVariable String entity, @PathVariable long id) {
     Model m = registry.require(model);

@@ -500,6 +500,7 @@ public class DataService {
     requireWrite(access);
     Map<String, Object> values = coerce(model, entity, body, true, files);
     requireExistingUsers(entity, values);
+    requireExistingRecords(model, entity, values);
     requireReachableParent(model, entity, access, values);
     if (!entity.addsAfterClose()) {
       requireOpenParent(model, entity, values);
@@ -614,6 +615,7 @@ public class DataService {
     }
     requireMovableUnit(model, entity, access, id, changes);
     requireExistingUsers(entity, changes);
+    requireExistingRecords(model, entity, changes);
     bookings.check(model, entity, changes, id);
     MapSqlParameterSource params = new MapSqlParameterSource("id", id);
     List<String> sets = new ArrayList<>();
@@ -738,6 +740,29 @@ public class DataService {
     requireOpen(model, entity, access, id);
   }
 
+  // A record that a field with several references still lists stays, as no key holds it.
+  private void requireNotListed(Model model, Entity entity, long id) {
+    for (Entity other : model.entities().values()) {
+      for (Field field : other.fields().values()) {
+        if (field.references() && entity.name().equals(field.to())) {
+          Integer listed =
+              jdbc.queryForObject(
+                  "SELECT count(*) FROM "
+                      + table(model, other)
+                      + " WHERE :id = ANY("
+                      + ident(field.name())
+                      + ")",
+                  new MapSqlParameterSource("id", id),
+                  Integer.class);
+          if (listed != null && listed > 0) {
+            throw new InvalidStateException(
+                "Other records still refer to this record", "STILL_REFERENCED");
+          }
+        }
+      }
+    }
+  }
+
   @Transactional
   public void delete(Model model, Entity entity, long id) {
     Access access = access(model, entity);
@@ -748,6 +773,7 @@ public class DataService {
           "A record with a process is kept; its owner withdraws it instead", "KEPT_BY_PROCESS");
     }
     String status = requireOpen(model, entity, access, id);
+    requireNotListed(model, entity, id);
     Map<String, Object> removed = isLine(entity) ? row(model, entity, id) : null;
     Object owner =
         rolledUpBy(model, entity) == null ? null : row(model, entity, id).get(entity.ownerVia());
@@ -1295,7 +1321,7 @@ public class DataService {
       return Optional.ofNullable(line.get(title)).map(String::valueOf);
     }
     return entity.fields().values().stream()
-        .filter(field -> field.type() == FieldType.REFERENCE)
+        .filter(field -> field.type() == FieldType.REFERENCE && !field.multiple())
         .filter(field -> !field.name().equals(entity.ownerVia()) && line.get(field.name()) != null)
         .findFirst()
         .flatMap(field -> shownName(model, field, line.get(field.name())));
@@ -1870,6 +1896,44 @@ public class DataService {
     return (String) rows.get(0).get("status");
   }
 
+  // The records a field with several references names must all exist, as nothing else holds them.
+  // They stay locked until the transaction ends, so a delete of one of them waits for this write
+  // and then finds it listed.
+  private void requireExistingRecords(Model model, Entity entity, Map<String, Object> values) {
+    Map<String, String> errors = new LinkedHashMap<>();
+    values.forEach(
+        (name, value) -> {
+          Field field = entity.fields().get(name);
+          if (field == null || !field.references() || !(value instanceof String literal)) {
+            return;
+          }
+          List<Long> ids = idsOf(literal);
+          if (ids.isEmpty()) {
+            return;
+          }
+          List<Long> found =
+              jdbc.queryForList(
+                  "SELECT id FROM "
+                      + table(model, model.entities().get(field.to()))
+                      + " WHERE id = ANY(CAST(:ids AS BIGINT[])) ORDER BY id FOR KEY SHARE",
+                  new MapSqlParameterSource("ids", literal),
+                  Long.class);
+          if (found.size() != ids.size()) {
+            errors.put(name, "refers to a record that does not exist");
+          }
+        });
+    if (!errors.isEmpty()) {
+      throw new ModelValidationException(errors);
+    }
+  }
+
+  private static List<Long> idsOf(String literal) {
+    String inner = literal.substring(1, literal.length() - 1);
+    return inner.isEmpty()
+        ? List.of()
+        : Arrays.stream(inner.split(",")).map(Long::valueOf).toList();
+  }
+
   // A user field holds the id of a Keycloak user. Only the values being written are looked up, each
   // id once, so a value the record already holds is never checked again.
   private void requireExistingUsers(Entity entity, Map<String, Object> values) {
@@ -1973,11 +2037,13 @@ public class DataService {
         throw new ModelValidationException(
             param.getKey(),
             several
-                ? "a field with several choices is filtered with contains"
-                : "contains applies to a field with several choices");
+                ? "a field with several values is filtered with contains"
+                : "contains applies to a field with several values");
       }
       if (several) {
-        values.addValue(name, param.getValue());
+        values.addValue(
+            name,
+            type == FieldType.REFERENCE ? parse(field, type, param.getValue()) : param.getValue());
         where.add(":" + name + " = ANY(" + column + ")");
       } else if ("in".equals(operator)) {
         List<Object> items = new ArrayList<>();
@@ -2155,11 +2221,20 @@ public class DataService {
           errors.put(field.name(), "is required");
         }
       }
+      for (Field field : entity.fields().values()) {
+        if (field.dynamicDefault()
+            && !values.containsKey(field.name())
+            && !errors.containsKey(field.name())) {
+          values.put(field.name(), dynamicDefault(field));
+        }
+      }
       Map<String, Object> record = new LinkedHashMap<>();
       for (Field field : entity.fields().values()) {
         record.put(
             field.name(),
-            values.containsKey(field.name()) ? values.get(field.name()) : field.defaultValue());
+            values.containsKey(field.name())
+                ? values.get(field.name())
+                : field.dynamicDefault() ? null : field.defaultValue());
       }
       record.putAll(files);
       for (Field field : entity.fields().values()) {
@@ -2184,6 +2259,15 @@ public class DataService {
       throw new ModelValidationException(errors);
     }
     return values;
+  }
+
+  // The day, the moment or the person of the request that creates the record.
+  private Object dynamicDefault(Field field) {
+    return switch (field.type()) {
+      case DATE -> LocalDate.now();
+      case DATETIME -> OffsetDateTime.now();
+      default -> user.currentUserId();
+    };
   }
 
   // No value: an empty string, which for a required text field includes one of only spaces.
@@ -2243,6 +2327,9 @@ public class DataService {
   }
 
   private static Object convertType(Field field, Object value) {
+    if (field.references()) {
+      return idsLiteral(value);
+    }
     if (field.multiple()) {
       return arrayLiteral(field, value);
     }
@@ -2275,6 +2362,23 @@ public class DataService {
     };
   }
 
+  // Several references go to the column as a PostgreSQL array literal of ids, in the order given
+  // and
+  // without repeats.
+  private static String idsLiteral(Object value) {
+    if (!(value instanceof List<?> listed)) {
+      throw new IllegalArgumentException("must be a list of record ids");
+    }
+    if (listed.size() > Field.MAX_REFERENCES) {
+      throw new IllegalArgumentException("must list at most " + Field.MAX_REFERENCES + " records");
+    }
+    Set<Long> ids = new LinkedHashSet<>();
+    for (Object item : listed) {
+      ids.add(parseId(String.valueOf(item)));
+    }
+    return ids.stream().map(String::valueOf).collect(Collectors.joining(",", "{", "}"));
+  }
+
   // Several choices go to the column as a PostgreSQL array literal, in the order of the options and
   // without repeats, so the same choices are always stored the same way.
   private static String arrayLiteral(Field field, Object value) {
@@ -2300,9 +2404,11 @@ public class DataService {
           Field field = entity.fields().get(name);
           shown.put(
               name,
-              field != null && field.multiple() && value instanceof String literal
-                  ? choicesOf(literal)
-                  : value);
+              field != null && field.references() && value instanceof String literal
+                  ? idsOf(literal)
+                  : field != null && field.multiple() && value instanceof String literal
+                      ? choicesOf(literal)
+                      : value);
         });
     return shown;
   }
@@ -2319,13 +2425,15 @@ public class DataService {
 
   // The SQL type a value is cast to when it is compared with a column.
   private static String sqlType(Field field) {
-    String type = DdlGenerator.sqlType(field.type());
-    return field.multiple() ? type + "[]" : type;
+    return DdlGenerator.sqlType(field);
   }
 
   // The marker of a value in an INSERT or UPDATE; several choices need a cast to an array.
   private static String marker(Entity entity, String name) {
     Field field = entity.fields().get(name);
+    if (field != null && field.references()) {
+      return "CAST(:" + name + " AS BIGINT[])";
+    }
     return field != null && field.multiple() ? "CAST(:" + name + " AS TEXT[])" : ":" + name;
   }
 
@@ -2666,6 +2774,15 @@ public class DataService {
         && psql.getServerErrorMessage() != null) {
       String constraint = psql.getServerErrorMessage().getConstraint();
       String state = psql.getSQLState();
+      if (constraint != null && "23505".equals(state)) {
+        for (List<String> key : entity.uniques()) {
+          if (constraint.equals(DdlGenerator.uniqueName(entity, key, Map.of()))) {
+            return new ModelValidationException(
+                key.get(0),
+                "already exists with the same " + String.join(", ", key.subList(1, key.size())));
+          }
+        }
+      }
       if (constraint != null) {
         String prefix =
             switch (state == null ? "" : state) {

@@ -1542,6 +1542,7 @@ public class ApplyService {
                     + " FROM "
                     + table
                     + " GROUP BY 1 HAVING count(*) > 1)";
+            case UNIQUE_KEY -> uniqueKey(model, diff, check, columns, table);
             case OPTIONS ->
                 Sql.ident(column)
                     + " NOT IN ("
@@ -1590,6 +1591,42 @@ public class ApplyService {
       }
     }
     return violations;
+  }
+
+  // The rows that share the values of a new key of several fields with another row, none of the
+  // values empty. A field that has no column yet takes its default in every row, so it only counts
+  // when that default is a fixed value; with no default the key is empty and holds in every row.
+  private static String uniqueKey(
+      Model model, ModelDiff diff, ModelDiff.RowCheck check, Set<String> columns, String table) {
+    Map<String, String> renames = diff.renames.getOrDefault(check.entity(), Map.of());
+    Map<String, Model.Field> fields = model.entities().get(check.entity()).fields();
+    List<String> names = new ArrayList<>();
+    for (String field : check.options()) {
+      String column = renames.getOrDefault(field, field);
+      if (columns.contains(column)) {
+        names.add(column);
+      } else if (fields.get(field).defaultValue() == null || fields.get(field).dynamicDefault()) {
+        return null;
+      }
+    }
+    if (names.isEmpty()) {
+      return "(SELECT count(*) FROM " + table + ") > 1";
+    }
+    String list = names.stream().map(Sql::ident).collect(Collectors.joining(", "));
+    String filled =
+        names.stream()
+            .map(name -> Sql.ident(name) + " IS NOT NULL")
+            .collect(Collectors.joining(" AND "));
+    return filled
+        + " AND ("
+        + list
+        + ") IN (SELECT "
+        + list
+        + " FROM "
+        + table
+        + " GROUP BY "
+        + list
+        + " HAVING count(*) > 1)";
   }
 
   // The rows where the condition of a new required_when holds and the field is still empty; null

@@ -19,9 +19,14 @@ import {
   FilterButton,
   FunctionField,
   List,
+  AutocompleteArrayInput,
+  ChipField,
   NumberField,
+  ReferenceArrayField,
+  ReferenceArrayInput,
   ReferenceField,
   ReferenceInput,
+  SingleFieldList,
   SelectColumnsButton,
   SelectInput,
   Show,
@@ -124,6 +129,22 @@ function statusField(entity: EntityMeta) {
 }
 
 function outputField(field: FieldMeta, catalog: Catalog) {
+  if (field.multiple && field.type === "reference") {
+    const target = catalog.entities[field.reference ?? ""];
+    return (
+      <ReferenceArrayField
+        key={field.name}
+        source={field.name}
+        label={field.label}
+        reference={resourceName(catalog.model, field.reference ?? "")}
+        sortable={false}
+      >
+        <SingleFieldList linkType="show">
+          <ChipField source={displayField(target)} size="small" />
+        </SingleFieldList>
+      </ReferenceArrayField>
+    );
+  }
   if (field.multiple) {
     return (
       <FunctionField
@@ -407,6 +428,24 @@ function inputField(field: FieldMeta, catalog: Catalog, fields: FieldMeta[], hin
     }
     case "reference": {
       const target = catalog.entities[field.reference ?? ""];
+      if (field.multiple) {
+        return (
+          <ReferenceArrayInput
+            key={field.name}
+            source={field.name}
+            label={mark(field.label)}
+            reference={resourceName(catalog.model, field.reference ?? "")}
+          >
+            <AutocompleteArrayInput
+              label={mark(field.label)}
+              optionText={displayField(target)}
+              filterToQuery={searchOf(displayField(target))}
+              noOptionsText={t("Không có kết quả khớp")}
+              validate={validate}
+            />
+          </ReferenceArrayInput>
+        );
+      }
       return (
         <ReferenceInput
           key={field.name}

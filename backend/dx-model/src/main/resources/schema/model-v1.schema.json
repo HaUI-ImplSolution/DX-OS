@@ -80,6 +80,16 @@
           "label": { "type": "string" },
           "owner_via": { "type": "string" },
           "after_close": { "const": "add" },
+          "unique": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 5,
+              "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,39}$" }
+            }
+          },
           "ai": {
             "type": "object",
             "additionalProperties": false,

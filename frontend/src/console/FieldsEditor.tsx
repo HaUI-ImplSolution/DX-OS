@@ -314,10 +314,10 @@ function FieldDetail({
                 />
               </Tooltip>
             )}
-            {(type === "choice" || type === "unit") && (
+            {(type === "choice" || type === "unit" || type === "reference") && (
               <FormControlLabel
-                control={<Checkbox size="small" checked={field.multiple === true} onChange={(event) => onChange({ multiple: event.target.checked ? true : undefined, default: undefined })} />}
-                label={<Typography variant="body2">{t("Chọn nhiều giá trị")}</Typography>}
+                control={<Checkbox size="small" checked={field.multiple === true} onChange={(event) => onChange({ multiple: event.target.checked ? true : undefined, default: undefined, unique: undefined })} />}
+                label={<Typography variant="body2">{type === "reference" ? t("Chọn nhiều hồ sơ") : t("Chọn nhiều giá trị")}</Typography>}
               />
             )}
           </Box>
@@ -335,6 +335,11 @@ function FieldDetail({
               renderInput={(params) => <TextField variant="outlined" {...params} label={t("Giá trị mặc định")} helperText={t("Các lựa chọn điền sẵn cho hồ sơ mới")} sx={DENSE} />}
               onChange={(_, items) => onChange({ default: items.length > 0 ? items : undefined })}
             />
+          ) : type === "datetime" || type === "user" ? (
+            <FormControlLabel
+              control={<Checkbox size="small" checked={field.default === (type === "datetime" ? "now" : "me")} onChange={(event) => onChange({ default: event.target.checked ? (type === "datetime" ? "now" : "me") : undefined })} />}
+              label={<Typography variant="body2">{type === "datetime" ? t("Điền sẵn lúc tạo hồ sơ") : t("Điền sẵn người đang nhập")}</Typography>}
+            />
           ) : (
             <TextField
               variant="outlined"
@@ -342,7 +347,7 @@ function FieldDetail({
               fullWidth
               label={t("Giá trị mặc định")}
               value={text(field.default)}
-              helperText={t("Điền cho hồ sơ cũ khi thêm trường bắt buộc")}
+              helperText={type === "date" ? t("Một ngày cố định như 2026-01-31, hoặc today để lấy ngày tạo hồ sơ") : t("Điền cho hồ sơ cũ khi thêm trường bắt buộc")}
               sx={DENSE}
               onChange={(event) => onChange({ default: type === "number" && event.target.value !== "" && !Number.isNaN(Number(event.target.value)) ? Number(event.target.value) : event.target.value })}
             />

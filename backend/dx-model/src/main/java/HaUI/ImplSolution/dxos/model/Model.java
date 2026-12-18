@@ -39,7 +39,8 @@ public record Model(
   public record Unit(String name, String label) {}
 
   // ui is how the entity looks on screen, or null when the model file has no ui block. documents
-  // are the print templates of the entity, empty when the model file declares none.
+  // are the print templates of the entity, empty when the model file declares none. uniques are the
+  // keys made of several fields, each a list of field names whose values together occur once.
   public record Entity(
       String name,
       String label,
@@ -50,9 +51,11 @@ public record Model(
       Ui ui,
       List<Document> documents,
       Map<String, AiTask> aiTasks,
-      boolean addsAfterClose) {
+      boolean addsAfterClose,
+      List<List<String>> uniques) {
 
     public Entity {
+      uniques = uniques == null ? List.of() : uniques.stream().map(List::copyOf).toList();
       documents = documents == null ? List.of() : List.copyOf(documents);
       aiTasks =
           aiTasks == null ? Map.of() : Collections.unmodifiableMap(new LinkedHashMap<>(aiTasks));
@@ -67,13 +70,25 @@ public record Model(
         String ownerVia,
         Ui ui,
         List<Document> documents) {
-      this(name, label, fields, access, process, ownerVia, ui, documents, Map.of(), false);
+      this(
+          name, label, fields, access, process, ownerVia, ui, documents, Map.of(), false,
+          List.of());
     }
 
     // The entity with another process, as a record created under earlier rules runs it.
     public Entity withProcess(Process other) {
       return new Entity(
-          name, label, fields, access, other, ownerVia, ui, documents, aiTasks, addsAfterClose);
+          name,
+          label,
+          fields,
+          access,
+          other,
+          ownerVia,
+          ui,
+          documents,
+          aiTasks,
+          addsAfterClose,
+          uniques);
     }
 
     // An entity without a ui block and without documents.
@@ -198,6 +213,27 @@ public record Model(
       public String text() {
         return reference + "." + field;
       }
+    }
+
+    // The words a date, a datetime and a user field take as default: the day, the moment or the
+    // person of the request that creates the record.
+    public static final String TODAY = "today";
+    public static final String NOW = "now";
+    public static final String ME = "me";
+    // The most records one field with several references lists.
+    public static final int MAX_REFERENCES = 200;
+
+    // Whether the default is worked out when a record is created, not a value kept in the column.
+    public boolean dynamicDefault() {
+      return defaultValue != null
+          && (type == FieldType.DATE && TODAY.equals(defaultValue)
+              || type == FieldType.DATETIME && NOW.equals(defaultValue)
+              || type == FieldType.USER && ME.equals(defaultValue));
+    }
+
+    // Whether the field holds the ids of several records.
+    public boolean references() {
+      return type == FieldType.REFERENCE && multiple;
     }
 
     // Whether the system fills the field, so that nobody gives its value.

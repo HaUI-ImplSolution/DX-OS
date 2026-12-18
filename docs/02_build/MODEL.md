@@ -156,10 +156,30 @@ entities:
 **`reference`**
 
 - Trỏ tới một loại hồ sơ cùng mô hình.
+- Kèm `multiple: true` thì một hồ sơ nêu nhiều hồ sơ đích (ví dụ người cùng tham gia):
+  - API nhận và trả một mảng id, mỗi id một lần, theo thứ tự gửi; tối đa 200 id.
+  - Mọi id phải là hồ sơ có thật, nếu không bị từ chối với `refers to a record that does not exist`.
+  - Một hồ sơ đích còn được liệt kê thì không xóa được (`STILL_REFERENCED`).
+  - Lọc bằng `filter.<tên>.contains=<id>`.
+  - Không đi cùng `unique` hay `default`, và không dùng làm `owner_via`, `copy` hay trường của khối đặt chỗ.
+  - Trên bảng đã có dữ liệu không đổi được giữa một và nhiều hồ sơ; thêm một trường mới thay vì đổi.
 - Ô chọn bản ghi ở giao diện tìm bằng `filter.<trường>.like` trên trường `text` đặt tên cho bản ghi đích:
   - Thứ tự chọn trường: `name`, `title`, `code`; nếu không có thì trường `text` đầu tiên.
   - Không phân biệt hoa thường nhưng phải đúng dấu.
   - Loại đích không có trường `text` thì ô tìm theo số `id`.
+
+**Giá trị điền sẵn `default`**
+
+| Kiểu | Giá trị | Điền |
+|---|---|---|
+| `date` | `today` | Ngày tạo hồ sơ |
+| `datetime` | `now` | Lúc tạo hồ sơ |
+| `user` | `me` | Người đang đăng nhập khi tạo hồ sơ |
+
+- Chỉ điền cho hồ sơ mới mà người nộp không gửi trường này; gửi giá trị rỗng (`null`) thì trường để trống.
+- Hồ sơ đã có không được điền; thêm trường bắt buộc có `default` là `today`, `now` hoặc `me` vào bảng đã có dòng thì kế hoạch bị từ chối và nêu số dòng.
+- Muốn thêm trường `date` bắt buộc vào bảng đã có dòng, khai một ngày cố định làm `default`; hồ sơ cũ nhận ngày đó.
+- Trường kiểu khác vẫn nhận giá trị cố định như `default: 0` hay `default: Mới`.
 
 **`user`**
 
@@ -233,10 +253,29 @@ fields:
 - Giá trị vi phạm bị API từ chối kèm tên trường.
 - Bảng có ràng buộc `CHECK`, nên ghi thẳng vào cơ sở dữ liệu cũng bị chặn.
 
+**Không trùng ghép nhiều trường**
+
+`unique` ở mức loại hồ sơ khai các khóa, mỗi khóa là danh sách từ hai đến năm trường:
+
+```yaml
+signup:
+  fields:
+    person: {type: user}
+    round: {type: reference, to: round}
+  unique: [[person, round]]
+```
+
+- Hai hồ sơ không được có cùng giá trị ở mọi trường của một khóa; hồ sơ chưa có giá trị (`null`) ở một trường của khóa thì không bị so, còn chuỗi rỗng vẫn là một giá trị.
+- Vi phạm bị từ chối với lỗi ở trường đầu của khóa: `already exists with the same <các trường còn lại>`.
+- Khóa chỉ gồm trường một giá trị do người nộp nhập: không dùng trường nhiều giá trị, trường tính (`formula`, `rollup`, `copy`), `file` hay `boolean`.
+- Mỗi loại hồ sơ có tối đa 10 khóa.
+- `unique: true` trên một trường vẫn dành cho khóa một trường.
+
 **Đổi ràng buộc trên bảng đã có dữ liệu**
 
 - Siết hoặc thêm ràng buộc trên bảng đã có dòng vi phạm: kế hoạch bị từ chối và nêu số dòng vi phạm.
 - Nới hoặc bỏ ràng buộc: kế hoạch ở mức `SAFE`.
+- Thêm một khóa ghép khi đã có hai dòng cùng giá trị: kế hoạch bị từ chối (`UNIQUE_KEY`) kèm số dòng.
 
 ## Bắt buộc có điều kiện
 
@@ -786,7 +825,8 @@ API tạo và sửa nhận dòng ở `_lines`:
 |---|---|
 | Đổi tên trường mà giữ dữ liệu | Khai `renamed_from` với tên cũ |
 | Thêm trường bắt buộc vào bảng đã có dòng | Đặt `default` để điền giá trị; trường nhiều lựa chọn nhận một danh sách |
-| Đổi kiểu của một trường đang có (kể cả từ một lựa chọn sang nhiều lựa chọn) | Bị từ chối; thêm một trường mới thay vì đổi kiểu |
+| Đổi kiểu của một trường đang có (kể cả từ một sang nhiều lựa chọn hay nhiều hồ sơ) | Bị từ chối; thêm một trường mới thay vì đổi kiểu |
+| Thêm khóa không trùng ghép nhiều trường | Kế hoạch ở mức `MIGRATION`; bị từ chối khi đã có dòng trùng, kèm số dòng |
 | Đổi tên một trường có `min`, `max` hay `pattern` | Giữ nguyên dữ liệu và đổi tên cả các ràng buộc của nó |
 
 Xem trước, áp dụng, quay về và các lệnh liên quan ở [`OPERATIONS.md`](../04_operate/OPERATIONS.md#cài-đặt-và-lệnh-dxos) và [`API.md`](../03_integrate/API.md).

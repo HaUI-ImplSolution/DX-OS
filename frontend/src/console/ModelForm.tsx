@@ -367,7 +367,14 @@ export default function ModelForm({ schema, value, onChange, nav, onNav, diagram
 
   const fields = rec(entity.fields);
   const generalOfEntity = () => {
-    const references = Object.keys(fields).filter((key) => rec(fields[key]).type === "reference");
+    const references = Object.keys(fields).filter((key) => rec(fields[key]).type === "reference" && rec(fields[key]).multiple !== true);
+    // A key of several fields holds fields with one value that a person gives.
+    const keyable = Object.keys(fields).filter((key) => {
+      const field = rec(fields[key]);
+      return field.multiple !== true && field.type !== "file" && field.type !== "boolean" && field.type !== "code" && field.formula === undefined && field.rollup === undefined && field.copy === undefined;
+    });
+    const keys = Array.isArray(entity.unique) ? (entity.unique as unknown[]).map((item) => texts(item)) : [];
+    const setKeys = (next: string[][]) => setEntity(entityKey, { unique: next.length > 0 ? next : undefined });
     return (
       <>
         <GuideBox section="entities" />
@@ -418,6 +425,35 @@ export default function ModelForm({ schema, value, onChange, nav, onNav, diagram
               </TextField>
             )}
           </FormGrid>
+        </Group>
+        <Group
+          title={t("Không trùng khi ghép nhiều trường")}
+          hint={t("Mỗi khóa là một nhóm từ hai trường trở lên; hai hồ sơ không được có cùng giá trị ở cả nhóm. Hồ sơ chưa có giá trị (null) ở một trường của nhóm thì không bị so; chuỗi rỗng vẫn là một giá trị.")}
+          action={
+            <Button size="small" disabled={keyable.length < 2} onClick={() => setKeys([...keys, keyable.slice(0, 2)])}>
+              {t("Thêm khóa")}
+            </Button>
+          }
+        >
+          {keys.length === 0 && <Empty>{t("Chưa có khóa nào.")}</Empty>}
+          {keys.map((key, index) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: a key has no name of its own
+            <Box key={index} sx={{ display: "flex", gap: 1, alignItems: "center", mb: 1 }}>
+              <Autocomplete
+                multiple
+                size="small"
+                fullWidth
+                options={keyable}
+                value={key}
+                getOptionLabel={(name) => text(rec(fields[name]).label) || name}
+                renderInput={(params) => <TextField variant="outlined" {...params} label={t("Các trường của khóa")} sx={DENSE} />}
+                onChange={(_, items) => setKeys(keys.map((other, at) => (at === index ? items : other)))}
+              />
+              <IconButton size="small" aria-label={t("Xóa khóa")} onClick={() => setKeys(keys.filter((_, at) => at !== index))}>
+                <DeleteOutlineIcon fontSize="small" />
+              </IconButton>
+            </Box>
+          ))}
         </Group>
       </>
     );

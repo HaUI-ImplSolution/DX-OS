@@ -424,7 +424,38 @@ Kiểm bằng đúng các lệnh và thao tác trong tài liệu.
 
 ### Trợ lý
 
-56. **Chạy thử bản nháp** (trang Bản nháp): bấm vào một dòng bản nháp có quy trình, mở tab Chạy thử và bấm Chạy thử.
+56. **Giá trị điền sẵn, khóa ghép và tham chiếu nhiều hồ sơ** (stack đầy đủ, một mô hình có loại hồ sơ `course` và loại `signup`):
+
+    ```yaml
+    signup:
+      fields:
+        course: {type: reference, to: course, required: true}
+        person: {type: user, default: me}
+        day: {type: date, default: today}
+        at: {type: datetime, default: now}
+        friends: {type: reference, to: course, multiple: true}
+      unique: [[course, person]]
+    ```
+
+    - Tạo một `signup` chỉ gửi `course`: `person` là người gọi, `day` là hôm nay, `at` là lúc gọi; gửi `person: null` thì trường để trống.
+    - Tạo lần hai cùng `course` và cùng người: `400`, lỗi ở `course` (`already exists with the same person`); đổi sang `course` khác thì được.
+    - Gửi `friends` là mảng id của hai `course`: lưu và trả đúng mảng; gửi một id không có thật thì `400` (`refers to a record that does not exist`); gửi một chuỗi thay cho mảng thì `400`.
+    - `GET .../signup?filter.friends.contains=<id>` chỉ trả các `signup` có id đó; xóa một `course` còn nằm trong `friends` thì `409` (`STILL_REFERENCED`).
+    - Form tạo `signup` có ô chọn nhiều hồ sơ cho `friends`, danh sách hiện các chip tên, xuất CSV ghi tên cách nhau bằng dấu chấm phẩy.
+    - Trình soạn mô hình: mục Thông tin chung của loại hồ sơ có "Không trùng khi ghép nhiều trường" thêm và xóa khóa; trường `reference` có ô "Chọn nhiều hồ sơ"; trường `datetime` và `user` có ô điền sẵn; trường `date` nhận `today`.
+    - Mô hình đã có hai `signup` cùng `course` và người, thêm `unique: [[course, person]]` rồi xem kế hoạch: mức `MIGRATION`, nêu `UNIQUE_KEY` với số dòng, áp dụng bị từ chối cho đến khi sửa dữ liệu.
+    - Thêm trường `date` bắt buộc có `default: today` vào bảng đã có dòng: kế hoạch nêu `NEW_REQUIRED` với số dòng.
+    - Hai khóa mà tên trường nối vào nhau, như `[a_b, c]` và `[a, b_c]` cùng một loại hồ sơ, cùng áp dụng được; một trường `a_b_c` có `unique: true` đi cùng cũng được.
+    - Loại hồ sơ và trường `reference` nhiều hồ sơ đều dài 40 ký tự vẫn áp dụng được.
+    - Loại hồ sơ con (`owner_via`) có trường `reference` nhiều hồ sơ nhưng không có trường `text`: tạo, sửa và xóa dòng đều không lỗi.
+    - Tạo một `signup` nêu `friends` có `course` X trong lúc xóa chính `course` X: một trong hai bị từ chối (`400` hoặc `409`), không để lại id không có thật trong `friends`.
+    - Mô hình đã có hai dòng cùng `a`, thêm trường `b` có `default: Y` cùng `unique: [[a, b]]`: kế hoạch nêu `UNIQUE_KEY` với số dòng trùng.
+    - Mô hình của một `date` có `min` ở tương lai và `default: today`: tạo hồ sơ không gửi ngày bị `400` ở trường đó.
+    - OpenAPI của mô hình ghi `maxItems: 200` cho trường `reference` nhiều hồ sơ; một danh sách dài hơn 200 id bị `400`.
+    - Danh sách có hơn 200 id khác nhau ở cột nhiều hồ sơ vẫn hiện đủ chip.
+    - Trình soạn: đổi tên một trường nằm trong khóa ghép thì khóa đổi theo; xóa trường đó thì hộp xác nhận nêu "Khóa không trùng nhiều trường".
+
+57. **Chạy thử bản nháp** (trang Bản nháp): bấm vào một dòng bản nháp có quy trình, mở tab Chạy thử và bấm Chạy thử.
     Làm theo các bước gợi ý: tạo hồ sơ với vai người nộp, rồi bấm hành động với vai xử lý; câu trả lời nêu trạng thái mới, vai không có quyền thì bị từ chối.
     Với mô hình có vai `own` hoặc `unit`, chọn người thứ hai (`VAI#2`) hoặc người của đơn vị khác (`VAI@ĐƠN_VỊ`): hồ sơ của người kia không hiện trong danh sách và gọi vào thì trả `404`.
     Với vai vừa tạo vừa xử lý hồ sơ mà không được tự quyết định, người tạo duyệt thì bị `403`, còn `VAI#2` duyệt được.
@@ -434,7 +465,7 @@ Kiểm bằng đúng các lệnh và thao tác trong tài liệu.
     Sau khi kết thúc chạy thử, lịch sử và hàng đợi sự kiện của mô hình thật không có dòng mới và `GET /api/v1/history/verify` vẫn đạt; khởi động lại backend thì bản tạm biến mất.
     `dxos model test <tệp mô hình> <tệp kịch bản>` in từng bước và thoát `0`; kịch bản sai thì thoát `1`, `dxos apply --scenario` không áp dụng gì.
 
-57. Theo [`assistant/README.md`](../../assistant/README.md), chạy stack ở chế độ full, áp dụng một mẫu có nhiệm vụ phân loại, rồi liên kết tài khoản cán bộ.
+58. Theo [`assistant/README.md`](../../assistant/README.md), chạy stack ở chế độ full, áp dụng một mẫu có nhiệm vụ phân loại, rồi liên kết tài khoản cán bộ.
     Bấm "Rà loại hồ sơ" ở Hộp việc (nút chỉ có khi có hồ sơ đang chờ) và kiểm hồ sơ cần rà lên đầu, có màu nổi bật.
     Kiểm mỗi hồ sơ cần rà có độ tự tin theo phần trăm, và tài khoản chưa liên kết bấm rà thì được nhắc liên kết.
     Bấm "Cần rà" để mở hồ sơ, xem "Căn cứ trong hồ sơ" và xác nhận lưu đề xuất.
@@ -444,7 +475,7 @@ Kiểm bằng đúng các lệnh và thao tác trong tài liệu.
     Kiểm "Hủy liên kết" làm trợ lý không đọc được hồ sơ nữa và xóa phiên của Keycloak; `dist/rotate.js` giữ nguyên liên kết sau khi thay master key.
     Kiểm nâng cấp giữ liên kết SSO và lịch sử, không thực thi lại đề xuất cũ; sau khôi phục từ sao lưu, người dùng liên kết lại tài khoản.
 
-58. Kiểm container `assistant-control` không ra được Internet, và tắt trợ lý bằng bước 4 của `assistant/README.md` không để lại container hay route.
+59. Kiểm container `assistant-control` không ra được Internet, và tắt trợ lý bằng bước 4 của `assistant/README.md` không để lại container hay route.
 
 
 ## 7. Hồi quy

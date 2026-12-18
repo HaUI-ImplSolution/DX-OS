@@ -58,6 +58,8 @@ public final class ModelParser {
 
   public static final int FORMAT = ModelUpgrader.CURRENT_FORMAT;
 
+  private static final int MAX_UNIQUE_FIELDS = 5;
+  private static final int MAX_UNIQUES = 10;
   private static final Pattern NAME = Pattern.compile("[a-z][a-z0-9_]{0,39}");
   private static final Pattern DEADLINE = Pattern.compile("([0-9]{1,6})([mhd])");
   private static final Pattern SPAN =
@@ -410,9 +412,14 @@ public final class ModelParser {
   private void checkCopy(Map<String, Entity> entities, Entity entity, Field field, Node node) {
     Model.Field.Copy copy = field.copy();
     Field reference = entity.fields().get(copy.reference());
-    if (reference == null || reference.type() != FieldType.REFERENCE) {
+    if (reference == null || reference.type() != FieldType.REFERENCE || reference.multiple()) {
       problem(
-          node, "copy needs " + copy.reference() + " to be a reference field of " + entity.name());
+          node,
+          "copy needs "
+              + copy.reference()
+              + " to be a reference field of "
+              + entity.name()
+              + " with one record");
       return;
     }
     Entity target = entities.get(reference.to());
@@ -593,6 +600,7 @@ public final class ModelParser {
                 "after_close",
                 "ui",
                 "documents",
+                "unique",
                 "ai"));
 
     Map<String, Field> fields = readFields(map, keys.get("fields"), entityNames, name);
@@ -609,8 +617,8 @@ public final class ModelParser {
     if (ownerNode != null) {
       ownerVia = scalar(ownerNode);
       Field target = fields.get(ownerVia);
-      if (target == null || target.type() != FieldType.REFERENCE) {
-        problem(ownerNode, "owner_via must name a reference field of " + name);
+      if (target == null || target.type() != FieldType.REFERENCE || target.multiple()) {
+        problem(ownerNode, "owner_via must name a reference field of " + name + " with one record");
       }
     }
     boolean addsAfterClose = readAfterClose(keys.get("after_close"), ownerNode, process);
@@ -627,6 +635,7 @@ public final class ModelParser {
     }
     Ui ui = readUi(keys.get("ui"), fields, process != null);
     List<Document> documents = readDocuments(keys.get("documents"), fields, process);
+    List<List<String>> uniques = readUniques(keys.get("unique"), fields);
     Node label = keys.get("label");
     return new Entity(
         name,
@@ -638,7 +647,64 @@ public final class ModelParser {
         ui,
         documents,
         readAiTasks(keys.get("ai"), fields, process),
-        addsAfterClose);
+        addsAfterClose,
+        uniques);
+  }
+
+  // The keys of several fields: a list of lists of field names, each list two to five fields of
+  // the entity whose values together occur once.
+  private List<List<String>> readUniques(Node node, Map<String, Field> fields) {
+    if (node == null) {
+      return List.of();
+    }
+    if (!(node instanceof SequenceNode keys)) {
+      problem(node, "unique is a list of keys, each a list of two or more fields");
+      return List.of();
+    }
+    List<List<String>> uniques = new ArrayList<>();
+    for (Node key : keys.getValue()) {
+      if (!(key instanceof SequenceNode names) || names.getValue().size() < 2) {
+        problem(key, "a key of several fields lists two or more fields");
+        continue;
+      }
+      if (names.getValue().size() > MAX_UNIQUE_FIELDS) {
+        problem(key, "a key has at most " + MAX_UNIQUE_FIELDS + " fields");
+        continue;
+      }
+      List<String> list = new ArrayList<>();
+      for (Node item : names.getValue()) {
+        String field = scalar(item);
+        Field found = fields.get(field);
+        if (found == null) {
+          problem(item, "unique names " + field + ", which is not a field of the entity");
+        } else if (found.multiple()
+            || found.calculated()
+            || found.type() == FieldType.FILE
+            || found.type() == FieldType.BOOLEAN) {
+          problem(
+              item,
+              "a key of several fields cannot hold "
+                  + field
+                  + ", a field with several values, calculated or filled by uploading, or a"
+                  + " boolean");
+        } else if (list.contains(field)) {
+          problem(item, "field " + field + " is listed twice in a key");
+        } else {
+          list.add(field);
+        }
+      }
+      if (list.size() == names.getValue().size()) {
+        if (uniques.stream().anyMatch(other -> new HashSet<>(other).equals(new HashSet<>(list)))) {
+          problem(key, "this key is listed twice");
+        } else {
+          uniques.add(list);
+        }
+      }
+    }
+    if (uniques.size() > MAX_UNIQUES) {
+      problem(node, "an entity has at most " + MAX_UNIQUES + " keys of several fields");
+    }
+    return uniques;
   }
 
   // Only a record that belongs to another one and has no process of its own is closed with it.
@@ -1115,12 +1181,12 @@ public final class ModelParser {
     boolean required = flag(keys.get("required"), "required");
     boolean unique = flag(keys.get("unique"), "unique") || type == FieldType.CODE;
     boolean multiple = flag(keys.get("multiple"), "multiple");
-    if (multiple && type != FieldType.CHOICE) {
-      problem(keys.get("multiple"), "multiple only applies to a choice field");
+    if (multiple && type != FieldType.CHOICE && type != FieldType.REFERENCE) {
+      problem(keys.get("multiple"), "multiple only applies to a choice or reference field");
       multiple = false;
     }
     if (multiple && unique) {
-      problem(keys.get("unique"), "a field with several choices cannot be unique");
+      problem(keys.get("unique"), "a field with several values cannot be unique");
     }
     if (type == FieldType.FILE && unique) {
       problem(spec, "a file field is filled by uploading, so it cannot be unique");
@@ -1136,6 +1202,7 @@ public final class ModelParser {
         type == FieldType.CODE
             ? null
             : readDefault(type, options, unique, multiple, keys.get("default"));
+
     String min = readBound(type, keys.get("min"), "min");
     String max = readBound(type, keys.get("max"), "max");
     if (min != null && max != null && compareBounds(type, min, max) > 0) {
@@ -1356,7 +1423,7 @@ public final class ModelParser {
   // A default has to meet the bounds and the pattern of its own field.
   private void checkDefault(
       Node node, FieldType type, String value, String min, String max, String pattern) {
-    if (node == null || value == null) {
+    if (node == null || value == null || type == FieldType.DATE && Field.TODAY.equals(value)) {
       return;
     }
     if (type == FieldType.NUMBER || type == FieldType.DATE) {
@@ -1563,11 +1630,25 @@ public final class ModelParser {
       return null;
     }
     if (multiple) {
+      if (type == FieldType.REFERENCE) {
+        problem(node, "a reference field has no default");
+        return null;
+      }
       return readChoicesDefault(options, unique, node);
     }
     String value = scalar(node);
     if (unique) {
       problem(node, "a unique field cannot have a default");
+    } else if (type == FieldType.USER) {
+      if (!Field.ME.equals(value)) {
+        problem(node, "the default of a user field is me, the person who creates the record");
+      }
+    } else if (type == FieldType.DATETIME) {
+      if (!Field.NOW.equals(value)) {
+        problem(node, "the default of a datetime field is now, the moment the record is created");
+      }
+    } else if (type == FieldType.DATE && Field.TODAY.equals(value)) {
+      return value;
     } else if (type == FieldType.NUMBER) {
       try {
         new java.math.BigDecimal(value);
@@ -1586,10 +1667,16 @@ public final class ModelParser {
       try {
         LocalDate.parse(value);
       } catch (DateTimeParseException e) {
-        problem(node, "the default of a date field must be a date like 2026-01-31");
+        problem(
+            node,
+            "the default of a date field must be a date like 2026-01-31, or today for the day the"
+                + " record is created");
       }
     } else if (type != FieldType.TEXT) {
-      problem(node, "only text, number, choice, unit, boolean and date fields can have a default");
+      problem(
+          node,
+          "only text, number, choice, unit, boolean, date, datetime and user fields can have a"
+              + " default");
     }
     return value;
   }
@@ -2711,7 +2798,7 @@ public final class ModelParser {
       MappingNode booking, Node node, String key, FieldType type, Map<String, Field> fields) {
     String name = node == null ? null : scalar(node);
     Field field = name == null ? null : fields.get(name);
-    if (field == null || field.type() != type) {
+    if (field == null || field.type() != type || field.multiple()) {
       problem(
           node == null ? booking : node,
           key + " must name a " + type.key() + " field of this entity");

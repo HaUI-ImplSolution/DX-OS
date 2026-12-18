@@ -156,10 +156,30 @@ entities:
 **`reference`**
 
 - Points to an entity of the same model.
+- With `multiple: true` a record names several target records (for example the people who take part):
+  - The API accepts and returns an array of ids, each once, in the order sent; at most 200 ids.
+  - Every id must be a real record, or it is refused with `refers to a record that does not exist`.
+  - A target record that is still listed cannot be deleted (`STILL_REFERENCED`).
+  - Filter with `filter.<name>.contains=<id>`.
+  - It does not go with `unique` or `default`, and is not used as `owner_via`, `copy` or a field of the booking block.
+  - On a table that already has data it cannot change between one and several records; add a new field instead.
 - The record picker in the interface searches with `filter.<field>.like` on the `text` field that names the target record:
   - The order for choosing the field: `name`, `title`, `code`; or else the first `text` field.
   - It ignores case but needs the right accents.
   - A target entity without a `text` field makes the picker search by the number `id`.
+
+**The `default` that fills itself**
+
+| Type | Value | Fills |
+|---|---|---|
+| `date` | `today` | The day the record is created |
+| `datetime` | `now` | The moment the record is created |
+| `user` | `me` | The person signed in when the record is created |
+
+- It only fills new records whose sender does not send the field; an empty value (`null`) leaves the field empty.
+- Existing records are not filled; adding a required field whose `default` is `today`, `now` or `me` to a table that already has rows is refused in the plan with the number of rows.
+- To add a required `date` field to a table that already has rows, declare a fixed date as its `default`; the existing records take that date.
+- Fields of other types still take a fixed value such as `default: 0` or `default: Mới`.
 
 **`user`**
 
@@ -233,10 +253,29 @@ fields:
 - A violating value is refused by the API with the field name.
 - The table has a `CHECK` constraint, so writing straight into the database is blocked too.
 
+**Unique across several fields**
+
+`unique` at the level of the entity declares keys, each a list of two to five fields:
+
+```yaml
+signup:
+  fields:
+    person: {type: user}
+    round: {type: reference, to: round}
+  unique: [[person, round]]
+```
+
+- Two records cannot hold the same values in all the fields of a key; a record with no value (`null`) in a field of the key is not compared, while an empty string is still a value.
+- A breach is refused with the error on the first field of the key: `already exists with the same <the other fields>`.
+- A key holds only fields with one value that the sender gives: no multiple-value field, calculated field (`formula`, `rollup`, `copy`), `file` or `boolean`.
+- Each entity has at most 10 keys.
+- `unique: true` on a field is still for a key of one field.
+
 **Changing a constraint on a table that has data**
 
 - Tightening or adding a constraint on a table that has violating rows: the plan is refused and names the number of violating rows.
 - Loosening or removing a constraint: the plan is at level `SAFE`.
+- Adding a key of several fields when two rows already hold the same values: the plan is refused (`UNIQUE_KEY`) with the number of rows.
 
 ## Conditional required
 
@@ -786,7 +825,8 @@ Create and change requests take lines in `_lines`:
 |---|---|
 | Rename a field and keep its data | Declare `renamed_from` with the old name |
 | Add a required field to a table that already has rows | Set `default` to fill in a value; a multiple-choice field takes a list |
-| Change the type of an existing field (even from single to multiple choice) | Refused; add a new field instead of changing the type |
+| Change the type of an existing field (even from one to several choices or records) | Refused; add a new field instead of changing the type |
+| Add a key that is unique across several fields | The plan is at level `MIGRATION`; refused when rows already repeat, with the number of rows |
 | Rename a field that has `min`, `max` or `pattern` | The data stays and its constraints are renamed too |
 
 Preview, apply, rollback and the related commands are in [Install and operations](../../04_operate/OPERATIONS.md#cài-đặt-và-lệnh-dxos) (Vietnamese) and [API](../03_integrate/API_EN.md).

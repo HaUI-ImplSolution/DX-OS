@@ -6,6 +6,9 @@ import { isCalculated, splitResource, type EntityMeta, type Page } from "./types
 
 type Row = Record<string, unknown>;
 
+// The most records the server returns in one page.
+const MAX_PAGE = 200;
+
 const SYSTEM_FIELDS = [
   "id",
   "created_by",
@@ -155,7 +158,12 @@ export function createDataProvider(metaOf: (resource: string) => EntityMeta | un
     getOne: async (resource, { id }) => ({
       data: (await call(() => request<Row>(`${path(resource)}/${id}`))) as never,
     }),
-    getMany: (resource, { ids }) => list(resource, { size: 200, ...filterParams({ id: ids }) }),
+    // The server answers at most one page of 200 records, so a longer list of ids goes in batches.
+    getMany: async (resource, { ids }) => {
+      const batches = Array.from({ length: Math.ceil(ids.length / MAX_PAGE) }, (_, at) => ids.slice(at * MAX_PAGE, (at + 1) * MAX_PAGE));
+      const pages = await Promise.all(batches.map((batch) => list(resource, { size: MAX_PAGE, ...filterParams({ id: batch }) })));
+      return { data: pages.flatMap((page) => page.data) };
+    },
     getManyReference: (resource, { target, id, pagination, sort, filter }) =>
       list(resource, {
         page: (pagination?.page ?? 1) - 1,

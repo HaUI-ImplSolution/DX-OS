@@ -28,20 +28,21 @@ cd backend
 cp target/backend.cdx.json ../sbom/
 
 # Frontend
-cd frontend && npx @cyclonedx/cyclonedx-npm --omit dev --output-format JSON --output-file ../sbom/frontend.cdx.json
+cd frontend && npx @cyclonedx/cyclonedx-npm@6.0.1 --omit dev --output-format JSON --output-file ../sbom/frontend.cdx.json
 
 # Website: api-viewer.mjs thêm mã nhúng của RapiDoc
-cd website && npx @cyclonedx/cyclonedx-npm --omit dev --output-format JSON --output-file ../sbom/website.cdx.json
+cd website && npx @cyclonedx/cyclonedx-npm@6.0.1 --omit dev --output-format JSON --output-file ../sbom/website.cdx.json
 node scripts/api-viewer.mjs sbom ../sbom/website.cdx.json
 
 # Assistant
-cd assistant && npx @cyclonedx/cyclonedx-npm --omit dev --output-format JSON --output-file ../sbom/assistant.cdx.json
+cd assistant && npx @cyclonedx/cyclonedx-npm@6.0.1 --omit dev --output-format JSON --output-file ../sbom/assistant.cdx.json
 
 # Authoring: bundled.mjs thêm mã nhúng và giấy phép đầy đủ của gói MCP
-cd authoring && npx @cyclonedx/cyclonedx-npm --omit dev --output-format JSON --output-file ../sbom/authoring.cdx.json
+cd authoring && npx @cyclonedx/cyclonedx-npm@6.0.1 --omit dev --output-format JSON --output-file ../sbom/authoring.cdx.json
 node scripts/bundled.mjs sbom ../sbom/authoring.cdx.json
 ```
 
+Công cụ npm ghim đúng phiên bản `6.0.1` như workflow `Compliance`, để SBOM giữ đặc tả 1.6.
 Backend sinh lại bằng Maven vì `pom.xml` không ghi phiên bản của các gói do Spring Boot quản lý.
 
 ## Kiểm tra tự động

@@ -372,8 +372,12 @@ public final class ScenarioParser {
     for (NodeTuple tuple : map.getValue()) {
       if (ROLE_KEY.equals(text(tuple.getKeyNode()))) {
         String role = text(tuple.getValueNode());
-        if (role == null || !role.matches("[A-Z][A-Z0-9_]{0,39}")) {
-          problem(tuple.getValueNode(), ROLE_KEY + " is the name of a role, such as REQUESTER");
+        if (role == null || !TrialPeople.NAME.matcher(role).matches()) {
+          problem(
+              tuple.getValueNode(),
+              ROLE_KEY
+                  + " is the name of a role or of a person of it, such as REQUESTER, REQUESTER#2"
+                  + " or OFFICER@SCIENCE");
           return null;
         }
         return role;

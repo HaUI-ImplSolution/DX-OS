@@ -24,7 +24,18 @@ public final class ProcessSyntax {
           "booking");
   public static final Set<String> STATE = Set.of("label", "terminal");
   public static final Set<String> ACTION =
-      Set.of("label", "from", "to", "by", "role", "needs_note", "require", "when", "check");
+      Set.of(
+          "label",
+          "from",
+          "to",
+          "by",
+          "role",
+          "needs_note",
+          "require",
+          "when",
+          "check",
+          "by_field",
+          "approvals");
   public static final Set<String> CALENDAR = Set.of("days", "hours", "holidays");
   public static final int MAX_HOLIDAYS = 1000;
   public static final Set<String> AUTO_CLOSE = Set.of("after", "action");
@@ -49,6 +60,7 @@ public final class ProcessSyntax {
           "overdue",
           "due_soon",
           "escalated",
+          "approval",
           "check_denied",
           "check_unavailable",
           "check_skipped");

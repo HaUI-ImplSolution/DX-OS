@@ -79,6 +79,15 @@ describe("reading", () => {
     expect(sentPath()).toContain("size=200");
   });
 
+  it("reads a long list of ids in batches of 200 and joins the answers", async () => {
+    request.mockReset();
+    request.mockImplementation(async (url: string) => page(url.includes("filter.id.in=1%2C") ? [{ id: 1 }] : [{ id: 201 }]));
+    const ids = Array.from({ length: 201 }, (_, at) => at + 1);
+    const result = await provider.getMany("support-ticket", { ids });
+    expect(request).toHaveBeenCalledTimes(2);
+    expect(result.data).toEqual([{ id: 1 }, { id: 201 }]);
+  });
+
   it("lists the records that point at another one", async () => {
     request.mockResolvedValue(page([]));
     await provider.getManyReference("support-comment", {

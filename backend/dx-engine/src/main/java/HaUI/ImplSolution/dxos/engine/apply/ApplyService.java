@@ -847,6 +847,14 @@ public class ApplyService {
                   kept.rolesFor(action).stream()
                       .filter(role -> !roleNames.contains(role))
                       .forEach(missing::add);
+                  if (action.byField() != null && !after.fields().containsKey(action.byField())) {
+                    missing.add(action.byField());
+                  }
+                  action.approvals().stream()
+                      .filter(ProcessFamily.Action::isFieldParty)
+                      .map(ProcessFamily.Action::fieldOf)
+                      .filter(field -> !after.fields().containsKey(field))
+                      .forEach(missing::add);
                 });
         kept.after().values().stream()
             .flatMap(List::stream)
@@ -931,10 +939,33 @@ public class ApplyService {
               if (!registry.isRetired(modelName)) {
                 return new Applied(modelName, running.version(), "unchanged", 0, List.of());
               }
-              jdbc.update("DELETE FROM engine.model_retired WHERE model = ?", modelName);
+              together().executeWithoutResult(status -> resume(running.model()));
               registry.reload();
               return new Applied(modelName, running.version(), "reopened", 0, List.of());
             }));
+  }
+
+  // The pause does not count against the deadlines: the open records of the model move their
+  // deadline on by the time it was retired, and the clock of auto_close starts again from now.
+  private void resume(Model model) {
+    for (Entity entity : model.entities().values()) {
+      if (entity.process() == null) {
+        continue;
+      }
+      jdbc.update(
+          "UPDATE "
+              + Sql.table(model, entity)
+              + " t SET handle_by = t.handle_by + (now() - r.retired_at), updated_at = now(), "
+              + "version = t.version + 1 FROM engine.model_retired r "
+              + "WHERE r.model = ? AND t.handle_by IS NOT NULL AND "
+              + open.condition(model, entity, "t"),
+          model.name());
+    }
+    jdbc.update(
+        "INSERT INTO engine.model_reopened (model, reopened_at) VALUES (?, now()) "
+            + "ON CONFLICT (model) DO UPDATE SET reopened_at = now()",
+        model.name());
+    jdbc.update("DELETE FROM engine.model_retired WHERE model = ?", model.name());
   }
 
   private Running requireRunning(String modelName) {
@@ -997,16 +1028,20 @@ public class ApplyService {
     if (registry.isHeld(modelName)) {
       rejections.add("Model " + modelName + " is being applied or needs reconciliation");
     }
-    open.forEach(
-        (entity, rows) ->
-            rejections.add(
-                "Cannot remove "
-                    + modelName
-                    + " while "
-                    + rows
-                    + " records of "
-                    + entity
-                    + " are still open"));
+    // A retired model takes no writes, so its open records cannot be closed; removing it with them
+    // is the way out, and the plan counts them for the confirmation.
+    if (!registry.isRetired(modelName)) {
+      open.forEach(
+          (entity, rows) ->
+              rejections.add(
+                  "Cannot remove "
+                      + modelName
+                      + " while "
+                      + rows
+                      + " records of "
+                      + entity
+                      + " are still open"));
+    }
     return rejections;
   }
 
@@ -1211,6 +1246,8 @@ public class ApplyService {
         modelName);
     projects.setModel(modelName, null);
     jdbc.update("DELETE FROM engine.model_retired WHERE model = ?", modelName);
+    jdbc.update("DELETE FROM engine.model_reopened WHERE model = ?", modelName);
+    jdbc.update("DELETE FROM engine.record_approval WHERE model = ?", modelName);
   }
 
   public List<Map<String, Object>> models() {
@@ -1505,6 +1542,7 @@ public class ApplyService {
                     + " FROM "
                     + table
                     + " GROUP BY 1 HAVING count(*) > 1)";
+            case UNIQUE_KEY -> uniqueKey(model, diff, check, columns, table);
             case OPTIONS ->
                 Sql.ident(column)
                     + " NOT IN ("
@@ -1553,6 +1591,42 @@ public class ApplyService {
       }
     }
     return violations;
+  }
+
+  // The rows that share the values of a new key of several fields with another row, none of the
+  // values empty. A field that has no column yet takes its default in every row, so it only counts
+  // when that default is a fixed value; with no default the key is empty and holds in every row.
+  private static String uniqueKey(
+      Model model, ModelDiff diff, ModelDiff.RowCheck check, Set<String> columns, String table) {
+    Map<String, String> renames = diff.renames.getOrDefault(check.entity(), Map.of());
+    Map<String, Model.Field> fields = model.entities().get(check.entity()).fields();
+    List<String> names = new ArrayList<>();
+    for (String field : check.options()) {
+      String column = renames.getOrDefault(field, field);
+      if (columns.contains(column)) {
+        names.add(column);
+      } else if (fields.get(field).defaultValue() == null || fields.get(field).dynamicDefault()) {
+        return null;
+      }
+    }
+    if (names.isEmpty()) {
+      return "(SELECT count(*) FROM " + table + ") > 1";
+    }
+    String list = names.stream().map(Sql::ident).collect(Collectors.joining(", "));
+    String filled =
+        names.stream()
+            .map(name -> Sql.ident(name) + " IS NOT NULL")
+            .collect(Collectors.joining(" AND "));
+    return filled
+        + " AND ("
+        + list
+        + ") IN (SELECT "
+        + list
+        + " FROM "
+        + table
+        + " GROUP BY "
+        + list
+        + " HAVING count(*) > 1)";
   }
 
   // The rows where the condition of a new required_when holds and the field is still empty; null

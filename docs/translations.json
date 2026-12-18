@@ -1,11 +1,11 @@
 {
   "ARCHITECTURE.md": {
-    "vi": "d7b53740155be1fc",
-    "en": "6e1898f38afc180a"
+    "vi": "2963472a14ff8323",
+    "en": "bf0df7ef187cf1c8"
   },
   "README.md": {
-    "vi": "e3c172c372b03cbe",
-    "en": "7c8a409282bcc8f3"
+    "vi": "751c95695568e5d5",
+    "en": "2047ca48051240e7"
   },
   "docs/01_start/CONNECT.md": {
     "vi": "969e42e9e224ce4f",
@@ -16,24 +16,24 @@
     "en": "a8079aaaf4870da4"
   },
   "docs/01_start/FEATURES.md": {
-    "vi": "d7b292982c2b9e1f",
-    "en": "6c42c47aec30a685"
+    "vi": "28e0e1677aaee305",
+    "en": "a818407c5a8c8e26"
   },
   "docs/01_start/GLOSSARY.md": {
-    "vi": "66eed985343950a1",
-    "en": "7f91af460c138e42"
+    "vi": "0d2d7e0b67b3b984",
+    "en": "59c1a970945cf0fe"
   },
   "docs/01_start/QUICKSTART.md": {
     "vi": "2d9c8df877f110f5",
     "en": "9ca603e05a620fd8"
   },
   "docs/02_build/MODEL.md": {
-    "vi": "74c4c6f8c0726c5a",
-    "en": "dd45e7f2ffbe3ba8"
+    "vi": "1a057240867436ca",
+    "en": "07626e8a724855a0"
   },
   "docs/03_integrate/API.md": {
-    "vi": "bf9d2ed11b94173c",
-    "en": "ffab1a0cb93e5b2e"
+    "vi": "3d513eed3603d3b3",
+    "en": "0754ff723b9073da"
   },
   "docs/03_integrate/AUTH.md": {
     "vi": "71cce2a6d4e18912",
@@ -44,12 +44,12 @@
     "en": "080adc22b8388b1c"
   },
   "docs/03_integrate/DATA.md": {
-    "vi": "14cb02d22c9f4109",
-    "en": "06fbaf794b5ab6d3"
+    "vi": "3c57c22a65878b92",
+    "en": "3494b99e53004e41"
   },
   "docs/03_integrate/ERRORS.md": {
-    "vi": "c41cc9fe8e89b113",
-    "en": "2f33022d853b95bf"
+    "vi": "8417ad898533fd35",
+    "en": "ae2117773567f839"
   },
   "docs/03_integrate/EXTENSIONS.md": {
     "vi": "785da3b55f23efaf",
@@ -88,8 +88,8 @@
     "en": "ab084fe62c8d3dff"
   },
   "website/developers/huong-dan/nguoi-trien-khai.md": {
-    "vi": "91a79ea1f4bb6fd5",
-    "en": "4bd11be9174b0d11"
+    "vi": "50f00bd033cbaccb",
+    "en": "ffc149d9092f4974"
   },
   "website/developers/intro.mdx": {
     "vi": "86b933abd329501d",
@@ -104,8 +104,8 @@
     "en": "cdb4e0f1cc920bee"
   },
   "website/docs/huong-dan/nguoi-xu-ly.md": {
-    "vi": "992b44e6045a455b",
-    "en": "9d82ba1f664fab2c"
+    "vi": "b0278c628194251e",
+    "en": "a7f58543871df6fa"
   },
   "website/docs/intro.mdx": {
     "vi": "0396d8d6b2be8eb4",

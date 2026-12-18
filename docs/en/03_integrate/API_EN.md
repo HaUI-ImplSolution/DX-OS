@@ -40,7 +40,7 @@ A token issued to the client of the model authoring service (`dxos-authoring`) m
 | `PUT /api/v1/models/{model}/scenario` | Keep the test scenario of the running version, the body being the Arazzo file; an empty body removes it; no new version. A version and the template library answer with `scenario` | ADMIN |
 | `POST /api/v1/models/{model}/resume`, `/abandon` | Finish or abandon an apply that stopped halfway | ADMIN |
 | `POST /api/v1/models/{model}/retire`, `/reopen` | Retire a model (readable, not writable, no new versions) or reopen it; repeating answers `unchanged` | ADMIN |
-| `POST /api/v1/models/{model}/remove/plan`, `/remove?confirm={model}` | Preview and remove a model for good; `confirm` must be the model name, and open records answer `409` | ADMIN |
+| `POST /api/v1/models/{model}/remove/plan`, `/remove?confirm={model}` | Preview and remove a model for good; `confirm` must be the model name, for a running model with open records `/remove/plan` still answers with the plan and its `rejections` while `/remove` answers `409`; a retired one is removed | ADMIN |
 | `GET /api/v1/models`, `/models/{model}/runs` | The models that were applied and the history of each step | ADMIN |
 | `GET /api/v1/models/schema`, `/families`, `/templates`, `/{model}/versions` | The specification of the model file, the workflow families with their statuses and actions, the template library and the applied versions, for the control panel | ADMIN |
 | `POST /api/v1/models/diagram` | The workflow diagram of a model file | ADMIN |
@@ -85,7 +85,7 @@ A token issued to the client of the model authoring service (`dxos-authoring`) m
 | `GET /api/v1/model-drafts`, `POST /api/v1/model-drafts` | List and save drafts | ADMIN |
 | `GET /api/v1/model-drafts/{id}`, `PUT /api/v1/model-drafts/{id}`, `DELETE /api/v1/model-drafts/{id}` | Read, change and discard one draft | ADMIN |
 | `POST /api/v1/model-drafts/{id}/trials`, `GET`, `DELETE /api/v1/model-trials/{trialId}` | Build, read and end the trial run of a draft; a fourth closes the caller's oldest, `409` (`TRIAL_LIMIT`) when all three belong to others | ADMIN |
-| `POST /api/v1/model-trials/{trialId}/calls` | Call an operation of the draft as a role (`role`, `operationId`, `parameters`, `body`); the status of the call is in `data.status` | ADMIN |
+| `POST /api/v1/model-trials/{trialId}/calls` | Call an operation of the draft as a role or a person of one (`role`: `REQUESTER`, `REQUESTER#2` or `OFFICER@SCIENCE`; the list is `people` of the trial), with `operationId`, `parameters`, `body`; the status of the call is in `data.status` | ADMIN |
 | `POST /api/v1/models/scenario/check`, `/scenario/run`, `POST /api/v1/model-drafts/{id}/scenario/run` | Check or run an Arazzo scenario on a model file or a draft; the temporary copy is removed afterwards | ADMIN |
 | `GET /api/v1/model-drafts/{id}/review` | What to look at before applying | ADMIN |
 | `PUT /api/v1/model-drafts/{id}/ai-review` | Keep the warnings an AI model gave on an open draft | ADMIN |
@@ -149,6 +149,10 @@ A token issued to the client of the model authoring service (`dxos-authoring`) m
 - A held model shows with `held`, `modelVersion=null` and no entities.
 - Each field also has `multiple`, `min`, `max`, `pattern`, `requiredWhen` and `validWhen` (`{field, op, value}`, with `value` as `{field}` when it compares with another field; a condition joined by `and` or `or` is `{op, conditions}`), `formula`, `rollup` and `copy` (the declared text) when the model file declares them; a field with `formula`, `rollup` or `copy` is read-only.
 - Each entity has `ui` (`icon`, `menu`, `list`, `form`, `hints`) when declared.
+- Each entity has `uniques`: the keys of several fields whose values together occur once, each key an array of field names; empty when none is declared.
+- Each entity with a workflow returns `processVersion`, the current version of the rules for new records, with its rules in `process`.
+- `processVersions` holds only the rules of older versions that records still refer to, closed records included.
+- A record whose `process_version` equals `processVersion` follows the rules in `process`; any other record looks its rules up in `processVersions`.
 - `process.effects.asynchronous=true` means the effect was only put into the outbox and its completion is not yet confirmed outside.
 
 **The OpenAPI of a model**
@@ -168,6 +172,8 @@ A token issued to the client of the model authoring service (`dxos-authoring`) m
 | `GET /api/v1/data/{model}/{entity}/quality` | Quality figures of the rows | By role |
 | `POST /api/v1/data/{model}/{entity}/{id}/actions/{action}` | An action of the workflow | By role |
 | `POST .../{id}/assign`, `GET .../{id}/handlers` | Assign work; the list of people it can be assigned to | By role |
+| `GET .../{id}/approvals` | The parties an action of the current state still waits for, and which have agreed | By role |
+| `GET .../{id}/designation` | For each action of the current state with `by_field`, whether the caller fits the `by_field` condition (the role and other conditions of the action still apply) | By role |
 | `GET .../{id}/events` | The history stream of the record | By role |
 | `.../{id}/files` | Upload, list, get a download link with an expiry (`/{fileId}/link`) and remove attachments | By role |
 | `GET .../{id}/documents`, `GET .../{id}/documents/{name}` | The print templates of the record; the PDF of one template | People who can read the record |

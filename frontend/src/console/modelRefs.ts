@@ -11,6 +11,7 @@ const nameOf = (entities: Rec, key: string) => text(rec(entities[key]).label) ||
 export function fieldUses(entity: Rec, field: string, family: Family | undefined): string[] {
   const uses: string[] = [];
   if (entity.owner_via === field) uses.push(t("Kế thừa quyền từ hồ sơ liên quan"));
+  if (list(entity.unique).some((key) => texts(key).includes(field))) uses.push(t("Khóa không trùng nhiều trường"));
   Object.entries(rec(entity.fields)).forEach(([name, raw]) => {
     if (name !== field && mentions(rec(raw).required_when, field)) uses.push(t("Trường dữ liệu {name}: điều kiện bắt buộc", { name }));
     if (name !== field && mentions(rec(raw).valid_when, field)) uses.push(t("Trường dữ liệu {name}: điều kiện hợp lệ", { name }));
@@ -30,6 +31,7 @@ export function fieldUses(entity: Rec, field: string, family: Family | undefined
       .forEach((action) => {
         if (action.require.includes(field)) uses.push(t("Hành động {name}: bắt buộc điền", { name: action.name }));
         if (mentions(action.when, field)) uses.push(t("Hành động {name}: điều kiện thực hiện", { name: action.name }));
+        if (action.byField === field || action.approvals.includes(`field:${field}`)) uses.push(t("Hành động {name}: người thực hiện", { name: action.name }));
       });
   }
   Object.entries(rec(rec(entity.ai).tasks)).forEach(([name, raw]) => {
@@ -136,6 +138,7 @@ export function renameFieldIn(entity: Rec, from: string, to: string, family: Fam
   );
   const next: Rec = { fields: renameKey(fields, from, to) };
   if (entity.owner_via === from) next.owner_via = to;
+  if (entity.unique !== undefined) next.unique = list(entity.unique).map((key) => texts(key).map((name) => swap(name, from, to)));
   if (entity.process) {
     const process = { ...rec(entity.process) };
     const booking = rec(process.booking);
@@ -158,8 +161,12 @@ export function renameFieldIn(entity: Rec, from: string, to: string, family: Fam
         const when = renameInCondition(typeof spec.when === "string" ? spec.when : action.when, from, to, types);
         const waits = when !== (typeof spec.when === "string" ? spec.when : action.when);
         const requires = action.require.includes(from);
-        if (!waits && !requires) return;
+        const named = action.byField === from;
+        const agrees = action.approvals.includes(`field:${from}`);
+        if (!waits && !requires && !named && !agrees) return;
         if (requires) spec.require = action.require.map((name) => swap(name, from, to));
+        if (named) spec.by_field = to;
+        if (agrees) spec.approvals = action.approvals.map((party) => (party === `field:${from}` ? `field:${to}` : party));
         if (waits) spec.when = when;
         actions[action.name] = spec;
       });
@@ -236,7 +243,7 @@ export function roleUses(entities: Rec, role: string): string[] {
     const process = rec(entity.process);
     if (asList(process.handler).includes(role)) uses.push(t("{entity}: vai trò xử lý", { entity: name }));
     Object.entries(rec(process.actions)).forEach(([action, spec]) => {
-      if (asList(rec(spec).role).includes(role)) uses.push(t("{entity}: hành động {action}", { entity: name, action }));
+      if (asList(rec(spec).role).includes(role) || asList(rec(spec).approvals).includes(role)) uses.push(t("{entity}: hành động {action}", { entity: name, action }));
     });
     if (list(process.escalate).some((level) => asList(rec(level).to).includes(role))) uses.push(t("{entity}: báo khi quá hạn", { entity: name }));
   });
@@ -257,7 +264,14 @@ export function renameRoleIn(entities: Rec, from: string, to: string): Rec {
       else if (Array.isArray(handler)) process.handler = handler.map((name) => (name === from ? to : name));
       const actions = rec(process.actions);
       if (Object.keys(actions).length > 0) {
-        process.actions = Object.fromEntries(Object.entries(actions).map(([name, spec]) => [name, rec(spec).role === undefined ? spec : { ...rec(spec), role: swapIn(rec(spec).role, from, to) }]));
+        process.actions = Object.fromEntries(
+          Object.entries(actions).map(([name, spec]) => {
+            const next = { ...rec(spec) };
+            if (next.role !== undefined) next.role = swapIn(next.role, from, to);
+            if (Array.isArray(next.approvals)) next.approvals = swapIn(next.approvals, from, to);
+            return [name, next.role === undefined && next.approvals === undefined ? spec : next];
+          }),
+        );
       }
       if (Array.isArray(process.escalate)) {
         process.escalate = process.escalate.map((level) => (rec(level).to === undefined ? level : { ...rec(level), to: swapIn(rec(level).to, from, to) }));

@@ -70,6 +70,11 @@ export interface ProcessAction {
   to: string;
   by: "HANDLER" | "OWNER";
   needsNote: boolean;
+  // Fields that must hold a value before the action can be taken.
+  require?: string[];
+  // The user field whose person takes the action, and the parties that must all agree to it.
+  byField?: string | null;
+  approvals?: string[];
   when?: ProcessCondition | null;
 }
 
@@ -135,6 +140,30 @@ export interface ModelMeta {
 export interface Person {
   id: string;
   name: string;
+}
+
+// A party an action waits for, and whether it has agreed.
+export interface WaitingParty {
+  party: string;
+  label: string;
+  done: boolean;
+  by: string | null;
+  name: string | null;
+  at: string | null;
+  expected: string | null;
+}
+
+// Whether the signed-in user may take an action that names a user field of the record.
+export interface Designation {
+  action: string;
+  allowed: boolean;
+}
+
+// An action of the state of a record that needs several parties.
+export interface Waiting {
+  action: string;
+  label: string;
+  parties: WaitingParty[];
 }
 
 export interface RecordEvent {

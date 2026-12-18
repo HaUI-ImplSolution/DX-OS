@@ -205,7 +205,10 @@ public class ModelController {
   @PostMapping("/{model}/reopen")
   @Operation(
       summary = "Let a retired model be written again",
-      description = "The answer has status unchanged when the model was not retired.")
+      description =
+          "The deadlines of the records still open move on by the time the model was retired, and"
+              + " automatic closing counts from the reopening, so the pause is not held against"
+              + " their owners. The answer has status unchanged when the model was not retired.")
   public ApiResponse<ApplyService.Applied> reopen(@PathVariable String model) {
     return ApiResponse.success(service.reopen(model, actor()));
   }
@@ -231,7 +234,8 @@ public class ModelController {
               + " roles, the applications of the model and its open drafts. The history lines, the"
               + " stored versions and the audit log stay, and a model of the same name that is"
               + " applied later goes on from the last record id, code and version. Cannot be undone;"
-              + " export what is needed first. 409 when records are still open, or an apply runs."
+              + " export what is needed first. 409 when a model that is not retired has records still"
+              + " open, or an apply runs; a retired model is removed with its open records."
               + " A removal that stopped is finished by resume; abandon refuses it.")
   public ApiResponse<ApplyService.Applied> remove(
       @PathVariable String model, @RequestParam String confirm) {

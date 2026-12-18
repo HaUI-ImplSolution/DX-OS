@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
 // SPDX-License-Identifier: Apache-2.0
 import { json, queryString, request, requestFile } from "../shell/api";
-import type { AttachmentItem, EntityMeta, InboxItem, ModelMeta, Page, Person, PrintableDocument, RecordEvent } from "./types";
+import type { AttachmentItem, Designation, EntityMeta, InboxItem, ModelMeta, Page, Person, PrintableDocument, RecordEvent, Waiting } from "./types";
 
 export const listModels = () => request<ModelMeta[]>("/meta/models");
 // Every applied model, whether or not the caller holds a role of it; for administrators.
@@ -102,6 +102,12 @@ export const removeFile = (model: string, entity: string, id: number | string, f
 
 export const listEvents = (model: string, entity: string, id: number | string) =>
   request<RecordEvent[]>(`${recordPath(model, entity, id)}/events`);
+
+export const listApprovals = (model: string, entity: string, id: number | string) =>
+  request<Waiting[]>(`${recordPath(model, entity, id)}/approvals`);
+
+export const listDesignation = (model: string, entity: string, id: number | string) =>
+  request<Designation[]>(`${recordPath(model, entity, id)}/designation`);
 
 export const searchPeople = (text: string) => request<Person[]>(`/people?q=${encodeURIComponent(text)}`);
 

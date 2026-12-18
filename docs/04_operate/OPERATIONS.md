@@ -318,7 +318,7 @@ Thử bằng tệp EICAR (chuỗi kiểm thử chuẩn của ngành diệt virus
 `dxos plan <tệp>` in kế hoạch của tệp mô hình mà không đổi gì; mã thoát 1 khi kế hoạch bị từ chối.
 Kế hoạch in bằng chữ tiếng Anh: mô hình và phiên bản, mức rủi ro, mỗi thay đổi một dòng, hồ sơ đang xử lý, tác động lên hành động, dòng vi phạm, lý do từ chối và lệnh `dxos apply` kèm `--accept` cần dùng.
 `dxos plan --json <tệp>` in JSON đầy đủ, gồm cả các câu lệnh SQL; không có `jq` thì lệnh luôn in JSON.
-Thay đổi hành động của quy trình hiện từng hành động và từng thuộc tính đổi (nhãn, vai, `needs_note`, điều kiện kiểm, `require` thêm hoặc bỏ).
+Thay đổi hành động của quy trình hiện từng hành động và từng thuộc tính đổi (nhãn, vai, người thực hiện `by_field` và `approvals`, `needs_note`, điều kiện kiểm, `require` thêm hoặc bỏ).
 Hành động nhận thêm `require`:
 
 - Kế hoạch vẫn ở mức SAFE và có thêm mục `impacts`.
@@ -604,6 +604,8 @@ Tab Mô hình của Console có nút Ngừng dùng, Mở lại và Gỡ hẳn; `
 Quy tắc và những gì còn lại sau khi gỡ nằm ở [`MODEL.md`](../02_build/MODEL.md#ngừng-dùng-và-gỡ-mô-hình).
 
 - Chạy `deploy/backup.sh` hoặc `dxos archive` trước khi gỡ hẳn nếu cần giữ dữ liệu.
+- Mô hình đã ngừng dùng gỡ được cả khi còn hồ sơ đang xử lý; hộp thoại và kế hoạch của `dxos model remove` nêu số hồ sơ sẽ mất.
+- Mở lại một mô hình dời hạn xử lý của hồ sơ đang xử lý đúng thời gian đã ngừng, và `auto_close` tính từ lúc mở lại; hồ sơ đã quá hạn từ trước khi ngừng vẫn có thể nhận thông báo quá hạn hay leo thang khi hạn mới qua.
 - Lần gỡ dừng giữa chừng làm mô hình hiện nhãn "Đang dừng dở"; chọn Tiếp tục để hoàn tất.
 
 ### Chạy thử bản nháp

@@ -40,7 +40,7 @@ Token cấp cho client của dịch vụ soạn mô hình (`dxos-authoring`) ch�
 | `PUT /api/v1/models/{model}/scenario` | Lưu kịch bản kiểm của phiên bản đang chạy, thân là tệp Arazzo; thân rỗng thì bỏ; không tăng phiên bản. Một phiên bản và thư viện mẫu trả kèm `scenario` | ADMIN |
 | `POST /api/v1/models/{model}/resume`, `/abandon` | Hoàn tất hoặc hủy bỏ lần áp dụng đã dừng giữa chừng | ADMIN |
 | `POST /api/v1/models/{model}/retire`, `/reopen` | Ngừng dùng một mô hình (đọc được, không ghi được, không nhận phiên bản mới) hoặc mở lại; lặp lại thì trả `unchanged` | ADMIN |
-| `POST /api/v1/models/{model}/remove/plan`, `/remove?confirm={model}` | Xem trước và gỡ hẳn một mô hình; `confirm` phải đúng tên mô hình, còn hồ sơ đang xử lý thì trả `409` | ADMIN |
+| `POST /api/v1/models/{model}/remove/plan`, `/remove?confirm={model}` | Xem trước và gỡ hẳn một mô hình; `confirm` phải đúng tên mô hình; mô hình đang chạy còn hồ sơ đang xử lý thì `/remove/plan` vẫn trả kế hoạch kèm `rejections` còn `/remove` trả `409`; mô hình đã ngừng dùng thì gỡ được | ADMIN |
 | `GET /api/v1/models`, `/models/{model}/runs` | Mô hình đã áp dụng và lịch sử từng bước | ADMIN |
 | `GET /api/v1/models/schema`, `/families`, `/templates`, `/{model}/versions` | Đặc tả tệp mô hình, họ mẫu kèm trạng thái và hành động, thư viện mẫu và các phiên bản đã áp dụng, cho bảng điều khiển | ADMIN |
 | `POST /api/v1/models/diagram` | Sơ đồ quy trình của một tệp mô hình | ADMIN |
@@ -85,7 +85,7 @@ Token cấp cho client của dịch vụ soạn mô hình (`dxos-authoring`) ch�
 | `GET /api/v1/model-drafts`, `POST /api/v1/model-drafts` | Danh sách và lưu bản nháp | ADMIN |
 | `GET /api/v1/model-drafts/{id}`, `PUT /api/v1/model-drafts/{id}`, `DELETE /api/v1/model-drafts/{id}` | Xem, sửa và bỏ một nháp | ADMIN |
 | `POST /api/v1/model-drafts/{id}/trials`, `GET`, `DELETE /api/v1/model-trials/{trialId}` | Dựng, xem và kết thúc bản chạy thử của một bản nháp; mở bản thứ tư thì bản cũ nhất của người gọi đóng lại, `409` (`TRIAL_LIMIT`) khi cả ba bản là của người khác | ADMIN |
-| `POST /api/v1/model-trials/{trialId}/calls` | Gọi một thao tác của bản nháp với một vai (`role`, `operationId`, `parameters`, `body`); mã trạng thái của lệnh gọi nằm trong `data.status` | ADMIN |
+| `POST /api/v1/model-trials/{trialId}/calls` | Gọi một thao tác của bản nháp với một vai hoặc một người của vai (`role`: `REQUESTER`, `REQUESTER#2` hay `OFFICER@SCIENCE`; danh sách ở `people` của bản chạy thử), kèm `operationId`, `parameters`, `body`; mã trạng thái của lệnh gọi nằm trong `data.status` | ADMIN |
 | `POST /api/v1/models/scenario/check`, `/scenario/run`, `POST /api/v1/model-drafts/{id}/scenario/run` | Kiểm hoặc chạy một kịch bản Arazzo trên một tệp mô hình hoặc trên bản nháp; chạy xong thì bản tạm bị xóa | ADMIN |
 | `GET /api/v1/model-drafts/{id}/review` | Những gì cần xem trước khi áp dụng | ADMIN |
 | `PUT /api/v1/model-drafts/{id}/ai-review` | Lưu cảnh báo mà một mô hình AI đưa ra cho nháp đang mở | ADMIN |
@@ -149,6 +149,10 @@ Token cấp cho client của dịch vụ soạn mô hình (`dxos-authoring`) ch�
 - Mô hình đang bị giữ hiện với `held`, `modelVersion=null` và không có thực thể.
 - Mỗi trường có thêm `multiple`, `min`, `max`, `pattern`, `requiredWhen` và `validWhen` (`{field, op, value}`, với `value` là `{field}` khi so với một trường khác; điều kiện nối bằng `and` hoặc `or` là `{op, conditions}`), `formula`, `rollup` và `copy` (văn bản khai báo) khi tệp mô hình khai báo; trường có `formula`, `rollup` hoặc `copy` chỉ đọc.
 - Mỗi thực thể có `ui` (`icon`, `menu`, `list`, `form`, `hints`) khi khai báo.
+- Mỗi thực thể có `uniques`: danh sách các khóa không trùng ghép nhiều trường, mỗi khóa là mảng tên trường; rỗng khi không khai.
+- Mỗi thực thể có quy trình trả `processVersion`, là phiên bản luật hiện tại cho hồ sơ mới, kèm luật ở `process`.
+- `processVersions` chỉ chứa luật của các phiên bản cũ hơn mà còn hồ sơ tham chiếu, kể cả hồ sơ đã đóng.
+- Hồ sơ có `process_version` bằng `processVersion` dùng luật ở `process`; hồ sơ khác tra luật của nó trong `processVersions`.
 - `process.effects.asynchronous=true` nghĩa là tác động được đưa vào outbox, chưa xác nhận hoàn tất bên ngoài.
 
 **OpenAPI của mô hình**
@@ -168,6 +172,8 @@ Token cấp cho client của dịch vụ soạn mô hình (`dxos-authoring`) ch�
 | `GET /api/v1/data/{model}/{entity}/quality` | Số đo chất lượng của các dòng | Theo vai |
 | `POST /api/v1/data/{model}/{entity}/{id}/actions/{action}` | Hành động của quy trình | Theo vai |
 | `POST .../{id}/assign`, `GET .../{id}/handlers` | Giao việc; danh sách người giao được | Theo vai |
+| `GET .../{id}/approvals` | Các bên một hành động của trạng thái hiện tại còn chờ, bên nào đã đồng ý | Theo vai |
+| `GET .../{id}/designation` | Với mỗi hành động của trạng thái hiện tại có `by_field`, người gọi có đúng là người được chỉ định không (chỉ điều kiện `by_field`, quyền và điều kiện khác của hành động vẫn phải kiểm) | Theo vai |
 | `GET .../{id}/events` | Dòng lịch sử của bản ghi | Theo vai |
 | `.../{id}/files` | Tải lên, liệt kê, lấy link tải có hạn (`/{fileId}/link`) và gỡ tệp đính kèm | Theo vai |
 | `GET .../{id}/documents`, `GET .../{id}/documents/{tên}` | Mẫu in của hồ sơ; tệp PDF của một mẫu | Người đọc được hồ sơ |

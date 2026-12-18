@@ -156,10 +156,30 @@ entities:
 **`reference`**
 
 - Points to an entity of the same model.
+- With `multiple: true` a record names several target records (for example the people who take part):
+  - The API accepts and returns an array of ids, each once, in the order sent; at most 200 ids.
+  - Every id must be a real record, or it is refused with `refers to a record that does not exist`.
+  - A target record that is still listed cannot be deleted (`STILL_REFERENCED`).
+  - Filter with `filter.<name>.contains=<id>`.
+  - It does not go with `unique` or `default`, and is not used as `owner_via`, `copy` or a field of the booking block.
+  - On a table that already has data it cannot change between one and several records; add a new field instead.
 - The record picker in the interface searches with `filter.<field>.like` on the `text` field that names the target record:
   - The order for choosing the field: `name`, `title`, `code`; or else the first `text` field.
   - It ignores case but needs the right accents.
   - A target entity without a `text` field makes the picker search by the number `id`.
+
+**The `default` that fills itself**
+
+| Type | Value | Fills |
+|---|---|---|
+| `date` | `today` | The day the record is created |
+| `datetime` | `now` | The moment the record is created |
+| `user` | `me` | The person signed in when the record is created |
+
+- It only fills new records whose sender does not send the field; an empty value (`null`) leaves the field empty.
+- Existing records are not filled; adding a required field whose `default` is `today`, `now` or `me` to a table that already has rows is refused in the plan with the number of rows.
+- To add a required `date` field to a table that already has rows, declare a fixed date as its `default`; the existing records take that date.
+- Fields of other types still take a fixed value such as `default: 0` or `default: Mới`.
 
 **`user`**
 
@@ -233,10 +253,29 @@ fields:
 - A violating value is refused by the API with the field name.
 - The table has a `CHECK` constraint, so writing straight into the database is blocked too.
 
+**Unique across several fields**
+
+`unique` at the level of the entity declares keys, each a list of two to five fields:
+
+```yaml
+signup:
+  fields:
+    person: {type: user}
+    round: {type: reference, to: round}
+  unique: [[person, round]]
+```
+
+- Two records cannot hold the same values in all the fields of a key; a record with no value (`null`) in a field of the key is not compared, while an empty string is still a value.
+- A breach is refused with the error on the first field of the key: `already exists with the same <the other fields>`.
+- A key holds only fields with one value that the sender gives: no multiple-value field, calculated field (`formula`, `rollup`, `copy`), `file` or `boolean`.
+- Each entity has at most 10 keys.
+- `unique: true` on a field is still for a key of one field.
+
 **Changing a constraint on a table that has data**
 
 - Tightening or adding a constraint on a table that has violating rows: the plan is refused and names the number of violating rows.
 - Loosening or removing a constraint: the plan is at level `SAFE`.
+- Adding a key of several fields when two rows already hold the same values: the plan is refused (`UNIQUE_KEY`) with the number of rows.
 
 ## Conditional required
 
@@ -444,7 +483,7 @@ The `process` block of an entity declares how a record is handled.
 
 **Actions**
 
-`actions` is a map from an action name to `{label, from, to, by, role, needs_note, require, when, check}`:
+`actions` is a map from an action name to `{label, from, to, by, role, needs_note, require, when, check, by_field, approvals}`:
 
 | Key | What it does |
 |---|---|
@@ -453,34 +492,11 @@ The `process` block of an entity declares how a record is handled.
 | `by` | `handler` (the default) or `owner` |
 | `role` | Limits an action of the handler to one role instead of the whole `handler`; this role does not have to be in `handler` |
 | `needs_note` | `true` requires a reason |
-| `require` | A list of fields that must have a value before the action can be performed |
+| `require` | A list of fields that must have a value before the action can be performed; the web greys the button out and names the missing fields |
 | `when` | A condition on the fields of the record (below) |
 | `check` | Lets a separate service decide the action (below) |
-
-**The `when` condition**
-
-- One comparison of a field with a value, written as the string `field operator value`, for example `when: "amount > 5000000"`.
-- Or several comparisons joined with `and`, `or`, `not` and parentheses: `when: "amount > 5000000 and (kind == book or kind == pen)"`.
-- Operators: `==`, `!=`, `<`, `<=`, `>`, `>=`; the four `<`, `<=`, `>` and `>=` are only for `number` and `date` fields.
-- The field is a `number`, `date`, `choice`, `text` or `boolean` field of the entity.
-- The value of a `number` is a number, of a `date` is a day `YYYY-MM-DD`, of a `choice` is one of its `options`.
-- The action can be performed only when the condition holds for the record at the moment of performing.
-- A field without a value meets no comparison, so the `not` of that comparison is true.
-- Order of evaluation: `not` before `and`, `and` before `or`; parentheses change the order.
-- When joining several comparisons, a value with spaces, parentheses or equal to `and`, `or`, `not` goes in quotes, for example `kind == "Phần mềm"`; a single comparison needs no quotes.
-- At most 8 comparisons and parentheses nested at most 3 levels; wrong syntax is refused with the line, column and place of the error.
-- `when` is only for actions of the handler, so it cannot be used with `withdraw` and the action of `auto_close`.
-- `when: null` removes the condition of an action in a family.
-- An action that does not meet the condition returns 409 `ERR_INVALID_STATE` with `data.reason` `CONDITION_NOT_MET`.
-
-**Checking with an outside service, `check`**
-
-- `check: <target name>` lets a separate service decide the action before the record changes status.
-- The target name is declared in `deploy/webhooks/targets.yml` like the target of `webhook`; a name that is not in the file makes the model refused.
-- The service is asked after every rule of the workflow has been met and before the status changes.
-- A refused action returns 403 `ERR_ACTION_NOT_ALLOWED` with `data.reason` `CHECK_DENIED` and `data.code` the code that the service returned.
-- When the service does not answer or answers wrongly, what happens is decided by the `on_error` of the target; how to declare it and the protocol are in [DX-OS reports to outside systems](../03_integrate/INTEGRATIONS_EN.md#checking-before-a-status-change).
-- The automatic closing action of `auto_close` does not ask the service.
+| `by_field` | The name of a `user` field of the record; only the person in the field takes the action (below) |
+| `approvals` | At least two parties that all agree before the record moves: roles or `field:name` (below) |
 
 **Extending a family**
 
@@ -490,7 +506,7 @@ The `process` block of an entity declares how a record is handled.
 **Reserved names**
 
 - `withdraw` and the status `withdrawn`: declaring `withdraw: {from: [...]}` makes the platform add the status `withdrawn` by itself, and this action is always performed by the submitter.
-- The action names `created`, `updated`, `deleted`, `assigned`, `file_added`, `file_removed`, `lines_changed`, `completion_skipped`, `auto_closed`, `overdue`, `due_soon`, `escalated`, `check_denied`, `check_unavailable` and `check_skipped`, because the record history uses them for the rows the platform writes.
+- The action names `created`, `updated`, `deleted`, `assigned`, `file_added`, `file_removed`, `lines_changed`, `completion_skipped`, `auto_closed`, `overdue`, `due_soon`, `escalated`, `approval`, `check_denied`, `check_unavailable` and `check_skipped`, because the record history uses them for the rows the platform writes; a stored file that already has an action named `approval` keeps running, a new file is refused.
 
 **A valid graph of states**
 
@@ -507,27 +523,6 @@ The `process` block of an entity declares how a record is handled.
 - The action of `auto_close` must not set `needs_note: true`, because the system does not write a note.
   A file that violates this is refused on checking; a saved version that violates it runs with `auto_close` dropped and a warning (see [Install and operations](../../04_operate/OPERATIONS.md#mô-hình-đã-lưu-không-còn-qua-bộ-kiểm), Vietnamese).
 
-**Changing a workflow that has records**
-
-- A workflow that differs from the base template runs on its own BPMN, generated from the declared states and actions when the model is applied.
-
-| Change | Result |
-|---|---|
-| States, actions (`from`, `to`, `by`, `when`), `deadline`, `calendar`, `allow_self_decision`, completion action | Safe; open records keep the old rules |
-| Removing a field, role or unit that the old rules of open records still use | Refused, with the number of records |
-| Labels, `role`, `require`, `needs_note`, `check`, `handler`, `escalate`, `auto_close` | Safe; applies at once, even to open records |
-| `booking`, or removing the whole workflow of an entity | Refused while records are open |
-| Adding `require` to an action | Safe, but a record waiting in the source state of the action that still lacks that field (empty or only spaces counts as lacking) is refused by the action until it is filled in; the plan names the action, the field and the number of such records in `impacts` |
-
-**Open records finish under the old rules**
-
-- Each record has a `process_version` field: the model version in which the workflow rules last changed before the record was submitted.
-- An open record finishes under the rules of that version.
-- A record submitted after the change follows the new rules.
-- Labels, roles, `require` and the other items that apply at once come from the newest version, so every record sees them.
-- A state that only the old rules have still shows with its name, and records in it can still be handled.
-- The entity metadata (`GET /api/v1/meta/models/{model}/entities/{entity}`) returns `processVersion` for new records and `processVersions` for the rules of the versions that still have records.
-
 **Examples**
 
 ```yaml
@@ -543,6 +538,22 @@ process:
     withdraw: {from: todo}
 ```
 
+### The `when` condition
+
+- One comparison of a field with a value, written as the string `field operator value`, for example `when: "amount > 5000000"`.
+- Or several comparisons joined with `and`, `or`, `not` and parentheses: `when: "amount > 5000000 and (kind == book or kind == pen)"`.
+- Operators: `==`, `!=`, `<`, `<=`, `>`, `>=`; the four `<`, `<=`, `>` and `>=` are only for `number` and `date` fields.
+- The field is a `number`, `date`, `choice`, `text` or `boolean` field of the entity.
+- The value of a `number` is a number, of a `date` is a day `YYYY-MM-DD`, of a `choice` is one of its `options`.
+- The action can be performed only when the condition holds for the record at the moment of performing.
+- A field without a value meets no comparison, so the `not` of that comparison is true.
+- Order of evaluation: `not` before `and`, `and` before `or`; parentheses change the order.
+- When joining several comparisons, a value with spaces, parentheses or equal to `and`, `or`, `not` goes in quotes, for example `kind == "Phần mềm"`; a single comparison needs no quotes.
+- At most 8 comparisons and parentheses nested at most 3 levels; wrong syntax is refused with the line, column and place of the error.
+- `when` is only for actions of the handler, so it cannot be used with `withdraw` and the action of `auto_close`.
+- `when: null` removes the condition of an action in a family.
+- An action that does not meet the condition returns 409 `ERR_INVALID_STATE` with `data.reason` `CONDITION_NOT_MET`.
+
 Two actions with mutually exclusive `when` split records by the value of a field; an action without `when` is always the way out:
 
 ```yaml
@@ -554,6 +565,60 @@ actions:
   lead_reject: {from: submitted, to: rejected, role: LEAD, needs_note: true}
   approve: {from: lead_approved, to: approved, role: DIRECTOR}
 ```
+
+### Checking with an outside service, `check`
+
+- `check: <target name>` lets a separate service decide the action before the record changes status.
+- The target name is declared in `deploy/webhooks/targets.yml` like the target of `webhook`; a name that is not in the file makes the model refused.
+- The service is asked after every rule of the workflow has been met and before the status changes.
+- A refused action returns 403 `ERR_ACTION_NOT_ALLOWED` with `data.reason` `CHECK_DENIED` and `data.code` the code that the service returned.
+- When the service does not answer or answers wrongly, what happens is decided by the `on_error` of the target; how to declare it and the protocol are in [DX-OS reports to outside systems](../03_integrate/INTEGRATIONS_EN.md#checking-before-a-status-change).
+- The automatic closing action of `auto_close` does not ask the service.
+
+### The handler by field: `by_field`
+
+- Only for an action of the handler, which still needs the role of the action; the field only picks one person among the holders of the role.
+- The person in the field can take the action; another holder of the role is refused `403` (`NOT_DESIGNATED`); the record shows in their Inbox only when the state has another action meant for them.
+- With the field empty, or the person disabled or no longer holding the role, every holder of the role can take it, so the record is never stuck; make the field `required: true` to insist on a person.
+
+### Several parties agree: `approvals`
+
+```yaml
+approve: {approvals: [ACCOUNTANT, "field:manager"]}
+reject: {by_field: manager, needs_note: true}
+```
+
+- Each item is a role or `field:` with the name of a `user` field; at least two different items, and not together with `by_field`.
+- Each party agrees through this same action; the record moves to `to` when every party has, and each agreement writes an `approval` history row.
+- A person agrees once (`409`, `ALREADY_APPROVED`); a person who is no party still awaited is refused `403` (`NOT_A_PARTY`).
+- A `field:` party is the person in the field; with the field empty or the person no longer holding the role, a holder of the role of the action stands in.
+- Changing the person in the field of a `field:` party clears the agreement of that party; the new person agrees again.
+- A person who fits several parties agrees for the party named by the field first, so the others can still be met by other people.
+- Another action of the same state, such as reject, takes effect at once and clears the agreements given; the agreements are also cleared when the record leaves the state.
+- The record page has a **Parties that must agree** section (`GET .../{id}/approvals`).
+- A person who has agreed does not have the record in the Inbox because of this action.
+- The deadline and escalation work by role.
+
+### Changing a workflow that has records
+
+- A workflow that differs from the base template runs on its own BPMN, generated from the declared states and actions when the model is applied.
+
+| Change | Result |
+|---|---|
+| States, actions (`from`, `to`, `by`, `when`), `deadline`, `calendar`, `allow_self_decision`, completion action | Safe; open records keep the old rules |
+| Removing a field, role or unit that the old rules of open records still use | Refused, with the number of records |
+| Labels, `role`, `by_field`, `approvals`, `require`, `needs_note`, `check`, `handler`, `escalate`, `auto_close` | Safe; applies at once, even to open records |
+| `booking`, or removing the whole workflow of an entity | Refused while records are open |
+| Adding `require` to an action | Safe, but a record waiting in the source state of the action that still lacks that field (empty or only spaces counts as lacking) is refused by the action until it is filled in; the plan names the action, the field and the number of such records in `impacts` |
+
+**Open records finish under the old rules**
+
+- Each record has a `process_version` field: the model version in which the workflow rules last changed before the record was submitted.
+- An open record finishes under the rules of that version.
+- A record submitted after the change follows the new rules.
+- Labels, roles, `require` and the other items that apply at once come from the newest version, so every record sees them.
+- A state that only the old rules have still shows with its name, and records in it can still be handled.
+- The entity metadata (`GET /api/v1/meta/models/{model}/entities/{entity}`) returns `processVersion` for new records, with the current rules in `process`, and `processVersions` for the rules of older versions that records still refer to.
 
 ### Working calendars
 
@@ -761,7 +826,8 @@ Create and change requests take lines in `_lines`:
 |---|---|
 | Rename a field and keep its data | Declare `renamed_from` with the old name |
 | Add a required field to a table that already has rows | Set `default` to fill in a value; a multiple-choice field takes a list |
-| Change the type of an existing field (even from single to multiple choice) | Refused; add a new field instead of changing the type |
+| Change the type of an existing field (even from one to several choices or records) | Refused; add a new field instead of changing the type |
+| Add a key that is unique across several fields | The plan is at level `MIGRATION`; refused when rows already repeat, with the number of rows |
 | Rename a field that has `min`, `max` or `pattern` | The data stays and its constraints are renamed too |
 
 Preview, apply, rollback and the related commands are in [Install and operations](../../04_operate/OPERATIONS.md#cài-đặt-và-lệnh-dxos) (Vietnamese) and [API](../03_integrate/API_EN.md).
@@ -773,14 +839,15 @@ Two steps, both done by an administrator in the Models tab of the Console, throu
 | Action | Result |
 |---|---|
 | Retire (`retire`) | Stays readable; writes and new versions are refused with `409` (`MODEL_RETIRED`); background jobs skip the model; its records are not among the waiting ones in the inbox; the Console opens its file read only |
-| Reopen (`reopen`) | Takes writes again |
+| Reopen (`reopen`) | Takes writes again; the time of the pause does not count against the deadline, the escalations and `auto_close` of the records still open; a record whose deadline moves gets a new `version`, so a form opened earlier answers `409`; a record already overdue before the pause may still get an overdue notice once the new deadline passes |
 | Remove (`remove`) | Deletes the data, workflow, attachments, client, roles, external applications and open drafts |
 
 Removing:
 
 - Works from a running or a retired model; the model name must be typed.
 - In the Console, the remove button is only on the card of a retired model.
-- Is refused while records are still open; the answer counts them per entity.
+- Is refused on a running model while records are still open; the answer counts them per entity.
+- A retired model is removed even with records still open; the dialog says how many go with it.
 - Keeps the record history, the audit log and the stored versions.
 - A failing step stops the removal; `resume` finishes it, `abandon` is refused.
 - Applying the same name again goes on counting versions, record codes and ids.
@@ -805,6 +872,10 @@ A trial run builds a draft as a temporary copy so that you can call its operatio
 | Try as a role | Pick the role, create records with a form and press actions; suggested steps come from the scenario, else from the process; JSON calls sit under the advanced section |
 | Run a scenario | Runs the steps of the scenario, then removes the copy; reports each passed step, or the failed one with what was expected and what came |
 
+- A role plays as the person who holds it in every unit.
+  A role whose rows follow their creator or assignee (`own`, `assigned`), or that both creates and handles records and may not decide on its own, also has a second person, `ROLE#2`.
+  A role whose rows follow the unit (`unit`) also has one person per unit, `ROLE@UNIT`, when the model has two units or more.
+  Each person has a distinct simulated identity in the copy, not a login account, so you can check that one person does not see the records of another and that work passes between two people.
 - Only an administrator runs a trial; at most three copies are open at once.
 - Opening one more closes the oldest of the same person.
 - The real records, history, event queue, webhooks and audit are not touched.
@@ -829,7 +900,7 @@ The Console has three ways to write one without Arazzo:
 
 | Way | Result |
 |---|---|
-| **Make from the process** | The way to the end, flows through every other action (withdraw and resubmit included) and a refused role; what it cannot fill is named |
+| **Make from the process** | The way to the end, flows through every other action (withdraw and resubmit included) a refused role, and the second person of the creating role and an officer of another unit refused when rows belong to a person or a unit; what it cannot fill is named |
 | Step list | Pick the role, the action, the expected result and the status afterwards |
 | **Save this trial as a scenario** | The calls made in the trial run, refused ones included |
 
@@ -863,7 +934,7 @@ workflows:
 | Supported | Note |
 |---|---|
 | `operationId` | An operation id of the API the model generates (see `/api/v1/meta/models/{model}/openapi`) |
-| `x-dxos-role` | The role played at a step or for the whole workflow; required |
+| `x-dxos-role` | The role or person (`REQUESTER`, `REQUESTER#2`, `OFFICER@SCIENCE`) played at a step or for the whole workflow; required |
 | `parameters` | `in: path` for `id`, `in: query` for the filters of a list |
 | `requestBody.payload` | JSON; a value may be an expression |
 | `successCriteria` | `type: simple`: compare with `==`, `!=`, `<`, `<=`, `>`, `>=`, joined by `&&` and `\|\|`; a step with none needs a `2xx` status |

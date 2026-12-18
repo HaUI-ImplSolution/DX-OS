@@ -346,6 +346,14 @@ public class ModelOpenApi {
       if (action.when() != null) {
         text.append(" Only when ").append(action.when().text()).append('.');
       }
+      if (action.byField() != null) {
+        text.append(" Taken by the person in ").append(action.byField()).append('.');
+      }
+      if (!action.approvals().isEmpty()) {
+        text.append(" Every party must agree through this action before the record moves: ")
+            .append(String.join(", ", action.approvals()))
+            .append('.');
+      }
       if (action.check() != null) {
         text.append(
             " A service checks the action before the record moves and can refuse it (403,"
@@ -579,6 +587,9 @@ public class ModelOpenApi {
       versioned(schema);
     }
     lines(model, entity.name(), change).ifPresent(lines -> schema.addProperty("_lines", lines));
+    if (!entity.uniques().isEmpty()) {
+      schema.addExtension("x-dxos-unique", entity.uniques());
+    }
     if (!required.isEmpty()) {
       schema.required(required);
     }
@@ -628,10 +639,15 @@ public class ModelOpenApi {
           case "datetime" -> new DateTimeSchema();
           case "choice" -> options(field, field.options());
           case "unit" -> options(field, model.units().stream().map(Model.Unit::name).toList());
-          case "reference" ->
-              new IntegerSchema()
-                  .format("int64")
-                  .description("The id of a record of " + field.reference());
+          case "reference" -> {
+            Schema<?> id =
+                new IntegerSchema()
+                    .format("int64")
+                    .description("The id of a record of " + field.reference());
+            yield field.multiple()
+                ? new ArraySchema().items(id).uniqueItems(true).maxItems(Model.Field.MAX_REFERENCES)
+                : id;
+          }
           case "user" -> new StringSchema().description("The id of an account");
           case "code" -> code(field);
           default -> text(field);
@@ -821,7 +837,9 @@ public class ModelOpenApi {
   private static String filterText(FieldMeta field) {
     String name = "filter." + field.name();
     if (field.multiple()) {
-      return "Rows holding the option; only " + name + ".contains is accepted";
+      return "reference".equals(field.type())
+          ? "Rows listing the record with this id; only " + name + ".contains is accepted"
+          : "Rows holding the option; only " + name + ".contains is accepted";
     }
     return switch (field.type()) {
       case "boolean" -> "Rows with this value; " + name + "=true or " + name + "=false";
@@ -834,7 +852,9 @@ public class ModelOpenApi {
 
   private Schema<?> filterSchema(FieldMeta field) {
     if (field.multiple()) {
-      return new StringSchema();
+      return "reference".equals(field.type())
+          ? new IntegerSchema().format("int64")
+          : new StringSchema();
     }
     return switch (field.type()) {
       case "boolean" -> new BooleanSchema();

@@ -19,9 +19,14 @@ import {
   FilterButton,
   FunctionField,
   List,
+  AutocompleteArrayInput,
+  ChipField,
   NumberField,
+  ReferenceArrayField,
+  ReferenceArrayInput,
   ReferenceField,
   ReferenceInput,
+  SingleFieldList,
   SelectColumnsButton,
   SelectInput,
   Show,
@@ -52,7 +57,7 @@ import InsightsOutlinedIcon from "@mui/icons-material/InsightsOutlined";
 import { Labeled, useNotify } from "react-admin";
 import { Link } from "react-router-dom";
 import { BulkBar } from "./BulkActions";
-import { ActionButtons, AssignPanel, FilesPanel, HistoryPanel } from "./caseParts";
+import { ActionButtons, ApprovalsPanel, AssignPanel, FilesPanel, HistoryPanel } from "./caseParts";
 import CodeField from "./CodeField";
 import DateTimeViInput from "./DateTimeViInput";
 import NumberViInput from "./NumberViInput";
@@ -124,6 +129,22 @@ function statusField(entity: EntityMeta) {
 }
 
 function outputField(field: FieldMeta, catalog: Catalog) {
+  if (field.multiple && field.type === "reference") {
+    const target = catalog.entities[field.reference ?? ""];
+    return (
+      <ReferenceArrayField
+        key={field.name}
+        source={field.name}
+        label={field.label}
+        reference={resourceName(catalog.model, field.reference ?? "")}
+        sortable={false}
+      >
+        <SingleFieldList linkType="show">
+          <ChipField source={displayField(target)} size="small" />
+        </SingleFieldList>
+      </ReferenceArrayField>
+    );
+  }
   if (field.multiple) {
     return (
       <FunctionField
@@ -407,6 +428,24 @@ function inputField(field: FieldMeta, catalog: Catalog, fields: FieldMeta[], hin
     }
     case "reference": {
       const target = catalog.entities[field.reference ?? ""];
+      if (field.multiple) {
+        return (
+          <ReferenceArrayInput
+            key={field.name}
+            source={field.name}
+            label={mark(field.label)}
+            reference={resourceName(catalog.model, field.reference ?? "")}
+          >
+            <AutocompleteArrayInput
+              label={mark(field.label)}
+              optionText={displayField(target)}
+              filterToQuery={searchOf(displayField(target))}
+              noOptionsText={t("Không có kết quả khớp")}
+              validate={validate}
+            />
+          </ReferenceArrayInput>
+        );
+      }
       return (
         <ReferenceInput
           key={field.name}
@@ -446,7 +485,7 @@ function ShowActions({ model, entity, parentClosed }: { model: string; entity: E
   return (
     <Box sx={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 0.5 }}>
       {entity.canWrite && !closed && <EditButton label={t("Sửa")} />}
-      <ActionButtons model={model} entity={entity} />
+      <ActionButtons model={model} entity={entity} canFill={entity.canWrite && !closed} />
       <PrintButton model={model} entity={entity} />
     </Box>
   );
@@ -513,6 +552,7 @@ function ShowBody({ meta, entity, catalog }: { meta: ModelMeta; entity: EntityMe
           <HistoryPanel model={model} entity={entity} lines={childEntities(meta, entity)} />
         </Box>
         <Box sx={{ display: "grid", gap: 2 }}>
+          {entity.hasProcess && <ApprovalsPanel model={model} entity={entity} />}
           {entity.hasProcess && <AssignPanel model={model} entity={entity} />}
           <RecordAssistant key={`${model}/${entity.name}/${record.id}`} model={model} entity={entity} />
           <FilesPanel model={model} entity={entity} parentClosed={parentClosed} />

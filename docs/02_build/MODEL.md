@@ -156,10 +156,30 @@ entities:
 **`reference`**
 
 - Trỏ tới một loại hồ sơ cùng mô hình.
+- Kèm `multiple: true` thì một hồ sơ nêu nhiều hồ sơ đích (ví dụ người cùng tham gia):
+  - API nhận và trả một mảng id, mỗi id một lần, theo thứ tự gửi; tối đa 200 id.
+  - Mọi id phải là hồ sơ có thật, nếu không bị từ chối với `refers to a record that does not exist`.
+  - Một hồ sơ đích còn được liệt kê thì không xóa được (`STILL_REFERENCED`).
+  - Lọc bằng `filter.<tên>.contains=<id>`.
+  - Không đi cùng `unique` hay `default`, và không dùng làm `owner_via`, `copy` hay trường của khối đặt chỗ.
+  - Trên bảng đã có dữ liệu không đổi được giữa một và nhiều hồ sơ; thêm một trường mới thay vì đổi.
 - Ô chọn bản ghi ở giao diện tìm bằng `filter.<trường>.like` trên trường `text` đặt tên cho bản ghi đích:
   - Thứ tự chọn trường: `name`, `title`, `code`; nếu không có thì trường `text` đầu tiên.
   - Không phân biệt hoa thường nhưng phải đúng dấu.
   - Loại đích không có trường `text` thì ô tìm theo số `id`.
+
+**Giá trị điền sẵn `default`**
+
+| Kiểu | Giá trị | Điền |
+|---|---|---|
+| `date` | `today` | Ngày tạo hồ sơ |
+| `datetime` | `now` | Lúc tạo hồ sơ |
+| `user` | `me` | Người đang đăng nhập khi tạo hồ sơ |
+
+- Chỉ điền cho hồ sơ mới mà người nộp không gửi trường này; gửi giá trị rỗng (`null`) thì trường để trống.
+- Hồ sơ đã có không được điền; thêm trường bắt buộc có `default` là `today`, `now` hoặc `me` vào bảng đã có dòng thì kế hoạch bị từ chối và nêu số dòng.
+- Muốn thêm trường `date` bắt buộc vào bảng đã có dòng, khai một ngày cố định làm `default`; hồ sơ cũ nhận ngày đó.
+- Trường kiểu khác vẫn nhận giá trị cố định như `default: 0` hay `default: Mới`.
 
 **`user`**
 
@@ -233,10 +253,29 @@ fields:
 - Giá trị vi phạm bị API từ chối kèm tên trường.
 - Bảng có ràng buộc `CHECK`, nên ghi thẳng vào cơ sở dữ liệu cũng bị chặn.
 
+**Không trùng ghép nhiều trường**
+
+`unique` ở mức loại hồ sơ khai các khóa, mỗi khóa là danh sách từ hai đến năm trường:
+
+```yaml
+signup:
+  fields:
+    person: {type: user}
+    round: {type: reference, to: round}
+  unique: [[person, round]]
+```
+
+- Hai hồ sơ không được có cùng giá trị ở mọi trường của một khóa; hồ sơ chưa có giá trị (`null`) ở một trường của khóa thì không bị so, còn chuỗi rỗng vẫn là một giá trị.
+- Vi phạm bị từ chối với lỗi ở trường đầu của khóa: `already exists with the same <các trường còn lại>`.
+- Khóa chỉ gồm trường một giá trị do người nộp nhập: không dùng trường nhiều giá trị, trường tính (`formula`, `rollup`, `copy`), `file` hay `boolean`.
+- Mỗi loại hồ sơ có tối đa 10 khóa.
+- `unique: true` trên một trường vẫn dành cho khóa một trường.
+
 **Đổi ràng buộc trên bảng đã có dữ liệu**
 
 - Siết hoặc thêm ràng buộc trên bảng đã có dòng vi phạm: kế hoạch bị từ chối và nêu số dòng vi phạm.
 - Nới hoặc bỏ ràng buộc: kế hoạch ở mức `SAFE`.
+- Thêm một khóa ghép khi đã có hai dòng cùng giá trị: kế hoạch bị từ chối (`UNIQUE_KEY`) kèm số dòng.
 
 ## Bắt buộc có điều kiện
 
@@ -444,7 +483,7 @@ Khối `process` của một loại hồ sơ khai báo cách hồ sơ được x
 
 **Hành động**
 
-`actions` là bản đồ từ tên hành động sang `{label, from, to, by, role, needs_note, require, when, check}`:
+`actions` là bản đồ từ tên hành động sang `{label, from, to, by, role, needs_note, require, when, check, by_field, approvals}`:
 
 | Khóa | Làm gì |
 |---|---|
@@ -453,34 +492,11 @@ Khối `process` của một loại hồ sơ khai báo cách hồ sơ được x
 | `by` | `handler` (mặc định) hoặc `owner` |
 | `role` | Giới hạn hành động của người xử lý cho một vai riêng thay vì cả `handler`; vai này không cần có trong `handler` |
 | `needs_note` | `true` bắt buộc có lý do |
-| `require` | Danh sách trường phải có giá trị trước khi hành động được thực hiện |
+| `require` | Danh sách trường phải có giá trị trước khi hành động được thực hiện; web làm mờ nút và nêu trường còn thiếu |
 | `when` | Điều kiện trên các trường của hồ sơ (mục dưới) |
 | `check` | Cho một dịch vụ riêng quyết định hành động (mục dưới) |
-
-**Điều kiện `when`**
-
-- Một phép so sánh một trường với một giá trị, viết thành chuỗi `trường toán_tử giá trị`, ví dụ `when: "amount > 5000000"`.
-- Hoặc nhiều phép nối bằng `and`, `or`, `not` và ngoặc: `when: "amount > 5000000 and (kind == book or kind == pen)"`.
-- Toán tử: `==`, `!=`, `<`, `<=`, `>`, `>=`; bốn toán tử `<`, `<=`, `>`, `>=` chỉ dùng cho trường `number` và `date`.
-- Trường là `number`, `date`, `choice`, `text` hoặc `boolean` của loại hồ sơ.
-- Giá trị của `number` là số, của `date` là ngày `YYYY-MM-DD`, của `choice` là một trong `options`.
-- Hành động chỉ thực hiện được khi điều kiện đúng với hồ sơ ở lúc thực hiện.
-- Trường chưa có giá trị thì không đạt phép so sánh nào, nên `not` của phép đó là đúng.
-- Thứ tự tính: `not` trước `and`, `and` trước `or`; ngoặc đổi thứ tự.
-- Khi nối nhiều phép, giá trị có khoảng trắng, ngoặc hoặc là `and`, `or`, `not` đặt trong nháy, ví dụ `kind == "Phần mềm"`; phép đơn không cần nháy.
-- Tối đa 8 phép so sánh và ngoặc lồng tối đa 3 cấp; cú pháp sai bị từ chối kèm dòng, cột và chỗ sai.
-- `when` chỉ dùng cho hành động của người xử lý, nên không dùng được với `withdraw` và hành động của `auto_close`.
-- `when: null` bỏ điều kiện của một hành động trong họ mẫu.
-- Hành động không đạt điều kiện trả 409 `ERR_INVALID_STATE` với `data.reason` là `CONDITION_NOT_MET`.
-
-**Kiểm bằng dịch vụ ngoài `check`**
-
-- `check: <tên đích>` cho một dịch vụ riêng quyết định hành động trước khi hồ sơ chuyển trạng thái.
-- Tên đích khai trong `deploy/webhooks/targets.yml` như đích của `webhook`; tên chưa có trong tệp thì mô hình bị từ chối.
-- Dịch vụ được hỏi sau khi mọi quy tắc của quy trình đã đạt và trước khi trạng thái đổi.
-- Bị từ chối: 403 `ERR_ACTION_NOT_ALLOWED` với `data.reason` là `CHECK_DENIED` và `data.code` là mã dịch vụ trả về.
-- Dịch vụ không trả lời hoặc trả lời sai: `on_error` của đích quyết định; cách khai và giao thức ở [`INTEGRATIONS.md`](../03_integrate/INTEGRATIONS.md#kiểm-tra-trước-khi-chuyển-trạng-thái).
-- Hành động tự đóng của `auto_close` không hỏi dịch vụ.
+| `by_field` | Tên một trường `user` của hồ sơ; chỉ người ghi trong trường thực hiện hành động (mục dưới) |
+| `approvals` | Từ hai bên cùng đồng ý trước khi hồ sơ chuyển: vai hoặc `field:tên_trường` (mục dưới) |
 
 **Mở rộng họ mẫu**
 
@@ -490,7 +506,7 @@ Khối `process` của một loại hồ sơ khai báo cách hồ sơ được x
 **Tên dành riêng**
 
 - `withdraw` và trạng thái `withdrawn`: khai `withdraw: {from: [...]}` thì nền tảng tự thêm trạng thái `withdrawn`, và hành động này luôn do người nộp thực hiện.
-- Tên hành động `created`, `updated`, `deleted`, `assigned`, `file_added`, `file_removed`, `lines_changed`, `completion_skipped`, `auto_closed`, `overdue`, `due_soon`, `escalated`, `check_denied`, `check_unavailable` và `check_skipped`, vì lịch sử hồ sơ dùng chúng cho các dòng do nền tảng ghi.
+- Tên hành động `created`, `updated`, `deleted`, `assigned`, `file_added`, `file_removed`, `lines_changed`, `completion_skipped`, `auto_closed`, `overdue`, `due_soon`, `escalated`, `approval`, `check_denied`, `check_unavailable` và `check_skipped`, vì lịch sử hồ sơ dùng chúng cho các dòng do nền tảng ghi; tệp đã lưu từ trước có hành động tên `approval` vẫn chạy, tệp mới bị từ chối.
 
 **Điều kiện hợp lệ của đồ thị trạng thái**
 
@@ -507,27 +523,6 @@ Khối `process` của một loại hồ sơ khai báo cách hồ sơ được x
 - Hành động của `auto_close` không được đặt `needs_note: true`, vì hệ thống không viết ghi chú.
   Tệp vi phạm bị từ chối khi kiểm; phiên bản đã lưu vi phạm chạy với `auto_close` bị bỏ và có cảnh báo (xem [`OPERATIONS.md`](../04_operate/OPERATIONS.md#mô-hình-đã-lưu-không-còn-qua-bộ-kiểm)).
 
-**Đổi quy trình khi đã có hồ sơ**
-
-- Quy trình khác mẫu gốc chạy trên BPMN riêng, sinh từ các trạng thái và hành động khai báo khi áp dụng mô hình.
-
-| Thay đổi | Kết quả |
-|---|---|
-| Trạng thái, hành động (`from`, `to`, `by`, `when`), `deadline`, `calendar`, `allow_self_decision`, hành động hoàn tất | An toàn; hồ sơ đang mở giữ luật cũ |
-| Bỏ trường, vai hay đơn vị mà luật cũ của hồ sơ đang mở còn dùng | Bị từ chối, kèm số hồ sơ |
-| Nhãn, `role`, `require`, `needs_note`, `check`, `handler`, `escalate`, `auto_close` | An toàn; áp dụng ngay cho cả hồ sơ đang mở |
-| `booking`, hoặc bỏ cả quy trình của thực thể | Bị từ chối khi còn hồ sơ đang mở |
-| Thêm `require` cho một hành động | An toàn, nhưng hồ sơ đang chờ ở trạng thái nguồn mà còn thiếu trường đó (trống hoặc chỉ có khoảng trắng cũng là thiếu) bị hành động từ chối cho đến khi bổ sung; kế hoạch nêu hành động, trường và số hồ sơ như vậy ở `impacts` |
-
-**Hồ sơ đang mở chạy nốt theo luật cũ**
-
-- Mỗi hồ sơ có trường `process_version`: phiên bản mô hình mà luật quy trình đổi lần cuối trước khi hồ sơ được nộp.
-- Hồ sơ đang mở chạy nốt theo luật của phiên bản đó.
-- Hồ sơ nộp sau khi đổi theo luật mới.
-- Nhãn, vai, `require` và các mục áp dụng ngay lấy từ phiên bản mới nhất, nên mọi hồ sơ đều thấy.
-- Trạng thái chỉ luật cũ có vẫn hiện đúng tên, và hồ sơ ở đó vẫn xử lý được.
-- Metadata của thực thể (`GET /api/v1/meta/models/{model}/entities/{entity}`) trả `processVersion` cho hồ sơ mới và `processVersions` cho luật của các phiên bản còn hồ sơ.
-
 **Ví dụ**
 
 ```yaml
@@ -543,6 +538,22 @@ process:
     withdraw: {from: todo}
 ```
 
+### Điều kiện `when`
+
+- Một phép so sánh một trường với một giá trị, viết thành chuỗi `trường toán_tử giá trị`, ví dụ `when: "amount > 5000000"`.
+- Hoặc nhiều phép nối bằng `and`, `or`, `not` và ngoặc: `when: "amount > 5000000 and (kind == book or kind == pen)"`.
+- Toán tử: `==`, `!=`, `<`, `<=`, `>`, `>=`; bốn toán tử `<`, `<=`, `>`, `>=` chỉ dùng cho trường `number` và `date`.
+- Trường là `number`, `date`, `choice`, `text` hoặc `boolean` của loại hồ sơ.
+- Giá trị của `number` là số, của `date` là ngày `YYYY-MM-DD`, của `choice` là một trong `options`.
+- Hành động chỉ thực hiện được khi điều kiện đúng với hồ sơ ở lúc thực hiện.
+- Trường chưa có giá trị thì không đạt phép so sánh nào, nên `not` của phép đó là đúng.
+- Thứ tự tính: `not` trước `and`, `and` trước `or`; ngoặc đổi thứ tự.
+- Khi nối nhiều phép, giá trị có khoảng trắng, ngoặc hoặc là `and`, `or`, `not` đặt trong nháy, ví dụ `kind == "Phần mềm"`; phép đơn không cần nháy.
+- Tối đa 8 phép so sánh và ngoặc lồng tối đa 3 cấp; cú pháp sai bị từ chối kèm dòng, cột và chỗ sai.
+- `when` chỉ dùng cho hành động của người xử lý, nên không dùng được với `withdraw` và hành động của `auto_close`.
+- `when: null` bỏ điều kiện của một hành động trong họ mẫu.
+- Hành động không đạt điều kiện trả 409 `ERR_INVALID_STATE` với `data.reason` là `CONDITION_NOT_MET`.
+
 Hai hành động có `when` loại trừ nhau chia hồ sơ theo giá trị một trường; hành động không có `when` luôn là lối thoát:
 
 ```yaml
@@ -554,6 +565,60 @@ actions:
   lead_reject: {from: submitted, to: rejected, role: LEAD, needs_note: true}
   approve: {from: lead_approved, to: approved, role: DIRECTOR}
 ```
+
+### Kiểm bằng dịch vụ ngoài `check`
+
+- `check: <tên đích>` cho một dịch vụ riêng quyết định hành động trước khi hồ sơ chuyển trạng thái.
+- Tên đích khai trong `deploy/webhooks/targets.yml` như đích của `webhook`; tên chưa có trong tệp thì mô hình bị từ chối.
+- Dịch vụ được hỏi sau khi mọi quy tắc của quy trình đã đạt và trước khi trạng thái đổi.
+- Bị từ chối: 403 `ERR_ACTION_NOT_ALLOWED` với `data.reason` là `CHECK_DENIED` và `data.code` là mã dịch vụ trả về.
+- Dịch vụ không trả lời hoặc trả lời sai: `on_error` của đích quyết định; cách khai và giao thức ở [`INTEGRATIONS.md`](../03_integrate/INTEGRATIONS.md#kiểm-tra-trước-khi-chuyển-trạng-thái).
+- Hành động tự đóng của `auto_close` không hỏi dịch vụ.
+
+### Người xử lý theo trường: `by_field`
+
+- Chỉ dùng cho hành động của người xử lý, và vẫn cần vai của hành động; trường chỉ chọn người trong số người giữ vai.
+- Người ghi trong trường thực hiện được; người khác cùng vai bị từ chối `403` (`NOT_DESIGNATED`); hồ sơ chỉ hiện ở Hộp việc của họ khi trạng thái đó còn hành động khác dành cho họ.
+- Trường trống, hoặc người đó đã bị khóa hay không còn giữ vai, thì mọi người giữ vai thực hiện được, nên hồ sơ không kẹt; muốn bắt buộc có người thì đặt `required: true` cho trường.
+
+### Nhiều bên đồng ý: `approvals`
+
+```yaml
+approve: {approvals: [ACCOUNTANT, "field:manager"]}
+reject: {by_field: manager, needs_note: true}
+```
+
+- Mỗi mục là một vai hoặc `field:` kèm tên trường `user`; cần ít nhất hai mục khác nhau, và không đi cùng `by_field`.
+- Mỗi bên đồng ý bằng chính hành động này; hồ sơ chuyển sang `to` khi đủ các bên, mỗi lượt đồng ý ghi một dòng lịch sử `approval`.
+- Một người đồng ý một lần (`409`, `ALREADY_APPROVED`); người không thuộc bên nào còn chờ bị từ chối `403` (`NOT_A_PARTY`).
+- Bên `field:` là người ghi trong trường; trường trống hoặc người đó không còn giữ vai thì người giữ vai của hành động thay được.
+- Đổi người trong trường của một bên `field:` thì lượt đồng ý của bên đó bị xóa; bên mới đồng ý lại.
+- Người hợp với nhiều bên thì đồng ý cho bên theo trường trước, để các bên còn lại vẫn có người khác đảm nhận.
+- Hành động khác của cùng trạng thái, như từ chối, có hiệu lực ngay và xóa các lượt đã đồng ý; hồ sơ rời trạng thái thì các lượt cũng bị xóa.
+- Trang hồ sơ có mục **Các bên cần đồng ý** (`GET .../{id}/approvals`).
+- Người đã đồng ý không có hồ sơ này trong Hộp việc vì hành động đó.
+- Hạn xử lý và leo thang tính theo vai.
+
+### Đổi quy trình khi đã có hồ sơ
+
+- Quy trình khác mẫu gốc chạy trên BPMN riêng, sinh từ các trạng thái và hành động khai báo khi áp dụng mô hình.
+
+| Thay đổi | Kết quả |
+|---|---|
+| Trạng thái, hành động (`from`, `to`, `by`, `when`), `deadline`, `calendar`, `allow_self_decision`, hành động hoàn tất | An toàn; hồ sơ đang mở giữ luật cũ |
+| Bỏ trường, vai hay đơn vị mà luật cũ của hồ sơ đang mở còn dùng | Bị từ chối, kèm số hồ sơ |
+| Nhãn, `role`, `by_field`, `approvals`, `require`, `needs_note`, `check`, `handler`, `escalate`, `auto_close` | An toàn; áp dụng ngay cho cả hồ sơ đang mở |
+| `booking`, hoặc bỏ cả quy trình của thực thể | Bị từ chối khi còn hồ sơ đang mở |
+| Thêm `require` cho một hành động | An toàn, nhưng hồ sơ đang chờ ở trạng thái nguồn mà còn thiếu trường đó (trống hoặc chỉ có khoảng trắng cũng là thiếu) bị hành động từ chối cho đến khi bổ sung; kế hoạch nêu hành động, trường và số hồ sơ như vậy ở `impacts` |
+
+**Hồ sơ đang mở chạy nốt theo luật cũ**
+
+- Mỗi hồ sơ có trường `process_version`: phiên bản mô hình mà luật quy trình đổi lần cuối trước khi hồ sơ được nộp.
+- Hồ sơ đang mở chạy nốt theo luật của phiên bản đó.
+- Hồ sơ nộp sau khi đổi theo luật mới.
+- Nhãn, vai, `require` và các mục áp dụng ngay lấy từ phiên bản mới nhất, nên mọi hồ sơ đều thấy.
+- Trạng thái chỉ luật cũ có vẫn hiện đúng tên, và hồ sơ ở đó vẫn xử lý được.
+- Metadata của thực thể (`GET /api/v1/meta/models/{model}/entities/{entity}`) trả `processVersion` cho hồ sơ mới, luật hiện tại ở `process`, và `processVersions` cho luật của các phiên bản cũ hơn còn hồ sơ tham chiếu.
 
 ### Lịch làm việc
 
@@ -761,7 +826,8 @@ API tạo và sửa nhận dòng ở `_lines`:
 |---|---|
 | Đổi tên trường mà giữ dữ liệu | Khai `renamed_from` với tên cũ |
 | Thêm trường bắt buộc vào bảng đã có dòng | Đặt `default` để điền giá trị; trường nhiều lựa chọn nhận một danh sách |
-| Đổi kiểu của một trường đang có (kể cả từ một lựa chọn sang nhiều lựa chọn) | Bị từ chối; thêm một trường mới thay vì đổi kiểu |
+| Đổi kiểu của một trường đang có (kể cả từ một sang nhiều lựa chọn hay nhiều hồ sơ) | Bị từ chối; thêm một trường mới thay vì đổi kiểu |
+| Thêm khóa không trùng ghép nhiều trường | Kế hoạch ở mức `MIGRATION`; bị từ chối khi đã có dòng trùng, kèm số dòng |
 | Đổi tên một trường có `min`, `max` hay `pattern` | Giữ nguyên dữ liệu và đổi tên cả các ràng buộc của nó |
 
 Xem trước, áp dụng, quay về và các lệnh liên quan ở [`OPERATIONS.md`](../04_operate/OPERATIONS.md#cài-đặt-và-lệnh-dxos) và [`API.md`](../03_integrate/API.md).
@@ -773,14 +839,15 @@ Hai bước, đều do quản trị viên làm ở tab Mô hình của Console, 
 | Việc | Kết quả |
 |---|---|
 | Ngừng dùng (`retire`) | Vẫn đọc được; ghi và phiên bản mới bị từ chối `409` (`MODEL_RETIRED`); tác vụ nền bỏ qua mô hình; hồ sơ không nằm trong việc đang chờ ở Hộp việc; Console mở tệp ở chế độ chỉ đọc |
-| Mở lại (`reopen`) | Ghi được trở lại |
+| Mở lại (`reopen`) | Ghi được trở lại; thời gian ngừng không tính vào hạn xử lý, leo thang và `auto_close` của hồ sơ đang xử lý; hồ sơ được dời hạn tăng `version`, nên biểu mẫu mở từ trước nhận `409`; hồ sơ đã quá hạn trước khi ngừng vẫn có thể nhận thông báo quá hạn khi hạn mới qua |
 | Gỡ hẳn (`remove`) | Xóa dữ liệu, quy trình, tệp đính kèm, client, vai, ứng dụng ngoài và bản nháp đang mở |
 
 Gỡ hẳn:
 
 - Làm được từ mô hình đang chạy hoặc đã ngừng dùng; phải gõ đúng tên mô hình.
 - Trên Console, nút Gỡ hẳn chỉ có ở thẻ của mô hình đã ngừng dùng.
-- Bị từ chối khi còn hồ sơ đang xử lý; kết quả đếm theo từng loại hồ sơ.
+- Mô hình đang chạy còn hồ sơ đang xử lý thì bị từ chối; kết quả đếm theo từng loại hồ sơ.
+- Mô hình đã ngừng dùng gỡ được cả khi còn hồ sơ đang xử lý; hộp thoại báo số hồ sơ sẽ mất theo.
 - Giữ lịch sử thay đổi của hồ sơ, nhật ký audit và các phiên bản đã lưu.
 - Bước lỗi làm lần gỡ dừng, rồi `resume` để hoàn tất; không `abandon` được.
 - Áp dụng lại tệp cùng tên thì phiên bản, mã hồ sơ và id đếm tiếp.
@@ -805,6 +872,10 @@ Chạy thử dựng một bản nháp thành bản tạm để gọi các thao t
 | Thử như một vai | Chọn vai, tạo hồ sơ bằng biểu mẫu và bấm hành động; các bước gợi ý lấy từ kịch bản, chưa có thì từ quy trình; gọi bằng JSON ở mục nâng cao |
 | Chạy kịch bản | Chạy các bước của kịch bản rồi xóa bản tạm; báo từng bước đạt, hoặc bước hỏng cùng kết quả mong đợi và thực tế |
 
+- Một vai đóng như người giữ vai đó ở mọi đơn vị.
+  Vai có hàng theo người tạo hoặc người nhận (`own`, `assigned`), hoặc vừa tạo vừa xử lý hồ sơ mà không được tự quyết định, có thêm người thứ hai `VAI#2`.
+  Vai có hàng theo đơn vị (`unit`) có thêm một người mỗi đơn vị `VAI@ĐƠN_VỊ` khi mô hình có từ hai đơn vị.
+  Mỗi người có định danh giả lập riêng trong bản tạm (không phải tài khoản đăng nhập), nên kiểm được người này không thấy hồ sơ của người kia và việc giao nhận giữa hai người.
 - Chỉ quản trị viên chạy thử; tối đa ba bản tạm mở cùng lúc.
 - Mở thêm khi đã đủ thì bản cũ nhất của cùng người đóng lại.
 - Hồ sơ, lịch sử, hàng đợi sự kiện, webhook và audit thật không bị chạm tới.
@@ -829,7 +900,7 @@ Console có ba cách soạn, không cần viết Arazzo:
 
 | Cách | Kết quả |
 |---|---|
-| **Tạo kịch bản từ quy trình** | Luồng đi đến cùng, các luồng qua mọi hành động còn lại (cả rút lại, nộp lại) và một vai bị từ chối; chỗ không tự điền được thì được nêu tên |
+| **Tạo kịch bản từ quy trình** | Luồng đi đến cùng, các luồng qua mọi hành động còn lại (cả rút lại, nộp lại) và một vai bị từ chối, người thứ hai của vai tạo hồ sơ và cán bộ đơn vị khác bị từ chối khi hàng thuộc về người hoặc đơn vị; chỗ không tự điền được thì được nêu tên |
 | Danh sách bước | Chọn vai, việc làm, kết quả mong đợi và trạng thái sau đó |
 | **Lưu lần thử này thành kịch bản** | Các thao tác đã bấm khi chạy thử, gồm cả lần bị từ chối |
 
@@ -863,7 +934,7 @@ workflows:
 | Dùng được | Ghi chú |
 |---|---|
 | `operationId` | Mã thao tác của API do mô hình sinh ra (xem `/api/v1/meta/models/{model}/openapi`) |
-| `x-dxos-role` | Vai đóng ở bước hoặc cả luồng; bắt buộc |
+| `x-dxos-role` | Vai hoặc người (`REQUESTER`, `REQUESTER#2`, `OFFICER@SCIENCE`) đóng ở bước hoặc cả luồng; bắt buộc |
 | `parameters` | `in: path` cho `id`, `in: query` cho bộ lọc của danh sách |
 | `requestBody.payload` | JSON, giá trị có thể là biểu thức |
 | `successCriteria` | `type: simple`: so sánh với `==`, `!=`, `<`, `<=`, `>`, `>=`, nối bằng `&&` và `\|\|`; bước không khai thì cần mã `2xx` |

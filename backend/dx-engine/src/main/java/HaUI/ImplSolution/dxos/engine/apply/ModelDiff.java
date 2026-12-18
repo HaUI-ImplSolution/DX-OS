@@ -12,6 +12,7 @@ import HaUI.ImplSolution.dxos.model.Scope;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -46,6 +47,7 @@ public final class ModelDiff {
     REQUIRED_WHEN,
     VALID_WHEN,
     UNIQUE,
+    UNIQUE_KEY,
     OPTIONS,
     ELEMENTS,
     MIN,
@@ -253,7 +255,7 @@ public final class ModelDiff {
             entity.name(),
             field.name(),
             code ? "Existing records receive a code" : null));
-    if (filled && field.defaultValue() == null) {
+    if (filled && (field.defaultValue() == null || field.dynamicDefault())) {
       checks.add(new RowCheck(entity.name(), field.name(), null, Rule.NEW_REQUIRED, List.of()));
     }
     if (field.requiredWhen() != null) {
@@ -498,11 +500,46 @@ public final class ModelDiff {
     return scope != Scope.READ;
   }
 
+  // A key of several fields that is new needs the rows to hold no two with the same values; one
+  // that is gone applies at once.
+  private void compareUniques(Entity old, Entity entity) {
+    Map<String, String> renamed = renames.getOrDefault(entity.name(), Map.of());
+    for (List<String> key : entity.uniques()) {
+      List<String> was = key.stream().map(name -> renamed.getOrDefault(name, name)).toList();
+      if (old.uniques().stream()
+          .noneMatch(other -> new HashSet<>(other).equals(new HashSet<>(was)))) {
+        changes.add(
+            new Change(
+                Level.MIGRATION,
+                "ADD_UNIQUE_KEY",
+                entity.name(),
+                key.get(0),
+                String.join(", ", key)));
+        checks.add(new RowCheck(entity.name(), key.get(0), null, Rule.UNIQUE_KEY, key));
+      }
+    }
+    for (List<String> key : old.uniques()) {
+      boolean kept =
+          entity.uniques().stream()
+              .anyMatch(
+                  other ->
+                      new HashSet<>(
+                              other.stream().map(name -> renamed.getOrDefault(name, name)).toList())
+                          .equals(new HashSet<>(key)));
+      if (!kept) {
+        changes.add(
+            new Change(
+                Level.SAFE, "DROP_UNIQUE_KEY", entity.name(), key.get(0), String.join(", ", key)));
+      }
+    }
+  }
+
   private void compareRest(Entity old, Entity entity) {
     compareAccess(old, entity);
     if (!Objects.equals(old.ownerVia(), entity.ownerVia())) {
       changes.add(new Change(Level.SAFE, "CHANGE_OWNER_VIA", entity.name(), null, null));
     }
+    compareUniques(old, entity);
     if (old.addsAfterClose() != entity.addsAfterClose()) {
       changes.add(new Change(Level.SAFE, "CHANGE_AFTER_CLOSE", entity.name(), null, null));
     }
@@ -675,6 +712,12 @@ public final class ModelDiff {
     }
     if (!Objects.equals(before.check(), after.check())) {
       parts.add("check");
+    }
+    if (!Objects.equals(before.byField(), after.byField())) {
+      parts.add("by_field " + before.byField() + " -> " + after.byField());
+    }
+    if (!before.approvals().equals(after.approvals())) {
+      parts.add("approvals " + before.approvals() + " -> " + after.approvals());
     }
     if (!parts.isEmpty()) {
       details.add(after.name() + ": " + String.join(", ", parts));

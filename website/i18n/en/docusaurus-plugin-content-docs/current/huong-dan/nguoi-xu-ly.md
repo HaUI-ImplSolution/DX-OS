@@ -23,6 +23,12 @@ Each business picks a workflow family to start from:
 Rejecting and asking for more information both need a reason; the submitter reads that reason in the history.
 A business can add or change actions, and some actions show only when the record meets a condition, for example an amount over a limit must go up to a higher level of approval.
 
+Some actions have more conditions:
+
+- A dimmed button with a note means the record still lacks a field the action asks for; click **Fill the missing fields** to open the edit form, if you may edit the record.
+- An action reserved for the person named in the record, such as the direct manager: others of the same role are refused, and the record shows in their Inbox only when the state has another action meant for them; if the field is empty, every holder of the role can do it.
+- An action that needs several parties to agree: each party clicks once and the record moves when all have; the **Parties that must agree** section of the record page shows who has agreed.
+
 ## Print documents {#in-giấy-tờ}
 
 If the business has print templates, the record detail page shows a **Print** button in the statuses the template allows; for example a certificate can be printed only once the record is approved.

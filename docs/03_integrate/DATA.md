@@ -31,7 +31,7 @@ Phép lọc theo kiểu trường:
 
 - Trường `boolean` chỉ so bằng.
 - Trường `date` so bằng và có `gte`, `lte`, ví dụ `filter.date.gte=2026-01-01`.
-- Trường nhiều lựa chọn chỉ nhận `contains`.
+- Trường nhiều lựa chọn và trường `reference` nhiều hồ sơ chỉ nhận `contains`, ví dụ `filter.friends.contains=12` với id của một hồ sơ.
 
 `q` là các từ cần tìm:
 
@@ -42,8 +42,15 @@ Phép lọc theo kiểu trường:
 ## Giá trị và thời gian
 
 - Thời điểm là giờ UTC theo ISO 8601 có `Z`, ví dụ `2026-12-14T07:50:27.392854Z`.
-- Trường `date` là `YYYY-MM-DD`; trường `boolean` là `true` hoặc `false`; trường nhiều lựa chọn là mảng chuỗi.
+- Trường `date` là `YYYY-MM-DD`; trường `boolean` là `true` hoặc `false`; trường nhiều lựa chọn là mảng chuỗi; trường `reference` nhiều hồ sơ là mảng id, tối đa 200.
+- Trường `formula`, `rollup` và `copy` chỉ đọc: hồ sơ trả về kèm giá trị máy chủ tính, gửi giá trị lên thì bị từ chối.
 - Hồ sơ trả về kèm `webUrl`, trang của hồ sơ trên giao diện web ([xem](./EXTENSIONS.md#liên-kết-sang-giao-diện-web-của-dx-os)); không có khi chạy `dxos start --core`.
+
+## Tạo hồ sơ cùng dòng và tệp
+
+- Dòng của hồ sơ (hồ sơ con không có quy trình) gửi kèm ở `_lines`: tối đa 200 dòng một lần, tất cả ghi trong một giao dịch.
+- Tệp đi cùng gửi bằng `multipart/form-data` vào cùng địa chỉ, với `record` là chuỗi JSON.
+- Khuôn đầy đủ ở [Ghi hồ sơ cùng dòng và tệp](../02_build/MODEL.md#ghi-hồ-sơ-cùng-dòng-và-tệp).
 
 ## Sửa hồ sơ
 

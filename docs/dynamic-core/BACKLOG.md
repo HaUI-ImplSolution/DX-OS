@@ -12,11 +12,6 @@ Cột Issue ghi số issue trên GitHub; "chưa có" là chưa mở issue.
 | Nâng Spring Boot lên dòng mới | Spring Boot 4.1 được hỗ trợ nguồn mở đến 2027-07-31, còn Dependabot chỉ mở bản vá, nên trước hạn đó nâng làm tay: đọc ghi chú phát hành rồi chạy các kiểm của `docs/04_operate/TESTING.md` | chưa có |
 | Agent soạn mô hình ngoài bản cài tại máy | Chưa kiểm claude.ai trên web, Agent khác ngoài Claude Code và client MCP mã mở, và bản cài có địa chỉ công khai | chưa có |
 | Cảnh báo Scorecard và huy hiệu | Tab Security có 2 cảnh báo của Scorecard chưa duyệt (CodeReview, Vulnerabilities); huy hiệu OpenSSF Best Practices mức passing còn ba tiêu chí khuyến nghị chưa đạt (`test_most`, `warnings_strict`, `dynamic_analysis`) | chưa có |
-| Chạy thử và kịch bản kiểm được phân quyền | Bản tạm cho người chạy thuộc mọi đơn vị và mỗi vai chỉ có một người, nên kịch bản đạt không chứng minh quyền theo dòng đúng | #556 |
-| Ngừng dùng và mở lại mô hình | Mở lại thì hồ sơ đã quá hạn `auto_close` bị đóng ngay; không gỡ được mô hình đã ngừng khi còn hồ sơ mở | #557 |
-| Báo trước trường còn thiếu của hành động | Meta trả `require` của hành động nhưng web không dùng, nên người xử lý thấy lỗi nêu tên trường sau khi bấm | #558 |
-| Người xử lý theo trường của hồ sơ, nhiều bên đồng ý | Người xử lý chỉ chọn theo vai và một bước chỉ cần một người | #559 |
-| Giá trị mặc định, khóa ghép, tham chiếu nhiều | `default` chỉ nhận giá trị cố định, `unique` chỉ một trường, `reference` chỉ chọn một hồ sơ | #560 |
 
 ## 2. Giới hạn chấp nhận
 

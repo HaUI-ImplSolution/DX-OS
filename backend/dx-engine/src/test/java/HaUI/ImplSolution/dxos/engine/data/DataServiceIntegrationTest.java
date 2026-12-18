@@ -120,6 +120,25 @@ class DataServiceIntegrationTest {
             purchase: {type: reference, to: purchase, required: true}
             item: {type: text, required: true}
           access: {STAFF: all}
+        tariff:
+          fields:
+            rate: {type: number}
+          access: {STAFF: all}
+        bill:
+          fields:
+            starts: {type: date}
+            ends: {type: date, valid_when: "ends >= starts"}
+            days: {type: number, formula: "ends - starts"}
+            total: {type: number, rollup: "sum(bill_line.amount)"}
+          access: {STAFF: all}
+        bill_line:
+          owner_via: bill
+          fields:
+            bill: {type: reference, to: bill, required: true}
+            tariff: {type: reference, to: tariff}
+            rate: {type: number, copy: "tariff.rate"}
+            amount: {type: number}
+          access: {STAFF: all}
       """;
 
   @Container
@@ -761,6 +780,49 @@ class DataServiceIntegrationTest {
     Map<String, Object> request =
         body("title", "P", "_lines", Map.of("purchase_line", Map.of("create", List.of(lines))));
     return tx.execute(status -> writer.create(model, entity, request, files));
+  }
+
+  // --- fields the system works out and the checks between fields ---------------------------
+
+  private static Map<String, Object> make(String entity, Object... pairs) {
+    return data.create(model, model.entities().get(entity), body(pairs));
+  }
+
+  private static Map<String, Object> read(String entity, Object id) {
+    return data.get(model, model.entities().get(entity), ((Number) id).longValue());
+  }
+
+  @Test
+  void aFieldMustSatisfyItsConditionAndCalculatedFieldsCannotBeWritten() {
+    assertEquals(
+        "must satisfy ends >= starts",
+        errors(() -> make("bill", "starts", "2026-12-05", "ends", "2026-12-01")).get("ends"));
+    assertEquals(
+        "is calculated by the system", errors(() -> make("bill", "total", 9)).get("total"));
+
+    Map<String, Object> bill = make("bill", "starts", "2026-12-01", "ends", "2026-12-05");
+    assertEquals(
+        0, new java.math.BigDecimal("4").compareTo((java.math.BigDecimal) bill.get("days")));
+  }
+
+  @Test
+  void aTotalFollowsItsLinesAndACopiedValueKeepsWhatItWasWhenCopied() {
+    Object bill = make("bill").get("id");
+    make("bill_line", "bill", bill, "amount", 10);
+    make("bill_line", "bill", bill, "amount", 5);
+    assertEquals(
+        0,
+        new java.math.BigDecimal("15")
+            .compareTo((java.math.BigDecimal) read("bill", bill).get("total")));
+
+    Object tariff = make("tariff", "rate", 7).get("id");
+    Object line = make("bill_line", "bill", bill, "tariff", tariff).get("id");
+    data.update(
+        model, model.entities().get("tariff"), ((Number) tariff).longValue(), body("rate", 9));
+    assertEquals(
+        0,
+        new java.math.BigDecimal("7")
+            .compareTo((java.math.BigDecimal) read("bill_line", line).get("rate")));
   }
 
   private static long count(String table) {

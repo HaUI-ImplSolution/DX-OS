@@ -7,6 +7,12 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-18
+
+Mô hình khai thêm được giá trị mặc định tự điền, khóa duy nhất ghép trường, tham chiếu nhiều hồ sơ, hồ sơ có dòng và điều kiện so hai trường; quản trị viên chạy thử bản nháp, ngừng dùng và gỡ một mô hình.
+Có migration `V15` đến `V20`, chạy khi backend khởi động.
+Gateway nâng lên APISIX 3.21; mô hình đã áp dụng không khai `after_close: add` thì không còn thêm được ghi chú vào hồ sơ đã đóng.
+
 ### Tính năng
 
 - Điều kiện so được hai trường số hoặc ngày của cùng hồ sơ (`ends >= starts`); khóa `valid_when` chỉ nhận giá trị khi hồ sơ thỏa điều kiện.
@@ -18,6 +24,10 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 - Mẫu in có khối `lines` in bảng dòng.
 - Lịch sử của hồ sơ ghi các dòng thêm, đổi, xóa (`lines_changed`).
 - Xuất CSV cho chọn kèm dòng; cột tham chiếu trong CSV và bản in PDF ghi tên, cột người dùng trong bản in ghi họ tên.
+- Hành động có `require` báo trước trường còn thiếu: nút mờ kèm chú thích nêu nhãn trường, nút "Điền trường còn thiếu" mở form sửa khi người xem được sửa; hành động hàng loạt nêu số hồ sơ thiếu trường trước khi chạy và các hồ sơ đó bị từ chối như trước.
+- `default` nhận `today` cho trường `date`, `now` cho `datetime` và `me` cho `user`: hồ sơ mới được điền ngày, lúc tạo và người đang đăng nhập.
+- `unique` ở mức loại hồ sơ khai khóa không trùng ghép từ hai đến năm trường, ví dụ một người chỉ đăng ký một lần cho mỗi đợt; kế hoạch báo số dòng đang trùng trước khi thêm khóa.
+- Trường `reference` nhận `multiple: true` để một hồ sơ nêu nhiều hồ sơ khác: API nhận và trả mảng id, lọc bằng `filter.<tên>.contains`, form chọn nhiều hồ sơ, danh sách và CSV ghi tên.
 
 ### Sửa lỗi
 
@@ -38,11 +48,22 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ### Mô hình
 
+- Chạy thử và kịch bản kiểm đóng được nhiều người: vai có hàng theo người tạo hoặc người nhận, hoặc vừa tạo vừa xử lý hồ sơ mà không được tự quyết định, có thêm `VAI#2`, vai có hàng theo đơn vị có thêm một người mỗi đơn vị (`VAI@ĐƠN_VỊ`).
+  `x-dxos-role` nhận vai hoặc người; kịch bản tạo từ quy trình thêm bước từ chối người ngoài phạm vi.
+  Kịch bản chỉ có vai chạy như trước.
 - Quản trị viên **ngừng dùng**, **mở lại** và **gỡ hẳn** một mô hình ở tab Mô hình của Console, qua API (`/retire`, `/reopen`, `/remove`) hoặc bằng `dxos model retire|reopen|remove`.
   Mô hình ngừng dùng vẫn đọc được, từ chối ghi `409` (`MODEL_RETIRED`), không nhận phiên bản mới và hồ sơ của nó không nằm trong việc đang chờ ở Hộp việc.
-  Gỡ hẳn cần gõ tên mô hình và bị từ chối khi còn hồ sơ đang xử lý; lịch sử và audit được giữ.
+  Gỡ hẳn cần gõ tên mô hình; mô hình đang chạy còn hồ sơ đang xử lý thì bị từ chối, mô hình đã ngừng dùng thì gỡ được cùng các hồ sơ đó; lịch sử và audit được giữ.
+  Mở lại dời hạn xử lý của hồ sơ đang xử lý đúng thời gian ngừng và tính `auto_close` từ lúc mở lại, nên thời gian ngừng không bị tính vào hạn; hồ sơ được dời hạn tăng `version`.
 - Thông điệp quản trị có thêm `MODEL_RETIRED`, `MODEL_REOPENED`, `MODEL_REMOVED`.
-- Migration `V15` thêm bảng cho việc ngừng dùng và gỡ mô hình.
+- Migration `V15` thêm bảng cho việc ngừng dùng và gỡ mô hình; `V19` ghi lúc mở lại.
+- Hành động của người xử lý có khóa `by_field` (chỉ người ghi trong một trường `user` của hồ sơ thực hiện, vẫn cần vai) và `approvals` (từ hai bên, vai hoặc `field:trường`, cùng đồng ý trước khi hồ sơ chuyển).
+  Trường trống hoặc người đó không còn giữ vai thì mọi người giữ vai thực hiện được.
+  Trang hồ sơ có mục **Các bên cần đồng ý** (`GET .../{id}/approvals`).
+  Hộp việc không hiện hồ sơ vì hành động này cho người đã đồng ý.
+  Mỗi lượt đồng ý ghi một dòng lịch sử `approval`; migration `V20`.
+  Đổi người trong trường của một bên `field:` thì lượt đồng ý của bên đó bị xóa; người hợp với nhiều bên đồng ý cho bên theo trường trước.
+  `GET .../{id}/designation` cho web biết người xem có thực hiện được hành động theo trường không, kể cả khi người được ghi đã bị khóa hay mất vai; lỗi tải hiện nút "Thử lại".
 - Quản trị viên **chạy thử** một bản nháp trước khi áp dụng: Console dựng bản tạm, chọn vai và gọi các thao tác của mô hình; hồ sơ, lịch sử, webhook và audit thật không bị đổi.
   Tối đa ba bản tạm mở cùng lúc; mở thêm thì bản cũ nhất của cùng người đóng lại.
 - Trang xem lại bản nháp chia bốn tab **Thay đổi**, **Chạy thử**, **Kịch bản**, **Rà soát AI**, kèm cột **Trước khi áp dụng** đứng yên; bấm vào dòng bản nháp là mở.
@@ -66,6 +87,17 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 ### Tài liệu
 
 - Site tài liệu có trang **Thử gọi API** (`/developers/api`): xem đặc tả OpenAPI của lõi và gửi thử tới bản cài của bạn, bằng RapiDoc phục vụ từ chính site.
+
+### Phát hành
+
+- SBOM và số phiên bản của `backend`, `frontend`, `assistant`, `authoring`, `e2e/web` và `website` theo `2.4.0`.
+
+### Phụ thuộc
+
+- Image: Prometheus 3.17.0, SeaweedFS 4.57 và PostgreSQL 16.16.
+  SeaweedFS 4.57 từ chối khóa ký ngắn hơn 16 ký tự, nên `S3_SECRET_KEY` trong `deploy/.env` phải từ 16 ký tự trở lên trước khi nâng cấp.
+- Công cụ dựng: Maven 3.10.3 và `github/codeql-action` 4.39.6.
+- `springdoc-openapi` 3.2.1, `react-admin` 5.15.8, `setup-node` 7.2.0, `jose` 6.2.19 và `@playwright/test` 1.65.2.
 
 ## [2.3.0] - 2026-12-14
 
@@ -826,7 +858,8 @@ Bản phát hành đầu tiên của DX-OS.
 - Backend, Keycloak và frontend không publish cổng, mọi truy cập đi qua gateway; `deploy/demo/seed_demo.py` tạo tài khoản và dữ liệu demo.
 - Tài liệu và nguồn mở: `LICENSE`, `LICENSES.md`, SBOM CycloneDX, `CONTRIBUTING.md`, mẫu issue và pull request.
 
-[Unreleased]: https://github.com/KhuongSpring/DX-OS/compare/v2.3.0...main
+[Unreleased]: https://github.com/KhuongSpring/DX-OS/compare/v2.4.0...main
+[2.4.0]: https://github.com/KhuongSpring/DX-OS/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/KhuongSpring/DX-OS/compare/v2.2.1...v2.3.0
 [2.2.1]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/HaUI-ImplSolution/DX-OS/compare/v2.1.2...v2.2.0

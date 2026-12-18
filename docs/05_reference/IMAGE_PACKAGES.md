@@ -14,7 +14,7 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 |---|---|---|
 | `alpine:3.24` | 16 | 0 |
 | `apache/apisix:3.21.0-debian` | 104 | 67 |
-| `chrislusf/seaweedfs:4.51` | 274 | 1 |
+| `chrislusf/seaweedfs:4.57` | 293 | 1 |
 | `clamav/clamav:1.5.4` | 41 | 10 |
 | `duckdb/duckdb:1.4.1` | 10 | 4 |
 | `eclipse-mosquitto:2.0.23` | 20 | 1 |
@@ -25,8 +25,8 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `node:22-alpine` | 206 | 2 |
 | `node:24.23.0-alpine` | 165 | 2 |
 | `pgplex/pgschema:1.13.4` | 32 | 1 |
-| `postgres:16-bookworm` | 148 | 93 |
-| `prom/prometheus:v3.13.5` | 237 | 1 |
+| `postgres:16-bookworm` | 159 | 99 |
+| `prom/prometheus:v3.17.0` | 245 | 1 |
 | `python:3.12-alpine` | 39 | 7 |
 | `python:3.13.18-alpine3.24` | 48 | 7 |
 | `restic/restic:0.17.3` | 100 | 6 |
@@ -161,61 +161,78 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `util-linux-extra` | 2.38.1-5+deb12u3 | BSD-3-Clause, BSD-4-Clause, BSLA, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, public-domain | BSD-4-Clause, BSLA, public-domain |
 | `zlib1g` | 1:1.2.13.dfsg-1 | Zlib |  |
 
-## chrislusf/seaweedfs:4.51
+## chrislusf/seaweedfs:4.57
 
 | Gói | Phiên bản | Giấy phép | Ngoài OSI |
 |---|---|---|---|
-| `alpine-baselayout` | 3.7.2-r1 | GPL-2.0-only |  |
-| `alpine-baselayout-data` | 3.7.2-r1 | GPL-2.0-only |  |
+| `alpine-baselayout` | 3.8.0-r0 | GPL-2.0-only |  |
+| `alpine-baselayout-data` | 3.8.0-r0 | GPL-2.0-only |  |
 | `alpine-keys` | 2.6-r0 | MIT |  |
-| `alpine-release` | 3.24.3-r0 | MIT |  |
-| `apk-tools` | 3.0.8-r0 | GPL-2.0-only |  |
+| `alpine-release` | 3.25.0-r0 | MIT |  |
+| `apk-tools` | 3.0.11-r0 | GPL-2.0-only |  |
 | `brotli-libs` | 1.2.1-r0 | MIT |  |
-| `busybox` | 1.37.0-r31 | GPL-2.0-only |  |
-| `busybox-binsh` | 1.37.0-r31 | GPL-2.0-only |  |
+| `busybox` | 1.38.0-r9 | GPL-2.0-only |  |
+| `busybox-binsh` | 1.38.0-r9 | GPL-2.0-only |  |
 | `c-ares` | 1.34.9-r0 | MIT |  |
 | `ca-certificates-bundle` | 20261020-r0 | MIT, MPL-2.0 |  |
 | `cel.dev/expr` | v0.25.3 | Apache-2.0 |  |
 | `cloud.google.com/go` | v0.123.0 | Apache-2.0, BSD-3-Clause |  |
-| `cloud.google.com/go/auth` | v0.23.2 | Apache-2.0 |  |
-| `cloud.google.com/go/auth/oauth2adapt` | v0.2.8 | Apache-2.0 |  |
-| `cloud.google.com/go/compute/metadata` | v0.9.0 | Apache-2.0 |  |
-| `cloud.google.com/go/iam` | v1.13.0 | Apache-2.0 |  |
-| `cloud.google.com/go/kms` | v1.35.0 | Apache-2.0 |  |
-| `cloud.google.com/go/longrunning` | v1.2.0 | Apache-2.0 |  |
-| `cloud.google.com/go/monitoring` | v1.30.0 | Apache-2.0 |  |
+| `cloud.google.com/go/auth` | v0.24.1 | Apache-2.0 |  |
+| `cloud.google.com/go/auth/oauth2adapt` | v0.3.0 | Apache-2.0 |  |
+| `cloud.google.com/go/compute/metadata` | v0.10.0 | Apache-2.0 |  |
+| `cloud.google.com/go/iam` | v1.14.0 | Apache-2.0 |  |
+| `cloud.google.com/go/kms` | v1.36.1 | Apache-2.0 |  |
+| `cloud.google.com/go/longrunning` | v1.3.0 | Apache-2.0 |  |
+| `cloud.google.com/go/monitoring` | v1.31.0 | Apache-2.0 |  |
 | `cloud.google.com/go/pubsub` | v1.51.1 | Apache-2.0 |  |
 | `cloud.google.com/go/pubsub/v2` | v2.7.0 | Apache-2.0 |  |
-| `cloud.google.com/go/storage` | v1.67.0 | Apache-2.0 |  |
+| `cloud.google.com/go/storage` | v1.69.0 | Apache-2.0 |  |
 | `curl` | 8.23.0-r0 | curl |  |
 | `filippo.io/edwards25519` | v1.2.0 | BSD-3-Clause |  |
 | `fuse` | 2.9.9-r7 | GPL-2.0-only, LGPL-2.1-only |  |
 | `fuse-common` | 3.18.3-r0 | GPL-2.0-only, LGPL-2.1-only |  |
-| `github.com/Azure/azure-sdk-for-go/sdk/azcore` | v1.23.2 | MIT |  |
+| `github.com/Azure/azure-sdk-for-go/sdk/azcore` | v1.24.0 | MIT |  |
 | `github.com/Azure/azure-sdk-for-go/sdk/azidentity` | v1.14.1 | MIT |  |
-| `github.com/Azure/azure-sdk-for-go/sdk/internal` | v1.12.0 | MIT |  |
-| `github.com/Azure/azure-sdk-for-go/sdk/storage/azblob` | v1.8.2 | MIT |  |
+| `github.com/Azure/azure-sdk-for-go/sdk/internal` | v1.13.0 | MIT |  |
+| `github.com/Azure/azure-sdk-for-go/sdk/storage/azblob` | v1.8.3 | MIT |  |
 | `github.com/Azure/azure-sdk-for-go/sdk/storage/internal` | v0.1.0 | MIT |  |
 | `github.com/Azure/go-ntlmssp` | v0.1.1 | MIT |  |
-| `github.com/AzureAD/microsoft-authentication-library-for-go` | v1.9.0 | MIT |  |
-| `github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp` | v1.37.0 | Apache-2.0 |  |
-| `github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric` | v0.61.0 | Apache-2.0 |  |
-| `github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping` | v0.61.0 | Apache-2.0 |  |
+| `github.com/AzureAD/microsoft-authentication-library-for-go` | v1.10.1 | MIT |  |
+| `github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric` | v0.62.0 | Apache-2.0 |  |
+| `github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping` | v0.62.0 | Apache-2.0 |  |
 | `github.com/Jille/raft-grpc-transport` | v1.6.1 | BSD-2-Clause |  |
+| `github.com/KimMachineGun/automemlimit` | v1.0.2 | MIT |  |
 | `github.com/RoaringBitmap/roaring/v2` | v2.26.0 | Apache-2.0, BSD-3-Clause |  |
 | `github.com/Shopify/sarama` | v1.38.1 | MIT |  |
-| `github.com/ThreeDotsLabs/watermill` | v1.5.2 | MIT |  |
-| `github.com/a-h/templ` | v0.3.1070 | MIT, BSD-3-Clause |  |
-| `github.com/andybalholm/brotli` | v1.2.6 | MIT, BSD-3-Clause |  |
+| `github.com/ThreeDotsLabs/watermill` | v1.5.3 | MIT |  |
+| `github.com/a-h/templ` | v0.3.1100 | MIT, BSD-3-Clause |  |
+| `github.com/andybalholm/brotli` | v1.3.0 | MIT, BSD-3-Clause |  |
 | `github.com/antlr4-go/antlr/v4` | v4.13.1 | BSD-3-Clause |  |
-| `github.com/apache/arrow-go/v18` | v18.8.0 | Apache-2.0, BSD-3-Clause |  |
+| `github.com/apache/arrow-go/v18` | v18.9.0 | Apache-2.0, BSD-3-Clause |  |
 | `github.com/apache/cassandra-gocql-driver/v2` | v2.1.2 | Apache-2.0 |  |
 | `github.com/apache/iceberg-go` | v0.7.0 | Apache-2.0 |  |
-| `github.com/apache/thrift` | v0.24.0 | Apache-2.0, BSD-3-Clause |  |
+| `github.com/apache/thrift` | v0.25.0 | Apache-2.0, BSD-3-Clause |  |
 | `github.com/arangodb/go-driver` | v1.6.9 | Apache-2.0 |  |
 | `github.com/arangodb/go-velocypack` | v0.0.0-20200318135517-5af53c29c67e | Apache-2.0 |  |
-| `github.com/armon/go-metrics` | v0.4.1 | MIT |  |
 | `github.com/aws/aws-sdk-go` | v1.55.8 | Apache-2.0, BSD-3-Clause |  |
+| `github.com/aws/aws-sdk-go-v2` | v1.49.0 | Apache-2.0, BSD-3-Clause |  |
+| `github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream` | v1.7.29 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/config` | v1.33.9 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/credentials` | v1.20.9 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/feature/ec2/imds` | v1.20.3 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/internal/configsources` | v1.5.15 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/internal/endpoints/v2` | v2.8.15 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/internal/v4a` | v1.5.15 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding` | v1.13.27 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/service/internal/checksum` | v1.11.16 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/service/internal/presigned-url` | v1.14.15 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/service/internal/s3shared` | v1.20.15 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/service/s3` | v1.117.1 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/service/signin` | v1.10.4 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/service/sso` | v1.38.4 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/service/ssooidc` | v1.43.4 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/service/sts` | v1.51.6 | Apache-2.0 |  |
+| `github.com/aws/smithy-go` | v1.28.11 | Apache-2.0, BSD-3-Clause |  |
 | `github.com/beorn7/perks` | v1.0.1 | MIT |  |
 | `github.com/bits-and-blooms/bitset` | v1.24.4 | BSD-3-Clause |  |
 | `github.com/boltdb/bolt` | v1.3.1 | MIT |  |
@@ -235,7 +252,7 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `github.com/eapache/go-resiliency` | v1.6.0 | MIT |  |
 | `github.com/eapache/go-xerial-snappy` | v0.0.0-20230731223053-c322873962e3 | MIT |  |
 | `github.com/eapache/queue` | v1.1.0 | MIT |  |
-| `github.com/envoyproxy/go-control-plane/envoy` | v1.39.1-0.20260819172001-e6e3fd93e4be | Apache-2.0 |  |
+| `github.com/envoyproxy/go-control-plane/envoy` | v1.40.1-0.20261014170222-9c4befd3c419 | Apache-2.0 |  |
 | `github.com/envoyproxy/protoc-gen-validate` | v1.3.3 | Apache-2.0 |  |
 | `github.com/facebookgo/clock` | v0.0.0-20150410010913-600d898af40a | MIT |  |
 | `github.com/facebookgo/stats` | v0.0.0-20151006221625-1b76add642e4 | BSD-3-Clause |  |
@@ -244,9 +261,9 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `github.com/fluent/fluent-logger-golang` | v1.10.1 | Apache-2.0 |  |
 | `github.com/fsnotify/fsnotify` | v1.10.1 | BSD-3-Clause |  |
 | `github.com/geoarrow/geoarrow-go` | v0.0.0-20260403143023-f54751c3e3a1 | (not recorded) |  |
-| `github.com/getsentry/sentry-go` | v0.49.0 | MIT |  |
+| `github.com/getsentry/sentry-go` | v0.50.0 | MIT |  |
 | `github.com/go-asn1-ber/asn1-ber` | v1.5.8 | MIT |  |
-| `github.com/go-jose/go-jose/v4` | v4.1.5 | Apache-2.0, BSD-3-Clause |  |
+| `github.com/go-jose/go-jose/v4` | v4.1.6 | Apache-2.0, BSD-3-Clause |  |
 | `github.com/go-ldap/ldap/v3` | v3.4.14 | MIT |  |
 | `github.com/go-logr/logr` | v1.4.4 | Apache-2.0 |  |
 | `github.com/go-logr/stdr` | v1.2.2 | Apache-2.0 |  |
@@ -254,21 +271,21 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `github.com/go-sql-driver/mysql` | v1.10.1 | MPL-2.0 |  |
 | `github.com/go-viper/mapstructure/v2` | v2.5.0 | MIT |  |
 | `github.com/go-zookeeper/zk` | v1.0.4 | BSD-3-Clause |  |
-| `github.com/goccy/go-json` | v0.10.6 | MIT |  |
+| `github.com/goccy/go-json` | v0.12.0 | MIT, BSD-3-Clause |  |
 | `github.com/goccy/go-yaml` | v1.18.0 | MIT |  |
 | `github.com/golang-jwt/jwt/v5` | v5.3.1 | MIT |  |
 | `github.com/golang/protobuf` | v1.5.4 | BSD-3-Clause |  |
 | `github.com/golang/snappy` | v1.0.0 | BSD-3-Clause |  |
 | `github.com/google/btree` | v1.1.3 | Apache-2.0 |  |
 | `github.com/google/flatbuffers/go` | v0.0.0-20230108230133-3b8644d32c50 | (not recorded) |  |
-| `github.com/google/s2a-go` | v0.1.9 | Apache-2.0 |  |
+| `github.com/google/s2a-go` | v0.1.11 | Apache-2.0 |  |
 | `github.com/google/uuid` | v1.6.0 | BSD-3-Clause |  |
-| `github.com/googleapis/enterprise-certificate-proxy` | v0.3.21 | Apache-2.0 |  |
-| `github.com/googleapis/gax-go/v2` | v2.24.1 | BSD-3-Clause |  |
+| `github.com/googleapis/enterprise-certificate-proxy` | v0.3.24 | Apache-2.0 |  |
+| `github.com/googleapis/gax-go/v2` | v2.27.0 | BSD-3-Clause |  |
 | `github.com/gorilla/mux` | v1.8.1 | BSD-3-Clause |  |
 | `github.com/gorilla/securecookie` | v1.1.2 | BSD-3-Clause |  |
 | `github.com/gorilla/sessions` | v1.4.0 | BSD-3-Clause |  |
-| `github.com/grpc-ecosystem/grpc-gateway/v2` | v2.30.0 | BSD-3-Clause |  |
+| `github.com/grpc-ecosystem/grpc-gateway/v2` | v2.31.0 | BSD-3-Clause |  |
 | `github.com/hashicorp/errwrap` | v1.1.0 | MPL-2.0 |  |
 | `github.com/hashicorp/go-cleanhttp` | v0.5.2 | MPL-2.0 |  |
 | `github.com/hashicorp/go-hclog` | v1.6.3 | MIT |  |
@@ -290,19 +307,19 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `github.com/hashicorp/vault/api` | v1.23.0 | MPL-2.0 |  |
 | `github.com/jackc/pgpassfile` | v1.0.0 | MIT |  |
 | `github.com/jackc/pgservicefile` | v0.0.0-20240606120523-5a60cdf6a761 | MIT |  |
-| `github.com/jackc/pgx/v5` | v5.10.0 | MIT |  |
-| `github.com/jackc/puddle/v2` | v2.2.2 | MIT |  |
+| `github.com/jackc/pgx/v5` | v5.13.0 | MIT |  |
+| `github.com/jackc/puddle/v2` | v2.2.3 | MIT |  |
 | `github.com/jcmturner/aescts/v2` | v2.0.0 | Apache-2.0 |  |
 | `github.com/jcmturner/dnsutils/v2` | v2.0.0 | Apache-2.0 |  |
 | `github.com/jcmturner/gofork` | v1.7.6 | BSD-3-Clause |  |
 | `github.com/jcmturner/gokrb5/v8` | v8.4.4 | Apache-2.0 |  |
 | `github.com/jcmturner/rpc/v2` | v2.0.3 | Apache-2.0 |  |
-| `github.com/jhump/protoreflect` | v1.18.1 | Apache-2.0 |  |
+| `github.com/jhump/protoreflect` | v1.19.0 | Apache-2.0 |  |
 | `github.com/jhump/protoreflect/v2` | v2.0.0-beta.1 | Apache-2.0 |  |
 | `github.com/jmespath/go-jmespath` | v0.4.0 | Apache-2.0 |  |
 | `github.com/karlseguin/ccache/v2` | v2.0.8 | MIT |  |
-| `github.com/klauspost/compress` | v1.20.3 | BSD-3-Clause, Apache-2.0, MIT |  |
-| `github.com/klauspost/cpuid/v2` | v2.4.0 | MIT |  |
+| `github.com/klauspost/compress` | v1.20.5 | BSD-3-Clause, Apache-2.0, MIT |  |
+| `github.com/klauspost/cpuid/v2` | v2.4.2 | MIT |  |
 | `github.com/klauspost/reedsolomon` | v1.14.2 | MIT |  |
 | `github.com/kr/fs` | v0.1.0 | BSD-3-Clause |  |
 | `github.com/kurin/blazer` | v0.5.3 | Apache-2.0 |  |
@@ -311,7 +328,7 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `github.com/lithammer/shortuuid/v3` | v3.0.7 | MIT |  |
 | `github.com/mattn/go-colorable` | v0.1.15 | MIT |  |
 | `github.com/mattn/go-isatty` | v0.0.24 | MIT |  |
-| `github.com/mattn/go-runewidth` | v0.0.24 | MIT |  |
+| `github.com/mattn/go-runewidth` | v0.0.31 | MIT |  |
 | `github.com/minio/crc64nvme` | v1.1.1 | Apache-2.0 |  |
 | `github.com/mitchellh/colorstring` | v0.0.0-20190213212951-d06e56a500db | MIT |  |
 | `github.com/mitchellh/mapstructure` | v1.5.1-0.20220423185008-bf980b35cac4 | MIT |  |
@@ -319,35 +336,36 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `github.com/munnerz/goautoneg` | v0.0.0-20191010083416-a7dc8b61c822 | BSD-3-Clause |  |
 | `github.com/oklog/ulid` | v1.3.1 | Apache-2.0 |  |
 | `github.com/orcaman/concurrent-map/v2` | v2.0.1 | MIT |  |
-| `github.com/parquet-go/bitpack` | v1.0.0 | Apache-2.0 |  |
-| `github.com/parquet-go/jsonlite` | v1.0.0 | MIT |  |
-| `github.com/parquet-go/parquet-go` | v0.32.0 | Apache-2.0, MIT |  |
+| `github.com/parquet-go/bitpack` | v1.1.1 | Apache-2.0 |  |
+| `github.com/parquet-go/jsonlite` | v1.5.7 | MIT |  |
+| `github.com/parquet-go/parquet-go` | v0.33.0 | Apache-2.0, MIT |  |
+| `github.com/pbnjay/memory` | v0.0.0-20210728143218-7b4eea64cf58 | BSD-3-Clause |  |
 | `github.com/pelletier/go-toml/v2` | v2.4.3 | MIT |  |
-| `github.com/peterh/liner` | v1.2.2 | MIT |  |
+| `github.com/peterh/liner` | v1.2.3 | MIT |  |
 | `github.com/philhofer/fwd` | v1.2.0 | MIT |  |
-| `github.com/pierrec/lz4/v4` | v4.1.29 | BSD-3-Clause |  |
+| `github.com/pierrec/lz4/v4` | v4.1.33 | BSD-3-Clause |  |
 | `github.com/pkg/browser` | v0.0.0-20240102092130-5ac0b6a4141c | BSD-2-Clause |  |
 | `github.com/pkg/errors` | v0.9.1 | BSD-2-Clause |  |
-| `github.com/pkg/sftp` | v1.13.11 | BSD-2-Clause |  |
+| `github.com/pkg/sftp` | v1.13.12 | BSD-2-Clause |  |
 | `github.com/planetscale/vtprotobuf` | v0.6.1-0.20240319094008-0393e58bdf10 | BSD-3-Clause, MIT |  |
 | `github.com/posener/complete` | v1.2.3 | MIT |  |
 | `github.com/pquerna/cachecontrol` | v0.2.0 | Apache-2.0 |  |
 | `github.com/prometheus/client_golang` | v1.24.1 | Apache-2.0, BSD-3-Clause |  |
 | `github.com/prometheus/client_model` | v0.6.3 | Apache-2.0 |  |
 | `github.com/prometheus/common` | v0.71.0 | Apache-2.0 |  |
-| `github.com/prometheus/procfs` | v0.22.0 | Apache-2.0 |  |
+| `github.com/prometheus/procfs` | v0.23.0 | Apache-2.0 |  |
 | `github.com/rcrowley/go-metrics` | v0.0.0-20201227073835-cf1acfcdf475 | BSD-2-Clause-Views | BSD-2-Clause-Views |
 | `github.com/rdleal/intervalst` | v1.5.0 | MIT |  |
-| `github.com/redis/go-redis/v9` | v9.22.0 | BSD-2-Clause |  |
+| `github.com/redis/go-redis/v9` | v9.23.0 | BSD-2-Clause |  |
 | `github.com/rivo/uniseg` | v0.4.7 | MIT |  |
 | `github.com/ryanuber/go-glob` | v1.0.0 | MIT |  |
 | `github.com/sagikazarmark/locafero` | v0.11.0 | MIT |  |
 | `github.com/schollz/progressbar/v3` | v3.19.1 | MIT |  |
-| `github.com/seaweedfs/go-fuse/v2` | v2.9.4 | BSD-3-Clause |  |
+| `github.com/seaweedfs/go-fuse/v2` | v2.9.6 | BSD-3-Clause |  |
 | `github.com/seaweedfs/goexif` | v1.0.3 | BSD-2-Clause |  |
-| `github.com/seaweedfs/raft` | v1.2.2 | MIT |  |
-| `github.com/seaweedfs/seaweedfs` | v0.0.0-20261026040937-ffa87c25fdf5 | Apache-2.0 |  |
-| `github.com/shirou/gopsutil/v4` | v4.26.7 | BSD-3-Clause |  |
+| `github.com/seaweedfs/raft` | v1.2.4 | MIT |  |
+| `github.com/seaweedfs/seaweedfs` | v0.0.0-20261207200242-7ccf7edddc94 | Apache-2.0 |  |
+| `github.com/shirou/gopsutil/v4` | v4.26.10 | BSD-3-Clause |  |
 | `github.com/sirupsen/logrus` | v1.9.4 | MIT |  |
 | `github.com/sony/gobreaker` | v1.0.0 | MIT |  |
 | `github.com/sourcegraph/conc` | v0.3.1-0.20240121214520-5f936abd7ae8 | MIT |  |
@@ -355,7 +373,7 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `github.com/spf13/cast` | v1.10.0 | MIT |  |
 | `github.com/spf13/pflag` | v1.0.10 | BSD-3-Clause |  |
 | `github.com/spf13/viper` | v1.21.0 | MIT |  |
-| `github.com/spiffe/go-spiffe/v2` | v2.8.1 | Apache-2.0 |  |
+| `github.com/spiffe/go-spiffe/v2` | v2.9.0 | Apache-2.0 |  |
 | `github.com/stretchr/objx` | v0.5.3 | MIT |  |
 | `github.com/stretchr/testify` | v1.12.1 | MIT, BSD-3-Clause, ISC |  |
 | `github.com/subosito/gotenv` | v1.6.0 | MIT |  |
@@ -384,61 +402,62 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `github.com/youmark/pkcs8` | v0.0.0-20240726163527-a2c0da244d78 | MIT |  |
 | `github.com/zeebo/xxh3` | v1.1.0 | BSD-2-Clause |  |
 | `go.etcd.io/bbolt` | v1.5.0 | MIT |  |
-| `go.etcd.io/etcd/api/v3` | v3.7.1 | Apache-2.0 |  |
-| `go.etcd.io/etcd/client/pkg/v3` | v3.7.1 | Apache-2.0 |  |
-| `go.etcd.io/etcd/client/v3` | v3.7.1 | Apache-2.0 |  |
-| `go.mongodb.org/mongo-driver` | v1.17.9 | Apache-2.0 |  |
+| `go.etcd.io/etcd/api/v3` | v3.7.3 | Apache-2.0 |  |
+| `go.etcd.io/etcd/client/pkg/v3` | v3.7.4 | Apache-2.0 |  |
+| `go.etcd.io/etcd/client/v3` | v3.7.3 | Apache-2.0 |  |
+| `go.mongodb.org/mongo-driver` | v1.17.10 | Apache-2.0 |  |
 | `go.opencensus.io` | v0.24.0 | Apache-2.0 |  |
 | `go.opentelemetry.io/auto/sdk` | v1.2.1 | Apache-2.0 |  |
-| `go.opentelemetry.io/contrib/detectors/gcp` | v1.46.0 | Apache-2.0, BSD-3-Clause |  |
-| `go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc` | v0.71.0 | Apache-2.0, BSD-3-Clause |  |
-| `go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp` | v0.71.0 | Apache-2.0, BSD-3-Clause |  |
-| `go.opentelemetry.io/otel` | v1.46.0 | Apache-2.0, BSD-3-Clause |  |
-| `go.opentelemetry.io/otel/metric` | v1.46.0 | Apache-2.0, BSD-3-Clause |  |
-| `go.opentelemetry.io/otel/sdk` | v1.46.0 | Apache-2.0, BSD-3-Clause |  |
-| `go.opentelemetry.io/otel/sdk/metric` | v1.46.0 | Apache-2.0, BSD-3-Clause |  |
-| `go.opentelemetry.io/otel/trace` | v1.46.0 | Apache-2.0, BSD-3-Clause |  |
+| `go.opentelemetry.io/contrib/detectors/gcp` | v1.47.0 | Apache-2.0, BSD-3-Clause |  |
+| `go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc` | v0.72.0 | Apache-2.0, BSD-3-Clause |  |
+| `go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp` | v0.72.0 | Apache-2.0, BSD-3-Clause |  |
+| `go.opentelemetry.io/otel` | v1.47.0 | Apache-2.0, BSD-3-Clause |  |
+| `go.opentelemetry.io/otel/log` | v1.47.0 | Apache-2.0, BSD-3-Clause |  |
+| `go.opentelemetry.io/otel/metric` | v1.47.0 | Apache-2.0, BSD-3-Clause |  |
+| `go.opentelemetry.io/otel/sdk` | v1.47.0 | Apache-2.0, BSD-3-Clause |  |
+| `go.opentelemetry.io/otel/sdk/metric` | v1.47.0 | Apache-2.0, BSD-3-Clause |  |
+| `go.opentelemetry.io/otel/trace` | v1.47.0 | Apache-2.0, BSD-3-Clause |  |
 | `go.uber.org/atomic` | v1.12.0 | MIT |  |
 | `go.uber.org/multierr` | v1.11.0 | MIT |  |
 | `go.uber.org/zap` | v1.28.0 | MIT |  |
-| `go.yaml.in/yaml/v3` | v3.0.5 | MIT, Apache-2.0 |  |
+| `go.yaml.in/yaml/v3` | v3.0.6 | MIT, Apache-2.0 |  |
 | `golang.org/x/crypto` | v0.58.0 | BSD-3-Clause |  |
-| `golang.org/x/exp` | v0.0.0-20260813180055-c1d0aacb2297 | BSD-3-Clause |  |
+| `golang.org/x/exp` | v0.0.0-20261014143641-f0251eb4aa3e | BSD-3-Clause |  |
 | `golang.org/x/image` | v0.46.0 | BSD-3-Clause |  |
-| `golang.org/x/net` | v0.61.0 | BSD-3-Clause |  |
-| `golang.org/x/oauth2` | v0.37.0 | BSD-3-Clause |  |
-| `golang.org/x/sync` | v0.24.0 | BSD-3-Clause |  |
-| `golang.org/x/sys` | v0.49.0 | BSD-3-Clause |  |
-| `golang.org/x/term` | v0.47.0 | BSD-3-Clause |  |
+| `golang.org/x/net` | v0.62.0 | BSD-3-Clause |  |
+| `golang.org/x/oauth2` | v0.38.0 | BSD-3-Clause |  |
+| `golang.org/x/sync` | v0.25.0 | BSD-3-Clause |  |
+| `golang.org/x/sys` | v0.50.0 | BSD-3-Clause |  |
+| `golang.org/x/term` | v0.48.0 | BSD-3-Clause |  |
 | `golang.org/x/text` | v0.43.0 | BSD-3-Clause |  |
 | `golang.org/x/time` | v0.16.0 | BSD-3-Clause |  |
-| `google.golang.org/api` | v0.297.0 | BSD-3-Clause |  |
-| `google.golang.org/genproto` | v0.0.0-20260904194346-d0f1323225a4 | Apache-2.0 |  |
-| `google.golang.org/genproto/googleapis/api` | v0.0.0-20260904194346-d0f1323225a4 | Apache-2.0 |  |
-| `google.golang.org/genproto/googleapis/rpc` | v0.0.0-20260904194346-d0f1323225a4 | Apache-2.0 |  |
-| `google.golang.org/grpc` | v1.85.0-dev.0.20260915183914-4e49413dcab7 | Apache-2.0 |  |
+| `google.golang.org/api` | v0.310.0 | BSD-3-Clause |  |
+| `google.golang.org/genproto` | v0.0.0-20261019180522-ce908d29299b | Apache-2.0 |  |
+| `google.golang.org/genproto/googleapis/api` | v0.0.0-20261019180522-ce908d29299b | Apache-2.0 |  |
+| `google.golang.org/genproto/googleapis/rpc` | v0.0.0-20261019180522-ce908d29299b | Apache-2.0 |  |
+| `google.golang.org/grpc` | v1.86.0-dev.0.20261027044109-d619b5d02089 | Apache-2.0 |  |
 | `google.golang.org/grpc/security/advancedtls` | v1.0.0 | Apache-2.0 |  |
 | `google.golang.org/protobuf` | v1.36.12 | BSD-3-Clause |  |
 | `gopkg.in/inf.v0` | v0.9.1 | BSD-3-Clause |  |
 | `gopkg.in/yaml.v3` | v3.0.1 | MIT, Apache-2.0 |  |
-| `libapk` | 3.0.8-r0 | GPL-2.0-only |  |
-| `libcrypto3` | 3.5.9-r0 | Apache-2.0 |  |
+| `libapk` | 3.0.11-r0 | GPL-2.0-only |  |
+| `libcrypto3` | 3.5.10-r0 | Apache-2.0 |  |
 | `libcurl` | 8.23.0-r0 | curl |  |
-| `libgcc` | 15.2.0-r5 | GPL-2.0-or-later, LGPL-2.1-or-later |  |
+| `libgcc` | 15.2.0-r9 | GPL-2.0-or-later, LGPL-2.1-or-later |  |
 | `libidn2` | 2.3.8-r0 | GPL-2.0-or-later, LGPL-3.0-or-later |  |
 | `libpsl` | 0.21.5-r3 | MIT |  |
-| `libssl3` | 3.5.9-r0 | Apache-2.0 |  |
+| `libssl3` | 3.5.10-r0 | Apache-2.0 |  |
 | `libunistring` | 1.4.2-r0 | GPL-2.0-or-later, LGPL-3.0-or-later |  |
 | `modernc.org/b` | v1.0.0 | BSD-3-Clause |  |
-| `musl` | 1.2.6-r3 | MIT |  |
-| `musl-utils` | 1.2.6-r3 | BSD-2-Clause, GPL-2.0-or-later, MIT |  |
-| `nghttp2-libs` | 1.70.0-r0 | MIT |  |
-| `scanelf` | 1.3.9-r1 | GPL-2.0-only |  |
-| `ssl_client` | 1.37.0-r31 | GPL-2.0-only |  |
-| `stdlib` | v1.26.10 | (not recorded) |  |
+| `musl` | 1.2.6-r7 | MIT |  |
+| `musl-utils` | 1.2.6-r7 | BSD-2-Clause, GPL-2.0-or-later, MIT |  |
+| `nghttp2-libs` | 1.71.0-r0 | MIT |  |
+| `scanelf` | 1.3.11-r0 | GPL-2.0-only |  |
+| `ssl_client` | 1.38.0-r9 | GPL-2.0-only |  |
+| `stdlib` | v1.27.4 | (not recorded) |  |
 | `su-exec` | 0.3-r0 | MIT |  |
-| `zlib` | 1.3.2-r1 | Zlib |  |
-| `zstd-libs` | 1.5.7-r2 | BSD-3-Clause, GPL-2.0-or-later |  |
+| `zlib` | 1.4-r0 | Zlib |  |
+| `zstd-libs` | 1.6.0-r1 | BSD-3-Clause, GPL-2.0-or-later |  |
 
 ## clamav/clamav:1.5.4
 
@@ -1295,12 +1314,13 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `debianutils` | 5.7-0.5~deb12u1 | GPL-2.0-only, GPL-2.0-or-later, SMAIL-GPL, public-domain | SMAIL-GPL, public-domain |
 | `diffutils` | 1:3.8-4 | FSFAP, FSFULLR, GFDL-1.3-no-invariants-only, GFDL-1.3-only, GPL-2.0-only, GPL-2.0-or-later, GPL-3+ with texinfo exception, GPL-3.0-only, GPL-3.0-or-later, GPL-3.0-with-autoconf-exception+, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, X11, public-domain | FSFAP, FSFULLR, GFDL-1.3-no-invariants-only, GFDL-1.3-only, GPL-3+ with texinfo exception, GPL-3.0-with-autoconf-exception+, X11, public-domain |
 | `dirmngr` | 2.2.40-1.1+deb12u2 | BSD-3-Clause, CC0-1.0, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, RFC-Reference, TinySCHEME, permissive | CC0-1.0, RFC-Reference, TinySCHEME, permissive |
+| `dmsetup` | 2:1.02.185-2 | BSD-2-Clause, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.0-only, LGPL-2.1-only |  |
 | `dpkg` | 1.21.23 | BSD-2-Clause, GPL-2.0-only, GPL-2.0-or-later, public-domain-s-s-d | public-domain-s-s-d |
 | `e2fsprogs` | 1.47.0-2+b2 | Apache-2.0, BSD-3-Clause, GPL-2+ with Texinfo exception, GPL-2.0-only, GPL-2.0-or-later, ISC, Kazlib, LGPL-2.0-only, Latex2e, MIT-US-export | GPL-2+ with Texinfo exception, Kazlib, Latex2e, MIT-US-export |
 | `findutils` | 4.9.0-4 | BSD-3-Clause, BSD-3-clause and/or GPL-3+, FSFAP, FSFULLR, GFDL-1.3-no-invariants-or-later, GFDL-1.3-only, GPL with automake exception, GPL-2+ with Autoconf-data exception, GPL-2.0-only, GPL-2.0-or-later, GPL-3+ with Autoconf-data exception, GPL-3+ with Bison-2.2 exception, GPL-3.0-only, GPL-3.0-or-later, ISC, ISC and/or LGPL-2.1+, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, X11, public-domain | BSD-3-clause and/or GPL-3+, FSFAP, FSFULLR, GFDL-1.3-no-invariants-or-later, GFDL-1.3-only, GPL with automake exception, GPL-2+ with Autoconf-data exception, GPL-3+ with Autoconf-data exception, GPL-3+ with Bison-2.2 exception, ISC and/or LGPL-2.1+, X11, public-domain |
 | `gcc-12-base` | 12.2.0-14+deb12u1 | Artistic-2.0, GFDL-1.2-only, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, LGPL-2.0-or-later | GFDL-1.2-only |
-| `github.com/moby/sys/user` | v0.1.0 | Apache-2.0 |  |
-| `github.com/tianon/gosu` | v1.19.0 | (not recorded) |  |
+| `github.com/moby/sys/user` | v0.4.1 | Apache-2.0 |  |
+| `github.com/tianon/gosu` | v1.20.0 | (not recorded) |  |
 | `gnupg` | 2.2.40-1.1+deb12u2 | BSD-3-Clause, CC0-1.0, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, RFC-Reference, TinySCHEME, permissive | CC0-1.0, RFC-Reference, TinySCHEME, permissive |
 | `gnupg-l10n` | 2.2.40-1.1+deb12u2 | BSD-3-Clause, CC0-1.0, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, RFC-Reference, TinySCHEME, permissive | CC0-1.0, RFC-Reference, TinySCHEME, permissive |
 | `gnupg-utils` | 2.2.40-1.1+deb12u2 | BSD-3-Clause, CC0-1.0, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, RFC-Reference, TinySCHEME, permissive | CC0-1.0, RFC-Reference, TinySCHEME, permissive |
@@ -1318,7 +1338,9 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `init-system-helpers` | 1.65.2+deb12u1 | BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later |  |
 | `less` | 590-2.1~deb12u2 | GPL-3.0-only, GPL-3.0-or-later, Less, Spencer-86, X11, public-domain | Less, Spencer-86, X11, public-domain |
 | `libacl1` | 2.3.1-3 | GPL-2.0-only, GPL-2.0-or-later, LGPL-2.0-or-later, LGPL-2.1-only |  |
+| `libapparmor1` | 3.0.8-3 | BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later |  |
 | `libapt-pkg6.0` | 2.6.2 | BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later, MIT |  |
+| `libargon2-1` | 0~20171227-0.3+deb12u1 | Apache-2.0, CC0-1.0 | CC0-1.0 |
 | `libassuan0` | 2.5.5-5 | GAP, GAP~FSF, GPL-2+ with libtool exception, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later | GAP, GAP~FSF, GPL-2+ with libtool exception |
 | `libattr1` | 1:2.5.1-4 | GPL-2.0-only, GPL-2.0-or-later, LGPL-2.0-or-later, LGPL-2.1-only |  |
 | `libaudit-common` | 1:3.0.9-1 | GPL-1.0-only, GPL-2.0-only, LGPL-2.1-only | GPL-1.0-only |
@@ -1333,10 +1355,13 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `libcap2` | 1:2.66-4+deb12u3+b1 | BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later |  |
 | `libcom-err2` | 1.47.0-2+b2 | Apache-2.0, BSD-3-Clause, GPL-2+ with Texinfo exception, GPL-2.0-only, GPL-2.0-or-later, ISC, Kazlib, LGPL-2.0-only, Latex2e, MIT-US-export | GPL-2+ with Texinfo exception, Kazlib, Latex2e, MIT-US-export |
 | `libcrypt1` | 1:4.4.33-2 | (not recorded) |  |
+| `libcryptsetup12` | 2:2.6.1-4~deb12u2 | Apache-2.0, CC0-1.0, GPL-2+ with OpenSSL exception, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.1+ with OpenSSL exception, LGPL-2.1-only, LGPL-2.1-or-later, public-domain | CC0-1.0, GPL-2+ with OpenSSL exception, LGPL-2.1+ with OpenSSL exception, public-domain |
 | `libdb5.3` | 5.3.28+dfsg2-1 | Artistic-2.0, BSD-3-Clause, BSD-3-clause-fjord, GPL-2.0-or-later, GPL-3.0-only, MIT-old, MS-PL, Sleepycat, TCL-like, X11, Zlib | BSD-3-clause-fjord, MIT-old, TCL-like, X11 |
 | `libdebconfclient0` | 0.270 | BSD-2-Clause, GPL-2.0-only, GPL-2.0-or-later |  |
+| `libdevmapper1.02.1` | 2:1.02.185-2 | BSD-2-Clause, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.0-only, LGPL-2.1-only |  |
 | `libedit2` | 3.1-20221030-2 | BSD-3-Clause |  |
 | `libext2fs2` | 1.47.0-2+b2 | Apache-2.0, BSD-3-Clause, GPL-2+ with Texinfo exception, GPL-2.0-only, GPL-2.0-or-later, ISC, Kazlib, LGPL-2.0-only, Latex2e, MIT-US-export | GPL-2+ with Texinfo exception, Kazlib, Latex2e, MIT-US-export |
+| `libfdisk1` | 2.38.1-5+deb12u3 | BSD-3-Clause, BSD-4-Clause, BSLA, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, public-domain | BSD-4-Clause, BSLA, public-domain |
 | `libffi8` | 3.4.4-1 | GPL-2.0-or-later, GPL-3.0-or-later, LGPL-2.1-or-later, MIT, MPL-1.1, X11, public-domain | X11, public-domain |
 | `libgcc-s1` | 12.2.0-14+deb12u1 | (not recorded) |  |
 | `libgcrypt20` | 1.10.1-3+deb12u1 | GPL-2.0-only, LGPL-2.0-or-later |  |
@@ -1349,9 +1374,12 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `libhogweed6` | 3.8.1-2 | GAP, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-or-later, GPL-3.0-with-autoconf-exception+, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-3.0-or-later, MIT, public-domain | GAP, GPL-3.0-with-autoconf-exception+, public-domain |
 | `libicu72` | 72.1-3+deb12u1 | GPL-3.0-only, MIT |  |
 | `libidn2-0` | 2.3.3-1+b1 | GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-3.0-only, LGPL-3.0-or-later, Unicode | Unicode |
+| `libip4tc2` | 1.8.9-2 | Artistic-2.0, GPL-2.0-only, GPL-2.0-or-later, custom | custom |
+| `libjson-c5` | 0.16-2 | MIT |  |
 | `libjson-perl` | 4.10000-1 | Artistic-2.0, GPL-1.0-only, GPL-1.0-or-later | GPL-1.0-only, GPL-1.0-or-later |
 | `libk5crypto3` | 1.20.1-2+deb12u5 | GPL-2.0-only |  |
 | `libkeyutils1` | 1.6.3-2 | GPL-2.0-only, GPL-2.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later |  |
+| `libkmod2` | 30+20221128-1 | GPL-2.0-only, GPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later |  |
 | `libkrb5-3` | 1.20.1-2+deb12u5 | GPL-2.0-only |  |
 | `libkrb5support0` | 1.20.1-2+deb12u5 | GPL-2.0-only |  |
 | `libksba8` | 1.6.3-2 | FSFUL, GPL-3.0-only, LGPL-2.1-or-later | FSFUL |
@@ -1372,7 +1400,7 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `libpam0g` | 1.5.2-6+deb12u2 | BSD-3-Clause, BSD-tcp_wrappers, Beerware, GPL-2.0-only, GPL-2.0-or-later, GPL-3+ with Bison exception, GPL-3.0-only, LGPL-2.0-only, LGPL-2.0-or-later, public-domain | BSD-tcp_wrappers, Beerware, GPL-3+ with Bison exception, public-domain |
 | `libpcre2-8-0` | 10.42-1+deb12u2 | BSD-2-Clause, BSD-3-Clause, BSD-3-clause-Cambridge with BINARY LIBRARY-LIKE PACKAGES exception, X11, public-domain | BSD-3-clause-Cambridge with BINARY LIBRARY-LIKE PACKAGES exception, X11, public-domain |
 | `libperl5.36` | 5.36.0-7+deb12u4 | Artistic-2, Artistic-2.0, Artistic-dist, BSD-3-Clause, BSD-3-clause-GENERIC, BSD-3-clause-with-weird-numbering, BSD-4-clause-POWERDOG, BZIP, CC0-1.0, DONT-CHANGE-THE-GPL, GPL-1.0-only, GPL-1.0-or-later, GPL-2.0-only, GPL-2.0-or-later, GPL-2.0-with-bison-exception+, HSIEH-BSD, HSIEH-DERIVATIVE, LGPL-2.1-only, MIT, REGCOMP, RRA-KEEP-THIS-NOTICE, SDBM-PUBLIC-DOMAIN, TEXT-TABS, Unicode, Zlib | Artistic-2, Artistic-dist, BSD-3-clause-GENERIC, BSD-3-clause-with-weird-numbering, BSD-4-clause-POWERDOG, BZIP, CC0-1.0, DONT-CHANGE-THE-GPL, GPL-1.0-only, GPL-1.0-or-later, GPL-2.0-with-bison-exception+, HSIEH-BSD, HSIEH-DERIVATIVE, REGCOMP, RRA-KEEP-THIS-NOTICE, SDBM-PUBLIC-DOMAIN, TEXT-TABS, Unicode |
-| `libpq5` | 18.6-1.pgdg12+2 | Artistic-2.0, BSD-2-Clause, BSD-3-Clause, Custom-Unicode, Custom-pg_dump, Custom-regex, GPL-1.0-only, PostgreSQL, Tcl, double-metaphone, nagaysau-ishii | Custom-Unicode, Custom-pg_dump, Custom-regex, GPL-1.0-only, Tcl, double-metaphone, nagaysau-ishii |
+| `libpq5` | 19.0-2.pgdg12+1 | APACHE-2-LLVM-EXCEPTIONS, Apache-2.0, Artistic-2.0, BSD-2-Clause, BSD-3-Clause, BSL-1.0, Custom-Unicode, Custom-Whitley, Custom-pg_dump, Custom-regex, GPL-1.0-only, PostgreSQL, Tcl, double-metaphone | APACHE-2-LLVM-EXCEPTIONS, Custom-Unicode, Custom-Whitley, Custom-pg_dump, Custom-regex, GPL-1.0-only, Tcl, double-metaphone |
 | `libreadline8` | 8.2-1.3 | GFDL-1.3-no-invariants-or-later, GFDL-1.3-or-later, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, ISC-no-attribution | GFDL-1.3-no-invariants-or-later, GFDL-1.3-or-later, ISC-no-attribution |
 | `libsasl2-2` | 2.1.28+dfsg-10+deb12u1 | BSD-2-Clause, BSD-2.2-clause, BSD-3-Clause, BSD-3-clause-JANET, BSD-3-clause-PADL, BSD-4-Clause, BSD-4-Clause-UC, BSD-4-clause-KTH, FSFULLR, GPL-3.0-only, GPL-3.0-or-later, MIT-CMU, MIT-Export, MIT-OpenVision, OpenLDAP, OpenSSL, RSA-MD, SSLeay, text://BSD-4-clause and IBM-as-is, text://IBM-as-is | BSD-2.2-clause, BSD-3-clause-JANET, BSD-3-clause-PADL, BSD-4-Clause, BSD-4-Clause-UC, BSD-4-clause-KTH, FSFULLR, MIT-CMU, MIT-Export, MIT-OpenVision, OpenLDAP, OpenSSL, RSA-MD, SSLeay, text://BSD-4-clause and IBM-as-is, text://IBM-as-is |
 | `libsasl2-modules-db` | 2.1.28+dfsg-10+deb12u1 | BSD-2-Clause, BSD-2.2-clause, BSD-3-Clause, BSD-3-clause-JANET, BSD-3-clause-PADL, BSD-4-Clause, BSD-4-Clause-UC, BSD-4-clause-KTH, FSFULLR, GPL-3.0-only, GPL-3.0-or-later, MIT-CMU, MIT-Export, MIT-OpenVision, OpenLDAP, OpenSSL, RSA-MD, SSLeay, text://BSD-4-clause and IBM-as-is, text://IBM-as-is | BSD-2.2-clause, BSD-3-clause-JANET, BSD-3-clause-PADL, BSD-4-Clause, BSD-4-Clause-UC, BSD-4-clause-KTH, FSFULLR, MIT-CMU, MIT-Export, MIT-OpenVision, OpenLDAP, OpenSSL, RSA-MD, SSLeay, text://BSD-4-clause and IBM-as-is, text://IBM-as-is |
@@ -1386,6 +1414,7 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `libss2` | 1.47.0-2+b2 | Apache-2.0, BSD-3-Clause, GPL-2+ with Texinfo exception, GPL-2.0-only, GPL-2.0-or-later, ISC, Kazlib, LGPL-2.0-only, Latex2e, MIT-US-export | GPL-2+ with Texinfo exception, Kazlib, Latex2e, MIT-US-export |
 | `libssl3` | 3.0.22-1~deb12u2 | Apache-2.0, Artistic-2.0, GPL-1.0-only, GPL-1.0-or-later | GPL-1.0-only, GPL-1.0-or-later |
 | `libstdc++6` | 12.2.0-14+deb12u1 | (not recorded) |  |
+| `libsystemd-shared` | 252.39-1~deb12u2 | CC0-1.0, GPL-2 with Linux-syscall-note exception, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, MIT, public-domain | CC0-1.0, GPL-2 with Linux-syscall-note exception, public-domain |
 | `libsystemd0` | 252.39-1~deb12u2 | CC0-1.0, GPL-2 with Linux-syscall-note exception, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, MIT, public-domain | CC0-1.0, GPL-2 with Linux-syscall-note exception, public-domain |
 | `libtasn1-6` | 4.19.0-2+deb12u1 | GFDL-1.3-only, GPL-3.0-only, LGPL-2.0-or-later, LGPL-2.1-only | GFDL-1.3-only |
 | `libtinfo6` | 6.4-4 | BSD-3-Clause, MIT/X11, X11 | MIT/X11, X11 |
@@ -1411,15 +1440,16 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `perl-base` | 5.36.0-7+deb12u4 | Artistic-2, Artistic-2.0, Artistic-dist, BSD-3-Clause, BSD-3-clause-GENERIC, BSD-3-clause-with-weird-numbering, BSD-4-clause-POWERDOG, BZIP, CC0-1.0, DONT-CHANGE-THE-GPL, GPL-1.0-only, GPL-1.0-or-later, GPL-2.0-only, GPL-2.0-or-later, GPL-2.0-with-bison-exception+, HSIEH-BSD, HSIEH-DERIVATIVE, LGPL-2.1-only, MIT, REGCOMP, RRA-KEEP-THIS-NOTICE, SDBM-PUBLIC-DOMAIN, TEXT-TABS, Unicode, Zlib | Artistic-2, Artistic-dist, BSD-3-clause-GENERIC, BSD-3-clause-with-weird-numbering, BSD-4-clause-POWERDOG, BZIP, CC0-1.0, DONT-CHANGE-THE-GPL, GPL-1.0-only, GPL-1.0-or-later, GPL-2.0-with-bison-exception+, HSIEH-BSD, HSIEH-DERIVATIVE, REGCOMP, RRA-KEEP-THIS-NOTICE, SDBM-PUBLIC-DOMAIN, TEXT-TABS, Unicode |
 | `perl-modules-5.36` | 5.36.0-7+deb12u4 | Artistic-2, Artistic-2.0, Artistic-dist, BSD-3-Clause, BSD-3-clause-GENERIC, BSD-3-clause-with-weird-numbering, BSD-4-clause-POWERDOG, BZIP, CC0-1.0, DONT-CHANGE-THE-GPL, GPL-1.0-only, GPL-1.0-or-later, GPL-2.0-only, GPL-2.0-or-later, GPL-2.0-with-bison-exception+, HSIEH-BSD, HSIEH-DERIVATIVE, LGPL-2.1-only, MIT, REGCOMP, RRA-KEEP-THIS-NOTICE, SDBM-PUBLIC-DOMAIN, TEXT-TABS, Unicode, Zlib | Artistic-2, Artistic-dist, BSD-3-clause-GENERIC, BSD-3-clause-with-weird-numbering, BSD-4-clause-POWERDOG, BZIP, CC0-1.0, DONT-CHANGE-THE-GPL, GPL-1.0-only, GPL-1.0-or-later, GPL-2.0-with-bison-exception+, HSIEH-BSD, HSIEH-DERIVATIVE, REGCOMP, RRA-KEEP-THIS-NOTICE, SDBM-PUBLIC-DOMAIN, TEXT-TABS, Unicode |
 | `pinentry-curses` | 1.2.1-1 | GPL-2.0-only, GPL-2.0-or-later, LGPL-3.0-only, LGPL-3.0-or-later, X11 | X11 |
-| `postgresql-16` | 16.15-1.pgdg12+2 | Artistic-2.0, BSD-2-Clause, BSD-3-Clause, Custom-Unicode, Custom-pg_dump, Custom-regex, GPL-1.0-only, PostgreSQL, Tcl, double-metaphone, nagaysau-ishii | Custom-Unicode, Custom-pg_dump, Custom-regex, GPL-1.0-only, Tcl, double-metaphone, nagaysau-ishii |
-| `postgresql-client-16` | 16.15-1.pgdg12+2 | Artistic-2.0, BSD-2-Clause, BSD-3-Clause, Custom-Unicode, Custom-pg_dump, Custom-regex, GPL-1.0-only, PostgreSQL, Tcl, double-metaphone, nagaysau-ishii | Custom-Unicode, Custom-pg_dump, Custom-regex, GPL-1.0-only, Tcl, double-metaphone, nagaysau-ishii |
-| `postgresql-client-common` | 293.pgdg12+1 | GPL-2.0-only, GPL-2.0-or-later |  |
-| `postgresql-common` | 293.pgdg12+1 | GPL-2.0-only, GPL-2.0-or-later |  |
+| `postgresql-16` | 16.16-1.pgdg12+1 | Artistic-2.0, BSD-2-Clause, BSD-3-Clause, Custom-Unicode, Custom-pg_dump, Custom-regex, GPL-1.0-only, PostgreSQL, Tcl, double-metaphone, nagaysau-ishii | Custom-Unicode, Custom-pg_dump, Custom-regex, GPL-1.0-only, Tcl, double-metaphone, nagaysau-ishii |
+| `postgresql-client-16` | 16.16-1.pgdg12+1 | Artistic-2.0, BSD-2-Clause, BSD-3-Clause, Custom-Unicode, Custom-pg_dump, Custom-regex, GPL-1.0-only, PostgreSQL, Tcl, double-metaphone, nagaysau-ishii | Custom-Unicode, Custom-pg_dump, Custom-regex, GPL-1.0-only, Tcl, double-metaphone, nagaysau-ishii |
+| `postgresql-client-common` | 297.pgdg12+1 | GPL-2.0-only, GPL-2.0-or-later |  |
+| `postgresql-common` | 297.pgdg12+1 | GPL-2.0-only, GPL-2.0-or-later |  |
 | `readline-common` | 8.2-1.3 | GFDL-1.3-no-invariants-or-later, GFDL-1.3-or-later, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, ISC-no-attribution | GFDL-1.3-no-invariants-or-later, GFDL-1.3-or-later, ISC-no-attribution |
 | `sed` | 4.9-1+deb12u1 | BSD-4-Clause-UC, BSL-1, GFDL-1.3-no-invariants-or-later, GFDL-1.3-only, GPL-3.0-only, GPL-3.0-or-later, ISC, X11, pcre | BSD-4-Clause-UC, BSL-1, GFDL-1.3-no-invariants-or-later, GFDL-1.3-only, X11, pcre |
 | `sensible-utils` | 0.0.17+nmu1 | All-permissive, GPL-2.0-only, GPL-2.0-or-later, configure, installsh | All-permissive, configure, installsh |
 | `ssl-cert` | 1.1.2 | BSD-3-Clause |  |
 | `stdlib` | v1.24.6 | (not recorded) |  |
+| `systemd` | 252.39-1~deb12u2 | CC0-1.0, GPL-2 with Linux-syscall-note exception, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, MIT, public-domain | CC0-1.0, GPL-2 with Linux-syscall-note exception, public-domain |
 | `sysvinit-utils` | 3.06-4 | GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only |  |
 | `tar` | 1.34+dfsg-1.2+deb12u1 | GPL-2.0-only, GPL-2.0-or-later, GPL-3+ with Bison exception, GPL-3.0-only, GPL-3.0-or-later, LGPL-3.0-only, LGPL-3.0-or-later | GPL-3+ with Bison exception |
 | `tzdata` | 2026f-0+deb12u1 | public-domain | public-domain |
@@ -1431,49 +1461,50 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `zlib1g` | 1:1.2.13.dfsg-1 | Zlib |  |
 | `zstd` | 1.5.4+dfsg2-5 | BSD-3-Clause, GPL-2.0-only, MIT, Zlib |  |
 
-## prom/prometheus:v3.13.5
+## prom/prometheus:v3.17.0
 
 | Gói | Phiên bản | Giấy phép | Ngoài OSI |
 |---|---|---|---|
-| `cloud.google.com/go/auth` | v0.20.0 | Apache-2.0 |  |
-| `cloud.google.com/go/auth/oauth2adapt` | v0.2.8 | Apache-2.0 |  |
-| `cloud.google.com/go/compute/metadata` | v0.9.0 | Apache-2.0 |  |
-| `github.com/Azure/azure-sdk-for-go/sdk/azcore` | v1.22.0 | MIT |  |
-| `github.com/Azure/azure-sdk-for-go/sdk/azidentity` | v1.14.0 | MIT |  |
-| `github.com/Azure/azure-sdk-for-go/sdk/internal` | v1.12.0 | MIT |  |
-| `github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v5` | v5.7.0 | MIT |  |
-| `github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v4` | v4.3.0 | MIT |  |
-| `github.com/AzureAD/microsoft-authentication-library-for-go` | v1.7.2 | MIT |  |
+| `cloud.google.com/go/auth` | v0.24.1-0.20261001053825-dbc26066f70a | Apache-2.0 |  |
+| `cloud.google.com/go/auth/oauth2adapt` | v0.3.1 | Apache-2.0 |  |
+| `cloud.google.com/go/compute/metadata` | v0.10.0 | Apache-2.0 |  |
+| `github.com/Azure/azure-sdk-for-go/sdk/azcore` | v1.24.0 | MIT |  |
+| `github.com/Azure/azure-sdk-for-go/sdk/azidentity` | v1.15.0 | MIT |  |
+| `github.com/Azure/azure-sdk-for-go/sdk/internal` | v1.13.0 | MIT |  |
+| `github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9` | v9.0.0 | MIT |  |
+| `github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12` | v12.2.0 | MIT |  |
+| `github.com/AzureAD/microsoft-authentication-library-for-go` | v1.10.1 | MIT |  |
 | `github.com/Code-Hex/go-generics-cache` | v1.5.1 | MIT |  |
-| `github.com/KimMachineGun/automemlimit` | v0.7.5 | MIT |  |
+| `github.com/KimMachineGun/automemlimit` | v1.0.2 | MIT |  |
 | `github.com/alecthomas/kingpin/v2` | v2.4.0 | MIT |  |
 | `github.com/alecthomas/units` | v0.0.0-20240927000941-0f3dac36c52b | MIT |  |
 | `github.com/armon/go-metrics` | v0.4.1 | MIT |  |
 | `github.com/aws/aws-sdk-go` | v1.55.8 | Apache-2.0, BSD-3-Clause |  |
-| `github.com/aws/aws-sdk-go-v2` | v1.42.0 | Apache-2.0, BSD-3-Clause |  |
-| `github.com/aws/aws-sdk-go-v2/config` | v1.32.25 | Apache-2.0 |  |
-| `github.com/aws/aws-sdk-go-v2/credentials` | v1.19.24 | Apache-2.0 |  |
-| `github.com/aws/aws-sdk-go-v2/feature/ec2/imds` | v1.18.29 | Apache-2.0 |  |
-| `github.com/aws/aws-sdk-go-v2/internal/configsources` | v1.4.29 | Apache-2.0 |  |
-| `github.com/aws/aws-sdk-go-v2/internal/endpoints/v2` | v2.7.29 | Apache-2.0 |  |
-| `github.com/aws/aws-sdk-go-v2/internal/v4a` | v1.4.30 | Apache-2.0 |  |
-| `github.com/aws/aws-sdk-go-v2/service/ec2` | v1.307.0 | Apache-2.0 |  |
-| `github.com/aws/aws-sdk-go-v2/service/ecs` | v1.83.0 | Apache-2.0 |  |
-| `github.com/aws/aws-sdk-go-v2/service/elasticache` | v1.54.3 | Apache-2.0 |  |
-| `github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding` | v1.13.12 | Apache-2.0 |  |
-| `github.com/aws/aws-sdk-go-v2/service/internal/presigned-url` | v1.13.29 | Apache-2.0 |  |
-| `github.com/aws/aws-sdk-go-v2/service/kafka` | v1.52.6 | Apache-2.0 |  |
-| `github.com/aws/aws-sdk-go-v2/service/lightsail` | v1.56.1 | Apache-2.0 |  |
-| `github.com/aws/aws-sdk-go-v2/service/rds` | v1.119.3 | Apache-2.0 |  |
-| `github.com/aws/aws-sdk-go-v2/service/signin` | v1.2.0 | Apache-2.0 |  |
-| `github.com/aws/aws-sdk-go-v2/service/sso` | v1.31.3 | Apache-2.0 |  |
-| `github.com/aws/aws-sdk-go-v2/service/ssooidc` | v1.36.6 | Apache-2.0 |  |
-| `github.com/aws/aws-sdk-go-v2/service/sts` | v1.43.3 | Apache-2.0 |  |
-| `github.com/aws/smithy-go` | v1.27.2 | Apache-2.0, BSD-3-Clause |  |
+| `github.com/aws/aws-sdk-go-v2` | v1.48.1 | Apache-2.0, BSD-3-Clause |  |
+| `github.com/aws/aws-sdk-go-v2/config` | v1.33.22 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/credentials` | v1.21.4 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/feature/ec2/imds` | v1.20.10 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/internal/configsources` | v1.5.13 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/internal/endpoints/v2` | v2.8.13 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/internal/v4a` | v1.5.13 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/service/ec2` | v1.350.1 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/service/ecs` | v1.106.1 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/service/elasticache` | v1.66.1 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding` | v1.13.26 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/service/internal/presigned-url` | v1.14.13 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/service/kafka` | v1.66.1 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/service/lightsail` | v1.72.1 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/service/mq` | v1.45.13 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/service/rds` | v1.134.1 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/service/signin` | v1.14.1 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/service/sso` | v1.39.6 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/service/ssooidc` | v1.44.6 | Apache-2.0 |  |
+| `github.com/aws/aws-sdk-go-v2/service/sts` | v1.53.1 | Apache-2.0 |  |
+| `github.com/aws/smithy-go` | v1.28.10 | Apache-2.0, BSD-3-Clause |  |
 | `github.com/bahlo/generic-list-go` | v0.2.0 | BSD-3-Clause |  |
 | `github.com/bboreham/go-loser` | v0.0.0-20230920113527-fcc2c21820a3 | Apache-2.0 |  |
 | `github.com/beorn7/perks` | v1.0.1 | MIT |  |
-| `github.com/buger/jsonparser` | v1.1.2 | MIT |  |
+| `github.com/buger/jsonparser` | v1.6.1 | MIT |  |
 | `github.com/cenkalti/backoff/v5` | v5.0.3 | MIT |  |
 | `github.com/cespare/xxhash/v2` | v2.3.0 | MIT |  |
 | `github.com/cncf/xds/go` | v0.0.0-20260202195803-dba9d589def2 | Apache-2.0 |  |
@@ -1482,196 +1513,203 @@ Giấy phép của từng thành phần cấp cao và của từng gói thư vi�
 | `github.com/coreos/go-systemd/v22` | v22.7.0 | Apache-2.0 |  |
 | `github.com/davecgh/go-spew` | v1.1.2-0.20180830191138-d8f796af33cc | ISC |  |
 | `github.com/dennwc/varint` | v1.0.0 | MIT |  |
-| `github.com/digitalocean/godo` | v1.196.0 | MIT, BSD-3-Clause |  |
+| `github.com/digitalocean/godo` | v1.247.0 | MIT, BSD-3-Clause |  |
 | `github.com/distribution/reference` | v0.6.0 | Apache-2.0 |  |
-| `github.com/docker/go-connections` | v0.7.0 | Apache-2.0 |  |
+| `github.com/docker/go-connections` | v0.8.2 | Apache-2.0 |  |
 | `github.com/docker/go-units` | v0.5.0 | Apache-2.0 |  |
 | `github.com/edsrzf/mmap-go` | v1.2.1-0.20241212181136-fad1cd13edbd | BSD-3-Clause |  |
-| `github.com/emicklei/go-restful/v3` | v3.12.2 | MIT |  |
-| `github.com/envoyproxy/go-control-plane/envoy` | v1.37.0 | Apache-2.0 |  |
+| `github.com/emicklei/go-restful/v3` | v3.13.0 | MIT |  |
+| `github.com/envoyproxy/go-control-plane/envoy` | v1.40.0 | Apache-2.0 |  |
 | `github.com/envoyproxy/protoc-gen-validate` | v1.3.3 | Apache-2.0 |  |
 | `github.com/facette/natsort` | v0.0.0-20181210072756-2cd4dd1e2dcb | BSD-3-Clause |  |
-| `github.com/fatih/color` | v1.18.0 | MIT |  |
+| `github.com/fatih/color` | v1.19.0 | MIT |  |
 | `github.com/felixge/fgprof` | v0.9.5 | MIT |  |
-| `github.com/felixge/httpsnoop` | v1.0.4 | MIT |  |
+| `github.com/felixge/httpsnoop` | v1.1.0 | MIT |  |
 | `github.com/fsnotify/fsnotify` | v1.10.1 | BSD-3-Clause |  |
-| `github.com/fxamacker/cbor/v2` | v2.9.0 | MIT |  |
+| `github.com/fxamacker/cbor/v2` | v2.9.1 | MIT |  |
 | `github.com/go-logr/logr` | v1.4.4 | Apache-2.0 |  |
 | `github.com/go-logr/stdr` | v1.2.2 | Apache-2.0 |  |
-| `github.com/go-openapi/analysis` | v0.25.0 | Apache-2.0 |  |
-| `github.com/go-openapi/errors` | v0.22.7 | Apache-2.0 |  |
-| `github.com/go-openapi/jsonpointer` | v0.23.1 | Apache-2.0 |  |
-| `github.com/go-openapi/jsonreference` | v0.21.5 | Apache-2.0 |  |
-| `github.com/go-openapi/loads` | v0.23.3 | Apache-2.0 |  |
-| `github.com/go-openapi/spec` | v0.22.4 | Apache-2.0 |  |
-| `github.com/go-openapi/strfmt` | v0.26.3 | Apache-2.0 |  |
-| `github.com/go-openapi/swag` | v0.26.0 | Apache-2.0 |  |
-| `github.com/go-openapi/swag/cmdutils` | v0.26.0 | Apache-2.0 |  |
-| `github.com/go-openapi/swag/conv` | v0.26.0 | Apache-2.0 |  |
-| `github.com/go-openapi/swag/fileutils` | v0.26.0 | Apache-2.0 |  |
-| `github.com/go-openapi/swag/jsonname` | v0.26.0 | Apache-2.0 |  |
-| `github.com/go-openapi/swag/jsonutils` | v0.26.0 | Apache-2.0 |  |
-| `github.com/go-openapi/swag/loading` | v0.26.0 | Apache-2.0 |  |
-| `github.com/go-openapi/swag/mangling` | v0.26.0 | Apache-2.0 |  |
-| `github.com/go-openapi/swag/netutils` | v0.26.0 | Apache-2.0 |  |
-| `github.com/go-openapi/swag/stringutils` | v0.26.0 | Apache-2.0 |  |
-| `github.com/go-openapi/swag/typeutils` | v0.26.0 | Apache-2.0 |  |
-| `github.com/go-openapi/swag/yamlutils` | v0.26.0 | Apache-2.0 |  |
-| `github.com/go-openapi/validate` | v0.25.2 | Apache-2.0 |  |
+| `github.com/go-openapi/analysis` | v1.0.1 | Apache-2.0 |  |
+| `github.com/go-openapi/errors` | v0.22.9 | Apache-2.0 |  |
+| `github.com/go-openapi/jsonpointer` | v1.0.2 | Apache-2.0 |  |
+| `github.com/go-openapi/jsonreference` | v1.0.2 | Apache-2.0 |  |
+| `github.com/go-openapi/loads` | v0.25.3 | Apache-2.0 |  |
+| `github.com/go-openapi/spec` | v1.0.1 | Apache-2.0 |  |
+| `github.com/go-openapi/strfmt` | v0.27.4 | Apache-2.0 |  |
+| `github.com/go-openapi/swag` | v0.29.2 | Apache-2.0 |  |
+| `github.com/go-openapi/swag/cmdutils` | v0.29.2 | Apache-2.0 |  |
+| `github.com/go-openapi/swag/conv` | v0.29.2 | Apache-2.0 |  |
+| `github.com/go-openapi/swag/fileutils` | v0.29.2 | Apache-2.0 |  |
+| `github.com/go-openapi/swag/jsonutils` | v0.29.2 | Apache-2.0 |  |
+| `github.com/go-openapi/swag/loading` | v0.29.2 | Apache-2.0 |  |
+| `github.com/go-openapi/swag/mangling` | v0.29.2 | Apache-2.0 |  |
+| `github.com/go-openapi/swag/netutils` | v0.29.2 | Apache-2.0 |  |
+| `github.com/go-openapi/swag/pools` | v0.29.2 | Apache-2.0 |  |
+| `github.com/go-openapi/swag/stringutils` | v0.29.2 | Apache-2.0 |  |
+| `github.com/go-openapi/swag/typeutils` | v0.29.2 | Apache-2.0 |  |
+| `github.com/go-openapi/swag/yamlutils` | v0.29.2 | Apache-2.0 |  |
+| `github.com/go-openapi/validate` | v1.0.0 | Apache-2.0 |  |
 | `github.com/go-resty/resty/v2` | v2.17.2 | MIT |  |
 | `github.com/go-viper/mapstructure/v2` | v2.5.0 | MIT |  |
 | `github.com/go-zookeeper/zk` | v1.0.4 | BSD-3-Clause |  |
 | `github.com/gobwas/glob` | v0.2.3 | MIT |  |
+| `github.com/gofrs/flock` | v0.13.1 | BSD-3-Clause |  |
 | `github.com/gogo/protobuf` | v1.3.2 | BSD-3-Clause |  |
 | `github.com/golang-jwt/jwt/v5` | v5.3.1 | MIT |  |
 | `github.com/golang/snappy` | v1.0.0 | BSD-3-Clause |  |
 | `github.com/google/gnostic-models` | v0.7.0 | Apache-2.0 |  |
 | `github.com/google/go-cmp` | v0.7.0 | BSD-3-Clause |  |
 | `github.com/google/go-querystring` | v1.2.0 | BSD-3-Clause |  |
-| `github.com/google/pprof` | v0.0.0-20260604005048-7023385849c0 | Apache-2.0, BSD-3-Clause |  |
-| `github.com/google/s2a-go` | v0.1.9 | Apache-2.0 |  |
+| `github.com/google/pprof` | v0.0.0-20261118010117-084b33a85f63 | Apache-2.0, BSD-3-Clause |  |
+| `github.com/google/s2a-go` | v0.1.11 | Apache-2.0 |  |
 | `github.com/google/uuid` | v1.6.0 | BSD-3-Clause |  |
-| `github.com/googleapis/enterprise-certificate-proxy` | v0.3.15 | Apache-2.0 |  |
-| `github.com/googleapis/gax-go/v2` | v2.22.0 | BSD-3-Clause |  |
-| `github.com/gophercloud/gophercloud/v2` | v2.12.0 | Apache-2.0 |  |
+| `github.com/googleapis/enterprise-certificate-proxy` | v0.3.25 | Apache-2.0 |  |
+| `github.com/googleapis/gax-go/v2` | v2.27.0 | BSD-3-Clause |  |
+| `github.com/gophercloud/gophercloud/v2` | v2.16.0 | Apache-2.0 |  |
 | `github.com/gorilla/websocket` | v1.5.4-0.20250319132907-e064f32e3674 | BSD-2-Clause |  |
-| `github.com/grafana/regexp` | v0.0.0-20250905093917-f7b3be9d1853 | BSD-3-Clause |  |
-| `github.com/grpc-ecosystem/grpc-gateway/v2` | v2.29.0 | BSD-3-Clause |  |
-| `github.com/hashicorp/consul/api` | v1.32.1 | MPL-2.0 |  |
+| `github.com/grafana/regexp` | v0.0.0-20261125153703-2a302228d4e4 | BSD-3-Clause |  |
+| `github.com/grpc-ecosystem/grpc-gateway/v2` | v2.34.0 | BSD-3-Clause |  |
+| `github.com/hashicorp/consul/api` | v1.35.0 | MPL-2.0 |  |
 | `github.com/hashicorp/cronexpr` | v1.1.3 | Apache-2.0 |  |
 | `github.com/hashicorp/errwrap` | v1.1.0 | MPL-2.0 |  |
 | `github.com/hashicorp/go-cleanhttp` | v0.5.2 | MPL-2.0 |  |
 | `github.com/hashicorp/go-hclog` | v1.6.3 | MIT |  |
 | `github.com/hashicorp/go-immutable-radix` | v1.3.1 | MPL-2.0 |  |
+| `github.com/hashicorp/go-metrics` | v0.6.0 | MIT |  |
 | `github.com/hashicorp/go-multierror` | v1.1.1 | MPL-2.0 |  |
 | `github.com/hashicorp/go-retryablehttp` | v0.7.8 | MPL-2.0 |  |
 | `github.com/hashicorp/go-rootcerts` | v1.0.2 | MPL-2.0 |  |
 | `github.com/hashicorp/go-version` | v1.9.0 | MPL-2.0 |  |
-| `github.com/hashicorp/golang-lru` | v0.6.0 | MPL-2.0 |  |
-| `github.com/hashicorp/nomad/api` | v0.0.0-20260616181215-ea1ca2d932bf | MPL-2.0 |  |
-| `github.com/hashicorp/serf` | v0.10.1 | MPL-2.0 |  |
-| `github.com/hetznercloud/hcloud-go/v2` | v2.43.0 | MIT |  |
-| `github.com/ionos-cloud/sdk-go/v6` | v6.3.8 | Apache-2.0 |  |
+| `github.com/hashicorp/golang-lru` | v1.0.2 | MPL-2.0 |  |
+| `github.com/hashicorp/nomad/api` | v0.0.0-20261126093134-4e5e3946827f | MPL-2.0 |  |
+| `github.com/hashicorp/serf` | v0.10.4 | MPL-2.0 |  |
+| `github.com/hetznercloud/hcloud-go/v2` | v2.53.0 | MIT |  |
+| `github.com/ionos-cloud/sdk-go/v6` | v6.3.11 | Apache-2.0 |  |
 | `github.com/jmespath/go-jmespath` | v0.4.0 | Apache-2.0 |  |
 | `github.com/jpillora/backoff` | v1.0.0 | MIT |  |
 | `github.com/json-iterator/go` | v1.1.12 | MIT |  |
 | `github.com/julienschmidt/httprouter` | v1.3.0 | BSD-3-Clause |  |
-| `github.com/klauspost/compress` | v1.18.7 | BSD-3-Clause, Apache-2.0, MIT |  |
-| `github.com/knadh/koanf/maps` | v0.1.2 | MIT |  |
-| `github.com/knadh/koanf/providers/confmap` | v1.0.0 | MIT |  |
-| `github.com/knadh/koanf/v2` | v2.3.5 | MIT |  |
+| `github.com/klauspost/compress` | v1.20.5 | BSD-3-Clause, Apache-2.0, MIT |  |
+| `github.com/knadh/koanf/maps` | v0.1.3 | MIT |  |
+| `github.com/knadh/koanf/providers/confmap` | v1.0.1 | MIT |  |
+| `github.com/knadh/koanf/v2` | v2.4.1 | MIT |  |
 | `github.com/kolo/xmlrpc` | v0.0.0-20220921171641-a4b6fa1dd06b | MIT |  |
 | `github.com/kylelemons/godebug` | v1.1.0 | Apache-2.0 |  |
 | `github.com/linode/linodego` | v1.69.1 | MIT |  |
-| `github.com/mattn/go-colorable` | v0.1.14 | MIT |  |
-| `github.com/mattn/go-isatty` | v0.0.20 | MIT |  |
-| `github.com/mdlayher/socket` | v0.4.1 | MIT |  |
-| `github.com/mdlayher/vsock` | v1.2.1 | MIT |  |
-| `github.com/miekg/dns` | v1.1.72 | BSD-3-Clause |  |
+| `github.com/mattn/go-colorable` | v0.1.16 | MIT |  |
+| `github.com/mattn/go-isatty` | v0.0.24 | MIT |  |
+| `github.com/mdlayher/socket` | v0.8.0 | MIT |  |
+| `github.com/mdlayher/vsock` | v1.4.0 | MIT |  |
+| `github.com/miekg/dns` | v1.1.73 | BSD-3-Clause |  |
 | `github.com/mitchellh/copystructure` | v1.2.0 | MIT |  |
-| `github.com/mitchellh/mapstructure` | v1.5.0 | MIT |  |
 | `github.com/mitchellh/reflectwalk` | v1.0.2 | MIT |  |
 | `github.com/moby/docker-image-spec` | v1.3.1 | Apache-2.0 |  |
-| `github.com/moby/moby/api` | v1.54.2 | Apache-2.0 |  |
-| `github.com/moby/moby/client` | v0.4.1 | Apache-2.0 |  |
+| `github.com/moby/moby/api` | v1.57.0 | Apache-2.0 |  |
+| `github.com/moby/moby/client` | v0.6.3 | Apache-2.0 |  |
 | `github.com/modern-go/concurrent` | v0.0.0-20180306012644-bacd9c7ef1dd | Apache-2.0 |  |
 | `github.com/modern-go/reflect2` | v1.0.3-0.20250322232337-35a7c28c31ee | Apache-2.0 |  |
 | `github.com/munnerz/goautoneg` | v0.0.0-20191010083416-a7dc8b61c822 | BSD-3-Clause |  |
 | `github.com/mwitkow/go-conntrack` | v0.0.0-20190716064945-2f068394615f | Apache-2.0 |  |
 | `github.com/nsf/jsondiff` | v0.0.0-20260207060731-8e8d90c4c0ac | MIT |  |
 | `github.com/oklog/run` | v1.2.0 | Apache-2.0 |  |
-| `github.com/oklog/ulid/v2` | v2.1.1 | Apache-2.0 |  |
-| `github.com/open-telemetry/opentelemetry-collector-contrib/internal/exp/metrics` | v0.154.0 | Apache-2.0 |  |
-| `github.com/open-telemetry/opentelemetry-collector-contrib/pkg/pdatautil` | v0.154.0 | Apache-2.0 |  |
-| `github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatocumulativeprocessor` | v0.154.0 | Apache-2.0 |  |
+| `github.com/oklog/ulid/v2` | v2.1.2 | Apache-2.0 |  |
+| `github.com/open-telemetry/opentelemetry-collector-contrib/internal/exp/metrics` | v0.166.0 | Apache-2.0 |  |
+| `github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatocumulativeprocessor` | v0.166.0 | Apache-2.0 |  |
 | `github.com/opencontainers/go-digest` | v1.0.0 | Apache-2.0, CC-BY-SA-4.0 | CC-BY-SA-4.0 |
 | `github.com/opencontainers/image-spec` | v1.1.1 | Apache-2.0 |  |
-| `github.com/outscale/osc-sdk-go/v2` | v2.34.0 | BSD-3-Clause |  |
-| `github.com/ovh/go-ovh` | v1.9.0 | BSD-3-Clause |  |
-| `github.com/pb33f/jsonpath` | v0.8.2 | Apache-2.0 |  |
-| `github.com/pb33f/libopenapi` | v0.37.2 | MIT |  |
-| `github.com/pb33f/ordered-map/v2` | v2.3.1 | Apache-2.0 |  |
+| `github.com/oracle/oci-go-sdk/v65` | v65.132.0 | UPL-1.0, Apache-2.0 |  |
+| `github.com/outscale/osc-sdk-go/v2` | v2.36.0 | BSD-3-Clause |  |
+| `github.com/ovh/go-ovh` | v1.10.0 | BSD-3-Clause |  |
+| `github.com/pandatix/go-abnf` | v0.5.5 | MIT |  |
+| `github.com/pb33f/go-yaml` | v0.2.0 | Apache-2.0 |  |
+| `github.com/pb33f/jsonpath` | v0.8.5 | Apache-2.0 |  |
+| `github.com/pb33f/libopenapi` | v0.44.0 | MIT |  |
+| `github.com/pb33f/ordered-map/v2` | v2.3.2 | Apache-2.0 |  |
 | `github.com/pbnjay/memory` | v0.0.0-20210728143218-7b4eea64cf58 | BSD-3-Clause |  |
 | `github.com/pkg/browser` | v0.0.0-20240102092130-5ac0b6a4141c | BSD-2-Clause |  |
 | `github.com/pmezard/go-difflib` | v1.0.1-0.20181226105442-5d4384ee4fb2 | BSD-3-Clause |  |
-| `github.com/prometheus/alertmanager` | v0.33.0 | Apache-2.0 |  |
-| `github.com/prometheus/client_golang` | v1.23.2 | Apache-2.0, BSD-3-Clause |  |
-| `github.com/prometheus/client_golang/exp` | v0.0.0-20260602051030-3537b20ac86b | Apache-2.0 |  |
-| `github.com/prometheus/client_model` | v0.6.2 | Apache-2.0 |  |
-| `github.com/prometheus/common` | v0.69.0 | Apache-2.0 |  |
+| `github.com/prometheus/alertmanager` | v0.35.1 | Apache-2.0 |  |
+| `github.com/prometheus/client_golang` | v1.25.0 | Apache-2.0, BSD-3-Clause |  |
+| `github.com/prometheus/client_golang/exp` | v0.0.0-20261126113921-fa68a132eaca | Apache-2.0 |  |
+| `github.com/prometheus/client_model` | v0.6.3 | Apache-2.0 |  |
+| `github.com/prometheus/common` | v0.74.0 | Apache-2.0 |  |
 | `github.com/prometheus/common/assets` | v0.2.0 | Apache-2.0 |  |
-| `github.com/prometheus/exporter-toolkit` | v0.16.0 | Apache-2.0 |  |
+| `github.com/prometheus/exporter-toolkit` | v0.21.0 | Apache-2.0 |  |
 | `github.com/prometheus/otlptranslator` | v1.0.0 | Apache-2.0 |  |
-| `github.com/prometheus/procfs` | v0.16.1 | Apache-2.0 |  |
-| `github.com/prometheus/prometheus` | v0.0.0-20261021102946-f497435984d1+dirty | (not recorded) |  |
-| `github.com/prometheus/sigv4` | v0.4.1 | Apache-2.0 |  |
+| `github.com/prometheus/procfs` | v0.22.0 | Apache-2.0 |  |
+| `github.com/prometheus/prometheus` | v0.0.0-20261211081718-09044a3c117f+dirty | (not recorded) |  |
+| `github.com/prometheus/sigv4` | v0.5.0 | Apache-2.0 |  |
 | `github.com/puzpuzpuz/xsync/v4` | v4.5.0 | Apache-2.0 |  |
-| `github.com/scaleway/scaleway-sdk-go` | v1.0.0-beta.36 | Apache-2.0 |  |
+| `github.com/scaleway/scaleway-sdk-go` | v1.40.1 | Apache-2.0 |  |
+| `github.com/sony/gobreaker/v2` | v2.4.0 | MIT |  |
 | `github.com/spf13/pflag` | v1.0.10 | BSD-3-Clause |  |
-| `github.com/stackitcloud/stackit-sdk-go/core` | v0.26.0 | Apache-2.0 |  |
-| `github.com/stretchr/testify` | v1.11.1 | MIT |  |
-| `github.com/vultr/govultr/v3` | v3.31.2 | MIT |  |
+| `github.com/stackitcloud/stackit-sdk-go/core` | v0.27.1 | Apache-2.0 |  |
+| `github.com/stretchr/testify` | v1.12.1 | MIT, BSD-3-Clause, ISC |  |
+| `github.com/vultr/govultr/v3` | v3.34.0 | MIT |  |
 | `github.com/x448/float16` | v0.8.4 | MIT |  |
 | `github.com/xhit/go-str2duration/v2` | v2.1.0 | BSD-3-Clause |  |
+| `github.com/youmark/pkcs8` | v0.0.0-20240726163527-a2c0da244d78 | MIT |  |
 | `go.opentelemetry.io/auto/sdk` | v1.2.1 | Apache-2.0 |  |
-| `go.opentelemetry.io/collector/component` | v1.60.0 | Apache-2.0 |  |
-| `go.opentelemetry.io/collector/confmap` | v1.60.0 | Apache-2.0 |  |
-| `go.opentelemetry.io/collector/confmap/xconfmap` | v0.154.0 | Apache-2.0 |  |
-| `go.opentelemetry.io/collector/consumer` | v1.60.0 | Apache-2.0 |  |
-| `go.opentelemetry.io/collector/featuregate` | v1.60.0 | Apache-2.0 |  |
-| `go.opentelemetry.io/collector/internal/componentalias` | v0.154.0 | Apache-2.0 |  |
-| `go.opentelemetry.io/collector/pdata` | v1.60.0 | Apache-2.0 |  |
-| `go.opentelemetry.io/collector/pipeline` | v1.60.0 | Apache-2.0 |  |
-| `go.opentelemetry.io/collector/processor` | v1.60.0 | Apache-2.0 |  |
-| `go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace` | v0.69.0 | Apache-2.0, BSD-3-Clause |  |
-| `go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp` | v0.69.0 | Apache-2.0, BSD-3-Clause |  |
-| `go.opentelemetry.io/otel` | v1.45.0 | Apache-2.0, BSD-3-Clause |  |
-| `go.opentelemetry.io/otel/exporters/otlp/otlptrace` | v1.45.0 | Apache-2.0, BSD-3-Clause |  |
-| `go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc` | v1.45.0 | Apache-2.0, BSD-3-Clause |  |
-| `go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp` | v1.45.0 | Apache-2.0, BSD-3-Clause |  |
-| `go.opentelemetry.io/otel/metric` | v1.45.0 | Apache-2.0, BSD-3-Clause |  |
-| `go.opentelemetry.io/otel/sdk` | v1.45.0 | Apache-2.0, BSD-3-Clause |  |
-| `go.opentelemetry.io/otel/trace` | v1.45.0 | Apache-2.0, BSD-3-Clause |  |
+| `go.opentelemetry.io/collector/component` | v1.72.0 | Apache-2.0 |  |
+| `go.opentelemetry.io/collector/confmap` | v1.72.0 | Apache-2.0 |  |
+| `go.opentelemetry.io/collector/consumer` | v1.72.0 | Apache-2.0 |  |
+| `go.opentelemetry.io/collector/consumer/xconsumer` | v0.166.0 | Apache-2.0 |  |
+| `go.opentelemetry.io/collector/featuregate` | v1.72.0 | Apache-2.0 |  |
+| `go.opentelemetry.io/collector/internal/componentalias` | v0.166.0 | Apache-2.0 |  |
+| `go.opentelemetry.io/collector/pdata` | v1.72.0 | Apache-2.0 |  |
+| `go.opentelemetry.io/collector/pdata/pprofile` | v0.166.0 | Apache-2.0 |  |
+| `go.opentelemetry.io/collector/pdata/xpdata` | v0.166.0 | Apache-2.0 |  |
+| `go.opentelemetry.io/collector/pipeline` | v1.72.0 | Apache-2.0 |  |
+| `go.opentelemetry.io/collector/processor` | v1.72.0 | Apache-2.0 |  |
+| `go.opentelemetry.io/collector/processor/xprocessor` | v0.166.0 | Apache-2.0 |  |
+| `go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace` | v0.72.0 | Apache-2.0, BSD-3-Clause |  |
+| `go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp` | v0.72.0 | Apache-2.0, BSD-3-Clause |  |
+| `go.opentelemetry.io/otel` | v1.47.0 | Apache-2.0, BSD-3-Clause |  |
+| `go.opentelemetry.io/otel/exporters/otlp/otlptrace` | v1.47.0 | Apache-2.0, BSD-3-Clause |  |
+| `go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc` | v1.47.0 | Apache-2.0, BSD-3-Clause |  |
+| `go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp` | v1.47.0 | Apache-2.0, BSD-3-Clause |  |
+| `go.opentelemetry.io/otel/log` | v1.47.0 | Apache-2.0, BSD-3-Clause |  |
+| `go.opentelemetry.io/otel/metric` | v1.47.0 | Apache-2.0, BSD-3-Clause |  |
+| `go.opentelemetry.io/otel/sdk` | v1.47.0 | Apache-2.0, BSD-3-Clause |  |
+| `go.opentelemetry.io/otel/trace` | v1.47.0 | Apache-2.0, BSD-3-Clause |  |
 | `go.opentelemetry.io/proto/otlp` | v1.11.0 | Apache-2.0 |  |
-| `go.uber.org/atomic` | v1.11.0 | MIT |  |
+| `go.uber.org/atomic` | v1.12.0 | MIT |  |
 | `go.uber.org/automaxprocs` | v1.6.0 | MIT |  |
 | `go.uber.org/goleak` | v1.3.0 | MIT |  |
 | `go.uber.org/multierr` | v1.11.0 | MIT |  |
 | `go.uber.org/zap` | v1.28.0 | MIT |  |
-| `go.yaml.in/yaml/v2` | v2.4.4 | Apache-2.0 |  |
-| `go.yaml.in/yaml/v3` | v3.0.4 | MIT, Apache-2.0 |  |
-| `go.yaml.in/yaml/v4` | v4.0.0-rc.5 | Apache-2.0 |  |
-| `golang.org/x/crypto` | v0.57.0 | BSD-3-Clause |  |
-| `golang.org/x/exp` | v0.0.0-20260218203240-3dfff04db8fa | BSD-3-Clause |  |
-| `golang.org/x/net` | v0.60.0 | BSD-3-Clause |  |
-| `golang.org/x/oauth2` | v0.36.0 | BSD-3-Clause |  |
-| `golang.org/x/sync` | v0.23.0 | BSD-3-Clause |  |
-| `golang.org/x/sys` | v0.48.0 | BSD-3-Clause |  |
-| `golang.org/x/term` | v0.46.0 | BSD-3-Clause |  |
-| `golang.org/x/text` | v0.42.0 | BSD-3-Clause |  |
-| `golang.org/x/time` | v0.15.0 | BSD-3-Clause |  |
-| `google.golang.org/api` | v0.278.0 | BSD-3-Clause |  |
-| `google.golang.org/genproto/googleapis/api` | v0.0.0-20260803160001-6ac0973c030d | Apache-2.0 |  |
-| `google.golang.org/genproto/googleapis/rpc` | v0.0.0-20260803160001-6ac0973c030d | Apache-2.0 |  |
-| `google.golang.org/grpc` | v1.83.1 | Apache-2.0 |  |
-| `google.golang.org/protobuf` | v1.36.11 | BSD-3-Clause |  |
+| `go.yaml.in/yaml/v2` | v2.4.5 | Apache-2.0 |  |
+| `go.yaml.in/yaml/v3` | v3.0.6 | MIT, Apache-2.0 |  |
+| `golang.org/x/crypto` | v0.59.0 | BSD-3-Clause |  |
+| `golang.org/x/exp` | v0.0.0-20261113113407-e3970619a1a4 | BSD-3-Clause |  |
+| `golang.org/x/net` | v0.63.0 | BSD-3-Clause |  |
+| `golang.org/x/oauth2` | v0.38.0 | BSD-3-Clause |  |
+| `golang.org/x/sync` | v0.25.0 | BSD-3-Clause |  |
+| `golang.org/x/sys` | v0.50.0 | BSD-3-Clause |  |
+| `golang.org/x/term` | v0.48.0 | BSD-3-Clause |  |
+| `golang.org/x/text` | v0.44.0 | BSD-3-Clause |  |
+| `golang.org/x/time` | v0.16.0 | BSD-3-Clause |  |
+| `google.golang.org/api` | v0.317.0 | BSD-3-Clause |  |
+| `google.golang.org/genproto/googleapis/api` | v0.0.0-20261123191846-1e707ab9fbc2 | Apache-2.0 |  |
+| `google.golang.org/genproto/googleapis/rpc` | v0.0.0-20261118221215-c8830f628b3f | Apache-2.0 |  |
+| `google.golang.org/grpc` | v1.85.0 | Apache-2.0 |  |
+| `google.golang.org/protobuf` | v1.36.12 | BSD-3-Clause |  |
 | `gopkg.in/evanphx/json-patch.v4` | v4.13.0 | BSD-3-Clause |  |
 | `gopkg.in/inf.v0` | v0.9.1 | BSD-3-Clause |  |
 | `gopkg.in/ini.v1` | v1.67.2 | Apache-2.0 |  |
-| `gopkg.in/yaml.v2` | v2.4.0 | Apache-2.0 |  |
 | `gopkg.in/yaml.v3` | v3.0.1 | MIT, Apache-2.0 |  |
-| `k8s.io/api` | v0.35.3 | Apache-2.0 |  |
-| `k8s.io/apimachinery` | v0.35.3 | Apache-2.0, BSD-3-Clause |  |
-| `k8s.io/client-go` | v0.35.3 | Apache-2.0, BSD-3-Clause |  |
+| `k8s.io/api` | v0.37.3 | Apache-2.0 |  |
+| `k8s.io/apimachinery` | v0.37.3 | Apache-2.0, BSD-3-Clause |  |
+| `k8s.io/client-go` | v0.37.3 | Apache-2.0, BSD-3-Clause, MIT |  |
 | `k8s.io/klog` | v1.0.0 | Apache-2.0 |  |
 | `k8s.io/klog/v2` | v2.140.0 | Apache-2.0 |  |
-| `k8s.io/kube-openapi` | v0.0.0-20250910181357-589584f1c912 | Apache-2.0, BSD-3-Clause, MIT |  |
-| `k8s.io/utils` | v0.0.0-20251002143259-bc988d571ff4 | Apache-2.0, BSD-3-Clause |  |
+| `k8s.io/kube-openapi` | v0.0.0-20260721132016-d427ff9ee9ad | Apache-2.0, BSD-3-Clause, MIT |  |
+| `k8s.io/utils` | v0.0.0-20260626114624-be93311217bd | Apache-2.0, BSD-3-Clause |  |
 | `sigs.k8s.io/json` | v0.0.0-20250730193827-2d320260d730 | Apache-2.0, BSD-3-Clause |  |
 | `sigs.k8s.io/randfill` | v1.0.0 | Apache-2.0 |  |
-| `sigs.k8s.io/structured-merge-diff/v6` | v6.3.0 | Apache-2.0 |  |
+| `sigs.k8s.io/structured-merge-diff/v6` | v6.4.2 | Apache-2.0 |  |
 | `sigs.k8s.io/yaml` | v1.6.0 | MIT, BSD-3-Clause, Apache-2.0 |  |
-| `stdlib` | v1.26.10 | (not recorded) |  |
+| `stdlib` | v1.27.4 | (not recorded) |  |
 
 ## python:3.12-alpine
 

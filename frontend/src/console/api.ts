@@ -106,6 +106,9 @@ export interface FamilyAction {
   roles: string[];
   require: string[];
   when?: ProcessCondition | null;
+  // The user field whose person takes the action, and the parties that must all agree to it.
+  byField?: string | null;
+  approvals?: string[];
 }
 
 export interface FamilyParam {

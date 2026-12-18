@@ -22,7 +22,8 @@ public record ModelFacts(
       String ownerVia,
       boolean addsAfterClose,
       String calendar,
-      boolean workingDays) {}
+      boolean workingDays,
+      List<List<String>> uniques) {}
 
   // requiredWhen is the condition as written in a model file; to is the entity a reference names;
   // renamedFrom is the name the field takes its values over from.
@@ -67,7 +68,8 @@ public record ModelFacts(
         entity.ownerVia(),
         entity.addsAfterClose(),
         calendar,
-        calendar != null && process.deadlineInDays());
+        calendar != null && process.deadlineInDays(),
+        entity.uniques());
   }
 
   private static FieldFacts field(Model.Field field) {

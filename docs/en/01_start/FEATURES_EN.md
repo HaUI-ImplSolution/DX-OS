@@ -21,7 +21,7 @@ A file written in the older style still runs, and a command moves it to the new 
 | Customizable workflows | Three ready templates (approval, a task to handle, a booking by time slot with a capacity check), add or remove steps, give them to a role, or declare your own |
 | Rules of a step | A step can open only when the record meets a condition; refusing and returning need a reason; nobody approves their own record; an action that asks for a field that is still empty shows a dimmed button that names the field |
 | Handler named in the record | An action reserved for the person named in a field of the record, or one that needs two or more parties to agree before the record moves |
-| Change the business with data in place | Preview the impact, see risk warnings, keep data when renaming and go back to the previous version; records still open finish under the workflow rules they were submitted with |
+| Change the business with data in place | Preview the impact, see risk warnings, keep data when renaming and go back to the previous version; records still open finish under the workflow rules they were submitted with, except labels, handler roles, the fields an action asks for and who is designated, which follow the newest version |
 
 ## Authoring a model without writing the file
 
@@ -41,7 +41,7 @@ The administrator describes the model in words; the one who applies it is always
 | Feature | What it does |
 |---|---|
 | Row-level permissions | Each role sees and edits only its own work, its unit’s, or what is assigned to it |
-| A trace that cannot be edited | The history of a record is a chain with a check; whoever edits, deletes or inserts a line, one command points to that line |
+| A verifiable trace | The history of a record is a chain with a check; if a line is deleted, inserted or has its core edited (action, status, time, actor), one command points to that line |
 | Data catalog | One page says where the data of each model lives, who can see it, where it comes from and goes, what each field is used for, and how complete and fresh the data is |
 | Archiving old records | Records closed a long time ago are written to an archive every day; the archive can be checked and queried with DuckDB |
 

@@ -30,7 +30,7 @@ Toàn bộ lắp từ phần mềm nguồn mở có giấy phép được OSI c�
 - **AI soạn, người quyết định:** AI chỉ lưu được bản nháp; quyền áp dụng luôn thuộc về người.
 - **Thử trước khi áp dụng:** chạy thử bản nháp với từng vai, không đụng tới hồ sơ thật.
 - **Đổi nghiệp vụ khi đang chạy:** xem trước tác động, giữ dữ liệu cũ, quay về được phiên bản trước.
-- **Quy trình và quyền không lách được:** không ai tự duyệt hồ sơ của mình, quá hạn thì tự báo, lịch sử không sửa được lén.
+- **Quy trình và quyền không lách được:** không ai tự duyệt hồ sơ của mình, quá hạn thì tự báo, lịch sử có dấu kiểm để chỉ ra dòng bị xóa, chèn hoặc sửa phần cốt lõi.
 - **Nối với hệ thống khác:** thay đổi báo ra ngoài kèm chữ ký, mỗi mô hình có tài liệu API riêng.
 
 Danh sách đầy đủ ở [`docs/01_start/FEATURES.md`](./docs/01_start/FEATURES.md), mỗi tính năng kèm bài kiểm của nó ở [ma trận bằng chứng](https://khuongspring.github.io/DX-OS/docs/evidence-matrix).

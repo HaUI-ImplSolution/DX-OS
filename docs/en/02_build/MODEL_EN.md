@@ -578,7 +578,7 @@ actions:
 ### The handler by field: `by_field`
 
 - Only for an action of the handler, which still needs the role of the action; the field only picks one person among the holders of the role.
-- The person in the field can take the action; another holder of the role is refused `403` (`NOT_DESIGNATED`) and the record does not show in their Inbox.
+- The person in the field can take the action; another holder of the role is refused `403` (`NOT_DESIGNATED`); the record shows in their Inbox only when the state has another action meant for them.
 - With the field empty, or the person disabled or no longer holding the role, every holder of the role can take it, so the record is never stuck; make the field `required: true` to insist on a person.
 
 ### Several parties agree: `approvals`
@@ -618,7 +618,7 @@ reject: {by_field: manager, needs_note: true}
 - A record submitted after the change follows the new rules.
 - Labels, roles, `require` and the other items that apply at once come from the newest version, so every record sees them.
 - A state that only the old rules have still shows with its name, and records in it can still be handled.
-- The entity metadata (`GET /api/v1/meta/models/{model}/entities/{entity}`) returns `processVersion` for new records and `processVersions` for the rules of the versions that still have records.
+- The entity metadata (`GET /api/v1/meta/models/{model}/entities/{entity}`) returns `processVersion` for new records, with the current rules in `process`, and `processVersions` for the rules of older versions that records still refer to.
 
 ### Working calendars
 

@@ -26,7 +26,7 @@ A business can add or change actions, and some actions show only when the record
 Some actions have more conditions:
 
 - A dimmed button with a note means the record still lacks a field the action asks for; click **Fill the missing fields** to open the edit form, if you may edit the record.
-- An action reserved for the person named in the record, such as the direct manager: others of the same role do not see the button and the record is not in their Inbox.
+- An action reserved for the person named in the record, such as the direct manager: others of the same role are refused, and the record shows in their Inbox only when the state has another action meant for them; if the field is empty, every holder of the role can do it.
 - An action that needs several parties to agree: each party clicks once and the record moves when all have; the **Parties that must agree** section of the record page shows who has agreed.
 
 ## Print documents {#in-giấy-tờ}

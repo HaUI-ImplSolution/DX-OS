@@ -482,6 +482,9 @@ Kiểm bằng đúng các lệnh và thao tác trong tài liệu.
 60. **Hồ sơ có dòng, trường tính và điều kiện so hai trường** (stack đầy đủ, một mô hình có loại hồ sơ `item`, `claim` và `claim_line`):
 
     ```yaml
+    item:
+      fields:
+        unit_price: {type: number}
     claim:
       fields:
         title: {type: text, required: true}

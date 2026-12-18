@@ -31,7 +31,7 @@ It is assembled entirely from open-source software under OSI-approved licenses, 
 - **AI drafts, people decide:** AI can only save a draft; the right to apply it always stays with a person.
 - **Try before you apply:** run a draft as each role without touching real records.
 - **Change the business while it runs:** preview the impact, keep the old data, go back to the previous version.
-- **Workflow and permissions that cannot be bypassed:** nobody approves their own record, overdue work is flagged on its own, and the history cannot be edited quietly.
+- **Workflow and permissions that cannot be bypassed:** nobody approves their own record, overdue work is flagged on its own, and the history carries a check that points to a deleted, inserted or core-edited line.
 - **Connect to other systems:** every change is sent out with a signature, and each model has its own API document.
 
 The full list is in [`docs/en/01_start/FEATURES_EN.md`](./docs/en/01_start/FEATURES_EN.md); each feature is matched with its test in the [evidence matrix](https://khuongspring.github.io/DX-OS/docs/evidence-matrix).

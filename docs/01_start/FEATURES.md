@@ -21,7 +21,7 @@ Tệp viết theo kiểu cũ vẫn chạy được, và có lệnh đưa lên ki
 | Quy trình tùy biến | Ba mẫu có sẵn (phê duyệt, công việc cần xử lý, đặt chỗ theo khung giờ có kiểm sức chứa), thêm bớt bước, giao cho vai riêng, hoặc tự khai báo |
 | Luật của bước | Một bước có thể chỉ mở khi hồ sơ đạt điều kiện; từ chối và trả lại cần lý do; không ai tự duyệt hồ sơ của mình; hành động đòi một trường còn thiếu thì nút mờ và nêu trường cần điền |
 | Người xử lý theo hồ sơ | Hành động dành riêng cho người được ghi trong một trường của hồ sơ, hoặc cần từ hai bên cùng đồng ý trước khi hồ sơ chuyển |
-| Đổi nghiệp vụ khi đã có dữ liệu | Xem trước tác động, cảnh báo rủi ro, giữ nguyên dữ liệu khi đổi tên và quay về được phiên bản trước; hồ sơ đang mở chạy nốt theo luật quy trình lúc được nộp |
+| Đổi nghiệp vụ khi đã có dữ liệu | Xem trước tác động, cảnh báo rủi ro, giữ nguyên dữ liệu khi đổi tên và quay về được phiên bản trước; hồ sơ đang mở chạy nốt theo luật quy trình lúc được nộp, trừ nhãn, vai xử lý, trường hành động đòi và cách chỉ định người, các mục này theo bản mới nhất |
 
 ## Soạn mô hình không cần viết tệp
 
@@ -41,7 +41,7 @@ Quản trị viên mô tả bằng lời; người bấm áp dụng luôn là qu
 | Tính năng | Làm được gì |
 |---|---|
 | Phân quyền đến từng dòng | Mỗi vai chỉ thấy và sửa phần việc của mình, của đơn vị mình hoặc được giao cho mình |
-| Dấu vết không sửa được | Lịch sử hồ sơ nối thành một chuỗi có dấu kiểm; ai sửa, xóa hoặc chèn một dòng thì một lệnh chỉ ra đúng dòng đó |
+| Dấu vết kiểm chứng được | Lịch sử hồ sơ nối thành một chuỗi có dấu kiểm; xóa, chèn một dòng hoặc sửa phần cốt lõi của nó (hành động, trạng thái, thời điểm, người thực hiện) thì một lệnh chỉ ra đúng dòng đó |
 | Danh mục dữ liệu | Một trang cho biết dữ liệu mỗi mô hình nằm ở đâu, ai được xem, đi vào và đi ra đâu, mỗi trường dùng vào việc gì, và dữ liệu đầy đủ, còn mới đến đâu |
 | Lưu trữ hồ sơ cũ | Hồ sơ đã đóng lâu được ghi sang kho lưu trữ theo lịch mỗi ngày; bản lưu kiểm lại được và truy vấn bằng DuckDB |
 

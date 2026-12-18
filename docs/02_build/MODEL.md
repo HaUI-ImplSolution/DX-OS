@@ -578,7 +578,7 @@ actions:
 ### Người xử lý theo trường: `by_field`
 
 - Chỉ dùng cho hành động của người xử lý, và vẫn cần vai của hành động; trường chỉ chọn người trong số người giữ vai.
-- Người ghi trong trường thực hiện được; người khác cùng vai bị từ chối `403` (`NOT_DESIGNATED`) và hồ sơ không hiện ở Hộp việc của họ.
+- Người ghi trong trường thực hiện được; người khác cùng vai bị từ chối `403` (`NOT_DESIGNATED`); hồ sơ chỉ hiện ở Hộp việc của họ khi trạng thái đó còn hành động khác dành cho họ.
 - Trường trống, hoặc người đó đã bị khóa hay không còn giữ vai, thì mọi người giữ vai thực hiện được, nên hồ sơ không kẹt; muốn bắt buộc có người thì đặt `required: true` cho trường.
 
 ### Nhiều bên đồng ý: `approvals`
@@ -618,7 +618,7 @@ reject: {by_field: manager, needs_note: true}
 - Hồ sơ nộp sau khi đổi theo luật mới.
 - Nhãn, vai, `require` và các mục áp dụng ngay lấy từ phiên bản mới nhất, nên mọi hồ sơ đều thấy.
 - Trạng thái chỉ luật cũ có vẫn hiện đúng tên, và hồ sơ ở đó vẫn xử lý được.
-- Metadata của thực thể (`GET /api/v1/meta/models/{model}/entities/{entity}`) trả `processVersion` cho hồ sơ mới và `processVersions` cho luật của các phiên bản còn hồ sơ.
+- Metadata của thực thể (`GET /api/v1/meta/models/{model}/entities/{entity}`) trả `processVersion` cho hồ sơ mới, luật hiện tại ở `process`, và `processVersions` cho luật của các phiên bản cũ hơn còn hồ sơ tham chiếu.
 
 ### Lịch làm việc
 

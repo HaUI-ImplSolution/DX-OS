@@ -6,15 +6,24 @@ import HaUI.ImplSolution.dxos.core.api.dto.ApiResponse;
 import HaUI.ImplSolution.dxos.core.api.dto.PageResponse;
 import HaUI.ImplSolution.dxos.core.api.exception.ResourceNotFoundException;
 import HaUI.ImplSolution.dxos.core.identity.KeycloakAdminClient.Person;
+import HaUI.ImplSolution.dxos.engine.exception.ModelValidationException;
 import HaUI.ImplSolution.dxos.engine.registry.ModelRegistry;
+import HaUI.ImplSolution.dxos.engine.write.RecordWriter;
 import HaUI.ImplSolution.dxos.model.Model;
 import HaUI.ImplSolution.dxos.model.Model.Entity;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -25,6 +34,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.multipart.MultipartHttpServletRequest;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 @RestController
 @RequestMapping("/api/v1/data/{model}/{entity}")
@@ -42,18 +55,24 @@ public class DataController {
   private final IdempotencyService idempotency;
   private final DataQualityService quality;
   private final ReportService report;
+  private final RecordWriter writer;
+  private final ObjectMapper json;
 
   public DataController(
       ModelRegistry registry,
       DataService service,
       IdempotencyService idempotency,
       DataQualityService quality,
-      ReportService report) {
+      ReportService report,
+      RecordWriter writer,
+      ObjectMapper json) {
     this.registry = registry;
     this.service = service;
     this.idempotency = idempotency;
     this.quality = quality;
     this.report = report;
+    this.writer = writer;
+    this.json = json;
   }
 
   @GetMapping
@@ -177,14 +196,41 @@ public class DataController {
       @RequestBody Map<String, Object> body,
       @RequestHeader(value = IdempotencyService.HEADER, required = false) String key,
       HttpServletResponse response) {
-    Model m = registry.require(model);
+    Model m = registry.requireWritable(model);
     return answer(
         idempotency.once(
             key,
             "create",
             model + "/" + entity,
             body,
-            () -> service.create(m, entity(m, entity), body)),
+            () -> writer.create(m, entity(m, entity), body, Map.of())),
+        response);
+  }
+
+  @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+  @Operation(
+      summary = "Create a record with its files",
+      description =
+          "The form carries `record`, the JSON body of a create, and the files: a part named"
+              + " after a file field of the entity, or entity.index.field for a line of"
+              + " `_lines`. Everything is written or nothing is.")
+  public ApiResponse<Map<String, Object>> createWithFiles(
+      @PathVariable String model,
+      @PathVariable String entity,
+      @RequestParam String record,
+      MultipartHttpServletRequest request,
+      @RequestHeader(value = IdempotencyService.HEADER, required = false) String key,
+      HttpServletResponse response) {
+    Model m = registry.requireWritable(model);
+    Map<String, Object> body = parse(record);
+    Map<String, List<MultipartFile>> files = request.getMultiFileMap();
+    return answer(
+        idempotency.once(
+            key,
+            "create",
+            model + "/" + entity,
+            Map.of("record", body, "files", digests(files)),
+            () -> writer.create(m, entity(m, entity), body, files)),
         response);
   }
 
@@ -204,12 +250,73 @@ public class DataController {
       @PathVariable String entity,
       @PathVariable long id,
       @RequestBody Map<String, Object> body) {
-    Model m = registry.require(model);
+    return change(model, entity, id, body, Map.of());
+  }
+
+  @RequestMapping(
+      value = "/{id}",
+      method = {RequestMethod.PUT, RequestMethod.PATCH},
+      consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+  @Operation(
+      summary = "Change a record and attach files",
+      description =
+          "The form carries `record`, the JSON body of a change, and the files, named as for a"
+              + " create with files.")
+  public ApiResponse<Map<String, Object>> updateWithFiles(
+      @PathVariable String model,
+      @PathVariable String entity,
+      @PathVariable long id,
+      @RequestParam String record,
+      MultipartHttpServletRequest request) {
+    return change(model, entity, id, parse(record), request.getMultiFileMap());
+  }
+
+  private ApiResponse<Map<String, Object>> change(
+      String model,
+      String entity,
+      long id,
+      Map<String, Object> body,
+      Map<String, List<MultipartFile>> files) {
+    Model m = registry.requireWritable(model);
     RecordPreconditions conditions = RecordPreconditions.from(body);
     registry.checkVersion(model, conditions.modelVersion());
     Map<String, Object> fields = new LinkedHashMap<>(body);
     fields.remove("modelVersion");
-    return ApiResponse.success(service.update(m, entity(m, entity), id, fields));
+    return ApiResponse.success(writer.update(m, entity(m, entity), id, fields, files));
+  }
+
+  @SuppressWarnings("unchecked")
+  private Map<String, Object> parse(String record) {
+    try {
+      return json.readValue(record, Map.class);
+    } catch (JacksonException e) {
+      throw new ModelValidationException("record", "is not a JSON object");
+    }
+  }
+
+  // The files of a request as they enter the hash of its Idempotency-Key.
+  private static List<String> digests(Map<String, List<MultipartFile>> files) {
+    List<String> digests = new ArrayList<>();
+    new TreeMap<>(files)
+        .forEach(
+            (part, uploads) ->
+                uploads.forEach(
+                    upload -> {
+                      try {
+                        digests.add(
+                            part
+                                + " "
+                                + upload.getOriginalFilename()
+                                + " "
+                                + HexFormat.of()
+                                    .formatHex(
+                                        MessageDigest.getInstance("SHA-256")
+                                            .digest(upload.getBytes())));
+                      } catch (IOException | NoSuchAlgorithmException e) {
+                        throw new ModelValidationException(part, "cannot be read");
+                      }
+                    }));
+    return digests;
   }
 
   @DeleteMapping("/{id}")
@@ -220,7 +327,7 @@ public class DataController {
               + " with the withdraw action instead, and it stays in a final state.")
   public ApiResponse<Void> delete(
       @PathVariable String model, @PathVariable String entity, @PathVariable long id) {
-    Model m = registry.require(model);
+    Model m = registry.requireWritable(model);
     service.delete(m, entity(m, entity), id);
     return ApiResponse.success(null);
   }
@@ -252,7 +359,7 @@ public class DataController {
       @RequestBody(required = false) Map<String, String> body,
       @RequestHeader(value = IdempotencyService.HEADER, required = false) String key,
       HttpServletResponse response) {
-    Model m = registry.require(model);
+    Model m = registry.requireWritable(model);
     String note = body == null ? null : body.get("note");
     RecordPreconditions conditions = RecordPreconditions.from(body);
     return answer(
@@ -291,7 +398,7 @@ public class DataController {
       @PathVariable String entity,
       @PathVariable long id,
       @RequestBody Map<String, String> body) {
-    Model m = registry.require(model);
+    Model m = registry.requireWritable(model);
     RecordPreconditions conditions = RecordPreconditions.from(body);
     registry.checkVersion(model, conditions.modelVersion());
     return ApiResponse.success(
@@ -306,6 +413,33 @@ public class DataController {
     return ApiResponse.success(service.handlers(m, entity(m, entity), id));
   }
 
+  @GetMapping("/{id}/approvals")
+  @Operation(
+      summary = "Who an action of the record in its state still waits for",
+      description =
+          "For each action of the state that needs several parties, the parties with whether each"
+              + " has agreed, who agreed and when, and for a user field of the record who is"
+              + " expected. Empty when no action of the state needs several parties.")
+  public ApiResponse<List<DataService.Waiting>> approvals(
+      @PathVariable String model, @PathVariable String entity, @PathVariable long id) {
+    Model m = registry.require(model);
+    return ApiResponse.success(service.waiting(m, entity(m, entity), id));
+  }
+
+  @GetMapping("/{id}/designation")
+  @Operation(
+      summary = "Whether the caller may take the actions that name a user field",
+      description =
+          "For each action of the state that names a user field of the record, whether the caller"
+              + " fits that condition: false when another person who still holds a role of the"
+              + " action is named in the field. The role and other conditions of the action still"
+              + " apply. Empty when no action of the state names a field.")
+  public ApiResponse<List<DataService.Designation>> designation(
+      @PathVariable String model, @PathVariable String entity, @PathVariable long id) {
+    Model m = registry.require(model);
+    return ApiResponse.success(service.designation(m, entity(m, entity), id));
+  }
+
   @GetMapping("/{id}/events")
   @Operation(
       summary = "The history of a record, oldest first",
@@ -313,7 +447,9 @@ public class DataController {
           "Who did what and when, with the states and the note of each action. The"
               + " detail of an update is a JSON object with, for each changed field, the value it held"
               + " and the value it holds now, as text cut at 200 characters, or null; an update"
-              + " written earlier has the names of the changed fields separated by commas.")
+              + " written earlier has the names of the changed fields separated by commas. The detail of"
+              + " lines_changed is a JSON object with, for each line entity the caller reads, the lines"
+              + " added, changed and removed.")
   public ApiResponse<List<Map<String, Object>>> events(
       @PathVariable String model, @PathVariable String entity, @PathVariable long id) {
     Model m = registry.require(model);

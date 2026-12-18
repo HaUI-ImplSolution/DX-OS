@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
+# SPDX-License-Identifier: Apache-2.0
+arazzo: 1.0.1
+info:
+  title: Plant incident flow
+  version: 1.0.0
+sourceDescriptions:
+  - {name: api, url: ./openapi.json, type: openapi}
+workflows:
+  - workflowId: incident-resolved
+    summary: An incident is taken and resolved
+    steps:
+      - stepId: report
+        operationId: createIncident
+        x-dxos-role: SENSOR
+        requestBody:
+          payload: {device: Pump 1, metric: Pressure, reading: 9, threshold: 7, observation: obs-1}
+        successCriteria:
+          - condition: $statusCode == 201
+          - condition: $response.body#/data/status == 'submitted'
+        outputs:
+          id: $response.body#/data/id
+      - stepId: start
+        operationId: actionIncidentStart
+        x-dxos-role: TECHNICIAN
+        parameters:
+          - {name: id, in: path, value: $steps.report.outputs.id}
+        successCriteria:
+          - condition: $response.body#/data/status == 'in_progress'
+      - stepId: resolve
+        operationId: actionIncidentResolve
+        x-dxos-role: TECHNICIAN
+        parameters:
+          - {name: id, in: path, value: $steps.report.outputs.id}
+        successCriteria:
+          - condition: $response.body#/data/status == 'resolved'

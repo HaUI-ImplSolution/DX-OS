@@ -8,10 +8,11 @@ interface Props {
   value: string;
   onChange: (text: string) => void;
   height?: number | string;
+  readOnly?: boolean;
 }
 
 // A YAML editor with completion and errors from the schema of the model file.
-export default function YamlEditor({ value, onChange, height = 520 }: Props) {
+export default function YamlEditor({ value, onChange, height = 520, readOnly = false }: Props) {
   const host = useRef<HTMLDivElement | null>(null);
   const editor = useRef<monaco.editor.IStandaloneCodeEditor | null>(null);
   const latest = useRef(onChange);
@@ -41,6 +42,10 @@ export default function YamlEditor({ value, onChange, height = 520 }: Props) {
   useEffect(() => {
     if (editor.current && editor.current.getValue() !== value) editor.current.setValue(value);
   }, [value]);
+
+  useEffect(() => {
+    editor.current?.updateOptions({ readOnly });
+  }, [readOnly]);
 
   useEffect(() => {
     monaco.editor.setTheme(dark ? "vs-dark" : "vs");

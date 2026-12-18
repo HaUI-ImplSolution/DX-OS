@@ -49,7 +49,8 @@ public record Model(
       String ownerVia,
       Ui ui,
       List<Document> documents,
-      Map<String, AiTask> aiTasks) {
+      Map<String, AiTask> aiTasks,
+      boolean addsAfterClose) {
 
     public Entity {
       documents = documents == null ? List.of() : List.copyOf(documents);
@@ -66,7 +67,13 @@ public record Model(
         String ownerVia,
         Ui ui,
         List<Document> documents) {
-      this(name, label, fields, access, process, ownerVia, ui, documents, Map.of());
+      this(name, label, fields, access, process, ownerVia, ui, documents, Map.of(), false);
+    }
+
+    // The entity with another process, as a record created under earlier rules runs it.
+    public Entity withProcess(Process other) {
+      return new Entity(
+          name, label, fields, access, other, ownerVia, ui, documents, aiTasks, addsAfterClose);
     }
 
     // An entity without a ui block and without documents.
@@ -107,6 +114,7 @@ public record Model(
     public static final int MAX_BLOCKS = 60;
     public static final int MAX_TEXT = 2000;
     public static final int MAX_FILE = 80;
+    public static final int MAX_COLUMNS = 8;
     public static final int MAX_SIGNATURES = 4;
     public static final Pattern PLACEHOLDER = Pattern.compile("\\{\\{([a-z][a-z0-9_]*)}}");
 
@@ -116,7 +124,7 @@ public record Model(
     }
 
     // One part of the page, written as a mapping with one key: heading, text, fields or signatures.
-    public sealed interface Block permits Heading, Text, Fields, Signatures {}
+    public sealed interface Block permits Heading, Text, Fields, Lines, Signatures {}
 
     public record Heading(String text) implements Block {}
 
@@ -126,6 +134,13 @@ public record Model(
     // A table of label and value for each named field.
     public record Fields(List<String> fields) implements Block {
       public Fields {
+        fields = List.copyOf(fields);
+      }
+    }
+
+    // A table of the records of a child entity that belong to the printed one, a column per field.
+    public record Lines(String entity, List<String> fields) implements Block {
+      public Lines {
         fields = List.copyOf(fields);
       }
     }
@@ -142,7 +157,9 @@ public record Model(
   // and new rows. multiple lets a choice field hold several options. min and max bound a number or
   // date, as canonical text; pattern bounds a text and matches the whole value. requiredWhen makes
   // the field required only for the records that meet the condition. format is the shape of the
-  // code of a code field, such as HS-{year}-{seq:5}.
+  // code of a code field, such as HS-{year}-{seq:5}. validWhen is the condition a record must meet
+  // for the field to hold a value, usually a comparison with another field. formula works the value
+  // out from other fields, so that nobody gives it.
   public record Field(
       String name,
       FieldType type,
@@ -158,7 +175,104 @@ public record Model(
       String max,
       String pattern,
       ProcessFamily.Condition requiredWhen,
-      String format) {
+      String format,
+      ProcessFamily.Condition validWhen,
+      Formula formula,
+      Rollup rollup,
+      Copy copy) {
+
+    // A number the system adds up or counts from the records that belong to this one: function is
+    // sum or count, entity the entity of those records, field the number they add up (null for
+    // count).
+    public record Rollup(String function, String entity, String field) {
+
+      public String text() {
+        return function + "(" + entity + (field == null ? "" : "." + field) + ")";
+      }
+    }
+
+    // A value the system copies once, when a record is created or its reference field changes, from
+    // a field of the record the reference field names.
+    public record Copy(String reference, String field) {
+
+      public String text() {
+        return reference + "." + field;
+      }
+    }
+
+    // Whether the system fills the field, so that nobody gives its value.
+    public boolean calculated() {
+      return formula != null || rollup != null || copy != null;
+    }
+
+    // A field with no validity condition and no formula.
+    public Field(
+        String name,
+        FieldType type,
+        String label,
+        boolean required,
+        boolean unique,
+        List<String> options,
+        String to,
+        String renamedFrom,
+        String defaultValue,
+        boolean multiple,
+        String min,
+        String max,
+        String pattern,
+        ProcessFamily.Condition requiredWhen,
+        String format) {
+      this(
+          name,
+          type,
+          label,
+          required,
+          unique,
+          options,
+          to,
+          renamedFrom,
+          defaultValue,
+          multiple,
+          min,
+          max,
+          pattern,
+          requiredWhen,
+          format,
+          null,
+          null,
+          null,
+          null);
+    }
+
+    // The field with the conditions and formula that name other fields, which are read once every
+    // field of the entity is known.
+    public Field withRules(
+        ProcessFamily.Condition requiredWhen,
+        ProcessFamily.Condition validWhen,
+        Formula formula,
+        Rollup rollup,
+        Copy copy) {
+      return new Field(
+          name,
+          type,
+          label,
+          required,
+          unique,
+          options,
+          to,
+          renamedFrom,
+          defaultValue,
+          multiple,
+          min,
+          max,
+          pattern,
+          requiredWhen,
+          format,
+          validWhen,
+          formula,
+          rollup,
+          copy);
+    }
 
     // A field without multiple, bounds, pattern, condition or format.
     public Field(
@@ -269,6 +383,28 @@ public record Model(
               .orElse(false);
     }
 
+    // The process a record created under these rules runs now: the steps, the deadline, the
+    // calendar, the completion and the self decision stay, and what applies at once to every
+    // record (the handlers, the escalations, the auto close that still fits, the labels and the
+    // roles of the actions) comes from the latest process.
+    public Process withAtOnceFrom(Process latest) {
+      boolean closes =
+          latest.autoCloseAction == null || definition.action(latest.autoCloseAction).isPresent();
+      return new Process(
+          family,
+          latest.handlers,
+          allowSelfDecision,
+          deadline,
+          deadlineInDays,
+          calendar,
+          latest.escalations,
+          closes ? latest.autoClose : autoClose,
+          closes ? latest.autoCloseAction : autoCloseAction,
+          after,
+          booking,
+          definition.withAtOnceFrom(latest.definition));
+    }
+
     // The key of the BPMN process the records of the entity run.
     public String processKey(String modelName, String entityName) {
       return ownFlow() ? modelName + "." + entityName : family;
@@ -276,7 +412,20 @@ public record Model(
 
     // The roles that may take an action of the handler.
     public List<String> rolesFor(ProcessFamily.Action action) {
-      return action.roles().isEmpty() ? handlers : action.roles();
+      List<String> base = action.roles().isEmpty() ? handlers : action.roles();
+      if (action.approvals().isEmpty()) {
+        return base;
+      }
+      // A party that is a role brings that role; a party that is a field is any holder of the base.
+      java.util.Set<String> roles = new java.util.LinkedHashSet<>();
+      for (String party : action.approvals()) {
+        if (ProcessFamily.Action.isFieldParty(party)) {
+          roles.addAll(base);
+        } else {
+          roles.add(party);
+        }
+      }
+      return List.copyOf(roles);
     }
 
     // The roles that may take a handler action on a record in the state.
@@ -291,9 +440,26 @@ public record Model(
     // Every role that takes part in handling.
     public java.util.Set<String> allRoles() {
       java.util.Set<String> roles = new java.util.LinkedHashSet<>(handlers);
-      definition.actions().forEach(action -> roles.addAll(action.roles()));
+      definition.actions().forEach(action -> roles.addAll(rolesFor(action)));
       return roles;
     }
+  }
+
+  // The start of the name of a trial model; a model file cannot be named this way.
+  public static final String TRIAL_PREFIX = "dxtrial_";
+
+  // The account id of a role played in a trial run; there is no user behind it.
+  public static String trialActor(String role) {
+    return "trial:" + role;
+  }
+
+  public boolean isTrial() {
+    return name.startsWith(TRIAL_PREFIX);
+  }
+
+  // The same model under another name, the webhook target left out.
+  public Model renamed(String newName) {
+    return new Model(format, newName, null, roles, units, calendars, entities);
   }
 
   // Name of the PostgreSQL schema that holds the tables of this model.

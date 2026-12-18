@@ -29,6 +29,11 @@ const base: Property = {
   minimum: 0,
 };
 
+const scenario: Property = {
+  type: 'string', maxLength: 262144,
+  description: 'The Arazzo file that tests the model; left out, a new draft takes the one of the running version. x-dxos-role of a step is a role or a person of it (REQUESTER#2, OFFICER@UNIT), to test that one person cannot reach the records of another',
+};
+
 type Applied = { model: string; version: number };
 type Template = Record<string, unknown> & { id: string; content?: string };
 
@@ -121,7 +126,7 @@ export function authoringTools(guideFile: string, web = true): Tool[] {
       run: async (core, args) => withReview(await core.call<{ id: number }>('GET', `/model-drafts/${args.id}`)),
     },
     {
-      name: 'save_draft', readOnly: false, input: input({ content, request, base }, ['content']),
+      name: 'save_draft', readOnly: false, input: input({ content, request, base, scenario }, ['content']),
       description: 'Saves a new draft for a person to review and apply; the answer says where. It does not apply anything.',
       run: async (core, args) => withReview(await core.call<{ id: number }>('POST', '/model-drafts',
         { json: { ...args, source: core.caller.source } })),
@@ -129,12 +134,17 @@ export function authoringTools(guideFile: string, web = true): Tool[] {
     {
       name: 'update_draft', readOnly: false,
       description: 'Changes an open draft. revision is the revision that was read; a draft changed since then is refused.',
-      input: input({ id, revision: { type: 'integer', description: 'Revision that was read', minimum: 1 }, content, request, base },
+      input: input({ id, revision: { type: 'integer', description: 'Revision that was read', minimum: 1 }, content, request, base, scenario },
         ['id', 'revision', 'content']),
       run: async (core, args) => {
         const { id: draft, ...change } = args;
         return withReview(await core.call<{ id: number }>('PUT', `/model-drafts/${draft}`, { json: change }));
       },
+    },
+    {
+      name: 'run_scenario', readOnly: true, input: input({ id }, ['id']),
+      description: 'Runs the scenario of a draft in a temporary copy of the model and says which step failed. Nothing is applied.',
+      run: (core, args) => core.call('POST', `/model-drafts/${args.id}/scenario/run`),
     },
   ];
 }

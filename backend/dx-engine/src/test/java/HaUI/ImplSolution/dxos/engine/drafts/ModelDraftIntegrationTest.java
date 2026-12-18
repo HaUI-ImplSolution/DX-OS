@@ -87,7 +87,7 @@ class ModelDraftIntegrationTest {
     jdbc.execute("TRUNCATE engine.model_draft, engine.model_version CASCADE");
     TemplateResolver templates = new TemplateResolver(mock(CatalogService.class));
     when(models.parse(anyString())).thenAnswer(call -> templates.parse(call.getArgument(0)));
-    when(models.apply(anyString(), any(), any(), any()))
+    when(models.apply(anyString(), any(), any(), any(), any()))
         .thenReturn(new ApplyService.Applied("stock", 1, "applied", 1, List.of()));
     service =
         new ModelDraftService(jdbc, models, new AdvisoryJobLock(jdbc), mock(AuditRecorder.class));
@@ -137,7 +137,7 @@ class ModelDraftIntegrationTest {
 
     service.apply(draft.id(), draft.revision(), null, ADMIN);
 
-    verify(models).apply(FILE, ADMIN, 0, null);
+    verify(models).apply(FILE, ADMIN, 0, null, null);
     var closed = service.get(draft.id());
     assertEquals("applied", closed.status());
     assertEquals(1, closed.appliedVersion());
@@ -155,7 +155,7 @@ class ModelDraftIntegrationTest {
     assertTrue(service.get(draft.id()).stale());
     assertEquals(
         "DRAFT_STALE", reason(() -> service.apply(draft.id(), draft.revision(), null, ADMIN)));
-    verify(models, never()).apply(anyString(), any(), any(), any());
+    verify(models, never()).apply(anyString(), any(), any(), any(), any());
     var rewritten =
         service.update(draft.id(), new ModelDraftService.ChangedDraft(FILE, null, 1, 1), ADMIN);
     assertFalse(rewritten.stale());
@@ -168,13 +168,13 @@ class ModelDraftIntegrationTest {
     service.update(draft.id(), new ModelDraftService.ChangedDraft(FILE, null, null, 1), ADMIN);
 
     assertEquals("DRAFT_CHANGED", reason(() -> service.apply(draft.id(), 1, null, ADMIN)));
-    verify(models, never()).apply(anyString(), any(), any(), any());
+    verify(models, never()).apply(anyString(), any(), any(), any(), any());
   }
 
   @Test
   void aDraftIsNotChangedWhileItIsApplied() {
     var draft = saved();
-    when(models.apply(anyString(), any(), any(), any()))
+    when(models.apply(anyString(), any(), any(), any(), any()))
         .thenAnswer(
             call -> {
               assertEquals("DRAFT_BUSY", reason(() -> service.discard(draft.id(), ADMIN)));

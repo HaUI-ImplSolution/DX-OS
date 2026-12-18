@@ -7,6 +7,78 @@ Mỗi phiên bản có một mục tóm tắt các điểm cốt lõi; mục Ch�
 
 ## [Unreleased]
 
+### Tính năng
+
+- Điều kiện so được hai trường số hoặc ngày của cùng hồ sơ (`ends >= starts`); khóa `valid_when` chỉ nhận giá trị khi hồ sơ thỏa điều kiện.
+- Trường do máy chủ điền, chỉ đọc qua API: `formula` tính từ các trường khác, `rollup` cộng hoặc đếm hồ sơ con, `copy` chép một lần từ hồ sơ được tham chiếu.
+  Áp dụng mô hình tính lại cho hồ sơ chưa đóng; hồ sơ đã đóng giữ số cũ.
+- Form tạo và sửa có bảng nhập các dòng (hồ sơ con không có quy trình), trang hồ sơ liệt kê dòng; hồ sơ và dòng ghi trong một lần gửi (`_lines`).
+- Hồ sơ con không có quy trình không còn mục riêng trên menu; mở từ trang hồ sơ cha.
+- Gửi tệp cùng lúc tạo hồ sơ (`multipart/form-data`); trường tệp nhận `required` và `require`.
+- Mẫu in có khối `lines` in bảng dòng.
+- Lịch sử của hồ sơ ghi các dòng thêm, đổi, xóa (`lines_changed`).
+- Xuất CSV cho chọn kèm dòng; cột tham chiếu trong CSV và bản in PDF ghi tên, cột người dùng trong bản in ghi họ tên.
+- Hành động có `require` báo trước trường còn thiếu: nút mờ kèm chú thích nêu nhãn trường, nút "Điền trường còn thiếu" mở form sửa khi người xem được sửa; hành động hàng loạt nêu số hồ sơ thiếu trường trước khi chạy và các hồ sơ đó bị từ chối như trước.
+
+### Sửa lỗi
+
+- Hồ sơ cha đã ở trạng thái cuối thì hồ sơ con `owner_via` không có quy trình và tệp của nó không còn thêm, sửa, xóa hay chuyển được (`409`, `RECORD_CLOSED`).
+  Khai `after_close: add` trên loại hồ sơ con để vẫn thêm mới được; mẫu Một cửa và Mượn thiết bị khai khóa này cho ghi chú.
+  **Đổi hành vi khi nâng cấp:** mô hình đã áp dụng không khai khóa này thì không còn thêm được ghi chú vào hồ sơ đã đóng.
+
+### Bảo mật
+
+- Trang tài liệu dùng `css-what` 8.1.0, `uuid` 11.1.1 và `semver` đã vá; dựng trang cần Node 20.19 trở lên.
+- Dịch vụ soạn mô hình dùng SDK MCP 2.5.0, gói này mang sẵn `fast-uri` 3.1.9 đã sửa bốn cảnh báo.
+- Gateway nâng từ APISIX 3.11 lên 3.21 (Debian 12): có các bản vá của `openid-connect` và của việc so khớp đường dẫn.
+  Gateway chỉ nhận token lấy qua địa chỉ công khai của bản cài (`GATEWAY_PUBLIC_URL`, `KEYCLOAK_HOSTNAME`), `localhost`, `127.0.0.1`, `host.docker.internal` hoặc `apisix:9080` trong mạng Docker.
+  Trên máy 12 nhân, gateway cần giới hạn bộ nhớ từ 512 MB nếu có đặt giới hạn.
+  Header `X-Forwarded-Proto`, `Host`, `Port` chỉ được giữ khi proxy gọi tới từ địa chỉ riêng.
+
+  Khi nâng cấp bản có `deploy/apisix/local.yaml`, `update.sh` kiểm tệp đó theo schema của 3.21 trước khi đổi gateway.
+
+### Mô hình
+
+- Chạy thử và kịch bản kiểm đóng được nhiều người: vai có hàng theo người tạo hoặc người nhận, hoặc vừa tạo vừa xử lý hồ sơ mà không được tự quyết định, có thêm `VAI#2`, vai có hàng theo đơn vị có thêm một người mỗi đơn vị (`VAI@ĐƠN_VỊ`).
+  `x-dxos-role` nhận vai hoặc người; kịch bản tạo từ quy trình thêm bước từ chối người ngoài phạm vi.
+  Kịch bản chỉ có vai chạy như trước.
+- Quản trị viên **ngừng dùng**, **mở lại** và **gỡ hẳn** một mô hình ở tab Mô hình của Console, qua API (`/retire`, `/reopen`, `/remove`) hoặc bằng `dxos model retire|reopen|remove`.
+  Mô hình ngừng dùng vẫn đọc được, từ chối ghi `409` (`MODEL_RETIRED`), không nhận phiên bản mới và hồ sơ của nó không nằm trong việc đang chờ ở Hộp việc.
+  Gỡ hẳn cần gõ tên mô hình; mô hình đang chạy còn hồ sơ đang xử lý thì bị từ chối, mô hình đã ngừng dùng thì gỡ được cùng các hồ sơ đó; lịch sử và audit được giữ.
+  Mở lại dời hạn xử lý của hồ sơ đang xử lý đúng thời gian ngừng và tính `auto_close` từ lúc mở lại, nên thời gian ngừng không bị tính vào hạn; hồ sơ được dời hạn tăng `version`.
+- Thông điệp quản trị có thêm `MODEL_RETIRED`, `MODEL_REOPENED`, `MODEL_REMOVED`.
+- Migration `V15` thêm bảng cho việc ngừng dùng và gỡ mô hình; `V19` ghi lúc mở lại.
+- Hành động của người xử lý có khóa `by_field` (chỉ người ghi trong một trường `user` của hồ sơ thực hiện, vẫn cần vai) và `approvals` (từ hai bên, vai hoặc `field:trường`, cùng đồng ý trước khi hồ sơ chuyển).
+  Trường trống hoặc người đó không còn giữ vai thì mọi người giữ vai thực hiện được.
+  Trang hồ sơ có mục **Các bên cần đồng ý** (`GET .../{id}/approvals`).
+  Hộp việc không hiện hồ sơ vì hành động này cho người đã đồng ý.
+  Mỗi lượt đồng ý ghi một dòng lịch sử `approval`; migration `V20`.
+  Đổi người trong trường của một bên `field:` thì lượt đồng ý của bên đó bị xóa; người hợp với nhiều bên đồng ý cho bên theo trường trước.
+  `GET .../{id}/designation` cho web biết người xem có thực hiện được hành động theo trường không, kể cả khi người được ghi đã bị khóa hay mất vai; lỗi tải hiện nút "Thử lại".
+- Quản trị viên **chạy thử** một bản nháp trước khi áp dụng: Console dựng bản tạm, chọn vai và gọi các thao tác của mô hình; hồ sơ, lịch sử, webhook và audit thật không bị đổi.
+  Tối đa ba bản tạm mở cùng lúc; mở thêm thì bản cũ nhất của cùng người đóng lại.
+- Trang xem lại bản nháp chia bốn tab **Thay đổi**, **Chạy thử**, **Kịch bản**, **Rà soát AI**, kèm cột **Trước khi áp dụng** đứng yên; bấm vào dòng bản nháp là mở.
+  Chạy thử có các bước gợi ý, biểu mẫu theo trường và nút hành động; kịch bản hỏng được báo bằng một câu dễ đọc, câu kỹ thuật nằm trong **Chi tiết**.
+- Bản nháp mang theo **kịch bản kiểm** là tệp Arazzo 1.0; `dxos model test` chạy kịch bản trên một tệp mô hình, `dxos apply --scenario` chạy trước khi áp dụng và dừng nếu hỏng.
+  Tám mẫu có quy trình kèm kịch bản.
+- Kịch bản kiểm đi theo mô hình: giữ theo từng phiên bản, quay về phiên bản trước lấy lại đúng kịch bản, mẫu mang kịch bản vào bản nháp, `dxos model export` ghi ra hai tệp.
+  Console tạo kịch bản từ quy trình, sửa theo danh sách bước hoặc ghi lại lần chạy thử; agent soạn mô hình lưu và chạy kịch bản của bản nháp.
+  API mới `PUT /models/{model}/scenario`; migration `V18`.
+- API mới: `/model-drafts/{id}/trials`, `/model-trials/{id}/calls`, `/models/scenario/check`, `/models/scenario/run`, `/model-drafts/{id}/scenario/run`.
+- Tên mô hình bắt đầu bằng `dxtrial_` bị từ chối.
+- Migration `V16` thêm bảng cho bản chạy thử và cột kịch bản của bản nháp.
+- Đổi luật quy trình khi còn hồ sơ đang mở được áp dụng ngay.
+  Hồ sơ đang mở chạy nốt theo luật lúc được nộp, hồ sơ mới theo luật mới.
+  Bản ghi có thêm `process_version`; metadata thực thể có thêm `processVersion` và `processVersions`.
+  Hộp việc, danh sách, trang chi tiết và thao tác hàng loạt dựng nút theo luật của từng hồ sơ.
+  Đổi `booking` hoặc bỏ quy trình khi còn hồ sơ mở vẫn bị từ chối.
+  Bỏ trường, vai hay đơn vị mà luật cũ của hồ sơ đang mở còn dùng bị từ chối, kèm số hồ sơ.
+- Migration `V17` thêm bảng `engine.process_version`; lần khởi động đầu thêm cột `process_version` cho các bảng hồ sơ có sẵn.
+
+### Tài liệu
+
+- Site tài liệu có trang **Thử gọi API** (`/developers/api`): xem đặc tả OpenAPI của lõi và gửi thử tới bản cài của bạn, bằng RapiDoc phục vụ từ chính site.
+
 ## [2.3.0] - 2026-12-14
 
 Bản đầu tiên phát hành từ `KhuongSpring/DX-OS`: web có hướng dẫn ngắn đi kèm bản cài, site tài liệu chia khu dự án và khu nhà phát triển, và thư mục `docs/` xếp theo hành trình đọc.

@@ -33,3 +33,4 @@ entities:
       note: {type: text, label: Ghi chú, required: true}
     access: {BORROWER: own, KEEPER: all}
     owner_via: loan
+    after_close: add

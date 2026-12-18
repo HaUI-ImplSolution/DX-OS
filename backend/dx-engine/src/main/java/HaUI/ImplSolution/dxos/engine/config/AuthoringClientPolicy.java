@@ -31,7 +31,8 @@ public final class AuthoringClientPolicy implements ClientAllowListPolicy {
           AllowedRequest.post("/api/v1/model-drafts"),
           AllowedRequest.get("/api/v1/model-drafts/{id}/review"),
           AllowedRequest.put("/api/v1/model-drafts/{id}"),
-          AllowedRequest.put("/api/v1/model-drafts/{id}/ai-review"));
+          AllowedRequest.put("/api/v1/model-drafts/{id}/ai-review"),
+          AllowedRequest.post("/api/v1/model-drafts/{id}/scenario/run"));
 
   private final String clientId;
 

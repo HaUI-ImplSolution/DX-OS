@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 HaUI-ImplSolution
+# SPDX-License-Identifier: Apache-2.0
+arazzo: 1.0.1
+info:
+  title: Equipment loan flow
+  version: 1.0.0
+sourceDescriptions:
+  - {name: api, url: ./openapi.json, type: openapi}
+workflows:
+  - workflowId: loan-approved
+    summary: A loan of a device is approved by the keeper
+    steps:
+      - stepId: add
+        operationId: createDevice
+        x-dxos-role: KEEPER
+        requestBody:
+          payload: {code: LT-01, name: Laptop 1}
+        successCriteria:
+          - condition: $statusCode == 201
+        outputs:
+          id: $response.body#/data/id
+      - stepId: ask
+        operationId: createLoan
+        x-dxos-role: BORROWER
+        requestBody:
+          payload: {device: $steps.add.outputs.id, reason: Workshop, from_at: '2030-01-01T09:00:00Z'}
+        successCriteria:
+          - condition: $statusCode == 201
+          - condition: $response.body#/data/status == 'submitted'
+        outputs:
+          id: $response.body#/data/id
+      - stepId: approve
+        operationId: actionLoanApprove
+        x-dxos-role: KEEPER
+        parameters:
+          - {name: id, in: path, value: $steps.ask.outputs.id}
+        successCriteria:
+          - condition: $response.body#/data/status == 'approved'

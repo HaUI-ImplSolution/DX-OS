@@ -63,6 +63,10 @@ export function fieldText(field: FieldFacts): string {
     ...(field.multiple ? [t("chọn nhiều")] : []),
     ...(field.required ? [t("bắt buộc")] : []),
     ...(field.requiredWhen ? [t("bắt buộc khi {condition}", { condition: field.requiredWhen })] : []),
+    ...(field.validWhen ? [t("hợp lệ khi {condition}", { condition: field.validWhen })] : []),
+    ...(field.formula ? [t("tự tính: {formula}", { formula: field.formula })] : []),
+    ...(field.rollup ? [t("tự cộng: {rollup}", { rollup: field.rollup })] : []),
+    ...(field.copy ? [t("chép từ {copy}", { copy: field.copy })] : []),
     ...(field.unique ? [t("không trùng")] : []),
     ...(field.options?.length ? [t("lựa chọn: {list}", { list: field.options.join(", ") })] : []),
     ...(field.defaultValue ? [t("mặc định {value}", { value: field.defaultValue })] : []),
@@ -173,7 +177,11 @@ const fieldSentences = (entity: EntityFacts): Sentence[] => entity.fields.map((f
 function stepSentences(side: Side, entity: EntityFacts): Sentence[] {
   const process = side.processes.find((item) => item.entity === entity.name);
   const owner = entity.ownerVia ? [{ key: "ownerVia", text: t("Chủ sở hữu lấy theo hồ sơ cha qua trường {field}", { field: entity.ownerVia }) }] : [];
-  return [...(process ? processSteps(process, entity) : []), ...owner];
+  const closed =
+    entity.ownerVia && !process
+      ? [{ key: "afterClose", text: entity.addsAfterClose ? t("Hồ sơ cha đã đóng thì vẫn thêm được, nhưng không sửa hay xóa.") : t("Hồ sơ cha đã đóng thì không thêm, sửa hay xóa được.") }]
+      : [];
+  return [...(process ? processSteps(process, entity) : []), ...owner, ...closed];
 }
 
 const unitSentences = (facts: ModelFacts): Sentence[] => facts.units.map((unit) => ({ key: unit.name, text: `${unit.label} (${unit.name})` }));

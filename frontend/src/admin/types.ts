@@ -20,7 +20,18 @@ export interface FieldMeta {
   requiredWhen?: ProcessCondition | null;
   // The pattern a code field is made from, such as HS-{year}-{seq:5}.
   format?: string | null;
+  // The value is accepted only while the condition holds, such as ends >= starts.
+  validWhen?: ProcessCondition | null;
+  // A calculated field: the server works the number out from other fields; a form shows it and never sends it.
+  formula?: string | null;
+  // A number the server adds up or counts from the records that belong to this one, as sum(line.amount).
+  rollup?: string | null;
+  // A value the server copies once from a field of the record a reference names, as item.unit_price.
+  copy?: string | null;
 }
+
+// A field the server fills: a form shows it and never sends it.
+export const isCalculated = (field: FieldMeta | undefined) => Boolean(field?.formula || field?.rollup || field?.copy);
 
 // How an entity looks on screen, as the model file declares it; every part is optional.
 export interface EntityUi {
@@ -37,12 +48,12 @@ export interface ProcessState {
   terminal: boolean;
 }
 
-// What an action waits for or a field is required for: one comparison of a record field with a value,
-// or comparisons joined by and, or and not.
+// What an action waits for or a field is required for: one comparison of a record field with a value or
+// with another field of the record ({ field }), or comparisons joined by and, or and not.
 export interface ProcessComparison {
   field: string;
   op: "==" | "!=" | "<" | "<=" | ">" | ">=";
-  value: number | string;
+  value: number | string | { field: string };
 }
 
 export interface ProcessGroup {
@@ -59,6 +70,11 @@ export interface ProcessAction {
   to: string;
   by: "HANDLER" | "OWNER";
   needsNote: boolean;
+  // Fields that must hold a value before the action can be taken.
+  require?: string[];
+  // The user field whose person takes the action, and the parties that must all agree to it.
+  byField?: string | null;
+  approvals?: string[];
   when?: ProcessCondition | null;
 }
 
@@ -78,6 +94,10 @@ export interface AiTask {
 }
 
 export interface EntityMeta {
+  // The field that points to the record this one belongs to.
+  ownerVia?: string | null;
+  // New records are still taken once that record is closed.
+  addsAfterClose?: boolean;
   aiTasks?: Record<string, AiTask>;
   name: string;
   label: string;
@@ -93,6 +113,10 @@ export interface EntityMeta {
   modelVersion?: number | null;
   // Names of the process actions the roles of the user may take.
   handlerActions?: string[];
+  // The version of the process rules that new records carry, and the earlier versions that records
+  // still carry, by version number.
+  processVersion?: number | null;
+  processVersions?: Record<string, ProcessInfo>;
   ui?: EntityUi | null;
   // The print templates of the entity; when lists the states a template is limited to.
   documents?: { name: string; label: string; when: string[] }[];
@@ -109,11 +133,37 @@ export interface ModelMeta {
   entities: EntityMeta[];
   // True while the model is being applied or needs reconciliation; it has no entities then.
   held?: boolean;
+  // True for a model that can be read but not written.
+  retired?: boolean;
 }
 
 export interface Person {
   id: string;
   name: string;
+}
+
+// A party an action waits for, and whether it has agreed.
+export interface WaitingParty {
+  party: string;
+  label: string;
+  done: boolean;
+  by: string | null;
+  name: string | null;
+  at: string | null;
+  expected: string | null;
+}
+
+// Whether the signed-in user may take an action that names a user field of the record.
+export interface Designation {
+  action: string;
+  allowed: boolean;
+}
+
+// An action of the state of a record that needs several parties.
+export interface Waiting {
+  action: string;
+  label: string;
+  parties: WaitingParty[];
 }
 
 export interface RecordEvent {
@@ -179,3 +229,29 @@ export const modelTitle = (name: string) => name.replace(/_/g, " ").replace(/^./
 // The entities a person can see counts of: those with a process that they may read.
 export const statsTargets = (models: ModelMeta[]) =>
   models.flatMap((model) => model.entities.filter((entity) => entity.canRead && entity.hasProcess).map((entity) => ({ model: model.name, entity })));
+
+// A record as the list and the show page hold it; the process rules it runs follow its version.
+type RuledRecord = Record<string, unknown> | null | undefined;
+
+// The process rules a record runs: those of the version it carries, or the latest ones.
+export function processOf(entity: EntityMeta, record?: RuledRecord): ProcessInfo | null {
+  const version = record?.process_version;
+  const earlier = typeof version === "number" ? entity.processVersions?.[String(version)] : undefined;
+  return earlier ?? entity.process;
+}
+
+// Whether the state is final in the rules the record runs.
+export function isClosed(entity: EntityMeta, record?: RuledRecord): boolean {
+  return processOf(entity, record)?.states.find((state) => state.name === record?.status)?.terminal ?? false;
+}
+
+// Every state records can be in: those of the latest rules, then those only an earlier version has.
+export function allStates(entity: EntityMeta): ProcessState[] {
+  const states = [...(entity.process?.states ?? [])];
+  for (const rules of Object.values(entity.processVersions ?? {})) {
+    for (const state of rules.states) {
+      if (!states.some((known) => known.name === state.name)) states.push(state);
+    }
+  }
+  return states;
+}

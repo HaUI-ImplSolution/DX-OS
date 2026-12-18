@@ -20,6 +20,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -46,6 +47,9 @@ public class DocumentService {
   private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");
   private static final DateTimeFormatter DATE_TIME =
       DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+
+  // A printed document has a page limit, so it never needs more lines than this.
+  private static final int MAX_LINE_PAGES = 10;
 
   private final DataService data;
   private final AuditRecorder audit;
@@ -87,7 +91,9 @@ public class DocumentService {
           "DOCUMENT_NOT_AVAILABLE");
     }
     var value = valueOf(model, entity, record);
-    byte[] content = DocumentRenderer.render(document, value, key -> labelOf(entity, key));
+    byte[] content =
+        DocumentRenderer.render(
+            document, value, key -> labelOf(entity, key), lines -> linesOf(model, id, lines));
     audit.record(
         AuditEvent.success(
             "DOCUMENT_PRINTED",
@@ -95,6 +101,31 @@ public class DocumentService {
             model.name() + "/" + entity.name() + "/" + id,
             Map.of("document", name)));
     return new Printed(fileName(document, value), content);
+  }
+
+  // The lines the caller may read, in the order they were written.
+  private DocumentRenderer.Table linesOf(Model model, long id, Document.Lines lines) {
+    Entity child = model.entity(lines.entity()).orElseThrow();
+    Map<String, String> params =
+        new LinkedHashMap<>(
+            Map.of("filter." + child.ownerVia(), String.valueOf(id), "sort", "id", "size", "200"));
+    List<List<String>> rows = new ArrayList<>();
+    int pages = 1;
+    for (int page = 0; page < pages; page++) {
+      params.put("page", String.valueOf(page));
+      var found = data.list(model, child, params);
+      pages = Math.min(found.totalPages(), MAX_LINE_PAGES);
+      for (Map<String, Object> line : found.items()) {
+        var value = valueOf(model, child, line);
+        rows.add(
+            lines.fields().stream()
+                .map(value)
+                .map(text -> text.isBlank() ? DocumentRenderer.EMPTY : text)
+                .toList());
+      }
+    }
+    return new DocumentRenderer.Table(
+        lines.fields().stream().map(field -> labelOf(child, field)).toList(), rows);
   }
 
   private static boolean available(Document document, Map<String, Object> record) {
@@ -122,7 +153,7 @@ public class DocumentService {
   }
 
   // The text a placeholder or table row shows for a field or column of the record.
-  private static java.util.function.Function<String, String> valueOf(
+  private java.util.function.Function<String, String> valueOf(
       Model model, Entity entity, Map<String, Object> record) {
     return key -> {
       Object raw = record.get(key);
@@ -141,7 +172,11 @@ public class DocumentService {
     };
   }
 
-  private static String show(Model model, Field field, Object raw) {
+  private String show(Model model, Field field, Object raw) {
+    // A printed paper names the record or the person, not the number that is stored.
+    if (field.type() == FieldType.REFERENCE || field.type() == FieldType.USER) {
+      return data.shownName(model, field, raw).orElse(String.valueOf(raw));
+    }
     if (field.type() == FieldType.UNIT) {
       return model.units().stream()
           .filter(unit -> unit.name().equals(raw))

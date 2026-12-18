@@ -63,12 +63,32 @@ public class OverdueSweep {
 
   void sweep() {
     for (Model model : registry.all()) {
+      if (registry.isRetired(model.name())) {
+        continue;
+      }
       for (Entity entity : model.entities().values()) {
-        if (entity.process() != null && entity.process().deadline() != null) {
-          report(model, entity);
+        Entity timed = withDeadline(model, entity);
+        if (timed != null) {
+          report(model, timed);
         }
       }
     }
+  }
+
+  // The entity as its newest rules that have a deadline run it; null when no record has one.
+  private Entity withDeadline(Model model, Entity entity) {
+    if (entity.process() == null) {
+      return null;
+    }
+    if (entity.process().deadline() != null) {
+      return entity;
+    }
+    return registry.versionsOf(model, entity).stream()
+        .sorted(Comparator.reverseOrder())
+        .map(version -> entity.withProcess(registry.rulesOf(model, entity, version).process()))
+        .filter(ruled -> ruled.process().deadline() != null)
+        .findFirst()
+        .orElse(null);
   }
 
   private void report(Model model, Entity entity) {
@@ -105,7 +125,7 @@ public class OverdueSweep {
   // deadline yet, in the transaction of the caller. A change of the record calls it before it
   // replaces or clears the deadline, so the line comes before the line of the change.
   public void reportBeforeLeaving(Model model, Entity entity, long recordId) {
-    if (entity.process().deadline() == null) {
+    if (model.isTrial() || entity.process().deadline() == null) {
       return;
     }
     chain.lock();

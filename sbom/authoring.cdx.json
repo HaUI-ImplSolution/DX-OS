@@ -3,15 +3,15 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
   "version": 1,
-  "serialNumber": "urn:uuid:b301d540-da2f-4af6-877b-e702c5914d01",
+  "serialNumber": "urn:uuid:37fc7cf8-75d9-4a55-a87e-03e32e24e3d1",
   "metadata": {
-    "timestamp": "2026-12-14T13:10:58.764Z",
+    "timestamp": "2026-12-15T01:25:48.395Z",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "npm",
-          "version": "9.2.0"
+          "version": "11.16.0"
         },
         {
           "type": "application",
@@ -59,7 +59,7 @@
           "type": "library",
           "name": "cyclonedx-library",
           "group": "@cyclonedx",
-          "version": "10.5.1",
+          "version": "10.4.0",
           "author": "Jan Kowalleck",
           "description": "Core functionality of CycloneDX for JavaScript (Node.js or WebBrowser).",
           "licenses": [
@@ -235,8 +235,8 @@
       "type": "library",
       "name": "server",
       "group": "@modelcontextprotocol",
-      "version": "2.4.0",
-      "bom-ref": "dxos-authoring@2.3.0|@modelcontextprotocol/server@2.4.0",
+      "version": "2.5.0",
+      "bom-ref": "dxos-authoring@2.3.0|@modelcontextprotocol/server@2.5.0",
       "author": "Anthropic, PBC",
       "description": "Model Context Protocol implementation for TypeScript - Server package",
       "licenses": [
@@ -244,7 +244,7 @@
           "expression": "MIT AND Apache-2.0"
         }
       ],
-      "purl": "pkg:npm/%40modelcontextprotocol/server@2.4.0",
+      "purl": "pkg:npm/%40modelcontextprotocol/server@2.5.0",
       "externalReferences": [
         {
           "url": "git+https://github.com/modelcontextprotocol/typescript-sdk.git",
@@ -262,12 +262,12 @@
           "comment": "as detected from PackageJson property \"bugs.url\""
         },
         {
-          "url": "https://registry.npmjs.org/@modelcontextprotocol/server/-/server-2.4.0.tgz",
+          "url": "https://registry.npmjs.org/@modelcontextprotocol/server/-/server-2.5.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "ae047dcb149a009f9b72c8bf5eba13fd2d807cf8885a5a17027add7d84829acf62bd58eed22b21bbfc16d09db51e8ebe64e475afb4727916e3891b85f3b8b1e5"
+              "content": "f9d15fc621310db80b17daef1e01076e05d4c2d9766868c735c9cf6699e56a49bc092a868fa6b8eed38984702fca4d9dc22c19babbedb3312d99fadf9f7888e6"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -338,8 +338,8 @@
     {
       "type": "library",
       "name": "jose",
-      "version": "6.2.18",
-      "bom-ref": "dxos-authoring@2.3.0|jose@6.2.18",
+      "version": "6.2.19",
+      "bom-ref": "dxos-authoring@2.3.0|jose@6.2.19",
       "author": "Filip Skokan",
       "description": "JWA, JWS, JWE, JWT, JWK, JWKS for Node.js, Browser, Cloudflare Workers, Deno, Bun, and other Web-interoperable runtimes",
       "licenses": [
@@ -350,7 +350,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/jose@6.2.18",
+      "purl": "pkg:npm/jose@6.2.19",
       "externalReferences": [
         {
           "url": "git+https://github.com/panva/jose.git",
@@ -368,12 +368,12 @@
           "comment": "as detected from PackageJson property \"bugs.url\""
         },
         {
-          "url": "https://registry.npmjs.org/jose/-/jose-6.2.18.tgz",
+          "url": "https://registry.npmjs.org/jose/-/jose-6.2.19.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "768578b61530824af27091f8c8b7aac13188219a611e5fa993b08f45eb8c2216219dc9a0cdd928f3931a086e184054f1a8c16bd7fa041f7dad66e28aa2f70312"
+              "content": "3674e12b374ae1d253510381a0c0746c5dd79b0e04b5b153a38c7378b6a807072e39d0550d070a077ffce835135a354c5e464e75aa99568d8e53a0e59614bef5"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -817,8 +817,8 @@
       "type": "library",
       "name": "core",
       "group": "@modelcontextprotocol",
-      "version": "2.4.0",
-      "bom-ref": "dxos-authoring@2.3.0|@modelcontextprotocol/core@2.4.0",
+      "version": "2.5.0",
+      "bom-ref": "dxos-authoring@2.3.0|@modelcontextprotocol/core@2.5.0",
       "author": "Anthropic, PBC",
       "description": "Model Context Protocol for TypeScript — public Zod schemas (spec + OAuth/OpenID)",
       "licenses": [
@@ -826,7 +826,7 @@
           "expression": "MIT AND Apache-2.0"
         }
       ],
-      "purl": "pkg:npm/%40modelcontextprotocol/core@2.4.0",
+      "purl": "pkg:npm/%40modelcontextprotocol/core@2.5.0",
       "externalReferences": [
         {
           "url": "git+https://github.com/modelcontextprotocol/typescript-sdk.git",
@@ -844,12 +844,12 @@
           "comment": "as detected from PackageJson property \"bugs.url\""
         },
         {
-          "url": "https://registry.npmjs.org/@modelcontextprotocol/core/-/core-2.4.0.tgz",
+          "url": "https://registry.npmjs.org/@modelcontextprotocol/core/-/core-2.5.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "cfc4012aa75f5cb3f390b42e1b8c69f21ad510c9b53d9d4883130ddac31b26216200a3965e7033a205e7d96e1aa880653f579ae94e728aa56abaf50d3350a3e9"
+              "content": "ae711c66dc999bf4cb6f48e679e1e9ab8bd1185a945a3c31ffa26b969dc1778d710080c3e95dbb87c13ee79d5b23a3634480726cdef8754039ad674a94a783e0"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -863,6 +863,62 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/@modelcontextprotocol/core"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "api",
+      "group": "@opentelemetry",
+      "version": "1.9.1",
+      "bom-ref": "dxos-authoring@2.3.0|@opentelemetry/api@1.9.1",
+      "author": "OpenTelemetry Authors",
+      "description": "Public API for OpenTelemetry",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40opentelemetry/api@1.9.1",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/open-telemetry/opentelemetry-js.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/open-telemetry/opentelemetry-js/tree/main/api",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/open-telemetry/opentelemetry-js/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/@opentelemetry/api/-/api-1.9.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "80bc8994f1cf658740935244340f4b7877a365ed538bbeffa537859bf9cc5e6407fc715995c4bf3b65c907e2fc7e46eb352aa176d96f8c1563c705186a7347e5"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=8.0.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@opentelemetry/api"
         }
       ]
     },
@@ -3542,9 +3598,9 @@
     {
       "type": "library",
       "name": "fast-uri",
-      "version": "3.1.8",
-      "bom-ref": "bundled:fast-uri@3.1.8",
-      "purl": "pkg:npm/fast-uri@3.1.8",
+      "version": "3.1.9",
+      "bom-ref": "bundled:fast-uri@3.1.9",
+      "purl": "pkg:npm/fast-uri@3.1.9",
       "licenses": [
         {
           "license": {
@@ -3606,9 +3662,9 @@
       "dependsOn": [
         "dxos-authoring@2.3.0|@fastify/swagger@9.9.5",
         "dxos-authoring@2.3.0|@modelcontextprotocol/node@2.1.2",
-        "dxos-authoring@2.3.0|@modelcontextprotocol/server@2.4.0",
+        "dxos-authoring@2.3.0|@modelcontextprotocol/server@2.5.0",
         "dxos-authoring@2.3.0|fastify@5.12.8",
-        "dxos-authoring@2.3.0|jose@6.2.18"
+        "dxos-authoring@2.3.0|jose@6.2.19"
       ]
     },
     {
@@ -3625,14 +3681,15 @@
       "ref": "dxos-authoring@2.3.0|@modelcontextprotocol/node@2.1.2",
       "dependsOn": [
         "dxos-authoring@2.3.0|@hono/node-server@2.1.11",
-        "dxos-authoring@2.3.0|@modelcontextprotocol/server@2.4.0",
+        "dxos-authoring@2.3.0|@modelcontextprotocol/server@2.5.0",
         "dxos-authoring@2.3.0|hono@4.13.23"
       ]
     },
     {
-      "ref": "dxos-authoring@2.3.0|@modelcontextprotocol/server@2.4.0",
+      "ref": "dxos-authoring@2.3.0|@modelcontextprotocol/server@2.5.0",
       "dependsOn": [
-        "dxos-authoring@2.3.0|@modelcontextprotocol/core@2.4.0",
+        "dxos-authoring@2.3.0|@modelcontextprotocol/core@2.5.0",
+        "dxos-authoring@2.3.0|@opentelemetry/api@1.9.1",
         "dxos-authoring@2.3.0|zod@4.6.7"
       ]
     },
@@ -3657,7 +3714,7 @@
       ]
     },
     {
-      "ref": "dxos-authoring@2.3.0|jose@6.2.18"
+      "ref": "dxos-authoring@2.3.0|jose@6.2.19"
     },
     {
       "ref": "dxos-authoring@2.3.0|fastify-plugin@6.0.1"
@@ -3692,10 +3749,13 @@
       "ref": "dxos-authoring@2.3.0|hono@4.13.23"
     },
     {
-      "ref": "dxos-authoring@2.3.0|@modelcontextprotocol/core@2.4.0",
+      "ref": "dxos-authoring@2.3.0|@modelcontextprotocol/core@2.5.0",
       "dependsOn": [
         "dxos-authoring@2.3.0|zod@4.6.7"
       ]
+    },
+    {
+      "ref": "dxos-authoring@2.3.0|@opentelemetry/api@1.9.1"
     },
     {
       "ref": "dxos-authoring@2.3.0|zod@4.6.7"

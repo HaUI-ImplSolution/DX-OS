@@ -69,14 +69,23 @@ public class LineageService {
       out.add(new Edge("generated", field.format(), null));
       return out;
     }
-    entity
-        .access()
-        .forEach(
-            (role, scope) -> {
-              if (scope.canWrite()) {
-                out.add(new Edge("input", role, scope.key()));
-              }
-            });
+    // A calculated, added-up or copied value is filled by the system, from where it names.
+    if (field.formula() != null) {
+      out.add(new Edge("calculated", field.formula().text(), null));
+    } else if (field.rollup() != null) {
+      out.add(new Edge("rolled_up", field.rollup().text(), null));
+    } else if (field.copy() != null) {
+      out.add(new Edge("copied", field.copy().reference() + "." + field.copy().field(), null));
+    } else {
+      entity
+          .access()
+          .forEach(
+              (role, scope) -> {
+                if (scope.canWrite()) {
+                  out.add(new Edge("input", role, scope.key()));
+                }
+              });
+    }
     if (field.defaultValue() != null) {
       out.add(new Edge("default", field.defaultValue(), null));
     }
@@ -105,6 +114,13 @@ public class LineageService {
       if (condition != null && condition.fields().contains(field.name())) {
         out.add(new Edge("required_when", other.name(), describe(condition)));
       }
+      var valid = other.validWhen();
+      if (valid != null && valid.fields().contains(field.name())) {
+        out.add(new Edge("valid_when", other.name(), describe(valid)));
+      }
+      if (other.formula() != null && other.formula().fields().contains(field.name())) {
+        out.add(new Edge("formula", other.name(), other.formula().text()));
+      }
     }
     if (field.name().equals(entity.ownerVia())) {
       out.add(new Edge("owner", field.to(), null));
@@ -122,6 +138,12 @@ public class LineageService {
         }
         if (action.when() != null && action.when().fields().contains(field.name())) {
           out.add(new Edge("when", action.name(), describe(action.when())));
+        }
+        if (field.name().equals(action.byField())) {
+          out.add(new Edge("by_field", action.name(), null));
+        }
+        if (action.approvals().contains(ProcessFamily.Action.FIELD_PARTY + field.name())) {
+          out.add(new Edge("approvals", action.name(), null));
         }
       }
     }
@@ -154,7 +176,11 @@ public class LineageService {
 
   private static String describe(ProcessFamily.Condition condition) {
     return condition instanceof ProcessFamily.Comparison comparison
-        ? comparison.op() + " " + comparison.value()
+        ? comparison.op()
+            + " "
+            + (comparison.value() instanceof ProcessFamily.FieldRef ref
+                ? ref.field()
+                : comparison.value())
         : condition.text();
   }
 }

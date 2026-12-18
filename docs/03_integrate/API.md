@@ -3,11 +3,23 @@
 Trang này liệt kê các đường dẫn chính dưới `/api/v1` và `/assistant-api/v1`, gom theo nhóm việc.
 
 - Đặc tả đầy đủ ở OpenAPI (`/v3/api-docs`) của backend đang chạy.
-- Backend không kèm giao diện thử gọi; đưa đặc tả vào công cụ của bạn (Postman, Insomnia hay trình sinh mã).
+- Xem tham số và gửi thử ở trang [Thử gọi API](https://khuongspring.github.io/DX-OS/developers/api), hoặc đưa đặc tả vào công cụ của bạn (Postman, Insomnia hay trình sinh mã).
 - Mọi phản hồi bọc trong `ApiResponse`, và lỗi có `errorCode` ổn định ([Mã lỗi và giới hạn tốc độ](./ERRORS.md)).
 
 > [!NOTE]
 > Script `e2e/api/check_docs.py` kiểm các đường dẫn của Core trong trang này có trong OpenAPI.
+
+## Gọi thử trên trang tài liệu
+
+Trang [Thử gọi API](https://khuongspring.github.io/DX-OS/developers/api) đọc đặc tả của lõi và gửi request thẳng từ trình duyệt của bạn tới bản cài bạn nhập.
+
+1. Thêm `https://khuongspring.github.io` vào `CORS_ALLOWED_ORIGINS` trong `deploy/.env`, giữ các origin đang có, rồi chạy `dxos start`.
+2. Mở trang, nhập địa chỉ bản cài (mặc định `http://localhost:9080`).
+3. Lấy token như ở [Xác thực](./AUTH.md), dán vào mục Authentication rồi gửi thử.
+
+> [!WARNING]
+> Request gửi đi là request thật: ghi, sửa, xóa đều có hiệu lực.
+> Dùng bản chạy thử, và gỡ origin khỏi `CORS_ALLOWED_ORIGINS` khi không cần nữa.
 
 ## Token của dịch vụ soạn mô hình
 
@@ -15,7 +27,7 @@ Token cấp cho client của dịch vụ soạn mô hình (`dxos-authoring`) ch�
 
 - `GET /api/v1/models`, `/models/schema`, `/families`, `/templates`, `/{model}/versions`, `/{model}/versions/{version}`.
 - `POST /api/v1/models/plan`, `/merge`, `/diagram`.
-- Các API bản nháp `/api/v1/model-drafts`, trừ áp dụng và bỏ; vẫn theo vai của người dùng.
+- Các API bản nháp `/api/v1/model-drafts`, trừ áp dụng và bỏ, gồm chạy kịch bản của nháp; vẫn theo vai của người dùng.
 
 ## Mô hình
 
@@ -25,7 +37,10 @@ Token cấp cho client của dịch vụ soạn mô hình (`dxos-authoring`) ch�
 | `POST /api/v1/models/merge` | Ghép tệp có `extends` với mẫu của thư viện và trả tệp đầy đủ để xem trước, không lưu; `plan` và `apply` ghép theo cùng cách | ADMIN |
 | `POST /api/v1/models/upgrade` | Chạy tuần tự các migration đến format hiện hành và trả nội dung để xem trước, không lưu tệp | ADMIN |
 | `POST /api/v1/models/{model}/rollback/plan`, `/rollback` | Xem trước và quay về phiên bản trước | ADMIN |
+| `PUT /api/v1/models/{model}/scenario` | Lưu kịch bản kiểm của phiên bản đang chạy, thân là tệp Arazzo; thân rỗng thì bỏ; không tăng phiên bản. Một phiên bản và thư viện mẫu trả kèm `scenario` | ADMIN |
 | `POST /api/v1/models/{model}/resume`, `/abandon` | Hoàn tất hoặc hủy bỏ lần áp dụng đã dừng giữa chừng | ADMIN |
+| `POST /api/v1/models/{model}/retire`, `/reopen` | Ngừng dùng một mô hình (đọc được, không ghi được, không nhận phiên bản mới) hoặc mở lại; lặp lại thì trả `unchanged` | ADMIN |
+| `POST /api/v1/models/{model}/remove/plan`, `/remove?confirm={model}` | Xem trước và gỡ hẳn một mô hình; `confirm` phải đúng tên mô hình; mô hình đang chạy còn hồ sơ đang xử lý thì `/remove/plan` vẫn trả kế hoạch kèm `rejections` còn `/remove` trả `409`; mô hình đã ngừng dùng thì gỡ được | ADMIN |
 | `GET /api/v1/models`, `/models/{model}/runs` | Mô hình đã áp dụng và lịch sử từng bước | ADMIN |
 | `GET /api/v1/models/schema`, `/families`, `/templates`, `/{model}/versions` | Đặc tả tệp mô hình, họ mẫu kèm trạng thái và hành động, thư viện mẫu và các phiên bản đã áp dụng, cho bảng điều khiển | ADMIN |
 | `POST /api/v1/models/diagram` | Sơ đồ quy trình của một tệp mô hình | ADMIN |
@@ -52,7 +67,7 @@ Token cấp cho client của dịch vụ soạn mô hình (`dxos-authoring`) ch�
 
 - Dựng lúc gọi từ chính mô hình, kèm phiên bản đang chạy.
 - `origins`: vai được ghi, mặc định, thực thể tham chiếu, đơn vị, tệp, mã sinh khi tạo hồ sơ, tên cũ.
-- `uses`: quy tắc đọc trường (`required_when`, `require` và `when` của hành động, chủ sở hữu, phạm vi đơn vị).
+- `uses`: quy tắc đọc trường (`required_when`, `valid_when`, `formula`, `require` và `when` của hành động, chủ sở hữu, phạm vi đơn vị).
 - `destinations`: lịch sử, dòng sự kiện, webhook, lưu trữ.
 - Không có bước biến đổi vì lõi giữ nguyên giá trị.
 
@@ -69,6 +84,9 @@ Token cấp cho client của dịch vụ soạn mô hình (`dxos-authoring`) ch�
 |---|---|---|
 | `GET /api/v1/model-drafts`, `POST /api/v1/model-drafts` | Danh sách và lưu bản nháp | ADMIN |
 | `GET /api/v1/model-drafts/{id}`, `PUT /api/v1/model-drafts/{id}`, `DELETE /api/v1/model-drafts/{id}` | Xem, sửa và bỏ một nháp | ADMIN |
+| `POST /api/v1/model-drafts/{id}/trials`, `GET`, `DELETE /api/v1/model-trials/{trialId}` | Dựng, xem và kết thúc bản chạy thử của một bản nháp; mở bản thứ tư thì bản cũ nhất của người gọi đóng lại, `409` (`TRIAL_LIMIT`) khi cả ba bản là của người khác | ADMIN |
+| `POST /api/v1/model-trials/{trialId}/calls` | Gọi một thao tác của bản nháp với một vai hoặc một người của vai (`role`: `REQUESTER`, `REQUESTER#2` hay `OFFICER@SCIENCE`; danh sách ở `people` của bản chạy thử), kèm `operationId`, `parameters`, `body`; mã trạng thái của lệnh gọi nằm trong `data.status` | ADMIN |
+| `POST /api/v1/models/scenario/check`, `/scenario/run`, `POST /api/v1/model-drafts/{id}/scenario/run` | Kiểm hoặc chạy một kịch bản Arazzo trên một tệp mô hình hoặc trên bản nháp; chạy xong thì bản tạm bị xóa | ADMIN |
 | `GET /api/v1/model-drafts/{id}/review` | Những gì cần xem trước khi áp dụng | ADMIN |
 | `PUT /api/v1/model-drafts/{id}/ai-review` | Lưu cảnh báo mà một mô hình AI đưa ra cho nháp đang mở | ADMIN |
 | `POST /api/v1/model-drafts/{id}/apply` | Áp dụng nháp như `/models/apply` | ADMIN |
@@ -129,7 +147,7 @@ Token cấp cho client của dịch vụ soạn mô hình (`dxos-authoring`) ch�
 
 - Kèm `modelVersion` và `aiTasks` của thực thể khi có khai báo.
 - Mô hình đang bị giữ hiện với `held`, `modelVersion=null` và không có thực thể.
-- Mỗi trường có thêm `multiple`, `min`, `max`, `pattern` và `requiredWhen` (`{field, op, value}`) khi tệp mô hình khai báo.
+- Mỗi trường có thêm `multiple`, `min`, `max`, `pattern`, `requiredWhen` và `validWhen` (`{field, op, value}`, với `value` là `{field}` khi so với một trường khác; điều kiện nối bằng `and` hoặc `or` là `{op, conditions}`), `formula`, `rollup` và `copy` (văn bản khai báo) khi tệp mô hình khai báo; trường có `formula`, `rollup` hoặc `copy` chỉ đọc.
 - Mỗi thực thể có `ui` (`icon`, `menu`, `list`, `form`, `hints`) khi khai báo.
 - `process.effects.asynchronous=true` nghĩa là tác động được đưa vào outbox, chưa xác nhận hoàn tất bên ngoài.
 
@@ -150,6 +168,8 @@ Token cấp cho client của dịch vụ soạn mô hình (`dxos-authoring`) ch�
 | `GET /api/v1/data/{model}/{entity}/quality` | Số đo chất lượng của các dòng | Theo vai |
 | `POST /api/v1/data/{model}/{entity}/{id}/actions/{action}` | Hành động của quy trình | Theo vai |
 | `POST .../{id}/assign`, `GET .../{id}/handlers` | Giao việc; danh sách người giao được | Theo vai |
+| `GET .../{id}/approvals` | Các bên một hành động của trạng thái hiện tại còn chờ, bên nào đã đồng ý | Theo vai |
+| `GET .../{id}/designation` | Với mỗi hành động của trạng thái hiện tại có `by_field`, người gọi có đúng là người được chỉ định không (chỉ điều kiện `by_field`, quyền và điều kiện khác của hành động vẫn phải kiểm) | Theo vai |
 | `GET .../{id}/events` | Dòng lịch sử của bản ghi | Theo vai |
 | `.../{id}/files` | Tải lên, liệt kê, lấy link tải có hạn (`/{fileId}/link`) và gỡ tệp đính kèm | Theo vai |
 | `GET .../{id}/documents`, `GET .../{id}/documents/{tên}` | Mẫu in của hồ sơ; tệp PDF của một mẫu | Người đọc được hồ sơ |
@@ -213,6 +233,9 @@ Mã lỗi ở [Mã lỗi và giới hạn tốc độ](./ERRORS.md).
 
 - `assign` nhận điều kiện `version` và `modelVersion` và trả lỗi phiên bản như action.
 - `events`: `detail` của dòng `updated` là JSON `{"trường": ["cũ", "mới"]}` với giá trị dạng chuỗi hoặc `null`, cắt ở 200 ký tự.
+- `events`: `detail` của dòng `lines_changed` là JSON `{"loại dòng": {"added": [...], "changed": [...], "removed": [...]}}`.
+  Mỗi phần tử có `id`, `name` khi gọi tên được, và với dòng đổi thì `changes` cùng dạng như trên.
+  Loại dòng người gọi không đọc được bị bỏ khỏi `detail`.
 - `files`: tệp lớn hơn giới hạn (mặc định 10 MB) trả 413 `ERR_PAYLOAD_TOO_LARGE`.
 - `documents`: nêu việc in được ở trạng thái hiện tại; 409 `DOCUMENT_NOT_AVAILABLE` khi trạng thái không cho in.
 
@@ -227,6 +250,7 @@ Mã lỗi ở [Mã lỗi và giới hạn tốc độ](./ERRORS.md).
 **Hộp việc (`inbox`)**
 
 - Hồ sơ quá hạn trước, rồi hồ sơ thay đổi gần nhất (`updatedAt`) trước; nên hồ sơ vừa tạo, nộp lại hoặc mở lại nằm ở đầu.
+- Không gồm hồ sơ của mô hình đã ngừng dùng.
 - Phân trang `page`, `size`.
 - `overdue` đếm mọi hồ sơ đang chờ đã quá hạn, không riêng trang đang đọc.
 

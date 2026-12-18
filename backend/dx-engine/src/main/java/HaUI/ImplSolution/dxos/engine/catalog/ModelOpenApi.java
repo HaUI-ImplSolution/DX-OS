@@ -38,6 +38,7 @@ import io.swagger.v3.oas.models.security.SecurityScheme;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.Set;
 import org.springframework.stereotype.Component;
 
@@ -345,6 +346,14 @@ public class ModelOpenApi {
       if (action.when() != null) {
         text.append(" Only when ").append(action.when().text()).append('.');
       }
+      if (action.byField() != null) {
+        text.append(" Taken by the person in ").append(action.byField()).append('.');
+      }
+      if (!action.approvals().isEmpty()) {
+        text.append(" Every party must agree through this action before the record moves: ")
+            .append(String.join(", ", action.approvals()))
+            .append('.');
+      }
       if (action.check() != null) {
         text.append(
             " A service checks the action before the record moves and can refuse it (403,"
@@ -515,12 +524,27 @@ public class ModelOpenApi {
             .readOnly(true)
             .description("Page of the record on the web app; absent when there is no web app"));
     if (entity.hasProcess()) {
-      List<String> states = entity.process().states().stream().map(state -> state.name()).toList();
+      // A record that still runs earlier rules can be in a state only those rules have.
+      List<String> states =
+          java.util.stream.Stream.concat(
+                  entity.process().states().stream(),
+                  entity.processVersions().values().stream()
+                      .flatMap(rules -> rules.states().stream()))
+              .map(state -> state.name())
+              .distinct()
+              .toList();
       schema.addProperty("status", new StringSchema()._enum(states).readOnly(true));
       schema.addProperty("assignee", new StringSchema().nullable(true).readOnly(true));
       schema.addProperty("decided_by", new StringSchema().nullable(true).readOnly(true));
       schema.addProperty("decided_at", new DateTimeSchema().nullable(true).readOnly(true));
       schema.addProperty("handle_by", new DateTimeSchema().nullable(true).readOnly(true));
+      schema.addProperty(
+          "process_version",
+          new IntegerSchema()
+              .readOnly(true)
+              .description(
+                  "Version of the model whose process rules the record runs; see processVersions"
+                      + " of the entity metadata"));
       schema.addProperty("overdue", new BooleanSchema().readOnly(true));
       schema.addExtension(
           "x-dxos-process", Json.mapper().convertValue(entity.process(), Object.class));
@@ -562,10 +586,38 @@ public class ModelOpenApi {
     if (change) {
       versioned(schema);
     }
+    lines(model, entity.name(), change).ifPresent(lines -> schema.addProperty("_lines", lines));
     if (!required.isEmpty()) {
       schema.required(required);
     }
     return schema;
+  }
+
+  // The lines written with the record, one property for each entity that takes them.
+  private static Optional<Schema<?>> lines(Model model, String parent, boolean change) {
+    ObjectSchema lines = new ObjectSchema();
+    model.entities().values().stream()
+        .filter(child -> child.process() == null && child.ownerVia() != null)
+        .filter(child -> parent.equals(child.fields().get(child.ownerVia()).to()))
+        .forEach(
+            child -> {
+              ObjectSchema written = new ObjectSchema();
+              written.addProperty("create", new ArraySchema().items(new ObjectSchema()));
+              if (change) {
+                written.addProperty(
+                    "update",
+                    new ArraySchema().items(new ObjectSchema()).description("Each with its id"));
+                written.addProperty(
+                    "delete", new ArraySchema().items(new IntegerSchema().format("int64")));
+              }
+              lines.addProperty(child.name(), written);
+            });
+    lines.description(
+        "Lines written in the same transaction, each with the fields of its entity without "
+            + "the one that points to this record. A multipart request carries this body as "
+            + "`record` with the files: a part named after a file field, or "
+            + "entity.index.field for a new line.");
+    return lines.getProperties() == null ? Optional.empty() : Optional.of(lines);
   }
 
   // The label of the field, then what the type itself says about it.
@@ -595,6 +647,24 @@ public class ModelOpenApi {
     if (field.requiredWhen() != null) {
       schema.addExtension(
           "x-dxos-required-when", Json.mapper().convertValue(field.requiredWhen(), Object.class));
+    }
+    if (field.validWhen() != null) {
+      schema.addExtension(
+          "x-dxos-valid-when", Json.mapper().convertValue(field.validWhen(), Object.class));
+    }
+    if (field.formula() != null) {
+      schema.readOnly(true);
+      schema.nullable(true);
+      schema.addExtension("x-dxos-formula", field.formula());
+    }
+    if (field.rollup() != null) {
+      schema.readOnly(true);
+      schema.addExtension("x-dxos-rollup", field.rollup());
+    }
+    if (field.copy() != null) {
+      schema.readOnly(true);
+      schema.nullable(true);
+      schema.addExtension("x-dxos-copy", field.copy());
     }
     return schema;
   }

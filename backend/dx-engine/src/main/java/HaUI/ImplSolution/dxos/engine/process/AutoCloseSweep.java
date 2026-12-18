@@ -68,17 +68,29 @@ public class AutoCloseSweep {
 
   void sweep() {
     for (Model model : registry.all()) {
+      if (registry.isRetired(model.name())) {
+        continue;
+      }
       for (Entity entity : model.entities().values()) {
         if (entity.process() != null && entity.process().autoClose() != null) {
-          close(model, entity);
+          for (int version : registry.versionsOf(model, entity)) {
+            Entity ruled = entity.withProcess(registry.rulesOf(model, entity, version).process());
+            if (ruled.process().autoClose() != null) {
+              close(model, ruled, version);
+            }
+          }
         }
       }
     }
   }
 
-  private void close(Model model, Entity entity) {
+  // Closes the records that run the given version of the rules, with the action those rules name.
+  private void close(Model model, Entity entity, int version) {
     ProcessFamily.Action action =
-        entity.process().definition().action(entity.process().autoCloseAction()).orElseThrow();
+        entity.process().definition().action(entity.process().autoCloseAction()).orElse(null);
+    if (action == null) {
+      return;
+    }
     String table = Sql.table(model, entity);
     double seconds = entity.process().autoClose().toSeconds();
     List<Long> due =
@@ -86,14 +98,15 @@ public class AutoCloseSweep {
             "SELECT t.id FROM "
                 + table
                 + " t WHERE "
-                + dueCondition(action)
+                + dueCondition(action, version)
                 + " ORDER BY t.id LIMIT "
                 + BATCH,
             Long.class,
             params(model, entity, action, seconds));
     for (long id : due) {
       try {
-        transaction.executeWithoutResult(status -> closeOne(model, entity, action, id, seconds));
+        transaction.executeWithoutResult(
+            status -> closeOne(model, entity, action, version, id, seconds));
       } catch (RuntimeException e) {
         log.warn(
             "Auto close of {}.{} record {} failed: {}",
@@ -107,20 +120,24 @@ public class AutoCloseSweep {
 
   // The record waits in a state the action leaves, it has every field the action requires, and it
   // entered that state longer ago than the auto_close time. Entering is the last history line that
-  // changed the status to the current one.
-  private static String dueCondition(ProcessFamily.Action action) {
+  // changed the status to the current one, or the reopening of a retired model if that came later.
+  private static String dueCondition(ProcessFamily.Action action, int version) {
     String states = action.from().stream().map(state -> "?").collect(Collectors.joining(", "));
     String required =
         action.require().isEmpty()
             ? ""
             : " AND NOT " + ProcessRules.missingCondition(action.require(), "t");
-    return "t.status IN ("
+    return "t.process_version = "
+        + version
+        + " AND t.status IN ("
         + states
         + ")"
         + required
-        + " AND (SELECT max(e.at) FROM engine.record_event e "
+        + " AND greatest((SELECT max(e.at) FROM engine.record_event e "
         + "WHERE e.model = ? AND e.entity = ? AND e.record_id = t.id AND e.to_status = t.status "
-        + "AND e.from_status IS DISTINCT FROM e.to_status) < now() - make_interval(secs => ?)";
+        + "AND e.from_status IS DISTINCT FROM e.to_status), "
+        + "(SELECT reopened_at FROM engine.model_reopened WHERE model = ?)) "
+        + "< now() - make_interval(secs => ?)";
   }
 
   private static Object[] params(
@@ -128,6 +145,7 @@ public class AutoCloseSweep {
     List<Object> params = new ArrayList<>(action.from());
     params.add(model.name());
     params.add(entity.name());
+    params.add(model.name());
     params.add(seconds);
     return params.toArray();
   }
@@ -135,7 +153,12 @@ public class AutoCloseSweep {
   // Locks the row and checks it again, so a record the owner has just taken the action on or sent
   // back is left alone.
   private void closeOne(
-      Model model, Entity entity, ProcessFamily.Action action, long id, double seconds) {
+      Model model,
+      Entity entity,
+      ProcessFamily.Action action,
+      int version,
+      long id,
+      double seconds) {
     List<Object> args = new ArrayList<>();
     args.add(id);
     args.addAll(List.of(params(model, entity, action, seconds)));
@@ -144,7 +167,7 @@ public class AutoCloseSweep {
             "SELECT t.id FROM "
                 + Sql.table(model, entity)
                 + " t WHERE t.id = ? AND "
-                + dueCondition(action)
+                + dueCondition(action, version)
                 + " FOR UPDATE OF t",
             Long.class,
             args.toArray());

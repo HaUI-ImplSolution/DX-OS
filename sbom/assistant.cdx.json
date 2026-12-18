@@ -3,9 +3,9 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
   "version": 1,
-  "serialNumber": "urn:uuid:ff6d9aa2-0856-461d-908f-5aaa36cdaf2d",
+  "serialNumber": "urn:uuid:05135b57-9c82-4de0-a483-9bcfb4b3831c",
   "metadata": {
-    "timestamp": "2026-12-14T13:10:55.644Z",
+    "timestamp": "2026-12-14T16:44:08.210Z",
     "tools": {
       "components": [
         {
@@ -232,8 +232,8 @@
     {
       "type": "library",
       "name": "jose",
-      "version": "6.2.18",
-      "bom-ref": "dxos-assistant@2.3.0|jose@6.2.18",
+      "version": "6.2.19",
+      "bom-ref": "dxos-assistant@2.3.0|jose@6.2.19",
       "author": "Filip Skokan",
       "description": "JWA, JWS, JWE, JWT, JWK, JWKS for Node.js, Browser, Cloudflare Workers, Deno, Bun, and other Web-interoperable runtimes",
       "licenses": [
@@ -244,7 +244,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/jose@6.2.18",
+      "purl": "pkg:npm/jose@6.2.19",
       "externalReferences": [
         {
           "url": "git+https://github.com/panva/jose.git",
@@ -262,12 +262,12 @@
           "comment": "as detected from PackageJson property \"bugs.url\""
         },
         {
-          "url": "https://registry.npmjs.org/jose/-/jose-6.2.18.tgz",
+          "url": "https://registry.npmjs.org/jose/-/jose-6.2.19.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "768578b61530824af27091f8c8b7aac13188219a611e5fa993b08f45eb8c2216219dc9a0cdd928f3931a086e184054f1a8c16bd7fa041f7dad66e28aa2f70312"
+              "content": "3674e12b374ae1d253510381a0c0746c5dd79b0e04b5b153a38c7378b6a807072e39d0550d070a077ffce835135a354c5e464e75aa99568d8e53a0e59614bef5"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -3124,7 +3124,7 @@
       "dependsOn": [
         "dxos-assistant@2.3.0|@fastify/swagger@9.9.5",
         "dxos-assistant@2.3.0|fastify@5.12.8",
-        "dxos-assistant@2.3.0|jose@6.2.18"
+        "dxos-assistant@2.3.0|jose@6.2.19"
       ]
     },
     {
@@ -3158,7 +3158,7 @@
       ]
     },
     {
-      "ref": "dxos-assistant@2.3.0|jose@6.2.18"
+      "ref": "dxos-assistant@2.3.0|jose@6.2.19"
     },
     {
       "ref": "dxos-assistant@2.3.0|fastify-plugin@6.0.1"

@@ -51,7 +51,7 @@ The backend sends a JSON `POST` with these fields:
 | `eventId` | The number of the history row, increasing; also in the header `X-Dxos-Event-Id` |
 | `model`, `entity`, `recordId` | Which record |
 | `webUrl` | The page of the record in the web interface, see [Links to the web interface](./EXTENSIONS_EN.md#links-to-the-dx-os-web-interface); absent when you run `dxos start --core` |
-| `action` | The action, for example `created`, `updated`, `deleted`, `assigned`, `due_soon`, `overdue`, `file_added`, `completion_skipped`, `auto_closed`, or the name of a workflow action |
+| `action` | The action, for example `created`, `updated`, `deleted`, `assigned`, `due_soon`, `overdue`, `file_added`, `lines_changed`, `completion_skipped`, `auto_closed`, or the name of a workflow action |
 | `fromStatus`, `toStatus` | The status before and after |
 | `actor`, `actorName` | The user id and the name of the person who acted, sent outside the system; `system` for an overdue row |
 | `at` | The time, in UTC |
@@ -189,7 +189,7 @@ These changes send a message of the kind `admin.event` with `eventId`, `kind`, `
 
 - `eventId` is the number of the row in the change log of the administration, increasing, and also in the header `X-Dxos-Event-Id`.
 - This number counts on its own, not in the same sequence as the `eventId` of the record history rows, so the receiver de-duplicates by the pair of message kind and `eventId`.
-- `kind` is `MODEL_APPLIED`, `MODEL_ROLLED_BACK`, `MODEL_RESUMED`, `MODEL_ABANDONED`, or the name of an audit action such as `USER_ROLE_GRANTED`.
+- `kind` is `MODEL_APPLIED`, `MODEL_ROLLED_BACK`, `MODEL_RESUMED`, `MODEL_ABANDONED`, `MODEL_RETIRED`, `MODEL_REOPENED`, `MODEL_REMOVED`, or the name of an audit action such as `USER_ROLE_GRANTED`.
 - A message of one model goes to the target of that model; account changes and a model that has been removed go to the default target.
 - Each change is written as a row whether or not there is a target; only when there is a target does that row enter the sending queue.
 

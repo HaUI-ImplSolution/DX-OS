@@ -44,6 +44,7 @@ public final class ModelDiff {
   public enum Rule {
     REQUIRED,
     REQUIRED_WHEN,
+    VALID_WHEN,
     UNIQUE,
     OPTIONS,
     ELEMENTS,
@@ -243,7 +244,8 @@ public final class ModelDiff {
 
   private void addField(Entity entity, Field field) {
     boolean code = field.type() == FieldType.CODE;
-    Level level = field.required() || code ? Level.MIGRATION : Level.SAFE;
+    boolean filled = field.required() && field.type() != FieldType.FILE;
+    Level level = filled || code ? Level.MIGRATION : Level.SAFE;
     changes.add(
         new Change(
             level,
@@ -251,7 +253,7 @@ public final class ModelDiff {
             entity.name(),
             field.name(),
             code ? "Existing records receive a code" : null));
-    if (field.required() && field.defaultValue() == null) {
+    if (filled && field.defaultValue() == null) {
       checks.add(new RowCheck(entity.name(), field.name(), null, Rule.NEW_REQUIRED, List.of()));
     }
     if (field.requiredWhen() != null) {
@@ -297,7 +299,9 @@ public final class ModelDiff {
     if (field.type() == FieldType.CODE && !Objects.equals(before.format(), field.format())) {
       changes.add(new Change(Level.SAFE, "CHANGE_FORMAT", entity.name(), name, field.format()));
     }
-    if (field.required() && !before.required()) {
+    if (field.required() && !before.required() && field.type() == FieldType.FILE) {
+      changes.add(new Change(Level.SAFE, "ADD_REQUIRED", entity.name(), name, null));
+    } else if (field.required() && !before.required()) {
       changes.add(new Change(Level.MIGRATION, "ADD_REQUIRED", entity.name(), name, null));
       checks.add(new RowCheck(entity.name(), name, column, Rule.REQUIRED, List.of()));
     } else if (before.required() && !field.required()) {
@@ -356,6 +360,49 @@ public final class ModelDiff {
       if (added) {
         checks.add(new RowCheck(entity.name(), name, column, Rule.REQUIRED_WHEN, List.of()));
       }
+    }
+    if (!Objects.equals(before.validWhen(), field.validWhen())) {
+      boolean added = field.validWhen() != null;
+      changes.add(
+          new Change(
+              added ? Level.MIGRATION : Level.SAFE,
+              added ? "CHANGE_VALID_WHEN" : "DROP_VALID_WHEN",
+              entity.name(),
+              name,
+              null));
+      if (added) {
+        checks.add(new RowCheck(entity.name(), name, column, Rule.VALID_WHEN, List.of()));
+      }
+    }
+    if (!Objects.equals(before.formula(), field.formula())) {
+      boolean added = field.formula() != null;
+      changes.add(
+          new Change(
+              added ? Level.MIGRATION : Level.SAFE,
+              added ? "CHANGE_FORMULA" : "DROP_FORMULA",
+              entity.name(),
+              name,
+              field.formula() == null ? null : field.formula().text()));
+    }
+    if (!Objects.equals(before.rollup(), field.rollup())) {
+      boolean added = field.rollup() != null;
+      changes.add(
+          new Change(
+              added ? Level.MIGRATION : Level.SAFE,
+              added ? "CHANGE_ROLLUP" : "DROP_ROLLUP",
+              entity.name(),
+              name,
+              field.rollup() == null ? null : field.rollup().text()));
+    }
+    if (!Objects.equals(before.copy(), field.copy())) {
+      boolean added = field.copy() != null;
+      changes.add(
+          new Change(
+              Level.SAFE,
+              added ? "CHANGE_COPY" : "DROP_COPY",
+              entity.name(),
+              name,
+              field.copy() == null ? null : field.copy().text()));
     }
     if (!Objects.equals(before.label(), field.label())) {
       changes.add(new Change(Level.SAFE, "CHANGE_LABEL", entity.name(), name, field.label()));
@@ -455,6 +502,9 @@ public final class ModelDiff {
     compareAccess(old, entity);
     if (!Objects.equals(old.ownerVia(), entity.ownerVia())) {
       changes.add(new Change(Level.SAFE, "CHANGE_OWNER_VIA", entity.name(), null, null));
+    }
+    if (old.addsAfterClose() != entity.addsAfterClose()) {
+      changes.add(new Change(Level.SAFE, "CHANGE_AFTER_CLOSE", entity.name(), null, null));
     }
     if (!Objects.equals(old.label(), entity.label())) {
       changes.add(new Change(Level.SAFE, "CHANGE_LABEL", entity.name(), null, entity.label()));
@@ -567,35 +617,15 @@ public final class ModelDiff {
     }
   }
 
-  // The states and actions of a process. A change of the steps cannot reach records that are
-  // still moving through it, so it is refused while there are any; labels, the roles of an action
-  // and the fields it requires apply at once. A record that is finished stays finished, so a final
-  // state that stops being final cannot hold rows: their process has ended and no action could
-  // move them again.
+  // The states and actions of a process. A change of the steps reaches the records created after
+  // it; the records that are open finish the steps they started with. Labels, the roles of an
+  // action and the fields it requires apply at once.
   private void compareFlow(Entity entity, Process before, Process after) {
     ProcessFamily was = before.definition();
     ProcessFamily now = after.definition();
     if (!was.sameFlowAs(now)) {
       changes.add(
           new Change(Level.SAFE, "CHANGE_FLOW", entity.name(), null, flowSummary(was, now)));
-      Set<String> reopened =
-          was.states().stream()
-              .filter(ProcessFamily.State::terminal)
-              .map(ProcessFamily.State::name)
-              .collect(Collectors.toCollection(LinkedHashSet::new));
-      now.states().stream()
-          .filter(ProcessFamily.State::terminal)
-          .forEach(state -> reopened.remove(state.name()));
-      checks.add(
-          new RowCheck(
-              entity.name(),
-              "status",
-              "status",
-              Rule.OPTIONS,
-              now.states().stream()
-                  .map(ProcessFamily.State::name)
-                  .filter(name -> !reopened.contains(name))
-                  .toList()));
     } else if (!was.equals(now)) {
       List<String> details = new ArrayList<>();
       for (ProcessFamily.Action action : now.actions()) {
@@ -645,6 +675,12 @@ public final class ModelDiff {
     }
     if (!Objects.equals(before.check(), after.check())) {
       parts.add("check");
+    }
+    if (!Objects.equals(before.byField(), after.byField())) {
+      parts.add("by_field " + before.byField() + " -> " + after.byField());
+    }
+    if (!before.approvals().equals(after.approvals())) {
+      parts.add("approvals " + before.approvals() + " -> " + after.approvals());
     }
     if (!parts.isEmpty()) {
       details.add(after.name() + ": " + String.join(", ", parts));

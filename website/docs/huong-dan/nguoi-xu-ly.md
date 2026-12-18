@@ -72,6 +72,7 @@ Gợi ý có thể sai, nên đối chiếu nội dung hồ sơ trước khi xá
 - **Thống kê:** mở ở mục **Thống kê** trên menu, chọn loại hồ sơ; bấm một con số mở danh sách tương ứng.
   Trang nêu số hồ sơ theo trạng thái và đơn vị, thời gian xử lý trung bình, và tỉ lệ đóng đúng hạn khi nghiệp vụ có hạn; mục Báo cáo theo trường gộp hồ sơ theo một trường hoặc theo tháng và tính số lượng, tổng hay trung bình của một trường số.
 - **Xuất CSV:** xuất danh sách ra tệp mà bảng tính đọc được, đúng phần bạn được quyền thấy.
+  Hồ sơ có bảng dòng thì chọn được xuất kèm dòng, mỗi dòng một hàng.
 - **Lịch:** với nghiệp vụ đặt chỗ, các lượt đặt theo ngày và theo tài nguyên.
 
 ## Quy tắc không lách được

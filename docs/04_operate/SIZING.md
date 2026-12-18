@@ -34,6 +34,12 @@ p99 chỉ được báo cáo, không dùng để quyết đạt hay không.
   - APISIX: 384 MB.
   - SeaweedFS và monitor: 256 MB.
   - Frontend và portal: 32 MB.
+
+> [!WARNING]
+> Gateway chạy một worker cho mỗi nhân của máy, kể cả khi container bị ghim vào ít nhân hơn.
+> APISIX 3.21 đạt đỉnh khoảng 470 MiB ở 100 kết nối trên máy 12 nhân và khoảng 116 MiB khi chạy 2 worker, nên mức 384 MB không đủ cho máy 12 nhân.
+> Các số đo bên dưới lấy trên APISIX 3.11.
+
 - Mô hình đo có một thực thể `ticket` với họ quy trình `work_item`, 10 người nộp và 5 người xử lý.
 - Mỗi người dùng ảo lặp: tạo hồ sơ, liệt kê hồ sơ đang mở có lọc, thực hiện hành động đầu tiên của quy trình, đọc lịch sử, liệt kê hồ sơ của mình.
 - Trước mỗi mức đồng thời, dữ liệu được đưa về đúng 10.000 hồ sơ; mỗi mức làm nóng 30 giây rồi đo 60 giây.

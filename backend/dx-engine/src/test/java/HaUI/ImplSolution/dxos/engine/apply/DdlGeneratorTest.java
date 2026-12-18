@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import HaUI.ImplSolution.dxos.model.FieldType;
 import HaUI.ImplSolution.dxos.model.Model;
 import HaUI.ImplSolution.dxos.model.ModelParser;
+import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
@@ -55,6 +56,19 @@ class DdlGeneratorTest {
     assertTrue(
         ddl.contains(
             "assignee TEXT, decided_by TEXT, decided_at TIMESTAMPTZ, handle_by TIMESTAMPTZ"));
+  }
+
+  @Test
+  void theStatusConstraintAlsoAcceptsTheStatusesThatRowsStillHold() {
+    Model model = model("      a: {type: text}\n", "    process: {family: approval, handler: A}\n");
+
+    String ddl =
+        DdlGenerator.desiredState(model, Map.of(), Map.of("item", List.of("old", "approved")));
+
+    assertTrue(ddl.contains("'submitted'"), ddl);
+    assertTrue(ddl.contains("'old'"), ddl);
+    assertEquals(1, ddl.split("'approved'", -1).length - 1, "no status is listed twice");
+    assertTrue(ddl.contains("process_version INTEGER NOT NULL"));
   }
 
   @Test

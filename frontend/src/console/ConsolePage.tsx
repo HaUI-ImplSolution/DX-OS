@@ -168,12 +168,16 @@ function FullConsole() {
   }, [refresh]);
 
   // What waits for an answer while the editor holds changes that are not applied.
-  const [pending, setPending] = useState<{ content: string; label: string; draft: EditedDraft | null; running: { model: string; version: number } | null } | null>(null);
+  const [pending, setPending] = useState<{ content: string; label: string; draft: EditedDraft | null; running: { model: string; version: number } | null; scenario: string | null } | null>(null);
+
+  // The scenario of the template in the editor, kept with the draft or the model it becomes.
+  const [scenario, setScenario] = useState<string | null>(null);
 
   // The running version the file in the editor was opened from.
   const [base, setBase] = useState<{ model: string; version: number } | null>(null);
 
-  const open = (content: string, label: string, from: EditedDraft | null, running: { model: string; version: number } | null = null) => {
+  const open = (content: string, label: string, from: EditedDraft | null, running: { model: string; version: number } | null = null, tested: string | null = null) => {
+    setScenario(tested);
     setBase(running);
     setDraft(from);
     baselineRef.current = content;
@@ -183,9 +187,9 @@ function FullConsole() {
   };
 
   // Opening a model or a template replaces the text; the editor asks first when that would lose changes.
-  const edit = (content: string, label: string, from: EditedDraft | null = null, running: { model: string; version: number } | null = null) => {
-    if (textRef.current === baselineRef.current) open(content, label, from, running);
-    else setPending({ content, label, draft: from, running });
+  const edit = (content: string, label: string, from: EditedDraft | null = null, running: { model: string; version: number } | null = null, tested: string | null = null) => {
+    if (textRef.current === baselineRef.current) open(content, label, from, running, tested);
+    else setPending({ content, label, draft: from, running, scenario: tested });
   };
 
   const [keeping, setKeeping] = useState(false);
@@ -200,10 +204,10 @@ function FullConsole() {
     setKeeping(true);
     setUnkept([]);
     try {
-      const kept = draft ? await saveDraft(draft.id, textRef.current, draft.revision) : await createDraft(textRef.current, writtenOn(textRef.current, base));
+      const kept = draft ? await saveDraft(draft.id, textRef.current, draft.revision) : await createDraft(textRef.current, writtenOn(textRef.current, base), scenario ?? undefined);
       setNote(t("Đã lưu bản nháp #{id}", { id: kept.id }));
       setRefresh((value) => value + 1);
-      open(pending.content, pending.label, pending.draft, pending.running);
+      open(pending.content, pending.label, pending.draft, pending.running, pending.scenario);
       setPending(null);
     } catch (e) {
       setUnkept(e instanceof ApiError && Array.isArray(e.data) ? (e.data as string[]) : [e instanceof Error ? e.message : t("Không xử lý được")]);
@@ -297,7 +301,7 @@ function FullConsole() {
         />
       )}
       {schema && section === "models/templates" && (
-        <TemplatesTab templates={templates} onUse={(template) => edit(template.content, t("Mẫu {name}", { name: template.name }))} />
+        <TemplatesTab templates={templates} onUse={(template) => edit(template.content, t("Mẫu {name}", { name: template.name }), null, null, template.scenario)} />
       )}
       {/* Kept while another page of the console shows, so the conversation is still there after a review. */}
       {schema && chat?.enabled && (
@@ -324,6 +328,7 @@ function FullConsole() {
             leave(`/console/drafts?draft=${id}`);
           }}
           base={base}
+          scenario={scenario}
           onText={setText}
           onApplied={(message) => {
             baselineRef.current = textRef.current;
@@ -380,7 +385,7 @@ function FullConsole() {
             color="warning"
             disabled={keeping}
             onClick={() => {
-              if (pending) open(pending.content, pending.label, pending.draft, pending.running);
+              if (pending) open(pending.content, pending.label, pending.draft, pending.running, pending.scenario);
               dismiss();
             }}
           >

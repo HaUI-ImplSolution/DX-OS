@@ -110,8 +110,8 @@ class EscalationSweepTest {
       if (zone.equals("UTC")) {
         jdbc.execute(DdlGenerator.desiredState(model, Map.of()));
         jdbc.execute(
-            "INSERT INTO ticket (created_by, handle_by) VALUES ('t', now() - interval '5 hours'),"
-                + " ('t', now() - interval '30 minutes')");
+            "INSERT INTO ticket (created_by, process_version, handle_by) VALUES ('t', 1, now() - interval '5 hours'),"
+                + " ('t', 1, now() - interval '30 minutes')");
       }
       List<Map<String, Object>> rows =
           new EscalationSweep(jdbc, null, null, null, null, null)

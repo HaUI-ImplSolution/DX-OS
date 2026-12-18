@@ -229,6 +229,12 @@ def main():
     rt.check("T8-08 inbox puts overdue first, then the newest record before older ones",
              order[:3] == [newer, latest, older] and body["data"]["items"][0]["overdue"] is True, str(order))
 
+    kc.api(admin, "POST", "/models/desk8/retire")
+    status, body = kc.api(agent2, "GET", "/inbox?size=100")
+    rt.check("T8-08 records of a retired model wait for nobody",
+             status == 200 and not [item for item in body["data"]["items"] if item["model"] == "desk8"], f"{status} {body}")
+    kc.api(admin, "POST", "/models/desk8/reopen")
+
     # T8-09: the counts of an entity agree with its list and stay inside what the caller may read.
     def counts_match(token):
         status, stats = kc.api(token, "GET", f"{TICKETS}/stats")

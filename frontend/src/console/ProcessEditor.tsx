@@ -138,15 +138,12 @@ export default function ProcessEditor({
 
   const changeState = (row: StateRow, changes: Rec) =>
     setProcess({ states: writeSpec(rec(process.states), row.name, { label: row.label, terminal: row.terminal, ...changes }, stateBase(row.name)) });
-  const changeAction = (row: ActionRow, changes: Rec) =>
-    setProcess({
-      actions: writeSpec(
-        rec(process.actions),
-        row.name,
-        { label: row.label, from: row.from, to: row.to, by: row.by, role: row.by === "owner" ? [] : row.role, needs_note: row.needsNote, require: row.require, when: row.when, ...changes },
-        actionBase(row.name),
-      ),
-    });
+  // The person named in a field and the parties that must agree belong to the handler, so they go once the actor changes to the owner.
+  const changeAction = (row: ActionRow, changes: Rec) => {
+    const spec: Rec = { label: row.label, from: row.from, to: row.to, by: row.by, role: row.role, needs_note: row.needsNote, require: row.require, when: row.when, by_field: row.byField, approvals: row.approvals, ...changes };
+    if (spec.by === "owner") Object.assign(spec, { role: [], by_field: "", approvals: [] });
+    setProcess({ actions: writeSpec(rec(process.actions), row.name, spec, actionBase(row.name)) });
+  };
   const setStateSpec = (name: string, spec: Rec | null | undefined) => setProcess({ states: writeSpec(rec(process.states), name, spec) });
   const setActionSpec = (name: string, spec: Rec | null | undefined) => setProcess({ actions: writeSpec(rec(process.actions), name, spec) });
 
@@ -358,7 +355,7 @@ export default function ProcessEditor({
     return (
       <Group
         title={t("Trạng thái")}
-        hint={t("Mỗi hồ sơ ở một trạng thái. Sửa nhãn, thêm trạng thái mới hoặc bỏ trạng thái của mẫu. Đổi các mục này khi còn hồ sơ đang xử lý sẽ bị từ chối.")}
+        hint={t("Mỗi hồ sơ ở một trạng thái. Sửa nhãn, thêm trạng thái mới hoặc bỏ trạng thái của mẫu. Hồ sơ đang xử lý chạy nốt theo luật cũ, hồ sơ mới theo luật mới.")}
         action={
           <Button size="small" startIcon={<AddIcon />} onClick={() => setStateSpec(uniqueName("trang_thai_moi", states.map((state) => state.name)), { label: t("Trạng thái mới") })}>
             {t("Thêm trạng thái")}
@@ -443,7 +440,8 @@ export default function ProcessEditor({
             names={actions.map((action) => action.name)}
             live={live}
             roleNames={roleNames}
-            fieldKeys={fieldKeys.filter((key) => rec(fields[key]).type !== "file")}
+            fieldKeys={fieldKeys}
+            userFieldKeys={fieldKeys.filter((key) => rec(fields[key]).type === "user")}
             stateName={stateName}
             onChange={(changes) => changeAction(current, changes)}
             onRename={(to) => renameStep("actions", current.name, to)}
@@ -756,6 +754,7 @@ function ActionDetail({
   live,
   roleNames,
   fieldKeys,
+  userFieldKeys,
   stateName,
   onChange,
   onRename,
@@ -768,6 +767,7 @@ function ActionDetail({
   live: StateRow[];
   roleNames: string[];
   fieldKeys: string[];
+  userFieldKeys: string[];
   stateName: (name: string) => string;
   onChange: (changes: Rec) => void;
   onRename: (to: string) => void;
@@ -852,7 +852,7 @@ function ActionDetail({
               />
             </Wide>
           </FormGrid>
-          <Advanced key={row.name} label={t("Điều kiện thực hiện")} open={row.role.length > 0 || row.require.length > 0 || row.when !== ""}>
+          <Advanced key={row.name} label={t("Điều kiện thực hiện")} open={row.role.length > 0 || row.require.length > 0 || row.when !== "" || row.byField !== "" || row.approvals.length > 0}>
             <FormGrid>
               {row.by === "handler" && (
                 <Autocomplete
@@ -876,6 +876,39 @@ function ActionDetail({
                 renderInput={(inputParams) => <TextField variant="outlined" {...inputParams} label={t("Bắt buộc điền trường")} sx={DENSE} />}
                 onChange={(_, items) => onChange({ require: items })}
               />
+              {row.by === "handler" && row.approvals.length === 0 && (
+                <TextField
+                  variant="outlined"
+                  select
+                  size="small"
+                  fullWidth
+                  label={t("Chỉ người trong trường")}
+                  value={row.byField}
+                  helperText={userFieldKeys.length === 0 ? t("Hồ sơ chưa có trường kiểu người dùng") : t("Chỉ người ghi trong trường mới thực hiện; để trống thì cả vai trò")}
+                  sx={DENSE}
+                  onChange={(event) => onChange({ by_field: event.target.value })}
+                >
+                  <MenuItem value="">{t("Không chọn")}</MenuItem>
+                  {userFieldKeys.map((key) => (
+                    <MenuItem key={key} value={key}>
+                      {key}
+                    </MenuItem>
+                  ))}
+                </TextField>
+              )}
+              {row.by === "handler" && row.byField === "" && (
+                <Autocomplete
+                  multiple
+                  size="small"
+                  options={[...roleNames, ...userFieldKeys.map((key) => `field:${key}`)]}
+                  value={row.approvals}
+                  renderTags={chips((item) => item)}
+                  renderInput={(inputParams) => (
+                    <TextField variant="outlined" {...inputParams} label={t("Các bên cùng đồng ý")} helperText={t("Từ hai bên: vai trò hoặc field:trường; hồ sơ chuyển khi đủ")} sx={DENSE} />
+                  )}
+                  onChange={(_, items) => onChange({ approvals: items })}
+                />
+              )}
               {row.by === "handler" && (
                 <TextField
                   variant="outlined"

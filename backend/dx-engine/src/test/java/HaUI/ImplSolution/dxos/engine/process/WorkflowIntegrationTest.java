@@ -6,8 +6,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -31,6 +35,7 @@ import HaUI.ImplSolution.dxos.engine.event.RecordEventPublisher;
 import HaUI.ImplSolution.dxos.engine.exception.ModelValidationException;
 import HaUI.ImplSolution.dxos.engine.files.AttachmentCleaner;
 import HaUI.ImplSolution.dxos.engine.registry.ModelRegistry;
+import HaUI.ImplSolution.dxos.engine.registry.RecordRules;
 import HaUI.ImplSolution.dxos.model.Model;
 import HaUI.ImplSolution.dxos.model.ModelParser;
 import java.time.Clock;
@@ -111,6 +116,7 @@ class WorkflowIntegrationTest {
   private static Model.Entity request;
   private static Model.Entity ticket;
   private static DataService data;
+  private static ModelRegistry registry;
   private static OverdueSweep overdue;
   private static AutoCloseSweep autoClose;
 
@@ -187,10 +193,16 @@ class WorkflowIntegrationTest {
 
     DataSourceTransactionManager transactions = new DataSourceTransactionManager(source);
     transaction = new TransactionTemplate(transactions);
-    ModelRegistry registry = mock(ModelRegistry.class);
+    registry = mock(ModelRegistry.class);
     when(registry.require("desk")).thenReturn(model);
     when(registry.find("desk")).thenReturn(Optional.of(model));
     when(registry.all()).thenReturn(List.of(model));
+    when(registry.rulesOf(any(), any(), anyInt()))
+        .thenAnswer(
+            call ->
+                new RecordRules(
+                    call.getArgument(0), ((Model.Entity) call.getArgument(1)).process()));
+    when(registry.versionsOf(any(), any())).thenReturn(Set.of(0));
     JobLock lock = mock(JobLock.class);
     when(lock.runIfFree(anyString(), any()))
         .thenAnswer(
@@ -237,7 +249,7 @@ class WorkflowIntegrationTest {
             USER,
             process,
             new ProcessRules(),
-            new BookingGuard(jdbc),
+            new BookingGuard(jdbc, new OpenRecords(jdbc, registry)),
             events,
             mock(KeycloakAdminClient.class),
             mock(AttachmentCleaner.class),
@@ -245,6 +257,7 @@ class WorkflowIntegrationTest {
             new RecordCodes(new NamedParameterJdbcTemplate(source), clock),
             deadlines,
             new WebLinks("", "core"),
+            registry,
             transactions);
   }
 
@@ -323,6 +336,51 @@ class WorkflowIntegrationTest {
     return tx(() -> data.events(model, entity, id)).stream()
         .map(line -> (String) line.get("action"))
         .toList();
+  }
+
+  @Test
+  void aRecordKeepsTheDeadlineOfTheRulesItWasCreatedUnder() {
+    Model changed =
+        ModelParser.parse(
+            YAML.replace(
+                "process: {family: approval, handler: OFFICER, deadline: 48h}",
+                "process: {family: approval, handler: OFFICER, deadline: 8h}"));
+    Model.Entity newer = changed.entities().get("request");
+    long older = submit("NORTH");
+
+    when(registry.processVersion(any(), any())).thenReturn(2);
+    when(registry.versionsOf(any(), any())).thenReturn(Set.of(0, 2));
+    doReturn(new RecordRules(changed, newer.process())).when(registry).rulesOf(any(), any(), eq(2));
+    try {
+      long fresh =
+          id(
+              tx(
+                  () ->
+                      data.create(
+                          model,
+                          newer,
+                          new LinkedHashMap<>(Map.of("title", "T", "department", "NORTH")))));
+
+      Map<String, Object> first = tx(() -> data.get(model, request, older));
+      Map<String, Object> second = tx(() -> data.get(model, newer, fresh));
+      assertEquals(0, first.get("process_version"));
+      assertEquals(2, second.get("process_version"));
+      long hours =
+          java.time.Duration.between(
+                  (java.time.Instant) second.get("handle_by"),
+                  (java.time.Instant) first.get("handle_by"))
+              .toHours();
+      assertTrue(
+          hours >= 39 && hours <= 40, "the older record keeps 48 hours, the newer 8: " + hours);
+
+      officer("north", "NORTH");
+      assertEquals(2L, tx(() -> data.countWaiting(model, request)));
+      assertEquals("approved", act(request, older, "approve", null).get("status"));
+      assertEquals("approved", act(newer, fresh, "approve", null).get("status"));
+    } finally {
+      when(registry.processVersion(any(), any())).thenReturn(0);
+      when(registry.versionsOf(any(), any())).thenReturn(Set.of(0));
+    }
   }
 
   @Test

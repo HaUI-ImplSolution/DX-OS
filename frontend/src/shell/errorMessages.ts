@@ -35,6 +35,7 @@ const REASON_MESSAGES: Record<string, string> = {
   WRONG_STATE: t("Hồ sơ không thực hiện được thao tác này ở trạng thái hiện tại"),
   CONDITION_NOT_MET: t("Hồ sơ chưa đạt điều kiện của hành động này"),
   ASSIGNED_TO_OTHER: t("Hồ sơ đang được giao cho người khác"),
+  MODEL_RETIRED: t("Mô hình đã ngừng dùng, liên hệ quản trị viên để mở lại."),
   MODEL_VERSION_CHANGED: t("Mô hình vừa được đổi, hãy tải lại trang rồi thử lại"),
   RECORD_CLOSED: t("Hồ sơ đã đóng, không thay đổi được"),
   SLOT_TAKEN: t("Tài nguyên đã có người đặt trong khung giờ này"),

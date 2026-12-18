@@ -10,6 +10,10 @@ import HaUI.ImplSolution.dxos.core.api.exception.ResourceNotFoundException;
 import HaUI.ImplSolution.dxos.core.api.scheduling.JobLock;
 import HaUI.ImplSolution.dxos.engine.apply.ApplyService;
 import HaUI.ImplSolution.dxos.engine.apply.ModelDiff;
+import HaUI.ImplSolution.dxos.engine.trial.ScenarioRunner;
+import HaUI.ImplSolution.dxos.model.ModelException;
+import HaUI.ImplSolution.dxos.model.ModelParser;
+import HaUI.ImplSolution.dxos.model.ScenarioParser;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
@@ -49,13 +53,26 @@ public class ModelDraftService {
       String closedByName,
       Instant closedAt,
       Integer appliedVersion,
-      String content) {}
+      String content,
+      String scenario) {}
 
   // base is the version the file was written on; left out, the version that runs now.
-  public record NewDraft(String content, String source, String request, Integer base) {}
+  // scenario is the Arazzo file that tests the model; left out, the draft has none.
+  public record NewDraft(
+      String content, String source, String request, Integer base, String scenario) {
+    public NewDraft(String content, String source, String request, Integer base) {
+      this(content, source, request, base, null);
+    }
+  }
 
   // revision is the revision that was read. base and request left out keep what the draft has.
-  public record ChangedDraft(String content, String request, Integer base, Integer revision) {}
+  // scenario left out keeps the one the draft has; an empty text removes it.
+  public record ChangedDraft(
+      String content, String request, Integer base, Integer revision, String scenario) {
+    public ChangedDraft(String content, String request, Integer base, Integer revision) {
+      this(content, request, base, revision, null);
+    }
+  }
 
   private static final String OPEN = "open";
   private static final Set<String> STATUSES = Set.of(OPEN, "applied", "discarded");
@@ -141,8 +158,8 @@ public class ModelDraftService {
         Objects.requireNonNull(
             jdbc.queryForObject(
                 "INSERT INTO engine.model_draft (model, content, base_version, source, request, "
-                    + "created_by, created_by_name, updated_by_name) "
-                    + "VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING id",
+                    + "created_by, created_by_name, updated_by_name, scenario) "
+                    + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id",
                 Long.class,
                 model,
                 draft.content(),
@@ -151,7 +168,10 @@ public class ModelDraftService {
                 request(draft.request()),
                 actor.id(),
                 actor.name(),
-                actor.name()));
+                actor.name(),
+                draft.scenario() == null
+                    ? inherited(model, current)
+                    : scenario(draft.content(), draft.scenario())));
     return audited("MODEL_DRAFT_CREATED", get(id));
   }
 
@@ -173,12 +193,16 @@ public class ModelDraftService {
           }
           jdbc.update(
               "UPDATE engine.model_draft SET content = ?, base_version = ?, request = ?, "
-                  + "revision = revision + 1, updated_by_name = ?, updated_at = now() WHERE id = ?",
+                  + "scenario = ?, revision = revision + 1, updated_by_name = ?, "
+                  + "updated_at = now() WHERE id = ?",
               change.content(),
               change.base() == null
                   ? draft.baseVersion()
                   : base(change.base(), draft.currentVersion()),
               change.request() == null ? draft.request() : request(change.request()),
+              change.scenario() == null
+                  ? draft.scenario()
+                  : scenario(change.content(), change.scenario()),
               actor.name(),
               id);
           return audited("MODEL_DRAFT_UPDATED", get(id));
@@ -213,7 +237,7 @@ public class ModelDraftService {
                 "DRAFT_STALE");
           }
           ApplyService.Applied applied =
-              models.apply(draft.content(), actor, draft.baseVersion(), accept);
+              models.apply(draft.content(), actor, draft.baseVersion(), accept, draft.scenario());
           close(id, "applied", applied.version(), actor);
           audited("MODEL_DRAFT_APPLIED", get(id));
           return applied;
@@ -274,6 +298,21 @@ public class ModelDraftService {
             model));
   }
 
+  // The scenario of the running version, taken over by a new draft that brings none. It is taken as
+  // it is: one that no longer fits the draft shows when it is run.
+  private String inherited(String model, int version) {
+    return jdbc
+        .queryForList(
+            "SELECT scenario FROM engine.model_version WHERE model = ? AND version = ?",
+            String.class,
+            model,
+            version)
+        .stream()
+        .filter(Objects::nonNull)
+        .findFirst()
+        .orElse(null);
+  }
+
   private static int base(Integer asked, int current) {
     if (asked == null) {
       return current;
@@ -329,7 +368,27 @@ public class ModelDraftService {
         row.getString("closed_by_name"),
         instant(row.getTimestamp("closed_at")),
         row.getObject("applied_version", Integer.class),
-        withContent ? row.getString("content") : null);
+        withContent ? row.getString("content") : null,
+        withContent ? row.getString("scenario") : null);
+  }
+
+  // The scenario to keep: null when there is none, and refused when it cannot be read or does
+  // not fit the model.
+  private static String scenario(String content, String scenario) {
+    // Empty is kept apart from none: applying such a draft removes the scenario of the model.
+    if (scenario == null || scenario.isBlank()) {
+      return scenario == null ? null : "";
+    }
+    try {
+      List<String> problems =
+          ScenarioRunner.problems(ModelParser.parse(content), ScenarioParser.parse(scenario));
+      if (!problems.isEmpty()) {
+        throw new IllegalArgumentException("The scenario does not fit the model: " + problems);
+      }
+    } catch (ModelException e) {
+      throw new IllegalArgumentException("The scenario cannot be used: " + e.getMessage());
+    }
+    return scenario;
   }
 
   private static Instant instant(Timestamp time) {

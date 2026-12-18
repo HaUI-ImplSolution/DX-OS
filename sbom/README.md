@@ -10,7 +10,7 @@ Giấy phép của từng thành phần ở [`DEPENDENCIES.txt`](../DEPENDENCIES
 |---|---|
 | `backend.cdx.json` | Maven, `backend` (gốc `dx-os-parent`, cả bốn module `dx-model`, `dx-core`, `dx-engine`, `dx-monitor`) |
 | `frontend.cdx.json` | npm, `frontend` |
-| `website.cdx.json` | npm, `website` (trang tài liệu) |
+| `website.cdx.json` | npm, `website` (trang tài liệu), thêm mã mà RapiDoc mang sẵn trong tệp của nó |
 | `assistant.cdx.json` | npm, `assistant` |
 | `authoring.cdx.json` | npm, `authoring`, thêm mã mà gói MCP mang sẵn trong tệp của nó |
 
@@ -30,8 +30,9 @@ cp target/backend.cdx.json ../sbom/
 # Frontend
 cd frontend && npx @cyclonedx/cyclonedx-npm --omit dev --output-format JSON --output-file ../sbom/frontend.cdx.json
 
-# Website
+# Website: api-viewer.mjs thêm mã nhúng của RapiDoc
 cd website && npx @cyclonedx/cyclonedx-npm --omit dev --output-format JSON --output-file ../sbom/website.cdx.json
+node scripts/api-viewer.mjs sbom ../sbom/website.cdx.json
 
 # Assistant
 cd assistant && npx @cyclonedx/cyclonedx-npm --omit dev --output-format JSON --output-file ../sbom/assistant.cdx.json
@@ -52,6 +53,7 @@ Backend sinh lại bằng Maven vì `pom.xml` không ghi phiên bản của các
 | `docs/05_reference/DEPENDENCY_INVENTORY.md` liệt kê mọi gói của lockfile, của Maven, action và công cụ, mỗi gói có giấy phép OSI hoặc ngoại lệ có lý do | `.github/scripts/check_license_inventory.py check`, job `Check licenses` của `Compliance` (npm) và `Scan backend SBOM` của `Dependencies` (Maven, thêm `--maven`) | Mỗi pull request |
 | SBOM của `frontend` và `website` khớp tệp khóa | `.github/scripts/check_sbom_fresh.py`, job `Check SBOMs against lockfiles` của `Compliance` | Mỗi pull request |
 | SBOM của `assistant` khớp tệp khóa | `.github/scripts/check_sbom_fresh.py`, job `Test the assistant` của `Assistant` | Khi đổi `assistant/` |
+| Danh sách mã nhúng của RapiDoc khớp tệp thông báo của gói đã cài | `website/scripts/api-viewer.mjs check`, job `Check SBOMs against lockfiles` của `Compliance` | Mỗi pull request |
 | SBOM của `authoring` khớp tệp khóa; danh sách mã nhúng khớp sourcemap của gói đã cài | `check_sbom_fresh.py` và `authoring/scripts/bundled.mjs check`, job `Test model authoring` của `Authoring` | Khi đổi `authoring/` |
 | SBOM của `backend` khớp các gói Maven đã giải | `check_sbom_fresh.py`, job `Scan backend SBOM` của workflow `Dependencies`, sinh lại SBOM rồi so | Khi file khai báo đổi và mỗi tuần |
 | Lỗ hổng HIGH hoặc CRITICAL đã có bản vá chặn CI | Trivy, job `Scan dependencies` và `Scan backend SBOM` của `Dependencies` | Khi file khai báo đổi và mỗi tuần |

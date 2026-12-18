@@ -8,6 +8,7 @@ import HaUI.ImplSolution.dxos.engine.event.CompletionHandler;
 import HaUI.ImplSolution.dxos.engine.event.Outbox;
 import HaUI.ImplSolution.dxos.engine.event.OverdueSweep;
 import HaUI.ImplSolution.dxos.engine.registry.ModelRegistry;
+import HaUI.ImplSolution.dxos.engine.registry.RecordRules;
 import HaUI.ImplSolution.dxos.model.Completion;
 import HaUI.ImplSolution.dxos.model.Model;
 import HaUI.ImplSolution.dxos.model.Model.Entity;
@@ -37,6 +38,7 @@ public class RecordStatus {
   private final EventLog events;
   private final OverdueSweep overdue;
   private final Deadlines deadlines;
+  private final Approvals approvals;
 
   public RecordStatus(
       JdbcTemplate jdbc,
@@ -45,6 +47,7 @@ public class RecordStatus {
       EventLog events,
       OverdueSweep overdue,
       Deadlines deadlines) {
+    this.approvals = new Approvals(jdbc);
     this.jdbc = jdbc;
     this.registry = registry;
     this.outbox = outbox;
@@ -64,10 +67,12 @@ public class RecordStatus {
   // while the record waits for one. A deadline that has passed without a line in the history gets
   // its "overdue" line first, because the write replaces or clears it.
   public void write(Model model, Entity entity, long id, String status, String actor) {
-    ProcessFamily family = entity.process().definition();
-    Duration deadline = entity.process().deadline();
+    approvals.clear(model.name(), entity.name(), id);
+    RecordRules rules = rulesOf(model, entity, id);
+    ProcessFamily family = rules.process().definition();
+    Duration deadline = rules.process().deadline();
     boolean terminal = family.isTerminal(status);
-    overdue.reportBeforeLeaving(model, entity, id);
+    overdue.reportBeforeLeaving(model, entity.withProcess(rules.process()), id);
     List<Object> args = new ArrayList<>();
     args.add(status);
     StringBuilder sql = new StringBuilder("UPDATE " + Sql.table(model, entity) + " SET status = ?");
@@ -76,7 +81,7 @@ public class RecordStatus {
       args.add(actor);
     }
     if (deadline != null && family.awaitsHandler(status)) {
-      Timestamp due = deadlines.dueNow(model, entity.process());
+      Timestamp due = deadlines.dueNow(rules.model(), rules.process());
       if (due == null) {
         sql.append(", handle_by = now() + make_interval(secs => ?)");
         args.add(deadline.toSeconds());
@@ -91,14 +96,25 @@ public class RecordStatus {
     args.add(id);
     jdbc.update(sql.toString(), args.toArray());
     if (terminal) {
-      publishCompletions(model, entity, id, status);
+      publishCompletions(model, entity, id, status, rules);
     }
+  }
+
+  // The rules the record runs: those of the version it carries.
+  private RecordRules rulesOf(Model model, Entity entity, long id) {
+    List<Integer> versions =
+        jdbc.queryForList(
+            "SELECT process_version FROM " + Sql.table(model, entity) + " WHERE id = ?",
+            Integer.class,
+            id);
+    return registry.rulesOf(model, entity, versions.isEmpty() ? 0 : versions.get(0));
   }
 
   // The actions a model asks for in a final state go to the outbox in this transaction, so they
   // are sent once the decision has committed and never when it rolls back.
-  private void publishCompletions(Model model, Entity entity, long id, String status) {
-    List<Completion> completions = entity.process().after().getOrDefault(status, List.of());
+  private void publishCompletions(
+      Model model, Entity entity, long id, String status, RecordRules rules) {
+    List<Completion> completions = rules.process().after().getOrDefault(status, List.of());
     if (completions.isEmpty()) {
       return;
     }

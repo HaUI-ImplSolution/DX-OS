@@ -11,8 +11,6 @@ import HaUI.ImplSolution.dxos.engine.apply.DdlGenerator;
 import HaUI.ImplSolution.dxos.engine.apply.ModelDiff;
 import HaUI.ImplSolution.dxos.model.Model;
 import HaUI.ImplSolution.dxos.model.ModelParser;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -20,6 +18,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 // The models that ship with the system are what a new installation starts from, so each one has
 // to be readable, produce its tables, and compare equal to itself.
@@ -32,7 +32,7 @@ class BundledTemplatesTest {
       JsonNode root = new ObjectMapper().readTree(index);
       List<String> files = new ArrayList<>();
       JsonNode list = root.isArray() ? root : root.path("templates");
-      list.forEach(item -> files.add(item.path("file").asText(item.asText())));
+      list.forEach(item -> files.add(item.path("file").asString(item.asString(""))));
       return files;
     }
   }

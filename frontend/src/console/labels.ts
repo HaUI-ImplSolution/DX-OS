@@ -35,6 +35,14 @@ export const CHANGE_KIND: Record<string, string> = {
   DROP_PATTERN: t("Bỏ mẫu chuỗi"),
   CHANGE_REQUIRED_WHEN: t("Đổi điều kiện bắt buộc nhập"),
   DROP_REQUIRED_WHEN: t("Bỏ điều kiện bắt buộc nhập"),
+  CHANGE_VALID_WHEN: t("Đổi điều kiện hợp lệ"),
+  DROP_VALID_WHEN: t("Bỏ điều kiện hợp lệ"),
+  CHANGE_FORMULA: t("Đổi công thức tự tính"),
+  DROP_FORMULA: t("Bỏ công thức tự tính"),
+  CHANGE_ROLLUP: t("Đổi cách tự cộng từ các dòng"),
+  DROP_ROLLUP: t("Bỏ cách tự cộng từ các dòng"),
+  CHANGE_COPY: t("Đổi nguồn chép giá trị"),
+  DROP_COPY: t("Bỏ nguồn chép giá trị"),
   CHANGE_UI: t("Đổi cách hiển thị của loại hồ sơ"),
   CHANGE_DOCUMENTS: t("Đổi tài liệu in"),
   GRANT_ACCESS: t("Cấp quyền truy cập cho vai"),
@@ -43,6 +51,7 @@ export const CHANGE_KIND: Record<string, string> = {
   NARROW_ACCESS: t("Thu hẹp quyền truy cập"),
   CHANGE_ACCESS: t("Đổi quyền truy cập"),
   CHANGE_OWNER_VIA: t("Đổi chủ sở hữu theo bản ghi cha"),
+  CHANGE_AFTER_CLOSE: t("Đổi việc thêm hồ sơ con sau khi hồ sơ cha đóng"),
   ADD_PROCESS: t("Thêm quy trình"),
   DROP_PROCESS: t("Bỏ quy trình"),
   CHANGE_HANDLER: t("Đổi vai xử lý"),
@@ -67,6 +76,7 @@ export const RULE: Record<string, string> = {
   UNIQUE: t("không được trùng"),
   OPTIONS: t("chỉ nhận các lựa chọn mới"),
   REQUIRED_WHEN: t("bắt buộc nhập có điều kiện"),
+  VALID_WHEN: t("không thỏa điều kiện hợp lệ"),
   ELEMENTS: t("số phần tử"),
   MIN: t("giá trị nhỏ nhất"),
   MAX: t("giá trị lớn nhất"),
@@ -85,6 +95,11 @@ export const STEP_KIND: Record<string, string> = {
   RENAME_FIELD: t("Đổi tên trường, giữ nguyên dữ liệu"),
   DROP_SCHEMA: t("Xóa vĩnh viễn toàn bộ dữ liệu của mô hình"),
   DROP_CLIENT: t("Xóa các vai của mô hình, người đang giữ vai mất quyền"),
+  RECORD_FLOORS: t("Ghi nhớ số hồ sơ và phiên bản đã dùng"),
+  DELETE_APP_CLIENTS: t("Xóa các ứng dụng ngoài của mô hình"),
+  ARCHIVE_VERSIONS: t("Chuyển các phiên bản đã lưu vào kho lưu trữ"),
+  CLOSE_BOOKKEEPING: t("Đóng bản nháp và bỏ liên kết dự án của mô hình"),
+  RESTORE_IDS: t("Đặt số hồ sơ tiếp theo sau số đã dùng"),
 };
 
 export const RUN_STATUS: Record<string, string> = {
@@ -93,6 +108,9 @@ export const RUN_STATUS: Record<string, string> = {
   failed: t("Lỗi"),
   applied: t("Đã áp dụng"),
   unchanged: t("Không đổi"),
+  retired: t("Đã ngừng"),
+  reopened: t("Đã mở lại"),
+  removed: t("Đã gỡ"),
 };
 
 export const label = (map: Record<string, string>, key: string) => map[key] ?? key;

@@ -49,7 +49,8 @@ Chi tiết ở [`ROADMAP.md`](./ROADMAP.md).
 
 - **Một tệp dựng cả hệ thống:** bảng dữ liệu, tài khoản, vai, quy trình, màn hình và tài liệu API đều sinh từ tệp mô hình.
 - **AI soạn, người quyết định:** kể nhu cầu bằng lời hoặc nối trợ lý AI của mình để soạn bản nháp; AI chỉ lưu được bản nháp, quyền áp dụng luôn thuộc về người.
-- **Đổi nghiệp vụ khi đang chạy:** xem trước tác động và mức rủi ro, giữ nguyên dữ liệu cũ, quay về được phiên bản trước.
+- **Thử trước khi áp dụng:** chạy thử bản nháp với từng vai và kiểm bằng kịch bản có sẵn, không đụng tới hồ sơ thật.
+- **Đổi nghiệp vụ khi đang chạy:** xem trước tác động và mức rủi ro, giữ nguyên dữ liệu cũ, quay về được phiên bản trước, ngừng dùng hoặc gỡ hẳn một mô hình khi không cần nữa.
 - **Quy trình và quyền không lách được:** trạng thái chỉ đổi qua quy trình, không ai tự duyệt hồ sơ của mình, quá hạn thì tự báo và leo thang; mỗi người chỉ thấy những dòng thuộc phần việc của mình.
 - **Lịch sử không sửa được lén:** ai sửa, xóa hoặc chèn một dòng thì một lệnh chỉ ra đúng dòng đó.
 - **Nối với hệ thống khác:** mọi thay đổi báo ra ngoài kèm chữ ký, mỗi mô hình có tài liệu API riêng.
@@ -121,9 +122,8 @@ Cách đi qua một vòng nộp, xử lý và duyệt ở [`docs/01_start/DEMO.m
 **Sản phẩm**
 
 - Trợ lý nghiệp vụ chỉ đề xuất giá trị một trường, người dùng xác nhận trước khi lưu; mới dùng được cho vài mẫu có sẵn, nghiệp vụ mới cần dữ liệu và huấn luyện riêng; độ chính xác đo trên câu do đội viết, chưa đo trên hồ sơ thật; chưa có hỏi đáp trên tri thức nội bộ.
-- AI soạn mô hình cần một dịch vụ AI hoặc trợ lý của người dùng, nền tảng không kèm sẵn; bản nháp có thể sai ý nên người áp dụng phải đọc lại, và chưa chạy thử được trước khi áp dụng.
+- AI soạn mô hình cần một dịch vụ AI hoặc trợ lý của người dùng, nền tảng không kèm sẵn; bản nháp có thể sai ý nên người áp dụng phải đọc lại, và nên chạy thử bản nháp trước khi áp dụng.
 - Một bản cài chạy trên một máy bằng Docker Compose, chưa chạy nhiều bản sao của lõi; người dùng Windows chạy bản Linux trong WSL2 với Docker Desktop.
-- Một số thay đổi mô hình, như hạn xử lý, trạng thái và hành động, chỉ làm được khi loại hồ sơ không còn hồ sơ đang xử lý; kế hoạch báo trước và từ chối nếu chưa đủ điều kiện.
 - Lịch sử chống sửa là cơ chế phát hiện, không ngăn việc sửa; người sửa được cả cơ sở dữ liệu lẫn kho tệp chỉ bị lộ khi đối chiếu với giá trị mà bên nhận webhook đã giữ.
 - Tìm kiếm chỉ trong các trường chữ của hồ sơ, không tìm trong nội dung tệp đính kèm.
 - Đổi vai của người đang đăng nhập có hiệu lực sau tối đa khoảng 5 phút.
